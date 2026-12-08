@@ -12,6 +12,19 @@ This repository accompanies two articles:
 The shared Airy and two-edge machinery is in the common directory. The second article cites the first as a
 separate work and recalls its Airy quadrature, Clark quadrature and two-edge results without proof.
 
+## Supplements
+
+The supplements are published only here. Compiled PDFs:
+
+* [Supplement to the first article](sign_uncertainty/paper/sign_uncertainty_supplement.pdf)
+  (source `sign_uncertainty/paper/sign_uncertainty_supplement.tex`);
+* [Supplement to the second article](modular_bootstrap/paper/modular_bootstrap_supplement.pdf)
+  (source `modular_bootstrap/paper/modular_bootstrap_supplement.tex`).
+
+The articles themselves are also included as compiled PDFs:
+[first article](sign_uncertainty/paper/sign_uncertainty_core.pdf),
+[second article](modular_bootstrap/paper/airy_scale_core.pdf).
+
 ## Verification programs
 
 The verifiers directory holds the programs behind the exact-arithmetic and interval certificates of both
