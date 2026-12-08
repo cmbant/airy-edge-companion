@@ -1,0 +1,147 @@
+\providecommand{\UT}[1]{\noteref{}{#1}}\providecommand{\hx}[1]{\texttt{#1}}\emergencystretch=6em
+\section{Spectral rigidity at the Airy scale: what a near-extremal spectrum must look like}\label{sr:sec}
+
+In this appendix $c'=c-1$, $a=c'/12$ and $\varepsilon=c'^{-2/3}$.
+The Airy scale is $\beta=\kappa\simeq1.5806563$ from \eqref{eq:airy-units}, so that
+$\Aopt=(2/3)\,\xi_*|a_1|/\beta$, with $a_n$ the zeros of $\Ai$. We use
+$V$ for the Cardy weight, $\rho_C=2\pi V$ for its density and
+$T_*=\bar\xi c'+\Aopt c'^{1/3}$ for the reduced Airy threshold.
+
+This appendix proves the spectral half of the rigidity statement of Section~\ref{sec:spectra}: a positive crossing measure
+(or an admissible spectrum) whose lowest level comes within $o(c'^{1/3})$ of the optimal gap is, in the Airy window and
+after Cardy normalisation, the Airy quadrature measure (\ref{sr:Sigma}). It is a \emph{rigidity/uniqueness} statement: \textbf{if} an
+admissible spectrum reaches $\Delta_{\mathrm{best}}-o(c^{1/3})$, it is the Airy quadrature measure in the window. It does not
+say that one exists; existence at the measure level is \ref{ds:E1}. A single extremal test fixes only where the limiting
+measure can sit, not its weights (see the discussion in Subsection~5), so the proof uses a family of non-extremal comb tests with
+prescribed Airy-scale behaviour, introduced in Subsection~2 as \emph{designs}; Property~(P) (\ref{sr:P}) is what is needed of
+them. Subsection~1 gives the dictionary between the spectrum in the variable $t$ and the window variable $u$, and the exact
+sum rules that the tests are paired against; Subsection~3 states the results, Subsection~4 proves them.
+
+\subsection*{1. Dictionary and exact identities}
+
+For $t>0$ put $b=\sqrt{3t/c'}$, $u(t):=-\beta(b-\xi_*)/\varepsilon$ (so $u(\bar\xi c')=0$ and larger $t$ is more negative $u$; the lowest level of a near-extremal spectrum has $u\to a_1$, \ref{sr:Sigma0}), $J(t):=|dt/du|=2bc'^{1/3}/(3\beta)$. For $g\in\overline{\mathcal A}$ put $\Psi_g(u):=g(t)V(t)J(t)$ for $u<\beta\xi_*/\varepsilon$ (the range of the chart, $t=t(u)>0$) and $\Psi_g:=0$ beyond; then $\int\Psi_g\,du=\int_0^\infty gV\,dt=-g_{\mathrm{vac}}/(2\pi)$.
+
+For an admissible spectrum $S$ without light primaries ($t_n>0$ for all $n$) put
+\[
+\mu_S:=\sum_n\frac{d_n}{2\pi V(t_n)J(t_n)}\,\delta_{u(t_n)},\qquad \mu_A:=\sum_n\frac{\delta_{a_n}}{\Ai'(a_n)^2}.
+\]
+\ref{ap:thmQ} says $\int f\,du=\int f\,d\mu_A$ on $\mathcal G$. Recall the window limit (\UT{\ref{ut:W}, \ref{ut:ID}}; $\hat h_0$ is negligible by \ref{esd:global}, $|\hat h_0|e^{c'L}\le C\sqrt{c'/x}$): for a comb design $\mathfrak D$ (\suppsection{ut:design}) with first kept site $f$, $(2/FK_c)\Psi_g\to C_*W_{\mathfrak D}(u)$ locally uniformly, $C_*$ design independent.
+
+In the window variable $u$, \ref{fw:crossing}(1)--(3) (with $g_{\mathrm{vac}}=-2\pi\int\Psi_g\,du$ and $d\nu(t)=2\pi V(t)J(t)\,d\mu_\nu(u)$) take two forms for any crossing measure $\nu$ (in particular an admissible spectrum $S$ without light primaries, $\tau=\min\operatorname{supp}\nu$):
+\begin{itemize}
+\cftlabelitem{sr:P1}{Sum rule (1)} \emph{(Exact spectral Poisson summation.)} If $g\in\overline{\mathcal A}_w$ obeys $|g(t)|\le C(1+t)^{-q}e^{-4\pi\sqrt{at}}$ with $q>(w+1)/2$ (at $w=1$, $q>1$), then $\int|\Psi_g|\,d\mu_\nu<\infty$ and $\int\Psi_g\,d\mu_\nu=\int\Psi_g\,du$.
+\cftlabelitem{sr:P2}{Sum rule (2)} \emph{(One-sided sum rule and complementary slackness.)} If $g\in\overline{\mathcal A}_w$ obeys $g\ge0$ on $[\tau,\infty)$, then $0\le\int g\,d\nu\le-g_{\mathrm{vac}}$; if also $g_{\mathrm{vac}}\ge0$, then $g_{\mathrm{vac}}=0$ and $g=0$ $\nu$-almost everywhere.
+\end{itemize}
+Combs satisfy the decay hypothesis ($|g|\le C(c)e^{-c'L}e^{-\pi x}$; \ref{cmb:K7}; item (P1) of \ref{sr:P}), so every comb functional, feasible or not, is an exact quadrature test via \ref{sr:P1}. For attaining \emph{real} crossing measures at $T_V$, \ref{ds:primal} supplies a nonzero analytic weak extremal $g_*$ with $g_*\ge0$ on $[T_V,\infty)$ and $g_{*,\mathrm{vac}}=0$, making complementary slackness \ref{sr:P2} exact and yielding discreteness and exact one-level clusters (\ref{sr:single-level}). For arbitrary Airy-near-optimal measures (where $\tau$ may sit below $t_1(g_c)$ by $o(c'^{1/3})$), no single extremal test is nonnegative on $\operatorname{supp}\nu$, so \ref{sr:Sigma} uses the comb family of \ref{sr:P}.
+
+\subsection*{2. The test family}
+
+A \emph{design} $\mathfrak D=(f;d;N,\eta_*;\text{finitely many displacements})$: sites $k<f$ omitted, first kept site (simple zero) at $u_f=a_f-d$, sites $f<k\le N$ at $a_k$ (+ displacement) with detuning $\varepsilon_k=\eta_*\cdot\mathrm{gap}$, $\eta_*\in(0,\tfrac14]$ (so that $\varepsilon'_k\le\varepsilon^0_k$ in \ref{ut:P} below), sites $k>N$ at the reference quantiles $c'N(\chi_k)=k-\tfrac14$ of the comb with $\eta=1/4$ (\suppsection{ut:design}). Window function (\suppsection{uc:sec}):
+\[
+\begin{aligned}W_{\mathfrak D}(u)&=-\Ai(u)^2(u-u_f)\frac{\prod_{k>f}\bigl((u-u_k)^2+\varepsilon_k^2\bigr)}{\prod_{k\ge 1}(u-a_k)^2},\\ \Pi_n&:=\frac{W_{\mathfrak D}(a_n)}{\Ai'(a_n)^2},\qquad V_{\mathfrak D}:=\int W_{\mathfrak D}=\sum_n\Pi_n\end{aligned}
+\]
+(the last equality is \ref{ut:V}). $W_{\mathfrak D}>0$ on $u<u_f$ and $<0$ on $u>u_f$. For $f=1$ put $E_0:=\sum_{n\ge2}\Pi_n(0)$ and $R_1:=\prod_{k\ge2}\bigl((a_1-u_k)^2+\varepsilon_k^2\bigr)\big/(a_1-a_k)^2$; then $E_0\le C(\eta_*^2+N^{-1/3})$ (\ref{ut:E}), $R_1\to1$ for ideal designs, and for $0\le d<|a_1-a_2|$ one has $V_{\mathfrak D}\le-dR_1+E_0$ (\ref{ut:V}).
+
+\begin{result}[Property (P)]{Property}\label{sr:P}
+\emph{For every design $\mathfrak D$ of this form, $f\ge 1$, $d\in(-d_0,d_0)$ with $d_0:=\min(|a_1|,|a_1-a_2|)/2$, any $N\ge 1$, finitely many displaced sites $u_k=a_k+e_k$ kept on the band ($u_k<0$, i.e.\ $e_k<|a_k|$), and $c\ge c(\mathfrak D)$, there are design-normalisation constants $FK_c^{(f)}\propto c'^{4n_1/3-1/6}$ ($n_1=f-\tfrac14$) and $C_*^{(f)}=C_*\kappa_{\mathrm{comb}}^{2(f-1)}>0$ such that:} (P1) $g_{\mathfrak D}\in\overline{\mathcal A}$ with $|g|\le Ce^{-c'L}e^{-\pi x}$; (P2) $g_{\mathfrak D}>0$ on $[t_f+1,\infty)$, where $u(t_f)=u_f+O(c'^{-1/3})$; (P3) $(2/FK_c^{(f)})\Psi_{g_{\mathfrak D}}\to C_*^{(f)}W_{\mathfrak D}$ locally uniformly on $\R$; (P4) $\limsup_c(2/FK_c^{(f)})\int\Psi_{g_{\mathfrak D}}\,du\le C_*^{(f)}V_{\mathfrak D}$.
+\end{result}
+
+\emph{The same holds at every fixed $(w,Q)$ in the setting \Hw\ (Appendix~\ref{n1:sec}; \suppsection{fw:s0}): for $g_{\mathfrak D}=\frac12(h_0^{(p)}-\mathcal H_wh_0^{(p)})$ with the macroscopic bump $h_0^{(p)}$ of \suppsection{fw:s1} (absent at $w=1$), and the normalisation $FK_c^{(f)}$ carrying the factor $\mathfrak q_{w,Q}(\xi_*)$, where $\mathfrak q_{w,Q}(x):=(2x)^{w-1}Q(e^{-4\pi x})/(1-e^{-4\pi x})^2$ ($=1$ for Virasoro).}
+
+\begin{proof}[Proof of (P)]
+The designs are the finite modifications $B_D^{(f)}$ of $B_{\mathrm{ref}}^{(f)}=B^{(f)}$ of \ref{ut:P}(b) ($n_1=f-\tfrac14$, $\eta_0=\tfrac14$), with the threshold $R(\mathfrak D):=4\max\{\Phi_{\max(N,f)+2},\sigma_f,\max_{f<k\le N}\sigma_k\}$, $\sigma_k:=|u_k|/\kappa_{\mathrm{comb}}$ the position of the $k$-th site ($u_k=a_k+e_k$, $e_k=0$ for an ordinary site); by \ref{cmb:K0}(c) the reference sites $\chi_k$, $k\le\max(N,f)$, satisfy $\chi_k-\xi_*\le\lambda\Phi_k$, so every modified and reference site up to $\max(N,f)$ lies in $[\xi_*,\xi_*+R(\mathfrak D)\lambda/4]$, and no uniform-in-$f$ Airy-zero comparison is needed, nor $N\ge 2f$. The first site stays on the band because $d_0\le |a_1|/2$ and $|a_f|\ge |a_1|$. The reference-comb inputs are the general-$f$ estimates of Section~\ref{cmb:sec} of the supplement, and the steps are the general-$f$ clauses of \UT{\ref{ut:P}, \ref{ut:Phi}, \ref{ut:II}, \ref{ut:R}, \ref{ut:I}, \ref{ut:W}, \ref{ut:ID}, \ref{ut:T}}, \ref{ut:III} and~\ref{ut:Vac} of the supplement:
+\suppref{ut:Vac} with no additional real factors supplies (P1)--(P4), including the window normalization and the vacuum limit.
+
+What is specific to the family is the Airy product. $W=-\Ai^2(u-u_f)\prod_{k\le f}(u-a_k)^{-2}\cdot\prod_{k>f}(1+z_k)$ is real entire and lies in $\mathcal G_{-(2f-1/2)}$ ($2f-\tfrac12\ge\tfrac32>1$): the first $f$ double poles cancel the double zeros of $\Ai^2$, and outside $\bigcup D_k$ the summation lemma of \ref{ut:G} bounds $\prod_{k>f}(1+z_k)$ (a displaced site adds one bounded term $|z_k|\le C(\mathfrak D)$), followed by the maximum principle on $D_n$ (\ref{ut:G}). By \ref{ap:corD1}, $\int W=\sum W(a_n)/\Ai'(a_n)^2$ for every real $d$ and finite displacement. Every application of (P) below uses one design at a time, where $FK_c^{(f)}$ and $C_*^{(f)}$ cancel from both sides of \eqref{sr:eI}.
+\end{proof}
+
+\subsection*{3. Statements}
+
+\textbf{Setting.} $c_j\to\infty$; $S_j$ admissible at $c_j$ without light primaries; $\tau_j=\min_n t_n$; $\mu_j:=\mu_{S_j}$. The \emph{near-optimal gap hypothesis} \textsf{(Gap)}\phantomsection\label{sr:Gap} is
+\[
+ \liminf_j(\tau_j-T_*)/c_j'^{1/3}\ge 0 .
+\] Since $\Delta_1(S_j)=c_j'/12+\tau_j$ and $\Delta_{\mathrm{best}}(c)=c'/12+T_V$, where $T_V=T_*+o(c'^{1/3})$ (the lower bound is \ref{vlo:J}, the upper bound is given by the designs in the proof of \ref{sr:Sigma0}(a)), \textsf{(Gap)} is equivalent to $\Delta_1(S_j)\ge\Delta_{\mathrm{best}}(c_j)-o(c_j^{1/3})$.
+
+\begin{result}{Theorem}\label{sr:Sigma0}
+Under \GapHyp: (a) $\tau_j=T_*+o(c_j'^{1/3})$; i.e.\ $u(\tau_j)\to a_1$. (b) For every $\rho>0$, $\liminf_j\mu_j([a_1-\rho,a_1+\rho])\ge 1/\Ai'(a_1)^2$.
+\end{result}
+
+\begin{result}{Theorem}\label{sr:Sigma}
+Under \GapHyp:
+\begin{enumerate}
+\item (compactness) $\mu_j(K)\le C_K$ for every compact $K\subset\R$; hence every subsequence has a further subsequence with a vague limit $\mu$, supported in $(-\infty,a_1]$.
+\item (concentration) every vague limit $\mu$ is supported on $\{a_n:n\ge 1\}$: $\mu=\sum_n x_n\,\delta_{a_n}/\Ai'(a_n)^2$.
+\item (weights) $x_n=1$ for every $n$ (\ref{sr:WR}); hence $\mu_j\to\mu_A$ vaguely along the whole sequence, and for every design, $\limsup_j\int_{u<-R}(2/FK_c)\Psi\,d\mu_j\to 0$ as $R\to\infty$ (no positive pairing mass escapes).
+\end{enumerate}
+\end{result}
+
+\begin{result}[spectrum in $t$]{Corollary}\label{sr:cor}
+For fixed $n$ and a fixed $r>0$ small enough that the closed window isolates $a_n$ from all other Airy nodes, let $\mathcal C_n$ be the primaries with $|u(t_j)-a_n|<r$. Then $\sum_{\mathcal C_n}d_j/(2\pi V(t_j))=(2\xi_*/(3\beta))c'^{1/3}(1+o(1))/\Ai'(a_n)^2$, $2\xi_*/(3\beta)=0.118326$; their positions satisfy $(t-\bar\xi c')c'^{-1/3}=(|a_n|/|a_1|)A_{\mathrm{opt}}+O(r)+o(1)$; for every $\delta>0$ and compact $K\subset\R$, for $j$ large every primary with $u(t_i)\in K$ and window weight $d_i/(2\pi V(t_i)J(t_i))\ge\delta$ (the atom of $\mu_j$; equivalently, with $\rho_C:=2\pi V$, $d_i/\rho_C(t_i)\ge\delta J(t_i)\asymp\delta c'^{1/3}$) lies in some $\mathcal C_n$; the barycentres of $\mathcal C_1$, $\mathcal C_2$ for the Cardy-normalised weights $d_j/(2\pi V(t_j))$ satisfy $(\bar t_2-\bar t_1)c'^{-1/3}\to(|a_2|/|a_1|-1)A_{\mathrm{opt}}=0.20705$, the second display of Conjecture~1(a) of Ref.~\cite{hexagon-spinless}, for the \emph{levels of the spectrum}. If every cluster is a single level, $d_n/(\rho_C(t_n)(t_{n+1}-t_{n-1})/2)\to R_n:=1/(\Ai'(a_n)^2\cdot(|a_{n+1}|-|a_{n-1}|)/2)$, which is $0.9744$, $0.9900$, $0.9947$, $0.9967$ for $n=2,\dots,5$ and $\to 1$ .
+
+The raw degeneracy of the first cluster is $D_1(r):=\sum_{\mathcal C_1}d_j$ (for a crossing measure, $\nu_j$ of the window). It is not $e^{\frac23\operatorname{arcsinh}(1)c'}$ up to powers of $c'$: for fixed small $r$ and $j$ large,
+\begin{equation}\label{sr:eD1}
+ \log D_1(r)=\tfrac23\operatorname{arcsinh}(1)\,c'+\frac{2\pi|a_1|}{3\beta}\,c'^{1/3}+O\bigl(rc'^{1/3}+\log c'\bigr),
+\end{equation}
+with the implied constant independent of $r$, so a slowly shrinking window $r=r_j\downarrow0$ gives the same two exponential orders with remainder $o(c'^{1/3})$. The $c'^{1/3}$ term is the Airy shift of the cluster above the tip (at $u=a_1<0$) and is a stretched exponential factor, present even if the cluster is a single level. The barycentre statement above concerns Cardy-normalised weights, because a satellite level of vanishing normalised weight in the window can dominate the raw weight.
+\end{result}
+
+\subsection*{4. Proofs}
+
+The window argument (\ref{sr:window-pairing}) also applies when the limiting support consists of one prescribed site and a half-line, as in \ref{gt:2.6}. The window-pairing and weight-recovery lemmas \ref{sr:window-pairing} and \ref{sr:WR} are \ref*{P1-ft:WP} and \ref*{P1-ft:WR} of Paper~I, recalled in Appendix~\ref{app:recalled} without proof; here the pairing hypothesis holds with equality, by \ref{sr:P1}.
+
+\begin{proof}[Proofs of \ref{sr:Sigma0} and \ref{sr:Sigma}]
+\emph{Upper gap bound.} Use $f=1$, $d\in(0,d_0)$ and undisplaced pairs. At fixed $d$, the vacuum integral tends to $-d$ as $N\to\infty$, $\eta_*\to0$, since $R_1\to 1$ and $E_0\to0$. Choose a fixed design with negative integral. By (P2) and (P4) it excludes every gap above $t_f+1$, with $u(t_f)=a_1-d+O(c'^{-1/3})$. Thus both $T_V$ and $\tau_j$ have upper bounds $T_*+c_*d\,c'^{1/3}+O(1)$, where $c_*=2\xi_*/(3\beta)$. Send $d$ to zero after taking the large-$c'$ limit. With \GapHyp\ this proves \ref{sr:Sigma0}(a); the bound for $T_V$ also gives the equivalence used in \GapHyp, using the lower bound of \ref{vlo:J}.
+
+\emph{Compactness.} Use the normalized densities $U_j=(2/FK_c)\Psi_g/C_*$. Properties (P1)--(P4) and \ref{sr:P1} give the hypotheses of \ref{sr:window-pairing} with $S=(-\infty,a_1]$. The design with $f=1$ and $d<0$ is strictly positive on $S$. Thus the sequence is locally bounded, and every vague limit $\mu$ is supported on $S$.
+
+\emph{Identification of the limit.} \suppref{ut:Vac} with $(f,r)=(1,0)$ gives (P1)--(P4) for every window of $\mathcal F_1$ (\suppref{ut:ideal}), that is for an arbitrary terminal site $q<0$ and finitely many displaced pairs, not only $q=a_1-d$ with $|d|<d_0$. So $\mu$ satisfies \eqref{sr:eI} for every $W\in\mathcal F_1$, and by \suppref{ut:ideal}(b) for every ideal window. Take $N=\Ai$ and $m=1$ in \ref{sr:WR}, so that $G=\Ai^2/(a_1-u)$ is the ideal window with $q=a_1$, $b_k=a_k$, and take $R\in\mathcal R$. Then $RG$ is an ideal window with $m=1$ whose terminal zero is $p$ near $a_1$ (type (i)), or $q$ with one pair centre $b$ in place of $a_k$ (type (ii)). By Airy quadrature (\ref{ap:thmQ}), $\int RG\,du=\sum_nRG(a_n)/\Ai'(a_n)^2$. So \ref{sr:WR} gives $\mu=\mu_A$, and $\mu_j\to\mu_A$ along the whole sequence. Vague convergence tested against a continuous bump taking value $1$ at $a_1$ and supported in $(a_1-\rho,a_1+\rho)$ gives \ref{sr:Sigma0}(b). Airy quadrature gives equality in \eqref{sr:eI} for every design, so the last assertion follows from \ref{sr:window-pairing}.
+\end{proof}
+
+\begin{proof}[Proof of the Corollary]
+Vague convergence to $\mu_A$: $\mu_j((a_n-r,a_n+r))\to 1/\Ai'(a_n)^2$ since neither endpoint carries limiting mass, $\mu_j(K\setminus\bigcup D(a_n,r))\to 0$, and $t=\bar\xi c'+(2\xi_*/3)c'^{1/3}(-u/\beta)+O(c'^{-1/3}u^2)$, $J=(2\xi_*/(3\beta))c'^{1/3}(1+O(c'^{-2/3}u))$; a primary with window weight $d_i/(2\pi V(t_i)J(t_i))\ge\delta$ and $u(t_i)\in K$ outside the discs would give $\mu_j(K\setminus\bigcup D)\ge\delta$, impossible for $j$ large. On the fixed window $J/c'^{1/3}\to2\xi_*/(3\beta)$ uniformly, so the Cardy-normalised total weight divided by $c'^{1/3}$ has the stated limit without an $O(r)$ loss. The first moment in $u$ on this window likewise tends to $a_n/\Ai'(a_n)^2$ by boundedness and the same endpoint condition. Multiplying by the uniformly convergent rescaled Jacobian and using the energy chart shows that the Cardy-normalised barycentre in scaled energy tends to $-2\xi_*a_n/(3\beta)$.
+
+For \eqref{sr:eD1}: $D_1(r)=\int_{|u-a_1|<r}\rho_CJ\,d\mu_j$ with $\mu_j(D(a_1,r))\to1/\Ai'(a_1)^2\in(0,\infty)$. With $x=b$ one has $c'L(x)=\tfrac23\operatorname{arcsinh}(1)c'-\tfrac{2\pi}3u\,c'^{1/3}/\beta$ exactly, and \ref{n1:L4}(f) with $J=2xc'^{1/3}/(3\beta)$ gives, uniformly for $|u|\le R$,
+\begin{equation}\label{sr:eRJ}
+ \rho_CJ=\frac{2\sqrt x}{\sqrt3\,\beta}(2x)^{w-1}Q(e^{-4\pi x})\,c'^{-1/6}e^{c'L(x)}\bigl(1+O(c'^{-1})\bigr),
+\end{equation}
+whose prefactor is bounded above and below. On $|u-a_1|<r$ this is \eqref{sr:eD1}, and a diagonal choice $r_j\downarrow0$ gives the $o(c'^{1/3})$ form.
+\end{proof}
+
+\begin{result}[exact one-level Airy clusters and first mass]{Corollary}\label{sr:single-level}
+
+Fix $(w,Q)$ in setting \Hw\ (with $A(x):=Q(e^{-4\pi x})$ and $\tilde c$ in place of $c'$) or a positive finite mixture in setting $(H_{w,\mathrm{mix}})$ (with the un-rebased amplitude $A(x):=A_{\mathrm{orig}}(x)$ and $n=\tilde c$).
+\begin{enumerate}
+\item[(a)] \emph{(Real optimisers have exact one-level Airy clusters.)} For every fixed integer $K\ge1$ and every $R_K\in(|a_K|,|a_{K+1}|)$, there is $\tilde c_K<\infty$ such that for every $\tilde c\ge\tilde c_K$, there exist $K$ points $T_V(\tilde c)=t_1^*(\tilde c)<t_2^*(\tilde c)<\dots<t_K^*(\tilde c)$ (independent of the choice of attaining crossing measure; $T_{\mathrm{mix}}$ for mixtures) such that every attaining crossing measure $\nu_*$ at $\tilde c$ has support inside $\{t\ge T_V:|u(t)|\le R_K\}$ equal to $\{t_1^*,\dots,t_K^*\}$. In particular, each of the first $K$ Airy clusters of every attaining real crossing measure is a single atom, $t_1^*=T_V$ is a simple zero and $t_2^*,\dots,t_K^*$ are double zeros of every weak extremal $g_*$ from \ref{ds:primal}. At the first atom $u(t_1^*)=a_1+O(\tilde c^{-1/3})$, and for each fixed $2\le k\le K$, $u(t_k^*)=a_k+O_k(\tilde c^{-1/18}(\log\tilde c)^{1/6})$ (the quantitative position estimates stated in the proof of \suppref{dsl:hb-clusters}). For $K\ge2$, $(t_2^*-t_1^*)\tilde c^{-1/3}\to(|a_2|/|a_1|-1)A_{\mathrm{opt}}\simeq0.2070524$. The local density ratios obey $d_k/(\rho(t_k^*)\frac12(t_{k+1}^*-t_{k-1}^*))\to R_k$ ($2\le k<K$) uniformly over all attaining measures, and the first atomic weight $d_1:=\nu_*(\{T_V\})$ obeys, uniformly over all attaining measures,
+\begin{equation}\label{sr:ed1-exact}
+ \frac{d_1}{\rho(T_V)J(T_V)}\longrightarrow\frac1{\Ai'(a_1)^2},
+\end{equation}
+and hence, with $b_{\tilde c}:=c_0^*(w,Q)$ for fixed $(w,Q)$ (and $b_{\tilde c}:=T_{\mathrm{mix}}(\tilde c)-T_*(\tilde c)=O(1)$ for positive mixtures),
+\begin{equation}\label{sr:ed1-asym}
+ d_1\sim\frac{2\sqrt{\xi_*}(2\xi_*)^{w-1}A(\xi_*)}{\sqrt3\,\beta\,\Ai'(a_1)^2}\,\tilde c^{-1/6}
+ \exp\!\left[\frac23\operatorname{arcsinh}(1)\,\tilde c+\frac{2\pi|a_1|}{3\beta}\,\tilde c^{1/3}+\frac{\pi}{\xi_*}\,b_{\tilde c}\right].
+\end{equation}
+\item[(b)] \emph{(Total first-cluster mass for exponentially near-optimal spectra.)} Fix $r\in(0,|a_1-a_2|)$ and $\gamma>2\pi r/(3\beta)$. For any sequence of crossing measures $\nu_j$ at $\tilde c_j\to\infty$ whose gaps satisfy $\tau_j\ge T_V(\tilde c_j)-\eta_j$ with $0\le\eta_j\le e^{-\gamma\tilde c_j^{1/3}}$ (in particular, the integer-degeneracy spectra of \suppref{int:main}), the raw first-cluster mass $D_1(r;\nu_j):=\nu_j(\{t:|u(t)-a_1|<r\})$ satisfies \eqref{sr:ed1-exact} and \eqref{sr:ed1-asym} in place of $d_1$.
+\end{enumerate}
+\end{result}
+\begin{proof}[Sketch]
+For (a), \ref{ds:primal} gives a weak extremal $g_{*,\tilde c}$ whose zero set carries every attaining measure $\nu_*$; \ref{rig:R}(R3) gives one simple real zero in $D(a_1,r)$ (which must be $T_V$, since $g_{*,\tilde c}(T_V)=0$) and at most two zeros counting multiplicity in each $D(a_k,r)$, $2\le k\le K$, with none elsewhere in $|u|\le R_K$. Spectral rigidity (\ref{sr:Sigma}, \suppref{pmix:rigidity}(a)) forces positive mass in every $D(a_k,r)$ uniformly over attaining measures, ruling out non-real conjugate pairs and leaving a single real double zero $t_k^*$. Evaluating \eqref{sr:eRJ} at $T_V=T_*+b_{\tilde c}+o(1)$ yields \eqref{sr:ed1-asym}. For (b), pairing $g_{*,\tilde c_j}$ with $\nu_j$ via \ref{fw:crossing}(1) and using the positive slope close to the first zero and a positive lower bound for the limiting profile on the rest of the band side of the window gives $\int_{W_1(r)}(t-T_V)_+\,d\mu_j\le C'\eta_j$; The convex chord bound for $e^{qy}-1$ on a window of width $\ell_Vr\tilde c_j^{1/3}+o(\tilde c_j^{1/3})$, with $q=\pi/\xi_*+o(1)$, converts this moment bound into the stated raw-mass limit. The general HB version also controls higher clusters by a second moment (\suppref{dsl:hb-mass}). Full proofs: \suppref{dsl:one-level-clusters} and \suppref{dsl:near-opt-mass} in Section~\ref{dsl:primal-sec} of the supplement.
+\end{proof}
+
+\subsection*{5. Why this needs a family, and how it sits with the rigidity, threshold and quadrature theorems}
+
+\begin{itemize}
+\item \textbf{Support and weights.} A single extremal functional vanishes at every support node, so its crossing pairing leaves the node weights free; moving a zero to either side of a node, and detaching the pair there, fixes the weight (\ref{sr:WR}). Local mass bounds do not give convergence of the full pairing; the band sign gives the one-sided limit \eqref{sr:eI}, which suffices for \ref{sr:WR}, and equality for the Airy measure then gives convergence of the full pairing.
+\item \textbf{Consistency with \ref{rig:R}.} The zeros of a near-optimal functional (\noteref{}{item (R3) of \ref{rig:R}}) and the support of $\mu$ coincide (both $\{a_n\}$); \ref{sr:P2} explains why for $\tau\ge t_1(g_c)$. \ref{sr:Sigma} is the statement for $\tau$ below $t_1(g_c)$ by $o(c'^{1/3})$.
+\end{itemize}
+
+\subsection*{6. Numerical comparison}
+
+Ref.~\cite[\S5.3(d)]{hexagon-spinless} reports that $d_n/(\rho_C(t_n)\cdot\tfrac12(t_{n+1}-t_{n-1}))$ is $1-10^{-6}$ deep in the band and $0.98$ at $n=2$. The Airy limit $R_2=0.9744$ agrees with $0.98$ to $0.6\%$ at finite $c$, and the deep-band value $1$ is the Airy $R_n\to 1$ (Corollary). The quoted finite-$c$ comparison is numerical. The Airy limits follow from \ref{sr:cor}. The first spacing is that of \ref{rig:R}(R3).
+
+\subsection*{7. Not claimed, open}
+
+\begin{itemize}
+\item For arbitrary $o(c'^{1/3})$-near-optimal crossing measures (or integer-degeneracy spectra), that clusters are single levels (for attaining \emph{real} crossing measures, each fixed Airy cluster is a single level by \ref{sr:single-level}(a), and exponentially near-optimal spectra satisfy the sharp total first-cluster mass asymptotic \ref{sr:single-level}(b)). Also open: rates for the spectral masses and for arbitrary near-optimal measures, uniformity in $n\sim c'^{1/3}$, and finite-$c$ corrections ($O(c'^{-1/3})$ corrections to $R_n$ and to $t_n$; the exponential sensitivity of $V(t_n)$ to $t_n$ at fixed $u$ means they cannot be read off from the limit).
+\item Uniqueness of the attaining real crossing measure, and whether any attaining real crossing measure has integer multiplicities. Integer-degeneracy spectra attain their own optimum $\Delta_{\mathrm{best}}^{\mathbb Z}$ wherever an integer-degeneracy spectrum with positive gap exists (all large charge for products and mixtures; $c\ge c_4$ for continuous spin; under the ISL enclosure inputs for lattice spin). In each setting, whenever the integer optimum is attained as above, it equals the corresponding real optimum if and only if some attaining real optimiser is locally finite atomic with integer weights (\suppref{int:obstr}). For the fixed thermal products and positive mixtures of \ref{sr:single-level}, the integer optimum lies within an exponentially small amount of the real optimum by \suppref{int:main}, so at large charge both \GapHyp\ and the exponentially small gap premise of \ref{sr:single-level}(b) hold for thermal integer optimisers. The continuous-spin bound \suppref{int:cont-spin} and the integer-spin lattice bound \suppref{int:int-spin} give proximity at Airy order but do not establish this exponential accuracy.
+\end{itemize}
+

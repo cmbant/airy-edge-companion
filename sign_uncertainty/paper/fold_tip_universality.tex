@@ -1,0 +1,349 @@
+\newcommand{\fthyp}[2]{\textlabel{#1}{#2}\textbf{#2}}
+
+\section{Fold universality}\label{ft:sec}
+
+The Airy lower bound uses a signed-mass inequality and a
+holomorphic estimate near a cubic turning point. We state these
+inputs separately so that the argument applies to Hankel
+eigenfunctions, the negative projection of Cohn--Elkies pairs,
+and modular crossing tests \cite{ModularCompanion}. Sections~\ref{ft:hyp}--\ref{ft:thmsec} treat competitor
+compactness, universality of the Airy coefficient and the limiting
+profile, and finite-disc lower remainders; Appendix~\ref{ft:dual}
+separates the dual-measure pairing and weight-recovery lemmas (used
+in~\cite{ModularCompanion}); and Section~\ref{sec:ft-twoedge}
+upgrades the lower remainder to $O(1)$ when global two-edge feedback
+is available.
+
+A reader interested only in the problems of this paper may keep the
+Hankel case in mind throughout: there $\tilde c=c$, $\xi_*=\pi^{-2}$,
+$\beta=\beta_1$, and the envelope perturbation $\upsilon_c$ and the
+origin slack $\eta_{\mathrm{vac}}$ vanish (Section~\ref{sec:thresholds}).
+The hypotheses \ref{ft:H2hol}, \ref{ft:H4a} and \ref{ft:H4b} and the
+conclusions \ref{ft:C5b} and \ref{ft:C5c} are not used for the Hankel
+or Cohn--Elkies thresholds and may be skipped on a first reading.
+
+\subsection{Competitor hypotheses and Airy inputs}\label{ft:hyp}
+Consider a family of sign problems indexed by $c$, with effective
+large parameter $\tilde c=\tilde c(c)\to\infty$. For each $c$,
+let $\rho_c>0$ be a weight on the positive real axis and let
+the problem specify its class of admissible real functions $g$,
+including the origin condition. For $0<M[g]:=\int|g|\rho_c<\infty$,
+write $\Psi_g=g\rho_c/M[g]$ for the normalized signed density
+in the physical variable $x=\tilde c\,\xi$. An admissible nonzero
+$g$ is \emph{feasible at $T$} if $g\ge0$ on $[T,\infty)$.
+The origin condition is used below only through \ref{ft:H1}. Increasing $T$ preserves feasibility; we refer to this
+monotonicity as \textlabel{ft:M}{(M)}\textup{(M)}. The \emph{threshold} $T_c$
+is the infimum of the $T$ at which a feasible $g$ exists,
+with $T_c=+\infty$ if there is no such $T$.
+
+The Airy envelope is the weight $e(u)=\exp(-\tfrac43\operatorname{Re}u^{3/2})$ of Appendix~\ref{app:airy}, the Airy
+extremal is $f_*(u)=\Ai(u)^2/(a_1-u)$, and $L_*:=\|f_*\|_1/2$.
+Since $\int f_*=0$, both its positive and negative masses are $L_*$. The
+structure of the problem enters through two constants, a leading slope
+$\xi_*>0$ and a fold coefficient $K_\xi>0$. Put
+$\beta:=(3K_\xi/4)^{2/3}$ and
+\begin{equation}
+  A:=\frac{|a_1|}{\beta}=|a_1|\Bigl(\frac{4}{3K_\xi}\Bigr)^{2/3}.
+\end{equation}
+
+\medskip
+\noindent\fthyp{ft:H1}{H1} (band positivity and origin sign). There is $\eta_{\mathrm{vac}}(c)\ge0$ with $\eta_{\mathrm{vac}}(c)\to0$ such that every $g$ feasible at $T$ has $\int\Psi_g\le\eta_{\mathrm{vac}}(c)$ (and, by definition, $\Psi_g\ge 0$ a.e.\ on $[T,\infty)$). (The quantity $\eta_{\mathrm{vac}}$ is the slack allowed in the origin condition, called the vacuum defect in the modular application. The exact origin condition gives $\eta_{\mathrm{vac}}\equiv0$ for the Hankel and scalar modular problems; in the continuous-spin modular bootstrap (see \cite{ModularCompanion}) the calibrated defect is $O(\tilde c^{-2/3}(\log\tilde c)^{2/3})$.) No further property of the origin condition is used in the
+competitor conclusions, which is why the same lower-bound argument
+applies to both Hankel eigenvalue signs.
+
+\medskip
+\noindent\fthyp{ft:H2}{H2} (holomorphic Airy envelope around a cubic fold). There are $c_0$, $r_0>0$, $a_0>0$, $C_0$, $\kappa>0$, $N_0\ge 0$, $q\ge 0$ and $\upsilon_c\ge 0$ with $\upsilon_c\to 0$, such that for every $c\ge c_0$:
+\begin{itemize}
+\item (chart) $u_c(\xi)=\tilde c^{2/3}u_\infty(\xi)$, where $u_\infty$
+is holomorphic and injective on $D(\xi_*,r_0)$, real on its real
+diameter, and satisfies
+$u_\infty(\xi)=\beta(\xi_*-\xi)(1+O(\xi-\xi_*))$.
+Put $\Wwin_c=a_0\tilde c^{1/3}$ and take $a_0$ small enough that
+$D_c=\{|u|\le\Wwin_c^2\}$ lies in the image of the chart. For its
+inverse $\xi_c=u_c^{-1}$ we require
+$\xi_c([-\Wwin_c^2,\Wwin_c^2])\subset(0,\infty)$, which is automatic
+if $r_0<\xi_*$. The change of variables gives the real rescaled
+density
+\begin{equation}
+ \tilde\Psi_g(u)=\Psi_g(\tilde c\,\xi_c(u))\,\tilde c|\xi_c'(u)|
+ \qquad (-\Wwin_c^2\le u\le\Wwin_c^2).
+\end{equation}
+It preserves signed mass and total variation on this interval.
+The chart reverses orientation. The decaying lobe is $u>0$ and the
+oscillatory band is $u<0$.
+\item (envelope) for every $K>0$ (the constants below depend on $K$) and every $g$ feasible at some $T\le\xi_*\tilde c+K\tilde c^{1/3}$ --- by \ref{ft:M} these are the $g$ feasible at $\xi_*\tilde c+K\tilde c^{1/3}$ --- one has $\tilde\Psi_g=\tilde\Psi_g^h+r_g$ on $[-\Wwin_c^2,\Wwin_c^2]$, where $\|r_g\|_\infty\le C_0e^{-\kappa\tilde c}$ and $\tilde\Psi_g^h$ is holomorphic on $D_c$, real on $\R$, with, off the cut $(-\infty,0]$,
+\begin{equation}
+|\tilde\Psi_g^h(u)|\le C_0\,e(u)\exp(\upsilon_c\operatorname{Re}\sqrt u)\,(1+|u|)^{N_0}\,(\operatorname{Re}\sqrt u)^{-q};
+\end{equation}
+\item (far lobe) $\int_{u_c(x/\tilde c)>\Wwin_c^2}|\Psi_g|\,dx\le\delta_{\mathrm{lobe}}(c)\to 0$, for the same $g$ (for this mass notation, points outside the chart to its left
+count as $u_c=+\infty$, and points outside it to its right
+as $u_c=-\infty$).
+\end{itemize}
+The constant $C_0$ may depend on $K$ and is uniform in $c$ and $g$.
+Here the bound on $r_g$ is pointwise on the real interval, so it
+also applies at each prescribed site. Shrinking $a_0$ preserves
+the hypotheses, with at most an exponentially small addition to
+$\delta_{\mathrm{lobe}}$. Indeed, on the removed part of the lobe,
+$u$ is positive and of order $\tilde c^{2/3}$. The Airy envelope
+and the bound on $r_g$ give total variation $O(e^{-\kappa'\tilde c})$
+there for some $\kappa'>0$, even after integration over an interval
+of length $O(\tilde c^{2/3})$. This preserves the rate in
+\ref{ft:H2plus}. Exact holomorphy ($r_g\equiv 0$) is called \textlabel{ft:H2hol}{H2-hol}\textup{(H2-hol)}.
+
+\medskip
+\noindent\fthyp{ft:H2plus}{H2+} (rates). $\upsilon_c=O(\tilde c^{-1/3}\log\tilde c)$ and $\eta_{\mathrm{vac}}+\delta_{\mathrm{lobe}}=O(\tilde c^{-1/3}\log\tilde c)$. (The Hankel, Cohn--Elkies and modular rows of Table~\ref{tab:ft-instances} have $\delta_{\mathrm{lobe}}=O(e^{-\kappa\tilde c})$; the Virasoro and $\mathcal N=1$ instances (see \cite{ModularCompanion}) have $\upsilon_c=C_1\tilde c^{-1/3}\log\tilde c$, and the $U(1)^c$ instance has $\upsilon_c=0$.)
+
+\medskip
+\noindent\fthyp{ft:H3}{H3} (matching construction). There is $R^+(c)=o(\tilde c^{1/3})$ such that some $g$ is feasible at $\xi_*\tilde c+A\tilde c^{1/3}+R^+(c)$ for all large $c$.
+
+\medskip
+\noindent\fthyp{ft:H4}{H4} (rigidity inputs). This has two parts: \textlabel{ft:H4a}{H4a}\emph{H4a} (analyticity of the weight), requiring that \ref{ft:H2hol} holds and $W_c(u):=\tilde c\,\rho_c(\tilde c\,\xi_c(u))\,\xi_c'(u)$ is holomorphic and zero-free on each compact set for large $c$; and \ref{ft:H4b} (dual-measure designs, stated in Appendix~\ref{ft:dual}).
+
+\medskip
+Hypotheses \ref{ft:H1} and \ref{ft:H2} are the basic ones. The others are
+used only where \ref{ft:FT} below says so: \ref{ft:H2plus} for the
+logarithmic form of the lower remainder (conclusion~\ref{ft:C3}) and of the rate for
+fixed prescribed levels (conclusion~\ref{ft:C5d}; without \ref{ft:H2plus} the lower remainder \eqref{ft:param-remainder}, stated in terms of $\upsilon_c$, $\eta_{\mathrm{vac}}$ and $\delta_{\mathrm{lobe}}$, holds), \ref{ft:H3} for the upper
+bound and the sharp Airy coefficient (conclusions~\ref{ft:C4} and~\ref{ft:C2}),
+and \ref{ft:H4a} for the zero convergence in \ref{ft:C5b}.
+The dual-measure conclusion \ref{ft:C5c} is independent of the
+competitor hypotheses and uses only \ref{ft:H4b}.
+
+The content of \ref{ft:H2} is that the envelope exponent is exactly
+$-(4/3)\operatorname{Re}u^{3/2}$. Bounded $\upsilon_c$ suffices for the slope localization~\ref{ft:C1}.
+For the sharp Airy coefficient~\ref{ft:C2}, its convergence to zero matters:
+the Airy-model translate $f_*(u-\delta)$ satisfies an envelope of
+type \ref{ft:H2} with $N_0=q=0$ and $\upsilon_c=2\delta$ for a fixed
+$\delta>0$, but has cutoff $a_1+\delta$.
+
+\paragraph{Airy inputs.}\label{ft:airy}
+The proof of \ref{ft:FT} uses the Airy quadrature and extremal results of Section~\ref{sec:airy-model} and Appendix~\ref{app:airy}: finite-disc contour quadrature for $\Ai$ (\ref{ap:thmD}) and for $\psi_\alpha$ and polynomial Hermite--Biehler data (\ref{gt:1.0}, \ref{gt:1.0pp}(2)); global quadrature on $\mathcal G$ (\ref{ap:thmQ}, \ref{gt:1.1}, \ref{gt:1.0pp}(3)); and the one-level, two-level, and general Hermite--Biehler extremal theorems (\ref{ap:thmB}, \ref{gt:1.2}, \ref{lem:hb-uniqueness}).
+The value of the Airy coefficient has a simple explanation: $f_*$ is the last-node Gauss/Clark extremal of the Airy de Branges space $\mathcal H(E)$~\cite{deBranges1968}, $E=\sqrt\pi(\Ai+i\Ai')$, vanishing simply at $a_1$ and doubly at $a_n$ ($n\ge 2$), so $\int f_*=0$ by quadrature and the $\tilde c^{1/3}$ coefficient is $|a_1|$ times the Airy scale of the fold.
+
+\subsection{The fold-tip theorem and competitor compactness}\label{ft:thmsec}
+
+The theorem first locates the threshold in the Airy window.
+Near the optimal coefficient, the limiting quadrature then
+identifies the profile and its node contacts. Matching upper
+bounds require a construction for the kernel at hand
+(\ref{ft:H3}); they are not a consequence of the local fold
+envelope. The statement about dual measures uses the
+pairing hypotheses of Appendix~\ref{ft:dual}.
+
+\begin{result}[Fold-tip universality]{Theorem}\label{ft:FT}\label{thm:fold-tip}
+The competitor conclusions below assume \ref{ft:H1} and \ref{ft:H2};
+when $T/\tilde c$ is in the chart, write $u_1:=u_c(T/\tilde c)$
+for the threshold coordinate of a feasible $g$. The dual-measure conclusion \ref{ft:C5c} instead assumes
+only \ref{ft:H4b}.
+\begin{enumerate}[label=\textbf{(C\arabic*)},ref=C\arabic*,leftmargin=3em,align=left]
+\item\label{ft:C1} \textbf{Slope.} Every $g$ feasible at some $T$ has $T\ge\xi_*\tilde c-C\tilde c^{1/3}$ for $c\ge c_1$, for some $c_1\ge c_0$; in particular $T_c\ge\xi_*\tilde c-C\tilde c^{1/3}$.
+\item\label{ft:C2} \textbf{Airy coefficient.} $\liminf_{c\to\infty}(T_c-\xi_*\tilde c)\tilde c^{-1/3}\ge A$. Under \ref{ft:H3}, $T_c=\xi_*\tilde c+A\tilde c^{1/3}+o(\tilde c^{1/3})$.
+\item\label{ft:C3} \textbf{Lower remainder.} Under \ref{ft:H2plus}, every feasible $g$ has $T\ge\xi_*\tilde c+A\tilde c^{1/3}-C\log\tilde c$ for $c\ge c_1$ ($C$, $c_1$ ineffective, by compactness). This order cannot in general be improved using the local envelope alone (see \ref{u1cl:rem}). Without \ref{ft:H2plus} the same bound holds with the parameter-dependent remainder $C(\log\tilde c+\tilde c^{1/3}[\upsilon_c+\eta_{\mathrm{vac}}+\delta_{\mathrm{lobe}}]+\tilde c^{-1/3})$, the case $m=1$, $D_{\mathrm{off}}=0$ of \eqref{ft:param-remainder}.
+\item\label{ft:C4} \textbf{Conditional recovery.} The upper estimate
+$T_c\le\xi_*\tilde c+A\tilde c^{1/3}+R^+(c)$ is precisely the
+construction supplied by \ref{ft:H3}; it is recorded here to
+distinguish the two sides of the sharp coefficient in \ref{ft:C2}.
+\item\label{ft:C5} \textbf{Rigidity and prescribed levels.} For (a)--(b), let $g_c$ be feasible at a threshold $T(g_c)\le\xi_*\tilde c+A\tilde c^{1/3}+o(\tilde c^{1/3})$ (in particular, approximate minimizers at this scale whenever
+\ref{ft:H3} holds). The dual-measure assertion (c) has independent hypotheses, and (d) concerns arbitrary fixed Hermite--Biehler levels.
+\begin{enumerate}[label=(\alph*),ref=C5(\alph*),leftmargin=2.5em]
+\item\label{ft:C5a} The profile and mass conclusions of \ref{ft:C5d}
+hold with $N=\Ai$, so the normalized limit is $f_*/(2L_*)$.
+\item\label{ft:C5b} Under \ref{ft:H4a}, the zero convergence in
+\ref{ft:C5d} holds with $t_n=a_n$: a simple real zero near $a_1$
+and two zeros counted with multiplicity near each $a_n$, $n\ge2$.
+\item\label{ft:C5c} \textbf{Dual measures.} Under \ref{ft:H4b} alone (Appendix~\ref{ft:dual}) at the Hermite--Biehler level $N=P\Ai+Q\Ai'$, the rescaled dual measures $\mu_c$ converge vaguely to the Hermite--Biehler quadrature measure $\sum_n w_n^{*-1}\delta_{t_n}$, so the limiting measure assigns its quadrature weight to each prescribed level; for $N=\Ai$ this is the Airy quadrature measure $\sum_n\Ai'(a_n)^{-2}\delta_{a_n}$.
+\item\label{ft:C5d} \textbf{Fixed prescribed levels.} Fix $N$ with terminal index $m$
+as in \eqref{eq:hb-extremal-intro}. For a sequence of feasible competitors $g=g_c$, if $g(T_{j,c})\ge0$ at
+$T_{j,c}=\xi_*\tilde c-(t_j/\beta)\tilde c^{1/3}+o(\tilde c^{1/3})$
+for $j<m$, the terminal threshold has
+$\liminf (T-\xi_*\tilde c)\tilde c^{-1/3}\ge -t_m/\beta$.
+Suppose the physical sites are
+$T_{j,c}=\xi_*\tilde c-(t_j/\beta)\tilde c^{1/3}+r_{j,c}$ with $|r_{j,c}|\le D_{\mathrm{off}}$ and $D_{\mathrm{off}}=o(\tilde c^{1/3})$.
+Then there are $C$ and $c_1$, independent of $g$ and of the offsets $r_{j,c}$ beyond the bound $D_{\mathrm{off}}$, with
+\begin{equation}\label{ft:param-remainder}
+ T\ge \xi_*\tilde c-\frac{t_m}{\beta}\tilde c^{1/3}
+ -C\Bigl(D_{\mathrm{off}}+\log\tilde c+\tilde c^{1/3}\bigl[\upsilon_c+\eta_{\mathrm{vac}}+\delta_{\mathrm{lobe}}\bigr]+\tilde c^{-1/3}\Bigr),\qquad c\ge c_1 .
+\end{equation}
+In particular, under \ref{ft:H2plus} and offsets $D_{\mathrm{off}}=O(\log\tilde c)$,
+$T\ge \xi_*\tilde c-(t_m/\beta)\tilde c^{1/3}-C_-\log\tilde c$.
+When the terminal coefficient $(T-\xi_*\tilde c)\tilde c^{-1/3}$
+tends to $-t_m/\beta$,
+$\tilde\Psi^h_{g_c}\to G_N/\|G_N\|_1$ locally uniformly on $\C$,
+the real chart densities $\tilde\Psi_{g_c}$ (extended by zero off the
+chart interval) converge to the same limit in $L^1$, and
+$\int\Psi_{g_c}\to0$.
+Under \ref{ft:H4a}, on every fixed disc whose boundary avoids the nodes,
+the zeros of $G_c:=-M[g_c]\,\tilde\Psi^h_{g_c}/W_c$, the analytic continuation of $u\mapsto g_c(\tilde c\,\xi_c(u))$ from the chart interval,
+converge to the nodes in that disc: one simple real zero near each
+of $t_1,\ldots,t_m$, and two counted with multiplicity near each
+later node (a double real zero or a nonreal conjugate pair).
+There are no other zeros on the disc for large $c$.
+For $m=2$ this includes the fixed Clark rule with
+$t_1=-\beta A_1>a_1$ and $t_2=z_2(\alpha)$.
+\end{enumerate}
+\end{enumerate}
+\end{result}
+
+\input{fold_tip_instances}
+
+\subsubsection*{Proof of the competitor conclusions (\ref{ft:C1}--\ref{ft:C5b}, \ref{ft:C5d})}
+
+The proof is by blow-up. \ref{ft:L1} gives uniform tails, and \ref{ft:L2} combines Montel's theorem with the qualitative mass transfer of \ref{lem:qual-compact}; the Airy extremal results then identify the limits. The quantitative bounds also use the finite-disc estimate of \ref{ft:riesz}. (The proof of \ref{ft:C5c} is given in Appendix~\ref{ft:dual}.)
+
+\begin{result}[uniform tails]{Lemma}\label{ft:L1}
+For $K>0$ and each $c\ge c_0$ let $m_{K,c}(R):=\sup\int_{u_c(x/\tilde c)>R}|\Psi_g|\,dx$ over $g$ feasible at some $T\le\xi_*\tilde c+K\tilde c^{1/3}$, put $\bar\alpha:=\sup_{c\ge c_0}\upsilon_c$ (finite after enlarging $c_0$, since $\upsilon_c\to0$) and $\eta_K(R):=C_0\int_R^\infty e^{-(4/3)v^{3/2}+\bar\alpha\sqrt v}(1+v)^{N_0}v^{-q/2}\,dv$. Then for all $R>0$ and $c\ge c_0$
+\begin{equation}
+m_{K,c}(R)\le\eta_K(R)+2\Wwin_c^2C_0e^{-\kappa\tilde c}+\delta_{\mathrm{lobe}}(c),
+\end{equation}
+so $\limsup_{c\to\infty}m_{K,c}(R)\le\eta_K(R)\to 0$ as $R\to\infty$. (The supremum over $c\ge c_0$ at fixed $R$ need not tend to $0$: at fixed $c$ the far lobe counts as $u_c=+\infty$.) Below $m(R):=m_{K,c}(R)$ at the $c$ under consideration, with $K=1$ in \ref{ft:C1} and $K=A+1$ in \ref{ft:C3}.
+\begin{proof}
+$\{u_c(x/\tilde c)>R\}\subset\{R<u_c\le \Wwin_c^2\}\cup\{u_c>\Wwin_c^2\}$ (the first set is empty if $R\ge \Wwin_c^2$). On the first, $\int|\Psi_g|\,dx=\int|\tilde\Psi_g|\,du\le\eta_K(R)+2\Wwin_c^2C_0e^{-\kappa\tilde c}$ by the envelope ($\upsilon_c\le\bar\alpha$) and $\|r_g\|_\infty\le C_0e^{-\kappa\tilde c}$; the second is the far-lobe clause.
+\end{proof}
+\end{result}
+
+\begin{result}[blow-up compactness]{Lemma}\label{ft:L2}
+Let $g_j$ be feasible at $T_j$, $c_j\to\infty$, with $|T_j-\xi_*\tilde c_j|\le K\tilde c_j^{1/3}$ (\ref{ft:H2} with this $K$; then $u_{1j}:=u_{c_j}(T_j/\tilde c_j)$ is bounded). Along a subsequence $u_{1j}\to u_1$, $\tilde\Psi^h_{g_j}\to f$ locally uniformly on $\C$, with $f\in\mathcal G\setminus 0$, $f\ge 0$ on $(-\infty,u_1]$, $\int f\le 0$, $\int f_-\ge\tfrac12$ and $\int|f|\le 1$.
+\begin{proof}
+(i) \emph{Montel.} Off the cut the envelope bounds $\tilde\Psi^h_j$ on compacts. Across the cut, $\log|\tilde\Psi^h_j|$ is subharmonic and the logarithm of the envelope is bounded by $C+q\log_+(1/|\operatorname{Im}u|)$, which is integrable over discs; the sub-mean-value inequality on unit discs gives a uniform bound on compacts for any $q\ge 0$. A subsequence converges locally uniformly to a real entire $f$, with $u_{1j}\to u_1$.
+
+(ii) \emph{Class.} Letting $j\to\infty$ in the envelope ($\upsilon_c\to 0$) gives $\log|f(u)|\le\log C_0+\log e(u)+N_0\log(1+|u|)+q\log_+(1/\operatorname{Re}\sqrt u)$ off the cut. Fix any $u_0\in\C$ with $|u_0|\ge 1$, on or off the cut, and put $\rho:=(1+|u_0|)^{-1/2}$. The function $\operatorname{Re}u^{3/2}$ is continuous on $\C$ (it vanishes on both sides of the cut) and has gradient of modulus $\tfrac32|u|^{1/2}$ off the cut, so $|\log e(u)-\log e(u_0)|\le 2(2|u_0|)^{1/2}\rho\le 3$ on $D(u_0,\rho)$. Since $|\operatorname{Im}u|=2\operatorname{Re}\sqrt u\,|\operatorname{Im}\sqrt u|\le 2|u|^{1/2}\operatorname{Re}\sqrt u$, the average of $\log_+(1/\operatorname{Re}\sqrt u)$ over $D(u_0,\rho)$ is at most $\log(4|u_0|^{1/2})+\log(1/\rho)+C$. The sub-mean-value inequality for $\log|f|$ on $D(u_0,\rho)$ therefore gives $|f(u_0)|\le C(1+|u_0|)^{N_0+q}e(u_0)$ for all $|u_0|\ge 1$, and $f$ is bounded on $|u|\le 1$.
+
+(iii) \emph{Signs and mass.} Extend the decreasing physical-to-window
+chart linearly outside the interval mapped to $[-\Wwin_{c_j}^2,\Wwin_{c_j}^2]$,
+and push forward the physical signed density by this extended chart,
+extending the resulting density $F_j$ by zero off its image.
+On the chart $F_j=\tilde\Psi_{g_j}$, and the pushforward preserves signs,
+signed mass and total variation. Then $\|F_j\|_1=1$, $\int_{\R}F_j=\int\Psi_{g_j}\le\eta_{\mathrm{vac}}(c_j)\to 0$, $F_j\ge 0$ a.e.\ on $(-\infty,u_{1j}]$, $F_j\to f$ uniformly on compact subsets of $\R$ (since $\|r_{g_j}\|_\infty\to 0$), and $\limsup_j\int_R^\infty|F_j|\le\eta_K(R)\to 0$ as $R\to\infty$ by \ref{ft:L1}. Applying \ref{lem:qual-compact} gives $\|f\|_1\le 1$ (so $f\in\mathcal G$), $f\ge 0$ on $(-\infty,u_1]$, $\int f\le 0$, and $\int_{u_1}^\infty f_-\ge\tfrac12$ (hence $f\not\equiv 0$).
+\end{proof}
+\end{result}
+
+\emph{Proof of \ref{ft:C1}.} Choose $R_0$ with $\eta_1(R_0)<\tfrac18$; by \ref{ft:L1}, $m(R_0)<\tfrac14$ for all large $c$. Only thresholds below the point with chart coordinate $R_0$ need to be excluded; a threshold to the right of the chart, or with $u_c(T/\tilde c)<R_0$, satisfies the conclusion trivially, because $u_c$ is decreasing in $\xi$ and $u_c(\xi)=\beta(\xi_*\tilde c-\tilde c\xi)\tilde c^{-1/3}(1+o(1))$ on the scale of the chart. So let $g$ be feasible at a threshold $T$ with $T/\tilde c<\xi_c(R_0)$, that is, either $T/\tilde c$ lies in the chart with $u_1:=u_c(T/\tilde c)>R_0$ or $T/\tilde c<\xi_*-r_0$ (to the left of the chart; this is the only way $T$ can lie outside the chart under this hypothesis, and then $u_1:=+\infty$, in agreement with the convention of \ref{ft:H2}). Then $g$ is feasible at $\xi_*\tilde c$ by \ref{ft:M}, so the envelope and \ref{ft:L1} apply to $g$, and $\Psi_g\ge0$ on $[T,\infty)$, so the negative part of $\Psi_g$ lies in $\{x<T\}\subset\{u_c(x/\tilde c)>R_0\}$ (points of $\{x<T\}$ in the chart have $u_c>u_1\ge R_0$, and points to the left of the chart count as $u_c=+\infty$; no point of $\{x<T\}$ lies to the right of the chart). Hence $\int_{u_c>R_0}|\Psi_g|\ge\int(\Psi_g)_-\ge(1-\eta_{\mathrm{vac}})/2$, while $\int_{u_c>R_0}|\Psi_g|\le m(R_0)<\tfrac14$ for large $c$, a contradiction. So $T/\tilde c\ge\xi_c(R_0)$, i.e.\ $T\ge\xi_*\tilde c-(R_0/\beta+o(1))\tilde c^{1/3}$. $\qed$
+
+\emph{Qualitative part of \ref{ft:C5d}.}
+Consider a subsequence with finite limiting threshold coefficient,
+and apply \ref{ft:L2}. Its nonzero limit $f$ has $\int f\le0$,
+is nonnegative on $(-\infty,u_T]$ for the limiting terminal coordinate
+$u_T$, and is nonnegative at all $t_j$, $j<m$, by the prescribed signs.
+If $u_T\ge t_m$, \ref{lem:hb-uniqueness} gives $f=bG_N$, $b>0$.
+The simple terminal zero with negative slope excludes $u_T>t_m$.
+At equality $\int f=0$, so the equality case of \ref{lem:qual-compact}
+in the proof of \ref{ft:L2} gives $\|f\|_1=1$ and strong $L^1$
+convergence of the extended real profiles.
+Thus $b=\|G_N\|_1^{-1}$. The discarded mass outside the chart tends to
+zero, since its image under the extended chart lies outside
+$[-\Wwin_c^2,\Wwin_c^2]$ and $\Wwin_c^2\to\infty$. Uniqueness gives convergence
+of the whole family of holomorphic and real profiles at the terminal
+coefficient, and $\int\Psi_g\to0$.
+This proves the qualitative part of \ref{ft:C5d}.
+
+Taking $N=\Ai$ in the preceding argument gives \ref{ft:C5a}
+and the lower bound in \ref{ft:C2} (use approximate minimizers).
+Hypothesis~\ref{ft:H3} supplies \ref{ft:C4} and hence the matching
+upper bound in \ref{ft:C2}.
+
+\begin{result}[Finite-disc bound at fixed Hermite--Biehler levels]{Lemma}
+\label{ft:riesz}\label{lem:finite-airy-bound}
+Fix the rule of \ref{gt:1.0pp} with terminal node $t_m$ as in
+\eqref{eq:hb-extremal-intro}, and write $\omega_n=1/w_n^*$ for its weights.
+Let $p$ be holomorphic on $|u|\le \Wwin^2$, real on the diameter, and satisfy
+\begin{equation}\label{ft:riesz-env}
+ |p(u)|\le C e(u)e^{\upsilon\operatorname{Re}\sqrt u}
+ (1+|u|)^B(\operatorname{Re}\sqrt u)^{-q},
+ \qquad u\notin(-\infty,0],\quad 0\le\upsilon\le1 ,
+\end{equation}
+with $B\in\mathbb R$, $q\ge0$. Suppose $0<x\le1/2$,
+$p\ge-r$ up to $t_m+x$ on the diameter, and, at each prescribed
+site $j<m$, $p(v_j)\ge-r$ with $|v_j-t_j|\le d\le1/2$ and
+$|p'|\le M$ on $[t_j-1,t_j+1]$. Choose $\theta\in(0,1/2]$ so that
+\begin{equation}
+ 2M\theta\sum_{j<m}\omega_j\le s\omega_m/4
+\end{equation}
+for a fixed $s>0$, and suppose $p(t_m+\theta x)\ge sx-r$.
+For a good radius $R\in[\Wwin^2/2,\Wwin^2/2+2]$, assume
+$\int_{-R+\theta x}^{R+\theta x}p\le\eta$, with $r,\eta\ge0$.
+Then for large $\Wwin$,
+\begin{equation}\label{ft:riesz-gap}
+ x\le C'\left(d+\upsilon+\frac{\log \Wwin}{\Wwin}+\eta+\Wwin^2r\right).
+\end{equation}
+The constants depend on the fixed node data and the stated envelope
+and slope constants. For $m=1$ take $d=0$ and $\theta=1/2$.
+\end{result}
+\begin{proof}
+Set $\ell=\theta x$, $k=\lceil\log \Wwin\rceil$ and
+$H(u)=(1+u/R)^{k+1}p(u+\ell)$. We may assume
+$x>C_\theta(\upsilon+\log \Wwin/\Wwin)$, with $C_\theta$ chosen below.
+For $j\le m$ the taper at $t_j$ lies in $[1/2,2]$ for large $\Wwin$.
+The terminal term is at least $s\omega_m x/2-2\omega_m r$.
+The mean-value theorem bounds the loss at the earlier sites by
+$2\sum_{j<m}\omega_j(r+M(\ell+d))$. For $n>m$ the taper lies in
+$[0,1]$ and the band sign applies at $t_n+\ell$.
+The spacing and weight bounds of \ref{gt:1.0p} give
+$\sum_{|t_n|<R}\omega_n=O(R)$. Thus the node sum is bounded below by
+$s\omega_m x/4-O(d+Rr)$.
+
+On the line put $W(v)=(1+(v-\ell)/R)^{k+1}$.
+It is increasing on the interval of integration and
+$W(t_m+x)\le1$ since $t_m\le a_1<-1/2$ and $x\le1/2$.
+Splitting at $t_m+x$ gives
+\begin{equation}
+ I_R(H)\le\eta+O(Rr)+
+ \int_{t_m+x}^{R+\ell}\bigl(W(v)-W(t_m+x)\bigr)|p(v)|\,dv .
+\end{equation}
+The last term is $O(k/R)$. Indeed the envelope bounds $p$ on
+$[t_m,1]$ by subharmonic averaging across the slit, and gives an
+integrable majorant with finite exponential moments for $v\ge1$.
+Use $W'(v)\lesssim (k+1)R^{-1}e^{v_+}$ there.
+
+On the arc let $\psi=\pi-|\arg u|$ and $t=\cos(\arg u/2)$.
+Then $\psi/\pi\le t\le\psi/2$ and $|1+u/R|=2t\le\psi$.
+The shift bound of \ref{ap:E3} gives
+$e(u+\ell)\le e(u)e^{-2\ell\sqrt R\,t}$.
+Also $\operatorname{Re}\sqrt{u+\ell}\ge\sqrt R\,t$ and
+$|\sqrt{u+\ell}-\sqrt u|=O(\ell/\sqrt R)$.
+Choose $C_\theta$ such that $\ell\ge2\upsilon$ and
+$\gamma=3\ell\sqrt R/(2\pi)\ge C_*\log \Wwin$, where $C_*$ is sufficiently
+large in terms of $B,q$. The arc error is bounded by
+\begin{equation}
+ O\left(R^{B+1-q/2}\int_0^\pi
+        \psi^{k+1-q}e^{-\gamma\psi}\,d\psi\right)
+ =O\left(R^{B+1-q/2}\frac{\Gamma(k+2-q)}{\gamma^{k+2-q}}\right)
+ =O(\Wwin^{-8}),
+\end{equation}
+by Stirling's bound. Comparing the node sum to the line integral
+through \ref{gt:1.0pp}(2) proves
+$x=O(d+\eta+Rr+k/R+\Wwin^{-8})$ in this case.
+The complementary range of $x$ gives \eqref{ft:riesz-gap}.
+\end{proof}
+
+\emph{Proof of \ref{ft:C3}.} Apply the finite-disc argument for \ref{ft:C5d} below with $m=1$.
+
+\emph{Zero rigidity in \ref{ft:C5b} and \ref{ft:C5d}.}
+Under \ref{ft:H4a}, the holomorphic profile $\tilde\Psi^h_{g_c}$ agrees with the real profile on the chart interval, and is the analytic continuation of $g_c(\tilde c\,\xi_c(u))$ times a zero-free analytic weight (with the fixed orientation sign of $W_c$, and normalization by $M[g_c]$). Therefore the two have the same zeros in a fixed disc for large $c$. At the fixed-level optimal coefficient the holomorphic profile converges locally uniformly to $G_N/\|G_N\|_1$. Rouch\'e's theorem on small disjoint circles around its nodes, and on the boundary of the fixed disc, gives precisely one zero near each of $t_1,\ldots,t_m$ and two near each later node, with no others. The single zeros are real by conjugation symmetry. Near $t_n$ with $n>m$ the real chart lies strictly inside the nonnegative terminal band for large $c$; a real zero there has even order, so the pair is either double real or nonreal conjugate. Taking $N=\Ai$ gives \ref{ft:C5b}.
+
+\emph{Remainder in \ref{ft:C5d}.}
+For the lower bound it suffices to consider competitors with
+$u_c(T/\tilde c)=t_m+x$, $x>0$ (called violators below).
+These have thresholds below the terminal node in the physical
+coordinate, because the chart reverses orientation.
+By the coefficient bound and compactness, $x\to0$ uniformly over
+violators (this needs only $\upsilon_c,\eta_{\mathrm{vac}},\delta_{\mathrm{lobe}}\to0$ and $D_{\mathrm{off}}=o(\tilde c^{1/3})$). Their holomorphic profiles converge locally in $C^1$ to
+$G_N/\|G_N\|_1$. In particular their derivative is at most $-2s<0$
+from $t_m$ to $t_m+x$, for some fixed $s>0$, and their derivatives
+at the earlier nodes are uniformly bounded on fixed neighborhoods; the same compactness argument, by contradiction along a sequence of violators, makes $s$ and the other constants of \ref{ft:riesz} uniform over all $g$ and all offsets with $|r_{j,c}|\le D_{\mathrm{off}}$.
+The sign at $t_m+x$ gives
+$\tilde\Psi^h(t_m+\theta x)\ge sx-r_\infty$ for $\theta\le1/2$, with $r_\infty=C_0e^{-\kappa\tilde c}$.
+Since $u_c(\xi)=\tilde c^{2/3}\beta(\xi_*-\xi)(1+O(\xi-\xi_*))$, the site $T_{j,c}$ has chart coordinate $t_j-\beta\tilde c^{-1/3}r_{j,c}+O(\tilde c^{-2/3})$, so the earlier sites satisfy the hypotheses of \ref{ft:riesz}
+with $d=O(\tilde c^{-1/3}D_{\mathrm{off}}+\tilde c^{-2/3})$, which is at most $\tfrac12$ for large $c$.
+For the shifted interval one can take
+$\eta=\eta_{\mathrm{vac}}+m_{K,c}(R)+2Rr_\infty$ with $K$ fixed
+depending on $t_m$ and a good $R\asymp \Wwin_c^2\asymp\tilde c^{2/3}$. The omitted left tail has nonnegative mass
+and the omitted right tail starts above $R$.
+By \ref{ft:L1}, $\eta\le\eta_{\mathrm{vac}}+\delta_{\mathrm{lobe}}+O(e^{-\kappa'\tilde c})$ for some $\kappa'>0$ ($\eta_K(R)$ is bounded by $e^{-\kappa'\tilde c}$ because $R^{3/2}\asymp\tilde c$), and $\Wwin_c^2r_\infty$ is also exponentially small.
+Thus \ref{ft:riesz} gives
+\begin{equation}
+ x\le C\bigl(\tilde c^{-1/3}D_{\mathrm{off}}+\tilde c^{-2/3}+\upsilon_c+\tilde c^{-1/3}\log\tilde c+\eta_{\mathrm{vac}}+\delta_{\mathrm{lobe}}\bigr).
+\end{equation}
+Inverting the chart, $T=\xi_*\tilde c-\beta^{-1}(t_m+x)\tilde c^{1/3}+O(\tilde c^{-1/3})$, where the error comes from the factor $1+O(\xi-\xi_*)$ in $u_\infty$ and $x$ is bounded. This proves \eqref{ft:param-remainder}.
+Under \ref{ft:H2plus} and $D_{\mathrm{off}}=O(\log\tilde c)$ every term on the right is $O(\log\tilde c)$ after multiplication by $\tilde c^{1/3}$, which gives the logarithmic form
+of \ref{ft:C5d}, including \ref{ft:C3} when $m=1$. $\qed$
+

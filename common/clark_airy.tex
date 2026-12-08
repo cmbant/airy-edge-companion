@@ -1,0 +1,295 @@
+\emergencystretch=4em
+\ifdefined\cftPaperLayout\subsection{Clark and polynomial Hermite--Biehler quadrature}\else\section{Clark--Airy summation, the Airy Paley--Wiener--Schwartz theorem}\fi
+
+\providecommand{\vep}{\varepsilon}
+\providecommand{\Rp}{\mathrm{Re}\,}
+\providecommand{\Ipp}{\mathrm{Im}\,}
+\providecommand{\Rm}{\mathrm{Re}}
+\providecommand{\gG}{\mathcal{G}}
+\providecommand{\tf}{\tfrac}
+\providecommand{\tpa}{\tilde\psi_\alpha}
+\providecommand{\pa}{\psi_\alpha}
+\providecommand{\HHb}{\overline{\mathbb{H}}}
+\providecommand{\HH}{\mathbb{H}}
+\providecommand{\PW}{\mathrm{PW}}
+\providecommand{\al}{\alpha}
+\providecommand{\oo}{\infty}
+
+The quadrature formula of \ref{ap:thmQ} sums over the zeros of $\Ai$. Replacing $\Ai$ by a real combination $N=P\cdot\Ai+Q\cdot\Ai'$ gives further positive quadrature formulas on the same class $\gG$. For constant $(P,Q)=(\cos\al,-\sin\al)$ the nodes are the zeros of $\cos\al\,\Ai-\sin\al\,\Ai'$, a Robin boundary condition at the edge (Clark--Airy summation, \ref{gt:1.1}); for polynomial $P,Q$ satisfying a Hermite--Biehler condition the weights stay positive (\ref{gt:1.0pp}). These formulas give the sign-uncertainty theorem with two prescribed levels (\ref{gt:1.2}) and its equality case for any number of levels (\ref{lem:hb-uniqueness}); they are proved in \S\ref{ca:s:clark} and \S\ref{ca:s:eq}, after the good-circle lower bounds on which every contour argument rests (\ref{gt:1.0} and \ref{gt:1.0p}). The last part, \S\ref{ca:s:pws}, characterizes the same Airy class $\gG$ by a twisted Fourier transform (Airy Paley--Wiener--Schwartz theorem).
+
+\cftAirySubheading[ca:s:clark]{Clark--Airy summation on $\gG$ and the two-node theorem}
+
+For $\al\in(-\pi/2,\pi/2]$ let $\pa:=\cos\al\,\Ai-\sin\al\,\Ai'$ and $\tpa:=\cos\al\,\Bi-\sin\al\,\Bi'$, and let $z_1(\al)>z_2(\al)>\dots$ be the zeros of $\pa$; write $K(u,u)=\Ai'(u)^2-u\,\Ai(u)^2$ as in \ref{lam:Q2a}. The zeros are real and simple; for $\al=0$ they are the Airy zeros, $z_n(0)=a_n$, and for $\al\ne0$ there is one in each $(a_n,a_{n-1})$ for $n\ge 2$ ($a_0:=+\oo$) and $z_1\in(a_1,\oo)$,
+because $m:=\Ai'/\Ai$ satisfies $m'=-K(u,u)/\Ai^2<0$ . As $\al$ runs from $0^+$ through $\pi/2$ ($\equiv -\pi/2$) to $0^-$, $z_1(\al)$ increases from $a_1$ through $a'_1=-1.0188$ ($\al=\pi/2$) to $+\oo$, so $\al\mapsto z_1(\al)$ is a bijection of $(0,\pi/2]\cup(-\pi/2,0)$ onto $(a_1,\oo)$, and
+$z_n(\al)\to a_n$ as $\al\to 0^+$, $z_n(\al)\to a_{n-1}$ as $\al\to 0^-$ ($n\ge 2$). For fixed $\sin\al\ne0$, the Airy asymptotics give, with $\vartheta=\frac23v^{3/2}+\frac\pi4$,
+\[
+\pa(-v)=\pi^{-1/2}v^{1/4}\bigl[\sin\al\cos\vartheta
++v^{-1/2}\cos\al\sin\vartheta+O(v^{-3/2})\bigr]:
+\] the nodes lie asymptotically half-way between consecutive Airy zeros .
+
+\begin{result}[good circles for $\psi_\alpha$]{Lemma}\label{gt:1.0}
+Let $\mathcal K\subset(-\pi/2,\pi/2]\setminus\{0\}$ be compact. There are $c_{\mathcal K}$, $C_{\mathcal K}$, $R_{\mathcal K}$ such that every interval $[R,R+1]$ with $R\ge R_{\mathcal K}$ contains a radius $r$ (the same $r$ for every $\al\in \mathcal K$) with $\pa\ne 0$ on $|u|=r$,
+$|\pa|\ge c_{\mathcal K}(1+|u|)^{1/4}e(u)^{1/2}$ there, and, with $R_{\al,\pm}:=(\tpa\mp i\pa)/\pa$, $|R_{\al,\pm}(u)|\le C_{\mathcal K}/e(u)$ on the closed upper/lower half of that circle. For $\mathcal K=\{\al\}$ this is the analogue of \ref{ap:E2} for $\psi_\alpha$. (For $\al=0$, and for every $N=P\cdot\Ai+Q\cdot\Ai'$, see \ref{gt:1.0p}.)
+\end{result}
+\begin{proof}
+This is the uniform case of \ref{gt:1.0p}(1)--(2) below,
+with $P=\cos\al$, $Q=-\sin\al$. The coefficients are bounded and
+$|\sin\al|$ is bounded away from zero on $\mathcal K$, so the
+dominant term is always the $\Ai'$ term with $\kappa=1/4$.
+The good radii in that proof depend only on this choice of dominant
+term, not on $\al$.
+
+\end{proof}
+
+\begin{result}[good circles, arc ratio and weights for $N=P\cdot\Ai+Q\cdot\Ai'$]{Lemma}\label{gt:1.0p}\label{lem:hb-good-circles}
+Let $P,Q$ be real polynomials, not both zero, $p:=\deg P$, $q:=\deg Q$ ($\deg 0:=-\oo$), $N:=P\cdot\Ai+Q\cdot\Ai'$, $M:=P\cdot\Bi+Q\cdot\Bi'$, $D:=P(P+Q')-Q(P'+uQ)$, and $\kappa:=p-1/4$ if $p>q$, $\kappa:=q+1/4$ if $p\le q$. There are $c,C,R_0>0$ such that:
+\begin{enumerate}
+\item[(1)] every interval $[R,R+1]$ with $R\ge R_0$ contains a radius $r$ (a \emph{good radius of $N$}) with $N\ne 0$ on $|u|=r$ and $|N(u)|\ge c\,r^\kappa e(u)^{1/2}$ there; the proof shows that every $r\ge R_0$ with $\operatorname{dist}(\tfrac23r^{3/2}-\tfrac\pi4,\mathcal L_T)\le\tfrac\pi4$ has this property, where $(T,\mathcal L_T)=(\cos,\pi\mathbb Z)$ if $p>q$ and $(\sin,\tfrac\pi2+\pi\mathbb Z)$ if $p\le q$;
+\item[(2)] on a good circle, $|M/N\mp i|\le C/e(u)$ on the closed upper/lower half of the circle;
+\item[(3)] outside a bounded set the zeros of $N$ are real and simple, consecutive zeros $t\to-\oo$ are separated by $\asymp|t|^{-1/2}$, and $D(t)/N'(t)^2\asymp|t|^{-1/2}$ at each of them.
+\end{enumerate}
+The constants and good radii in (1)--(2) can be chosen uniformly
+over families with bounded coefficients, fixed dominant term and
+degree, and its leading coefficient bounded away from zero.
+The case $P=1$, $Q=0$ ($\kappa=-1/4$) gives \ref{ap:E2}; constant $(P,Q)=(\cos\al,-\sin\al)$, $\sin\al\ne 0$, is \ref{gt:1.0}.
+\end{result}
+\begin{proof}
+Write $r=|u|$, $\vartheta=\arg u$, $\zeta=(2/3)u^{3/2}$
+(principal branch), $e(u)=e^{-2\Rp\zeta}$, and $\xi=(2/3)z^{3/2}$
+for $u=-z$ in the negative-axis sector.
+Let $P_0,Q_0$ denote the leading coefficients of the nonzero polynomials.
+For large $r$ the dominant polynomial is bounded below on $|u|=r$
+by half the modulus of its leading coefficient times its degree power
+of $r$. The polynomial prefactors of the two Airy terms have orders
+$r^{p-1/4}$ and $r^{q+1/4}$; the subdominant one is at least
+$r^{1/2}$ smaller. These estimates are uniform under the stated
+coefficient bounds, even if the subdominant polynomial vanishes.
+
+(1) \emph{Sector $|\vartheta|\le 5\pi/6$.} By DLMF 9.7.5--9.7.6~\cite{DLMF},
+\begin{equation}N=\frac{e^{-\zeta}}{2\sqrt{\pi}}[P\,u^{-1/4}(1+O(r^{-3/2}))-Q\,u^{1/4}(1+O(r^{-3/2}))].\end{equation}
+The dominant term has modulus $\ge \tf12|P_0|r^{p-1/4}$ ($p>q$) or $\ge \tf12|Q_0|r^{q+1/4}$ ($p\le q$), the other is $O(r^{\kappa-1/2})$, so $|N|\ge c\,r^\kappa e^{-\Rp\zeta}=c\,r^\kappa e(u)^{1/2}$.
+
+\emph{Sector $\pi/2\le|\vartheta|\le\pi$.} By DLMF 9.7.9--9.7.10, $\Ai(-z)=\pi^{-1/2}z^{-1/4}[\cos(\xi-\pi/4)+O(r^{-3/2}e^{|\Ipp\xi|})]$ and $\Ai'(-z)=\pi^{-1/2}z^{1/4}[\sin(\xi-\pi/4)+O(r^{-3/2}e^{|\Ipp\xi|})]$. With $|\cos w|$, $|\sin w|\le e^{|\Ipp w|}$ this gives
+\begin{equation}
+N(-z)=\begin{cases}\pi^{-1/2}P(-z)\,z^{-1/4}[\cos(\xi-\pi/4)+E] & \text{if } p>q,\\ \pi^{-1/2}Q(-z)\,z^{1/4}[\sin(\xi-\pi/4)+E] & \text{if } p\le q,\end{cases}
+\qquad |E|\le C r^{-1/2}e^{|\Ipp\xi|}.
+\end{equation}
+Let $T=\cos$ if $p>q$ and $T=\sin$ otherwise. Call $r$ good if
+$\operatorname{dist}((2/3)r^{3/2}-\pi/4,\mathcal L_T)\le\pi/4$,
+where $\mathcal L_{\cos}=\pi\mathbb Z$ and
+$\mathcal L_{\sin}=\pi/2+\pi\mathbb Z$. Every interval $[R,R+1]$
+with $R\ge40$ contains such radii, since the phase derivative is
+$\sqrt r\ge2\pi$ there. Put $\xi-\pi/4=x+iy$.
+If $|y|\ge1$, $|T(x+iy)|\ge\sinh|y|\ge0.4e^{|y|}$.
+Otherwise $t:=\arg\xi=\frac32\arg z\in[-3\pi/4,3\pi/4]$ satisfies
+$|\sin t|<\frac32r^{-3/2}<1/\sqrt2$ (as $r\ge40$), hence $|t|<\pi/4$ and $|t|<\frac{3\pi}{4}r^{-3/2}$.
+Thus $\Rp\xi=(2/3)r^{3/2}-O(r^{-3/2})$ and, at good radii,
+$|T(x)|\ge1/\sqrt2-O(r^{-3/2})\ge0.6$ for large $r$.
+In both cases $|T(\xi-\pi/4)|\ge0.2e^{|\Ipp\xi|}$.
+Subtracting the error $E$ leaves at least $(0.2-Cr^{-1/2})e^{|\Ipp\xi|}$.
+Since $|\Ipp\xi|=-\Rp\zeta$ in this sector, $|N|\ge c\,r^\kappa e(u)^{1/2}$ on good circles there too, and the two sectors cover the circle, so $N\ne 0$. This proves (1).
+
+(2) \emph{Arc ratio.} Differentiating DLMF 9.2.11, $\Ai(\bar\omega u)=\tf12e^{-i\pi/3}(\Ai(u)+i\Bi(u))$ and $\bar\omega\,\Ai'(\bar\omega u)=\tf12e^{-i\pi/3}(\Ai'(u)+i\Bi'(u))$ ($\omega=e^{2\pi i/3}$). So $M-iN=-i(N+iM)=-2ie^{i\pi/3}\mathsf U_+$ with $\mathsf U_+(u):=P(u)\Ai(\bar\omega u)+\bar\omega Q(u)\Ai'(\bar\omega u)$. For $0\le\vartheta\le\pi$, $|\mathrm{ph}(\bar\omega u)|\le 2\pi/3$ and $\zeta(\bar\omega u)=-\zeta(u)$, so DLMF 9.7.5--9.7.6 give $|\mathsf U_+|\le C(r^{p-1/4}+r^{q+1/4})e^{\Rp\zeta}\le C\,r^\kappa e^{\Rp\zeta}$. Hence $|M/N-i|=2|\mathsf U_+|/|N|\le Ce^{2\Rp\zeta}=C/e(u)$. On the lower half use complex conjugation ($P$, $Q$ real).
+
+(3) \emph{Zeros and weights.} By the first sector, $N$ has no zero with $|\vartheta|\le 5\pi/6$ and $r\ge R_0$. In the sector $\pi/2\le|\vartheta|\le\pi$, put $w:=\xi-\pi/4$ and let $w_k$ be the zeros of the dominant factor ($\cos w$ if $p>q$, $\sin w$ if $p\le q$). On $|w-w_k|=1/2$ and outside $\bigcup_k\{|w-w_k|<1/2\}$ that factor has modulus $\ge c_0e^{|\Ipp w|}$, while $|E|\le Cr^{-1/2}e^{|\Ipp\xi|}$. So by Rouch\'e, for $r\ge R_0$ every zero of $N$ lies in one of these discs and each disc holds exactly one. In the $z$-variable the discs have diameter $\asymp|z|^{-1/2}$. Hence, apart from finitely many, the zeros $t$ of $N$ lie one in each disc; the discs are centred on the negative axis, so by conjugation symmetry ($P$, $Q$ real) these zeros are real. In the variable $v=\sqrt{|t|}$ adjacent zeros are at least $(\pi-1)/(2v^2)$ apart, more than the $1/(2v^2)$ needed for disjoint Carleson discs, so consecutive zeros are separated by $\asymp|t|^{-1/2}$.
+For real zeros $t\to-\oo$ and $D:=P(P+Q')-Q(P'+uQ)$, the weight $D(t)/N'(t)^2$ is $\asymp|t|^{-1/2}$. Write $N'=P'\Ai+(P+Q')\Ai'+uQ\cdot\Ai$ and use DLMF 9.7.9--9.7.10 at real $z=-t$:
+\begin{itemize}
+\item If $p>q$, the dominant term of $N'$ is $P\cdot\Ai'\approx\pi^{-1/2}P|t|^{1/4}\sin(w)$; at a zero $\cos w=O(|t|^{-1/2})$, so $|N'(t)|\asymp|t|^{p+1/4}$, while $D\asymp|t|^{2p}$.
+\item If $p\le q$, the dominant term is $uQ\cdot\Ai\approx\pi^{-1/2}uQ|t|^{-1/4}\cos(w)$; at a zero $\sin w=O(|t|^{-1/2})$, so $|N'(t)|\asymp|t|^{q+3/4}$, while $D\approx -uQ^2\asymp|t|^{2q+1}$.
+\end{itemize}
+Either way $D/N'^2\asymp|t|^{-1/2}$. (With the spacing in (3), this is all that the disc argument for absolute convergence of $\sum D(t)f(t)/N'(t)^2$, $f\in\gG$, needs; it is carried out in the proof of \ref{gt:1.0pp}(3).)
+\end{proof}
+
+\begin{result}[finite-Blaschke Airy quadrature]{Lemma}\label{gt:1.0pp}\label{lem:hb-quadrature}\label{u1cl:blaschke}
+Let $P,Q$ be real polynomials, not both zero, such that $Q+iP$ is a Hermite--Biehler polynomial (either a nonzero constant or all its roots lie in the open lower half-plane $\C_-$). Put $N:=P\Ai+Q\Ai'$, $M:=P\Bi+Q\Bi'$, and $D:=P(P+Q')-Q(P'+uQ)$. Then:
+\begin{enumerate}
+\item every zero of $N$ is real and simple, with $D(t)>0$ and $w_n^*:=N'(t_n)^2/D(t_n)>0$ at the ordered zeros $t_1>t_2>\cdots$ of $N$;
+\item for every function $H$ holomorphic on a neighbourhood of the closed disc $|u|\le R$ (for example entire) and every radius $R$ with no zero of $N$ on $|u|=R$, with $P_{N,R}(H):=\sum_{|t_n|<R}H(t_n)/w_n^*$ and $I_R(H):=\int_{-R}^R H$,
+\begin{equation}
+\bigl|P_{N,R}(H)-I_R(H)\bigr|\ \le\ C_N\oint_{|u|=R}\frac{|H(u)|}{|e(u)|}\,|du|
+\end{equation}
+whenever $R$ is a good radius of $N$ (\ref{gt:1.0p});
+\item for every $f\in\gG$, $\int_\R f=\sum_{n=1}^\infty f(t_n)/w_n^*=\sum_{N(t)=0}\frac{D(t)}{N'(t)^2}f(t)$, absolutely convergent.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) Set $E(z):=\Ai(z)+i\Ai'(z)$ and $H_0(z):=Q(z)+iP(z)$. For $z=x+iy$ with $y>0$, integrating $\partial_x(\overline{\Ai}\Ai'-\Ai\overline{\Ai'})=2iy|\Ai|^2$ from $x$ to $+\infty$ yields $|E(z)|^2-|E(\bar z)|^2=4y\int_x^\infty|\Ai(t+iy)|^2\,dt>0$, while every root $w_j\in\C_-$ of $H_0$ obeys $|\bar z-w_j|<|z-w_j|$, so $|H_0(\bar z)|\le|H_0(z)|$. Putting $G:=H_0E$ gives $N(z)=(G(z)-G^\#(z))/(2i)$ with $|G^\#(z)|<|G(z)|$ on $\C_+$ (equivalently $G^\#/G=\Theta B$ with $\Theta=E^\#/E$ inner and $B=H_0^\#/H_0$ a finite Blaschke product), so $N$ has no non-real zeros. At a real zero $t$ of $N$, since $Q+iP$ has no real root we have $P(t)^2+Q(t)^2>0$, and since $\Ai,\Ai'$ have no common zero, $(\Ai(t),\Ai'(t))=s(-Q(t),P(t))$ for some $s\ne 0$. Using $\Ai''=u\Ai$, direct substitution gives $N'(t)=sD(t)$ and
+\begin{equation}
+s^2D(t)=K(t,t)+s^2\bigl(P(t)Q'(t)-Q(t)P'(t)\bigr)>0,
+\end{equation}
+because $K(t,t)=\Ai'(t)^2-t\Ai(t)^2>0$ and $(PQ'-QP')/(P^2+Q^2)=-\partial_u\arg(Q+iP)=\sum_j(-\operatorname{Im}w_j)/|t-w_j|^2\ge 0$. Hence $D(t)>0$ and $N'(t)\ne 0$, so every zero is simple; by \ref{gt:1.0p}(3) the zeros are bounded above and discrete, hence orderable as $t_1>t_2>\cdots$.
+(The same positivity in Pr\"ufer-phase form: along $\R$ write $\Ai+i\Ai'=i\rho e^{-i\vartheta}$ with $\vartheta'>0$ and $Q+iP=r_0e^{i\varpi}$, so $\varpi'=(QP'-PQ')/(P^2+Q^2)\le 0$ and $\Lambda:=\vartheta-\varpi$ is strictly increasing; at a zero of $N$, where $\cos\Lambda(t)=0$, $\Lambda'(t)=D(t)/(P(t)^2+Q(t)^2)>0$.)
+
+(2)--(3) From $\Ai\Bi'-\Ai'\Bi=1/\pi$ we have $NM'-N'M=D/\pi$, so at each zero $t_n$ of $N$ the residue of $-\pi HM/N$ is $H(t_n)D(t_n)/N'(t_n)^2=H(t_n)/w_n^*$. Writing $-\pi HM/N=-\pi H(M/N\mp i)\mp\pi i H$ on the upper/lower halves of $|u|=R$ and applying Cauchy's residue theorem with the good-circle bound $|M/N\mp i|\le C_N/e(u)$ of \ref{gt:1.0p}(2) gives (2). The spacing and weight bounds of \ref{gt:1.0p}(3) are exactly
+the hypotheses of the general sampling inequality
+in \ref{ap:thmQ}(3).
+For (3) take $H=f\in\gG$; thus $\sum_n|f(t_n)|/w_n^*\le C_N\|f\|_b$,
+including the finitely many exceptional samples. Letting $R\to\infty$
+through good radii and using \ref{ap:thmQ}(1) for the
+contour term gives (3).
+\end{proof}
+
+The global summation also has a Hilbert-space interpretation.
+For $R=Q+iP$ and $E=\sqrt\pi(\Ai+i\Ai')$, multiplication by $R$
+embeds $H(E)$ isometrically in $H(RE)$: the two Hardy quotients
+are $q/E$ and $(R^\#/R)q^\#/E$. The imaginary part of $RE$ is
+$\sqrt\pi N$, and its Clark system is complete since
+$|N/RE|^2$ is comparable at $+\infty$ to $1$ if $\deg Q\ge\deg P$
+and to $1/u$ otherwise, hence $N\notin H(RE)$.
+At a node write $(\Ai,\Ai')=s(-Q,P)$ as above; the de Branges
+kernel of $H(RE)$ has diagonal $K_R(t,t)=s^2|R(t)|^2D(t)$.
+Restricted Clark sampling therefore has weight
+$|R(t)|^2/K_R(t,t)=D(t)/N'(t)^2$. By \ref{cor:airy-kernel-testing} the rule is therefore an exact
+positive quadrature on all of $\mathcal G$; the contour proof above is
+still needed for the finite-radius defect estimate.
+
+\cftAirySubheading[ca:s:eq]{Equality at the terminal node}
+
+This subsection generalizes the equality case of \ref{ap:thmB} from one node to the first $m$ nodes of an arbitrary Hermite--Biehler quadrature. Fix real polynomials $P,Q$ with $Q+iP$ either a nonzero constant or a
+polynomial with all zeros in the open lower half-plane. With
+$\deg 0=-\infty$, use
+\begin{equation}\label{eq:hb-profile}
+ N=P\Ai+Q\Ai',\qquad m=\max(2\deg P+1,2\deg Q+2),\qquad
+ G_N(u)=\frac{N(u)^2}{\prod_{j=1}^m(t_j-u)},
+\end{equation}
+where $t_1>t_2>\cdots$ are the zeros of $N$. For $(P,Q)=(1,0)$ ($m=1$) we
+write $G_{\Ai}(u)=\Ai(u)^2/(a_1-u)=f_*(u)$. All singularities in $G_N$
+are removable. The Airy asymptotics give $G_N\in\mathcal G$.
+The positive quadrature of \ref{gt:1.0pp} gives $\int G_N=0$, since
+$G_N$ vanishes at every quadrature site. It is nonnegative on
+$(-\infty,t_m]$, so \ref{ap:thmB} gives $t_m\le a_1$.
+
+\begin{result}[Finite exceptional nodes and Hermite--Biehler rigidity]{Lemma}
+\label{lem:hb-uniqueness}
+Let $P,Q,N,t_n$ be as in \ref{gt:1.0pp} and
+$m=\max(2\deg P+1,2\deg Q+2)$ (with $\deg0:=-\infty$).
+For a finite set $J$ of node indices put $r=|J|$.
+The functions $H\in\mathcal G$ with $\int H\ge0$, $H(t_n)\le0$ for all $n$,
+and $H'(t_n)=0$ for $n\notin J$ are exactly
+\[
+ H(u)=\frac{N(u)^2 R(u)}{\prod_{j\in J}(t_j-u)},
+ \qquad R\in\mathbb R[u],\quad \deg R\le r-m .
+\]
+Here a negative degree bound allows only $R=0$; the empty product is one.
+In particular, if $H\in\mathcal G$ satisfies $\int H\ge0$, $H(t_j)\le0$ for $j<m$ and
+$H(u)\le0$ for $u\le t_m$, then $H=-bG_N$ for some $b\ge0$.
+For a nonzero $H$ we have $b=\|H\|_1/\|G_N\|_1$ and $H'(t_j)\ne0$
+for $j\le m$. If $m=2$, then
+\begin{equation}\label{eq:hb-two-node-norm}
+ \|G_N\|_1=2\int_{t_2}^{t_1}(-G_N(u))\,du.
+\end{equation}
+\end{result}
+\begin{proof}
+Apply the finite-exception division of \ref{ap:finite-exception}.
+Its positive quadrature is \ref{gt:1.0pp}(3). The upper bound on
+$N$ follows from \ref{ap:E1} and the derivative bound in
+\ref{lam:Q2a}; the lower bound on good circles is \ref{gt:1.0p},
+since $m-2\kappa=3/2$ for both
+$(m,\kappa)=(2p+1,p-\tfrac14)$ and $(2q+2,q+\tfrac14)$,
+with $p=\deg P$, $q=\deg Q$.
+
+For the terminal-node hypotheses take $J=\{1,\ldots,m\}$:
+all node values are nonpositive and the nodes $t_n$ for $n>m$ are
+interior maxima after quadrature forces their values to vanish.
+Thus $H=RG_N$ for a constant $R=-b\le0$, its sign fixed by
+$G_N\ge0$ on $(-\infty,t_m]$. Taking norms gives the stated $b$.
+At each of the first $m$ nodes the denominator of $G_N$ cancels
+one of the two factors of the zero of $N^2$, giving the derivative assertion.
+For $m=2$ the negativity set of $G_N$, up to isolated zeros,
+is $(t_2,t_1)$. Equation \eqref{eq:hb-two-node-norm} then follows from
+$\int G_N=0$.
+
+The sign hypothesis on $(-\infty,t_m]$ is used only at the nodes: $H(t_n)\le0$ for $n\ge m$, $H\le0$ on a neighbourhood of each $t_n$ with $n>m$ (to get $H'(t_n)=0$), and the sign of the constant $R$, which one point where $H\le0$ and $G_N>0$ fixes. So the conclusion $H=-bG_N$ holds under these weaker hypotheses, and so does the equality conclusion $f=cg_\alpha$ of \ref{gt:1.2} (its inequality $u_2\le z_2$ does use the half-line).
+\end{proof}
+
+\begin{result}[Clark--Airy summation]{Theorem}\label{gt:1.1}\label{cor:clark-quadrature}
+For every $\al\in(-\pi/2,\pi/2]$ and every $f\in\gG$ the series $\sum_n f(z_n(\al))/K(z_n(\al),z_n(\al))$ converges absolutely and equals $\int_\R f$.
+\end{result}
+\begin{proof}
+Apply \ref{gt:1.0pp} with $P=\cos\alpha$ and $Q=-\sin\alpha$ (so $Q+iP$ is a nonzero constant).
+Here $D(u)=\cos^2\alpha-u\sin^2\alpha$. At a node write
+$(\Ai,\Ai')=\chi(\sin\alpha,\cos\alpha)$. Then
+$N'=\chi D$ and $K=\chi^2D$, so the weight $D/N'^2$ is $1/K$.
+On $\mathrm{PW}\cdot\mathrm{PW}$ this is also the sampling formula
+of de Branges \cite[Theorem~22]{deBranges1968}.
+\end{proof}
+
+\begin{remarkx}[operator interpretation of the nodes]{Remark}\label{gt:remOp}The nodes $z_n(\alpha)$ are minus the eigenvalues of $-\partial_x^2+x$ on $(0,\infty)$ with the Robin condition $\varphi'(0)/\varphi(0)=\cot\alpha$ (Dirichlet at $\alpha=0$, Neumann at $\alpha=\pi/2$): the eigenfunctions are $\Ai(x+z_n)$, and $\int_0^\infty\Ai(x+z)^2\,dx=\Ai'(z)^2-z\Ai(z)^2=K(z,z)$. The weights $1/K(z_n,z_n)$ of \ref{gt:1.1} are therefore the reciprocal squared norms of these eigenfunctions, and the one-parameter family of summation formulas is the family of Robin boundary conditions.\end{remarkx}
+
+\begin{result}[two-node sign uncertainty on $\gG$]{Theorem}\label{gt:1.2}\label{thm:clark-threshold}
+Let $u_1>a_1$, $\al=\al(u_1)\in(-\pi/2,\pi/2]\setminus\{0\}$ the angle with $z_1(\al)=u_1$, $z_2:=z_2(\al)\in(a_2,a_1)$. If $f\in\gG\setminus 0$, $\int f\le 0$, $f(u_1)\ge 0$ and $f\ge 0$ on $(-\oo,u_2]$ for some real $u_2$, then $u_2\le z_2$,
+and at $u_2=z_2$ the feasible functions are exactly $f=\mu\cdot g_\al$, $\mu>0$, with $g_\al:=\pa^2/((u-z_1)(u-z_2))\in\PW\cdot\PW$, $\int g_\al=0$; $g_\al\ge 0$ on $(-\oo,z_2]$, $<0$ on $(z_2,z_1)$, $>0$ on $(z_1,\oo)$.
+\end{result}
+\begin{proof}
+If $u_2\ge z_2$, apply \ref{lem:hb-uniqueness} to $H=-f$ with
+$N=\psi_\alpha$ and $m=2$. Thus $f=\mu g_\alpha$, $\mu>0$.
+The zero at $z_2$ is simple, so $u_2>z_2$ is impossible.
+The two kernel factors $\psi_\alpha(u)/(u-z_j)$ are proportional
+to $K(u,z_j)$, so $g_\alpha\in\mathrm{PW}\cdot\mathrm{PW}$.
+The denominator gives the stated signs and the quadrature gives
+$\int g_\alpha=0$.
+\end{proof}
+
+\begin{result}[Motion of the Clark nodes]{Corollary}\label{lem:clark-node-motion}
+Write $z_n=z_n(\alpha(u_1))$, $u_1=z_1>a_1$ and
+$r(u)=\Ai'(u)/\Ai(u)$. The nodes are real-analytic in $u_1$.
+For every $k>j\ge1$,
+\begin{equation}\label{eq:clark-node-motion}
+ \frac{dz_k}{dz_j}=
+ \frac{z_j-r(u_1)^2}{z_k-r(u_1)^2}\in(0,1).
+\end{equation}
+Thus each later node is a strictly increasing, $1$-Lipschitz
+function of any earlier node. For $k\ge2$,
+$z_k\to a_k$ as $u_1\downarrow a_1$, whereas
+$a_{k-1}-z_k\sim u_1^{-1/2}$ as $u_1\to\infty$.
+\end{result}
+\begin{proof}
+All the nodes satisfy $r(z_n)=r(u_1)$ in their respective
+pole intervals. The Airy equation and kernel identity give
+$r'(z)=z-r(z)^2=-K(z,z)/\Ai(z)^2<0$ on each real pole interval.
+Implicit differentiation gives the formula, and $z_j>z_k$
+makes the ratio strictly less than one.
+At $u_1\downarrow a_1$, $r(u_1)\to+\infty$, forcing $z_k\to a_k$;
+at infinity $r(u_1)\sim-\sqrt{u_1}$ and the simple pole
+$r(z_k)\sim1/(z_k-a_{k-1})$ give the second limit.
+\end{proof}
+
+\cftAirySubheading[ca:s:pws]{The Airy Paley--Wiener--Schwartz theorem}
+
+The class $\gG$ of integrable functions of Airy growth has a second description on the Fourier side. With $k=2^{2/3}$ and $\Phi_\tau(u)=\Ai(k(u+\tau))$ as in \S\ref{ap:s:inputs}, use the angular-frequency Fourier transform $\hat f(\xi):=\int f(u)e^{-i\xi u}\,du$ for real $\xi$ and set $\tilde F(\xi):=k\,e^{-i\xi^3/12}\hat f(\xi)$. Since $\widehat{\Ai}(\omega)=e^{i\omega^3/3}$ in tempered distributions, the Fourier transform of $\Phi_\tau$ is $k^{-1}e^{i\xi^3/12}e^{i\xi\tau}$ in the sense of tempered distributions: the twist $e^{-i\xi^3/12}$ turns the Airy translates into plane waves, and $\gG$ consists of the functions that are superpositions of translates with a one-sided tempered distribution.
+
+\begin{result}[Airy Paley--Wiener--Schwartz theorem]{Theorem}\label{gt:3.1}\label{thm:airy-paley-wiener}
+For real $f\in L^1(\R)$ the following are equivalent. (a) $f$ is (a.e.) an element of $\gG$. (b) $\tilde F$ (continuous and bounded on $\R$) is the boundary function of an $\tilde F\in H^\oo(\HH)$; then $\|\tilde F\|_\oo\le k\|f\|_1$. (c) the tempered distribution $\mu$ defined by $\widehat\mu(-\xi)=\tilde F(\xi)$ in $\mathcal S'$ has $\operatorname{supp}\mu\subset[0,\oo)$, i.e. $f=\int\Phi_\tau\,d\mu(\tau)$ in $\mathcal{S}'$ with a one-sided $\mu$, where the superposition is defined by the Fourier multiplier
+$\widehat f(\xi)=k^{-1}e^{i\xi^3/12}\widehat\mu(-\xi)$.
+In that case $f(u)=\frac{1}{2\pi k}\int_{\R+i\eta}e^{i\zeta^3/12}\tilde F(\zeta)e^{i\zeta u}\,d\zeta$ for every $\eta>0$, and $|f(u)|\le\|f\|_1 e(u)/\sqrt{2\pi\,\Rm\sqrt{u}}$ off the cut.
+\end{result}
+\begin{proof}
+ $(a)\Rightarrow(b)$: $f$ entire, $|f|\le C(1+|u|)^Ne$. For $\zeta=\xi+i\eta$, $\eta\ge 0$, $|f(u)e^{-i\zeta u}|=|f|e^{\eta u}$, integrable (lobe decay), so $\tilde F$ is holomorphic in $\HH$, continuous on $\HHb$, $|\tilde F|\le k\|f\|_1$ on $\R$. By reality it suffices to take $\xi\le 0$; put $s_0:=-i\zeta/2=a+ib$, $a=\eta/2>0$, $b=-\xi/2\ge 0$.
+The identity $-\tf43 s^3-i\zeta s^2-i\zeta^3/12=-\tf43(s-s_0)^2(s+s_0/2)$  shows that in $u=s^2$ the integrand $f(s^2)e^{-i\zeta s^2-i\zeta^3/12}\,2s$ has modulus $\le C\,2|s|(1+|s|^2)^N\exp(-\tf43\,\Rm[(s-s_0)^2(s+s_0/2)])$ on $\Rp s\ge 0$.
+Deform the path ($i\oo\to 0\to+\oo$) (the real $u$-line) to ($i\oo\to ib\to ib+\oo$) (Cauchy; the integrand decays like $e^{-c\,\Rp s^3}$ on the vertical segments). On the vertical ray $s=iy$, $y\ge b$: $|e^{i\zeta y^2-i\zeta^3/12}|=\exp(-\eta(y^2-b^2)-\eta^3/12)\le 1$, contributing $\le k\int_{-\oo}^0|f|$. On $s=s_0+t$, $t\ge -a$: $\Rm[(s-s_0)^2(s+s_0/2)]=t^2(t+3a/2)\ge 0$.
+On $[-a,0]$ the length and prefactor are polynomially bounded in
+$|\zeta|$, while on $[0,\infty)$ the exponent is bounded above by
+$-4t^3/3$, so the whole horizontal integral is polynomially bounded.
+So $|\tilde F|\le C(1+|\zeta|)^M$ on $\HHb$, and Phragm\'en--Lindel\"of for the half plane gives $\|\tilde F\|_{H^\oo}\le k\|f\|_1$.
+
+ $(b)\Rightarrow(a)$: $\Lambda(\zeta):=k^{-1}e^{i\zeta^3/12}\tilde F(\zeta)$ is holomorphic in $\HH$ with $|e^{i\zeta^3/12}|=\exp(-(3\xi^2\eta-\eta^3)/12)$, Gaussian in $\xi$, so $f_E(u):=(2\pi)^{-1}\int_{\R+i\eta}\Lambda(\zeta)e^{i\zeta u}\,d\zeta$ is independent of $\eta>0$ (Cauchy) and entire. With $\Rm[i\zeta^3/12+i\zeta u]=-(\eta/4)(\xi+2\,\Ipp u/\eta)^2+\eta^3/12-\eta\,\Rp u+(\Ipp u)^2/\eta$ and $\eta:=2\,\Rm\sqrt{u}$ ($\sqrt{u}=a+ib$), the exponent at the saddle is
+$(2a)^3/12-2a(a^2-b^2)+2ab^2=-\tf43\,\Rp u^{3/2}$ , so $|f_E(u)|\le\|\tilde F\|_\oo e(u)/(k\sqrt{2\pi\,\Rm\sqrt{u}})$. Near the band, on $\Rm\sqrt{u}\le(1+|u|)^{-1}$, take instead $\eta=(1+|u|)^{-1}$: the Gaussian integral gives $|f_E(u)|\le C\eta^{-1/2}\exp(\eta^3/12-\eta\,\Rp u+(\Ipp u)^2/\eta)$, and there $|\Ipp u|=2a|b|\le 2|u|^{1/2}(1+|u|)^{-1}$, so $(\Ipp u)^2/\eta\le 4$, $\eta|\Rp u|\le 1$, and $e(u)\ge e^{-4a|u|}\ge e^{-4}$ ($|\Rp u^{3/2}|=a|a^2-3b^2|\le 3a|u|$); hence $|f_E|\le C(1+|u|)^{1/2}\le C'(1+|u|)^{1/2}e(u)$. Off that region, $\Rm\sqrt u>(1+|u|)^{-1}$ and the saddle bound gives the same. Thus $|f_E|\le C(1+|u|)^{1/2}e(u)$ on $\mathbb{C}$. Finally $\Lambda(\cdot+i\eta)\to k^{-1}e^{i\xi^3/12}\tilde F=\hat f$ in $\mathcal{S}'$ as $\eta\downarrow 0$, while the inverse transform of $\Lambda(\cdot+i\eta)$ is $e^{\eta u}f_E(u)\to f_E$ in $\mathcal{S}'$ (polynomial bound on the band, super-exponential decay on the lobe), so $f=f_E$ a.e. and $f\in\gG$ ($f\in L^1$ by hypothesis).
+
+ $(b)\Leftrightarrow(c)$: the standard Paley--Wiener--Schwartz/Titchmarsh correspondence for $H^\oo(\HH)$ states that the inverse Fourier transform of its boundary function (with our negative-exponent forward transform) is supported in $(-\oo,0]$; equivalently its reflection $\mu$ is supported in $[0,\oo)$. By the transform formula for $\Phi_\tau$ and invertibility on $\mathcal S'$, the reflected distribution gives precisely the stated superposition.
+\end{proof}
+
+The same theorem holds for complex $f$, with $\gG$ replaced by its
+complexification: apply the forward argument to the real and imaginary parts,
+and Phragm\'en--Lindel\"of to their combination.
+
+\begin{remarkx}[the one-sided density of the node functions]{Remark}\label{gt:remKernel}Consider the quotient $f_x:=\Ai^2/(u-x)$ for $x\in\R$ (meromorphic, with a removable singularity at $x$ precisely when $\Ai(x)=0$): $\Ai(u)^2=c_0\int_0^\oo\Phi_\tau\,\tau^{-1/2}\,d\tau$ ($c_0=2^{-1/3}/\pi$, the case $x=y$ of the product formula $\Ai(x)\Ai(y)=c_0\int_\R\Ai\bigl(k(q^2+(x+y)/2)\bigr)\cos((x-y)q)\,dq$) and $uf_m=f_{m''/4-\tau m}$ (for $m(0)=m'(0)=0$; two integrations by parts, since $\partial_\tau^2\Phi_\tau=4(u+\tau)\Phi_\tau$) give $(u-x)f_m=\Ai^2$ iff $\tf14 m''-(\tau+x)m=c_0\tau^{-1/2}$, $m(0)=m'(0)=0$. The solution that is square-integrable at $\oo$ exists iff $\Ai(x)=0$ (otherwise the solution with $m(0)=m'(0)=0$ grows like $2\pi 2^{1/3}\Ai(x)^2\Bi(k(\tau+x))$), and then
+\begin{equation}m_n(\tau)=-2\Bi(k(\tau+a_n))\int_\tau^\oo\Ai(k(\sigma+a_n))\sigma^{-1/2}\,d\sigma-2\Ai(k(\tau+a_n))\int_0^\tau\Bi(k(\sigma+a_n))\sigma^{-1/2}\,d\sigma,\end{equation}
+$m_n=O(\tau^{3/2})$ at $0$, $m_n=-c_0\tau^{-3/2}+c_0a_n\tau^{-5/2}+O(\tau^{-7/2})$ at $\oo$ (in $L^1$), $\int m_n=0$ ($\int f_n=2^{-2/3}\int m_n$ and $\int\Ai^2/(u-a_n)=0$), and $\tilde F_n(\zeta)=\int_0^\oo e^{i\zeta\tau}m_n(\tau)\,d\tau$.
+
+\emph{Derivation of the growth and of the expansion.} As $k^3=4$ and $\Ai''=u\Ai$, $\Ai(k(\tau+x))$ and $\Bi(k(\tau+x))$ solve the homogeneous equation, with Wronskian $k/\pi$, and $4c_0\pi/k=2$. Variation of constants gives the solution with $m(0)=m'(0)=0$ (unique, as $\Ai,\Bi$ have independent Cauchy data):
+\[m_x(\tau)=2\Bi(k(\tau+x))\int_0^\tau\Ai(k(\sigma+x))\sigma^{-1/2}d\sigma-2\Ai(k(\tau+x))\int_0^\tau\Bi(k(\sigma+x))\sigma^{-1/2}d\sigma.\]
+By the product formula above, $\int_0^\oo\Ai(k(\sigma+x))\sigma^{-1/2}d\sigma=\Ai(x)^2/c_0$; write $\int_0^\tau=\int_0^\oo-\int_\tau^\oo$ in the first term. Now $\Ai\Bi(k(\tau+x))\asymp\tau^{-1/2}$, and by Laplace's endpoint estimate (the exponent $\tf43(\sigma+x)^{3/2}$ has derivative $2\sqrt{\sigma+x}$) $\int_\tau^\oo\Ai\,\sigma^{-1/2}\asymp\tau^{-1}\Ai$ and $\int_0^\tau\Bi\,\sigma^{-1/2}\asymp\tau^{-1}\Bi$ at $k(\tau+x)$. Hence $m_x=2c_0^{-1}\Ai(x)^2\Bi(k(\tau+x))+O(\tau^{-3/2})$, and $2/c_0=2\pi2^{1/3}$. This is the stated growth. For $x=a_n$, $m_x=m_n$ of the display and $m_n=O(\tau^{-3/2})$. Put $L:=\tf14\partial_\tau^2-(\tau+a_n)$ and $\mu:=-c_0\tau^{-3/2}+c_0a_n\tau^{-5/2}$. Since $(\tau+a_n)\mu=-c_0\tau^{-1/2}+c_0a_n^2\tau^{-5/2}$, we get $L\mu-c_0\tau^{-1/2}=\tf14\mu''-c_0a_n^2\tau^{-5/2}=O(\tau^{-5/2})$, so $\varepsilon:=m_n-\mu\to0$ has $|L\varepsilon|\le A\tau^{-5/2}$ for $\tau\ge\tau_0>|a_n|$. Take $\psi=C\tau^{-7/2}$ with $\tau_0$ large, $C\ge2A$ and $\psi(\tau_0)\ge|\varepsilon(\tau_0)|$, so $L\psi\le-\tf12C\tau^{-5/2}$. Then $W_\pm:=\psi\pm\varepsilon$ satisfy $LW_\pm\le0$, $W_\pm(\tau_0)\ge0$, $W_\pm\to0$; a negative minimum at an interior point would have $W''\ge0$ and $LW\ge-(\tau+a_n)W>0$, impossible. So $|\varepsilon|\le\psi$, which is the expansion.\end{remarkx}
+
+\emph{Remarks.} (a) $\gG=\{f\in L^1:\ e^{-i\xi^3/12}\hat f\in H^\oo\}$: the Airy transform of $f$ is a one-sided distribution. (b) \ref{gt:3.1} is the $u$-Fourier-side companion of \ref{ap:corQp} (the Fourier transform of the \emph{unfolded} function $G=zf(-z^2)e^{(4/3)iz^3}$ is supported in $[0,\oo)$); the two are different statements about $\gG$
+(the map $\Phi_\tau\leftrightarrow e^{-2i\tau z}$ under $f\mapsto G$ is not exact, since $\Phi_\tau\notin L^1$; the dual of $\operatorname{supp}\mu\subset[\tau_0,\oo)$ is \ref{ap:corQp} with $\lambda\ge -2\tau_0$ under the extra decay, as stated there). (c) $\int f=k^{-1}\tilde F(0)=2^{-2/3}\widehat\mu(0)$, with the last evaluation taken in the continuous representative of $\widehat\mu$, the exact form of ``$\int f_m=2^{-2/3}\int m$''. This does not by itself give \ref{ap:thmQ}: $\sum f(a_n)/\Ai'(a_n)^2=\langle\mu,S\rangle$ with $S\equiv 2^{-2/3}$ on $(0,\oo)$ would need control of $\mu$ at $\tau=0$ , and \ref{ap:thmQ} is proved by contour methods instead.
+

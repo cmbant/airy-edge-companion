@@ -1,0 +1,118 @@
+\subsection*{3. The joint Airy--Gaussian law}\label{sd:spinmoment-sec}
+
+The hierarchy \eqref{sd:log-transverse} resolves the spin content of
+the scalar Airy spectrum, using the same window tests at increasing weights.
+
+\begin{result}[Joint Airy--Gaussian rigidity]{Theorem}\label{sd:spinmoment}
+Let $n=c'\to\infty$ and let $\nu=\nu_n$ be positive spinning crossing
+measures satisfying \eqref{sd:eSD1} on $E_{B_n}$. Write $t=t_L+t_R$,
+$j=t_L-t_R$, $\pi_t(t_L,t_R)=t$, and use the Airy chart $u$, Jacobian $J=|dt/du|$ and
+Cardy density $\rho_C$ of \ref{sr:Sigma}. Assume either
+\begin{itemize}
+\item the dimension gap is $\tau_n\ge T_*(n)-o(n^{1/3})$, as in
+\ref{sd:R}, and put $\mu=\mu_A=\sum_{i\ge1}\delta_{a_i}/\Ai'(a_i)^2$;
+\item the dimension marginal satisfies the prescribed-site and
+near-optimal terminal-gap hypotheses of \suppref{pmix:rigidity}(b) or (c)
+at Virasoro weight; put $\mu$ equal to the corresponding
+Clark or Hermite--Biehler quadrature measure.
+\end{itemize}
+Then, vaguely on $\R^2$,
+\begin{equation}\label{sd:spinmoment-limit}
+ (u(t),j/\sqrt n)_*\!\left(\frac{d\nu}{\rho_C(t)J(t)}\right)
+ \longrightarrow \mu\otimes\mathcal N(0,v_*),
+ \qquad v_*=\frac{2\xi_*^3}{3\pi}=0.00468586038\ldots .
+\end{equation}
+In addition, for every fixed integer $k\ge0$,
+\begin{equation}\label{sd:spinmoment-moments}
+ u_*\!\left(\frac{dM_k(t)}{n^{k/2}\rho_C(t)J(t)}\right)
+ \longrightarrow m_k\mu,\qquad
+ M_k=(\pi_t)_*(j^k\nu),\quad
+ \sum_{k\ge0}\frac{m_k z^k}{k!}=e^{v_*z^2/2},
+\end{equation}
+vaguely as signed measures.
+In particular, the Cardy-normalised probability law of $j/\sqrt n$
+in each fixed isolated dimension cluster converges weakly and in every
+fixed absolute moment to the same centred Gaussian. Here a cluster is defined
+by a bounded interval in $u$ whose closure meets the limiting nodes
+only at one interior node. Neither left-right symmetry, spin
+integrality, attainment nor a uniform bound on $B_n$ is required.
+In particular, every spin interval of length $o(\sqrt n)$ carries
+$o(1)$ of the Cardy-normalised cluster weight, uniformly in its position
+(including a single spin).
+\end{result}
+
+\begin{result}[General equal-weight sources]{Corollary}\label{sd:spinmoment-general}
+The conclusions of \ref{sd:spinmoment} hold at any fixed integer total weight
+$w\ge1$, with equal chiral weights $w/2$ and a fixed finite real signed
+vacuum shift measure $\Lambda$ of compact support in $(r,j)$,
+$r\ge0$, placed at energies $t=-n/12+r$, with $n$ now the
+effective central charge.
+Here the full partition function, including this vacuum, must obey
+the equal-chiral-weight crossing equation
+$\widehat Z(b_L,b_R)=(b_Lb_R)^{-w/2}\widehat Z(1/b_L,1/b_R)$
+and be finite at all positive chiral temperatures. Under this finiteness
+assumption the support need not be contained in any $E_{B_n}$.
+Its dimension-shift marginal $\lambda_{\rm vac}$ must satisfy
+\suppref{pmix:floor-criterion}, i.e.\
+$\lambda_{\rm vac}(\{0\})>0$ and
+$\int e^{-4\pi rx}\,d\lambda_{\rm vac}(r)>0$ for $x>0$.
+Use the corresponding scalar Cardy density $\rho_C=2\pi V$ and
+the canonical or prescribed-level hypotheses of \suppref{pmix:dominated}(c).
+The variance $v_*$ is unchanged.
+\end{result}
+
+The proof in \suppsection{sd:spinmoment-proof-sec} uses the
+weight-$w+2k$ transverse equation for the $k$th spin moment, with a
+signed source from lower moments. The even moments are recovered
+inductively by positivity; the odd moments are then controlled by their
+even neighbours. The resulting variance is twice the contribution of
+the leading vacuum source.
+
+\begin{remarkx}[Cardy continuum and scope]{Remark}\label{sd:spinmoment-scope}
+For Virasoro, the continuous Cardy reference has chiral density
+\begin{equation}
+ \rho_\chi(y)=\sqrt{2/y}\left[
+ \cosh(2\pi\sqrt{2ay})-\cosh(2\pi\sqrt{2(a-2)y})\right],\quad y>0 .
+\end{equation}
+The Gaussian integral with $y=r^2/2$ gives
+$\mathcal L(\rho_\chi\,dy)(b)=b^{-1/2}q(1/b)$, with $q$ as in
+\eqref{sd:eSD1}. The product has dimension marginal $\rho_C(t)\,dt$
+and conditional density
+\begin{equation}
+ p_C(j\mid t)=
+ \frac{\rho_\chi((t+j)/2)\rho_\chi((t-j)/2)}{2\rho_C(t)},\quad |j|<t .
+\end{equation}
+The entropy curvature of Section~\ref{sec:spin-spectra} gives
+$S_C(t,\sqrt n\,z)=nL(x)-z^2/(2v(x))+O_x(z^4/n)$ for
+$t=nx^2/3$, $z$ bounded, and $v(x)=2x^3/(3\pi)$. On $|j|\le t/2$ the prefactors are
+comparable to their central values and the exponent loss is
+$\gtrsim j^2/n$; the remaining integral is exponentially small
+by strict concavity, with the integrable endpoint majorant
+$((t+j)(t-j))^{-1/2}$ for the prefactors. Thus the continuum
+conditional law has this Gaussian limit (the exact finite-charge
+second moment is \eqref{sd:cardy-M2}). Its joint Cardy-normalised
+window measure tends to $du\otimes\mathcal N(0,v_*)$, not
+$\mu\otimes\mathcal N(0,v_*)$: near-optimality is essential for
+the Airy quadrature conclusion.
+
+The same conditional law, with all fixed moments, holds with
+Boltzmann weights $e^{-2\pi b_*t}d\nu$, $b_*=(2\xi_*)^{-1}$,
+within any fixed isolated Airy cluster. Indeed, writing
+$t_* = n\xi_*^2/3$, on bounded $u$-windows
+\begin{equation}\label{sd:spinmoment-boltzmann}
+ \frac{\rho_C(t)J(t)e^{-2\pi b_*t}}
+ {\rho_C(t_*)J(t_*)e^{-2\pi b_*t_*}}=1+O(n^{-1/3}).
+\end{equation}
+The prefactor ratio is $1+O(n^{-2/3})$ by the Cardy asymptotic,
+and the exponent difference is exactly
+$-\pi n(x-\xi_*)^2/(3\xi_*)$, with $t=nx^2/3$.
+This is a conditional law for primaries, not the full thermal ensemble.
+At a single radial level (in particular at each prescribed site)
+the weights also cancel in the raw conditional spin distribution;
+for a cluster of several levels they need not cancel. The result is a fixed-window,
+fixed-moment limit; it does not assert a rate, convergence of local
+spin densities, attainability of the prescribed scalar thresholds
+with spin constraints, or equality of the finite-charge spinning
+and thermal optima.
+\end{remarkx}
+

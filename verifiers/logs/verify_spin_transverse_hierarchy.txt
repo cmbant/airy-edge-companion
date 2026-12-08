@@ -1,0 +1,3 @@
+PASS: independent transverse derivative recurrence, crossing parity and boundary coefficients (k=1..10)
+PASS: integrated Bessel identity, coefficients (w=1..13, 0<=p<w, h=0..11)
+PASS: leading source multiplier and Gaussian moment recursion (k=0..18)

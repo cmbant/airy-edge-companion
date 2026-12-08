@@ -1,0 +1,121 @@
+\providecommand{\ulRe}{\operatorname{Re}}
+\providecommand{\ulIm}{\operatorname{Im}}
+
+\begin{result}[All fixed Hermite--Biehler thresholds]{Theorem}
+\label{u1cl:multilevel}\label{thm:hb-thresholds}\label{thm:intro-hb}\label{gt:7.3}\label{gt:7.8}
+Fix $P,Q$ as in \eqref{eq:hb-extremal-intro}, and $R_{\mathrm{off}}\ge0$.
+For either Fourier eigenvalue, real $c$ sufficiently large, and
+prescribed levels
+\begin{equation}
+ T_{j,c}=\frac{c}{\pi^2}-\frac{t_j}{\beta_1}c^{1/3}+r_{j,c},
+ \qquad |r_{j,c}|\le R_{\mathrm{off}},\qquad 1\le j<m,
+\end{equation}
+the infimum $T^{\mathrm{opt},\varepsilon}_{m,c}$ over feasible
+$f\in\mathcal A_c^\varepsilon$ with $f(T_{j,c})\ge0$ satisfies
+\begin{equation}\label{eq:hankel-hb-bound}
+ T^{\mathrm{opt},\varepsilon}_{m,c}
+ =\frac{c}{\pi^2}-\frac{t_m}{\beta_1}c^{1/3}+O_{P,Q,R_{\mathrm{off}}}(1).
+\end{equation}
+The infimum is attained and unchanged by the extra condition $f(0)=0$
+(\ref{gt:7.9a}, \ref{gt:7.9b}). The constants are uniform over the indicated offsets.
+\end{result}
+
+\begin{proof}
+We deduce the lower bound by invoking \ref{fto1:thm} and
+\ref{fto1:mellin} for the Hermite--Biehler data $(P,Q)$ and offset
+bound $R_{\mathrm{off}}$. As verified in the proof of \ref{gt:7.5},
+the normalized feasible Hankel family ($M[f]=1$) satisfies \ref{ft:H1} and
+\ref{ft:H2} on the Langer chart $\widetilde u$ of \ref{gt:7.7b} with
+$\xi_*=1/\pi^2$, $\beta=\beta_1$, $r_0=10^{-4}$,
+$\Wwin_c^2=\beta_1r_0c^{2/3}/2$, and exponentially small far-lobe mass
+$\delta_{\mathrm{lobe}}(c)\le Ce^{-\kappa c}$ (\ref{lem:radial-compactness}).
+
+For every normalized violator ($u_c(T/c)>t_m$) in the chart,
+\ref{gt:7.7p}(a)--(c) supplies \ref{teb:B1} (type~\textup{(I)}) with
+$r_\infty=Cc^{1/3}e^{-2\cdot10^{-3}c}$ and the transported site
+bounds $\widetilde\Psi(\widetilde u(T_{j,c}/c))\ge-r_\infty$
+($1\le j<m$); the type~\textup{(I)} envelope also supplies \ref{teb:Q1}. This
+verifies clause~(a) of \ref{fto1:mellin}.
+
+For clause~(b) of \ref{fto1:mellin}, put $c_s=(\pi^2/3)^{1/3}$,
+$\kappa_\zeta=2/c_s$, and choose a good radius
+$R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ of $N$ (\ref{gt:1.0p}). The normalized
+multiplier $\widetilde W_c=e^{-c\mathcal H(\zeta)}\widetilde M_f(c(1-\zeta))$
+satisfies \ref{teb:MS1} of \ref{teb:mellin} with $M=1/2$ by
+\ref{gt:7.4}. Its boundary representation \ref{u1cl:rep} has
+amplitude $a_0(\tau)=(1-i\tau)^{1/2}e^{-B_c(i\tau)}$, which obeys
+\ref{teb:MS2} (after pushing the normalized measure to $\Delta=c\xi$) by \ref{mat:T1} together with the phase inequalities
+\ref{mat:T4}(f). Hypothesis \ref{teb:MS3} holds with vertical
+curvature $\pi^2/24$, connector margin $0.07$ and angle errors
+$10^{-3}$ by \ref{gt:7.7c} and \ref{u1cl:langer} (the constraint $2\kappa_\zeta b<0.035$ of \ref{teb:MS3},
+with $b=(\beta_1r_0/4)^{1/2}$, holds at $r_0=10^{-4}$:
+$2\kappa_\zeta b\approx0.0346$); at the threshold,
+$\tau_0(T)=\tau_0^{\rm Mel}(T/c)\le\kappa_\zeta c^{-1/3}\sqrt{|t_m|}(1+10^{-3})$, so the
+lobe cutoff may be taken as $A_0=2\kappa_\zeta\sqrt{|t_m|}+1$. The two stationary-point bounds of \ref{teb:mellin}(1) follow on the whole subthreshold range from the increasing $\mu(\Delta)=\log(\pi^2\Delta/c)$ in the physical variable $\Delta$ (and $\tau_0=0$ for $\mu\le0$), and on the near band from the chart formula for $\tau_0$ in \ref{u1cl:langer}.
+
+Hence \ref{fto1:thm} and \ref{fto1:mellin} yield the uniform lower
+bound
+$T_{m,c}^{\mathrm{opt},\varepsilon}\ge c/\pi^2-(t_m/\beta_1)c^{1/3}-O_{P,Q,R_{\mathrm{off}}}(1)$.
+The matching upper bound is \ref{u1co:O9p} for the same $N$ and
+$R_{\mathrm{off}}$, giving \eqref{eq:hankel-hb-bound}. Attainment and exact origin follow from \ref{gt:7.9a} and \ref{gt:7.9b}, since for each sufficiently large $c$ the prescribed sites are positive.
+\end{proof}
+
+\begin{remarkx}[Which constants are effective]{Remark}
+\label{u1cl:effective}
+The constant implicit in the lower bound of \eqref{eq:hankel-hb-bound} is effective in principle, although no numerical value is computed. It is built from the bootstrap constant $K_{\mathrm{bs}}$ of \ref{teb:bootstrap}(4), whose inputs are the local stability constants of \ref{teb:quant_c1_hb}, the Mellin-strip constants of \ref{teb:mellin} and the explicit Langer-chart constants of \ref{gt:7.7p}; none of these arguments uses compactness in $c$.
+The threshold in $c$ beyond which the bound holds is not claimed to be effective. The proof of \ref{fto1:thm} uses the slope conclusion \ref{ft:C1} of the fold-tip theorem only to place thresholds inside the Langer chart. The constants of \ref{ft:C1} come from the uniform-tail estimate \ref{ft:L1}; they are effective whenever $\delta_{\mathrm{lobe}}$ and the constants of \ref{lem:radial-compactness} are, which we do not verify. The ineffective compactness constants of \ref{ft:C3} are not used, and \ref{gt:7.5} uses only the qualitative conclusions of \ref{ft:FT}.
+\end{remarkx}
+
+\begin{result}[The Airy and Clark specializations]{Corollary}
+\label{u1cl:main}\label{thm:hankel-one-two}
+At one level, $T_c^\varepsilon=c/\pi^2+|a_1|c^{1/3}/\beta_1+O(1)$.
+At two levels, fix $A_1<|a_1|/\beta_1$ and let $\alpha\ne0$ be the
+unique Clark angle with $z_1(\alpha)=-\beta_1 A_1$ (it exists since $-\beta_1A_1>a_1$). For prescribed first
+level $c/\pi^2+A_1c^{1/3}+O(1)$ the optimal terminal threshold is
+$c/\pi^2+|z_2(\alpha)|c^{1/3}/\beta_1+O(1)$ for either sign $\varepsilon=\pm1$.
+\end{result}
+\begin{proof}
+Take $N=\Ai$ or $N=\psi_\alpha$, respectively, in \ref{thm:hb-thresholds}.
+\end{proof}
+
+\begin{remarkx}[Why strip reflection is needed beyond the local disc]{Remark}
+\label{u1cl:rem}
+The one-level Airy-model translate
+$f_\delta(u)=f_*(u-\delta)/(2L_*)$ is normalized, has zero integral,
+and has cutoff $a_1+\delta$. The Airy growth bound and the horizontal monotonicity of
+$\operatorname{Re}\sqrt u$ give
+\begin{equation}
+ \log\frac{e(u-\delta)}{e(u)}
+ =2\int_0^\delta\operatorname{Re}\sqrt{u-s}\,ds
+ \le2\delta\operatorname{Re}\sqrt u .
+\end{equation}
+The identity extends across the cut by continuity. Hence, uniformly
+for $0<\delta\le1$,
+\begin{equation}
+ |f_\delta(u)|/e(u)\lesssim
+ (1+|u|)^{-3/2}\exp(2\delta\operatorname{Re}\sqrt u).
+\end{equation}
+Take $\delta=\log \Wwin_c/(2\Wwin_c)$. Splitting the disc at $|u|=\Wwin_c$
+shows that this ratio, even multiplied by $(\operatorname{Re}\sqrt u)^{1/2}$,
+is bounded uniformly on $|u|\le \Wwin_c^2$. Thus the local envelope
+of type (I) permits an Airy-coordinate displacement of order
+$c^{-1/3}\log c$, or order $\log c$ in the physical threshold.
+On the arc of \eqref{teb:env}, the ratio to its envelope weight is
+$\asymp e^{2\delta\sqrt R}$ at the positive real point (by the
+Airy asymptotic), and is bounded by a constant times this quantity
+elsewhere on the arc. For the smaller shift $\delta=Kc^{-1/3}$ with fixed $K$, the same
+calculation yields the envelope constant $L\asymp e^{2\delta\sqrt R}$.
+At fixed Hermite--Biehler data the translates
+$G_N(u-\delta)/\|G_N\|_1$ likewise converge in $C^1_{\rm loc}$ to the
+normalized extremal as $\delta\to0$; their isolated sites
+and terminal node move together. None of these examples
+asserts feasibility at unshifted prescribed sites, or for the physical
+two-edge problem. In particular enforcing strip reflection by adding a
+reflected wave would still require verifying the band signs.
+In the strip problem, decoupling the contour shift $\ell$ from the
+threshold violation $x$ in \ref{teb:bootstrap} makes the arc cost
+$Le^{-k}$ and the node cost linear in $\ell$, so the additional
+strip feedback closes the contraction $L\mapsto C(1+\log L)$
+and improves the logarithmic remainder to $O(1)$.
+\end{remarkx}
+

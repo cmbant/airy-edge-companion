@@ -1,0 +1,57 @@
+=== Part A: Arb ball-arithmetic certificate for Prop. AL.26 (Line 10, y=5/2, lam=10) ===
+  [PASS] Fredholm tail geometric ratio < 1 (0.7784)
+  Fredholm init (0.05s): ||q||_2 <= 0.114051, E_h <= 4.242e-12
+  [PASS] Root bracket [-0.8760, -0.8740] sign change
+  [PASS] Root bracket [-3.5700, -3.5680] sign change
+  [PASS] Root bracket [-5.1560, -5.1530] sign change
+  [PASS] Root bracket [-6.4950, -6.4920] sign change
+  u_1 = [-0.875103298 +/- 2.90e-10]
+  u_2 = [-3.5686890399 +/- 7.37e-11]
+  u_3 = [-5.1544814417 +/- 3.83e-11]
+  u_4 = [-6.4937073396 +/- 5.99e-11]
+  [PASS] Strict ordering u_4 < u_3 < u_2 < u_1
+  [PASS] h(u) > 0 for all u >= 1 (tail ratio <= 0.806465 < 1)
+  [PASS] h' nonzero on [u_1 +/- 1e-3]: [0.16 +/- 5.42e-3]
+  [PASS] h' nonzero on [u_2 +/- 1e-3]: [-0.61 +/- 7.07e-3]
+  [PASS] h' nonzero on [u_3 +/- 1e-3]: [0.73 +/- 7.74e-3]
+  [PASS] h' nonzero on [u_4 +/- 1e-3]: [-0.8 +/- 9.74e-3]
+  [PASS] Zero-free gap [-6.493, -5.155] sgn -1 (47 evals)
+  [PASS] Zero-free gap [-5.153, -3.570] sgn +1 (49 evals)
+  [PASS] Zero-free gap [-3.568, -0.876] sgn -1 (93 evals)
+  [PASS] Zero-free gap [-0.874, 1.000] sgn +1 (97 evals)
+  [PASS] det(m0 m2 - m1^2) != 0, enclosure excludes 0 ([-5.934e-7 +/- 4.80e-11])
+  b = [-6.128 +/- 5.75e-4], r_hi = [1.571 +/- 5.09e-4], L''_H(5/2) = [0.02369 +/- 2.04e-6]
+  [PASS] u_4 < b < u_3 (gap b - u_4 >= 0.36513)
+  [PASS] r_hi > u_1 (r_hi in [1.5705, 1.5709])
+  [PASS] L''_H(5/2) >= 0.023688 > 0
+  [PASS] L''_H([2.30, 2.70]) >= 0.018290 > 0
+  [PASS] Small z in (0, 0.04]: L_H(z)/z >= 0.99886 > 0
+  [PASS] Large z >= 15.0: margin >= 0.000760 > 0
+  [PASS] L_H(z) > 0 on [0.04, 0.45] (zero-tail) (21 evals)
+  [PASS] L_H(z) > 0 on [0.45, 0.80] (X=36) (3 evals)
+  [PASS] L_H(z) > 0 on [0.80, 2.30] (X=20) (11 evals)
+  [PASS] L_H(z) > 0 on [2.70, 15.0] (X=20) (639 evals)
+  [PASS] Root bracket [-2.3400, -2.3300] sign change
+  [PASS] Root bracket [-4.0900, -4.0800] sign change
+  [PASS] Root bracket [-5.5300, -5.5200] sign change
+  [PASS] Interlacing a_3 < u_3 < a_2 < u_2 < a_1 < u_1
+  [PASS] Buffer B_0 exact Dirichlet integral = [0.55264464 +/- 6.09e-9] > 0
+  Part A elapsed: 43.95s
+=== Part B: floating-point consistency checks for the all-even-level deep-gap HB data ===
+  [PASS] m=4: all 1 partial-fraction residues > 0 (min=1.000e-03)
+  [PASS] m=4: D(t_n) > 0 on t_m..t_{m+2} (min=1.001e-03)
+  [PASS] m=4: t_{m+2} < tau_N=-6.8217 < t_{m+1}=-6.1635
+  [PASS] m=6: all 2 partial-fraction residues > 0 (min=5.000e-04)
+  [PASS] m=6: D(t_n) > 0 on t_m..t_{m+3} (min=1.558e-04)
+  [PASS] m=6: t_{m+3} < tau_N=-9.0423 < t_{m+2}=-8.4888
+  [PASS] m=6: tau_N=-9.0423 < t_{m+2}=-8.4888 (second-gap test fails)
+  [PASS] m=8: all 3 partial-fraction residues > 0 (min=2.500e-04)
+  [PASS] m=8: D(t_n) > 0 on t_m..t_{m+4} (min=2.992e-06)
+  [PASS] m=8: t_{m+4} < tau_N=-11.0217 < t_{m+3}=-10.5280
+  [PASS] m=8: tau_N=-11.0217 < t_{m+2}=-10.3621 (second-gap test fails)
+  [PASS] m=10: all 4 partial-fraction residues > 0 (min=1.875e-04)
+  [PASS] m=10: D(t_n) > 0 on t_m..t_{m+5} (min=1.038e-07)
+  [PASS] m=10: t_{m+5} < tau_N=-12.8384 < t_{m+4}=-12.3851
+  [PASS] m=10: tau_N=-12.8384 < t_{m+2}=-12.0436 (second-gap test fails)
+
+SUMMARY: 46 passed, 0 failed (total 45.18s)

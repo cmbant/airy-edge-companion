@@ -1,0 +1,672 @@
+\providecommand{\Rl}{\operatorname{Re}}
+\providecommand{\Impart}{\operatorname{Im}}
+\providecommand{\eps}{\varepsilon}
+
+\section{The constant terms: strip and seed inputs for the upper bound}\label{sec:ct-upper-proofs}
+
+The five-term upper bound \mainref{thm:ct-upper} is proved in Section~\ref{fct:sec1} by constructing explicit Mellin-strip multipliers on $S=\{0<\Rl\zeta<1\}$ for both Hankel signs $\varepsilon\in\{+1,-1\}$ and for the Cohn--Elkies radius.
+This section collects the strip estimates, outer-function bounds, Airy-transform identities, floor-bump estimates, static-seed asymptotics, and auxiliary Cohn--Elkies Fourier-edge and pre-edge lemmas used by Section~\ref{fct:sec1}.
+Throughout $c$ is real and $\varepsilon\in\{+1,-1\}$ is the eigenvalue sign.
+
+The key analytic ingredients are the strip pairing $H_*(\zeta)=\pi^2\cos(\pi\zeta)/\sin^2(\pi\zeta)$, its Cohn--Elkies splitting
+\begin{equation}\label{uct:split}
+ H_*(\zeta)=H_{\rm CE}(\zeta)-H_{\rm CE}(1-\zeta),
+ \qquad
+ H_{\rm CE}(\zeta):=\frac{\pi^2}{4\sin^2(\frac{\pi\zeta}{2})},
+\end{equation}
+and the inverse of the outer function $G_\varepsilon$ of \ref{ct:outer}, whose boundary phase $\theta_\varepsilon$ cancels the phase shift that produces $c_0^{\varepsilon}$ in the lower bound.
+In the macroscopic band $L=\log(\pi^2\xi)>0$, the floor $c^{-1}I_{\rm fl}(L)\propto c^{-1}L^{-3/2}$ and oscillatory envelope $c^{-1}I^*_{\rm osc}(L)$ obey the exact cancellation identity $\int_0^\infty(I^*_{\rm osc}-I_{\rm fl})\,dL=0$ (\eqref{uct:int-star} below), allowing a Laplace-transform bump to balance the oscillation against the floor at controlled vacuum cost.
+For $H_{\rm CE}$, the oscillation-to-floor ratio lies strictly below $1$ on both edges (\ref{uct:strip-split}(3)), while \ref{uct:quintic-barrier} explains why a static linear-$L$ Airy seed stops at $O(c^{-1/15})$ and motivates the Langer-warped multiplier of Section~\ref{fct:sec1}.
+
+\begin{remarkx}[why the floor is modulated]{Remark}\label{uct:rem-var}
+One might try to keep the macroscopic floor at $I_{\rm fl}(L)$ and damp the oscillation by an extra outer factor instead.
+Let $A(L)>0$ be a floor with $A(L)\sim I_{\rm fl}(L)$ as $L\downarrow0$ and put $u(t):=A(m(t))/I^*_{\rm osc}(m(t))$.
+Heuristically, an outer factor making $|I_{\rm osc}(m(t))|\le A(m(t))$ costs at least $-\frac2\pi\int_0^\infty\log u(t)\frac{\cosh\pi t}{\sinh^2\pi t}\,dt$ in the constant term, while the excess floor $\int_0^\infty(A-I_{\rm fl})\,dL$ shifts the threshold by $+\frac2\pi\int_0^\infty(u(t)-1)\frac{\cosh\pi t}{\sinh^2\pi t}\,dt$ by \eqref{uct:int-star}.
+The sum is the relative-entropy functional $\frac2\pi\int_0^\infty(u-1-\log u)\frac{\cosh\pi t}{\sinh^2\pi t}\,dt\ge0$, which vanishes only for $u\equiv1$, that is for $A=I^*_{\rm osc}$.
+For $A=I_{\rm fl}$ numerical quadrature gives $0.0584\ldots$ (and $0.0657\ldots$ if $|D|\le1$ is imposed, the integral then running over $[0,\tau_1]$ only, where $r_*\ge1$; here $\tau_1\approx1.0259$ is the root of $r_*=1$). These two numerical values are illustrative only and are not used in any proof.
+This is why the seed construction below raises the floor to $I^*_{\rm osc}$ and does not damp the oscillation.
+\end{remarkx}
+
+\subsection{Analytic Mellin-strip inputs}\label{uct:sec2}
+
+Throughout we use the parameters $k:=2^{2/3}$, $\beta_1:=(\pi^2\sqrt3)^{2/3}$, $c_s:=\pi^2/\beta_1=(\pi^2/3)^{1/3}$ ($c_s^3/12=\pi^2/36$), $A=|a_1|/\beta_1$, and $C_{\Ai}:=-2^{5/3}/(\sqrt\pi\,c_s^{5/2})<0$. We write $\varsigma:=c^{-1/3}$ for the Airy scale; the letter $\varepsilon$ is reserved for the eigenvalue sign. For a function $f$ with Mellin multiplier $\widetilde W_c(\zeta)$ on $S=\{0<\Rl\zeta<1\}$ we work in the $c^{1/3}$-normalized density
+\begin{equation}\label{uct:hnorm}
+ h_{\mathrm{norm}}(L) := c^{1/3}\xi\,(f\rho_0)(c\xi)
+ = \frac{c^{1/3}}{2\pi}\int_{-\infty}^\infty K_0(i\tau,\xi)\,\widetilde W_c(i\tau)\,d\tau
+ \qquad (\xi = e^L/\pi^2,\; L\in\R),
+\end{equation}
+where $K_0(\zeta,\xi)=(1-\zeta)^{-1/2}e^{B_c(\zeta)}e^{c\Phi_{\mathrm{Mel}}(\zeta;\xi)}$ is the exact Mellin-strip kernel of \mainref{mat:T2}. In these units the canonical macroscopic floor and oscillatory envelope coefficients are
+\begin{equation}\label{uct:coeffs}
+ \alpha_{\mathrm{fl}} := \frac{k\sqrt{c_s}}{2\pi},
+ \qquad
+ \alpha_{\mathrm{osc}} := |C_{\Ai}|\sqrt{\frac{\pi}{3}} = \frac{4\sqrt3}{\pi}\,\alpha_{\mathrm{fl}},
+ \qquad
+ \alpha_{\widehat h} := \frac{\pi^{3/2}}{4}|C_{\Ai}| = \frac{\pi\sqrt3}{4}\,\alpha_{\mathrm{osc}},
+\end{equation}
+and we set, for $L>0$ with $\tau_0(L):=m^{-1}(L)>0$,
+\begin{equation}\label{uct:envelopes}
+ I_{\mathrm{fl}}(L) := \alpha_{\mathrm{fl}}\,L^{-3/2},
+ \qquad
+ I_{\mathrm{osc}}^*(L) := \alpha_{\mathrm{osc}}\frac{|H_*(i\tau_0(L))|}{m'(\tau_0(L))},
+ \qquad
+ I_{\mathrm{osc}}^{\mathrm{CE}}(L) := \alpha_{\mathrm{osc}}\frac{|H_{\mathrm{CE}}(i\tau_0(L))|}{m'(\tau_0(L))},
+\end{equation}
+and $I_{\mathrm{osc}}^{\widehat h}(L):=\alpha_{\mathrm{osc}}\frac{H_{\mathrm{CE}}(1+i\tau_0(L))}{m'(\tau_0(L))}$, $I_{\mathrm{fl}}^{\widehat h}(L):=\alpha_{\widehat h}\,L^{-1/2}e^{-L}$. Note that in $h_{\mathrm{norm}}(L)$ units the macroscopic densities carry an overall factor $c^{-1}$ (e.g.\ $c^{-1}I_{\mathrm{fl}}(L)$).
+
+\subsubsection{Mellin-strip admissibility}\label{uct:s2-admiss}
+
+General Mellin-strip admissibility and Hankel reflection for multipliers with $C^2$ edge traces are established in \mainref{uct:admiss} (Appendix~\mainref{mat:admiss-sec} of the main article, alongside \mainref{mat:T7} and the two-edge B-spline criterion \mainref{ceo:O11ak}); we cite its hypotheses \mainref{uct:M1}--\mainref{uct:M3} and logarithmic tail (\mainref{uct:gen-tail}) below.
+
+\subsubsection{Growth of the outer function}\label{uct:s2-outer}
+
+Let $h$ be the function of \ref{ct:outer}, so that $G_-=\zeta^{1/2}(1-\zeta)^{1/2}e^{h}$ and $G_+=b_{1/2}G_-$.
+
+\begin{result}[growth of $e^{-h}$ on the strip]{Lemma}\label{uct:outer-growth}
+The function $h$ extends holomorphically to $D(0,\frac12)\cup S\cup D(1,\frac12)$, is real on $(0,1)$, and satisfies $h(1-\zeta)=h(\zeta)$ and $h(0)=h(1)=0$. There is $C>0$ such that
+\begin{equation}\label{uct:eh-growth}
+ \bigl|e^{-h(\sigma+i\tau)}\bigr|\le C(1+\tau^2)
+ \qquad\bigl(\sigma+i\tau\in D(0,\tfrac12)\cup\overline S\cup D(1,\tfrac12)\bigr).
+\end{equation}
+Moreover, for $\varepsilon=\pm1$,
+\begin{equation}\label{uct:G-two-sided}
+ C'^{-1}(1+|\tau|)^{-1}\le|G_\varepsilon(\sigma+i\tau)|\le C'(1+|\tau|)^{-1}
+ \qquad(\sigma+i\tau\in\overline S,\ |\tau|\ge\tfrac12),
+\end{equation}
+so that $|G_\varepsilon(\zeta)/G_\varepsilon(\zeta+is)|\le C''(1+s)$ for $\zeta,\zeta+is\in\overline S$ with $|\Impart\zeta|,|\Impart(\zeta+is)|\ge\frac12$ and $s\ge0$, uniformly in $\Impart\zeta$ (in particular for $\Impart\zeta\ge\frac12$ and every $s\ge0$).
+\end{result}
+
+\begin{proof}
+Holomorphy on $S$ and on $D(0,\frac12)$, the symmetry $h(1-\zeta)=h(\zeta)$ (which gives $D(1,\frac12)$) and the real-symmetry $h(\bar\zeta)=\overline{h(\zeta)}$ (which makes $h$ real on $(0,1)$) are in the proof of \ref{ct:outer}(1)--(2).
+For $h(0)$, use the continuation formula of that proof: at $\zeta=0$ the integrand $u_r(t)/\sin(-i\pi t)=iu_r(t)/\sinh(\pi t)$ is odd and, since $u_r(t)=O(t^2)$, holomorphic near $t=0$, so the integral over $|t|\ge\frac12$ and the integral over the semicircle $\gamma_+$ both vanish. Thus $h(0)=0$, and $h(1)=h(0)=0$.
+
+For \eqref{uct:eh-growth} on $\overline S$ put $P_\sigma(s):=\sin(\pi\sigma)\cosh(\pi s)/(\sinh^2(\pi s)+\sin^2(\pi\sigma))>0$, the strip Poisson kernel of \ref{ct:outer}(1), so that $\int_\R P_\sigma=1$, $P_\sigma(s)\le\cosh(\pi s)/\sinh^2(\pi s)\le3e^{-\pi|s|}$ for $|s|\ge1$, and $\Rl h(\sigma+i\tau)=\int_\R P_\sigma(\tau-t)u_r(t)\,dt$ for $0<\sigma<1$.
+The function $m'(t)/t$ is positive and continuous on $[0,\infty)$ with value $\frac{\pi^2}{6}$ at $0$ and asymptotic $t^{-2}(1+o(1))$ at $\infty$, hence $m'(t)/t\ge c_0(1+t)^{-2}$, and therefore
+\[
+ u_r(t)=\tfrac12\log\frac{6\,m'(|t|)}{\pi^2|t|(1+t^2)}\ge-2\log(1+|t|)-C_1 .
+\]
+Since $1+|t|\le(1+|\tau|)(1+|\tau-t|)$,
+\[
+ \Rl h(\sigma+i\tau)\ge-2\log(1+|\tau|)-2\int_\R P_\sigma(s)\log(1+|s|)\,ds-C_1\ge-2\log(1+|\tau|)-C_2 ,
+\]
+because $\int_\R P_\sigma(s)\log(1+|s|)\,ds\le\log2+3\int_{|s|>1}|s|e^{-\pi|s|}\,ds$ uniformly in $\sigma$. Hence $|e^{-h}|=e^{-\Rl h}\le e^{C_2}(1+|\tau|)^2\le2e^{C_2}(1+\tau^2)$ on $S$, and on $\Rl\zeta\in\{0,1\}$ by continuity of $h$ on $\overline S$. On the left half of $D(0,\frac12)$, the identity $h(\zeta)+\overline{h(-\bar\zeta)}=2u_r(-i\zeta)$ follows by analytic continuation from the imaginary axis, using the boundary real part in \ref{ct:outer}(1) and the analytic extension of $u_r$ to the closed half-radius disc in its proof of (2). The strip bounds on $\Rl h$ (including its upper bound from \ref{ct:outer}(1)'s proof) and boundedness of $u_r$ thus give a uniform lower bound on $\Rl h$ there. The remaining half-disc is in $\overline S$, and symmetry gives the same conclusion on $D(1,\frac12)$.
+The same argument with $m'(t)/t\le C(1+t)^{-2}$ and $1+|t|\ge(1+|\tau|)/(1+|\tau-t|)$ gives $u_r(t)\le-2\log(1+|t|)+C_1'$ and $\Rl h(\sigma+i\tau)\le-2\log(1+|\tau|)+C_2'$, so $e^{-C_2}(1+|\tau|)^{-2}\le|e^{h}|\le e^{C_2'}(1+|\tau|)^{-2}$ on $\overline S$.
+Finally, for $|\tau|\ge\frac12$ we have $c_0(1+|\tau|)\le|\zeta(1-\zeta)|^{1/2}\le 2(1+|\tau|)$, which with the two-sided bound on $e^{h}$ gives \eqref{uct:G-two-sided} for $G_-$ (for $G_-^{-1}$ this is $C(1+|\tau|)$, one power better than $|\zeta(1-\zeta)|^{-1/2}\le2$ would give). For $G_+=b_{1/2}G_-$ it remains to note $\tanh\frac\pi4\le|b_{1/2}|\le1$: $|b_{1/2}(\sigma+i\tau)|^2=\frac{\sin^2x+\sinh^2y}{\cos^2x+\sinh^2y}\ge\tanh^2y\ge\tanh^2\frac\pi4$ with $x+iy=\frac\pi4-\frac{\pi\zeta}2$, $|y|=\frac{\pi|\tau|}{2}\ge\frac\pi4$, which together with $\sin^2x\le\cos^2x$ (as $|x|\le\frac\pi4$) gives $\tanh\frac\pi4\le|b_{1/2}|\le1$ and completes \eqref{uct:G-two-sided} for $G_+$. When both endpoints have imaginary part of absolute value at least $\frac12$, the ratio bound follows from $|G_\varepsilon(\zeta)|\le C'(1+|y|)^{-1}$, $|G_\varepsilon(\zeta+is)|^{-1}\le C'(1+|y+s|)$ and $1+|y+s|\le(1+|y|)(1+s)$, where $y=\Impart\zeta$.
+\end{proof}
+
+\subsubsection{Closed-form twisted transforms of \texorpdfstring{$F_*$}{F\_*} and \texorpdfstring{$g_1$}{g\_1}}\label{uct:s2-airy}
+
+Recall $F_*(u):=-\Ai(u)^2/(u-a_1)$ ($\int_\R F_*=0$) and $g_1(u):=\Ai(u)^2/(u-a_1)^2$ ($\int_\R g_1=1$). For $\delta_*\ge 0$, define the shifted extremal seed
+\begin{equation}\label{uct:Fstard}
+ F_{*,\delta_*}(u) := F_*(u) - \delta_*\,g_1(u) = \frac{\Ai(u)^2}{(a_1-u)^2}(a_1-\delta_*-u) \in \mathcal R_{\Ai},
+\end{equation}
+which satisfies $\int_\R F_{*,\delta_*}=-\delta_*$, $\beta_\infty(F_{*,\delta_*})=1$, and $F_{*,\delta_*}(u)\ge 0$ for all $u\le a_1-\delta_*$ (with a simple zero at $u=a_1-\delta_*$ and double zeros at $a_2,a_3,\dots$).
+
+\begin{result}[closed-form twisted transforms, asymptotics, and origin expansion]{Lemma}\label{uct:airy-trans}
+For all $\tilde w\in\C$ with $\Rl\tilde w\ge 0$:
+\begin{enumerate}
+\item[(1)] \emph{(Exact integral representations.)}
+\begin{align}
+ \widetilde F_*(i\tilde w) &= -\frac{k}{2\sqrt\pi}\,e^{a_1\tilde w-\tilde w^3/12}\int_0^{\tilde w} s^{-1/2}e^{-a_1 s+s^3/12}\,ds\nonumber\\
+ &= -\frac{k}{\sqrt\pi}\,\tilde w^{1/2}\,E(\tilde w), \label{uct:Fstar-int}\\
+ \widetilde g_1(i\tilde w) &= k\,e^{a_1\tilde w-\tilde w^3/12}\!\left(1 + \frac{1}{2\sqrt\pi}\int_0^{\tilde w}(\tilde w-s)s^{-1/2}e^{-a_1 s+s^3/12}\,ds\right)\nonumber\\
+ &= k\,E_1(\tilde w) + \frac{k}{\sqrt\pi}\,\tilde w^{3/2}\,E_2(\tilde w), \label{uct:g1-int}
+\end{align}
+with principal square root, where
+\begin{equation}\begin{gathered}
+ E(\tilde w):=\frac12\,e^{a_1\tilde w-\tilde w^3/12}\int_0^1 t^{-1/2}e^{-a_1\tilde w t+\tilde w^3 t^3/12}\,dt,
+ \qquad
+ E_1(\tilde w):=e^{a_1\tilde w-\tilde w^3/12},\\
+ E_2(\tilde w):=\frac12\,e^{a_1\tilde w-\tilde w^3/12}\int_0^1 (1-t)t^{-1/2}e^{-a_1\tilde w t+\tilde w^3 t^3/12}\,dt
+\end{gathered}\end{equation}
+are entire functions of $\tilde w\in\C$ with $E(0)=1$, $E'(0)=\frac23 a_1$, $E_1(0)=1$, $E_1'(0)=a_1$, and $E_2(0)=\frac23$. Along the decay rays $S_\pm:=\{r e^{\pm i\pi/3}:r\ge 0\}$ one has $\int_{S_\pm} s^{-1/2}e^{-a_1 s+s^3/12}\,ds=0$ and $\frac{1}{2\sqrt\pi}\int_{S_\pm} s^{1/2}e^{-a_1 s+s^3/12}\,ds=1$.
+\item[(2)] \emph{(Right half-plane asymptotics with derivatives.)} Uniformly for $\Rl w\ge 0$, $|w|\ge 2$, and every integer $r\ge 0$,
+\begin{equation}\label{uct:Fstar-asym}
+ \partial_w^r\!\left(w^{5/2}\widetilde F_*(ic_s w) - C_{\Ai}\right) = O_r(|w|^{-2-r}),
+ \qquad
+ \partial_w^r\widetilde g_1(ic_s w) = O_r(|w|^{-9/2-r}).
+\end{equation}
+In particular, $\phi_{c,\delta_*}(w):=c^{5/6}C_{\Ai}^{-1}w^{5/2}\widetilde F_{*,\delta_*}(ic_s c^{1/3}w)$ satisfies uniformly for $0\le \delta_*\le 1$, $\Rl w\ge 0$, $|w|\ge 2 c^{-1/3}$, and $r\in\{0,1,2,3\}$:
+\begin{equation}\label{uct:phicd-bnds}
+ \phi_{c,\delta_*}(w) = 1 + O\bigl(c^{-2/3}|w|^{-2}\bigr),
+ \qquad
+ |\partial_w^r(\phi_{c,\delta_*}(w)-1)| \le C_r c^{-2/3}|w|^{-2-r}.
+\end{equation}
+\item[(3)] \emph{(Exact small-$\tilde w$ expansion and real-axis / vertical bounds.)} For $0\le \delta_*\le 1$, $\Rl\tilde w\ge 0$, and $|\tilde w|\le 2$, writing $\mathcal R_{*,\delta_*}^{(2)}(\tilde w):=\widetilde F_{*,\delta_*}(i\tilde w)+k\delta_*+\frac{k}{\sqrt\pi}\tilde w^{1/2}+\delta_*ka_1\tilde w$:
+\begin{equation}\label{uct:Fstar-small}
+ |\mathcal R_{*,\delta_*}^{(2)}(\tilde w)| \le C|\tilde w|^{3/2},
+ \qquad
+ |\partial_q^j\mathcal R_{*,\delta_*}^{(2)}(iq)| \le C_j |q|^{3/2-j},
+ \qquad
+ |\partial_q^j\widetilde F_{*,\delta_*}(iq)| \le C_j |q|^{1/2-j}
+\end{equation}
+for $0<|q|\le 2$ and every integer $j\ge 1$ (note that for $\delta_*=0$ the linear term $\delta_*ka_1\tilde w$ vanishes identically). On the real half-line $x\ge 0$, $-\widetilde F_*(ix)>0$ for all $x>0$, $\widetilde g_1(ix)>0$ for all $x\ge 0$, and there exist $c_0,C_0>0$ such that for all $0\le \delta_*\le 1$ and $x>0$:
+\begin{equation}\label{uct:Fstar-real}
+ c_0\bigl(\min(x^{1/2},x^{-5/2})+\delta_*(1+x)^{-9/2}\bigr)
+ \le -\widetilde F_{*,\delta_*}(ix)
+ \le C_0\bigl(\min(x^{1/2},x^{-5/2})+\delta_*(1+x)^{-9/2}\bigr).
+\end{equation}
+Moreover, uniformly for $0\le \delta_*\le 1$, $x>0$, and $y\in\R$:
+\begin{align}
+ |\widetilde F_{*,\delta_*}(i(x+iy)) - \widetilde F_{*,\delta_*}(ix)| &\le C\,\frac{|y|}{x}\bigl(-\widetilde F_{*,\delta_*}(ix)\bigr)
+ \qquad (|y|\le x/4), \label{uct:Fstar-loc}\\
+ |\widetilde F_{*,\delta_*}(i(x+iy))| &\le C\bigl(-\widetilde F_{*,\delta_*}(ix)\bigr)
+ + C\,\mathbf 1_{\{x<1,\;|y|>x/2\}}\min(|y|^{1/2},1). \label{uct:Fstar-vert}
+\end{align}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) By (\mainref{ceo:O11n.7}) with $t=s=0$, $\int_\R\Ai(u)^2 e^{su}\,du = \frac{1}{2\sqrt{\pi s}}e^{s^3/12}$ for $\Rl s>0$. Differentiating $e^{-a_1\tilde w}\int_\R F_*(u)e^{\tilde w u}\,du$ gives $-e^{-a_1\tilde w}\int_\R\Ai(u)^2 e^{\tilde w u}\,du=-\frac{1}{2\sqrt{\pi\tilde w}}e^{-a_1\tilde w+\tilde w^3/12}$, and integrating from $0$ (using $\int_\R F_*=0$) yields the first equality in \eqref{uct:Fstar-int}. Similarly, differentiating $e^{-a_1\tilde w}\int_\R g_1(u)e^{\tilde w u}\,du$ twice gives $+\frac{1}{2\sqrt{\pi\tilde w}}e^{-a_1\tilde w+\tilde w^3/12}$ with initial value $\int_\R g_1=1$ and initial derivative $-\int_\R F_*=0$, yielding the first equality in \eqref{uct:g1-int}. Substituting $s=\tilde w t$ ($t\in[0,1]$) immediately produces the entire factorizations with $E,E_1,E_2$, and evaluating at $\tilde w=0$ gives $E(0)=\frac12\int_0^1 t^{-1/2}\,dt=1$, $E'(0)=a_1(1-\frac12\int_0^1 t^{1/2}\,dt)=\frac23 a_1$, and $E_2(0)=\frac12\int_0^1(1-t)t^{-1/2}\,dt=\frac23$. Finally, $\widetilde F_*(i\tilde w)\to 0$ and $\widetilde g_1(i\tilde w)\to 0$ as $|\tilde w|\to\infty$ along $S_\pm$ (by $|\widetilde F_*(i\tilde w)|\le k\|F_*\|_1$ and dominated convergence on $\Rl\tilde w>0$, and (\mainref{ceo:gauss.2}) for $\widetilde g_1$), while $e^{a_1\tilde w-\tilde w^3/12}$ grows super-exponentially along $S_\pm$ (as $\Rl(\tilde w^3)=-r^3$), forcing $\int_{S_\pm} s^{-1/2}e^{-a_1 s+s^3/12}\,ds=0$ and $\frac{1}{2\sqrt\pi}\int_{S_\pm} s^{1/2}e^{-a_1 s+s^3/12}\,ds=1$.
+
+(2) For $\Rl\tilde w\ge 0$, $|\tilde w|\ge 2c_s$: if $|\arg\tilde w|\le\frac\pi6$, put $s=\tilde w(1-u)$ ($u\in[0,1]$) in \eqref{uct:Fstar-int}, so $\Rl(s^3-\tilde w^3)=\Rl(\tilde w^3)((1-u)^3-1)\le 0$ and the substitution $t=\frac14\tilde w^3 u$ localizes to $t=O(1)$, yielding $\int_0^1(1-u)^{-1/2}e^{-\tilde w^3(u/4-u^2/4+u^3/12)+a_1\tilde w u}\,du = 4\tilde w^{-3}(1+4a_1\tilde w^{-2}+O(|\tilde w|^{-3}))$ with all $\tilde w$-derivatives losing one power of $|\tilde w|$ per differentiation. If $\arg\tilde w\in(\frac\pi6,\frac\pi2]$, part~(1) gives $\int_0^{\tilde w}=-\int_{\tilde w}^{\infty e^{i\pi/3}}$ along $s=\tilde w+v e^{i\pi/3}$ ($v\ge 0$), where $\Rl((s^3-\tilde w^3)/12)=\Rl(\frac14\tilde w^2 e^{i\pi/3})v+\Rl(\frac14\tilde w e^{2i\pi/3})v^2-\frac1{12}v^3\le -\frac18|\tilde w|^2 v-\frac1{12}v^3$, giving the identical expansion and derivative bounds; $\arg\tilde w\in[-\frac\pi2,-\frac\pi6)$ follows by conjugation. Substituting $\tilde w=c_s w$ gives the first bound in \eqref{uct:Fstar-asym} since $-\frac{2k}{\sqrt\pi c_s^{5/2}}=C_{\Ai}$. The same substitution in \eqref{uct:g1-int} gains an extra $|\tilde w|^{-2}$ from $(s-\tilde w)$, proving $\partial_w^r\widetilde g_1(ic_s w)=O_r(|w|^{-9/2-r})$ and \eqref{uct:phicd-bnds}.
+
+(3) Since $E,E_1,E_2$ are entire with $E(0)=1$ and $E_1(0)=1$, $E_1'(0)=a_1$, we have
+\begin{equation}
+ \mathcal R_{*,\delta_*}^{(2)}(\tilde w) = -\frac{k}{\sqrt\pi}\tilde w^{3/2}\,\frac{E(\tilde w)-1}{\tilde w} - \delta_*k\tilde w^2\,\frac{E_1(\tilde w)-1-a_1\tilde w}{\tilde w^2} - \frac{\delta_*k}{\sqrt\pi}\tilde w^{3/2} E_2(\tilde w),
+\end{equation}
+where all three quotients are entire. Differentiating termwise gives \eqref{uct:Fstar-small} for every $j\ge 1$. On the real half-line $x>0$, the integrand of \eqref{uct:Fstar-int} is strictly positive, so $-\widetilde F_*(ix)>0$ everywhere; combining the $x\downarrow 0$ limit $\frac{k}{\sqrt\pi}x^{1/2}$ with part~(2) gives $-\widetilde F_*(ix)\asymp\min(x^{1/2},x^{-5/2})$, and (\mainref{ceo:gauss.2}) gives $\widetilde g_1(ix)\asymp(1+x)^{-9/2}$, proving \eqref{uct:Fstar-real}.
+
+For \eqref{uct:Fstar-loc}--\eqref{uct:Fstar-vert}: if $x\ge 1$, part~(2) and $|\widetilde F_{*,\delta_*}(i\tilde w)|\le k\|F_{*,\delta_*}\|_1$ give $|\widetilde F_{*,\delta_*}(i\tilde w)|\le C(1+|\tilde w|)^{-5/2}$ on $\Rl\tilde w\ge 0$, so $|\widetilde F_{*,\delta_*}(i(x+iy))|\le C x^{-5/2}\le C'(-\widetilde F_{*,\delta_*}(ix))$ for all $y\in\R$, and Cauchy's estimate on the disc $|\tilde w-x|\le x/2$ yields \eqref{uct:Fstar-loc}. If $0<x<1$, \eqref{uct:Fstar-small} gives $|\widetilde F_{*,\delta_*}(i\tilde w)-\widetilde F_{*,\delta_*}(0)|\le C|\tilde w|^{1/2}$ on $|\tilde w|\le 2$, $\Rl\tilde w\ge 0$. On the disc $|\tilde w-x|\le x/2$ (which lies in $|\tilde w|\le\frac32$, $\Rl\tilde w\ge\frac12 x$), $|\widetilde F_{*,\delta_*}(i\tilde w)-\widetilde F_{*,\delta_*}(ix)|\le|\widetilde F_{*,\delta_*}(i\tilde w)-\widetilde F_{*,\delta_*}(0)|+|\widetilde F_{*,\delta_*}(ix)-\widetilde F_{*,\delta_*}(0)|\le C x^{1/2}\le C'(-\widetilde F_{*,\delta_*}(ix))$; Cauchy's estimate on $|\tilde w-x|\le x/2$ proves \eqref{uct:Fstar-loc}. For \eqref{uct:Fstar-vert} when $0<x<1$: on $|y|\le x/2$, $|\widetilde F_{*,\delta_*}(i(x+iy))|\le k\delta_*+C x^{1/2}\le C'(-\widetilde F_{*,\delta_*}(ix))$; on $x/2<|y|\le 1$, $|\widetilde F_{*,\delta_*}(i(x+iy))|\le k\delta_*+C(x+|y|)^{1/2}\le C'(-\widetilde F_{*,\delta_*}(ix))+C'|y|^{1/2}$; and on $|y|>1$, $|\widetilde F_{*,\delta_*}(i(x+iy))|\le k\|F_{*,\delta_*}\|_1\le C'$.
+\end{proof}
+
+\subsubsection{A globally positive rational--Airy floor seed and its Mellin lift}\label{uct:s2-pos}
+
+Note that $g_1+g_1'$ does \emph{not} obey a uniform $x^{-3/2}$ lower bound as $x\to+\infty$ (since $g_1'(-x)$ vanishes at the zeros of $\Ai'(-x)$ while $g_1(-x)=O(x^{-5/2})$). \mainref{u1c:U4a}(2) resolves this by subtracting $b f_1$ ($b>0$). Taking $b=\frac14$ preserves strict positivity on the \emph{entire} real line $\R$ as well as positive right-tail coefficient $\beta_+$, allowing us to construct its Mellin lift purely from \mainref{u1co:O3} and~\mainref{u1co:O5} (without invoking \mainref{u1c:U3}, which assumes $\int F_0<0$).
+
+\begin{result}[globally positive floor seed $S_{\mathrm{pos}}=g_1+g_1'-\frac14 f_1$ and its lift]{Lemma}\label{uct:pos-floor}
+Define
+\begin{equation}\label{uct:Spos-def}
+ S_{\mathrm{pos}}(u) := g_1(u) + g_1'(u) - \frac14 f_1(u) \in \mathcal R_{\Ai}.
+\end{equation}
+Then:
+\begin{enumerate}
+\item[(1)] \emph{(Global positivity and tail constants.)} $S_{\mathrm{pos}}(u)>0$ for every $u\in\R$, $S_{\mathrm{pos}}(-x)\ge c_{\mathrm{pos}}(1+x)^{-3/2}$ for all $x\ge |a_1|$ (with $c_{\mathrm{pos}}>0$), $\int_\R S_{\mathrm{pos}}=1+|a_1'|$, $\beta_\infty(S_{\mathrm{pos}})=\frac54$, and $\beta_+(S_{\mathrm{pos}})=\frac34>0$.
+\item[(2)] \emph{(Main-edge floor and reflected decay.)} Fix $m=4$ and let $W_{\mathrm{pos}}(w):=M_{\psi,c}(w)\widetilde S_{\mathrm{pos}}(ic_s w)$ be the B-spline multiplier of (\mainref{e28}) with spline width $\delta_0=\frac12\beta_1 K c^{-1/3}$. There is an absolute constant $K_*\ge 1$, and for every $U\ge 1$ a constant $c_{\mathrm{fl}}=c_{\mathrm{fl}}(U)>0$ independent of $K$, such that for every fixed $K\ge K_*$ there is $c_0(K,U)$ with the following property: for all $c\ge c_0(K,U)$ and all $L\in\R$ with $S_{\mathrm{eff}}(L)=\frac{c^{2/3}}{\pi^2}L\ge -U$,
+\begin{equation}\label{uct:pos-main-lb}
+ \xi I_{\mathrm{main}}[S_{\mathrm{pos}}](\xi)
+ \ge c_{\mathrm{fl}}\bigl(1 + S_{\mathrm{eff}}(L)_+\bigr)^{-3/2}
+ \qquad (\xi=e^L/\pi^2),
+\end{equation}
+while for the reflected edge, $|\xi I_{\mathrm{dual}}[S_{\mathrm{pos}}](\xi)|\le C_U K^{-4} c^{-1/2}$ on $-U\le S_{\mathrm{eff}}(L)\le 100$ and
+\begin{equation}\label{uct:pos-dual-ub}
+ \xi \bigl|I_{\mathrm{dual}}[S_{\mathrm{pos}}](\xi)\bigr|
+ \le C\,K^{-4}\,c^{-1}\min\bigl(L^{-1/4},L^{-3/2}\bigr)
+ \qquad (S_{\mathrm{eff}}(L)\ge 1).
+\end{equation}
+In particular, the $\varepsilon$-lift $f_{\mathrm{pos}}^\varepsilon:=L_c^\varepsilon[S_{\mathrm{pos}}]\in\mathcal A_c^\varepsilon$ ($\varepsilon\in\{+1,-1\}$) obeys $h_{\mathrm{norm}}^{\mathrm{fl}}(L)\ge\frac12 c_{\mathrm{fl}}(1+S_{\mathrm{eff}}(L)_+)^{-3/2}$ for all $S_{\mathrm{eff}}(L)\ge -U$ (once $K\ge K_*$ is fixed large enough) and $\varepsilon f_{\mathrm{pos}}^\varepsilon(0)=k(1+|a_1'|)+O(c^{-5/6})$.
+\item[(3)] \emph{(Pre-edge positivity and relative bounds.)} For all $c\ge 2$ and all $\delta_0>0$, $W_{\mathrm{pos}}(x)>0$ for every real $x\ge 0$, $|W_{\mathrm{pos}}(w)|\le C(1+\Rl w)^{-5/2}$ on $\Rl w\ge 0$, and there exists a constant $C_{\mathrm{pos}}>0$ (independent of $c$ and $\delta_0$) such that for every real $x>0$:
+\begin{equation}\label{uct:Wpos-preedge}
+\begin{gathered}
+ |W_{\mathrm{pos}}(w)| \le C_{\mathrm{pos}}\,W_{\mathrm{pos}}(x) \quad (\Rl w\ge x/2),\\
+ |W_{\mathrm{pos}}(x+iy)-W_{\mathrm{pos}}(x)| \le 4C_{\mathrm{pos}}\,\frac{|y|}{x}\,W_{\mathrm{pos}}(x) \quad (|y|\le x/4).
+\end{gathered}
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) By \mainref{u1c:U4a}(1)--(2), $\int_\R S_{\mathrm{pos}}=1+|a_1'|$, $\beta_\infty(S_{\mathrm{pos}})=1+\frac14=\frac54$, and $S_{\mathrm{pos}}(u)\ge c_{\mathrm{pos}}(1+|u|)^{-3/2}>0$ for all $u\le a_1$. For $u>a_1$ we have $\Ai(u)>0$. Recall $a_1\approx -2.3381<a_1'\approx -1.0188<0$, so $|a_1|<3$ and $|a_1'|<2$. On $u\in(a_1,1]$, $0<u-a_1<4$, so $g_1(u)-\frac14 f_1(u)=\Ai(u)^2(u-a_1)^{-2}(1-\frac14(u-a_1))>0$, whence $S_{\mathrm{pos}}(u)>g_1'(u)\ge 0$. For $u\ge 1$, set $h_{\Ai}(u):=\Ai'(u)^2-u\Ai(u)^2$. Since $\Ai''(u)=u\Ai(u)$, we have $h_{\Ai}'(u)=-\Ai(u)^2<0$ on $\R$ and $\lim_{u\to+\infty}h_{\Ai}(u)=0$, hence $\Ai'(u)^2>u\Ai(u)^2$ for all $u\in\R$. Because $u-a_1>u-a_1'>0$ and $1-a_1'<3$, for every $u\ge 1$ we obtain
+\begin{equation}
+ g_1'(u)-\frac14 f_1(u)
+ > \Ai(u)^2\left(\frac{u}{(u-a_1')^2}-\frac{1}{4(u-a_1)}\right)
+ > \frac{\Ai(u)^2}{u-a_1'}\left(\frac{u}{u-a_1'}-\frac14\right)
+ \ge \frac{\Ai(u)^2}{u-a_1'}\left(\frac13-\frac14\right) > 0,
+\end{equation}
+so $S_{\mathrm{pos}}(u)>g_1(u)>0$. As $u\to+\infty$, DLMF 9.7.5--9.7.6 give $g_1(u)=O(u^{-5/2}e^{-\frac43 u^{3/2}})$, $g_1'(u)\sim\frac{1}{4\pi}u^{-3/2}e^{-\frac43 u^{3/2}}$, and $-\frac14 f_1(u)\sim-\frac{1}{16\pi}u^{-3/2}e^{-\frac43 u^{3/2}}$, so $\beta_+(S_{\mathrm{pos}})=\frac34>0$.
+
+(2) By \mainref{u1co:O3}(2) (which requires only $S_{\mathrm{pos}}\in\mathcal R_{\Ai}$ and $\beta_\infty(S_{\mathrm{pos}})=\frac54>0$), fix $M_1\ge 1$ large enough that $C_{\mathrm{HB}}M_1^{-2}\le\frac18$, and then fix $K_*\ge 1$ large enough that $C_{\mathrm{HB}}K_*^{-4}\le\frac18$, $\pi^2 M_1 K_*^{-2}\le 0.002$, and $C_{\mathrm{mid}}\pi^2 M_1 K_*^{-2}$ is smaller than half the middle-band floor constant below. Take any fixed $K\ge K_*$ and $c\ge c_0(K,U)\ge\max(5.6\cdot 10^6,8K^3)$ (so $\delta_0=\frac12\beta_1 K c^{-1/3}\le 1$). We check three ranges of $S:=S_{\mathrm{eff}}(L)$:
+\begin{itemize}
+\item \emph{High band ($S\ge\max(100,M_1 K^{-2}c^{2/3})$):} \mainref{u1co:O3}(2) (\mainref{e4}) gives, since $C_{\mathrm{HB}}[M_1^{-2}+K^{-4}+S^{-1/2}]\le\frac38$ here (the last term because $S\ge M_1K^{-2}c^{2/3}\ge64C_{\mathrm{HB}}^2$ once $c\ge c_0(K)$), $\xi I_{\mathrm{main}}[S_{\mathrm{pos}}](\xi)\ge\frac58\,\xi\mathcal A_{S_{\mathrm{pos}}}(\xi)\ge\frac12\,\xi\mathcal A_{S_{\mathrm{pos}}}(\xi)=\frac{\gamma_0(S_{\mathrm{pos}})}{4\sqrt\pi}(\pi^2 S)^{-3/2}$, which obeys \eqref{uct:pos-main-lb}.
+\item \emph{Middle band ($100\le S\le M_1 K^{-2}c^{2/3}$):} Here $0<L\le\pi^2 M_1 K^{-2}\le 0.002$. Since $(S_{\mathrm{pos}})_\psi(-\tilde v-\frac{\varsigma}{2c_s})\ge c_1(1+S)^{-3/2}$ by part~(1) (with $c_1>0$ independent of $K$ and $\delta_0\le 1$), \mainref{u1co:O5}(2) (\mainref{e6}) gives $\xi I_{\mathrm{main}}[S_{\mathrm{pos}}](\xi)\ge\frac{k\beta_1}{\pi^2}c_1(1+S)^{-3/2}-C_{\mathrm{mid}}(S^{-3/2}L+c^{-5/2})\ge\frac{k\beta_1}{2\pi^2}c_1(1+S)^{-3/2}$ once $K\ge K_*$ makes $C_{\mathrm{mid}}\pi^2 M_1 K^{-2}\le\frac{k\beta_1}{4\pi^2}c_1$ and $c$ is large.
+\item \emph{Window ($-U\le S\le 100$):} By part~(1), $S_{\mathrm{pos}}$ has a positive minimum on $[-\beta_1\cdot 101,\beta_1 U+2]$, so $(S_{\mathrm{pos}})_\psi(-\beta_1 S-\frac{\varsigma}{2c_s})\ge c_U>0$, and \mainref{u1co:O5}(1) (\mainref{e5}) yields \eqref{uct:pos-main-lb} for $c\ge c_0(K,U)$.
+\end{itemize}
+The reflected bound \eqref{uct:pos-dual-ub} follows from \mainref{u1co:O3}(1) (\mainref{e3}). On $-U\le S\le 100$, (\mainref{e210}) with $r=0$ and $|K_0(i\tau,\xi)|\le e^{1/12}$, as in the proof of \mainref{u1co:O5}(1), give $|\xi I_{\mathrm{dual}}[S_{\mathrm{pos}}]|\le C(1+\delta_0c^{1/3})^{-4}c^{-1/2}\le C_UK^{-4}c^{-1/2}$ (recall $\delta_0c^{1/3}=\frac12\beta_1K$). Moreover $\varepsilon f_{\mathrm{pos}}^\varepsilon(0)=k\int S_{\mathrm{pos}}+\varepsilon W_{\mathrm{pos}}(c^{1/3})=k(1+|a_1'|)+O(c^{-5/6})$ follows from \mainref{ceo:O11ak} and \mainref{u1c:U2}(2) ((\mainref{e210}) at $v=0$). Since $\min(L^{-1/4},L^{-3/2})\le L^{-3/2}$ for all $L>0$ and $c^{-1}L^{-3/2}=\pi^{-3}S^{-3/2}$, taking $K_*$ large enough makes $|\xi I_{\mathrm{dual}}[S_{\mathrm{pos}}]|\le\frac12 c_{\mathrm{fl}}(1+S_+)^{-3/2}$ on all $S\ge -U$.
+
+(3) Since $S_{\mathrm{pos}}>0$ everywhere on $\R$, $\widetilde S_{\mathrm{pos}}(ic_s x)=k e^{-(c_s x)^3/12}\int_\R S_{\mathrm{pos}}(u)e^{c_s x u}\,du>0$ for all $x\ge 0$. For the lower bound put $y:=c_sx$. By (1) and the asymptotics there, $S_{\mathrm{pos}}(u)\ge c_3u^{-3/2}e^{-\frac43u^{3/2}}$ for $u\ge u_0$. The function $\varphi(u):=yu-\frac43u^{3/2}$ has $\varphi'(u)=y-2u^{1/2}$, maximum $\varphi(y^2/4)=y^3/12$, and $|\varphi''(u)|=u^{-1/2}\le3/y$ on $u\ge y^2/8$. On the window $|u-y^2/4|\le y^{1/2}$ we therefore have $\varphi(u)\ge y^3/12-\frac32$ and $u^{-3/2}\ge c_4y^{-3}$ for $y\ge y_0$. Since $S_{\mathrm{pos}}>0$, this gives $\int_\R S_{\mathrm{pos}}(u)e^{yu}\,du\ge2c_3c_4e^{-3/2}\,y^{-5/2}e^{y^3/12}$, hence $\widetilde S_{\mathrm{pos}}(ic_s x)\ge c_2(1+x)^{-5/2}$ for $x\ge X_0$; strict positivity and continuity on $[0,X_0]$ extend this lower bound to all $x\ge 0$. Meanwhile \mainref{u1c:U2}(2) gives $|\widetilde S_{\mathrm{pos}}(ic_s w)|\le C_*(1+|w|)^{-5/2}\le C_*(1+\Rl w)^{-5/2}$ on $\Rl w\ge 0$. Since $M_{\psi,c}(w)=\int_0^{\delta_0}e^{-c_s wt}\psi_m(t)\,dt$ with $\psi_m\ge 0$ obeys $|M_{\psi,c}(w)|\le M_{\psi,c}(\Rl w)\le 1$ and $M_{\psi,c}(x/2)\le 2^m M_{\psi,c}(x)$ for all $x>0$ (from $(1-e^{-t/2})/(t/2)\le 2(1-e^{-t})/t$), on $\Rl w\ge x/2$ we have
+\begin{equation}
+ |W_{\mathrm{pos}}(w)|
+ \le M_{\psi,c}(x/2)\cdot C_*(1+x/2)^{-5/2}
+ \le 2^m M_{\psi,c}(x)\cdot 2^{5/2} C_* c_2^{-1}\widetilde S_{\mathrm{pos}}(ic_s x)
+ = C_{\mathrm{pos}}\,W_{\mathrm{pos}}(x),
+\end{equation}
+with $C_{\mathrm{pos}}$ independent of $c$ and $\delta_0$. Cauchy's estimate on the disc $|w-x|\le x/2$ gives the local variation bound in \eqref{uct:Wpos-preedge}.
+\end{proof}
+
+\subsubsection{Strip-kernel splitting, exact floor integrals, and global ratio bounds}\label{uct:s2-split}
+
+\begin{result}[strip-kernel splitting, exact floor integrals, and global positivity ratios]{Lemma}\label{uct:strip-split}
+Let $H_*(\zeta):=\pi^2\cos(\pi\zeta)/\sin^2(\pi\zeta)$ and $H_{\mathrm{CE}}(\zeta):=\frac{\pi^2}{4\sin^2(\pi\zeta/2)}$ on $S=\{0<\Rl\zeta<1\}$. Then:
+\begin{enumerate}
+\item[(1)] \emph{(Exact algebraic splitting and boundary signs.)} On $\C\setminus\mathbb Z$,
+\begin{equation}\label{uct:H-split}
+ H_*(\zeta) = H_{\mathrm{CE}}(\zeta) - H_{\mathrm{CE}}(1-\zeta).
+\end{equation}
+On $\zeta=i\tau$ ($\tau\ne 0$), $H_{\mathrm{CE}}(i\tau)=-\frac{\pi^2}{4\sinh^2(\pi\tau/2)}<0$; on $\zeta=1+i\tau$, $H_{\mathrm{CE}}(1+i\tau)=+\frac{\pi^2}{4\cosh^2(\pi\tau/2)}>0$; and on $\sigma\in(0,1)$, $H_{\mathrm{CE}}(\sigma)>0$ with $|H_{\mathrm{CE}}(1-\sigma-i\tau)|\le H_{\mathrm{CE}}(1-\sigma)$ for all $\tau\in\R$.
+\item[(2)] \emph{(Exact floor-oscillation cancellation integrals.)} With $I_{\mathrm{fl}}, I_{\mathrm{osc}}^*, I_{\mathrm{osc}}^{\mathrm{CE}}, I_{\mathrm{osc}}^{\widehat h}$ from \eqref{uct:envelopes}:
+\begin{align}
+ \int_0^\infty\bigl(I_{\mathrm{osc}}^*(L) - I_{\mathrm{fl}}(L)\bigr)\,dL &= 0, \label{uct:int-star}\\
+ \int_0^\infty\bigl(I_{\mathrm{osc}}^{\mathrm{CE}}(L) - I_{\mathrm{fl}}(L)\bigr)\,dL &= -\frac{\pi}{2}\,\alpha_{\mathrm{osc}}, \label{uct:int-ce}\\
+ \int_0^\infty I_{\mathrm{osc}}^{\widehat h}(L)\,dL &= +\frac{\pi}{2}\,\alpha_{\mathrm{osc}}, \label{uct:int-hhat}
+\end{align}
+with $I_{\mathrm{osc}}^*(L)-I_{\mathrm{fl}}(L)=\frac{47}{20}\alpha_{\mathrm{fl}}L^{-1/2}+O(L^{1/2})$ and $I_{\mathrm{osc}}^{\mathrm{CE}}(L)-I_{\mathrm{fl}}(L)=-\frac{13}{20}\alpha_{\mathrm{fl}}L^{-1/2}+O(L^{1/2})$ as $L\downarrow 0$.
+\item[(3)] \emph{(Global strict ratio bounds for $H_{\mathrm{CE}}$.)} For every $\tau>0$ (putting $L=m(\tau)$):
+\begin{equation}\label{uct:global-ratios}
+ r_{\mathrm{CE}}(\tau) := \frac{I_{\mathrm{osc}}^{\mathrm{CE}}(L)}{I_{\mathrm{fl}}(L)} < 1,
+ \qquad
+ r_{\widehat h}(\tau;1) := \frac{I_{\mathrm{osc}}^{\widehat h}(L)}{I_{\mathrm{fl}}^{\widehat h}(L)} < 1,
+\end{equation}
+with $r_{\mathrm{CE}}(\tau)=1-\frac{13\pi^2}{240}\tau^2+O(\tau^4)=1-\frac{13}{20}L+O(L^2)$ and $r_{\widehat h}(\tau;1)=1-\frac{19\pi^2}{240}\tau^2+O(\tau^4)=1-\frac{19}{20}L+O(L^2)$ as $\tau\downarrow 0$. In particular, $1-r_{\mathrm{CE}}(\tau_0(L))\ge c_r\min(L,1)$ for all $L>0$.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) $\frac{1}{\sin^2(\pi\zeta/2)}-\frac{1}{\cos^2(\pi\zeta/2)}=\frac{\cos^2(\pi\zeta/2)-\sin^2(\pi\zeta/2)}{\sin^2(\pi\zeta/2)\cos^2(\pi\zeta/2)}=\frac{4\cos(\pi\zeta)}{\sin^2(\pi\zeta)}$, giving \eqref{uct:H-split}. On $\zeta=1-\sigma-i\tau$, $|\cos(\frac\pi2(\sigma+i\tau))|^2=\cos^2(\frac{\pi\sigma}{2})+\sinh^2(\frac{\pi\tau}{2})\ge\cos^2(\frac{\pi\sigma}{2})$, giving $|H_{\mathrm{CE}}(1-\sigma-i\tau)|\le H_{\mathrm{CE}}(1-\sigma)$.
+
+(2) Substituting $L=m(\tau)$, $dL=m'(\tau)\,d\tau$ cancels $m'(\tau)$ in every oscillatory integral, leaving elementary primitives:
+\begin{equation}\begin{aligned}
+ \int_{m(\varrho)}^\infty I_{\mathrm{osc}}^*(L)\,dL
+ &= \alpha_{\mathrm{osc}}\int_\varrho^\infty \frac{\pi^2\cosh(\pi\tau)}{\sinh^2(\pi\tau)}\,d\tau
+ = \alpha_{\mathrm{osc}}\frac{\pi}{\sinh(\pi\varrho)}
+ = \frac{\alpha_{\mathrm{osc}}}{\varrho} + O(\varrho),\\
+ \int_{m(\varrho)}^\infty I_{\mathrm{osc}}^{\mathrm{CE}}(L)\,dL
+ &= \alpha_{\mathrm{osc}}\int_\varrho^\infty \frac{\pi^2}{4\sinh^2(\pi\tau/2)}\,d\tau
+ = \alpha_{\mathrm{osc}}\frac{\pi}{2}\Bigl(\coth\frac{\pi\varrho}{2}-1\Bigr)
+ = \frac{\alpha_{\mathrm{osc}}}{\varrho} - \frac{\pi}{2}\alpha_{\mathrm{osc}} + O(\varrho),\\
+ \int_0^\infty I_{\mathrm{osc}}^{\widehat h}(L)\,dL
+ &= \alpha_{\mathrm{osc}}\int_0^\infty \frac{\pi^2}{4\cosh^2(\pi\tau/2)}\,d\tau
+ = \alpha_{\mathrm{osc}}\frac{\pi}{2}\Bigl[\tanh\frac{\pi\tau}{2}\Bigr]_0^\infty
+ = \frac{\pi}{2}\alpha_{\mathrm{osc}}.
+\end{aligned}\end{equation}
+Meanwhile, since $m(\varrho)=\frac{\pi^2}{12}\varrho^2(1+O(\varrho^2))$ and $\frac{4\sqrt3}{\pi}\alpha_{\mathrm{fl}}=\alpha_{\mathrm{osc}}$,
+\begin{equation}
+ \int_{m(\varrho)}^\infty I_{\mathrm{fl}}(L)\,dL
+ = \frac{2\alpha_{\mathrm{fl}}}{\sqrt{m(\varrho)}}
+ = \frac{2\alpha_{\mathrm{fl}}}{\frac{\pi}{2\sqrt3}\varrho(1+O(\varrho^2))}
+ = \frac{\alpha_{\mathrm{osc}}}{\varrho} + O(\varrho).
+\end{equation}
+Subtracting and letting $\varrho\downarrow 0$ proves \eqref{uct:int-star}--\eqref{uct:int-hhat}. Expanding $m(\tau)=\frac{\pi^2}{12}\tau^2(1-\frac{7\pi^2}{120}\tau^2+O(\tau^4))$ gives the small-$L$ asymptotics.
+
+(3) Put $x:=\frac{\pi\tau}{2}>0$ and $t:=x^2/3>0$, so $m(\tau)=\ell(x)=\log(x\coth x)$, $m'(\tau)=\frac\pi2\ell'(x)$, and $e^{m(\tau)}=x\coth x$. The elementary comparison inequalities \mainref{mat:T4}(a) state $\ell(x)<\frac{x^2}{3\sqrt{1+t}}$ and $\ell'(x)>\frac{2x}{3(1+t)^{3/2}}$ strictly for all $x>0$. Substituting both into $r_{\mathrm{CE}}(\tau)=2\sqrt3\,\frac{\ell(x)^{3/2}}{\ell'(x)\sinh^2 x}$ gives
+\begin{equation}
+ r_{\mathrm{CE}}(\tau) < \frac{x^2(1+x^2/3)^{3/4}}{\sinh^2 x}
+ < \frac{(1+x^2/3)^{3/4}}{(1+x^2/6)^2} < 1,
+\end{equation}
+since $\sinh x > x(1+x^2/6)$ and $(1+x^2/6)^8 - (1+x^2/3)^3 = \frac13 x^2 + \frac49 x^4 + \frac{2}{9}x^6 + \dots > 0$ coefficientwise for $x>0$. Likewise, substituting into $r_{\widehat h}(\tau;1)=\frac{2}{\sqrt3}\frac{x\sqrt{\ell(x)}}{\ell'(x)\sinh x\cosh x}$ and using $\sinh(2x)>2x(1+2t+\frac65 t^2)$ gives
+\begin{equation}
+ r_{\widehat h}(\tau;1) < \frac{2x(1+t)^{5/4}}{\sinh(2x)}
+ < \frac{(1+t)^{5/4}}{1+2t+\frac65 t^2} < 1,
+\end{equation}
+since $(1+2t+\frac65 t^2)^4 - (1+t)^5 = 3t + \frac{94}{5}t^2 + \frac{254}{5}t^3 + \dots > 0$ coefficientwise for $t>0$. For the quantitative bound, $1+t\le(1+\frac t2)^2$ gives $(1+t)^{3/4}/(1+\frac t2)^2\le(1+\frac t2)^{-1/2}$, so $r_{\mathrm{CE}}(\tau)<(1+\frac t2)^{-1/2}$. For $w\in(0,1)$ one has $1-w\ge\frac12(1-w^2)$, whence $1-r_{\mathrm{CE}}(\tau)\ge\frac12\bigl(1-(1+\frac t2)^{-1}\bigr)=\frac{t}{4+2t}\ge\frac16\min(t,1)$. Since $L=\ell(x)<x^2/3=t$, this gives $1-r_{\mathrm{CE}}(\tau_0(L))\ge\frac16\min(L,1)$, that is, $c_r=\frac16$ for all $L>0$ (no expansion at $L\downarrow0$ is needed).
+\end{proof}
+
+\subsubsection{Mellin-strip Laplace floor-bump operator}\label{uct:s2-bump}
+
+Fix a smooth nondecreasing transition function $\chi\in C^\infty(\R;[0,1])$ with $\chi\equiv 0$ on $(-\infty,\frac12]$ and $\chi\equiv 1$ on $[1,\infty)$. Given $\delta_L\in(0,\frac14]$ and a smooth function $B_0\in C^\infty((0,\infty))$ obeying $|B_0^{(r)}(L)|\le C_r L^{-\alpha-r}$ for $L>0$ and all $r\ge 0$ (where either $\alpha=\frac32$ with $B_0(L)=O(L^{-3/2})$ as $L\to\infty$, or $\alpha\in\{\frac12,\frac32\}$ with $|B_0^{(r)}(L)|\le C_r L^{-\alpha-r}e^{-L}$ for $L\ge 1$), define
+\begin{equation}\label{uct:B-bump}
+ B(L) := \chi(L/\delta_L)\,B_0(L),
+ \qquad
+ \widehat B(s) := \int_{\delta_L/2}^\infty e^{-s L} B(L)\,dL \qquad (\Rl s\ge 0).
+\end{equation}
+Then $\operatorname{supp}B\subset[\delta_L/2,\infty)$ and $|B^{(r)}(L)|\le C'_r L^{-\alpha-r}$ uniformly in $\delta_L\in(0,\frac14]$ for every $r\ge 0$.
+
+\begin{result}[Common Laplace-symbol estimates for the bump operator]{Lemma}\label{uct:bump-symbol}
+Fix $b>0$, $\alpha\in\R$, $\beta\ge3/2$, and positive cutoff-comparison constants. For sufficiently large $c$ let $c^{-1/2}\lesssim\delta\lesssim c^{-2/5}$ and let $B$ be real-valued and smooth, supported in $[b\delta,\infty)$, with
+\[
+ |B^{(r)}(x)|\le C_r M x^{-\alpha-r}\quad(b\delta\le x\le1),
+ \qquad |B^{(r)}(x)|\le C_r M x^{-\beta-r}\quad(x\ge1),\qquad \beta\ge3/2 .
+\]
+Write $\Lambda_p(\delta)=1+\delta^{1-p}$ for $p\ne1$ and $\Lambda_1(\delta)=1+\log(1/\delta)$. Set $\widehat B(s)=\int e^{-sx}B(x)\,dx$ on $\Rl s\ge0$, $\Delta W_c(\zeta)=c^{-1/3}\widehat B(c\zeta)$, and define its main and reflected normalized densities by
+\[
+ \Delta h_{\rm main}(L)=\frac{c^{1/3}}{2\pi}\int_\R K_0(i\tau,\xi)\Delta W_c(i\tau)\,d\tau,\qquad
+ \Delta h_{\rm refl}(L)=\frac{c^{1/3}}{2\pi}\int_\R K_0(i\tau,\xi)\Delta W_c(1-i\tau)\,d\tau
+ \quad(\xi=e^L/\pi^2).
+\] Then $\Delta W_c$ satisfies the admissibility conditions of \mainref{uct:admiss} with H\"older exponent $1/2$. All constants in the estimates below may depend on the fixed symbol orders, cutoff-comparison constants and the indicated derivative seminorm bounds, not on $c,\delta,L,M$; the budget $M>0$ may depend on $c$. One has
+\[
+ |\widehat B(c(\sigma+i\tau))|
+ \le C_r M\Lambda_\alpha(\delta)e^{-bc\sigma\delta}(1+c\delta|\tau|)^{-r}
+ \quad(0\le\sigma\le1).
+\]
+Moreover, for $L\le b\delta/2$ the main density is bounded by
+$CM(c\delta)^{-1}\Lambda_\alpha(\delta)e^{-\kappa c\delta^{3/2}}$, and the reflected density, for every $L$, by
+$CM(c\delta)^{-1}\Lambda_\alpha(\delta)e^{-bc\delta/2}\min(1,L_+^{-2})$.
+\end{result}
+\begin{proof}
+The $L^1$ bound is $CM\Lambda_\alpha(\delta)$. For any integer $r_1\ge r$ with $\alpha+r_1>1$, integrating by parts against the \emph{full} exponential $e^{-c(\sigma+i\tau)x}$ retains $e^{-bc\sigma\delta}$ and bounds the transform by
+$C_{r_1}M\delta^{1-\alpha}(c\delta|\tau|)^{-r_1}e^{-bc\sigma\delta}$; all boundary terms vanish. Taking the minimum with the $L^1$ bound proves the estimate. The admissibility at $\zeta=0$ follows from $\int |B(x)|\min(c|\zeta|x,2)\,dx=O_c(|\zeta|^{1/2})$, splitting at $x=(c|\zeta|)^{-1}$. At $\zeta=1$ holomorphy and Cauchy estimates apply. For the boundary derivatives at $\zeta=0$, one may differentiate the transform with positive real damping first. For $j=1,2$, split the transform of $x^jB(x)$ by a smooth cutoff at $x=|s|^{-1}$ for real frequency $s\ne0$, $|s|\le1$. The bounded part is $O_c(|s|^{1/2-j})$ and the remaining part has the same bound after $j+1$ integrations by parts, since the differentiated tail is $O(x^{-5/2})$. These bounds and identities persist as the damping tends to zero: equivalently on any compact frequency interval away from zero use the integrated-by-parts absolutely convergent representation. For $|s|\ge1$, arbitrarily many integrations by parts give rapid decay of these derivatives. This verifies \mainref{uct:M1}--\mainref{uct:M3}.
+
+For the main density use the admissible representation (\mainref{uct:vert-rep}) on $\sigma=k\sqrt{\delta}$, with fixed sufficiently small $k>0$ (so no extra contour-shift hypothesis is needed). The phase bound of \mainref{mat:T3}(3) gives a total exponent at most $c(\sigma(L-b\delta)+O(\sigma^3))\le-\kappa c\delta^{3/2}$, and integrating $(1+c\delta|\tau|)^{-2}$ yields $(c\delta)^{-1}$.
+
+For reflection, the same full-exponential integrations applied to $(icx)^j B(x)$, $j\le2$, give
+\[
+ |\partial_\tau^j\widehat B(c(1-i\tau))|
+ \le C_{j,r}M\Lambda_\alpha(\delta)e^{-bc\delta/2}(1+c\delta|\tau|)^{-r}.
+\]
+Indeed, retain the factor $e^{-bc\delta/2}$ and absorb the polynomial factors in $c,x,\delta^{-1}$ into the remaining exponential, using $c\delta\gtrsim\sqrt c$. The reflected integral is the Fourier integral against $e^{icL\tau}$ with amplitude $(1-i\tau)^{-1/2}e^{B_c(i\tau)-ic\int_0^\tau m}\widehat B(c(1-i\tau))$. The prefactor and its first two derivatives are bounded by $C(1+c)^j(1+|\tau|)^C$ for $j=0,1,2$, by \eqref{ct:binet-decay} and the bounds on $m,m'$. Thus the absolute estimate and, for $L\ge1$, two integrations by parts against $e^{icL\tau}$ give the stated reflected bound (take $r$ large enough to absorb the fixed polynomial). This avoids a saddle split in the reflected integral.
+
+Finally, by exact Fourier inversion, $\frac{c}{2\pi}\int_\R e^{icL\tau}\widehat B(ic\tau)\,d\tau=B(L)$, so
+\begin{equation}\label{uct:E0-def}
+\begin{gathered}
+ \Delta h_{\mathrm{main}}(L) - c^{-1}B(L)
+ = \frac{1}{2\pi}\int_\R E_0(\tau)\,e^{icL\tau}\widehat B(ic\tau)\,d\tau,\\
+ E_0(\tau) := (1-i\tau)^{-1/2}e^{B_c(i\tau)}e^{-ic\int_0^\tau m(u)\,du} - 1.
+\end{gathered}
+\end{equation}
+
+\end{proof}
+
+\begin{result}[Weighted Taylor inversion and uniform far-band bound]{Lemma}\label{uct:bump-weighted}
+Under the hypotheses of \ref{uct:bump-symbol}, suppose at a point $L\ge b\delta/2$ that $|B^{(k)}(L)|\le C_k M_{\rm loc}(L)L^{-k}$ for $1\le k\le9$. Then
+\[
+ |\Delta h_{\rm main}(L)-c^{-1}B(L)|
+ \le C M_{\rm loc}(L)(c^{-2}L^{-1}+c^{-3}L^{-3})
+       +CM\Lambda_\alpha(\delta)c^{-2}\delta .
+\]
+For $L\ge\frac14\log c$ one has, independently of the local bound,
+\[
+ |\Delta h_{\rm main}(L)-c^{-1}B(L)|
+ \le CM(1+c^{-2}\delta^{3-\alpha})c^{-2}L^{-2}.
+\]
+\end{result}
+\begin{proof}
+Use the exact identity \eqref{uct:E0-def}. Put $h=c^{-1/2}$, $v=\tau/h$ (so $c\tau=v/h$). The only Taylor expansion needed is in the real parameter $h$. Write $F(z)=z^{-3}\int_0^z m(t)\,dt$ with its smooth even extension at zero, and define
+\[
+ U(h,v)=(1-ihv)^{-1/2}
+ \exp\!\left[
+  \frac{h^2}{12}((1-ihv)^{-1}-1)
+  -ihv^3F(hv)
+ \right]-1 .
+\]
+Only the first Binet term is needed. In its defining integral subtract $1/12$; the difference of the Binet densities is bounded by $Ct^2$ for all $t\ge0$. Integrating $c^j t^{2+j}e^{-ct}$ for $j\le2$ bounds the error and its first two $\tau$-derivatives by $O(c^{-3})$. The difference at $\tau=0$ is subtracted in $B_c$, so the zeroth error is $O(c^{-3}|\tau|)$ as well. After $\tau=hv$ the error and its first two $v$-derivatives are therefore bounded by $Ch^7(1+|v|)$ on $|v|\le h^{-1/10}$. Multiplication by the other factors, whose first two $v$-derivatives are bounded there, gives the same bound for $E_0(hv)-U(h,v)$.
+
+For any fixed integer $N\ge1$ real Taylor's theorem with integral remainder gives
+\begin{equation}\label{uct:weighted-taylor}
+ U(h,v)=\sum_{n=1}^{N-1}h^n p_n(v)+R_N(h,v),\qquad
+ |\partial_v^j R_N(h,v)|\le C_N h^N(1+|v|)^{3N}\quad(j=0,1,2)
+\end{equation}
+on $|h|(1+|v|)^3\le k_0$ for a fixed small $k_0$. To see the derivative bound, write the exponent as $h^2$ times a smooth function of $hv$ vanishing at zero, plus $-ihv^3 F(hv)$. Its $h$-derivative of order $r\ge1$ is $O_r((1+|v|)^{3r})$ there, also after up to two $v$-derivatives: differentiate the displayed factors, using bounded derivatives of $F$, $|hv|\le k_0$, and $|h|(1+|v|)^3\le k_0$. The undifferentiated exponent and its first two $v$-derivatives are bounded. The product and chain rules give the same bound for $\partial_h^r U$ and its first two $v$-derivatives. Integrating the Taylor remainder along the real segment from $0$ to $h$ proves \eqref{uct:weighted-taylor}; no complex-parameter remainder theorem is required.
+
+Each $p_n$ is a polynomial of degree at most $3n$ with no constant term. More explicitly, each term $h^n v^k$ has $k\ge1$, $k-n$ even, and $j=(k-n)/2\le k/3$, as follows by expanding the three smooth factors at zero and multiplying the finite Taylor polynomials: the phase terms have $(n,k)=(2l+1,2l+3)$, the prefactor has $(n,k)=(l,l)$, and the Binet terms have $(n,k)=(l+2,l)$ with $l\ge1$. These properties are preserved by products. Returning to $\tau$, each term is a constant times $c^j\tau^k$. For reference the first three weights give
+\begin{align*}
+ p_1(v)&=i(v/2-\pi^2v^3/36),\\
+ p_2(v)&=-3v^2/8+\pi^2v^4/72-\pi^4v^6/2592,\\
+ p_3(v)&=i\left(v/12-5v^3/16+
+       (7\pi^4/7200+\pi^2/96)v^5-\pi^4v^7/5184+
+       \pi^6v^9/279936\right).
+\end{align*}
+Thus the explicit polynomial of degree nine is unchanged. It will also suffice in the far band for every profile used in the construction.
+
+\emph{Local estimate.} Take $N=4$ and split at $|v|=h^{-1/10}$. Since $\delta\gtrsim h$, the transform bound in \ref{uct:bump-symbol} is $CM\Lambda_\alpha(\delta)(1+|v|)^{-r}$ for arbitrary $r$. Integrating the remainder and the Binet error against it (with $d\tau=h\,dv$) gives $O(M\Lambda_\alpha h^5)\le CM\Lambda_\alpha c^{-2}\delta$. Outside the split the exact factor $E_0$ is bounded and the finite polynomial has fixed degree in $v$ with bounded coefficients. Arbitrarily rapid transform decay gives the same estimate there. The inverse of each monomial $c^j\tau^k$ is exactly $i^{-k}c^{j-k-1}B^{(k)}(L)$. For $k=1,2$ use $j\le0$ and $cL\gtrsim1$; for $k\ge3$, $L\le1$, use
+$c^{j-k+2}L^{3-k}\lesssim c^{j-(k-1)/2}\le1$ (here $2j\le k-1$).
+For $L\ge1$ use $c^{j-k+1}L^{1-k}\le1$. These give the local bound stated.
+
+\emph{Far estimate.} Choose a fixed smooth cutoff $\chi_1=1$ on $x\le1$, $=0$ on $x\ge2$, and split $B=B_{\rm near}+B_{\rm tail}$ using $\chi_1$ and $1-\chi_1$. For large $c$, $L\ge(\log c)/4>2$.
+For the compact part every inverse polynomial vanishes at $L$, by support. Put $A=M\Lambda_{\alpha-2}(\delta)$. The second absolute moment of $B_{\rm near}$ is $O(A)$ and, for $j\le2$,
+\[
+ |\partial_v^j\widehat B_{\rm near}(iv/h)|\le C_{j,r} A h^{-2}(1+|v|)^{-r}
+ \quad(r\ge0).
+\]
+For the zero-frequency bound use $x^j\le C\delta^{j-2}x^2$ on the support and $h^{-j}\delta^{j-2}\lesssim h^{-2}$. For rapid decay use integration by parts on $x^jB_{\rm near}(x)$: its $r$-th derivative has $L^1$ bound $C_r A\delta^{j-2-r}$, by the same weighted symbol estimate and the cutoff derivatives, and $\delta\gtrsim h$. Take $N=4$ in \eqref{uct:weighted-taylor} when $\alpha\le4$, and $N=7$ otherwise. On $|v|\le h^{-1/10}$ the exact remainder (including the Binet error) times the compact transform has second derivative of $L^1$ size $O(Ah^{N-2})$ by the product rule. On the complement, the first two derivatives of $E_0(hv)$ are bounded by fixed powers of $h^{-1},1+|v|$ by \eqref{ct:binet-decay} and the $m$-bounds, and the finite polynomial has bounded coefficients; taking $r$ sufficiently large gives $O(Ah^{N-2})$ there as well. Two integrations by parts on the full line (there is no boundary term at the split, which was only used for estimating the derivative) against $e^{iLv/h}$ therefore give $O(Ah^{N+1}L^{-2})$, including the Jacobian $h$.
+For $\alpha\le4$, $h^5\Lambda_{\alpha-2}(\delta)\lesssim h^4$ since $\delta\gtrsim h$ (at $\alpha=3$ use $h\log(1/\delta)=O(1)$). Thus the degree-nine polynomial suffices for all our profiles, which have $\alpha\le7/2$. For $\alpha>4$ the more general bound follows from $h^8\Lambda_{\alpha-2}(\delta)=h^8(1+\delta^{3-\alpha})\le h^4+h^8\delta^{3-\alpha}$. The order-seven remainder is covered by the first Binet approximation proved above.
+
+For the tail use instead the unscaled frequency $s=c\tau$, and put $\mathscr{E}(s)=E_0(s/c)$ and $T(s)=\widehat B_{\rm tail}(is)$. The smooth tail has no small support scale. The same cutoff and integration-by-parts proof as for the boundary derivatives in \ref{uct:bump-symbol} gives $|T(s)|\le CM$ and $|T^{(j)}(s)|\le CM|s|^{1/2-j}$ for $0<|s|\le1$, $j=1,2$, and rapid decay of all three functions for $|s|\ge1$. On $|s|\le\sqrt c$, the explicit $E_0$, $m(s/c)=O(s^2/c^2)$ and the Binet derivative bounds give $|\mathscr{E}'(s)|+|\mathscr{E}''(s)|\le C/c$; since $\mathscr{E}(0)=0$, $|\mathscr{E}(s)|\le C|s|/c$. Thus $(\mathscr{E}T)''$ is integrable there with norm $O(M/c)$ (the only possible singularity is $O(M|s|^{-1/2}/c)$). Both $\mathscr{E}T$ and its first derivative have matching limits at zero, because $\mathscr{E}T'=O(M|s|^{1/2}/c)$. On $|s|\ge\sqrt c$ use polynomial bounds for $\mathscr{E}$ and its derivatives and the rapid decay of $T$ to get the same norm. Two integrations by parts in $s$ in \eqref{uct:E0-def}, now with the Jacobian $c^{-1}$, yield $O(M c^{-2}L^{-2})$. Summing proves the far estimate.
+\end{proof}
+
+\subsection{Construction for the Hankel thresholds, \texorpdfstring{$\varepsilon=\pm 1$}{eps = +-1}}\label{uct:sec3}
+
+Fix $\varepsilon\in\{+1,-1\}$ and define the normalized outer-twisted single-seed multiplier on $S=\{0<\Rl\zeta<1\}$ for $0\le \delta_*\le c^{-1/3}$:
+\begin{equation}\label{uct:Wseed-def}
+ \widetilde W_c^{\mathrm{seed},\varepsilon}(\zeta)
+ := -\frac{c^{5/6}}{|C_{\Ai}|\,\phi_{c,\delta_*}(1)}\,\zeta^{5/2}(1-\zeta)^{5/2}
+ \widetilde F_{*,\delta_*}(ic_s c^{1/3}\zeta)\,\widetilde F_{*,\delta_*}(ic_s c^{1/3}(1-\zeta))\,\frac{H_*(\zeta)}{G_\varepsilon(\zeta)},
+\end{equation}
+where $\phi_{c,\delta_*}(1)=c^{5/6}C_{\Ai}^{-1}\widetilde F_{*,\delta_*}(ic_s c^{1/3})=1+O(c^{-2/3})$ by \eqref{uct:phicd-bnds}. Since $C_{\Ai}=-|C_{\Ai}|<0$, this simplifies to
+\begin{equation}\label{uct:Wseed-alt}
+ \widetilde W_c^{\mathrm{seed},\varepsilon}(\zeta)
+ = \frac{\phi_{c,\delta_*}(1-\zeta)}{\phi_{c,\delta_*}(1)}\,\zeta^{5/2}\frac{H_*(\zeta)}{G_\varepsilon(\zeta)}\,\widetilde F_{*,\delta_*}(ic_s c^{1/3}\zeta).
+\end{equation}
+Because $H_*(1-\zeta)=-H_*(\zeta)$ (cancelling the simple zero of $G_+$ at $\zeta=\frac12$) and $G_\varepsilon(1-\zeta)=-\varepsilon G_\varepsilon(\zeta)$, $\widetilde W_c^{\mathrm{seed},\varepsilon}$ is holomorphic on $S$, continuous on $\overline S$, real-symmetric, and satisfies $\widetilde W_c^{\mathrm{seed},\varepsilon}(1-\zeta)=\varepsilon\widetilde W_c^{\mathrm{seed},\varepsilon}(\zeta)$. Near $\zeta=0$, $\zeta^{5/2}H_*(\zeta)/G_\varepsilon(\zeta)=\zeta^2 H_*(\zeta)(1-\zeta)^{-1/2}e^{-h(\zeta)}[b_{1/2}(\zeta)^{-1}]$ is holomorphic on $|\zeta|<\frac12$ (\ref{ct:outer}(2), \ref{uct:outer-growth}), while on $\overline S$ we have $|H_*(\sigma+i\tau)|\le C(1+|\tau|)^{-2}$ for $|\tau|\ge\frac12$ (in fact $O(e^{-\pi|\tau|})$) and $|G_\varepsilon(\sigma+i\tau)|^{-1}\le C(1+|\tau|)^2$ for $|\tau|\ge\frac12$ (\ref{uct:outer-growth}). Combining with \ref{uct:airy-trans}(2)--(3) verifies hypotheses \mainref{uct:M1}--\mainref{uct:M3} of \mainref{uct:admiss} with $\alpha=\frac12$, so $\widetilde W_c^{\mathrm{seed},\varepsilon}$ defines an admissible $f_c^{\mathrm{seed},\varepsilon}\in\mathcal A_c^\varepsilon$ with exact vacuum value
+\begin{equation}\label{uct:Wseed-vac}
+ \varepsilon f_c^{\mathrm{seed},\varepsilon}(0) = \widetilde W_c^{\mathrm{seed},\varepsilon}(0) = \widetilde F_{*,\delta_*}(0) = -k\delta_*.
+\end{equation}
+
+\begin{result}[four-regime asymptotics of $\widetilde W_c^{\mathrm{seed},\varepsilon}$]{Proposition}\label{uct:seed-asymp}
+Let $h_{\mathrm{norm}}^{\mathrm{seed}}(L)$ be the normalized density \eqref{uct:hnorm} of $\widetilde W_c^{\mathrm{seed},\varepsilon}$ ($0\le \delta_*\le c^{-1/3}$), let $S_{\mathrm{eff}}(L):=\frac{c^{2/3}}{\pi^2}L$, let $\delta_L:=c^{-2/5}$, and let $\kappa_0(L)\in(1,1+L/4]$ be the cubic normal-form coefficient of \mainref{u1co:O4} (valid for $L\le 0.002$). Then for all sufficiently large $c\ge 5.6\cdot 10^6$ (ensuring $\delta_L<0.002$):
+\begin{enumerate}
+\item[(1)] \emph{(Fixed Airy window.)} For $|S_{\mathrm{eff}}(L)|\le S_w$ ($S_w:=100$),
+\begin{equation}\label{uct:seed-win}
+ h_{\mathrm{norm}}^{\mathrm{seed}}(L)
+ = \frac{k}{c_s}\,F_{*,\delta_*}\!\left(-\beta_1 S_{\mathrm{eff}}(L) + \beta_1c_0^{\varepsilon} c^{-1/3}\right)
+ + O_{S_w}(c^{-2/3}).
+\end{equation}
+\item[(2)] \emph{(Middle band.)} For $S_w\le S_{\mathrm{eff}}(L)\le \frac{c^{2/3}}{\pi^2}\delta_L$,
+\begin{equation}\label{uct:seed-mid}
+ h_{\mathrm{norm}}^{\mathrm{seed}}(L)
+ = \frac{k}{c_s}\,F_{*,\delta_*}\!\left(-\kappa_0(L)\beta_1 S_{\mathrm{eff}}(L) + \beta_1c_0^{\varepsilon} c^{-1/3}\right)
+ + O\bigl(c^{-1}L^{-1/2}\bigr).
+\end{equation}
+\item[(3)] \emph{(Macroscopic band.)} For all $L\in[\delta_L,\frac14\log c]$,
+\begin{equation}\label{uct:seed-mac}
+ \begin{aligned}
+ h_{\mathrm{norm}}^{\mathrm{seed}}(L)
+ &= c^{-1}I_{\mathrm{fl}}(L)
+ + c^{-1}I_{\mathrm{osc}}^*(L)\sin\!\bigl(c\Phi_{\mathrm{Ph}}(\tau_0(L);L)-\theta_\varepsilon(\tau_0(L))\bigr)\\
+ &\quad + O\!\Bigl(c^{-1}I_{\mathrm{fl}}(L)\bigl(c^{-2/3}L^{-1}+c^{-1}L^{-3/2}\bigr)\\
+ &\qquad\quad + c^{-1}I_{\mathrm{osc}}^*(L)\bigl(c^{-2/3}(1+L^{-1})+c^{-1}L^{-3/2}+c^{-1}e^L\bigr)\Bigr).
+ \end{aligned}
+\end{equation}
+\item[(4)] \emph{(Far band.)} For all $L\ge\frac14\log c$,
+\begin{equation}\label{uct:seed-far}
+ h_{\mathrm{norm}}^{\mathrm{seed}}(L)
+ = c^{-1}I_{\mathrm{fl}}(L)\bigl(1 + O(c^{-2/3}L^{-1})\bigr) + O\bigl(c^{-4/3}L^{-2}\bigr).
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Using \ref{ct:outer}(2) and \eqref{uct:Wseed-alt} (noting that for $\tau>0$, $(i\tau)^{5/2}H_*(i\tau)=+\tau^{5/2}|H_*(i\tau)|e^{i\pi/4}$, cancelling the $e^{i\pi/4}$ of $G_\varepsilon(i\tau)(1-i\tau)^{1/2}$, and extending to $\tau<0$ by real-symmetry), we have for all $\tau\in\R$:
+\begin{equation}\label{uct:KW-seed-edge}
+ K_0(i\tau,\xi)\,\widetilde W_c^{\mathrm{seed},\varepsilon}(i\tau)
+ = e^{ic\Phi_{\mathrm{Ph}}(\tau;L)-i\theta_\varepsilon(\tau)}\,M_c(\tau)\,\widetilde F_{*,\delta_*}(-c_s c^{1/3}\tau),
+\end{equation}
+where
+\begin{equation}
+ M_c(\tau) := e^{B_c(i\tau)}\,\frac{\phi_{c,\delta_*}(1-i\tau)}{\phi_{c,\delta_*}(1)}\,\frac{|\tau|^{5/2}|H_*(i\tau)|}{\sqrt{\frac{6}{\pi^2}m'(|\tau|)}}.
+\end{equation}
+The factor $A_*(\tau):=|\tau|^{5/2}|H_*(i\tau)|(\frac{6}{\pi^2}m'(|\tau|))^{-1/2}$ is even, $C^\infty(\R)$, real-analytic on $|\tau|<1$ with $A_*(\tau)=1+\frac{9\pi^2}{40}\tau^2+O(\tau^4)$, and obeys $|A_*^{(r)}(\tau)|\le C_r(1+|\tau|)^{1/2}e^{-\pi|\tau|}$ on $\R$. By \ref{ct:dual-id}(1) and \eqref{uct:phicd-bnds}, $M_c$ is smooth on $\R$, decays like $(1+|\tau|)^{1/2}e^{-\pi|\tau|}$ with all derivatives, and obeys on $|\tau|\le 0.2$:
+\begin{equation}\label{uct:Mc-small}
+ |M_c(\tau)-1|\le C(c^{-2/3}|\tau|+\tau^2),
+ \qquad
+ |M_c'(\tau)|\le C(c^{-2/3}+|\tau|),
+ \qquad
+ |M_c^{(j)}(\tau)|\le C_j \quad (j=2,3).
+\end{equation}
+
+(1) For $|S_{\mathrm{eff}}(L)|\le S_w$, shift the vertical integration contour in \eqref{uct:hnorm} from $\Rl\zeta=0$ to $\Rl\zeta=\varsigma:=c^{-1/3}$ ($\zeta=\varsigma w$ with $w=1+iv$, $v\in\R$), justified by \mainref{uct:admiss}(2). By \eqref{uct:Wseed-alt}, $K_0(\varsigma w,\xi)\widetilde W_c^{\mathrm{seed},\varepsilon}(\varsigma w)=e^{\frac{\pi^2}{36}w^3+\pi^2 S_{\mathrm{eff}}w}\,P_1(w)\,\widetilde F_{*,\delta_*}(ic_s w)$, where
+\begin{equation}
+ P_1(w) := e^{B_c(\varsigma w)+c\widetilde R_5(\varsigma w)}\,\frac{\phi_{c,\delta_*}(1-\varsigma w)}{\phi_{c,\delta_*}(1)}\,\frac{(\varsigma w)^2 H_*(\varsigma w)}{(1-\varsigma w)e^{h(\varsigma w)}[b_{1/2}(\varsigma w)]}
+\end{equation}
+(with the bracketed $b_{1/2}$ present only for $\varepsilon=+1$). By \ref{ct:outer}(2), $h(\zeta)$ and $b_{1/2}(\zeta)=\tan(\frac\pi4-\frac{\pi\zeta}{2})$ are holomorphic and nonvanishing on $|\zeta|<\frac12$ with $(1-\zeta)^{-1}e^{-h(\zeta)}[b_{1/2}(\zeta)^{-1}]=e^{-\theta_1^\varepsilon\zeta+O(\zeta^2)}$, while $\zeta^2 H_*(\zeta)=1+O(\zeta^2)$, $B_c(\zeta)=O(c^{-1}|\zeta|)$, $\phi_{c,\delta_*}(1-\zeta)/\phi_{c,\delta_*}(1)=1+O(c^{-2/3}|\zeta|)$, and $|c\widetilde R_5(\varsigma w)|\le C\varsigma^2(1+|v|)^5$ on $|v|\le\varsigma^{-2/5}$ (the power series of $\widetilde S_0$ has positive coefficients, \mainref{mat:T3}(1)--(2), so $|\widetilde R_5(\zeta)|\le C|\zeta|^5$ on $|\zeta|\le\frac12$, and $|\varsigma w|\le2\varsigma^{3/5}$). Hence on $|v|\le\varsigma^{-2/5}$,
+\begin{equation}
+ \bigl|P_1(1+iv) - e^{-\theta_1^\varepsilon\varsigma(1+iv)}\bigr| \le C\varsigma^2(1+|v|)^5,
+\end{equation}
+while $|e^{\frac{\pi^2}{36}w^3+\pi^2 S_{\mathrm{eff}}w}|=e^{\frac{\pi^2}{36}+\pi^2 S_{\mathrm{eff}}-\frac{\pi^2}{12}v^2}$ supplies Gaussian decay in $v$. Integrating over $|v|\le\varsigma^{-2/5}$ incurs error $O_{S_w}(\varsigma^2)=O_{S_w}(c^{-2/3})$. For $|v|>\varsigma^{-2/5}$, the reference integrand $e^{\frac{\pi^2}{36}w^3+\pi^2 S_{\mathrm{eff}}w-\theta_1^\varepsilon\varsigma w}\widetilde F_{*,\delta_*}(ic_s w)$ contributes $O_{S_w}(e^{-\frac{\pi^2}{12}\varsigma^{-4/5}})$, while in the exact integral \mainref{mat:T3}(3) (\mainref{cel:5.5}) gives $c\Rl\Phi_{\mathrm{Mel}}(\varsigma+i\varsigma v;\xi)\le\pi^2 S_{\mathrm{eff}}+\frac{\pi^2}{36}-c_1\min(v^2,c^{2/3})$ and $|H_*(\varsigma+i\tau)|\le C e^{-\pi|\tau|}$ on $|\tau|\ge 1$, bounding the tail $|v|>\varsigma^{-2/5}$ by $O_{S_w}(e^{-c_2\varsigma^{-4/5}})$. Evaluating the reference integral on $\Rl w=1$ via the Airy inversion formula (\mainref{gt:3.1}) yields $\frac{k}{c_s}F_{*,\delta_*}(-\beta_1 S_{\mathrm{eff}}+\beta_1c_0^{\varepsilon} c^{-1/3})$, proving \eqref{uct:seed-win}.
+
+(2) Let $S:=S_{\mathrm{eff}}(L)\in[100,\frac{c^{2/3}}{\pi^2}\delta_L]$, so $0<L\le\delta_L<0.002$ (for $c\ge 5.6\cdot 10^6$). Put $\varsigma:=c^{-1/3}$, $\tilde v:=\kappa_0(L)\beta_1 S$, $\psi(u):=c_s\tilde v u-\frac{\pi^2}{36}u^3$, and $u_0:=2(3\kappa_0 S)^{1/2}\asymp S^{1/2}$ (so $34<u_0$ and $2u_0<0.1/\varsigma$). By Airy Fourier inversion, the reference equals
+\begin{equation}
+ R(L) := \frac{k}{c_s}\,F_{*,\delta_*}\!\left(-\tilde v + \beta_1c_0^{\varepsilon}\varsigma\right)
+ = \frac{1}{2\pi}\int_{-\infty}^\infty e^{i\psi(u)-i\theta_1^\varepsilon\varsigma u}\,\widetilde F_{*,\delta_*}(-c_s u)\,du,
+\end{equation}
+since $\theta_1^\varepsilon/c_s=\pi^2c_0^{\varepsilon}/c_s=\beta_1c_0^{\varepsilon}$. Let $\tau=\tau(\theta;L)$ be the odd holomorphic cubic normal form of \mainref{u1co:O4} on $D(0,0.22)$ ($\Phi_{\mathrm{Ph}}(\tau(\theta);L)=\Phi_{\mathrm{mod}}(\theta)=\kappa_0 L\theta-\frac{\pi^2}{36}\theta^3$, $\tau(\theta)=\kappa_0\theta+\theta^3 H(\theta)$ with $1<\kappa_0\le 1+L/4$ and $|\partial_\theta^j H|\le C_j$ on $|\theta|\le 0.18$), and let $\chi_L(\tau):=\chi(\theta(\tau)/0.18)$ be the associated cutoff ($\chi\in C_c^\infty((-1,1))$ even, $\chi\equiv 1$ on $[-\frac34,\frac34]$), so $1-\chi_L$ vanishes on $|\tau|\le 0.128$.
+\begin{itemize}
+\item \emph{Outer pieces.} On $|\tau|\ge 0.128$, $-\Phi_{\mathrm{Ph}}'(\tau;L)\ge 0.011$ (\mainref{u1co:O4}(3)), $|\Phi_{\mathrm{Ph}}''|,|\Phi_{\mathrm{Ph}}'''|\le C$, and $|\partial_\tau^r(e^{-i\theta_\varepsilon}M_c\widetilde F_{*,\delta_*}(-c_s c^{1/3}\tau))|\le C c^{-5/6}|\tau|^{-5/2-r}e^{-\frac\pi2|\tau|}$ ($r\le 2$); two integrations by parts bound the $(1-\chi_L)$ piece of $h_{\mathrm{norm}}^{\mathrm{seed}}$ by $O(c^{1/3}\cdot c^{-2}\cdot c^{-5/6})=O(c^{-5/2})$. In $R(L)$, on $|u|\ge 0.135/\varsigma\ge 2u_0$ we have $|\psi'(u)|\ge\frac{\pi^2}{16}u^2$ and $|\psi''(u)|\le C|u|$; two integrations by parts against $e^{i\psi}$ bound the $(1-\chi(\varsigma u/0.18))$ piece by $O(\int_{|u|\ge 0.135/\varsigma}(|u|^{-17/2}+\varsigma|u|^{-15/2}+\varsigma^2|u|^{-13/2})\,du)=O(c^{-5/2})$.
+\item \emph{Inner difference.} Substituting $\tau=\tau(\varsigma u)$ in the $\chi_L$ piece of $h_{\mathrm{norm}}^{\mathrm{seed}}$ turns $c\Phi_{\mathrm{Ph}}(\tau(\varsigma u);L)$ into $\psi(u)$, so the inner difference is $\frac{1}{2\pi}\int_\R\chi(\varsigma u/0.18)e^{i\psi(u)}\mathcal D(u)\,du$, where
+\begin{equation}
+\begin{gathered}
+ \mathcal D(u) := P_c(u)\,\widetilde F_{*,\delta_*}(-c_s w_1(u)) - e^{-i\theta_1^\varepsilon\varsigma u}\,\widetilde F_{*,\delta_*}(-c_s u),\\
+ w_1(u):=\tau(\varsigma u)/\varsigma,
+ \qquad
+ P_c(u):=e^{-i\theta_\varepsilon(\tau(\varsigma u))}M_c(\tau(\varsigma u))\tau'(\varsigma u).
+\end{gathered}
+\end{equation}
+By \mainref{u1co:O4}(2), \eqref{uct:Mc-small}, and \ref{ct:outer}(2) ($\theta_\varepsilon(\tau)=\theta_1^\varepsilon\tau+O(\tau^3)$ on $|\tau|\le 0.2$), for $|\varsigma u|\le 0.18$:
+\begin{equation}\begin{aligned}
+ |\partial_u^j(w_1(u)-u)| &\le C(L+\varsigma^2 u^2)|u|^{1-j} & (|u|\ge 1,\ j\le 2),\\
+ |\partial_u^j(P_c(u)-e^{-i\theta_1^\varepsilon\varsigma u})| &\le C(L+\varsigma^2 u^2)|u|^{-j} & (|u|\ge 1,\ j\le 2),\\
+ |\partial_u^j(w_1(u)-u)| &\le C(L+\varsigma^2)|u|^{1-j} & (|u|\le 2,\ j\le 2),\\
+ |\partial_u^j(P_c(u)-e^{-i\theta_1^\varepsilon\varsigma u})| &\le C(L+\varsigma^2) & (|u|\le 2,\ j\le 2).
+\end{aligned}\end{equation}
+(For $j=2$ on $|u|\ge 1$, note that $\partial_u^2(M_c(\tau(\varsigma u))-1)=O(\varsigma^2)=O((L+\varsigma^2 u^2)|u|^{-2})$ and $\partial_u^2(\theta_\varepsilon(\tau(\varsigma u))-\theta_1^\varepsilon\varsigma u)=O(\varsigma^3|u|)=O(\varsigma^2)$.) Writing $\widetilde F_{*,\delta_*}(-c_s w_1(u))-\widetilde F_{*,\delta_*}(-c_s u)=-c_s(w_1(u)-u)\int_0^1 \widetilde F_{*,\delta_*}'(-c_s(u+t(w_1(u)-u)))\,dt$, using $0.59|u|\le|w_1(u)|\le 1.42|u|$ (\mainref{u1co:O4}(3)) and \ref{uct:airy-trans}(2)--(3) through order $j=3$ yields
+\begin{equation}\begin{aligned}
+ |\partial_u^r\mathcal D(u)| &\le C(L+\varsigma^2 u^2)|u|^{-5/2-r} & (|u|\ge 1,\ r=0,1,2),\\
+ |\mathcal D(0)| &\le C(L+\varsigma^2), &\\
+ |\partial_u^r(\mathcal D(u)-\mathcal D(0))| &\le C(L+\varsigma^2)|u|^{1/2-r} & (0<|u|\le 2,\ r=0,1,2).
+\end{aligned}\end{equation}
+Partition $\chi(\varsigma u/0.18)=\chi_z+\chi_{\mathrm{st}}+\chi_{\mathrm{far}}$ at scale $u_0\asymp S^{1/2}$ ($\operatorname{supp}\chi_z\subset\{|u|\le u_0/2\}$, $\operatorname{supp}\chi_{\mathrm{st}}\subset\{3u_0/8\le|u|\le 2u_0\}$, $\operatorname{supp}\chi_{\mathrm{far}}\subset\{3u_0/2\le|u|\le 0.18/\varsigma\}$):
+\begin{enumerate}
+\item[(a)] \emph{Near zero ($|u|\le 2$):} $|\psi'|\gtrsim S$. Integrating $\mathcal D(0)$ against a fixed smooth cutoff on $[-2,2]$ by parts twice gives $O((L+\varsigma^2)S^{-2})$. Splitting $\mathcal D(u)-\mathcal D(0)$ at $|u|=S^{-1}$ gives $O((L+\varsigma^2)S^{-3/2})$ on $|u|\le S^{-1}$ and, by two integrations by parts on $S^{-1}\le|u|\le 2$, $O((L+\varsigma^2)S^{-2}\int_{S^{-1}}^2 u^{-3/2}\,du)=O((L+\varsigma^2)S^{-3/2})$.
+\item[(b)] \emph{Shoulders ($1\le|u|\le u_0/2$):} $|\psi'|\gtrsim S$, so two integrations by parts give $O((L+\varsigma^2)S^{-2})$.
+\item[(c)] \emph{Stationary ($3u_0/8\le|u|\le 2u_0$):} $|\psi''(u)|=\frac{\pi^2}{6}|u|\ge\frac{\pi^2}{16}u_0$ on either saddle interval. Van der Corput's lemma ($k=2$) bounds the integral by $C u_0^{-1/2}$ times the amplitude supremum plus total variation of $\chi_{\mathrm{st}}\mathcal D$ there. Since $u_0^2\asymp S=L/(\pi^2\varsigma^2)$, the supremum is $O(Lu_0^{-5/2})$, and the total variation is bounded by $C\int_{3u_0/8}^{2u_0}(L+\varsigma^2 u^2)u^{-7/2}\,du=O(Lu_0^{-5/2})$ (including $\chi_{\mathrm{st}}'=O(u_0^{-1})$). Hence this contribution is $O(Lu_0^{-3})=O(S^{-3/2}L)$.
+\item[(d)] \emph{Far ($3u_0/2\le|u|\le 0.18/\varsigma$):} $|\psi'|\ge\frac{5\pi^2}{108}u^2$ and $L\le C\varsigma^2 u^2$, so two integrations by parts give $O(\varsigma^2 u_0^{-11/2})=O(\varsigma^2 S^{-11/4})=O(S^{-3/2}L)$.
+\end{enumerate}
+\end{itemize}
+Since $S^{-3/2}L=\pi^3 c^{-1}L^{-1/2}$ and $c^{-5/2}\le c^{-1}L^{-1/2}$ on $L\le\delta_L$, summing all pieces proves \eqref{uct:seed-mid}.
+
+(3) Fix $L\in[\delta_L,\frac14\log c]$ and partition $\R$ by a smooth partition of unity $\chi_{\mathrm{in}}+\chi_{\mathrm{mid}}+\chi_{\mathrm{out}}\equiv 1$ at scale $\tau_0=\tau_0(L)$ ($\operatorname{supp}\chi_{\mathrm{in}}\subset[-\tau_0/2,\tau_0/2]$, $\operatorname{supp}\chi_{\mathrm{mid}}\subset\{3\tau_0/8\le|\tau|\le 2\tau_0\}$, $\operatorname{supp}\chi_{\mathrm{out}}\subset\{|\tau|\ge 3\tau_0/2\}$). Note that $\tau_0(L)\asymp L^{1/2}$ for $L\le 1$ and $\tau_0(L)\asymp e^L\le c^{1/4}$ for $1\le L\le\frac14\log c$, so $c^{1/3}\tau_0\gtrsim c^{2/15}\gg 1$ throughout.
+\begin{itemize}
+\item \emph{Outer region ($\chi_{\mathrm{out}}$):} By \mainref{mat:T4}(e)(P2), $-\Phi_{\mathrm{Ph}}'(\tau;L)\ge\nu(L)\asymp\min(L,1)$, while $|\partial_\tau^r(e^{-i\theta_\varepsilon}M_c\widetilde F_{*,\delta_*})|\le C_r c^{-5/6}|\tau|^{-5/2-r}e^{-\frac\pi2|\tau|}$ ($r\le 2$). Two integrations by parts give $O(c^{-5/2}\min(L,1)^{-2}\tau_0^{-7/2}e^{-\frac\pi2\tau_0})=O(c^{-1}I_{\mathrm{fl}}(L)\cdot c^{-3/2}L^{-9/4})\ll c^{-1}I_{\mathrm{fl}}(L)\cdot c^{-2/3}L^{-1}$.
+\item \emph{Saddle region ($\chi_{\mathrm{mid}}$):} Since $c^{1/3}|\tau|\gtrsim c^{2/15}$, \eqref{uct:phicd-bnds} gives $\widetilde F_{*,\delta_*}(-c_s c^{1/3}\tau)=c^{-5/6}C_{\Ai}(i\tau)^{-5/2}(1+O(c^{-2/3}\tau^{-2}))$ and $\frac{\phi_{c,\delta_*}(1-i\tau)}{\phi_{c,\delta_*}(1)}=1+O(c^{-2/3})$, with matching $\tau$-derivative bounds. Since $(i\tau)^{-5/2}=-\tau^{-5/2}e^{-i\pi/4}$ for $\tau>0$ and $C_{\Ai}=-|C_{\Ai}|<0$, we have $C_{\Ai}(i\tau)^{-5/2}=+|C_{\Ai}|\tau^{-5/2}e^{-i\pi/4}$, so on $\tau\in[3\tau_0/8,2\tau_0]$ the integrand of \eqref{uct:KW-seed-edge} equals $c^{-5/6}|C_{\Ai}|e^{ic\Phi_{\mathrm{Ph}}(\tau;L)-i\theta_\varepsilon(\tau)-i\pi/4}\frac{|H_*(i\tau)|}{\sqrt{\frac6{\pi^2}m'(\tau)}}(1+O(c^{-2/3}\tau^{-2}+c^{-2/3}))$. At $\tau=\tau_0$, $\Phi_{\mathrm{Ph}}''(\tau_0)=-m'(\tau_0)\asymp-\tau_0/(1+\tau_0^2)$, so the Fresnel prefactor is $\sqrt{\frac{2\pi}{c m'(\tau_0)}}e^{-i\pi/4}$, which multiplies $e^{-i\pi/4}$ to $e^{-i\pi/2}=-i$; taking $2\Rl$ over $\pm\tau_0$ yields $\frac{c^{1/3}}{\pi}\Rl\bigl(-i c^{-5/6}|C_{\Ai}|\sqrt{\frac{2\pi}{cm'(\tau_0)}}\frac{|H_*(i\tau_0)|}{\sqrt{\frac6{\pi^2}m'(\tau_0)}}e^{i(c\Phi_{\mathrm{Ph}}(\tau_0;L)-\theta_\varepsilon(\tau_0))}\bigr)=+c^{-1}I_{\mathrm{osc}}^*(L)\sin(c\Phi_{\mathrm{Ph}}(\tau_0;L)-\theta_\varepsilon(\tau_0))$. The saddle width is $t_{\mathrm{sp}}=(cm'(\tau_0))^{-1/2}\asymp c^{-1/2}(L^{-1/4}+e^{L/2})$. Because odd powers of $\tau-\tau_0$ integrate to $0$, the stationary-phase relative error is $O((t_{\mathrm{sp}}/\min(\tau_0,1))^2)=O(c^{-1}L^{-3/2}+c^{-1}e^L)$ (using $|\theta_\varepsilon^{(j)}(\tau)|\le C_j(1+|\tau|)^{-j-1}$ from \ref{ct:outer}(3) and $|\Phi_{\mathrm{Ph}}'''(\tau)|\le C(1+\tau^2)^{-1}$). Combining with the $O(c^{-2/3}(1+L^{-1}))$ amplitude error gives the oscillatory term and error in \eqref{uct:seed-mac}.
+\item \emph{Inner region ($\chi_{\mathrm{in}}$):} Split $\chi_{\mathrm{in}}$ further using $\psi_0(c^{1/3}\tau)$ ($\psi_0\in C_c^\infty((-1,1))$ even, $\psi_0\equiv 1$ on $[-\frac12,\frac12]$; note $c^{-1/3}\ll\tau_0/2$):
+\begin{enumerate}
+\item[(a)] \emph{Annulus $\chi_{\mathrm{in}}(1-\psi_0(c^{1/3}\tau))$ ($\frac12 c^{-1/3}\le|\tau|\le\tau_0/2$):} On $L\le 1$, $\Phi_{\mathrm{Ph}}'(\tau;L)\ge\nu(L)\asymp L$ throughout $|\tau|\le\tau_0/2$; on $1<L\le\frac14\log c$, $\Phi_{\mathrm{Ph}}'(\tau;L)\ge\frac12 L$ on $|\tau|\le\tau_*(L)=\frac1\pi e^{(L-1)/2}$, while on $\frac12\tau_*\le|\tau|\le\tau_0/2$ we have $\Phi_{\mathrm{Ph}}'\ge c_3>0$ and $|e^{-i\theta_\varepsilon}M_c\widetilde F_{*,\delta_*}|\le C c^{-5/6}e^{-\frac\pi2|\tau|}$, so two integrations by parts give $O(c^{-5/2}e^{-\frac\pi4\tau_*})\ll c^{-2}L^{-3}$. Three integrations by parts against $e^{ic\Phi_{\mathrm{Ph}}}$ on $\frac12 c^{-1/3}\le|\tau|\le\min(\tau_0/2,\tau_*)$ (where $|\partial_\tau^r(e^{-i\theta_\varepsilon}M_c\widetilde F_{*,\delta_*})|\le C c^{-5/6}|\tau|^{-5/2-r}$) give $O(c^{1/3}(cL)^{-3}c^{-5/6}\int_{c^{-1/3}/2}^\infty\tau^{-11/2}\,d\tau)=O(c^{-2}L^{-3})=O(c^{-1}I_{\mathrm{fl}}(L)\cdot c^{-1}L^{-3/2})$.
+\item[(b)] \emph{Core $\psi_0(c^{1/3}\tau)$ ($|\tau|\le c^{-1/3}$):} By \ref{uct:airy-trans}(3) (whose linear term $\delta_*ka_1\tilde w$ is $O(\delta_*)$) and \eqref{uct:Mc-small},
+\begin{equation}
+ e^{-i\theta_\varepsilon(\tau)}M_c(\tau)\widetilde F_{*,\delta_*}(-c_s c^{1/3}\tau)
+ = -k\delta_* - \frac{k}{\sqrt\pi}(c_s c^{1/3}i\tau)^{1/2} + \alpha_1' c^{1/3}i\tau + \mathcal R_{\mathrm{in}}^{(2)}(\tau),
+\end{equation}
+where $\alpha_1'=O(\delta_*)=O(c^{-1/3})$ (from $-\delta_*ka_1 c_s$ and $k\delta_*\cdot O(c^{-1/3})$) and $|\partial_\tau^j\mathcal R_{\mathrm{in}}^{(2)}(\tau)|\le C_j c^{1/2}|\tau|^{3/2-j}$ for $0<|\tau|\le c^{-1/3}$ and $j=0,1,2,3$ (the cross term $(c^{1/3}i\tau)^{1/2}(-i\theta_1^\varepsilon\tau)$ has size $O(c^{1/6}|\tau|^{3/2})\ll c^{1/2}|\tau|^{3/2}$). On $|\tau|\le c^{-1/3}$, $m(\tau)\le\frac{\pi^2}{12}c^{-2/3}\ll\delta_L\le L$, so $\Phi_{\mathrm{Ph}}'(\tau;L)\ge\frac12 L$ and $|\Phi_{\mathrm{Ph}}''(\tau)|/\Phi_{\mathrm{Ph}}'(\tau;L)\le C|\tau|/L\le C|\tau|^{-1}$.
+For $(-k\delta_*+\alpha_1'c^{1/3}i\tau)\psi_0(c^{1/3}\tau)$, three integrations by parts against $e^{ic\Phi_{\mathrm{Ph}}}$ give $O(c^{1/3}(cL)^{-3}\cdot c^{2/3})=O(c^{-2}L^{-3})=O(c^{-1}I_{\mathrm{fl}}(L)\cdot c^{-1}L^{-3/2})$.
+For $-\frac{k}{\sqrt\pi}(c_s c^{1/3}i\tau)^{1/2}\psi_0(c^{1/3}\tau)$, exact Fourier inversion gives $\frac{c^{1/3}}{2\pi}\int_\R(-\frac{k}{\sqrt\pi})(c_s c^{1/3}i\tau)^{1/2}e^{icL\tau}\,d\tau=c^{-1}I_{\mathrm{fl}}(L)$; the cutoff tail $-(1-\psi_0(c^{1/3}\tau))$ integrated by parts three times against $e^{icL\tau}$ contributes $O(c^{1/2}(cL)^{-3}\int_{c^{-1/3}/2}^\infty\tau^{-5/2}\,d\tau)=O(c^{-2}L^{-3})$; and the phase difference $E_{\mathrm{ph}}(\tau)\psi_0(c^{1/3}\tau)$ times the same singular term, where $E_{\mathrm{ph}}(\tau):=e^{-ic\int_0^\tau m}-1$ (so that $e^{ic\Phi_{\mathrm{Ph}}}=e^{icL\tau}(1+E_{\mathrm{ph}})$; this is the part of $E_0$ of \eqref{uct:E0-def} that remains here, since the factors $(1-i\tau)^{-1/2}e^{B_c(i\tau)}$ are already contained in $M_c$ and in the outer function). By \mainref{mat:T4}(b), $|E_{\mathrm{ph}}|\le Cc|\tau|^3$, $|E_{\mathrm{ph}}'|\le Cc\tau^2$ and $|E_{\mathrm{ph}}''|\le Cc|\tau|$ on $|\tau|\le c^{-1/3}$. Split at $|\tau|=(cL)^{-1}\ll c^{-1/3}$ and integrate by parts three times on $(cL)^{-1}\le|\tau|\le c^{-1/3}$; this contributes $O(c^{-2}L^{-5/2}+c^{-2}L^{-3})=O(c^{-1}I_{\mathrm{fl}}(L)(c^{-1}L^{-1}+c^{-1}L^{-3/2}))$.
+Finally, for $\mathcal R_{\mathrm{in}}^{(2)}(\tau)\psi_0(c^{1/3}\tau)$, splitting at $|\tau|=(cL)^{-1}\ll c^{-1/3}$ gives $O(c^{1/3}\int_{|\tau|\le(cL)^{-1}}c^{1/2}|\tau|^{3/2}\,d\tau)=O(c^{-5/3}L^{-5/2})=O(c^{-1}I_{\mathrm{fl}}(L)\cdot c^{-2/3}L^{-1})$ on the core, and three integrations by parts against $e^{ic\Phi_{\mathrm{Ph}}}$ on $(cL)^{-1}\le|\tau|\le c^{-1/3}$ give $O(c^{5/6}(cL)^{-3}\int_{(cL)^{-1}}^{c^{-1/3}}\tau^{-3/2}\,d\tau)=O(c^{-5/3}L^{-5/2})$.
+\end{enumerate}
+\end{itemize}
+Summing the three regions proves \eqref{uct:seed-mac}.
+
+(4) For $L\ge\frac14\log c$, set $\tau_*:=\frac1\pi e^{(L-1)/2}\ge\frac{1}{\pi\sqrt e}c^{1/8}$ and split $\R$ by $\chi_0(\tau/\tau_*)+(1-\chi_0(\tau/\tau_*))$. On $|\tau|\ge\tau_*/2$, $|e^{-i\theta_\varepsilon}M_c\widetilde F_{*,\delta_*}|\le C c^{-5/6}e^{-\frac\pi2|\tau|}$, so trivial integration bounds the $(1-\chi_0(\tau/\tau_*))$ piece by $O(c^{-1/2}e^{-\frac12 e^{(L-1)/2}})\ll c^{-10}L^{-2}$ uniformly for all $L\ge\frac14\log c$. On $|\tau|\le\tau_*$, $\Phi_{\mathrm{Ph}}'(\tau;L)\ge\frac12 L$ everywhere, so the exact annulus and core bounds of part~(3)(a)--(b) apply verbatim, giving $c^{-1}I_{\mathrm{fl}}(L)(1+O(c^{-2/3}L^{-1}))+O(c^{-2}L^{-3})$ (in particular \eqref{uct:seed-far}).
+\end{proof}
+
+\subsection{Pre-edge saddle and auxiliary Fourier-edge inputs for Cohn--Elkies}\label{uct:sec4}
+
+\subsubsection{Generalised pre-edge saddle and origin-shift lemma}\label{uct:s4-preedge}
+
+We record the specialization of the total-multiplier forms of \ref{cel:L5} and \ref{cel:L3a}(2) to an admissible single strip multiplier. This is the interface used in the five-term lift.
+
+\begin{result}[generalised saddle-interval asymptotic and origin shift]{Lemma}\label{uct:gen-preedge}
+Let $c\ge 60$, $\varsigma=c^{-1/3}$, and let $\widetilde W:\overline S\to\C$ satisfy \mainref{uct:admiss} with $\alpha=\frac12$, defining $g\in C[0,\infty)\cap L^1(\rho_0)$ with $g(0)=\widetilde W(1)$.
+\begin{enumerate}
+\item[(1)] \emph{(Saddle-interval asymptotic.)} Let $M,\Lambda\ge 1$, $\Lambda_{\mathrm{add}}\ge 0$, $\epsilon_0(M):=\min(3\cdot 10^{-3},(4M)^{-4/3})$, and let $\Delta_1\ge 1$, $U\ge 1$ satisfy $\max(0.27 U^{-3/4},\Delta_1^{-1/2})\le\epsilon_0(M)$ with $c\ge\max(20\Delta_1,60U^{3/2})$. Let $\Delta=c\xi\in[\Delta_1,\frac{c}{\pi^2}e^{-\pi^2 U c^{-2/3}}]$, let $\sigma_+=\sigma_+(\xi)\in(0,1)$ be the unique root of $g_{\mathrm{tan}}(\sigma_+)=-\log(\pi^2\xi)$ (where $g_{\mathrm{tan}}(t)=\log\frac{\tan(\pi t/2)}{\pi t/2}$), and set $z_+:=c(1-\sigma_+)$ and $\epsilon_L(\xi,c):=(c g_{\mathrm{tan}}'(\sigma_+))^{-1/2}/\min(\sigma_+,1-\sigma_+)$. Assume:
+\begin{itemize}
+\tagitem{uct:A0p}{(A0$'$)} $W_0:=\widetilde W(\sigma_+)>0$.
+\tagitem{uct:A1p}{(A1$'$)} $|\widetilde W(\sigma_++i\tau)-\widetilde W(\sigma_+)|\le 4M\frac{|\tau|}{\min(\sigma_+,1-\sigma_+)}W_0$ for $|\tau|\le\frac14\min(\sigma_+,1-\sigma_+)$.
+\tagitem{uct:A2p}{(A2$'$)} $|\widetilde W(\sigma_++i\tau)|\le\Lambda W_0 + \Lambda_{\mathrm{add}}\mathbf 1_{\{|\tau|>(1-\sigma_+)/2\}}\min(c^{1/6}|\tau|^{1/2},1)$ for all $\tau\in\R$; if $\Lambda_{\mathrm{add}}>0$, also $\sigma_+>\frac12$.
+\end{itemize}
+Then $(g\rho_0)(c\xi)=\frac{1}{2\pi\xi}K_0(\sigma_+,\xi)W_0\sqrt{\frac{2\pi}{c g_{\mathrm{tan}}'(\sigma_+)}}(1+\mathcal E_{\mathrm{lobe}}(\xi,c))$, where
+\begin{equation}\label{uct:gen-lobe}
+ |\mathcal E_{\mathrm{lobe}}(\xi,c)|
+ \le C_{\mathrm{L2}}(M,\Lambda)\,\epsilon_L(\xi,c)
+ + 150\,\Lambda_{\mathrm{add}}\,\frac{\varsigma}{W_0}\,e^{-3z_+/320}.
+\end{equation}
+\item[(2)] \emph{(Origin Mellin shift.)} Put $J_c(z):=\widetilde W(1-z/c)$ and $E_c(z):=\exp(c\mathcal H(z/c)-z\log\frac\pi2)$. Then $G_c(iy):=4^{-iy}\Gamma(iy)[E_c(iy)J_c(iy)-J_c(0)]\in L^1(\R)$ and for every $\Delta>0$,
+\begin{equation}\label{uct:gen-origin}
+ g(\Delta) - g(0)e^{-4\Delta} = \frac{1}{2\pi}\int_{-\infty}^\infty G_c(iy)\,\Delta^{-iy}\,dy.
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) By \mainref{uct:admiss}(2) the integral with the total multiplier $V=\widetilde W$ converges absolutely and equals $(g\rho_0)(c\xi)$. Apply the total form \eqref{cel:total-saddle} with $A=W_0$: its three bounds are precisely \ref{uct:A0p}--\ref{uct:A2p}. Division by $W_0>0$ gives \eqref{uct:gen-lobe}, with the same absolute constant in the additive error.
+
+(2) In the exact Mellin representation use $J_c(z)=\widetilde W(1-z/c)$. It is holomorphic for $0<\Rl z<c$, continuous and bounded on $0\le\Rl z\le1/2$, real on the real axis, and satisfies $J_c(z)-J_c(0)=O_c(|z|^{1/2})$ by \mainref{uct:M2}. Therefore the total-multiplier form of \ref{cel:L3a}(2) gives \eqref{uct:gen-origin} directly.
+\end{proof}
+
+\subsubsection{Auxiliary Fourier-edge and pre-edge estimates for \texorpdfstring{$H_{\mathrm{CE}}$}{H\_CE} pairs}\label{uct:s4-band}\label{uct:s4-preedge-proof}
+
+We record the two short Fourier-edge and pre-edge estimates used directly in the five-term Cohn--Elkies construction of Section~\ref{fct:sec1}.
+
+\begin{result}[Auxiliary Fourier-edge and pre-edge estimates for $H_{\mathrm{CE}}$ multipliers]{Lemma}\label{uct:ce-band}\label{uct:ce-preedge}
+Let $c\ge 60$ and $\varsigma=c^{-1/3}$.
+\begin{enumerate}
+\item[(1)] \emph{(Airy-square reference, Airy window, and far band for $(1/c+i\tau)^{-1/2}$ edge traces.)}
+For every $x\in\R$,
+\begin{equation}\label{uct:hhat-ref-id}
+ \frac{1}{2\pi}\int_\R (c^{-2/3}+iu)^{-1/2}e^{-i\frac{\pi^2}{36}u^3-\frac{\pi^2}{12}\varsigma^2 u^2+i\frac{\pi^2}{12}\varsigma^4 u+\frac{\pi^2}{36}\varsigma^6}e^{-ic_s u x}\,du
+ = \frac{2\sqrt\pi}{\sqrt{c_s}}\,e^{c_s c^{-2/3}x}\,\Ai(x)^2 \ge 0.
+\end{equation}
+Suppose an admissible multiplier $\widetilde W_{\widehat h}$ on $S$ has imaginary-edge factorization
+\begin{equation}\label{uct:KW-hhat-edge}
+ K_0(i\tau,\xi)\,\widetilde W_{\widehat h}(i\tau)
+ = \frac{\pi^2}{4}|C_{\Ai}|\,c^{-5/6}\,e^{ic\Phi_{\mathrm{Ph}}(\tau;L)-i\theta_-(\tau)+i\vartheta(\tau)}\,M(\tau)\,(1/c+i\tau)^{-1/2},
+\end{equation}
+where it is the \emph{combined} amplitude $A(\tau):=e^{i\vartheta(\tau)}M(\tau)$ that is required to satisfy the following bounds, uniformly in $c$:
+\begin{itemize}
+\item $A(0)=1$, $|A'(0)|\le Cc^{-2/3}$, and $|A^{(j)}(\tau)|\le C_j e^{-\eta|\tau|}$ on $\R$ ($j=0,1,2$, some $\eta>0$).
+\item On the lower half-disc $|\tau|\le r_0$, $\Impart\tau\le0$ (a fixed sufficiently small $r_0>0$), $A$ extends from the real segment to a function that is continuous on the closed half-disc and holomorphic in its interior (the extension is unique), and satisfies
+$|A(\tau)-1|\le C(c^{-2/3}|\tau|+|\tau|^2)$.
+\item The multiplier on the shifted line $\zeta=\varsigma+it$ is bounded by $C c^N(1+|t|)^N$ for some fixed $N$.
+\end{itemize}
+No separate holomorphic continuation of the real boundary modulus and phase is needed.
+Then for any fixed $U\ge 1$ and $S_w>0$, its normalized density $h_{\mathrm{norm}}^{\widehat h}(L)=\frac{c^{1/3}}{2\pi}\int_\R K_0(i\tau,\xi)\widetilde W_{\widehat h}(i\tau)\,d\tau$ obeys:
+\begin{itemize}
+\item on the Airy window $-U\le S_{\mathrm{eff}}(L)\le S_w$, $h_{\mathrm{norm}}^{\widehat h}(L)\ge -C_U c^{-4/3}$;
+\item on the far band $L\ge\frac14\log c$, $h_{\mathrm{norm}}^{\widehat h}(L)=c^{-1}I_{\mathrm{fl}}^{\widehat h}(L-\theta_1^-/c)+O(c^{-2}L^{-2})$.
+\end{itemize}
+More generally, for the far-band conclusion alone only the real-axis bounds $|A^{(j)}(\tau)|\le C_j e^{-\eta|\tau|}$ ($j\le2$) are needed, with leading term multiplied by $A(0)$. Under these bounds the density is also $O(c^{-1/2})$ on the entire real line, by absolute integration.
+\item[(2)] \emph{(Auxiliary pre-edge floor $T_4$ and $(iy)^{1/2}$ origin inversion.)}
+Let $T_4(\zeta):=T_4^+(\zeta)-T_4^-(\zeta)$ with $T_4^+(\zeta):=\eta_{\widehat h}W_{\mathrm{pos}}(c^{1/3}\zeta)$ ($\eta_{\widehat h}>0$) and $T_4^-(\zeta):=\eta_0 W_{\mathrm{pos}}(c^{1/3}(1-\zeta))$ ($0\le\eta_0\le K_\eta c^{-2/5}$). On any saddle point $\sigma\in(0,1)$ with $x_-=c^{1/3}(1-\sigma)>\pi\Delta_1 c^{-2/3}$ and any positive comparison scale $T_1(\sigma)$ satisfying $T_1(\sigma)\gtrsim c^{-5/6}\sigma^{-1/2}$ ($\sigma\le\frac12$), $T_1(\sigma)\gtrsim x_-^{-5/2}$ ($x_-\ge 1$), and $T_1(\sigma)\gtrsim x_-^{1/2}$ ($x_-\le 1$), one has $T_4^+(\sigma)>0$, $|T_4^+(\sigma+i\tau)|\le C_{\mathrm{pos}}T_4^+(\sigma)$, $|T_4^+(\sigma+i\tau)-T_4^+(\sigma)|\le 4C_{\mathrm{pos}}\frac{|\tau|}{\sigma}T_4^+(\sigma)$ for $|\tau|\le\frac14\sigma$ ($C_{\mathrm{pos}}$ absolute), and for large $c$, $|T_4^-(\zeta)|\le\frac{1}{10}T_1(\sigma)$ on the disc $|\zeta-\sigma|\le\frac12(1-\sigma)$ and vertical line $\Rl\zeta=\sigma$ with $|T_4^-(\sigma+i\tau)-T_4^-(\sigma)|\le\frac{|\tau|}{1-\sigma}T_1(\sigma)$ for $|\tau|\le\frac14(1-\sigma)$.
+Moreover, for every $\Delta>0$,
+\begin{equation}\label{uct:sqrt-iy-inv}
+ \frac{1}{2\pi}\int_{-\infty}^\infty 4^{-iy}\Gamma(iy)\,(iy)^{1/2}\,\Delta^{-iy}\,dy
+ = \frac{1}{2\sqrt\pi}\int_0^\infty\bigl(e^{-4\Delta}-e^{-4e^L\Delta}\bigr)\,L^{-3/2}\,dL \ge 0.
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) Identity \eqref{uct:hhat-ref-id} is Fourier inversion of (\mainref{ceo:O11n.7}) at $t=s=0$ along $\Rl y=c_s c^{-2/3}>0$ ($y=c_s(c^{-2/3}+iu)$, where $\frac{y^3}{12}=-i\frac{\pi^2}{36}u^3-\frac{\pi^2}{12}\varsigma^2 u^2+i\frac{\pi^2}{12}\varsigma^4 u+\frac{\pi^2}{36}\varsigma^6$).
+For the Airy window ($-U\le S_{\mathrm{eff}}(L)\le S_w$), use admissible Mellin inversion on $\zeta=\varsigma(1+iv)$, and shift the reference \eqref{uct:hhat-ref-id} to the same line in its scaled variable. On $|v|\le\varsigma^{-2/5}$ the argument $\tau=-i\varsigma(1+iv)$ satisfies $|\tau|\le2\varsigma^{3/5}\le r_0$ and $\Impart\tau=-\varsigma<0$, so it lies in the lower half-disc as soon as $c\ge c_1(r_0)$; for $60\le c<c_1(r_0)$ the claimed bound $h^{\widehat h}_{\rm norm}\ge-C_Uc^{-4/3}$ is trivial from the $O(c^{-1/2})$ bound at the end of (1)'s statement. The factorization \eqref{uct:KW-hhat-edge} continues to the half-disc: with $\zeta=i\tau$ one has $\Rl\zeta=-\Impart\tau>0$, so the left side $K_0\widetilde W_{\widehat h}$ is holomorphic in the interior of the half-disc and continuous up to the real segment; on the right side $\Phi_{\rm Ph}$ and $\theta_-$ are analytic near $\tau=0$ and $(1/c+i\tau)^{-1/2}$ is holomorphic for $\Impart\tau\le0$. The two sides agree on the segment, so they agree on the half-disc by the Schwarz reflection principle (their difference is holomorphic, continuous up to the segment and zero on it); equivalently, $A$ is the quotient of the left side by the nonvanishing factors on the right. With $x=-\beta_1 S_{\mathrm{eff}}(L)+\beta_1c_0^{-}c^{-1/3}$, both integrands have the Gaussian factor $e^{-\pi^2v^2/12}$ from the cubic phase and the regularized factor $(\varsigma^2+1+iv)^{-1/2}$ of modulus at most one. Taylor's theorem for the analytic phase and the stated bound on $A-1$ give a difference of non-Gaussian prefactors bounded by $C\varsigma^2(1+|v|^5)$: in particular $c|\tau|^5=O(\varsigma^2(1+|v|^5))$ is bounded on this core. The reference's additional exponential differs from one by $O(\varsigma^2(1+|v|^2))$ there. On the complement, for the actual multiplier use \mainref{mat:T3}(5) at $\sigma=\varsigma$, which supplies $e^{-\kappa_V c\varsigma t^2}$ for $|t|\le1$ and $e^{-\kappa_V c\varsigma}|t|^{-2\kappa_V c\varsigma}$ for $|t|>1$. The real-axis value of the phase is bounded since $c\varsigma^3=1$ and $c\varsigma L=O_{U,S_w}(1)$. The polynomial bound on the shifted multiplier and the Binet bound therefore give a tail $O(e^{-\kappa\varsigma^{-4/5}})$, even after the normalization; the reference tail has the same bound by its Gaussian. Integrating the core difference with prefactor $\frac{\pi^2}{4}|C_{\Ai}|c^{-2/3}$ proves the claimed $-C_Uc^{-4/3}$ lower bound.
+
+For the far band let $\widetilde L=L-\theta_1^-/c$, $\tau_*=\pi^{-1}e^{(L-1)/2}$, and $R(\tau)=(1/c+i\tau)^{-1/2}$. The exact reference, with arbitrary bounded $A(0)$, is
+\[
+ \frac{c^{-1/2}}{2\pi}\frac{\pi^2}{4}|C_{\Ai}|A(0)
+ \int_\R R(\tau)e^{ic\widetilde L\tau}\,d\tau
+ =A(0)c^{-1}I_{\mathrm{fl}}^{\widehat h}(\widetilde L)
+\]
+by Fourier inversion of the elementary Gamma density (equivalently Abel inversion). Use smooth cutoffs at scales $\varsigma$ and $\tau_*$, equal to one on half of each stated scale and zero above the scale. For the actual integral, $|\tau|\ge\tau_*/2$ has size $O(c^{-1/2}e^{-\eta'\tau_*})=O(c^{-10}L^{-2})$. On the remaining outer piece $\varsigma/2\le|\tau|\le\tau_*$ the phase derivative is bounded below by a constant times $L$, by the definition of $\tau_*$ and the bounds on $m,\theta_-'$. The derivatives through order two of the reciprocal phase derivative are bounded by $C/L$ there (use the uniform bounds for $m',m''$ and the fixed outer phase jets). Two integrations by parts, including cutoff derivatives, give $O(c^{-1/2}(cL)^{-2}\varsigma^{-3/2})=O(c^{-2}L^{-2})$ using the exponential amplitude and $|R^{(j)}|\lesssim|\tau|^{-1/2-j}$. The outer piece of the linear reference has the same bound without a cutoff at $\tau_*$.
+
+For the inner difference write $g(\tau)=A(\tau)e^{-i(\theta_-(\tau)-\theta_1^-\tau)-ic\int_0^\tau m}-A(0)$. On $|\tau|\le\varsigma$,
+\[
+ |g|\lesssim |\tau|+c|\tau|^3,\quad
+ |g'|\lesssim 1+c\tau^2,\quad
+ |g''|\lesssim 1+c|\tau|+c^2\tau^4.
+\]
+These follow from the two real derivatives of $A$ and the phase expansion, not from separate analyticity of its factors. Let $\chi_\varsigma$ be the inner cutoff. The product rule with
+$|R^{(j)}(\tau)|\lesssim(c^{-1}+|\tau|)^{-1/2-j}$ gives
+$\|(R g\chi_\varsigma)''\|_1\lesssim c^{1/2}$:
+for example the cubic terms give $c\varsigma^{3/2}$ and
+$c^2\varsigma^{9/2}$, the quadratic terms $O(\varsigma^{1/2})$,
+and the linear term $O(c^{1/2})$; cutoff derivatives at
+$|\tau|\asymp\varsigma$ have the same bounds.
+Two integrations by parts against $e^{ic\widetilde L\tau}$ now give
+$O(c^{-1/2}(cL)^{-2}c^{1/2})=O(c^{-2}L^{-2})$.
+All comparisons hold uniformly as $L\to\infty$, proving the far-band formula.
+
+(2) The bounds for $T_4^+$ follow directly from \ref{uct:pos-floor}(3) \eqref{uct:Wpos-preedge}, while for $T_4^-$ the same bound gives $|T_4^-(\zeta)|\le C K_\eta c^{-2/5}(1+c^{1/3}(1-\sigma))^{-5/2}$ on $|\zeta-\sigma|\le\frac12(1-\sigma)$ and on $\Rl\zeta=\sigma$; comparing with $T_1(\sigma)$ across all three regimes ($\sigma\le\frac12$, $x_-\ge 1$, and $x_-\le 1$) gives $|T_4^-(\zeta)|\le C' K_\eta c^{-1/15}T_1(\sigma)\le\frac{1}{10}T_1(\sigma)$ for large $c$, and Cauchy's estimate on $|\zeta-\sigma|\le\frac12(1-\sigma)$ yields the variation bound. Finally, since $(iy)^{1/2}=\frac{1}{2\sqrt\pi}\int_0^\infty(1-e^{-iyL})L^{-3/2}\,dL$ for $y\in\R$, truncating the $L$-integral to $[\delta,R]$ and applying Fubini's theorem (using $\frac{1}{2\pi}\int_\R 4^{-iy}\Gamma(iy)(1-e^{-iyL})\Delta^{-iy}\,dy=e^{-4\Delta}-e^{-4e^L\Delta}$ as in the proof of \ref{cepe:general}), then letting $\delta\downarrow 0$ and $R\to\infty$ by dominated convergence (the majorant being $C\min(L,1)L^{-3/2}\in L^1(0,\infty)$), yields \eqref{uct:sqrt-iy-inv}.
+\end{proof}
+
+\begin{remarkx}[why a static seed does not reach the terms of order $c^{-1/3}$ and $c^{-2/3}$]{Remark}\label{uct:quintic-barrier}
+Combining the static seed of \ref{uct:seed-asymp} with a floor-trimming Laplace bump (\ref{uct:bump-symbol} and~\ref{uct:bump-weighted}) and positive floor \ref{uct:pos-floor} yields only an $O(c^{-1/15})$ upper bound: the positive floor must have size $\eta_0\gtrsim\delta_L$ to absorb the middle-band error, while the shift $\delta_*\gtrsim c^{-1/3}\eta\delta_L^{-1/2}\gtrsim c^{-1}\delta_L^{-3/2}$ is forced by the macroscopic error $\phi_{c,\delta_*}(i\tau_0)-1=O(c^{-2/3}L^{-1})$, balancing at $\delta_L=c^{-2/5}$ and $T-T_{\rm seed}\asymp c^{1/3}\delta_*\asymp c^{-1/15}$.
+
+More fundamentally, static linear-$L$ seeds cannot reach the terms of order $c^{-1/3}$ and $c^{-2/3}$ of \mainref{thm:ct-lower} from above.
+Formally, $c\int_0^\tau m=\frac{\pi^2}{36}c\tau^3-\frac{7\pi^4}{7200}c\tau^5+O(c\tau^7)$, and the quintic term moves the first zero of the Airy-window density of a static seed ($\delta_*=0$) by $\frac{7\pi^2}{75}A^2c^{-1/3}$ above the Langer coefficient $c_1^{\rm Langer}=\frac{9\pi^2}{25}A^2$ of (\mainref{eq:ct-c1}). The amplitude factors $A_*-1=\frac{9\pi^2}{40}\tau^2$ and $(1-i\tau)^{-1/2}$ of \ref{uct:seed-asymp} do not move the first zero at order $c^{-1/3}$ in this formal expansion (this uses $F_*''(a_1)=0$, which is the Airy equation at the zero $a_1$), so the whole excess is attributed to the quintic phase term. Indeed, from $F_*^{(5)}(a_1)/F_*'(a_1)=\frac{16}{3}a_1^2$ (Airy equation) the quintic term shifts the first zero in $L$ by $-\frac{7\pi^4}{150}A^2c^{-4/3}$, so that in $T=\frac{c}{\pi^2}e^{L}$ the coefficient of $c^{-1/3}$ is $A^2\pi^2(\frac12-\frac7{150})$, and $\frac12-\frac7{150}-\frac{9}{25}=\frac7{75}$. The reason is that the exact Langer coordinate warps the spacing of the Airy zeros while the seed is static in the linear variable $L$.
+Section~\ref{fct:sec1} removes this obstruction with a $c$-dependent Langer-warped multiplier whose numerator vanishes at $L_1$, matching the first Langer-warped node to $O(c^{-4/3})$ in the Airy variable (with the quotient extending across $L_1$), and whose density retains a nonnegative Airy-square model plus a positive floor at subsequent nodes.
+\end{remarkx}
+

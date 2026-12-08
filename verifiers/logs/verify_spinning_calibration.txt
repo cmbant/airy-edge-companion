@@ -1,0 +1,16 @@
+Calibration: alpha_1=12.789944620445, Lambda_0=1, sigma=1/20
+PASS derivative/concavity regressions used by the global Taylor bound
+c=40: max c'*(R-bound)=0.00000000; edge R=0.9667368952; c'*edge slope=13.4760847
+c=128: max c'*(R-bound)=0.00000000; edge R=0.9898606442; c'*edge slope=12.3976964
+c=512: max c'*(R-bound)=0.00000000; edge R=0.9974867033; c'*edge slope=12.1240927
+c=2048: max c'*(R-bound)=0.00000000; edge R=0.9993730184; c'*edge slope=12.0606086
+c=8192: max c'*(R-bound)=0.00000000; edge R=0.9998433384; c'*edge slope=12.0450367
+PASS sampled joint longitudinal/transverse adjoint coercivity
+Sampling is diagnostic: the analytic proof uses C1 and 1-exp(-u).
+PASS mass-only two-shell countermodel: n= 10000 TV upper bound= 0.04836566312337809 TV/eps= 22.449352188374903
+PASS mass-only two-shell countermodel: n= 100000 TV upper bound= 0.010840175503454952 TV/eps= 23.354450150677177
+PASS mass-only two-shell countermodel: n= 1000000 TV upper bound= 0.0023555497973637984 TV/eps= 23.555497973637973
+PASS mass-only two-shell countermodel: n= 10000000 TV upper bound= 0.0005084268700899508 TV/eps= 23.599084829182093
+Mass-only cancellation is not an S4 counterexample: Fourier oddness absent.
+PASS weighted telescoping geometric bound, uniform in c away from the axes
+Non-vanishing of the projected Airy limit is not checked or assumed.

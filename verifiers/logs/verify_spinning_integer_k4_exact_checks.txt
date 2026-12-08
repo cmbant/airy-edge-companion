@@ -1,0 +1,7 @@
+[Check 6a: plain large-Delta tip slope]
+  OK Check 6a: F23 < -0.3158, max d/dD < -0.592 < -0.5, 12 C1_orig(kappa, 0.072) < -0.0061 < -0.005 for all kappa in range
+[Check 1 (K29): base curvature and uniform third derivative]
+  OK K29 base: 448 cells; f''(0) < -119.92
+  OK K29 third derivative: 240 cells; f'''(D) < 562
+  OK K29: 688 cells, zero D-subdivisions; f''(D) < -117.672 < -117.6 => c_quad > 58.8
+PASS: K.4 Check 1 (K29, c_quad > 58.8 > 58.5) and Check 6a, exact rational (zero Arb)

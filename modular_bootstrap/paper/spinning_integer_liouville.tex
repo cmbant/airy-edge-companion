@@ -1,0 +1,1585 @@
+\emergencystretch=3em
+\section{Liouville-cone exclusion and the Airy coefficient}
+\label{spinnotes:Lsec}
+
+This section proves the lower bound of \ref{isl:main} of the article for the full test class $\overline{\mathcal A}_{\rm spin}$. For large $c$, a test with non-negative vacuum value and positive lattice mass cannot be non-negative on the Liouville cone at or above the gap parameter $t_L+t_R=\kappa_*a-Ca^{1/3}(\log a)^{2/3}$, which fixes the leading slope up to a logarithmic error (\ref{spinnotes:L4}); the error is then sharpened to $o(a^{1/3})$ with the Airy coefficient (\ref{spinnotes:L8}). Together with the spinless upper bound this gives the theorem. The common variable-radius tip estimate \ref{spinnotes:L3a} gives both localisation scales. The test function is paired with a signed Liouville reference measure built from Poincar\'e series (\ref{spinnotes:L1}, \ref{spinnotes:L2}); the pairing is first established on the certified subclass and extended to the full class (\ref{spinnotes:L0a}, \ref{spinnotes:L0b}); the estimates at the critical slope then use translated slits (\ref{spinnotes:L3}), logarithmic shifts (\ref{spinnotes:L5}), the localization of \ref{spinnotes:L6} and the critical-slit multiplier of \ref{spinnotes:L7}, with the multipliers and certified bounds of Section~\ref{spinnotes:Ksec}.
+
+\paragraph{Scope.}
+The results through \ref{spinnotes:L3} are analytic.
+The exclusions in \ref{spinnotes:L4}--\ref{spinnotes:L8} also use the
+rigorous interval enclosures of \ref{spinnotes:K4}. The large-$c$
+threshold is ineffective.
+\subsection{Density of odd Laguerre sums}
+\begin{result}{Theorem}\label{spinnotes:L0a}
+
+Let $c \ge 40$ ($a = (c - 1)/12$), and use the Cartesian coordinates of \ref{sd:sec}: $x_{L,R} = \sqrt{2\pi}\,r_{L,R}$ (so $x_{L,R}^2 = 4\pi t_{L,R}$), $\kappa_b = \sqrt{2\pi b}$, $\mathcal V(x) = \cosh(\kappa_a x) - \cosh(\kappa_{a-2} x) = V_1(r)$, and Mehler operator $A_r$ ($r \in (0, 1)$). Let $\varphi_m$ ($m \in \mathbb Z_{\ge 0}$) denote the $L^2(\mathbb R)$-orthonormal even Hermite function of degree $2m$ (proportional to the Laguerre test $L_m^{(-1/2)}(x^2)e^{-x^2/2} = L_m^{(-1/2)}(4\pi t)e^{-2\pi t}$, with $\mathfrak F\varphi_m = (-1)^m\varphi_m$ and $A_r\varphi_m = r^m\varphi_m$), and let $\mathcal L_{\rm odd} \subset \mathcal B \subset \overline{\mathcal A}_{\rm spin}$ be the subspace of $D_4$-invariant finite linear combinations of odd tensor products $\varphi_m(x_L)\varphi_n(x_R)$ with $m + n$ odd. Then:
+\begin{enumerate}
+\item \textbf{(Weak Mehler continuity on $\overline{\mathcal A}_{\rm spin}$.)} For every $D_4$-invariant $h \in L^\infty(\mathbb R^2)$ and every $\Phi \in \overline{\mathcal A}_{\rm spin}$,
+   \[
+   \lim_{r \uparrow 1} \iint_{\mathbb R^2} (A_r \Phi)(x, y)\,h(x, y)\,\mathcal V(x)\mathcal V(y)\,dx\,dy \;=\; \iint_{\mathbb R^2} \Phi(x, y)\,h(x, y)\,\mathcal V(x)\mathcal V(y)\,dx\,dy. \label{eq:L0a}
+   \]
+\item \textbf{(Norm density.)} $\mathcal L_{\rm odd}$ (and hence $\mathcal B$) is dense in $(\overline{\mathcal A}_{\rm spin}, M_2)$.
+
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+\textbf{(1)} This is \ref{sd:V}, which is proved there for every $D_4$-invariant $h\in L^\infty(\mathbb R^2)$ (Cartesian coordinates, kernel estimates and the Fourier-even subtraction included); $h=1$ is the vacuum case used in \ref{sd:W}.
+
+\textbf{(2)} Every $\ell\in(\overline{\mathcal A}_{\rm spin},M_2)^*$ extends by Hahn--Banach to $\ell(\Phi)=\iint\Phi h\,\mathcal V\otimes\mathcal V$ with $D_4$-invariant $h\in L^\infty(\mathbb R^2)$. Expanding $\Phi=\sum_{m+n\text{ odd}}c_{m,n}(\varphi_m\otimes\varphi_n)$ ($|c_{m,n}|\le\|\Phi\|_2$), \ref{fw:abel} at $\theta=\frac{1+r}{2}\in(r,1)$ gives $M_2[\varphi_m\otimes\varphi_n]\le C_{a,\theta}(m+1)^{1/4}(n+1)^{1/4}\theta^{-m-n}$, so $A_r\Phi\in\overline{\mathcal L_{\rm odd}}^{M_2}$. If $\ell|_{\mathcal L_{\rm odd}}=0$, then $\ell(A_r\Phi)=0$ for all $r\in(0,1)$, hence $\ell(\Phi)=0$ by \eqref{eq:L0a}; Hahn--Banach gives density. $\square$
+
+\medskip
+
+\subsection{Full-class lattice traces and pairings}
+\begin{result}{Lemma}\label{spinnotes:L0b}
+
+Let $c \ge 40$ ($a = (c - 1)/12$), and let $\nu_V$, $B_{\rm eff}$, $\mu_+ = \nu_V + B_{\rm eff}$, $\sigma_{\rm err}$, and $\mu_{\rm ref} = \nu_V + B_{\rm eff} + \sigma_{\rm err}$ be the Liouville reference measures of \ref{spinnotes:L2}. Parts (1) and (2) hold for all $c \ge 40$; part (3) requires $a \ge a_0$ (the threshold of \ref{spinnotes:L2}(2) and \ref{spinnotes:L3}).
+\begin{enumerate}
+\item \textbf{(Cardy-weighted lattice trace inequality; all $c \ge 40$.)} There exists $C_a < \infty$ (depending only on $a$) such that for every $\Phi \in \overline{\mathcal A}_{\rm spin}$,
+   \[
+   M[\Phi] \;:=\; \int_{\Omega_0^{\mathbb Z}} |\Phi|\,d(\nu_V + B_{\rm eff}) \;\le\; C_a\,M_2[\Phi] \;<\; \infty. \label{eq:L0b}
+   \]
+\item \textbf{(Full-strip holomorphy of $H^{(8, N, M)}_{\Phi, j}$ on $\overline{\mathcal A}_{\rm spin}$; all $c \ge 40$.)} For every $\Phi \in \overline{\mathcal A}_{\rm spin}$, $N, M \ge 1$, and $j \in \mathbb Z_{\ge 0}$, the 8-point difference $H^{(8, N, M)}_{\Phi, j}(b)$ extends holomorphically to the open strip $\{|\operatorname{Im} b| < \frac12\}$, continuously to the closed strip $\{|\operatorname{Im} b| \le \frac12\}$, is even (and real-symmetric when $\Phi$ is real), and satisfies $\sup_{|\operatorname{Im} b| \le 1/2}|H^{(8, N, M)}_{\Phi, j}(b)| \le C_a N^2 M_2[\Phi]$.
+\item \textbf{(Exact Poincar\'e and signed-reference pairings on all of $\overline{\mathcal A}_{\rm spin}$; $a \ge a_0$.)} For $a \ge a_0$ and every $\Phi \in \overline{\mathcal A}_{\rm spin}$:
+\begin{itemize}
+\item the Poincar\'e pairing identity \eqref{eq:L3} holds for all $N, M \ge 1$ with $6 \mid N$, all $j \in \mathbb Z_{\ge 0}$, and all $|\operatorname{Im} b| \le \frac12$;
+\item consequently \ref{spinnotes:L3}(1)--(2) (the global pointwise bound \eqref{eq:L16} and $|\sigma_{\rm err}|$-elimination bound \eqref{eq:L17}) holds for all $\Phi \in \overline{\mathcal A}_{\rm spin}$, and the signed reference pairing $\int_{\Omega_0^{\mathbb Z}} \Phi\,d\mu_{\rm ref} = -\Phi_{\rm vac}$ and half-mass inequality \eqref{eq:L13} hold for every $\Phi \in \overline{\mathcal A}_{\rm spin}$.
+
+\end{itemize}
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+\textbf{(1)} Both $\nu_V$ and $B_{\rm eff}$ are positive for $c\ge 40$ ($a\ge 3.25>2$ and $2\Lambda_a\int_0^\infty g_{\rm sing}(R)\,dR>2e^{6.5\gamma}>2$).
+\emph{$B_{\rm eff}$ bound.} By \ref{spinnotes:S24} at $\theta=\frac18$, $I_{1/8}[\Phi]\le C_1(a)M_2[\Phi]$ and $\|\nabla\Phi\|_\infty\le C_2(a)M_2[\Phi]$. On $D(r,\rho)$ with $h:=|\Phi(r)|$ and $\rho:=\min(1,\frac{h}{2C_2(a)M_2[\Phi]})$, $|\Phi|\ge h/2$, so $\frac\pi8\rho^2 h\,e^{\frac\pi2\sqrt a(|r_L|+|r_R|-2)}\le I_{1/8}[\Phi]$ gives
+\[
+|\Phi(r_L,r_R)|\;\le\;C_3(a)\,M_2[\Phi]\,e^{-\frac\pi6\sqrt a(|r_L|+|r_R|)}\qquad\forall (r_L,r_R)\in\mathbb R^2. \label{eq:L0c}
+\]
+On $\Omega_0^{\mathbb Z}$, $|r_L|+|r_R|\ge\sqrt{2E}\ge\frac{|m|}{R}+\frac{|w|R}{2}$ for Narain vector $(m,w)$, so with $\alpha=\frac\pi6\sqrt a$, $\sum_{m,w}e^{-\alpha\sqrt{2E}}\le C_\alpha(1+R)(1+R^{-1})$, which is integrable against $g_{\rm sing}(R)$ (each singular $J$-interval gives $\le CJ^{-13/5}$), and the atoms of $B_{\rm eff}\le B+\delta_{(1,0)}+\delta_{(0,1)}$ are controlled by \eqref{eq:L0c}; hence $\int|\Phi|\,dB_{\rm eff}\le C_4(a)M_2[\Phi]$.
+
+\emph{$\nu_V$ bound.} By $D_4$-symmetry and $r_R=\sqrt{E-J}$, $r_{L,J}:=\sqrt{r_R^2+2J}$ ($dE/\sqrt{E^2-J^2}=2dr_R/r_{L,J}$),
+$\int|\Phi|\,d\nu_V\le 8\int_0^\infty V_1(r_R)\sum_{J\ge0}\frac{V_1(r_{L,J})}{r_{L,J}}|\Phi(r_{L,J},r_R)|\,dr_R$.
+The region $r_{L,J}<1$ ($J=0$) gives $\le C_a\|\Phi\|_\infty\le C_a'M_2[\Phi]$. On each shell $r_{L,J}\in[R,R+1)$ ($R\ge 1$), set $\sigma_R:=\sqrt{R/(16\sqrt a)}$ and define $\phi_R\in\mathcal S(\mathbb R)$ by $\widehat\phi_R:=(\mathbf 1_{[-10R,10R]}*\frac1R\mathbf 1_{[-R/2,R/2]}*g_{\sigma_R})$ ($g_\sigma(s)=\sigma^{-1}e^{-\pi s^2/\sigma^2}$), so $0\le 1-\widehat\phi_R(s)\le 2e^{-36\pi\sqrt a R}$ on $|s|\le 8R$ and $|\phi_R(w)|\le\min(20R,(\pi^2 R w^2)^{-1})e^{-\frac{\pi R}{16\sqrt a}w^2}$. Write $\Phi=\Phi*_{r_L}\phi_R+E_R$ with $E_R(r_L,r_R)=-\iint\Phi(s)(1-\widehat\phi_R(s_L))e^{-2\pi i r\cdot s}\,ds$:
+(i) For $E_R$, splitting at $|s_L|=8R$ and using \ref{spinnotes:S24} at $\theta=\frac17$ bounds $|E_R|\le C_a e^{-\frac{32}{7}\pi\sqrt a R}M_2[\Phi]$, which beats the shell weight $O_a((R+1)e^{4\pi\sqrt a R})$ since $\frac{32}{7}>4$.
+(ii) For $\Phi*_{r_L}\phi_R$, $|u_L|<R/2$ gives $|r_{L,J}-u_L|>R/2$ and kernel $O(Re^{-\pi R^3/(64\sqrt a)})$ (summable against $\|\Phi\|_1$); for $|u_L|\ge R/2$, $V_1(u_L)\ge c_a e^{2\pi\sqrt a|u_L|}$ (\ref{spinnotes:S23}) lets the Gaussian of $\phi_R$ absorb $V_1(r_{L,J})/V_1(u_L)$, yielding $\frac{V_1(r_{L,J})}{r_{L,J}}|\phi_R(r_{L,J}-u_L)|\le\frac{C_a V_1(u_L)}{(1+R|r_{L,J}-u_L|)^2}$. Summing over shells $R\ge 1$ and $J$ at fixed $r_R,u_L$ gives $O(1)$ (spacing $\ge(2R)^{-1}$ on $|R-u_L|\le 2$, and $O(R)$ points at distance $\ge|R-u_L|/2$ elsewhere), so Tonelli gives \eqref{eq:L0b}.
+
+\textbf{(2)} By $\widehat\Phi=-\Phi$, $H^{(8,N,M)}_{\Phi,j}(b)=-\iint\Phi(s_L,s_R)[K_N(b,j;s_L)K_N(b,0;s_R)-K_N(b,j+M;s_L)K_N(b,M;s_R)]\,ds_Lds_R$ ($K_N(b,k;s):=\cos(4\pi\sqrt a\,\beta_k(b)s)-\cos(4\pi\sqrt a\,\beta_{k+N}(b)s)=K_N^{(1)}(\beta_k(b);s^2)$, entire in $b$). By \eqref{isl:eq-F9} and $|\operatorname{Im}\beta_k(b)|\le|\operatorname{Im}b|$, $|K_N(b,k;s)|\le 4\pi^2N\min(1,s^2)e^{2\pi\sqrt a|s|}\le C_a N V_1(s)$ on $|\operatorname{Im}b|\le\frac12$; Morera and dominated convergence give holomorphy, strip continuity, and $\sup|H^{(8,N,M)}_{\Phi,j}|\le C_a'N^2M_2[\Phi]$.
+
+\textbf{(3)} By \eqref{eq:L11} and (1)--(2), both sides of \eqref{eq:L3} are $M_2$-continuous, so \eqref{eq:L3} extends from the dense subspace $\mathcal L_{\rm odd}$ (Section~\ref{isl:F1}(3), \ref{spinnotes:L0a}) to $\overline{\mathcal A}_{\rm spin}$. Then \ref{spinnotes:L3}(1)--(2) (using only \eqref{eq:L11}--\eqref{eq:L12}, (2), and \eqref{eq:L0c}) yields $\int|\Phi|\,d|\mu_{\rm ref}|\le C_a M_2[\Phi]$, extending \ref{spinnotes:L2}(3) and \eqref{eq:L13} to $\overline{\mathcal A}_{\rm spin}$. Strip continuity in (2) justifies Poisson--Jensen by exhaustion and edge Bromwich identities in \ref{spinnotes:L3}--\ref{spinnotes:L8}. $\square$
+
+\medskip
+
+\subsection{Poincar\'e series and Kloosterman factors}
+\begin{result}{Lemma}\label{spinnotes:L1}
+
+Use the Poincaré expansion and pairing of Section~\ref{isl:F1} with
+$a\ge1$ and $6\mid N$.
+\begin{enumerate}
+\item \textbf{(Exact Kloosterman factorization for $c \mid N$ and halved $c \ge 4$ exponent.)} For every $c \mid N$ (in particular $c \in \{1, 2, 3, 6\}$; the bounds below use it only for $c\le3$, and $c=6$ is covered by \eqref{eq:L7}), $S(j + N(\epsilon_L - \epsilon_R), J; c) = S(j, J; c)$ is independent of $(\epsilon_L, \epsilon_R)$, so \eqref{eq:L4} factorizes identically as
+   \[
+   \begin{aligned}
+   \rho^{(8, N, M, c)}_{b, j}(E, J) \;=\; \frac{2\,S(j, J; c)}{c\sqrt{E^2 - J^2}}\Bigl[&K_N^{(c)}(\beta_j; E + J) K_N^{(c)}(\beta_0; E - J)\\
+   &\;-\; K_N^{(c)}(\beta_{j+M}; E + J) K_N^{(c)}(\beta_M; E - J)\Bigr],
+   \end{aligned} \label{eq:L5}
+   \]
+   Consequently, putting $Y_i := \pi\sqrt{2a t_i}$ and $Y := Y_L + Y_R$ ($t_L = \frac{E+J}{2}, t_R = \frac{E-J}{2}$), uniformly for all $a \ge 1$, $|\operatorname{Im} b| \le \frac12$, $j \in \mathbb Z_{\ge 0}$, $J \in \mathbb Z$, and $E > |J|$:
+   \[
+   \bigl|\rho^{(8, N, M, c)}_{b, j}(E, J)\bigr| \;\le\; \frac{64\pi^4 N^2 \min(1, 2t_L)\min(1, 2t_R)}{c^4\sqrt{E^2 - J^2}}\,\exp\!\left(\frac{2}{c}\,Y\right) \qquad (c \in \{1, 2, 3\}), \label{eq:L6}
+   \]
+   \[
+   \sum_{c = 4}^\infty \left|\rho^{(8, N, M, c)}_{b, j}(E, J)\right| \;\le\; \frac{C_0 M \min(1, E)}{\sqrt{E^2 - J^2}}\,\exp\!\left(\frac{1}{2}\,Y\right), \label{eq:L7}
+   \]
+   for an absolute constant $C_0 < \infty$.
+\item \textbf{(Multiplier Bromwich compatibility.)} On the upper strip edge $b = u + \frac{i}{2}$, the $c = 1$ Bromwich integral \eqref{isl:eq-H8} for $H^{(8, N, M)}_{\Phi, j}$ replaces $(1 - e^{-2\pi/z})$ by $(1 - e^{-2\pi N/z})$ and $(1 - e^{-4\pi\operatorname{Re}(1/z)})$ by $(1 - e^{-4\pi M\operatorname{Re}(1/z)})$. Since $|1 - e^{-2\pi N/z}| \le \min(2, 2\pi N/|z|)$ on $\operatorname{Re} z > 0$, all Bromwich exponential rates $E_{\rm raw}$ of Sections~\ref{isl:multipliers} and \ref{spinnotes:Ksec} are unchanged (only the polynomial prefactor acquires a factor $O(N^2 M)$).
+
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+(1) If $c\mid N$, the Kloosterman phase in \eqref{eq:L4} is constant in
+$(\epsilon_L,\epsilon_R)$ and the two chiral differences factor. For
+$c=1,2,3$, \eqref{isl:eq-F9} gives the factor
+$4\pi^2 N\min(1,u)/c^2$ times the exponential, since $4\pi^2 N/c^2\ge2$.
+Together with $|S|/c\le1$ this yields \eqref{eq:L6}.
+For \eqref{eq:L7}, the $c=4$ term in \eqref{isl:eq-F-common} already has
+the factor $O(M\min(1,E))$. For $c\ge5$, use the bound with $ME/c^2$ and
+$e^{2Y/c}\le e^{Y/2}e^{-Y/10}$. The inequality
+$Y\ge\pi\sqrt{2aE}$ implies $Ee^{-Y/10}\le C\min(1,E)$ uniformly for $a\ge1$.
+Summing $c^{-2}$ proves \eqref{eq:L7}.
+(2) The contour and exponent are those of Section~\ref{isl:H1}(1)--(2).
+On $\operatorname{Re}z>0$ the individual $N$-shift factors are bounded by
+$\min(2,2\pi N/|z|)$ and the common shift by
+$\min(1,4\pi M\operatorname{Re}(1/z))$, giving the stated prefactor. $\square$
+
+\medskip
+
+\subsection{Signed Liouville reference}
+\begin{result}{Lemma}\label{spinnotes:L2}
+
+Set $\gamma := \frac18\log 1728 = 0.9318399937\ldots$, $\Lambda_a := e^{2\gamma a}$, $g(R) := \frac{3\sqrt 3}{\pi(R^3 + R^{-3})}$, and define the integrable singular Narain weight
+\[
+g_{\rm sing}(R) \;:=\; g(R) + \sum_{J = 1}^\infty J^{-3}\,\mathbf 1_{\{|R - \sqrt{2J}| < r_J\}}\,|R - \sqrt{2J}|^{-4/5}, \qquad r_J \;:=\; \frac{1}{4\sqrt{2J}}. \label{eq:L8}
+\]
+Define the $PSL(2, \mathbb Z)$-invariant Liouville reference partition function
+\[
+F_{\rm ref}(\tau) \;:=\; P\bigl[f_{\rm vac}^{(a)} - f_{\rm vac}^{(0)}\bigr](\tau) \;+\; 2\Lambda_a\sqrt{y}\int_0^\infty \Theta_R(\tau)\,g_{\rm sing}(R)\,dR, \label{eq:L9}
+\]
+where $f_{\rm vac}^{(0)}(\tau) := \sqrt y(1 - q)(1 - \bar q)$, $\Theta_R(\tau):=\sum_{m,w\in\mathbb Z}q^{\frac12(\frac mR+\frac{wR}2)^2}\bar q^{\frac12(\frac mR-\frac{wR}2)^2}$ is the $c=1$ Narain lattice sum at radius $R$, and let $\mu_{\rm ref}$ be its nonvacuum spectral measure, supported purely on the \textbf{Liouville} integer-spin cone $\Omega_0^{\mathbb Z}$. Then for all sufficiently large $a$:
+\begin{enumerate}
+\item \textbf{(Convergence and signed decomposition.)} The intervals $(\sqrt{2J} - r_J, \sqrt{2J} + r_J)$ ($J \ge 1$) are pairwise disjoint, and $C_{\rm sing} := \int_0^\infty \Theta_R(i)\,g_{\rm sing}(R)\,dR < \infty$ is an absolute $O(1)$ constant independent of $a$. Moreover, $\mu_{\rm ref} = \nu_V + B_{\rm eff} + \sigma_{\rm err}$, where:
+\begin{itemize}
+\item $\nu_V$ is the strictly positive $c = 1$ density of $P[f_{\rm vac}^{(a)} - f_{\rm vac}^{(0)}]$ on $E > |J|$ ($t_L, t_R > 0$),
+     \[
+     \begin{aligned}
+     \rho_V(E, J) &\;=\; \frac{2}{\sqrt{E^2 - J^2}}\bigl[D_a(2t_L)D_a(2t_R) - D_0(2t_L)D_0(2t_R)\bigr] \;>\; 0,\\
+     D_0(u) &\;:=\; 2\sin^2(\pi\sqrt{2u}),
+     \end{aligned} \label{eq:L10}
+     \]
+     satisfying $\rho_V(E, J) \ge \frac{1}{\sqrt{E^2 - J^2}} D_a(2t_L) D_a(2t_R)$ whenever $\max(t_L, t_R) \ge 1$;
+\item $B_{\rm eff} := B - \delta_{(0, 0)} + \delta_{(1, 0)} + \delta_{(0, 1)}$ is a strictly positive measure on $\Omega_0^{\mathbb Z}$ with $B_{\rm eff} \ge \frac12 B$ (where $B$ is the positive Narain measure of $2\Lambda_a\sqrt y\int_0^\infty \Theta_R\,g_{\rm sing}\,dR$, whose $(0,0)$ atom has weight $2\Lambda_a\int g_{\rm sing} > 2$) and thermal integral $\int_{\Omega_0^{\mathbb Z}} e^{-2\pi E}\,dB_{\rm eff} \le 2 C_{\rm sing} e^{2\gamma a} + 2$;
+\item $\sigma_{\rm err} := \sigma_{\ge 2} - \delta_{(1, 1)}$, where $\sigma_{\ge 2}$ is the $c \ge 2$ density of $P[f_{\rm vac}^{(a)} - f_{\rm vac}^{(0)}]$, obeying $|\rho_{\sigma, \ge 2}(E, J)| \le \frac{C a E}{\sqrt{E^2 - J^2}} e^Y$ on $E > |J|$ (by \eqref{isl:eq-F20} of Section~\ref{isl:I2}(2) with $m=0$).
+\end{itemize}
+\item \textbf{(Full-strip dominance with exact margin $\gamma$ and $\{Y \le \gamma a\}$ absorption.)} Set $\mu_+ := \nu_V + B_{\rm eff}$ and $M[\Phi] := \int_{\Omega_0^{\mathbb Z}} |\Phi|\,d\mu_+$. Uniformly for all $a \ge a_0$, all $E > |J|$, all $b \in \mathbb C$ with $|\operatorname{Im} b| \le \frac12$, all $j \in \mathbb Z_{\ge 0}$, and all $N, M \ge 1$ with $6 \mid N$:
+   \[
+   \begin{aligned}
+   \bigl|\rho^{(8, N, M, 1)}_{b, j}(E, J)\bigr| &\;\le\; C_1 N^2 a\,\bigl(\rho_V + \rho_B\bigr),\\
+   \sum_{c = 2}^\infty \left|\rho^{(8, N, M, c)}_{b, j}(E, J)\right| &\;\le\; C_1 (N^2 + M) a^2\,e^{-\gamma a}\bigl(\rho_V + \rho_B\bigr),
+   \end{aligned} \label{eq:L11}
+   \]
+   and on $\{Y \le \gamma a\}$,
+   \[
+   \bigl|\rho_{\sigma, \ge 2}(E, J)\bigr| \;\le\; C_1 a^4 e^{-\gamma a}\,\rho_B(E, J). \label{eq:L12}
+   \]
+   In particular, $\sup_{|\operatorname{Im} b| \le 1/2}|H^{(8, N, M)}_{\Phi, j}(b)| \le C_2 N^2 M a^2\,M[\Phi]$, and for every Section~\ref{spinnotes:Ksec} multiplier $M(q; \zeta)$ (including $M_4$ and $M_{K,0}$) the $c \ge 2$ strip-edge contribution to $F^{(M, k)}_{\Phi, j}(u + \frac{i}{2})$ obeys the exact rate $\Delta W(-i/s) - \gamma$ of \eqref{eq:K14} (with polynomial prefactor $O(N^2 M a^4)$).
+\item \textbf{(Exact pairing and signed half-mass inequality.)} For every $\Phi \in \mathcal B$ (in particular $\Phi \in \mathcal L_{\rm odd}$), $\int_{\Omega_0^{\mathbb Z}} \Phi\,d\mu_{\rm ref} = -\Phi_{\rm vac}$; for $\Phi \in \overline{\mathcal A}_{\rm spin}$ this is \ref{spinnotes:L0b}(3). Consequently, if $\Phi \in \mathcal B$ (or $\Phi \in \overline{\mathcal A}_{\rm spin}$ by \ref{spinnotes:L0b}(3)) satisfies $\Phi \ge 0$ on $\Omega_0^{\mathbb Z}(T)$, then
+   \[
+   2\int_{\Omega_0^{\mathbb Z} \cap \{t_L + t_R < T\}} \Phi_-\,d\mu_+ \;\ge\; M[\Phi] + \Phi_{\rm vac} - \int_{\Omega_0^{\mathbb Z}} |\Phi|\,d|\sigma_{\rm err}|. \label{eq:L13}
+   \]
+
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+(1) For $s=\sqrt{2J}$, $s'=\sqrt{2(J+1)}$, $1<s'/s\le\sqrt2$ gives $\frac{s'-s}{r_J+r_{J+1}}=\frac{8}{s'/s+2+s/s'}\ge\frac{8\sqrt2}{3+2\sqrt2}>1$, so the intervals are disjoint; $\Theta_R(i)\le C(R+R^{-1})$ bounds each $J$-interval by $CJ^{-13/5}$, so $C_{\rm sing}<\infty$. From $D_a(u)>4\pi^2 u\ge 2\sin^2(\pi\sqrt{2u})=D_0(u)$ and $D_a(2t_L)\ge ca^{-1/2}e^{2\pi\sqrt{2a}}\gg 2D_0(2t_L)$ for $t_L\ge 1$, we get $\rho_V>0$ and $\rho_V\sqrt{E^2-J^2}\ge D_a(2t_L)D_a(2t_R)$ on $\max(t_L,t_R)\ge 1$. The identity coset $-\delta_{(0,0)}+\delta_{(1,0)}+\delta_{(0,1)}-\delta_{(1,1)}$ has $-\delta_{(0,0)}$ absorbed into $B$'s $(0,0)$ atom ($>2$).
+
+(2) By swap symmetry take $J\ge 0$. On the $(J,1)$ Narain fiber ($J\ge 1$, $R_+=\sqrt{2t_L}+\sqrt{2t_R}>\sqrt{2J}$, $dR_+/dE=R_+/(2\sqrt{E^2-J^2})$ by \ref{spinnotes:L9}), keeping only this fiber (the other lattice vectors, including the $(-J,-1)$ copy, only increase $\rho_B$) and $g(R_+)\ge cR_+^{-3}$ gives
+\[
+\rho_B(E,J)\sqrt{E^2-J^2}\;\ge\;c_0 R_+^{-2}e^{2\gamma a}\qquad(J\ge 1,\ E>J). \label{eq:L14}
+\]
+When $0<s:=t_R<\frac{1}{128J}$, $|R_+-\sqrt{2J}|=\sqrt{2s}+\frac{2s}{\sqrt{2J+2s}+\sqrt{2J}}<r_J$ and $|R_+-\sqrt{2J}|\le 2\sqrt{2s}$, so the singular term of $g_{\rm sing}(R_+)$ gives
+\[
+\rho_B(E,J)\sqrt{E^2-J^2}\;\ge\;c_1 J^{-5/2}s^{-2/5}\,e^{2\gamma a}\qquad(J\ge 1,\ 0<s<\tfrac{1}{128J}). \label{eq:L15}
+\]
+On the $(1,0)$ fiber ($J=0$, $t_L=t_R=s$), $R=(2s)^{-1/2}$ gives $\rho_B(2s,0)\cdot 2s\ge c_2\frac{\min(1,s)}{(1+s)^2}e^{2\gamma a}$ ($\ge\frac{c_2}{4}s e^{2\gamma a}$ for $0<s<1$).
+In regime $Y\le\gamma a$ ($R_+\le\sqrt a$, $E=O(a)$), the lower bound for $\rho_B\sqrt{E^2-J^2}$ is $\gtrsim a^{-1}e^{2\gamma a}$ for $J\ge1$ by \eqref{eq:L14}, and $\gtrsim a^{-2}e^{2\gamma a}$ for $J=0$, $s\ge1$ by the $(1,0)$ fiber. After multiplication by $\sqrt{E^2-J^2}$, the $c\ge2$ bounds in \eqref{eq:L6}--\eqref{eq:L7} have numerator at most $C(N^2+M)e^Y$, and the bound for $\rho_{\sigma,\ge2}$ in (1) has numerator at most $CaE e^Y$. Dividing by the floor, and using $E=O(a)$ and $e^Y\le e^{\gamma a}$, gives $C(N^2+M)a^2e^{-\gamma a}$ and $Ca^4e^{-\gamma a}$, respectively. For $J=0$, $0<s<1$, the $c=2,3$, $c\ge4$, and $\rho_{\sigma,\ge2}$ numerators carry the respective factors $\min(1,2s)^2$, $\min(1,E)$ and $E$, all $O(s)$; these absorb the vanishing factor $s$ in the spin-zero floor. This proves \eqref{eq:L11} ($c\ge2$) and \eqref{eq:L12} in the low-$Y$ regime.
+In regime $Y\ge\gamma a$ ($t_L\ge c_3 a\ge 1$), $\rho_V\sqrt{E^2-J^2}\ge c_4 a^{-1}\min(1,2t_L)\min(1,2t_R)e^{2Y}$ (Section~\ref{isl:I2}(1)): for $c=1$, \eqref{eq:L6} gives $CN^2a\,\rho_V$ (and for $Y<\gamma a$, $t_L\ge 1$ the same, while $t_L<1$ forces $J=0$, $s<1$, where $\min(1,2s)^2=O(s)$ and $e^{2Y}\le e^{4\pi\sqrt{2a}}$ allow the spin-zero floor to absorb the $c=1$ bound); for $c=2,3$, \eqref{eq:L6} gives $CN^2a\,e^{-Y}\le CN^2a\,e^{-\gamma a}$; for $c\ge 4$ \eqref{eq:L7}, if $t_R\ge\frac{1}{128J}$ or $J=0$ then $\rho_V$ gives ratio $\le CMa(1+J)e^{-\frac32 Y}\ll e^{-\gamma a}$, while for $J\ge 1, 0<s<\frac{1}{128J}$, weighted AM--GM $(\frac27,\frac57)$ between $\rho_V\sqrt{E^2-J^2}\ge c_4 a^{-1}se^{2Y_L}$ and \eqref{eq:L15} cancels $s$ (\ref{spinnotes:L9}), giving $(\rho_V+\rho_B)\sqrt{E^2-J^2}\ge c_6 a^{-2/7}J^{-25/14}e^{\frac47 Y_L+\frac{10}{7}\gamma a}$, which beats $e^{\frac12 Y_L}$ by $e^{-\gamma a-\frac37\gamma a-\frac{1}{14}Y_L+O(\sqrt a)}$ and absorbs $J^{25/14}$.
+
+(3) For $\beta\in(0,1]$ and $Z_\kappa(\beta):=\int e^{-2\pi\beta E}\,d\kappa$, Section~\ref{isl:I2}(1) and \eqref{isl:eq-F20} (completing the square in $\sqrt E$) give $Z_{\nu_V}(\beta)+Z_{|\sigma_{\rm err}|}(\beta)\le C_a\beta^{-N_0}e^{2\pi a/\beta}$, while $\Theta_R(i\beta)=\beta^{-1}\Theta_R(i/\beta)\le\beta^{-1}\Theta_R(i)$ gives $Z_{B_{\rm eff}}(\beta)\le 2C_{\rm sing}e^{2\gamma a}\beta^{-1}+2$ (and bounded by $\beta=1$ for $\beta\ge 1$). Thus $F_{\rm ref}$'s spectral expansion converges absolutely for all $y>0$. The unfolding and real-temperature continuation of Section~\ref{isl:F1}(1),(3) apply also to positive real common shifts $M$: the phase is unchanged since the two chiral exponents are shifted equally, the common factor $1-e^{-4\pi My}$ is $O_M(y)$, and the cosine-kernel difference and its transform estimates use only $M>0$. In particular these arguments apply at $b=i/2$, $j=0$, $N=1$, $M=a/2$, giving the Poincar\'e series of $f_{\rm vac}^{(a)}-f_{\rm vac}^{(0)}$. For the Narain term, Poisson summation in $m$ at fixed $w$ gives
+\[
+ \sqrt y\,\Theta_R(x+iy)=\frac{R}{\sqrt2}
+ \sum_{k,w\in\mathbb Z}\exp\!\left(-\frac{\pi R^2}{2y}|k-w\tau|^2\right).
+\]
+This is invariant under $\tau\mapsto-1/\tau$ by exchanging $(k,w)$ with $(-w,k)$, and under $\tau\mapsto\tau+1$ by shifting $k$ by $w$. The spectral Laplace integrals of $B$ are absolutely convergent on $\operatorname{Re}\beta_L,\operatorname{Re}\beta_R>0$ by the diagonal thermal bound at the smaller real part. The two-variable continuation argument in Section~\ref{isl:F1}(3) therefore gives $\int X_{\beta_L,\beta_R}\,dB=0$ for all $\beta_L,\beta_R>0$, not only on the diagonal. Together these give the two-temperature crossing of $\mu_{\rm ref}$ and hence $\int\Phi\,d\mu_{\rm ref}=-\Phi_{\rm vac}$ on $\mathcal L_{\rm odd}$ (Section~\ref{isl:F1}(3)), and by Fubini against $\vartheta(d\beta)\le Ce^{-4\pi a/\beta}d\beta$ on all of $\mathcal B$ (\ref{ds:M}). Writing $\Phi=\Phi_+-\Phi_-$ with $\Phi_-=0$ on $\Omega_0^{\mathbb Z}(T)$ gives \eqref{eq:L13}. $\square$
+
+\medskip
+
+\subsection{Translated-slit estimates}
+\begin{result}{Lemma}\label{spinnotes:L3}
+
+For all sufficiently large $a$ and every swap-symmetric $\Phi \in \overline{\mathcal A}_{\rm spin}$:
+\begin{enumerate}
+\item \textbf{(Global pointwise bound on $\Omega_0^{\mathbb Z}$.)} For every $(t_L, t_R) \in \Omega_0^{\mathbb Z}$,
+   \[
+   \bigl|\Phi(t_L, t_R)\bigr| \;\le\; C_3\,a^2\,(1 + t_L/a)^{3/2}(1 + t_R/a)^{3/2}\,\exp\!\bigl(-1.958(Y_L + Y_R)\bigr)\,M[\Phi]. \label{eq:L16}
+   \]
+\item \textbf{(Global elimination of $|\sigma_{\rm err}|$.)}
+   \[
+   \int_{\Omega_0^{\mathbb Z}} |\Phi|\,d|\sigma_{\rm err}| \;\le\; C_4\,a^3\,e^{-17\sqrt a}\,M[\Phi]. \label{eq:L17}
+   \]
+\item \textbf{(Part II elimination against $dB_{\rm eff}$.)} For any $T_{\rm cut} \ge (\kappa_* - 0.01)a$ and $T \le (\kappa_* + 0.01)a$, in the outward triple telescoping of $(1 - S_L^6)(1 - S_R^6)(1 - S_L S_R)$,
+   \[
+   \int_{\Omega_0^{\mathbb Z} \cap \{t < T\}} \sum_{\substack{p, q, r \ge 0 \\ t' \ge T_{\rm cut}}} \bigl|H^{(8, 6, 1)}_{\Phi, |j'|}(b')\bigr|\,dB_{\rm eff} \;\le\; C_5\,a^6\,e^{-0.80 a}\,M[\Phi], \label{eq:L18}
+   \]
+   where $(t_L', t_R') = (t_L + 6p + r, t_R + 6q + r)$, $t' = t_L' + t_R'$, $j' = t_L' - t_R'$, and $b' = \sqrt{\min(t_L', t_R')/(2a)}$.
+
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+(1) For $H(b):=H^{(8,6,1)}_{\Phi,j'}(b)$ ($j'\ge0$ arbitrary, $\Delta':=j'/(2a)$), the eight terms of $H(x)$, $x\in\mathbb R$, evaluate $\Phi$ at $t_L=2a(x^2+\Delta')+r_L$, $t_R=2ax^2+r_R$ ($r_L,r_R\in\{0,1,6,7\}$). Where $\max(t_L,t_R)\ge1$, the change of variables in the proof of \eqref{isl:eq-F29} applies with $\sqrt{x^2+\Delta'+r_L/(2a)}\le C(1+|x|+\sqrt{\Delta'})$ in place of $\Delta\le1$, and with the roles of $t_L,t_R$ exchanged when $t_L<1\le t_R$ (then $j'=r_L=0$; the bound $\rho_V\sqrt{E^2-J^2}\ge D_a(2t_L)D_a(2t_R)$ on $\max(t_L,t_R)\ge1$ in the proof of \ref{spinnotes:L2} is symmetric). Where $\max(t_L,t_R)<1$, all offsets vanish ($j'=r_L=r_R=0$), the point lies on the $(1,0)$ fibre with $s=2ax^2<1$, and the single-fibre floor in the proof of \ref{spinnotes:L2}(2), divided by $2s$, gives $\rho_B(4ax^2,0)\ge\frac{c_2}{8}e^{2\gamma a}$. On this last region $|x|<1/\sqrt{2a}$, the Jacobian is $dE=8a|x|\,d|x|$ and the weight numerator is $x^2 e^{8\pi a|x|}\le x^2 e^{4\pi\sqrt{2a}}$; the scalar floor absorbs this exponential uniformly for large $a$. Together these give
+\[
+\int_{-\infty}^\infty |H(x)|\,\frac{\min(1,x^2)}{1+|x|+\sqrt{\Delta'}}\,\exp\!\Bigl(4\pi a\bigl(\sqrt{x^2+\Delta'}+|x|\bigr)\Bigr)\,dx \;\le\; C a\,M[\Phi]. \label{eq:L19}
+\]
+Apply Poisson--Jensen on $\Omega(b';\delta):=\{|\operatorname{Im}b|<\frac12\}\setminus((-\infty,b'-\delta]\cup[b'+\delta,\infty))$ at $b'$ with $\delta:=\frac{1}{100}$: the slit density $d_0(u)$ ($x=b'+u$, $|u|\ge\delta$), even because $\Omega(b';\delta)$ is invariant under $b'+z\mapsto b'-z$ (a property of the domain; no symmetry of $z\mapsto H(b'+z)$ is used), has $\|d_0\|_{3/2}=O(1)$, $\int|\log\min(1,(b'+u)^2)|d_0(u)\,du=O(1)$, and total mass $m(\delta)=1-\frac2\pi\arctan\sinh(\pi\delta)$ with $2m(\frac{1}{100})>1.9599>1.958$. Convexity of $f(x):=\sqrt{x^2+\Delta'}+|x|$ and evenness of $d_0$ give
+\[
+\int_{|u|\ge\delta} f(b'+u)\,d_0(u)\,du \;\ge\; m(\delta)\,f(b'). \label{eq:L20}
+\]
+Combining \eqref{eq:L19} with $\sup_{|\operatorname{Im}b|\le 1/2}|H|\le Ca^2M[\Phi]$ (\ref{spinnotes:L2}(2)) yields
+\[
+\bigl|H^{(8,6,1)}_{\Phi,|j'|}(b')\bigr|\;\le\; C a^2(1+b'+\sqrt{\Delta'})\,\exp\!\bigl(-2m(\delta)(Y_{L'}+Y_{R'})\bigr)\,M[\Phi]. \label{eq:L21}
+\]
+Summing $\Phi(t_L,t_R)=\sum_{p,q,r\ge 0}H^{(8,6,1)}_{\Phi,|j'|}(b')$ (\ref{spinnotes:L9}) proves \eqref{eq:L16}.
+
+(2) Split $\sigma_{\rm err}=\sigma_{\ge2}|_{Y\le\gamma a}+\sigma_{\ge2}|_{Y>\gamma a}-\delta_{(1,1)}$: \eqref{eq:L12} gives $C_1a^4e^{-\gamma a}M[\Phi]$ on $Y\le\gamma a$; \eqref{eq:L16} against $|\rho_{\sigma,\ge2}|\le\frac{CaE}{\sqrt{E^2-J^2}}e^Y$ gives $Ca^6e^{-0.95\gamma a}M[\Phi]$ on $Y>\gamma a$; at $(1,1)$, $1.958\cdot 2\pi\sqrt2>17.38>17$ gives $|\Phi(1,1)|\le Ca^2e^{-17\sqrt a}M[\Phi]$, proving \eqref{eq:L17}.
+
+(3) Elementary enclosures give $\operatorname{arsinh}1\in(0.88,0.89)$ (with $t=\sqrt2-1\in(0.414,0.415)$, $\operatorname{arsinh}1=2\operatorname{artanh}t\in(2t+\frac23t^3+\frac25t^5,\,2t+\frac23t^3+\frac25\frac{t^5}{1-t^2})$), $\gamma=\frac38\log 12<\frac{15}{16}$ (since $e>\frac{163}{60}>\frac{19}{7}$ and $(\frac{19}{7})^5=\frac{2476099}{16807}>144$, so $\log12<\frac52$), and $\pi\in(3.14,3.15)$; they are re-checked in exact rational arithmetic in \ref{spinnotes:L9}, and give $2m(\frac{1}{100})\pi\sqrt{2(\kappa_*-0.01)}>4.79$ while $B_{\rm eff}(\{t<T\})\le e^{2\pi T}\int e^{-2\pi E}\,dB_{\rm eff}\le Ce^{(2\pi(\kappa_*+0.01)+2\gamma)a}$ with $2\pi(\kappa_*+0.01)+2\gamma<3.96$. Summing \eqref{eq:L21} yields margin $>4.79-3.96=0.83>0.80$, proving \eqref{eq:L18}. $\square$
+
+\textbf{Half-strip corner estimate.} For $N,M=O(\log a)$ ($6\mid N$), bounded $\Delta=j/(2a)$, and $H_j=H^{(8,N,M)}_{\Phi,j}$, there are fixed $r,c>0$ and $p<\infty$ such that
+\[
+|H_j(b')|e^{12aL_\Delta(b')}\le Ca^p e^{-ca}M[\Phi]\qquad(0\le b'\le r/4). \label{eq:L18a}
+\]
+Apply Poisson--Jensen on the upper/lower half-strip with real boundary rate $-4\pi(|t|+\sqrt{t^2+\Delta})$ (\eqref{eq:L19} extends to $N,M=O(\log a)$) and zero edge rate \eqref{eq:L11}. On $|b|=r$ ($b=x+iy,y>0$), $P(x+iy,t)=\sin(2\pi y)/[\cosh(2\pi(t-x))-\cos(2\pi y)]$ has mass $1-2y$ and obeys $P\ge c_0 y/t^2$ on $2r\le|t|\le 1/8$; dropping $\sqrt{t^2+\Delta}-\sqrt\Delta\ge 0$ and adding $12L_\Delta(b')$ bounds the rate on $|b|=r$ by $C|y|-c_1|y|\log(1/(16r))+Cr$, the term $Cr$ coming from $\sqrt{(b')^2+\Delta}-\sqrt\Delta\le b'$. On $|b'|\le r/4$, disc harmonic measure has density in $[3/5,5/3]$ times uniform, so the average of $|y|$ lies in $[6r/(5\pi),10r/(3\pi)]$ and the average rate is strictly negative for small fixed $r$; the weighted entropy cost $O(\log a+|\log|y||)$ \eqref{isl:eq-F29a} is integrable (with integrable logarithmic singularities at the real crossings); the log-modulus inequality on the unslit disc then proves \eqref{eq:L18a}.
+
+\medskip
+
+\subsection{A common tip-average estimate}\label{spinnotes:tip-average-sec}
+
+The linear tip deficit and the cost of undoing a multiplier are best
+compared on a shrinking unslit disc. Its radius can depend on the
+deficit; only a polynomial prefactor is lost. This gives both the
+energy and spin localisation scales.
+
+\paragraph{The two tip expansions.}
+For $b_t > 0$ ($A = \sinh^2(\pi b_t)$), $\Delta\ge0$ and a sufficiently small $r_0>0$, put $f_{b_t, \Delta}(v) := 4\pi(\sqrt{x(v; b_t)^2 + \Delta} + x(v; b_t))$ (so $f=12L_\Delta$ along the slit), $f_0:=f_{b_t,\Delta}(0)$ and $g(v) := f_{b_t, \Delta}(v) - f_0$; $g(v)=G(v^2)$ with $G$ holomorphic on $|v^2|\le r_0^2$, and $f_2:=G'(0)$. Then $12(U_{\rm orig}(b) + \operatorname{Re} L_\Delta(b)) = \operatorname{Re}\mathcal W_{b_t, \Delta}(\zeta_{b_t}(b))$ on $\Omega_{b_t} \cap \{|\zeta_{b_t}(b)| < r_0\}$, where
+   \[
+   \mathcal W_{b_t, \Delta}(\zeta) \;:=\; \frac{2}{\pi}\Bigl[f_{b_t,\Delta}(i\zeta)\arctan\zeta-\zeta\int_0^1 \frac{f_{b_t,\Delta}(v) - f_{b_t,\Delta}(i\zeta)}{v^2 + \zeta^2}\,dv\Bigr] \label{eq:L29a}
+   \]
+   is \textbf{odd and holomorphic} on $\{|\zeta| < r_0\}$, with $\mathcal W'_{b_t, \Delta}(0) = 12 C_1^{\rm orig}(b_t, \Delta)$ and $\frac16\mathcal W'''_{\xi_*, 0}(0) = c_3(\xi_*, 0) = -\frac{32}{3\pi}$. Near $(A,\Delta)=(1,0)$ the Taylor expansion is uniform:
+   \[
+     \mathcal W(\zeta)=12C_1^{\rm orig}\zeta+c_3(A,\Delta)\zeta^3
+         +O(|\zeta|^5),\qquad
+     c_3(A,\Delta)=-\frac{32}{3\pi}+O(|A-1|+|\Delta|). \label{eq:L29b}
+   \]
+
+On a small disc in $v^2$, the arguments of the square roots
+and logarithm in $x(v;A)$ are near their positive values at $v=0$.
+This gives a uniform radius on compact real sets with $A>0$, $\Delta\ge0$ and joint holomorphy in $(v^2,A,\Delta)$ near $(0,1,0)$. For $r_0\le v<1$, $f(v)=O(1+|\log(1-v)|)$ uniformly near $(1,0)$, and the real derivatives of $f$ in $(A,\Delta)$ are uniformly bounded there ($x\ge b_t$, $\partial_Ax=1/(2\pi\sqrt{(A+v^2)(1+A)})$).
+
+For $\operatorname{Re}\zeta > 0$, the folded Poisson identity $\frac{2}{\pi}\int_0^1\frac{\zeta}{\zeta^2+v^2}\,dv = 1 - \frac{2}{\pi}\arctan\zeta$ turns $12(\operatorname{Re} L_\Delta(b) + U_{\rm orig}(b)) = \operatorname{Re} f_{b_t, \Delta}(i\zeta) - \frac{2}{\pi}\int_0^1 f_{b_t, \Delta}(v)\operatorname{Re}\frac{\zeta}{\zeta^2 + v^2}\,dv$ into $\operatorname{Re}\mathcal W_{b_t, \Delta}(\zeta)$. The integrand of \eqref{eq:L29a} is holomorphic in $|\zeta|<r_0$: for $v\le r_0$ it is the divided difference $(G(v^2)-G(-\zeta^2))/(v^2+\zeta^2)$, and for $v\ge r_0$ the denominator is bounded away from zero and $f$ has an integrable logarithmic singularity at $v=1$. Hence $\mathcal W_{b_t, \Delta}$ is odd and holomorphic on $\{|\zeta| < r_0\}$.
+
+\emph{Coefficients.} Put $H(v):=(g(v)-f_2v^2)/v^4$ (removable at $v=0$). Since $g(i\zeta)=-f_2\zeta^2+\zeta^4H(i\zeta)$, the exact identity
+\[
+\frac{f(v)-f(i\zeta)}{v^2+\zeta^2}=\frac{g(v)}{v^2}-\zeta^2H(v)+\zeta^4\,\frac{H(v)-H(i\zeta)}{v^2+\zeta^2}
+\]
+holds, and the last divided difference has an integrable majorant uniformly on $|\zeta|\le r_0/2$ (split at $v=r_0$ as above). Expanding $f(i\zeta)\arctan\zeta$ to third order,
+\[
+\mathcal W(\zeta)=c_1\zeta+c_3\zeta^3+O(|\zeta|^5),\qquad
+c_1=\frac2\pi\Bigl[f_0-\int_0^1\frac{g(v)}{v^2}\,dv\Bigr],\qquad
+c_3=\frac2\pi\Bigl[-\frac{f_0}{3}-f_2+\int_0^1H(v)\,dv\Bigr],
+\]
+with $c_1=12C_1^{\rm orig}$. For \eqref{eq:L29b}, the difference of $H$ at $(A,\Delta)$ and $(1,0)$ is bounded on $v\le v_0$ by the parameter derivatives of the local holomorphic jets, and on $v\ge v_0$ by the bounded real parameter derivatives of $f$ (after subtracting $f_0$ and $f_2v^2$); oddness and Cauchy's estimates on a smaller disc control the remainder.
+
+\emph{The critical cubic coefficient.} Put $H_0:=v^4H=g-f_2v^2$, which is $O(v^4)$ at $0$ and $O(1+|\log(1-v)|)$ at $1$. Since $\frac{d}{dv}(v^{-3}-v^{-1})=-3v^{-4}+v^{-2}$ and $g/v^2=f_2+H_0/v^2$, integrating by parts (both boundary terms vanish, the one at $v=1$ because $v^{-3}-v^{-1}=O(1-v)$) gives
+\[
+\frac\pi2(3c_3+c_1)=-4f_2+\int_0^1(v^{-3}-v^{-1})\bigl(g'(v)-2f_2v\bigr)\,dv
+=-2f_2+\int_0^1\Bigl[(v^{-3}-v^{-1})g'(v)-\frac{2f_2}{v^2}\Bigr]dv,
+\]
+with the regularized integrand kept together. At $A = 1, \Delta = 0$, $f_0 = 8\operatorname{arsinh}(1)$, $g(v) = 8(\operatorname{arsinh}\sqrt{\frac{1+v^2}{1-v^2}} - \operatorname{arsinh}(1))$, $g'(v) = \frac{8\sqrt 2\,v}{(1 - v^2)\sqrt{1 + v^2}}$ and $f_2=4\sqrt2$, so the last integrand is
+\[
+2f_2\,\frac{(1+v^2)^{-1/2}-1}{v^2}=-\frac{2f_2}{\sqrt{1+v^2}\,(1+\sqrt{1+v^2})}
+=2f_2\,\frac{d}{dv}\Bigl(-\frac{v}{1+\sqrt{1+v^2}}\Bigr),
+\]
+whose integral over $[0,1]$ is $2f_2(1-\sqrt2)$. Hence $\frac\pi2(3c_3+c_1)=-2\sqrt2 f_2=-16$. At criticality $c_1=12C_1^{\rm orig}(\xi_*,0)=0$ by \eqref{isl:eq-F21}, so $c_3(\xi_*,0)=-\frac{32}{3\pi}$.
+
+For integrable $E$ and slit excess $S$ with $B_S = \sup_{0<v\le v_0}|S(v)|/v^2+\int_0^1|S(v)|\,dv/v^2<\infty$,
+\[
+ \mathcal P[E]+\mathcal P[S]
+ =\frac{2}{\pi}\operatorname{Re}\zeta
+       \left(\int_0^1 E(s)\,ds+\int_0^1 S(v)\frac{dv}{v^2}\right)
+   +O(|\zeta|^3\|E\|_1+|\zeta|^2 B_S) \label{eq:L30}
+\]
+uniformly up to the slit as $\zeta\to0$ (constants depending only on $v_0$): the folded edge kernel differs from $(2/\pi)\operatorname{Re}\zeta$ by $O(|\zeta|^3)$; on the slit, $v\le2|\zeta|$ uses Poisson mass $\le 1$ and $|S|\le B_S v^2$ (integrating the subtracted linear kernel directly), while for $v>2|\zeta|$ the folded kernel differs from $(2/\pi)\operatorname{Re}\zeta/v^2$ by $O(|\zeta|^3/v^4)$, which integrates over $[2|\zeta|,v_0]$ and $[v_0,1]$ to $O(|\zeta|^2 B_S)$.
+
+\paragraph{A maximum-modulus bound.}
+The last step of each circle-to-disc estimate below uses the following
+elementary bound. Let $F$ be holomorphic on a neighbourhood of the closed
+unit disc, $\varsigma\in\{1,-1\}$, $B,D,P\ge0$, $\eta>0$ and $U\in\mathbb R$, and
+suppose that on $|x|=1$, $x\ne\varsigma$, some $y(x)\ge\eta|1-\varsigma x|$ satisfies
+$|F(x)|\le B(1+y(x)^{-1})^P\exp(U-Dy(x))$. Then for $0<\theta<1$ and an
+integer $m\ge\max(1,P)$,
+\begin{equation}
+ \sup_{|x|\le\theta}|F(x)|\le
+ B\Bigl(\frac{2+\eta^{-1}}{1-\theta}\Bigr)^m
+ \exp\bigl(U-D\eta(1-\theta)\bigr).
+ \label{eq:L-MM}
+\end{equation}
+Indeed, $G(x)=(1-\varsigma x)^m e^{D\eta(1-\varsigma x)}F(x)$ is holomorphic on the
+same neighbourhood and vanishes at $x=\varsigma$. On the rest of the circle put
+$s=|1-\varsigma x|\le2$; then $|e^{D\eta(1-\varsigma x)}|\le e^{D\eta s}\le e^{Dy}$ and
+$s^m(1+y^{-1})^P\le s^m(1+(\eta s)^{-1})^m=(s+\eta^{-1})^m$, so
+$|G|\le B(2+\eta^{-1})^me^U$ there, and by the maximum principle on the
+closed disc. For $|x|\le\theta$, $|1-\varsigma x|\ge1-\theta$ and
+$\operatorname{Re}(1-\varsigma x)\ge1-\theta$; dividing by the factor gives
+\eqref{eq:L-MM}. No logarithmic mean and no nonvanishing of $F$ is needed,
+and the bound holds on the complex disc $|x|\le\theta$.
+
+\begin{result}[tip averaging at variable radius]{Lemma}\label{spinnotes:L3a}
+Use the polynomial-prefactor boundary estimates of Section~\ref{isl:H1}
+or \ref{spinnotes:K1}--\ref{spinnotes:K2} (including the
+polynomial-growth weighted slit variant), with $M=\exp(aQ)$,
+harmonic subtraction $\Delta h$ and an upper Poisson--Jensen inequality whose positive end-cap contribution tends to zero.
+Use symbols with the reflection symmetry of Section~\ref{isl:H1} or \ref{spinnotes:K1}--\ref{spinnotes:K2},
+and assume that $h$ is holomorphic on the slit domain with the
+same symmetry and with at most linear growth on the end caps,
+so its real part has the stated Poisson representation.
+The boundary excesses after subtraction are $E(s)$, including the
+$c\ge2$ branch, and $S(v)\ge0$, independent of the inverse shift
+(the zero-shift majorants suffice by slit monotonicity). Write
+\[
+12C_1^{\rm eff}=12C_1^{\rm orig}
+  +\frac2\pi\int_0^1 E(s)\,ds
+  +\frac2\pi\int_0^1 S(v)\frac{dv}{v^2},
+\]
+and set
+$\sigma=-12C_1^{\rm eff}>0$, $e=\|E\|_1$,
+\[
+ B_S=\sup_{0<v\le v_0}\frac{|S(v)|}{v^2}+
+                      \int_0^1\frac{|S(v)|}{v^2}\,dv,
+ \qquad
+ \sup_{|q|=3/2}|-Q(q;\zeta)+\Delta h(\zeta)|\le K|\zeta|^2 .
+\]
+Allow these four bounds to vary with the tip parameters, but keep
+the compact range of $b_t>0$, bounded range of $\Delta$, $v_0>0$,
+polynomial boundary prefactors and local $q$-holomorphy radius fixed.
+Only near the tip, $|\zeta|\le r_0$, is holomorphy on $|q|\le3/2$
+required; elsewhere the boundary estimates for the original multiplier
+on its Wiener-algebra domain suffice.
+For $N,M=O(\log a)$, $6\mid N$, there are uniform $c,C,P,r_0>0$
+such that for $0<r\le r_0$ and real $|b'-b_t|\le r/4$,
+\begin{equation}
+ |H_j(b')|e^{12a L_\Delta(b')}
+ \le Ca^P r^{-P} M[\Phi]\,
+ \exp\!\left(a[-c\sigma\sqrt r+
+ C((1+e)r^{3/2}+(B_S+K)r)]\right).
+ \label{eq:L-tip-average}
+\end{equation}
+
+If $\sigma$ is bounded below by a positive constant and $e,B_S,K$
+are bounded above, a sufficiently small fixed $r>0$ gives
+\begin{equation}
+ |H_j(b')|e^{12aL_\Delta(b')}\le Ca^P e^{-ca}M[\Phi]
+ \qquad (|b'-b_t|\le r/4).
+ \label{eq:L29c}
+\end{equation}
+In particular, for $0\le\Delta\le5\times10^{-5}$,
+$0\le\delta=\kappa_*-\kappa\le10^{-4}$, put
+$d=\delta+\Delta^2>0$ and $b_t=b_t(\kappa,\Delta)$.
+There are absolute $c,C,P,\epsilon>0$ for which
+\begin{equation}
+ |H_j(b')|e^{12a L_\Delta(b')}
+ \le Ca^P d^{-P} e^{-ca d^{3/2}} M[\Phi]
+ \quad\left(|b'-b_t|\le\tfrac14\epsilon^2d\right).
+ \label{eq:L-scaled-tip}
+\end{equation}
+\end{result}
+\begin{proof}
+Use the odd holomorphic tip expansion \eqref{eq:L29a} and the
+boundary Poisson expansion \eqref{eq:L30} (both independent of
+localisation). The first has a uniform $O(|\zeta|^3)$ remainder
+on the stated compact parameter range, by its integral formula
+and Cauchy's estimate. The harmonic subtraction is exact by the
+two-sided at-most-linear growth of $\operatorname{Re}h$ on the end caps. With $V=12U_{\rm orig}+\mathcal P[E]+\mathcal P[S]$,
+the shifted multiplied slice after subtraction obeys Section~\ref{isl:F4} with
+$B_s,B_e\le Ca^P(1+\sqrt{k/a})M[\Phi]$ by Section~\ref{isl:H1} or \ref{spinnotes:K1}--\ref{spinnotes:K2}.
+Indeed the shift can only decrease the slit rate, since $f_x$ increases.
+After reinstating the inverse coefficient, the normalized exponent
+$V+12\operatorname{Re}L_\Delta+K|\zeta|^2$ is bounded above by
+\[
+ -\sigma\operatorname{Re}\zeta+
+ C((1+e)|\zeta|^3+(B_S+K)|\zeta|^2).
+\]
+The inverse coefficients after reinstating the harmonic factor
+are bounded by $(3/2)^{-k}\exp(aK|\zeta|^2)$.
+Inversion \eqref{isl:eq-H28} applies also to the full class:
+at each slit-domain point the multiplier and its inverse belong
+to the Wiener algebra (\ref{spinnotes:K1}--\ref{spinnotes:K2}), and \ref{spinnotes:L2}(2) bounds all shifted
+$H_{j+k+n}$ uniformly, so the double convolution is absolutely
+convergent and equals the identity. Summing $(1+\sqrt{k/a})(3/2)^{-k}$
+in \eqref{isl:eq-F29a} gives the prefactor
+$Ca^P(1+(\operatorname{Re}\zeta)^{-1})^P M[\Phi]$.
+
+On the circle $|b-b_t|=r$, for $0<r\le r_0$ with $r_0>0$ uniform for $b_t$ in a compact
+subset of $(0,\infty)$, factor $\zeta^2=(b_t-b)$ times a nonvanishing
+analytic factor positive at $b_t$ and real on the real axis; this gives
+$|\zeta|\le c_1\sqrt r$ and the square-root chart bound
+$\operatorname{Re}\zeta\ge c_0|b-(b_t+r)|/(2\sqrt r)$ with uniform
+$c_0,c_1>0$. The slice and the local branch of $L_\Delta$ are holomorphic on the
+full disc. Apply \eqref{eq:L-MM} to $H_je^{12aL_\Delta}$ in the variable
+$x=(b-b_t)/r$, with $\varsigma=1$, $y=\operatorname{Re}\zeta$, $\eta=c_0\sqrt r/2$,
+$D=a\sigma$, $\theta=1/4$, $B=Ca^PM[\Phi]$ and
+$U=aC((1+e)c_1^3r^{3/2}+(B_S+K)c_1^2r)$. The factor $(2+\eta^{-1})^m$ is
+$O(r^{-m/2})$ for $r\le1$, and $D\eta(1-\theta)=\frac{3c_0}{8}a\sigma\sqrt r$.
+This gives \eqref{eq:L-tip-average}, on the complex disc
+$|b'-b_t|\le r/4$; the fixed-radius consequence
+\eqref{eq:L29c} follows by choosing $r$ small enough.
+
+For the small-spin specialization, write
+$f_\kappa(\Delta)=12C_1^{\rm orig}(b_t,\Delta)$.
+\ref{spinnotes:K4a}(1) and \eqref{isl:eq-F-I} give
+\[
+ f_\kappa(\Delta)\le d_0\Delta-58.8\Delta^2-7\delta .
+\]
+Indeed $d_0<5$, and on this range $b_t\in(3/20,3/10)$,
+$b_t/\sqrt{b_t^2+\Delta}>99/100$ imply $I<1/2$.
+Also $b_t\le\xi_*$ gives $\coth(\pi b_t)\ge\sqrt2$, so
+$\partial_\kappa f_\kappa=(2-I)\coth(\pi b_t)/b_t>7$.
+If $\delta\ge\Delta$, the plain slice has $f_\kappa\le-2d$.
+If $\delta\le\Delta$ and $\Delta>0$, use $P_4$ and \ref{spinnotes:K4}(1):
+the boundary correction is at most $-d_0\Delta+D_{\rm tot}\Delta^2$,
+giving $12C_1^{\rm eff}\le-7d$.
+The clamped edge majorant has $\|E\|_1=O(\Delta)$ by \ref{spinnotes:K1}'s
+Wiener bound, and the slit majorant has $\int S/v^2=O(\Delta^2)$.
+
+For the local part of $B_S$, \ref{spinnotes:K4}(1)'s finite-slit proof
+already bounds the nonnegative trial-radius envelope (defined there)
+by
+\begin{equation}
+ T_{A,\Delta}(v)\le C\Delta^2v^2\qquad(0<v\le0.86,\ \delta\le\Delta).
+ \label{eq:L-local-slit}
+\end{equation}
+In fact its near-tip bins bound $T_{A,\Delta}/(v^2\Delta^2)$
+by finite constants, including the first bin with left endpoint zero.
+Since $B_S$ only uses some fixed $v_0>0$, the bound on $0<v\le v_0$ also
+follows analytically for small $v_0$, uniformly for $0<b_t\le\xi_*$ and $0\le\Delta\le5\times10^{-5}$. On $\zeta=-iv$,
+\eqref{eq:K16} gives $P_4(q)-h_4=g_1(q-q_*)+O(v^3|q-q_*|^2)$, uniformly on
+$|q|\le1$ since the pole stays outside a fixed larger disc. Here, with
+$x_0=x(v;1)$, $u=g_1q_*=G_1x_0\coth(\pi x_0)-2$ is real with
+$c_gv^2/2\le u\le2c_gv^2$ by the jet below. With $z=q/q_*$ and $s=|z|-1$, the identity
+$\operatorname{Re}(z-1)=s+s^2/2-|z-1|^2/2$ lets $-\frac u2|z-1|^2$
+absorb the remainder, so $\operatorname{Re}(P_4(q)-h_4)\le u(s+s^2/2)$.
+At the trial radius $\rho=e^{-\pi/(y+t)}$, where $y=\sqrt{x(v;A)^2+\Delta}$ as in \ref{spinnotes:K4}(1), and with $|q_*|=e^{-\pi/x_0}$,
+\[
+ s+\frac{s^2}2=\frac{e^{-2\pi/(y+t)}-e^{-2\pi/x_0}}{2|q_*|^2}\le C(\Delta+t),
+\]
+since $x_0$ stays in a fixed positive compact interval, $y-x_0\le\Delta/(y+x_0)$ (as $A\le1$ gives $x(v;A)\le x_0$, so $y^2-x_0^2\le\Delta$) and
+$r\mapsto e^{-2\pi/r}$ has bounded derivative on $r>0$. Put $h=C\Delta v^2$.
+If $0\le t\le y$ then $ht-2\pi t^2/(y+t)\le ht-\pi t^2/y\le yh^2/(4\pi)$; if
+$t\ge y$ it is at most $(h-\pi)t\le0$ for small $v_0$. Since $y$ is uniformly
+bounded, adding $h\Delta$ gives $T_{A,\Delta}(v)\le C\Delta^2v^2$. Replacing a
+slit majorant by its minimum with this cap on $(0,v_0]$ does not increase its
+weighted integral.
+Thus $B_S=O(\Delta^2)$ without a separate local variational estimate.
+
+For the inversion cost use the reference chart near $\zeta=0$:
+$b(\zeta)=\pi^{-1}\operatorname{arsinh}\sqrt{(1-\zeta^2)/(1+\zeta^2)}$
+and
+$F_*=(\pi-2\arcsin(\sqrt2\,\zeta/\sqrt{1+\zeta^2}))/b(\zeta)$,
+with analytic branches near zero agreeing on the positive real radius.
+In particular all the symbol coefficients extend holomorphically.
+Since $b'(0)$ in the variable $\zeta^2$ equals $-1/(\pi\sqrt2)$,
+$g_1q_*=2b/(\xi_*\sqrt{1-\zeta^2})-2=-c_g\zeta^2+O(\zeta^4)$,
+where $c_g=\sqrt2/(\pi\xi_*)-1>0$.
+With $q_0=e^{-\pi/\xi_*}$, \ref{spinnotes:K1} gives $g_2,g_3=O(\zeta^3)$,
+$A_4=O(\zeta^6)$, and
+$e_a(0)=z(0)(c_1z(0)+c_2/c_3)+c_4>4$
+since $z(0)=1-q_0>0.999$. The pole stays outside $|q|\le3/2$
+in a fixed neighbourhood, and \eqref{eq:K16} yields the jet
+\begin{equation}
+ P_4(q;\zeta)-h_4(\zeta)
+ =-c_g\zeta^2(q/q_0-1)+O(|\zeta|^3),
+ \qquad |q|\le3/2.
+ \label{eq:L-symbol-jet}
+\end{equation}
+This also supplies the Airy-scale expansion in \ref{spinnotes:L7}(2).
+Hence the inversion constant is $K=O(\Delta)$.
+In either case the exponent is at most
+$a[-cd\sqrt r+C(r^{3/2}+\Delta r)]$.
+Take $r=\epsilon^2d$ and use $\Delta\le\sqrt d$:
+it is at most $ad^{3/2}(-c\epsilon+C\epsilon^3+C\epsilon^2)$.
+A sufficiently small fixed $\epsilon$ proves \eqref{eq:L-scaled-tip}.
+\end{proof}
+
+\medskip
+
+\subsection{Sharp Liouville-cone leading slope}
+\begin{result}{Theorem}\label{spinnotes:L4}
+
+There exist absolute constants $C > 0$ and $c_0$ (unspecified) such that for all $c \ge c_0$ ($a = (c - 1)/12$), there is no $\Phi \in \overline{\mathcal A}_{\rm spin}$ with $\Phi_{\rm vac} \ge 0$, $M[\Phi]>0$, and $\Phi \ge 0$ on $\Omega_0^{\mathbb Z}(T)$, where $T := \kappa_* a - C a^{1/3}(\log a)^{2/3}$. A test with strictly positive vacuum pairing has $M[\Phi]>0$ by \ref{spinnotes:L0b}(3), \ref{spinnotes:L2}(3), and \eqref{eq:L17}. Thus:
+For all sufficiently large $c$,
+   \[
+   \Delta_{\rm best}^{\overline{\mathcal A}_{\rm spin}}\bigl(\Omega_0^{\mathbb Z}\bigr) \;\ge\; (1 + \kappa_*)\frac{c - 1}{12} - C_1(c - 1)^{1/3}\bigl(\log(c - 1)\bigr)^{2/3} \;=\; \frac{c - 1}{\Lambda_V} - C_1(c - 1)^{1/3}\bigl(\log(c - 1)\bigr)^{2/3}. \label{eq:L22}
+   \]
+   In particular, since $\mathcal B \subset \overline{\mathcal A}_{\rm spin}$, the same lower bound holds for $\Delta_{\rm best}^{\mathcal B}(\Omega_0^{\mathbb Z})$, and by inclusion it holds on every wider twist cone $\Omega_{-\eta}^{\mathbb Z}$ within the open domain of definition of the test class: $\eta \in [0, \frac12)$ for $\overline{\mathcal A}_{\rm spin}$ (from \ref{spinnotes:S24}(1), holomorphy of $\mathcal G_\Phi$ on $\mathcal S_{1/2}^2$, open at $\eta = \frac12$), $\eta \in [0, \frac12)$ for $\overline{\mathcal A}_{\rm spin}^J$ (from the $J[\Phi] < \infty$ condition, open at $\eta = \frac12$), and all $\eta \ge 0$ for $\mathcal B$ (endpoint $\frac12$ excluded for $\overline{\mathcal A}_{\rm spin}$ and $\overline{\mathcal A}_{\rm spin}^J$).
+\end{result}
+\emph{Proof.}
+Set $\delta_c:=K_{\rm loc}a^{-2/3}(\log a)^{2/3}$ ($K_{\rm loc}\ge 1$ fixed large below; not the $K=\lceil10\log a\rceil$ of \ref{spinnotes:L5}), $\kappa:=\kappa_*-\delta_c/2$, $\delta:=\kappa_*-\kappa=\delta_c/2$, $\varepsilon_0:=\delta_c/6$, $T:=(\kappa-3\varepsilon_0)a$, $T_{\rm cut}:=(\kappa-\frac52\varepsilon_0)a$. Suppose for contradiction that a swap-symmetric $\Phi\in\overline{\mathcal A}_{\rm spin}$ satisfies $\Phi\ge 0$ on $\Omega_0^{\mathbb Z}(T)$, $\Phi_{\rm vac}\ge 0$, and $M[\Phi]=1$ ($M[\Phi]>0$ by \eqref{eq:L17}). By \ref{spinnotes:L0b}(3), \eqref{eq:L13}, and \eqref{eq:L17},
+\[
+\frac12-C_4a^3e^{-17\sqrt a}\;\le\;\int_{\Omega_0^{\mathbb Z}\cap\{t<T\}}\Phi_-\,d\mu_+\;\le\;2\int_{\Omega_0^{\mathbb Z}\cap\{t_L\ge t_R,\,t<T\}}|\Phi|\,d(\nu_V+B_{\rm eff}). \label{eq:L24}
+\]
+Expand $\Phi(t_L,t_R)=\sum_{p,q,r\ge 0}H^{(8,6,1)}_{\Phi,|j'|}(b')$ on $\{t<T\}$ and split into Part~I ($t'<T_{\rm cut}$) and Part~II ($t'\ge T_{\rm cut}$).
+
+\emph{Part~II ($t'\ge T_{\rm cut}$).} Against $dB_{\rm eff}$, \ref{spinnotes:L3}(3) gives $\le C_5a^6e^{-0.80a}$. Against $d\nu_V$, $P+Q=t'-t\ge T_{\rm cut}-T=\frac{K_{\rm loc}}{12}a^{1/3}(\log a)^{2/3}$; the Virasoro shift ratio $\frac{D_a(2t_i)/\sqrt{t_i}}{D_a(2(t_i+P_i))/\sqrt{t_i+P_i}}\le Ca\sqrt{1+t_i+P_i}\,e^{-2\pi\sqrt{2a}(\sqrt{t_i+P_i}-\sqrt{t_i})}$ ($\sqrt{t_i+P_i}-\sqrt{t_i}\ge\frac{P_i}{2\sqrt{a+P_i}}$) sums to $\le Ca^4e^{-cK_{\rm loc}a^{1/3}(\log a)^{2/3}}$.
+
+\emph{Part~I geometry and $dB_{\rm eff}$.} There are $\le a^2$ shift pairs $(P,Q)$ (multiplicity $\le a$); each shifted point has $\Delta'=|j'|/(2a)\in[0,\kappa/2)$, $b_t=\sqrt{(\kappa-2\Delta')/4}>0$, $b_t^2-(b')^2=\frac{\kappa a-t'}{4a}\ge\frac58\varepsilon_0$, and $\sinh^2(\pi b_t)-\sinh^2(\pi b')\ge\pi^2(b_t^2-(b')^2)$ ($\cosh(\pi b')\le\sqrt2$), giving
+\[
+\xi':=\zeta_{b_t}(b')\;\ge\;\frac{\pi\sqrt5}{4}\sqrt{\varepsilon_0}\;\ge\;c_0\sqrt{K_{\rm loc}}\,a^{-1/3}(\log a)^{1/3} \label{eq:L25}
+\]
+with entropy prefactor $\le Ca^p$ in \eqref{isl:eq-F29a}. Against $dB_{\rm eff}$, \eqref{isl:eq-F29a} and \eqref{eq:K-aux1}--\eqref{eq:K-aux3} ($2\pi e+2\gamma+12U_{\rm orig}^{(b_t)}(b')<-\frac{1}{20}$) give $\le Ca^{p+5}e^{-a/20}$.
+
+\emph{Part~I against $d\nu_V$.} By \ref{spinnotes:L1}(2) and \ref{spinnotes:L2}(2), Section~\ref{spinnotes:Ksec} boundary residuals transfer to $H^{(8,6,1)}_{\Phi,|j'|}$ with prefactor $O(a^{p'})$. Write $\kappa'=t'/a$ and split by $\Delta'$:
+
+\textbf{(a) Small spin ($0\le\Delta'\le5\times10^{-5}$).}
+If $\kappa'\ge\kappa_*-10^{-4}$, place the slit tip at the evaluation
+point, $b_t(\kappa',\Delta')=b'$. The deficit in
+\eqref{eq:L-scaled-tip} satisfies
+$d=\kappa_*-\kappa'+(\Delta')^2\gtrsim K_{\rm loc} a^{-2/3}(\log a)^{2/3}$,
+so $ad^{3/2}\gtrsim K_{\rm loc}^{3/2}\log a$. The factor $a^Pd^{-P}$ is
+polynomial in $a$, and increasing $K_{\rm loc}$ makes the slice contribution
+$O(a^{-D})M[\Phi]$ for any fixed $D>0$.
+If $\kappa'<\kappa_*-10^{-4}$, place the plain tip at
+$\kappa_{\rm p}=\kappa_*-5\times10^{-5}$.
+The derivative estimate in \ref{spinnotes:L3a} gives
+$f_{\kappa_{\rm p}}(\Delta')\le5\Delta'-7(5\times10^{-5})\le-10^{-4}$.
+The evaluation points are uniformly separated from the plain tip, so
+the interior negativity of Section~\ref{isl:F3}(2), compactness and Section~\ref{isl:F4} give
+$O(a^p e^{-ca})M[\Phi]$ after multiplication by $e^{12aL_{\Delta'}(b')}$.
+
+\textbf{(b) Medium spin ($\Delta'\in[5\times 10^{-5},0.072]$).} If $\kappa'\le 0.24$, placing the plain slit tip at $b_t(\frac14,\Delta')>b'$ gives $e^{-c_3a}$ by Section~\ref{isl:F3}(2)--(3) and compactness. If $\kappa'\in(0.24,\kappa)$, place the tip at $b_{\rm tip}=b'$ ($\kappa_{\rm loc}=\kappa'$, $b_t>0.15$) and apply \ref{spinnotes:L3a} with the polynomial box symbol $M(q;\zeta)=\exp(aQ(q;\zeta))$ of \ref{spinnotes:K4}(2)--(3) ($Q=\sum_{\ell=1}^K g_\ell(\zeta)q^\ell$ with the coefficients $g_\ell$ of Section~\ref{isl:H0}, scale $\sigma$ included, $h=P_{4,0}(q_*)$ or $0$, entire in $q$ with $\kappa_{\rm loc}$-independent inversion cost $O(|\zeta|^2)$ at $|q|=\frac32$). On $\tilde\kappa\in[0.24,\kappa_*]$, put
+$12C_1^{\rm eff}(\tilde\kappa,\Delta'):=12C_1^{\rm orig}(\tilde\kappa,\Delta')+\frac2\pi\int_0^1\frac{\widetilde S_{\rm eff}(v;\tilde\kappa,\Delta')}{v^2}\,dv+\frac2\pi\int_0^1\widetilde E_{\rm eff}(s;\tilde\kappa,\Delta')\,ds$,
+where $\widetilde S_{\rm eff}:=\max(0,S_{\rm slit}(x(v;A),\Delta')-\Delta'\operatorname{Re}h(-iv))$ and $\widetilde E_{\rm eff}:=\max(E_{\rm raw}(u_A,\Delta'),W_{\rm abs}-\gamma)-\Delta'\operatorname{Re}h(-i/s)$ and $W_{\rm abs}(s):=\sum_\ell|g_\ell(-i/s)|$. At $\tilde\kappa=\kappa_*$, \ref{spinnotes:K4}(2)--(3) certify $12C_1^{\rm eff}(\kappa_*,\Delta')\le -c_{\rm box}<0$; we show that $12C_1^{\rm eff}$ increases with $\tilde\kappa$, with uniform $B_S,\|\widetilde E_{\rm eff}\|_1$:
+(i) \emph{Plain slope:} $b_t>\frac{3}{20}$, $\Delta'\le 0.072$ give $b_t/\sqrt{b_t^2+\Delta'}>\frac{12}{25}$, $I<\frac{82}{75}$ by \eqref{isl:eq-F-I} (use $2/(3\sqrt3)<2/5$ and $\coth 1<4/3$), hence $\partial_{\tilde\kappa}(12C_1^{\rm orig})=(2-I)\coth(\pi b_t)/b_t>0.9\coth(\pi b_t)/b_t$.
+(ii) \emph{Slit:} $x(v;A)$ increases with $\tilde\kappa$ while $f_x(u)=\frac{2\pi u}{\sqrt{x^2+\Delta'+u/2}+\sqrt{x^2+\Delta'}}$ decreases with $x$ (\ref{spinnotes:L9}), so $S_{\rm slit}$, and hence $\widetilde S_{\rm eff}$ (the subtracted $h$ is fixed at each $v$), is nondecreasing in $\tilde\kappa$, and $B_S(\kappa_{\rm loc})\le B_S(\kappa_*)$. The finiteness of the latter is explicit in \ref{spinnotes:K4}(2). For \ref{spinnotes:K4}(3), take the trial radius $\rho=\exp(-\pi/\sqrt{x^2+\Delta'+u/2})\le1$ in item~4 of Section~\ref{isl:H1}; by \eqref{eq:K5} the penalty $f_x(u)+u\log\rho$ is nonnegative. Thus $S_{\rm slit}\le\sup_{|q|\le1}|Q(q;-iv)|$, which is $O(v^3)$ near the tip and bounded globally by the bounded polynomial coefficients in Section~\ref{isl:H0}. This gives a uniform $B_S$ for the finitely many boxes without an additional certificate.
+(iii) \emph{Edge:} Use $A$-independent Bromwich coordinates
+$q=\exp[-\rho_q(\cos^2\theta-i\cos\theta\sin\theta)]$ and write
+\[
+ E_{\rm raw}(u,\Delta')=\sup_{\rho_q\ge0,\theta}
+ \{-\rho_q D(u,\theta)+\operatorname{Re}Q(q;-i/s)\},\qquad
+ D=\alpha_1+\alpha_2\sin^2(\theta-\theta_*),
+\]
+where $b_L=\sqrt{(u+i/2)^2+\Delta'}$, $v_L=\operatorname{Im}b_L$,
+$\alpha_1=2v_L(1-2v_L)$, $\alpha_2=2|b_L|^2$ and
+$\theta_*=\arg b_L-\pi/2$. At fixed $s$ the symbol and its
+Wiener bound $W_{\rm abs}$ do not depend on $u$.
+For $0<\Delta'\le0.072$, set $y=u^2+1/4+\Delta'$ and
+$R=|b_L|^2=\sqrt{y^2-\Delta'}$.
+Then $v_L^2=1/4-\Delta'/(2(y+R))$, so $v_L$ increases with $u$,
+$v_L\ge\sqrt{1/4-\Delta'}>0.42$, and $\alpha_1'\le0$.
+Since $R\ge u^2+1/4-\Delta'$,
+\[
+ \alpha_1=\frac{4v_L\Delta'}{(1+2v_L)(y+R)},\qquad
+ |(\log\alpha_1)'|\le\frac{2u}{R}<3,\qquad
+ |(\log\alpha_2)'|=\frac{2u}{y-\Delta'/y}<4 .
+\]
+For the first logarithmic derivative,
+$(\log\alpha_1)'=v_L'/[v_L(1+2v_L)]-2u/R$ with $v_L'\ge0$
+and $\alpha_1'\le0$, and $2u<3R$ since $R\ge u^2+1/4-\Delta'$; the second uses $y-\Delta'/y\ge u^2+(1/4-\Delta')^2/(1/4+\Delta')$.
+Also, direct differentiation of $\arg b_L$ gives
+\[
+ \sqrt{\frac{\Delta'\alpha_2}{\alpha_1}}|\theta_*'|
+ =\frac12\sqrt{1+\frac1{2v_L}}\sqrt{1+\frac yR}
+       \frac{y-2\Delta'}R
+ \le\frac12\sqrt{\frac{1+(2\sqrt{1/4-\Delta'})^{-1}}{1/2-2\Delta'}}
+ <\frac43 .
+\]
+Here $(y-2\Delta')/R\le1$ and $y/R$ decreases with $u$;
+the last inequality follows already from $v_L>0.42$ and
+$1/2-2\Delta'\ge0.356$. The elementary identities are also used
+in \ref{spinnotes:L9}.
+By AM--GM the angular derivative contribution is bounded by
+$4D/(3\sqrt{\Delta'})$, hence
+$|\partial_u\log D|\le C_{\Delta'}:=4+4/(3\sqrt{\Delta'})$.
+
+This relative penalty bound gives the required envelope comparison
+without differentiating a supremum or choosing maximizers. Fix
+$(\rho_q,\theta)$, write the score as $B(u)=\operatorname{Re}Q(q)-\rho_qD(u)$
+with $\operatorname{Re}Q(q)\le W_{\rm abs}$, and let $h=|u-u'|$,
+$\alpha=e^{-C_{\Delta'}h}$. Then $D(u)\ge\alpha D(u')$, so
+$B(u)\le\alpha B(u')+(1-\alpha)\operatorname{Re}Q(q)
+\le E_{\rm raw}(u',\Delta')+(1-\alpha)\bigl(W_{\rm abs}-E_{\rm raw}(u',\Delta')\bigr)$.
+Since $E_{\rm raw}\ge-W_{\rm abs}$ (take $\rho_q=0$), taking the supremum
+over $(\rho_q,\theta)$ and exchanging $u,u'$ gives
+\[
+ |E_{\rm raw}(u+h,\Delta')-E_{\rm raw}(u,\Delta')|
+ \le 2W_{\rm abs}(1-e^{-C_{\Delta'}|h|})\le 2W_{\rm abs} C_{\Delta'} |h|.
+\]
+More generally, if $M(u')\ge E_{\rm raw}(u',\Delta')$ is a pointwise
+upper bound at the reference point, the same argument gives
+$E_{\rm raw}(u,\Delta')\le\alpha M(u')+(1-\alpha)W_{\rm abs}$. This
+transports a witness bound; it does not assert regularity of an
+arbitrary choice of witnesses.
+At fixed $s$ the competing $c\ge2$ branch and the harmonic subtraction are
+independent of $u$; since a maximum with a fixed real number preserves a
+modulus of continuity, the same bound holds for $\widetilde E_{\rm eff}$.
+Moreover $|\widetilde E_{\rm eff}|\le2W_{\rm abs}$.
+
+By \eqref{eq:K2}, $u_A\le u_0(s)$ and
+$\partial_{\tilde\kappa}u_A=\tfrac18\tanh(\pi u_A)\tanh(\pi b_t)/b_t$.
+Since $\tanh(\pi b_t)\le\frac12\coth(\pi b_t)$, the loss from the edge
+per unit $\tilde\kappa$, in units of $\coth(\pi b_t)/b_t$, is at most
+\[
+ \frac{C_{\Delta'}}8\frac2\pi\int_0^1 W_{\rm abs}(s)
+                                     \tanh(\pi u_0(s))\,ds.
+\]
+For \ref{spinnotes:K4}(2) this is at most $70(4\Delta'+\tfrac43\sqrt{\Delta'})/8<0.86$
+(use $\Delta'\le0.0038$, $\sqrt{\Delta'}<0.062$).
+For \ref{spinnotes:K4}(3), use
+$(2/\pi)\int_0^1\tanh(\pi u_0)\,ds=(4-2\sqrt2)/\pi<0.38$ and the
+common bounds $W_{\rm abs}\le0.925$ and
+$W_{\rm abs}/\sqrt{\Delta'}\le9.25$ to obtain
+$0.38(4\cdot0.925+\tfrac43\cdot9.25)/8<0.77$.
+These losses are both less than the plain gain $0.9$ in (i).
+Integrating the pointwise comparison first in $\tilde\kappa$ and then
+in $s$ is justified by the integrable Wiener bound. Together with (ii)
+this gives the claimed monotonicity and \ref{spinnotes:L3a} yields
+$e^{-c_3'a}$.
+
+\textbf{(c) Large spin ($0.072\le\Delta'<\kappa/2$).} For $b_t\ge r/8$ ($r$ from \eqref{eq:L18a}), the deficit quotient $12(U_{\rm orig}+L_{\Delta'})/\xi'$ is continuous and strictly negative on the compact set $\kappa\in[\kappa_*-10^{-4},\kappa_*]$, $\Delta'\ge 0.072$, $b_t\ge r/8$, $0\le\xi'\le\sinh(\pi b_t)$ (by \eqref{eq:L29a}, \ref{spinnotes:K4a}(2) at $\xi'=0$, and Section~\ref{isl:F3}(2) at $\xi'>0$); for $b_t<r/8$, \eqref{eq:L18a} applies.
+
+\textbf{Slice estimates used below.} Because \eqref{isl:eq-F29}, \ref{spinnotes:L1}(2), and \eqref{eq:L11} hold for $N,M=O(\log a)$ without rate loss, increasing $K_{\rm loc}$ yields for any fixed $D>0$ (with $H_n,\tilde\nu_V,T_n$ as in \ref{spinnotes:L5})
+\[
+\int_{t<T_{\rm cut}}|H_n|\,d\tilde\nu_V=O(a^{-D})M[\Phi],
+\qquad
+\int_{t<T_n}|\Phi|\,dB_{\rm eff}=O(a^{-D})M[\Phi]. \label{eq:L24a}
+\]
+(For the first bound, integrate the pointwise bound at the slice evaluation point against the Virasoro prefactor, as in Section~\ref{isl:F4}. The pointwise tip bounds of \ref{spinnotes:L4} hold for every shift pair $(N,M)$ with $6\mid N$ and $N,M=O(\log a)$ (the range of \ref{spinnotes:L3a} and \eqref{eq:L18a}), at the cost of a factor polynomial in $a$, so they apply to $H_n$; they use neither feasibility nor \ref{spinnotes:L5}(2). The integration costs only a polynomial factor, even at $b'=0$: the product formula for $D_a$ in the proof of \ref{spinnotes:L5}(1) gives $g(t_L)g(t_R)\le C\,t\,e^{12aL_{\Delta'}(b')}$ on every slice, and the number of spin rows and the length of the energy range are $O(a)$. Every slice point with $t<T_{\rm cut}$ lies in one of their cases: the box symbols of \ref{spinnotes:K4}(2)--(3), the scaled tip \eqref{eq:L-scaled-tip}, the low-energy and small-spin deficits of Section~\ref{isl:F3}, the large-spin slope of \ref{spinnotes:K4a}(2), or \eqref{eq:L18a} near $b_t=0$, which also covers $t<2$. For the second bound, invert $(6,1)$ via \eqref{eq:K-aux} and \eqref{eq:L18} on $t<T_{\rm cut}$, and use \eqref{eq:L16} with $1.958\pi\sqrt{2(\kappa_*-0.01)}>4.78>3.96$ on $[T_{\rm cut},T_n)$.)
+
+Choosing $K_{\rm loc}$ large enough, after the polynomial exponents, to absorb all polynomial prefactors makes the right side of \eqref{eq:L24} $O(a^{-5})\to 0$, contradicting \eqref{eq:L24} and proving \eqref{eq:L22}. $\square$
+
+\medskip
+
+\subsection{Logarithmic differences and shifts}
+\begin{result}{Lemma}\label{spinnotes:L5}
+
+Let $u_1=u_{1,n}$ range over a fixed bounded real interval.
+Write $c_{\rm tip} = \frac{2\xi_*}{3\beta} = 0.118326\ldots$,
+$\beta = (\frac23\sqrt\pi\,2^{3/4})^{2/3} = 1.580656\ldots$,
+$n=12a$, $s_a=c_{\rm tip}n^{1/3}$ and set
+$T_n:=\kappa_*a-s_a u_{1,n}$. Set $K := \lceil 10\log a \rceil$, $N := 6K$, $M := 3K$, and for any swap-symmetric $\Phi_n \in \overline{\mathcal A}_{\rm spin}$ feasible on $\Omega_0^{\mathbb Z}(T_n)$ with $\Phi_{n,\rm vac} \ge -a^{-42}$ and $M[\Phi_n] = 1$, define
+\[
+H_j(b) \;:=\; H^{(8, N, M)}_{\Phi_n, j}(b) \;=\; \bigl[(1 - S_L^N)(1 - S_R^N)(1 - S_L^M S_R^M)\Phi_n\bigr](2a b^2 + j,\; 2a b^2), \label{eq:L26}
+\]
+and let $d\tilde\nu_V := g(t_L)g(t_R)\,dE$ on $\Omega_0^{\mathbb Z}$ with $g(u) := D_a(2u)/\sqrt u$ (extended by zero on $u \le 0$). Then for all sufficiently large $a$, uniformly in the bounded cutoff:
+\begin{enumerate}
+\item \textbf{(Adjoint shift ratio.)} For every $(t_L', t_R') \in \Omega_0^{\mathbb Z}$ with $t_L' + t_R' \le 10 a + 2(N + M)$ and every nonzero translation $(\Delta_L, \Delta_R) = (N\epsilon_L + M\eta, N\epsilon_R + M\eta)$ ($\epsilon_L, \epsilon_R, \eta \in \{0, 1\}$, not all zero),
+   \[
+   g(t_L' - \Delta_L)\,g(t_R' - \Delta_R) \;\le\; C a^{-42}\,g(t_L')\,g(t_R'). \label{eq:L27}
+   \]
+\item \textbf{(One-sided integral, band negativity, and gap mass.)} Writing $H_n(t_L, t_R) := H_{|t_L - t_R|}(\sqrt{\min(t_L, t_R)/(2a)})$ on $\Omega_0^{\mathbb Z}$:
+   \[
+   \begin{aligned}
+   \int_{\{t \le 10 a\}} |H_n|\,d\tilde\nu_V &\;\le\;1+Ca^{-42},\\
+   \int_{\{t \le 10 a\}} H_n\,d\tilde\nu_V &\;\le\; C a^{-42}, \qquad \int_{\{T_n \le t \le 10 a\}} (H_n)_-\,d\tilde\nu_V \;\le\; C a^{-42},\\
+   \int_{\{t < T_n\}} (H_n)_-\,d\tilde\nu_V &\;\ge\; \frac12 - O(a^{-42}).
+   \end{aligned} \label{eq:L28}
+   \]
+
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+(1) Write $g(u)=2\sinh(A_a\sqrt u)\sinh(B_a\sqrt u)/\sqrt u$, with $A_a=\pi\sqrt2(\sqrt a+\sqrt{a-2})$ and $B_a=\pi\sqrt2(\sqrt a-\sqrt{a-2})$. The factor $\sinh(B_a\sqrt u)/\sqrt u$ increases on $u > 0$, and for $0 < r < u$ the ratio of the first factors is at most $e^{-A_a(\sqrt u - \sqrt{u - r})}$. Every nonzero translation $(\Delta_L, \Delta_R)$ has total step $\Delta_L + \Delta_R \ge \min(N, 2M) = 6K$. Hence for $t' = t_L' + t_R' \le 10a + 2(N + M)$,
+\[
+\frac{g(t_L' - \Delta_L)\,g(t_R' - \Delta_R)}{g(t_L')\,g(t_R')} \;\le\; \exp\!\left(-\frac{A_a\cdot 6K}{2\sqrt{10a + 2(N + M)}}\right) \;=\; O(a^{-42}),
+\]
+since $A_a \sim 2\pi\sqrt{2a}$ gives $\frac{6 A_a}{2\sqrt{10a}} \to \frac{6\pi}{\sqrt 5} > 8.4 > 4.2$ and $K \ge 10\log a$.
+
+(2) The positive difference $\tilde\nu_V-\nu_V$ has density bounded
+by $CE$ since $D_0(2u)\le8\pi^2u$. On $Y\le\gamma a$ it is
+$O(a^4e^{-2\gamma a})$ relative to $B_{\rm eff}$ by \eqref{eq:L14} and the
+spin-zero bound in \ref{spinnotes:L2}. On $Y>\gamma a$ integrate \eqref{eq:L16} against
+$CE$. In particular
+$\int|\Phi_n|\,d(\tilde\nu_V-\nu_V)=O(a^{-42})$ and
+$\int|\Phi_n|\,d\tilde\nu_V\le1+O(a^{-42})$. Only the $dB_{\rm eff}$ bound in
+\eqref{eq:L24a} is used, and it is uniform here, since $T_n=\kappa_*a+O(a^{1/3})$.
+The signed pairing in \ref{spinnotes:L2}(3) and \eqref{eq:L17} give
+$\int\Phi_n\,d\mu_+\le a^{-42}+O(a^{-42})$ under the stated vacuum slack.
+Since the absolute mass is one and the negative part vanishes on $t\ge T_n$,
+$\int_{t<T_n}(\Phi_n)_-\,d\mu_+\ge\frac12-O(a^{-42})$.
+By \eqref{eq:L24a} the negative mass against $B_{\rm eff}$ is $O(a^{-42})$.
+Consequently the signed integral against $\nu_V$ is at most $O(a^{-42})$,
+and the negative mass against $\nu_V$ is at least $\frac12-O(a^{-42})$.
+Exterior positivity allows omission of the signed $\nu_V$ integral on $t>10a$,
+and the bound on $\tilde\nu_V-\nu_V$ then gives
+$\int_{t\le10a}\Phi_n\,d\tilde\nu_V\le O(a^{-42})$ and
+$\int_{t<T_n}(\Phi_n)_-\,d\tilde\nu_V\ge\frac12-O(a^{-42})$.
+Changing variables in the seven nonidentity translations and applying
+\eqref{eq:L27} up to $10a+2(N+M)$ gives
+$\int_{t\le10a}|H_n-\Phi_n|\,d\tilde\nu_V=O(a^{-42})$, proving
+\eqref{eq:L28}. $\square$
+
+\medskip
+
+\subsection{Airy-box localisation}
+\begin{result}{Lemma}\label{spinnotes:L6}
+Under the hypotheses of \ref{spinnotes:L5}, there are constants
+$K_1,C_1>0$ such that, with
+$J_{\max}=\lceil C_1a^{2/3}(\log a)^{1/3}\rceil$,
+for all sufficiently large $a$ the absolute mass of $H_n$ against
+$d\tilde\nu_V$ on $\{t<T_n\}$ outside the box
+\[
+ |t_L-t_R|\le J_{\max},\qquad
+ t\ge\kappa_*a-K_1a^{1/3}(\log a)^{2/3}
+\]
+is $O(a^{-20})$. In particular,
+\begin{equation}
+ \sum_{j=0}^{J_{\max}}\int_{\kappa_*a-K_1a^{1/3}(\log a)^{2/3}}^{T_n}
+ (H_j)_-\,d\tilde\nu_V\ge\tfrac14-O(a^{-20}).
+ \label{eq:L29}
+\end{equation}
+\end{result}
+\emph{Proof.}
+Energies below $\kappa_* a - K_1 a^{1/3}(\log a)^{2/3}$ contribute $O(a^{-20})$ by \eqref{eq:L24a} (choosing $K_1$ so the cutoff lies below $T_{\rm cut}$). For $t \in [\kappa_* a - K_1 a^{1/3}(\log a)^{2/3}, T_n)$ and $j > J_{\max}$ at $\kappa = \kappa_*$, cover the four $\Delta$-ranges:
+(i) For $0<\Delta\le5\times10^{-5}$, apply \eqref{eq:L-scaled-tip}
+with $\delta=0$, hence $d=\Delta^2$.
+For $j>J_{\max}$ the exponent $ca\Delta^3$ exceeds any prescribed
+multiple of $\log a$ by taking $C_1$ large. The Airy-window distance
+$|b'-b_t|=O(a^{-2/3}(\log a)^{2/3})$ is then at most
+$\epsilon^2\Delta^2/4$, and $d^{-P}$ is polynomial in $a$.
+(ii) For $5\times10^{-5}\le\Delta\le0.072$, the symbols of \ref{spinnotes:K4}(2)--(3) have strictly negative linear slopes and uniformly bounded $\|E\|_1$, $B_S$ by the preceding certificates. The unregularized symbol and its subtraction vanish quadratically at the tip by \ref{spinnotes:K2}, and the other polynomial symbols vanish cubically; thus $K$ in \ref{spinnotes:L3a} is uniformly bounded at $|q|=3/2$, and \eqref{eq:L29c} gives $e^{-ca}$ at fixed $r>0$.
+(iii) For $\Delta\ge 0.072$ with $b_t\ge r/8$, the plain slope ($M\equiv1$, $E=S=0$, $K=0$) of \ref{spinnotes:K4a}(2) and \eqref{eq:L29c} give $e^{-ca}$.
+(iv) Near $b_t=0$, the remaining points have $b'\le r/4$ for large $a$ and are covered by \eqref{eq:L18a}.
+On ranges with $b_t$ bounded below, $|b'-b_t|\to0$ uniformly.
+Summing the absolute bounds with polynomial cost as in \eqref{eq:L24a}
+proves the omitted-mass estimate, and \eqref{eq:L28} with swap
+symmetry gives \eqref{eq:L29}. $\square$
+
+\medskip
+
+\subsection{Critical-slit multiplier and inversion}
+\begin{result}{Lemma}\label{spinnotes:L7}
+
+Keep the setup of \ref{spinnotes:L5}--\ref{spinnotes:L6}. Fix
+$K_2>\max(8,K_1/(12^{1/3}c_{\rm tip}))$, so the low-energy edge of
+the box in \ref{spinnotes:L6} is inside $\tilde u\le K_2(\log a)^{2/3}$.
+Set $K_n:=\lceil C_*\log a\rceil$ with a sufficiently large fixed
+$C_*$ (depending on $C_1$ and $K_2$), $L_n:=a^{1/6}$, $M_1:=\lceil L_n\log a\rceil$, $J_1:=2J_{\max}$, and $J_2:=J_1+M_1+2K_n$. For each $j \in \{0, 1, \dots, J_2\}$ ($\Delta_j = j/(2a)$), keep the slit at the certified critical slope: put
+$b_{t,j}:=\sqrt{(\kappa_*-2\Delta_j)/4}$, so
+$4ab_{t,j}^2+j=\kappa_*a$, and
+$\zeta_j=\zeta_{b_{t,j}}$. Use the total-energy Airy coordinate
+with $s_a=c_{\rm tip}n^{1/3}$:
+\begin{equation}
+ \tilde u=\frac{\kappa_*a-t}{s_a},\qquad
+ b_j(\tilde u)=\sqrt{b_{t,j}^2-\frac{s_a\tilde u}{4a}} .
+ \label{eq:L31}
+\end{equation}
+Use the positive local branch of the square root. The slit is
+$\tilde u\le0$, and the feasible region is exactly
+$\tilde u\le u_{1,n}$ by the definition of $T_n$ in \ref{spinnotes:L5}.
+With $q_0=e^{-\pi/\xi_*}$, $C_V=(1-e^{-4\pi\xi_*})^2/\xi_*$ and the compact 4-term multiplier $P_4, h_4$ from \ref{spinnotes:K1} (with $M_4 := \exp(a\Delta_j P_4)$), define for $k \ge 0$:
+\[
+\begin{aligned}
+\widetilde H_j(\tilde u) &\;:=\; \frac{C_V}{\beta n^{2/3}}\,e^{12 a L_{\Delta_j}(b_j(\tilde u))} H_j\bigl(b_j(\tilde u)\bigr),\\
+\widetilde{\mathcal F}^{(k)}_{n, j}(\tilde u) &\;:=\; \frac{C_V}{\beta n^{2/3}}\,e^{12 a L_{\Delta_j}(b_j(\tilde u)) - a\Delta_j h_4(\zeta_j(b_j(\tilde u)))}\,F^{(M_4, k)}_{\Phi_n, j}\bigl(b_j(\tilde u)\bigr),
+\end{aligned} \label{eq:L32}
+\]
+$\widehat{\mathcal F}^{(k)}_{n,j}:=q_0^{-k}\widetilde{\mathcal F}^{(k)}_{n,j}$, and write $\widetilde{\mathcal F}_{n, j} := \widetilde{\mathcal F}^{(0)}_{n, j} = \widehat{\mathcal F}^{(0)}_{n, j}$. Then for all sufficiently large $a$:
+\begin{enumerate}
+\item \textbf{(Airy potential.)}
+Let $E,S$ be the harmonic-subtracted edge and slit majorants of
+\ref{spinnotes:K4}(1), and put
+\[
+ V_j(\tilde u)=a(12U_{\rm orig}(b_j(\tilde u))
+        +\mathcal P[E](\zeta_j)+\mathcal P[S](\zeta_j)
+        +12\operatorname{Re}L_{\Delta_j}(b_j(\tilde u))),
+ \qquad \zeta_j=\zeta_j(b_j(\tilde u)).
+\]
+Here and below, a conformal coordinate in an expression is evaluated
+at the indicated point. Uniformly for $j\le J_2$ and
+$|\tilde u|\le K_2(\log a)^{2/3}$ off the slit,
+\begin{equation}
+ V_j(\tilde u)\le
+ -\tfrac43\operatorname{Re}\tilde u^{3/2}
+ -40a\Delta_j^2\operatorname{Re}\zeta_j+o(1).
+ \label{eq:L34}
+\end{equation}
+The error is uniform, in particular up to both slit faces.
+\item \textbf{(Poisson coefficients.)}
+Set
+\[
+ \epsilon=c_g\frac{\pi\sqrt2}{2\beta\,12^{2/3}}a^{-2/3},\qquad
+ \lambda_j=j\epsilon,\qquad
+ c_g=\frac{\sqrt2}{\pi\xi_*}-1\in(0,1).
+\]
+For $\tilde q=q/q_0$, the exponent of the normalized forward multiplier is
+\begin{equation}
+ a\Delta_j(P_4(q;\zeta)-h_4(\zeta))
+ =-\lambda_j\tilde u(\tilde q-1)+R_j(\tilde q;\tilde u),
+ \label{eq:L37}
+\end{equation}
+where, uniformly on $|\tilde q|\le6$ and on $|\tilde u|\le L_n$ off the slit, with
+continuous one-sided limits on both slit faces (in particular on the real band
+$-L_n\le\tilde u\le0$),
+\[
+ |R_j|\le Ca^{-1/3}
+       (\lambda_j^2|\tilde u|+\lambda_j|\tilde u|^{3/2}).
+\]
+This is $O(\mathfrak e_n)$, with
+$\mathfrak e_n=a^{-1/3}[(\log a)^{2/3}L_n+
+(\log a)^{1/3}L_n^{3/2}]=O(a^{-1/13})$.
+In particular the normalized coefficients there are the Poisson
+coefficients $p_m(\lambda_j|\tilde u|)=
+e^{-\lambda_j|\tilde u|}(\lambda_j|\tilde u|)^m/m!$ convolved
+with the coefficients of $e^{R_j}$.
+\item \textbf{(Band bound.)} With
+$B_{j,k}:=\int_{-L_n}^0|\widehat{\mathcal F}^{(k)}_{n,j}|\,d\tilde u$,
+\begin{equation}
+ \sum_{j=0}^{J_1+K_n} B_{j,k}\le C\qquad(0\le k\le K_n).
+ \label{eq:airy-band-mass}
+\end{equation}
+\item \textbf{(Inverse bounds.)}
+Set $D_j=a^{-2}+\sum_{k=0}^{K_n}3^{-k}B_{j,k}$,
+so $\sum_{j\le J_1+K_n}D_j\le C$. Uniformly for
+$1\le R\le(K_2/2)(\log a)^{2/3}$ and $j\le J_1+K_n$,
+\begin{equation}
+ \sup_{|\tilde u|\le R}|\widetilde H_j(\tilde u)|
+ \le C D_j e^{CR^{3/2}-c\lambda_j^2\sqrt R}.
+ \label{eq:L-damped-inverse}
+\end{equation}
+On the real lobe $1\le x\le K_2(\log a)^{2/3}$,
+$|\widetilde H_j(x)|\le C D_j e^{-c_5x^{3/2}}$.
+In particular the sum of the lobe integrals for $j\le J_{\max}$
+above $R$ is at most $Ce^{-c_6R^{3/2}}$.
+
+\item \textbf{(Averaging.)}
+Write $w_0=1/2$, $w_j=1$ for $j>0$, and taper only above the localization cutoff:
+\[
+ \chi_j=\max(0,\min(1,2-j/J_{\max})),\qquad \omega_j=w_j\chi_j .
+\]
+Thus $\omega_j=w_j$ for $j\le J_{\max}$, $\chi_j=0$ for $j\ge2J_{\max}$,
+and $|\chi_{j+m}-\chi_j|\le m/J_{\max}$.
+The matching estimate below also holds with $\omega_j$ replaced
+by $\omega_j\theta(\lambda_j)$ for any fixed Lipschitz function
+$\theta:[0,\infty)\to[0,1]$ (the constant may depend on its
+Lipschitz constant).
+Uniformly for $|\tilde u|\le R$, $1\le R\le(\log a)^{2/3}$,
+including both slit faces,
+\begin{equation}
+ \sum_{j=0}^{J_1}\omega_j\widetilde{\mathcal F}_{n,j}(\tilde u)
+   -\sum_{j=0}^{J_1}\omega_j\widetilde H_j(\tilde u)
+       =O(a^{-1/3}e^{CR^{3/2}}),
+ \qquad
+ \sum_{j=0}^{J_1}\sup_{|\tilde u|\le R}
+             |\widetilde{\mathcal F}_{n,j}|\le Ce^{CR^{3/2}} .
+ \label{eq:L-raw-average}
+\end{equation}
+Thus the matching is $O_R(a^{-1/3})$ on fixed discs and
+$O(a^{-1/6})$ on the growing disc $R=\gamma(\log a)^{2/3}$
+for sufficiently small fixed $\gamma>0$.
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+(1) At the critical slope the certificates apply without any
+transfer in the tip parameter. From \ref{spinnotes:K4}(1) and the proof of \ref{spinnotes:L3a},
+the effective linear slope is $\le-40\Delta_j^2$, while
+$\|E\|_1=O(\Delta_j)$, $B_S=O(\Delta_j^2)$ (also at $j=0$,
+where the symbol is trivial). Using \eqref{eq:L29b} and
+\eqref{eq:L30} yields
+\[
+ V_j\le -40a\Delta_j^2\operatorname{Re}\zeta_j
+          -\frac{32a}{3\pi}\operatorname{Re}\zeta_j^3
+          +O(a\Delta_j|\zeta_j|^3+a\Delta_j^2|\zeta_j|^2
+                                              +a|\zeta_j|^5).
+\]
+In \eqref{eq:L31}, $s_a/(4a)=2\xi_*/(\beta n^{2/3})$.
+Differentiating $\zeta_j^2=(\sinh^2(\pi b_{t,j})-\sinh^2(\pi b))/\cosh^2(\pi b)$
+in $b^2$ at $b=b_{t,j}$ gives $-\pi\tanh(\pi b_{t,j})/b_{t,j}$.
+Hence
+$\zeta_j^2=\frac{\pi\sqrt2}{\beta n^{2/3}}\tilde u
+(1+O(\Delta_j+a^{-2/3}|\tilde u|))$, with the principal square root
+off the slit. The cubic coefficient is exactly
+$a(-32/(3\pi))(\pi\sqrt2/(\beta n^{2/3}))^{3/2}=-4/3$.
+The total error is bounded by
+$C[a^{-1/3}(\log a)^{2/3}(|\tilde u|+|\tilde u|^{3/2})
++a^{-2/3}|\tilde u|^{5/2}]$, since
+$\Delta_j=O(a^{-1/3}(\log a)^{1/3})$. This proves \eqref{eq:L34}.
+
+(2) Use the same local chart.
+The jet \eqref{eq:L-symbol-jet} gives \eqref{eq:L37} with error
+\[
+ O\bigl(\lambda_j|\tilde u|(\Delta_j
+      +a^{-2/3}|\tilde u|)+a\Delta_j|\zeta|^3\bigr).
+\]
+Since $\Delta_j$ is proportional to $a^{-1/3}\lambda_j$ and
+$|\tilde u|\le L_n=a^{1/6}$, this implies the stated bound.
+For future use, Cauchy's estimate at $|q|=1.5$ and the jet give
+$|e^{-a\Delta_jh_4}m_m|\le(1.5)^{-m}e^{C\lambda_j|\tilde u|}$;
+the band tail $m>M_1$ is exponentially small in $M_1$, since
+$\lambda_j L_n=O(L_n(\log a)^{1/3})=o(M_1)$.
+
+\emph{Unfolded Poisson bound.}
+For $\tilde u=-z^2$, $z=x+iy\in\mathbb H$, let
+$P_y(x)=y/[\pi(x^2+y^2)]$. Uniformly for $j\le J_1+K_n$,
+$k\le K_n$ and $|z|^2\le K_2(\log a)^{2/3}$,
+\begin{equation}
+ \begin{split}
+ |z|\,|\widehat{\mathcal F}^{(k)}_{n,j}(-z^2)|
+ &\le (1+O(a^{-1/13}))e^{V_j(-z^2)}\\
+ &\quad{}\times\left[
+  \int_{-\sqrt{L_n}}^{\sqrt{L_n}}P_y(x-t)|t|\,
+             |\widehat{\mathcal F}^{(k)}_{n,j}(-t^2)|\,dt
+                +C a^{-2}y/\sqrt{L_n}\right].
+ \end{split}\label{eq:L41}
+\end{equation}
+The sign of $t$ selects the conjugate slit face.
+
+Indeed, the conformal coordinate $w(z)=\zeta_j(b_j(-z^2))$
+is $-ic_jz(1+O(a^{-2/3}|z|^2))$, with $c_j\asymp a^{-1/3}$.
+Integrating its derivative along $[t,z]$ and vertically from the real
+axis gives
+\[
+ \frac{w(z)-w(t)}{-ic_j(z-t)}=1+O(a^{-2/3}L_n),\qquad
+ \frac{\operatorname{Re}w(z)}{c_jy}=1+O(a^{-2/3}|z|^2).
+\]
+Thus the pulled-back near-slit density is
+$(1+O(a^{-2/3}L_n))P_y(x-t)$ on $|t|\le\sqrt{L_n}$.
+Its complement has harmonic mass $1-m\asymp y/\sqrt{L_n}$,
+since its imaginary-axis coordinates satisfy
+$|v|\ge v_0\asymp c_j\sqrt{L_n}\gg|w(z)|$.
+
+For the Poisson--Jensen step work first in the original slit strip,
+not in the local Airy chart. Put
+\[
+ h(b)=\frac{q_0^{-k}C_V}{\beta n^{2/3}}\,
+       e^{-a\Delta_j h_4(\zeta_j(b))}F^{(M_4,k)}_{\Phi_n,j}(b),
+ \qquad U(b)=a(12U_{\rm orig}(b)+\mathcal P[E]+\mathcal P[S]),
+ \qquad G(b)=|h(b)|e^{-U(b)}.
+\]
+The local identity $G(b_j(\tilde u))=
+|\widehat{\mathcal F}^{(k)}_{n,j}(\tilde u)|e^{-V_j(\tilde u)}$
+does not require any global continuation of the local Cardy factor.
+On the near slit, $G=|\widehat{\mathcal F}^{(k)}_{n,j}|e^{-aS}
+\le|\widehat{\mathcal F}^{(k)}_{n,j}|$. On the full slit
+\eqref{eq:K15} gives $\int G W\,dx_{\rm slit}\le Ca^P$,
+where $W$ is its polynomial weight; on the edges \eqref{eq:K14}
+gives $G\le Ca^P(1+u_{\rm edge})^4$ (enlarging $P$ if necessary).
+Here $q_0^{-k}$ is polynomial in $a$ for $k\le K_n$.
+
+Write $d\mu$ for harmonic measure at $w(z)$ in the right half-plane
+and $A=a^{-2}$. Put $\varphi(b)=\zeta_j(b)/(c_j(1+\zeta_j(b)))$; it is
+holomorphic, even and real-symmetric on the slit strip, with
+$|\varphi|\le1/c_j$ there since $\operatorname{Re}\zeta_j\ge0$. Apply
+Poisson--Jensen to $\log|\varphi h|$ (the growth hypothesis is unchanged)
+and subtract the harmonic function $U$; no Poisson integral of a
+logarithm of $\zeta$ is needed.
+The exhaustion, and the vanishing of the positive end-cap contribution to the upper inequality, are as in \ref{spinnotes:K1}
+and \eqref{isl:eq-F29a}. Thus, with extended logarithms at zeros,
+\[
+ \log\bigl(|\varphi|G/A\bigr)(b_j(-z^2))
+ \le \int \log\bigl(|\varphi|G/A\bigr)\,d\mu.
+\]
+For the far slit, the conditional density with respect to $dv$
+is bounded by $Cv_0/v^2$; in $x_{\rm slit}$ its ratio to $W$ is
+bounded by a power of $a$, since
+$dv/dx_{\rm slit}=O((1-v^2)/v)$, $v\ge v_0$,
+$x_{\rm slit}\ge b_t\gtrsim1$ and $1-v^2$ decays exponentially.
+Jensen applied to $\max(1,G/A)$ (putting value $1$ on the rest of
+the conditional far measure) therefore bounds the conditional
+integral of $\log^+(G/A)$ by $O(\log a)$ there. On the whole far
+boundary $\log^+|\varphi|\le\log(1/c_j)=O(\log a)$. On the edges the
+conditional density in $s=1/|v|$ is $O(\operatorname{Re}w/(1-m))=O(v_0)$
+and $\log(1+u_{\rm edge}(s))$ is integrable in $ds$; use the edge bound. The whole far log
+contribution is bounded above by $C(1-m)\log a$.
+
+On the near slit $w(t)$ is imaginary, so
+$|\varphi|=|w(t)|/(c_j\sqrt{1+|w(t)|^2})=(1+O(a^{-2/3}L_n))|t|$.
+Jensen for the near measure augmented to a probability by an
+extra mass $1-m$ at a dummy point of value $1$ gives
+\[
+ \exp\left(\int_{\rm near}\log\bigl(|t|
+              |\widehat{\mathcal F}^{(k)}_{n,j}(-t^2)|/A\bigr)d\mu\right)
+ \le \int_{\rm near}|t|
+              |\widehat{\mathcal F}^{(k)}_{n,j}(-t^2)|/A\,d\mu+1-m.
+\]
+Use the near density comparison and the estimate of $1-m$ above.
+The combined distortion is
+$\exp(O(a^{-2/3}L_n+y\log a/\sqrt{L_n}))=1+O(a^{-1/13})$.
+Multiplying by $A e^{V_j}$ and using
+$|\varphi(b_j(-z^2))|=(1+O(a^{-2/3}|z|^2+|w(z)|))|z|$, where
+$|w(z)|=O(a^{-1/3}(\log a)^{1/3})=o(a^{-1/13})$, proves \eqref{eq:L41}.
+
+\emph{Polynomial bounds for inversion tails.} Uniformly for $r\le J_2$, $k\ge0$ and
+$|\tilde u|\le K_2(\log a)^{2/3}$ off the slit,
+\eqref{eq:K14}--\eqref{eq:K15} and \eqref{isl:eq-F29a}
+(using the $k=0$ slit rate, as $f_x$ increases with shift) give
+\begin{equation}
+ |\widetilde{\mathcal F}^{(k)}_{n,r}(\tilde u)|
+ \le C a^P(1+k/a)^P(1+(\operatorname{Re}\zeta)^{-1})^P
+       e^{V_r(\tilde u)}.
+ \label{eq:airypoly}
+\end{equation}
+For the holomorphic function
+\begin{equation}
+ \widetilde H_{r,\ell}(\tilde u)
+ :=\frac{C_V}{\beta n^{2/3}}\,
+   e^{12aL_{\Delta_r}(b_r(\tilde u))}
+   H_{r+\ell}(b_r(\tilde u))
+ \label{eq:airy-shifted-test}
+\end{equation}
+the exact forward and inverse convolutions are
+\[
+ \widehat{\mathcal F}^{(k)}_{n,j}
+ =\sum_{m\ge0}(q_0^me^{-a\Delta_jh_4}m_m)
+                   q_0^{-(k+m)}\widetilde H_{j,k+m},
+ \qquad
+ \widetilde H_j
+ =\sum_{k\ge0}(q_0^ke^{a\Delta_jh_4}m_k^{(-1)})
+                  \widehat{\mathcal F}^{(k)}_{n,j}.
+\]
+They follow from \ref{spinnotes:K1} and the absolute Wiener inversion used in \ref{spinnotes:L3a}.
+In particular the $q_0$ factors cancel in large-shift estimates.
+For the coarse bound on the shifted row $\widetilde H_{r,\ell}$,
+use the inverse convolution with $\widetilde{\mathcal F}^{(\ell+k)}_{n,r}$
+and Cauchy at $|q|=3/2$. On the circle
+$|\tilde u|=K_2(\log a)^{2/3}$, the inverse coefficient costs at most
+$(3/2)^{-k}e^{C\lambda_r|\tilde u|}$ by the jet.
+Here $V_r\le C\log a$ and $\lambda_r|\tilde u|\le C\log a$.
+Summing the geometric series in \eqref{eq:airypoly} gives
+\[
+ |\widetilde H_{r,\ell}|\le Ca^P(1+\ell/a)^P(1+y^{-1})^P
+\]
+on that circle, where $y=\operatorname{Im}\sqrt{-\tilde u}\ge0$
+on the upper-half-plane branch and
+$\operatorname{Re}\zeta\asymp a^{-1/3}y$.
+With $u=\tilde u$ and $S=K_2(\log a)^{2/3}$, the branch $u=-z^2$,
+$z\in\mathbb H$, gives exactly $y^2=(S+\operatorname{Re}u)/2$ and
+$|u+S|^2=2S(S+\operatorname{Re}u)$, so $y=\frac{\sqrt S}{2}|1+u/S|$ on $|u|=S$.
+The holomorphic row is bounded on the circle by these boundary values, so
+\eqref{eq:L-MM} in $x=u/S$ with $\varsigma=-1$, $\eta=\sqrt S/2\ge1/2$, $D=0$,
+$\theta=1/2$ gives
+\begin{equation}
+ \sup_{|\tilde u|\le (K_2/2)(\log a)^{2/3}}|\widetilde H_{r,\ell}|
+       \le Ca^{P'}(1+\ell/a)^{P'} .
+ \label{eq:L-polynomial-circle}
+\end{equation}
+This suffices for the unshifted forward tail and continuity of
+the forward series on the closed slit faces.
+
+\emph{Band shift calculus (proof of (3)).}
+On $[-L_n-1,K_2(\log a)^{2/3}]$ write $b=b_r(\tilde u)$,
+$b_L=\sqrt{b^2+\Delta_r}$. The product formula in \ref{spinnotes:L5} gives
+\[
+ g(2ab^2)=\frac{e^{4\pi ab}(1-e^{-4\pi b})}{2\sqrt{2a}\,b}
+ (1+O(a^{-1})).
+\]
+Using $|dt/d\tilde u|=s_a$ and $s_a/(8a)=\xi_*/(\beta n^{2/3})$,
+the density relative to the exponential in $\widetilde H_r$ is
+\[
+ \frac{\xi_*}{\beta n^{2/3}b b_L}
+ (1-e^{-4\pi b})(1-e^{-4\pi b_L})(1+O(a^{-1})).
+\]
+Both $b,b_L$ differ from $\xi_*$ by
+$O(a^{-1/3}(\log a)^{1/3}+a^{-2/3}L_n)$ uniformly for $r\le J_2$,
+so the density ratio to the normalizing weight tends uniformly to one.
+The summed absolute mass is then $O(M[\Phi])$, without the normalisation of
+\ref{spinnotes:L5}(2). The raw slice $H_r$ (not the normalized row
+$\widetilde H_r$, whose normalization in \eqref{eq:L32} is a nonconstant positive
+weight on the band) is a signed sum of eight translates of $\Phi$ by
+nonnegative integer shifts. For each translate, change variables in the lattice
+integral: the shift preserves the integer-spin lattice, and since $g$ is
+nondecreasing on $u>0$ (proof of \ref{spinnotes:L5}(1)) the original density is
+at most the translated one. The translated points have $t\ge2$, where
+$d\tilde\nu_V\le2\,d\nu_V\le2\,d\mu_+$. Summing the eight bounds and using the
+uniform density ratio above gives
+$\sum_r\int_{\rm band}|\widetilde H_r|\,d\tilde u=O(M[\Phi])$.
+By \eqref{eq:L31} the shift $\ell$ is exactly the common translation
+$d_\ell=\ell/s_a$: $b_{j+\ell}(x-d_\ell)=b_j(x)$.
+Differentiating the Cardy exponent $12aL_{\Delta_j}$ at fixed $b$
+in $j$ gives $\pi/\sqrt{b^2+\Delta_j}$. Consequently,
+\begin{equation}
+ q_0^{-\ell}\widetilde H_{j,\ell}(x)
+ =\big(1+O(\ell(a^{-1/3}(\log a)^{1/3}+a^{-2/3}L_n))\big)
+       \widetilde H_{j+\ell}(x-d_\ell)
+ \label{eq:L-chart-ratio}
+\end{equation}
+for $\ell\le M_1+K_n$.
+On complex discs $|\tilde u|\le R$ the same identity holds
+with ratio error $O(\ell(\Delta_{j+\ell}+a^{-2/3}R))$.
+
+On the band write the normalized forward coefficients exactly as
+\[
+ q_0^m e^{-a\Delta_j h_4}m_m =
+ p_m(\lambda_j|x|)+
+ \sum_{\ell=0}^m r_{j,\ell}(x)\,p_{m-\ell}(\lambda_j|x|),
+\]
+where $r_{j,\ell}$ are the coefficients of $e^{R_j}-1$.
+Cauchy at $|\tilde q|=2$ gives
+$|r_{j,\ell}(x)|\le C\mathfrak e_n2^{-\ell}$.
+For the normalized shifted forward series at $k\le K_n$ truncate at
+$m\le M_1$. The discarded integrated tail is superpolynomially small:
+Cauchy at $|q|=1.5$ costs
+$\exp(O(L_n(\log a)^{1/3}))$ against $(1.5)^{-m}$ and the polynomial
+$q_0^{-k}$; \eqref{isl:eq-F29} gives
+$\int_{-L_n}^0|\widetilde H_{j,k+m}|\,dx\le Ca(1+\sqrt{(k+m)/a})$
+since the band has $b$ in a fixed positive compact interval and the
+shift only increases the Cardy weight. After changing variables $y=x-d_{k+m}\le x\le0$,
+freeze the Poisson parameter at the receiving row $r=j+k+m$.
+For $0\le s\le S$,
+$p_\nu(s)\le e^{S-s}p_\nu(S)$, so here
+\[
+ p_\nu(\lambda_j|x|)\le(1+O(\mathfrak d_n))p_\nu(\lambda_r|y|),
+ \qquad
+ \mathfrak d_n=M_1\bigl(a^{-1/3}(\log a)^{1/3}+a^{-2/3}L_n\bigr),
+\]
+because $\lambda_r|y|-\lambda_j|x|
+\le\lambda_r d_{k+m}+(k+m)\epsilon|x|=O(\mathfrak d_n)$.
+The Cardy ratio has the same error bound. The leading positive
+column is now bounded by the ordinary Poisson sum
+$\sum_m p_m(\lambda_r|y|)=1$.
+For the error convolution, fix $\ell$ and sum over $m\ge\ell$;
+the coefficients $p_{m-\ell}(\lambda_r|y|)$ again sum to at most
+one. Since $|r_{j,\ell}|\le C\mathfrak e_n2^{-\ell}$, the
+absolute error column is $O(\mathfrak e_n)$.
+Both $\mathfrak d_n=O(a^{-1/6}(\log a)^{4/3}+a^{-1/3}\log a)$
+and $\mathfrak e_n$ are $O(a^{-1/13})$.
+
+For $j\le J_1+K_n$ the receiving rows satisfy
+$j+k+m\le J_2$ and the shifted band lies in $[-L_n-1,0]$.
+Summing against the bounded raw absolute mass gives
+\eqref{eq:airy-band-mass}. No sign assumption on the whole slit
+is needed.
+
+(4) \emph{A single inverse estimate.}
+For $\tilde u=-z^2$, $y=\operatorname{Im}z>0$, and
+$1\le|\tilde u|\le K_2(\log a)^{2/3}$, the Poisson bound
+\eqref{eq:L41} and $P_y\le1/(\pi y)$ give
+\[
+ |\widehat{\mathcal F}^{(k)}_{n,j}(\tilde u)|
+ \le C D_j3^k(1+y^{-1})e^{V_j(\tilde u)}
+ \qquad(k\le K_n).
+\]
+By \eqref{eq:L-symbol-jet} and Cauchy at $|q|=6q_0$, the
+normalized inverse coefficients satisfy
+\[
+ |q_0^ke^{a\Delta_j h_4}m_k^{(-1)}|
+       \le 6^{-k}\exp(8a\Delta_j|\zeta_j|^2).
+\]
+Indeed $c_g<1$ and $|q/q_0-1|\le7$, so the cubic remainder
+is absorbed for large $a$ on the whole window.
+For $k>K_n$ use unnormalized inversion at $|q|=3/2$
+and \eqref{eq:airypoly}, where $\operatorname{Re}\zeta_j\asymp a^{-1/3}y$ gives
+$(1+(\operatorname{Re}\zeta_j)^{-1})^P\le Ca^{P/3}(1+y^{-1})^P$.
+The jet and $h_4=O(|\zeta_j|^2)$ give
+$|m_k^{(-1)}|\le(3/2)^{-k}\exp(Ca\Delta_j|\zeta_j|^2)$ on this circle in $q$.
+Here $a\Delta_j|\zeta_j|^2=O(\log a)$, uniformly in $C_*$ because $K_n\le M_1$ for large $a$, so this exponential costs at most $a^{C_0}$ for a fixed $C_0$ independent of $C_*$. With $K_n$ the logarithmic cutoff and $a\ge1$,
+\[
+ \sum_{k>K_n}(3/2)^{-k}(1+k/a)^P
+ \le C_P(3/2)^{-K_n}(1+K_n/a)^P.
+\]
+Since $D_j^{-1}\le a^2$ and $P,C_0$ are fixed before $C_*$, choose
+$C_*$ so that $C_*\log(3/2)>4P/3+C_0+2$. The tail absorbs
+$a^{4P/3+C_0}D_j^{-1}$, retaining $CD_je^{V_j}(1+y^{-1})^P$.
+Thus, with the same bound for all rows in (4),
+\begin{equation}
+ |\widetilde H_j(\tilde u)|
+ \le CD_j(1+y^{-1})^P
+         \exp(V_j(\tilde u)+8a\Delta_j|\zeta_j|^2).
+ \label{eq:L-pointwise-inverse}
+\end{equation}
+The estimate $c_g<1$ follows from
+$\operatorname{arsinh}1=\int_0^1(1+s^2)^{-1/2}\,ds>1/\sqrt2$.
+
+On the real lobe $\zeta_j=\xi>0$, complete the square:
+$-40\Delta_j^2\xi+8\Delta_j\xi^2\le(2/5)\xi^3$.
+Since $a\xi^3=(\pi/8+o(1))x^{3/2}$, \eqref{eq:L34}
+and \eqref{eq:L-pointwise-inverse} give the asserted decay.
+For the full disc, on $|\tilde u|=2R$ the exponent in
+\eqref{eq:L-pointwise-inverse} is bounded by
+$CR^{3/2}+C\lambda_j R-c\lambda_j^2y$.
+Here $y=\frac{\sqrt{2R}}{2}|1+\tilde u/(2R)|$ exactly, as for
+\eqref{eq:L-polynomial-circle}, so \eqref{eq:L-MM} in $x=\tilde u/(2R)$
+with $\varsigma=-1$, $\eta=\sqrt{2R}/2$, $\theta=1/2$, $D=c\lambda_j^2$,
+$U=CR^{3/2}+C\lambda_jR$ (the prefactor is absolute since $2R\ge2$) bounds
+$|\widetilde H_j|$ on $|\tilde u|\le R$ by
+$CD_j\exp(CR^{3/2}+C\lambda_jR-c''\lambda_j^2\sqrt R)$ ($B=CD_j$). This and
+$C\lambda_j R-c''\lambda_j^2\sqrt R\le
+C'R^{3/2}-c'\lambda_j^2\sqrt R$
+give \eqref{eq:L-damped-inverse}; the off-slit bounds used hold on
+$|\tilde u|\le K_2(\log a)^{2/3}$, so all radii $R\le(K_2/2)(\log a)^{2/3}$ are covered.
+
+(5) \emph{Freeze the linear jet in each column.}
+Write $c_{j,m}(\tilde u)$ for the coefficients in $\tilde q$ of
+\[
+ C_j(\tilde q;\tilde u)
+ =\exp\!\left(a\Delta_j[P_4(q_0\tilde q;\zeta_j)-h_4(\zeta_j)]\right).
+\]
+On $|\tilde u|\le R$, the jet \eqref{eq:L-symbol-jet} and Cauchy at
+$|\tilde q|=6$ give
+\[
+ |c_{j,m}|\le6^{-m}e^{C\lambda_jR},\qquad
+ |c_{j,m}|\le C\lambda_jR\,6^{-m}e^{C\lambda_jR}\quad(m\ge1)
+\]
+(the second bound uses $C_j-1$).
+For the small-shift terms in the forward series, the chart ratio
+\eqref{eq:L-chart-ratio} and Cauchy's derivative estimate from
+\eqref{eq:L-damped-inverse} on a larger disc give
+\[
+ |q_0^{-m}\widetilde H_{j,m}(\tilde u)-\widetilde H_{j+m}(\tilde u)|
+ \le Cm a^{-1/3}(1+\lambda_{j+m})D_{j+m}
+       e^{CR^{3/2}-c\lambda_{j+m}^2\sqrt R}
+ \qquad(m\le K_n,\ j\le J_1).
+\]
+Indeed $d_m=m/s_a=o(1)$, and the ratio error is
+$O(m(\Delta_{j+m}+a^{-2/3}R))$.
+Multiplying by the coefficients and summing uses
+$\sum_m m6^{-m}<\infty$, $\sum_rD_r\le C$ and the square completion
+in (4), which absorbs the factor $e^{C\lambda_jR}$ and polynomial
+spin factors. For $m>K_n$, the coarse bound
+\eqref{eq:L-polynomial-circle} and Cauchy at $|q|=3/2$ give a summed
+$O(a^{-2})$ tail. Thus
+\[
+ \sum_{j\le J_1}\left|\widetilde{\mathcal F}_{n,j}
+              -\sum_{m=0}^{K_n}c_{j,m}\widetilde H_{j+m}\right|
+     =O(a^{-1/3}e^{CR^{3/2}}).
+\]
+The same estimates bound the sum of sup norms of the multiplied rows.
+
+For the receiving row $r=j+m$, freeze the linear jet of \eqref{eq:L37}
+instead of comparing $c_{j,m}$ with $c_{r,m}$ through real $j$.
+Let $p_{j,m}(\tilde u)=e^{\lambda_j\tilde u}(-\lambda_j\tilde u)^m/m!$ be the
+coefficients in $\tilde q$ of $\exp(-\lambda_j\tilde u(\tilde q-1))$.
+By (2), $|R_j|\le Ca^{-1/3}(\lambda_j^2R+\lambda_jR^{3/2})$ on $|\tilde q|\le6$
+for each $\tilde u$ with $|\tilde u|\le R$ off the slit (and on either slit face), and $|e^F-e^L|\le|F-L|e^{\max(\operatorname{Re}F,\operatorname{Re}L)}$,
+so Cauchy's estimate in $\tilde q$ at $|\tilde q|=6$ gives
+\[
+ |c_{j,m}-p_{j,m}|\le Ca^{-1/3}(\lambda_j^2R+\lambda_jR^{3/2})\,6^{-m}e^{C\lambda_jR}.
+\]
+Since $\lambda_r-\lambda_j=m\epsilon$, Cauchy again gives
+$|p_{j,m}-p_{r,m}|\le Cm\epsilon R\,6^{-m}e^{C\lambda_rR}$.
+No derivative in a real spin parameter is needed.
+The Gaussian of (4) absorbs these costs in the summed comparison.
+
+The remaining errors in the frozen column are elementary.
+For the additional cutoff $\theta$, the product taper
+$\chi_j\theta(\lambda_j)$ changes by at most
+$m(J_{\max}^{-1}+\epsilon\operatorname{Lip}(\theta))$;
+for $r>0$ the
+missing $m>r$ terms and the half weight at $m=r$ cost at most
+$r^{-1}\sum_{m\ge1}m|p_{r,m}|
+ \le C\epsilon R e^{C\lambda_rR}$.
+For $r=0$ the multiplier is exactly $1$, with weight $\theta(0)/2$
+(or $1/2$ in the unmodified sum).
+Completing the truncation at $K_n$ costs at most
+$C6^{-K_n}e^{C\lambda_rR}$. The full frozen column is exactly
+$\sum_{m\ge0}p_{r,m}(\tilde u)=1$, so no separate estimate of
+$C_r(1;\tilde u)-1$ is needed. These bounds, after multiplication by
+$|\widetilde H_r|$ and summation using (4), give a total column error
+$O((a^{-1/3}+\epsilon R+J_{\max}^{-1}+
+\epsilon\operatorname{Lip}(\theta)+6^{-K_n})e^{CR^{3/2}})$,
+which has the asserted order for fixed $\theta$.
+Here the taper is extended by zero, so the estimate includes all
+receiving rows up to $J_1+K_n$. This proves \eqref{eq:L-raw-average}.
+$\square$
+
+\medskip
+
+\subsection{Sharp Liouville-cone Airy coefficient}
+\begin{result}{Theorem}\label{spinnotes:L8}
+
+\textbf{Inputs invoked.} \ref{spinnotes:L8} uses exclusively: (i) \ref{spinnotes:L0a} and \ref{spinnotes:L0b} (extending the Poincar\'e and signed-reference pairings from $\mathcal L_{\rm odd} \subset \mathcal B$ to all of $\overline{\mathcal A}_{\rm spin}$), (ii) Sections~\ref{isl:poincare}, \ref{isl:multipliers}, and \ref{spinnotes:Ksec} (proved, together with the \ref{spinnotes:K4} enclosures), (iii) \ref{spinnotes:L9} (exact symbolic and exact rational verification; no interval arithmetic), and (iv) the self-contained Airy transfer and sign-uncertainty results \ref{ap:lemHp} and \ref{ap:thmQ} and \ref{ap:thmB}. None of the inherited inputs of Appendix~\ref{s4:sec} of the article (Section~\ref{s4:sec0.2}) (calibration \ref{scal:C1}--\ref{scal:C3}, blow-up \ref{bl:T1}--\ref{bl:T5}, or the Langer-disc envelope \ref{rem:thmL}) are invoked.
+
+For every fixed $\varepsilon > 0$ there exists $c_0(\varepsilon)$ (unspecified) such that for all $c \ge c_0(\varepsilon)$,
+   \[
+   \begin{aligned}
+   \Delta_{\rm best}^{\overline{\mathcal A}_{\rm spin}}\bigl(\Omega_0^{\mathbb Z}\bigr) &\;\ge\; \frac{c - 1}{\Lambda_V} + (A_{\rm opt} - \varepsilon)(c - 1)^{1/3},\\
+   \text{i.e.}\qquad \Delta_{\rm best}^{\overline{\mathcal A}_{\rm spin}}\bigl(\Omega_0^{\mathbb Z}\bigr) &\;\ge\; \frac{c - 1}{\Lambda_V} + A_{\rm opt}(c - 1)^{1/3} - o\bigl((c - 1)^{1/3}\bigr).
+   \end{aligned} \label{eq:L38}
+   \]
+More precisely, at the threshold
+$T_\varepsilon=\bar\xi c'+(A_{\rm opt}-\varepsilon)c'^{1/3}$,
+there is no swap-symmetric $\Phi\in\overline{\mathcal A}_{\rm spin}$ with
+$M[\Phi]=1$, $\Phi\ge0$ on $\Omega_0^{\mathbb Z}(T_\varepsilon)$ and
+$\Phi_{\rm vac}\ge-a^{-42}$, for all sufficiently large $c$.
+\textbf{Recalled Airy inputs.} Let $e(u)=\exp(-\frac43\operatorname{Re}u^{3/2})$ with the principal
+power and let $a_1$ be the largest zero of $\operatorname{Ai}$.
+\ref{ap:lemHp} converts the unfolded Hardy bound into
+$|g|\le C(1+|u|)^{1/2}e(u)$. \ref{ap:thmQ}(4) gives
+$\int_\mathbb R g=\sum_{m\ge1} g(a_m)/\operatorname{Ai}'(a_m)^2$
+with absolute convergence for real entire $g\in L^1(\mathbb R)$
+with that envelope. \ref{ap:thmB} says a nonzero member
+of this class with $\int g\le0$ and $g\ge0$ on $(-\infty,u_1]$
+must have $u_1\le a_1$. At $u_1=a_1$, its equality classification gives
+$g=-C\operatorname{Ai}^2/(u-a_1)$ with $C>0$.
+\ref{spinnotes:L8} itself uses only the inequality.
+
+\end{result}
+\emph{Proof.}
+Suppose the stronger normalized assertion fails for some fixed $\varepsilon>0$. By monotonicity of feasibility in the threshold, choose $0<\delta_{\rm gap}\le\varepsilon$ with $\delta_{\rm gap}<\frac12 c_{\rm tip}|a_1|$ (so $u_1 = a_1 + \delta_{\rm gap}/c_{\rm tip} \in (a_1, -1)$),
+take $T_n=\kappa_*a-s_a u_1$, and choose a sequence $a \to \infty$ of swap-symmetric $\Phi_n \in \overline{\mathcal A}_{\rm spin}$ feasible on $\Omega_0^{\mathbb Z}(T_n)$ with $\Phi_{n, \rm vac} \ge -a^{-42}$ and $M[\Phi_n] = 1$.
+
+Let $\mathcal H_n=\sum_{j\le J_1}\omega_j\widetilde H_j$ and
+$\Psi_n=\sum_{j\le J_1}\omega_j\widetilde{\mathcal F}_{n,j}$,
+with the weights of \ref{spinnotes:L7}(5). By \eqref{eq:L-damped-inverse},
+$\mathcal H_n$ is holomorphic and locally uniformly bounded
+on expanding discs. Along a subsequence it converges locally
+uniformly to a real entire $f$; \eqref{eq:L-raw-average} gives
+$\Psi_n\to f$ on the slit domain. The Cardy ratio and the absolute
+mass bound of \ref{spinnotes:L5} give $\int_{\mathbb R}|f|\le C$ by Fatou.
+By \eqref{eq:L31}, the band $\tilde u\le u_1$ is feasible
+for every spin row in the real tip window. Their summed negative mass there is $O(a^{-42})$ by
+\ref{spinnotes:L5}, so $f\ge0$ on $(-\infty,u_1]$.
+
+\emph{Hardy control.} Put $E_1(z)=\exp(4iz^3/3)$, which cancels
+the leading term of \eqref{eq:L34}, and
+$A_n(u)=\sum_j\omega_j|\widetilde{\mathcal F}_{n,j}(u)|$
+on either slit face. By \eqref{eq:L41},
+\[
+ |z\Psi_n(-z^2)E_1(z)|
+ \le (1+o(1))\left[\int_{-\sqrt{L_n}}^{\sqrt{L_n}}
+ P_y(x-t)|t|A_n(-t^2)\,dt+O(a^{-2}J_1y/\sqrt{L_n})\right]
+\]
+locally uniformly in the upper half-plane. For fixed $y>0$,
+integrate over $|x|\le X$. The first integral has total $x$-mass
+at most $\int_{-L_n}^0 A_n\le C$ by \eqref{eq:airy-band-mass}.
+Pass to the limit and let $X\to\infty$:
+$\sup_{y>0}\int_{\mathbb R}|zf(-z^2)E_1(z)|\,dx\le C$.
+This is precisely \ref{ap:lemHp} with $s=0$; no boundary sign
+on the short interval $(u_1,0)$ is required.
+
+\emph{Nontriviality.} We use the following no-cancellation observation, also valid for
+bounded moving cutoffs in \ref{spinnotes:L5}. Let $0\le v_{n,j}\le1$ be any
+real weights supported on $j\le J_1$ and suppose that
+$\sum_jv_{n,j}\widetilde H_j$ tends locally uniformly to zero.
+Then for every fixed $R>0$,
+\begin{equation}
+ \sum_j v_{n,j}\int_{-R}^R|\widetilde H_j|\longrightarrow0.
+ \label{eq:L-no-cancellation}
+\end{equation}
+In fact $\sup_{|x|\le R}\sum_jv_{n,j}|\widetilde H_j(x)|\to0$.
+By \eqref{eq:L-damped-inverse} and $\sum_jD_j\le C$,
+$\sum_j\sup_{|\tilde u|\le R'}|\widetilde H_j|\le C_{R'}$ for each $R'$, so for any
+weights $0\le w_{n,j}\le v_{n,j}$ the real holomorphic sums
+$\sum_jw_{n,j}\widetilde H_j$ form a normal family. Choose a fixed interval $I$ of
+positive length strictly below $\liminf u_{1,n}$. There the absolute and signed
+sums $\sum_jv_{n,j}|\widetilde H_j|$ and $\sum_jv_{n,j}\widetilde H_j$ differ by
+$O(a^{-42})$ in integral, by \ref{spinnotes:L5} and the local Cardy ratio, so
+$\sum_jv_{n,j}\int_I\widetilde H_j^-\to0$. Suppose the supremum does not tend to
+zero: on a subsequence there are $x_n\in[-R,R]$ with
+$\sum_jv_{n,j}|\widetilde H_j(x_n)|\ge\eta>0$. Put
+$w_{n,j}=v_{n,j}\mathbf 1\{\widetilde H_j(x_n)\ge0\}$ and pass to a further
+subsequence on which $\sum_jw_{n,j}\widetilde H_j\to g$ locally uniformly. The
+complementary sums $\sum_j(v_{n,j}-w_{n,j})\widetilde H_j$ then tend to $-g$.
+Both have weights below $v_{n,j}$, so their negative parts have integral on $I$
+tending to zero; hence $g\ge0$ and $-g\ge0$ on $I$, so $g=0$ on $I$ and, by the
+identity theorem, everywhere. Thus
+$\sum_jv_{n,j}\widetilde H_j^+(x_n)=\sum_jw_{n,j}\widetilde H_j(x_n)\to0$, and
+$\sum_jv_{n,j}\widetilde H_j^-(x_n)\to0$ because the full signed sum tends to
+zero uniformly on $[-R,R]$, contradicting the choice of $x_n$. Integrating over
+$[-R,R]$ proves \eqref{eq:L-no-cancellation}.
+
+By \eqref{eq:L29}, the Cardy ratio and \ref{spinnotes:L7}(4), some fixed
+sufficiently large $R$ satisfies
+$\sum_{j\le J_{\max}}\int_{-R}^R|\widetilde H_j|\ge1/8$.
+Since $\omega_j\ge1/2$ for $j\le J_{\max}$,
+\eqref{eq:L-no-cancellation} with $v_{n,j}=\omega_j$ proves
+$f\ne0$.
+
+\emph{Signed mass and conclusion.}
+Take $R>|u_1|+1$. Restrict the signed inequality in \eqref{eq:L28}
+using $\chi_j$ and $|\tilde u|\le R$. All omitted negative mass
+above $T_n$ is $O(a^{-42})$; below $T_n$, the low-energy and
+high-spin omissions cost $O(a^{-20})$ by \ref{spinnotes:L6}, and the real lobe
+tail costs $Ce^{-cR^{3/2}}$ by \ref{spinnotes:L7}(4).
+The omitted left tail of the retained spin rows is feasible
+by \eqref{eq:L31}. The Cardy ratio tends to one,
+so $\int_{-R}^R\mathcal H_n\le Ce^{-cR^{3/2}}+o(1)$.
+Let $a\to\infty$ and then $R\to\infty$ to get $\int f\le0$.
+By \ref{ap:lemHp} with $s=0$, $f$ belongs to the Airy class of
+\ref{ap:thmB}. Since $f\ne0$, $f\ge0$ on $(-\infty,u_1]$ and
+$\int f\le0$, \ref{ap:thmB} gives $u_1\le a_1$, a contradiction.
+This proves the normalized slack assertion, hence \eqref{eq:L38} (a test of strictly positive vacuum pairing has $M[\Phi]>0$ and can be normalized). $\square$
+
+\medskip
+
+\begin{result}[qualitative rigidity at the sharp cutoff]{Corollary}
+\label{spinnotes:L8a}
+Under the normalized hypotheses of \ref{spinnotes:L5}, suppose $a\to\infty$
+and $u_{1,n}\to a_1$. Let
+\[
+ G_{\rm Ai}(u)=-\operatorname{Ai}(u)^2/(u-a_1),\qquad
+ A_*=\int_{\mathbb R}|G_{\rm Ai}(u)|\,du .
+\]
+The tapered original sum $\mathcal H_n$ converges locally uniformly
+to $G_{\rm Ai}/(2A_*)$. Moreover, writing $d\mu_+=d\nu_V+dB_{\rm eff}$,
+\[
+ \begin{aligned}
+ \int|\Phi_n|\,dB_{\rm eff}&\longrightarrow0,\qquad
+ \Phi_{n,\rm vac}\longrightarrow0,\\
+ \int(\Phi_n)_+\,d\nu_V,\ \int(\Phi_n)_-\,d\nu_V
+       &\longrightarrow\tfrac12,\\
+ \int_{\{|j|\ge \eta a^{2/3}\}}|\Phi_n|\,d\mu_+
+       &\longrightarrow0\qquad(\eta>0),\\
+ \lim_{R\to\infty}\limsup_{n\to\infty}
+ \int_{\{|\kappa_*a-t|>Rs_a\}}|\Phi_n|\,d\mu_+&=0.
+ \end{aligned}
+\]
+In particular the natural upper localization scale for the
+normalized absolute spin mass of an asymptotically sharp test
+is $o(a^{2/3})$ in probability, not merely the logarithmically
+enlarged box of \ref{spinnotes:L6}. The pushforwards under $\tilde u=(\kappa_*a-t)/s_a$
+of the signed measures $\Phi_n\,d\mu_+$ and the probability measures
+$|\Phi_n|\,d\mu_+$ converge in total variation to
+$G_{\rm Ai}(u)\,du/A_*$ and $|G_{\rm Ai}(u)|\,du/A_*$, respectively.
+\end{result}
+\emph{Proof.}
+The compactness, Hardy, nontriviality and signed-mass arguments of
+\ref{spinnotes:L8} apply unchanged to the moving cutoffs. Indeed, for fixed $u<a_1$
+we have $u<u_{1,n}$ for large $n$, so the negative mass on $[-R,u]$ is at most
+that on $[-R,u_{1,n}]$ and the proof of \ref{spinnotes:L8} applies with the fixed
+cutoff $u$; this gives the sign on $(-\infty,a_1)$, and continuity includes $a_1$. Thus every
+locally uniform limit of $\mathcal H_n$ is nonzero and belongs to
+the equality case of \ref{ap:thmB}, with $\int f=0$.
+
+Fix $\delta>0$ and a Lipschitz cutoff $0\le\theta\le1$ with
+$\theta=0$ on $[0,\delta]$ and $\theta=1$ on $[2\delta,\infty)$.
+Use \ref{spinnotes:L7}(5) for each of $\theta$ and $1-\theta$ to extract
+locally uniform original limits $f_\theta,f_{1-\theta}$, with
+$f_\theta+f_{1-\theta}=f$. The Hardy and feasibility arguments
+of \ref{spinnotes:L8} apply separately to these nonnegative row weights,
+so both limits are in the Airy class, integrable, and
+nonnegative on $(-\infty,a_1]$. By \ref{ap:thmQ}(4) each has
+nonnegative integral; their sum has zero integral, hence both
+integrals vanish.
+
+For the $\theta$-sum retain the spin penalty in \eqref{eq:L34}.
+On every fixed compact subset of the upper half-plane, the chart
+estimate used for \eqref{eq:L41} gives
+$a\Delta_j^2\operatorname{Re}\zeta_j(b_j(-z^2))
+\ge c\lambda_j^2 y$ for all large $a$, with an absolute $c>0$.
+The upper bound $P_y\le1/(\pi y)$ in \eqref{eq:L41} and
+\eqref{eq:airy-band-mass} therefore yield, after taking the limit,
+\[
+ |z f_\theta(-z^2)e^{4iz^3/3}|\le C y^{-1}e^{-c\delta^2y}
+ \qquad(z=x+iy,\ y>0).
+\]
+The constants are independent of the fixed $z$ at which the
+limit is taken. At $z=i\sqrt u$, $u>0$, this gives
+$|f_\theta(u)|\le C u^{-1}e(u)e^{-c\delta^2\sqrt u}$.
+If $f_\theta$ were nonzero, \ref{ap:thmB} would force it to be
+a positive multiple of $-\operatorname{Ai}^2/(u-a_1)$,
+whose absolute value is asymptotic to a positive constant times
+$u^{-3/2}e(u)$ on the positive ray by the Airy asymptotic.
+This is impossible. Hence $f_\theta=0$ and
+\eqref{eq:L-no-cancellation} shows that the weighted absolute
+row mass with $\lambda_j\ge2\delta$ tends to zero on every
+fixed real compact interval.
+
+For completeness the normalization upgrades this local conclusion
+to tightness of the original tests. Along a subsequence with
+$\mathcal H_n\to f$, let $p_{n,R}=\chi_{|j|}
+\mathbf 1_{\{|\tilde u|\le R\}}$ on the lattice, where $R>|a_1|+2$.
+For sufficiently large $a$ its support lies in $t\le10a$.
+The Cardy ratio and the half weight at $j=0$ give
+\[
+ \int p_{n,R}H_n\,d\tilde\nu_V
+ \longrightarrow 2\int_{-R}^R f(u)\,du.
+\]
+The omitted negative mass on $t\le10a$ is at most
+$Ce^{-cR^{3/2}}+o(1)$, exactly as in the signed-mass step of \ref{spinnotes:L8}.
+Using $|H|=H+2H_-$ and \eqref{eq:L28} gives
+\[
+ \limsup_{n\to\infty}\int_{t\le10a}(1-p_{n,R})|H_n|\,d\tilde\nu_V
+ \le -2\int_{-R}^R f+Ce^{-cR^{3/2}}.
+\]
+The right hand side tends to zero as $R\to\infty$.
+It follows also that $\int_{t\le10a} H_n\,d\tilde\nu_V\to0$.
+By \eqref{eq:L28}, the negative mass is at least $1/2-o(1)$
+and the absolute mass at most $1+o(1)$; hence the absolute
+mass on $t\le10a$ tends to $1$. The two norm errors in the
+proof of \ref{spinnotes:L5} transfer all these conclusions to $\Phi_n$ with
+$d\nu_V$. Since $M[\Phi_n]=1$, the remaining mass on $t>10a$
+and the entire $B_{\rm eff}$ mass tend to zero. The signed
+$\nu_V$ integral tends to zero by the same norm errors and
+tightness, hence both sign masses tend to $1/2$. The exact
+signed-reference pairing of \ref{spinnotes:L2}(3) and the error estimate
+\eqref{eq:L17} then imply $\Phi_{n,\rm vac}\to0$.
+The local high-spin estimate, applied with $2\delta<\eta
+\epsilon a^{2/3}$ (the right hand side is constant in $a$),
+and the omitted-mass estimate prove the asserted spin
+concentration. These subsequence conclusions hold for every
+original subsequence after extraction. For energy tightness,
+if it failed, take a subsequence with mass bounded below outside
+windows of radii tending to infinity; a further convergent
+subsequence contradicts the omitted-mass bound for a sufficiently
+large fixed radius.
+
+\emph{Normalization and absence of cancellation.}
+It remains to determine the constant in $f$ and to control the
+absolute energy marginal. Fix any subsequence with
+$\mathcal H_n\to f$. We claim that every locally uniform limit
+$g$ of sums $\sum_j v_{n,j}\widetilde H_j$ with
+$0\le v_{n,j}\le\omega_j$ is a nonnegative multiple of $G_{\rm Ai}$.
+The sums are a normal family by \eqref{eq:L-damped-inverse}.
+They are integrable in the limit by \ref{spinnotes:L5} and the Cardy ratio,
+and the feasible sign passes to the limit as in \ref{spinnotes:L8}.
+For the Hardy condition, fix $0<d\le1$ and restrict first
+to indices $\lambda_j\le d$. The complementary original
+sum tends to zero locally uniformly: it is locally bounded
+and its real compact $L^1$ norm tends to zero by the spin
+concentration just proved and the Cardy ratio.
+For the retained indices the forward multiplier is close to
+the identity on fixed discs, even without a smooth taper.
+Indeed the coefficient estimate in the proof of \ref{spinnotes:L7}(5),
+applied also to the constant coefficient of $C_j-1$, gives
+$|c_{j,m}-\mathbf1_{\{m=0\}}|\le C_R d\,6^{-m}$ for
+$\lambda_j\le d$, $|\tilde u|\le R$. The shifted-column
+estimate of \ref{spinnotes:L7}(5) before freezing the receiving spin,
+together with $\sum D_j\le C$, implies
+\[
+ \sup_{|\tilde u|\le R}
+ \left|\sum_{\lambda_j\le d}v_{n,j}
+       (\widetilde{\mathcal F}_{n,j}-\widetilde H_j)\right|
+ \le C_R d+o(1)
+\]
+on the slit disc. The forward sum with these weights has the
+same integrated unfolded bound as in \ref{spinnotes:L8}, since all weights
+are in $[0,1]$ and \eqref{eq:airy-band-mass} bounds the full
+band mass. Integrate on a fixed segment $|x|\le X$, $y>0$,
+let $n\to\infty$, then $d\downarrow0$, and then $X\to\infty$.
+This proves the Hardy condition for $g$ with the same uniform
+constant as in \ref{spinnotes:L8}. The argument applies also to the complementary
+weights $\omega_j-v_{n,j}$, whose original sums tend to $f-g$.
+By Airy quadrature both $\int g$ and $\int(f-g)$ are nonnegative;
+their sum is zero. \ref{ap:thmB} at equality proves the claim
+(including the possibility $g=0$).
+
+Fix a real $u$ and let $P_n$ and $N_n$ be the sums of
+$\omega_j|\widetilde H_j(u)|$ over the rows with $\widetilde H_j(u)\ge0$
+and $\widetilde H_j(u)<0$, so that
+$\sum_j\omega_j|\widetilde H_j(u)|-|\mathcal H_n(u)|=2\min(P_n,N_n)$.
+The numbers $P_n$ and $-N_n$ are values at $u$ of holomorphic sums
+with weights $0\le v_{n,j}\le\omega_j$.
+If $\min(P_n,N_n)$ stayed bounded away from zero on a subsequence,
+normality would give a further subsequence on which both sums converge.
+By the claim the limits of $P_n$ and $N_n$ would be
+$\lambda_+G_{\rm Ai}(u)$ and $-\lambda_-G_{\rm Ai}(u)$ with
+$\lambda_\pm\ge0$, which cannot both be positive. Hence, pointwise on the real axis,
+\[
+ \sum_j\omega_j|\widetilde H_j(u)|-|\mathcal H_n(u)|
+ \longrightarrow0.
+\]
+The summable compact bound in \ref{spinnotes:L7}(4) gives dominated convergence
+on each real compact interval. In particular
+$\int p_{n,R}|H_n|\,d\tilde\nu_V\to2\int_{-R}^R|f|$.
+The absolute mass on $t\le10a$ tends to one and its omitted
+part tends to zero as $R\to\infty$, so $2\int|f|=1$.
+This fixes $f=G_{\rm Ai}/(2A_*)$ on every convergent subsequence,
+giving convergence of the whole normal family.
+
+For the marginals, the Cardy ratio on each compact interval
+identifies the tapered signed density with $2\mathcal H_n$
+up to an $L^1$ error tending to zero, and the tapered absolute
+density with $2\sum\omega_j|\widetilde H_j|$ up to the same
+type of error. Their compact $L^1$ limits are $2f$ and $2|f|$.
+The omitted-mass bound, the norm errors of \ref{spinnotes:L5}, and the
+vanishing $B_{\rm eff}$ and $t>10a$ masses upgrade the compact
+convergence to total variation for the pushforwards of the
+original measures. This proves all the claims. $\square$
+
+\medskip
+
+\subsection{Exact-symbolic verification}
+\label{spinnotes:L9sec}
+\begin{result}[exact symbolic identities]{Lemma}\label{spinnotes:L9}
+Exact symbolic and rational arithmetic
+verifies the algebraic identities and elementary rational inequalities used in
+\ref{spinnotes:L1}--\ref{spinnotes:L8}, listed in the proof.
+
+This step does not itself generate new interval enclosures.
+\end{result}
+\begin{proof}
+The following are verified symbolically: the $N=6$ Kloosterman factorisation \eqref{eq:L5}, the
+triple outward telescope of $(1-S_L^6)(1-S_R^6)(1-S_LS_R)$, the Narain Jacobian
+in \ref{spinnotes:L2}(2), the $(\frac27,\frac57)$ AM--GM cancellation, the slit-penalty
+rationalisation and concavity identities, the edge-derivative identities and rational
+bounds (including $I<82/75$) for \ref{spinnotes:L4}.
+For the direct moving-tip comparison the logarithmic derivative identity
+and the scalar bounds $3,4,4/3$ and the losses $<0.86,<0.77$ are checked
+separately. The remaining checks include the cubic coefficient $c_3(\xi_*,0)=-32/(3\pi)$ and $a(-\frac{32}{3\pi})(\frac{\pi\sqrt2}{\beta n^{2/3}})^{3/2}=-\frac43$,
+and the Airy-scale multiplier jet.
+
+\end{proof}
+

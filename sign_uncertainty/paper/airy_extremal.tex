@@ -1,0 +1,204 @@
+\section{The Airy extremal problem}\label{sec:airy-model}
+
+By \ref{lem:radial-compactness}, rescaled Hankel eigenfunctions
+of bounded mass have subsequential limits in the Airy class
+$\mathcal G$ of \eqref{eq:airy-class}. For normalized feasible
+profiles with convergent rescaled cutoffs (and convergent prescribed
+site coordinates), the ray and site signs pass by local uniform
+convergence. The negative parts vanish on a common left ray and
+are tight on the right by the deep-lobe estimate.
+Thus \ref{lem:qual-compact} below gives a nonzero limit with
+nonpositive integral, despite possible escape of positive mass.
+At one level the limiting
+problem therefore asks how far the ray $(-\infty,u_1]$ can extend
+if a nonzero $F\in\mathcal G$ is nonnegative there and
+$\int_{\mathbb R}F\le0$. Positive quadrature answers this question
+by testing the sign at its nodes. It also identifies which node
+sets the cutoff when extra signs are prescribed. The proofs of
+the Airy results are in Appendix~\ref{app:airy}.
+
+\paragraph{The Airy product space.}
+The full integrable growth class, not just a selected family of
+test functions, is the finite real span of products
+of members of the Airy de Branges space
+$\mathrm{PW}=H(\sqrt\pi(\Ai+i\Ai'))$ that are real on the real
+axis. This identification lets us apply the sampling theory of
+$\mathrm{PW}$ to every limiting profile. Its reproducing kernel is
+\begin{equation}
+ K(u,v)=\int_0^\infty\Ai(u+t)\Ai(v+t)\,dt
+ \qquad(u,v\in\mathbb R).
+\end{equation}
+The Airy transform $\varphi\mapsto\int_0^\infty
+\Ai(u+t)\varphi(t)\,dt$ identifies $L^2(0,\infty)$ isometrically
+with this space equipped with the Lebesgue $L^2(\mathbb R)$ norm
+(\ref{lam:Q2}).
+By \ref{thm:airy-product}, every nonnegative member of $\mathcal G$ is $qq^\#$,
+$q\in\mathrm{PW}$, where $q^\#(z)=\overline{q(\bar z)}$, and every
+signed member $F$ is a difference of two such squares. The
+projective product norm of $F$ is the minimum of $\int M$ over
+$M\in\mathcal G$ majorizing $|F|$ on $\mathbb R$. The minimum is
+attained, and this norm is equivalent to the $L^1$ mass of $F$
+on the negative half-axis and on the whole line.
+Consequently every isometric sampling measure for $\mathrm{PW}$
+is an exact positive quadrature on all of $\mathcal G$.
+The proof constructs a majorant from normalized Airy kernel squares
+on both sides of the turning point and then factors the nonnegative
+functions.
+
+\paragraph{Airy quadrature.}
+Let $a_1>a_2>\cdots$ be the zeros of $\Ai$. Every $F\in\mathcal G$ satisfies
+\begin{equation}\label{eq:airy-quadrature-intro}
+ \int_{\mathbb R}F(u)\,du=\sum_{n\ge1}\frac{F(a_n)}{\Ai'(a_n)^2}.
+\end{equation}
+The series converges absolutely, with
+$\sum_n|F(a_n)|/\Ai'(a_n)^2\le C\int_{-\infty}^0|F|$
+(\ref{ap:thmQ}). To control the error at finite radius, unfold
+the negative real axis by $u=-z^2$. The function
+$zF(-z^2)e^{4iz^3/3}$ has polynomial growth in the upper half-plane
+and integrable boundary values on $\mathbb R$.
+Hardy-space estimates, in particular the Fej\'er--Riesz inequality,
+bound $\oint_{|u|=r}|F(u)|/e(u)\,|du|$ by the $L^1$ norm of $F$
+on the negative half-axis and show that the contour integral tends
+to zero as $r\to\infty$. Along radii where the Airy denominator has a
+uniform lower bound relative to its asymptotic envelope, the contour
+integral controls the quadrature error in \ref{ap:thmD}.
+The same method gives finite-radius defect estimates for every
+Clark angle and polynomial Hermite--Biehler configuration (below).
+These quantitative estimates are needed for transfer beyond the
+limiting space.
+
+\paragraph{Hermite--Biehler configurations and rigidity.}
+Let $P,Q$ be real polynomials such that $Q+iP$ is either a nonzero
+constant or has all its zeros in the open lower half-plane.
+Then $N=P\Ai+Q\Ai'$ has only real simple zeros $t_1>t_2>\cdots$.
+The quadrature \eqref{eq:airy-quadrature-intro} extends to these nodes,
+with $\Ai'(a_n)^2$ replaced by $w_n^*=N'(t_n)^2/D(t_n)>0$, where
+$D=P(P+Q')-Q(P'+uQ)$ (\ref{gt:1.0pp}).
+Put $m=\max(2\deg P+1,2\deg Q+2)$ (with $\deg0=-\infty$) and
+\begin{equation}\label{eq:hb-extremal-intro}
+ G_N(u)=\frac{N(u)^2}{\prod_{j=1}^m(t_j-u)}\in\mathcal G.
+\end{equation}
+The key rigidity statement (\ref{lem:hb-uniqueness}, with signs
+reversed) is that $F\in\mathcal G$ with $\int F\le0$, $F(t_n)\ge0$
+at every node and $F'(t_n)=0$ outside a finite set $J$ of indices
+must be of the form
+\begin{equation}
+ F(u)=\frac{N(u)^2R(u)}{\prod_{j\in J}(t_j-u)},\qquad
+ \deg R\le |J|-m,\quad R\in\mathbb R[u].
+\end{equation}
+Positive quadrature forces $\int F=0$ and all the node values to vanish.
+Dividing out the forced zeros gives an entire function; the Airy-growth
+contour bound and Cauchy's estimates then bound its degree.
+Conversely, all the indicated polynomial quotients have zero integral
+and the required node contacts. A negative degree bound permits only
+$R=0$, so fewer than $m$ exceptional nodes force $F=0$.
+If $F(t_j)\ge0$ for $j<m$ and $F\ge0$ on $(-\infty,t_m]$,
+the nodes below $t_m$ are local minima and we can take $J=\{1,\ldots,m\}$.
+Then $F=bG_N$ with $b\ge0$.
+The simple terminal zero excludes any larger cutoff for a nonzero
+multiple. The function $G_N$ itself has zero integral by quadrature
+and is nonnegative on the left ray, so it attains the cutoff $t_m$.
+
+\paragraph{One and two levels.}
+For $(P,Q)=(1,0)$ the terminal index is $1$ and
+$G_{\Ai}=\Ai^2/(a_1-u)$, with a simple zero at $a_1$ and double
+zeros at $a_n$ for $n\ge2$. Hence a nonzero $F\in\mathcal G$
+with $\int F\le0$ and $F\ge0$ on $(-\infty,u_1]$ has
+$u_1\le a_1$; equality forces a positive multiple of $G_{\Ai}$
+(\ref{ap:thmB}). Applying this to $G_N$ gives $t_m\le a_1$.
+
+The constant polynomial pairs $(P,Q)=(\cos\alpha,-\sin\alpha)$,
+$\alpha\in(-\pi/2,\pi/2]$, have level $m=2$ when $\alpha\ne0$
+and give the Clark rules (cf.\ Clark's one-dimensional perturbations
+of restricted shifts~\cite{clark})
+$\psi_\alpha=\cos\alpha\,\Ai-\sin\alpha\,\Ai'$ with real simple
+zeros $z_1(\alpha)>z_2(\alpha)>\cdots$ and $z_n(0)=a_n$.
+For every $F\in\mathcal G$,
+\begin{equation}\label{eq:clark-intro}
+ \int_{\mathbb R}F=\sum_n
+ \frac{F(z_n(\alpha))}{\Ai'(z_n(\alpha))^2-z_n(\alpha)\Ai(z_n(\alpha))^2}
+\end{equation}
+(\ref{gt:1.1}). Given $u_1>a_1$ there is a unique $\alpha\ne0$
+with $z_1(\alpha)=u_1$. If a nonzero $F\in\mathcal G$ has
+$\int F\le0$, $F(u_1)\ge0$ and $F\ge0$ on $(-\infty,u_2]$,
+the terminal index $m=2$ gives $u_2\le z_2(\alpha)$.
+At equality the feasible functions are exactly the positive multiples
+of $\psi_\alpha^2/((u-z_1)(u-z_2))$ (\ref{gt:1.2}).
+Thus prescribing one sign above the first Dirichlet zero moves
+the extremal cutoff to the second Clark zero for the angle selected
+by that site. As a function of $u_1$,
+each later Clark node increases with derivative strictly between $0$
+and $1$ (\ref{lem:clark-node-motion}). Indeed, the nodes solve
+$r(z_n)=r(u_1)$ for $r=\Ai'/\Ai$; since
+$r'(u)=u-r(u)^2<0$ between consecutive poles, implicit
+differentiation gives
+\begin{equation}
+ \frac{dz_n}{du_1}=
+ \frac{u_1-r(u_1)^2}{z_n-r(u_1)^2}\in(0,1)
+ \qquad(n\ge2).
+\end{equation}
+Thus the terminal squared-radius coefficient $-z_2/\beta_1$
+is a strictly increasing, $1$-Lipschitz function of the prescribed
+shell coefficient $-u_1/\beta_1$.
+
+\paragraph{Characterization of the class.}
+For the one-dimensional transform in the Airy variable we use
+angular frequency: $\widehat F(\xi)=\int_{\mathbb R}F(u)e^{-i\xi u}\,du$.
+A real $F\in L^1(\mathbb R)$ is almost everywhere equal to a member
+of $\mathcal G$ if and only if the twisted transform
+$k\,e^{-i\xi^3/12}\widehat F(\xi)$, $k=2^{2/3}$, is the boundary
+function of a bounded analytic function in the upper half-plane.
+Equivalently, $F=\int\Phi_\tau\,d\mu(\tau)$ in the sense of tempered
+distributions, with $\mu$ supported in $[0,\infty)$ and
+$\Phi_\tau(u)=\Ai(k(u+\tau))$ (\ref{gt:3.1}).
+The twist turns each translate into the plane wave $e^{i\xi\tau}$;
+the one-sided support of the distribution is the Airy analogue of
+the Paley--Wiener condition. At imaginary arguments $\zeta=iy$,
+$y>0$, the twisted transform is $k\,\mathscr L_y(F)$, where
+$\mathscr L_y$ is the normalized Laplace transform of
+Section~\ref{sec:ce-shells}.
+
+\paragraph{Qualitative mass transfer.}
+For unit total variation and nonpositive signed mass, at least
+half the mass is negative. Tightness of the negative parts keeps
+that mass in the limit. If the limit has zero integral, it must
+also retain all the positive mass. This is the compactness step
+used in \ref{ft:L2}, \ref{thm:ce-physical-profile} and
+\ref{prop:ce-one-profile}.
+
+\begin{result}[Qualitative mass transfer under local convergence]{Lemma}\label{lem:qual-compact}
+Let $F_j$ be real integrable functions on a locally compact,
+$\sigma$-compact metric space $X$ with a locally finite positive
+measure $\mu$. Assume $\|F_j\|_1=1$, $\limsup_j\int F_j\le0$ and
+$F_j\to F$ in $L^1$ on compact subsets. If the negative parts $(F_j)_-$ are tight, in the sense that for
+every $\eta>0$ there is a compact $K$ with
+$\limsup_j\int_{K^c}(F_j)_-\,d\mu<\eta$, then $F\in L^1(\mu)$ and
+\begin{equation}
+ \|F\|_1\le1,\qquad \int F\le0,\qquad \int F_-\ge\tfrac12.
+\end{equation}
+If $\int F=0$, then $\|F\|_1=1$ and $F_j\to F$ in $L^1$.
+In particular, on $\mathbb R$ with Lebesgue measure the tightness
+hypothesis follows from $F_j\ge0$ a.e.\ on $(-\infty,v_j]$,
+$v_j\to v\in\mathbb R$, and
+\begin{equation}\label{eq:qual-compact-tight}
+ \lim_{R\to\infty}\limsup_{j\to\infty}\int_R^\infty |F_j(u)|\,du=0.
+\end{equation}
+If $F$ is continuous, the ray sign passes to $F$ and
+$\int_v^\infty F_-\ge\tfrac12$.
+\end{result}
+\begin{proof}
+On compact sets the positive and negative parts converge in $L^1$,
+since taking either part is $1$-Lipschitz. Exhaustion by compact sets
+and negative-part tightness give
+$\int(F_j)_-\to\int F_-\ge1/2$, since
+$\int(F_j)_-=(1-\int F_j)/2$.
+Exhaustion likewise gives
+$\int F_+\le\liminf_j\int(F_j)_+=1-\int F_-\le\int F_-$.
+Thus $\|F\|_1\le1$ and $\int F\le0$.
+If $\int F=0$, both limiting masses equal $1/2$, so the integrals
+of both parts converge and local $L^1$ convergence upgrades to global
+$L^1$ convergence by exhaustion. In the ray setting the negative parts
+vanish to the left of the bounded cutoffs, so the displayed tail bound
+gives their tightness. The limiting ray sign follows by local $L^1$
+convergence and continuity, hence $\int_v^\infty F_-=\int F_-$.
+\end{proof}

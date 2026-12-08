@@ -1,0 +1,50 @@
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\theoremstyle{plain}
+\newtheorem*{namedthm*}{\cftthmname}
+\newcommand{\cftthmname}{}
+\makeatletter
+\def\cft@short#1 =#2\@nil{#1}
+\newcommand{\cft@setlabel}[1]{\phantomsection\protected@edef\@currentlabel{\expandafter\cft@short#1 =\@nil}}
+\newenvironment{result}[2][]{\renewcommand{\cftthmname}{#2}\cft@setlabel{#2}\begin{namedthm*}[#1]}{\end{namedthm*}}
+\theoremstyle{definition}
+\newtheorem*{namedrem*}{\cftremname}
+\newcommand{\cftremname}{}
+\newenvironment{remarkx}[2][]{\renewcommand{\cftremname}{#2}\cft@setlabel{#2}\begin{namedrem*}[#1]}{\end{namedrem*}}
+\makeatother
+\makeatletter
+\newcommand{\partref}[2]{\@ifundefined{r@#1}{#2}{\ref{#1}}}
+\newcommand{\plainpartref}[2]{\@ifundefined{r@#1}{#2}{\ref*{#1}}}
+\makeatother
+\makeatletter
+\newcommand{\cftExternalLabels}[2][]{%
+  \begingroup
+  \let\bibcite\@gobbletwo
+  \let\cft@localnewlabel\newlabel
+  \def\newlabel##1##2{%
+    \global\@namedef{cft@external@##1}{}%
+    \cft@localnewlabel{##1}{##2}}%
+  \externaldocument[#1]{#2}%
+  \endgroup
+}
+\makeatother
+\makeatletter
+\newcommand{\textlabel}[2]{\phantomsection\protected@edef\@currentlabel{#2}\label{#1}}
+\makeatother
+\newcommand{\tagitem}[2]{\item[\textlabel{#1}{#2}\textup{#2}]}
+\newcommand{\noteref}[2]{#2}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Aopt}{A_{\mathrm{opt}}}
+\newcommand{\Asign}{\mathbf{A}}
+\newcommand{\Wwin}{\mathfrak{W}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Bi}{\operatorname{Bi}}
+\providecommand{\PhiMel}{\Phi_{\mathrm{Mel}}}
+\providecommand{\PhiPh}{\Phi}
+
+\newcommand{\cftAirySubheading}[2][]{%
+  \ifdefined\cftPaperLayout\subsubsection{#2}\if\relax\detokenize{#1}\relax\else\label{#1}\fi\else\subsection*{#2}\fi}
+\newcommand{\cfttag}[1]{\tag{#1}}

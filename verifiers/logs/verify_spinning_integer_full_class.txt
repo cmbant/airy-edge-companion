@@ -1,0 +1,4 @@
+CHECK 1 PASS (Theorem L.0a exact symbolic & rational identities; 4.91s)
+CHECK 2 PASS (Lemma L.0b exact symbolic & rational identities; 1.27s)
+CHECK 3 PASS [DIAGNOSTIC ONLY] (Mehler weak convergence on [0,24]^2, N=1900, r=(0.9, 0.98, 0.995, 0.999): disc(exact=1.105e+21, errs=[0.95761, 0.46822, 0.14495, 0.03074]); axis_strip(exact=1.105e+21, errs=[0.95761, 0.46822, 0.14495, 0.03074]); sign_cos_3xy(exact=4.967e+17, errs=[1.10543, 1.0105, 0.38931, 0.08814]); 1.67s)
+ALL CHECKS PASSED

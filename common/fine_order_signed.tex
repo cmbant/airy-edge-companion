@@ -1,0 +1,62 @@
+\begin{result}[Signed half-cubic reduction and Airy pairing]{Lemma}\label{fs:half-cubic}
+Let $n$ be sufficiently large, and let $\widehat a=a+n^{-1}\psi_n(a)$, with $\psi_n$ real-symmetric, holomorphic and uniformly bounded on a fixed complex disc. Set $u=2^{-2/3}n^{2/3}\widehat a$ and $J=\operatorname{Ai}\operatorname{Bi}$, $K=-\pi J'$. On fixed polydiscs in $(q,a)$, $q=s^2$, let
+\[
+ B_n(s,a)=E_n(s^2,a)+isO_n(s^2,a)
+\]
+with $E_n,O_n$ real-symmetric, holomorphic and uniformly bounded. Fix a small radius $s_1>0$ with $s_1^2$ strictly inside the $q$-disc and then shrink the parameter disc so that $|\widehat a|\le s_1^2/16$. Use the positive half-cubic steepest-descent contour $\Gamma$ for $\widehat a s+s^3/3$ specified in the proof, starting at zero and ending on $|s|=s_1$ at angle in $[\pi/6,\pi/4]$, and define
+\[
+ \mathcal L_u[B]=-\sqrt{n/\pi}\,\operatorname{Re}\left(e^{i\pi/4}\int_\Gamma s^{1/2}B(s,a)e^{in(\widehat a s+s^3/3)}\,ds\right).
+\]
+For real $a$ sufficiently small, uniformly on $|u|\le c_0 n^{2/3}$, the following assertions hold (any external connecting arc and tail of size $O(n^{-3/2})$ may be appended).
+\begin{enumerate}
+\item If $E_n(-a,a)=1+O(n^{-1})$, $O_n(-a,a)=O(n^{-1})$ as holomorphic bounds on the parameter disc (the proof divides at the shifted parameter $-\hat a$; since $\hat a-a=O(n^{-1})$ this changes these bounds only by $O(n^{-1})$), then there are uniformly bounded real-symmetric holomorphic coefficient functions $C_n,Q_n,T_n$ such that
+\begin{equation}\label{fs:principal}
+ \begin{aligned}\mathcal L_u[B_n]={}&K(u)+n^{-1}C_n(a)K(u)+n^{-2/3}Q_n(a)J(u)\\&+n^{-4/3}T_n(a)K'(u)+O(n^{-5/3}).\end{aligned}
+\end{equation}
+\item Without the saddle normalization, there are bounded analytic real-symmetric $C_n^*,T_n^*$ such that
+\begin{equation}\label{fs:aux}
+ \mathcal L_u[B_n]=C_n^*(a)K(u)+n^{-1/3}T_n^*(a)K'(u)+O(n^{-2/3}).
+\end{equation}
+\item Suppose $F$ is real-symmetric and holomorphic on a neighbourhood of $|u|\le R$, $R\asymp n^{2/3}$, $\int_{-R}^{R}|F|\le M$, and $a=a(u)$ is the inverse shifted parameter, holomorphic on that disc with image inside the parameter domain; assume $R\le c_0n^{2/3}$ so that the expansions in (1)--(2) cover the diameter. Put $e(u)=|\exp(-4u^{3/2}/3)|$ (principal branch) and $\eta_F=\oint_{|u|=R}|F(u)|/e(u)\,|du|$. For every bounded real-symmetric holomorphic weight $b$ on the disc, the pairing of \eqref{fs:principal} minus $K$ with $Fb$ is $O(\|b\|_\infty(n^{-1}\eta_F+n^{-5/3}M))$, or $O(\|b\|_\infty(n^{-1}\eta_F+n^{-3/2}M))$ with the external tail. The pairing of $n^{-1}$ times \eqref{fs:aux} is $O(\|b\|_\infty(n^{-1}\eta_F+n^{-5/3}M))$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+All divided differences below are holomorphic with bounded derivatives on fixed smaller discs, by their Cauchy integral formula. The scalar half-cubic identities (with the contour extended to the full ray $e^{i\pi/6}\mathbb R_+$ after scaling) are
+\begin{equation}\label{fs:scalar}
+ \mathcal L_u[1]=K(u),\quad \mathcal L_u[is]=2^{-2/3}n^{-1/3}K'(u),\quad
+ \mathcal L_u[i/s]=2^{2/3}\pi n^{1/3}J(u),
+\end{equation}
+with exponentially small endpoint errors for the truncated contour, as verified below. For the full ray put $w=n^{1/3}s=e^{i\pi/6}t$, $\alpha=2^{2/3}e^{2\pi i/3}$, and
+\[
+ \mathsf G(u)=\frac{1}{\alpha\sqrt\pi}\int_0^\infty t^{-1/2}e^{\alpha ut-t^3/3}\,dt .
+\]
+Using $\alpha^3=4$ and integrating the derivative of $t^{1/2}e^{\alpha ut-t^3/3}$ gives $\mathsf G'''-4u\mathsf G'-2\mathsf G=0$. The three products $\operatorname{Ai}^2,J,\operatorname{Bi}^2$ solve this equation and are independent by their asymptotics on the positive ray. As $u\to+\infty$, expanding $e^{-t^3/3}$ at zero in the Laplace integral gives $\mathsf G(u)=-i/(2\sqrt u)+O(u^{-7/2})$, since $\alpha(-\alpha)^{1/2}=2i$. Thus $\mathsf G=-i\pi J+b\operatorname{Ai}^2$. At zero,
+$\mathsf G(0)=3^{-5/6}\Gamma(1/6)/(\alpha\sqrt\pi)$, and gamma duplication and reflection, together with $\operatorname{Bi}(0)=\sqrt3\operatorname{Ai}(0)$ and $\operatorname{Ai}(0)=1/(3^{2/3}\Gamma(2/3))$, give $b=-\pi$. The factor $e^{i\pi/4}w^{1/2}dw=i t^{1/2}dt$ yields $\mathcal L_u[1]=-\operatorname{Re}(i\mathsf G')=K$. Differentiating in $u$ gives the $is$ identity. For $i/s$, the rotated factor is $n^{1/3}e^{5\pi i/6}t^{-1/2}dt$; since $e^{5\pi i/6}\alpha=-i2^{2/3}$, the result is $-2^{2/3}n^{1/3}\operatorname{Im}\mathsf G=2^{2/3}\pi n^{1/3}J$. Only polynomial or single-power amplitudes are extended to infinity, not the general holomorphic amplitudes.
+
+The uniform absolute contour estimate, for $j\ge-1$ fixed, is
+\begin{equation}\label{fs:moments}
+ \sqrt n\int_\Gamma |s|^{j+1/2}|e^{in(\widehat a s+s^3/3)}|\,|ds|
+ \le C_j n^{-j/3}(1+|u|)^{j/2}.
+\end{equation}
+Indeed for $u\ge-1$ take the ray of angle $\pi/6$, giving cubic decay and additional linear decay for positive $u$. For $u<-1$ write $w=n^{1/3}s$, $w_*=2^{1/3}\sqrt{-u}$. In $w/w_*$ use the segment $t(1-i)$, $0\le t\le1/2$, followed by $1+t(1+i)$, $t\ge-1/2$. The imaginary part of $-z+z^3/3$ is respectively $t-2t^3/3$ and $2t^2+2t^3/3$. The origin piece is $O(|u|^{-j-3/2})$, the saddle width is $O(|u|^{-1/4})$ in $w$ and its weight is $O(|u|^{j/2+1/4})$; the outer pieces have cubic decay. Truncate at $|s|=s_1$, choosing the parameter disc small enough that the exit of the second line has angle between $\pi/6$ and $\pi/4$ (use $w_*\le n^{1/3}s_1/4$). On $|s|\ge s_1$ in this sector the imaginary part of the cubic is at least a fixed positive multiple of $|s|^3$, so the outer arc and full-ray extension for the scalar identities have exponentially small integrals. This proves \eqref{fs:moments} and the claimed scalar endpoint errors.  All bounded analytic amplitudes may be multiplied into this estimate.
+
+Write $q=s^2$ and divide at $q=-\widehat a$:
+\[
+ B=A_0+is A_1+(q+\widehat a)(Q_e(q,a)+isQ_o(q,a)).
+\]
+In (1), $A_0-1,A_1=O(n^{-1})$. One phase integration by parts on the last term gives, with an exponentially small endpoint error,
+\[
+ n^{-1}\mathcal L_u\left[\frac{iQ_e(0,a)}{2s}+D_e(q,a)+isD_o(q,a)\right],
+\]
+where $D_e=-3Q_o/2-2q\partial_qQ_o$ and $D_o=(Q_e(q,a)-Q_e(0,a))/(2q)+2\partial_qQ_e$. Here and below the integration by parts uses $\partial_s e^{in(\widehat as+s^3/3)}=in(q+\widehat a)e^{in(\widehat as+s^3/3)}$ and differentiates $s^{1/2}$ as well as the analytic amplitude. Evaluate the singular term by \eqref{fs:scalar}, and divide $D_e+isD_o$ again at $q=-\widehat a$ with values $D_0=D_e(-\widehat a,a)$ and $D_1=D_o(-\widehat a,a)$. Thus $D_e+isD_o=D_0+isD_1+(q+\widehat a)(E_e+isE_o)$ with $E_e=(D_e(q,a)-D_0)/(q+\widehat a)$ and $E_o=(D_o(q,a)-D_1)/(q+\widehat a)$ holomorphic and bounded. By \eqref{fs:scalar}, $n^{-1}\mathcal L_u[D_0+isD_1]=n^{-1}D_0K+2^{-2/3}n^{-4/3}D_1K'$. For the divided remainder, repeat the first step: one phase integration by parts gives $n^{-1}\mathcal L_u[iE_e(0,a)/(2s)+E_e^{\sharp}+isE_o^{\sharp}]$ with bounded holomorphic $E_e^\sharp,E_o^\sharp$ of the same form as $D_e,D_o$. The singular term has $\mathcal L_u=O(n^{1/3})$ by \eqref{fs:scalar} (it is not integrated by parts), and the regular terms have $\mathcal L_u=O(1)$ by \eqref{fs:moments} for $j=0,1,2$, since $n^{-j/3}(1+|u|)^{j/2}\le C$ for $|u|\le c_0n^{2/3}$. Hence the divided remainder has $\mathcal L_u=O(n^{-2/3})$, which after the prefactor $n^{-1}$ of the first step is the error $O(n^{-5/3})$ of \eqref{fs:principal}. Boundary terms at zero vanish because the amplitude before integration by parts has a factor $s^{1/2}$; the singular term is never integrated by parts. Hence \eqref{fs:principal} holds with
+\[
+ C_n=n(A_0-1)+D_0,\qquad Q_n=2^{-1/3}\pi Q_e(0,a),\qquad T_n=2^{-2/3}(n A_1+D_1).
+\]
+For (2) the first division and one integration by parts suffice: the $i/s$ term costs $O(n^{-2/3})$ by the $j=-1$ moment, and the regular terms cost $O(n^{-1})$ uniformly by the $j=0,1$ moments and $|u|=O(n^{2/3})$. Thus $C_n^*=A_0$, $T_n^*=2^{-2/3}A_1$.
+
+Finally put $H_+=\operatorname{Ai}+i\operatorname{Bi}=2e^{i\pi/3}\operatorname{Ai}(e^{-2\pi i/3}u)$. On the upper semicircle the rotated argument has angle in $[-2\pi/3,\pi/3]$ and its principal $3/2$ power equals $-u^{3/2}$ (using the upper determination at the negative axis). DLMF~9.7.5--9.7.6~\cite{DLMF} and the Airy equation then give $|(H_+^2)^{(j)}|\le C_j R^{(j-1)/2}/e(u)$ for $j=0,1,2$. On the real diameter its imaginary part is $2J^{(j)}$. Cauchy's theorem, with any real-symmetric bounded analytic coefficient $d$ (including a composed coefficient in \eqref{fs:principal} or \eqref{fs:aux}), thus gives
+\begin{equation}\label{fs:pairing}
+ \left|\int_{-R}^R F(u)d(u)J^{(j)}(u)\,du\right|\le C_j\|d\|_\infty R^{(j-1)/2}\eta_F.
+\end{equation}
+The factors $n^{-1}$, $n^{-2/3}R^{-1/2}$, and $n^{-4/3}R^{1/2}$ all have order $n^{-1}$. This proves the signed pairing assertions. In particular the coefficient functions are not frozen at the tip and no absolute half-moment is needed.
+\end{proof}

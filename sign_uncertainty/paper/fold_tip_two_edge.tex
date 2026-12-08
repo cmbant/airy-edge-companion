@@ -1,0 +1,53 @@
+\subsection{A bounded remainder from both edges}
+\label{sec:ft-twoedge}
+The preceding local argument gives a logarithmic lower remainder
+but not a bounded one: even a translated Airy extremal can satisfy
+the local envelope with a displacement of this order
+(\ref{u1cl:rem}). To improve it we need information beyond the
+Airy disc, in particular near the intersection of its contour with
+the oscillatory band. The estimates of Appendix~\ref{teb:sec}
+use a shifted and tapered quadrature to bound the physical
+threshold displacement by $C(1+\log L)$, where $L$ is the
+contour-envelope constant. Feedback through the physical band
+then gives $L\le C'(1+\log L)$ and hence a uniform bound on $L$
+and the displacement. The required feedback is an additional
+hypothesis, not a consequence of the local fold alone.
+
+\input{fold_tip_two_edge_hb}
+
+\paragraph{Verification in Mellin-strip families.}
+A practically checkable sufficient condition for \ref{teb:B3}
+is \ref{teb:mellin}, encapsulated in \ref{fto1:mellin}(b) above:
+\ref{teb:MS1}--\ref{teb:MS3} and the two stationary-point bounds of \ref{teb:mellin}(1) imply the feedback estimate once
+\ref{teb:B1} and \ref{teb:B2HB} (or \ref{teb:B2}) are established.
+Thus \ref{teb:mellin_o1} is the one- and two-level Mellin-strip
+specialisation of \ref{ft:FT} and \ref{fto1:thm}.  For fixed-weight crossing problems the companion paper~\cite{ModularCompanion} uses the strip band reduction \ref{teb:mellin}(1) with its own contour window, not the vertical-contour specialization (2). The Hankel sign-uncertainty problems
+verify them for all fixed Hermite--Biehler configurations in
+\ref{u1cl:multilevel}; Cohn--Elkies uses the negative-eigenvalue
+relaxation for the lower bound and requires a separate
+positive-Fourier-transform construction for the upper bound.
+
+\begin{result}[Graded lower remainder]{Proposition}\label{fto1:sub}
+Use the fold hypotheses and chart of \ref{fto1:thm}, with the terminal
+node $u_*$ of a fixed Airy, Clark or Hermite--Biehler rule.
+Suppose \ref{teb:B1} of \ref{teb:bootstrap}, with the vacuum error
+allowed in \ref{teb:bootstrap}(5), and \ref{teb:B2}, or
+\ref{teb:B2HB} at one $\theta$ as in
+\ref{teb:bootstrap}(5), hold uniformly for every violator in the chart.
+For each such violator let $L\ge1$ be the least envelope constant in
+\eqref{teb:env}. Its displacement obeys
+\[
+ K=\tilde c^{1/3}(u_c(T/\tilde c)-u_*)\le C_1'(1+\log L).
+\]
+If every violator also satisfies the weak feedback in
+\ref{teb:bootstrap}(5) with $\Upsilon_c\ge1$, then
+$L\le C_{\mathrm{fb}}'\Upsilon_c$ and every feasible threshold satisfies
+\begin{equation}\label{fto1:sub2}
+ T\ge\xi_*\tilde c+\frac{|u_*|}{\beta}\tilde c^{1/3}
+                  -C_-(1+\log\Upsilon_c).
+\end{equation}
+\end{result}
+\begin{proof}
+Both bounds for the displacement are \ref{teb:bootstrap}(5).
+Inverting the chart as in \ref{fto1:thm} gives \eqref{fto1:sub2}.
+\end{proof}

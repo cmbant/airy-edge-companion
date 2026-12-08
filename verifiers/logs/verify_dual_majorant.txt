@@ -1,0 +1,32 @@
+PASS (1) c'=39 beta=0.4: Laplace of V at beta: 5.90032262736e+21 vs closed form 5.90032262736e+21 
+PASS (1) c'=39 beta=0.4: g_vac(Xi_beta) = -3.70728204399e+22, -2 pi int Xi V = -3.70728204399e+22 
+PASS (1) c'=39: sign g_vac(Xi_0.4) < 0 
+PASS (1) c'=39 beta=0.7: Laplace of V at beta: 1.06125875542e+12 vs closed form 1.06125875542e+12 
+PASS (1) c'=39 beta=0.7: g_vac(Xi_beta) = -6.66808384461e+12, -2 pi int Xi V = -6.66808384461e+12 
+PASS (1) c'=39: sign g_vac(Xi_0.7) < 0 
+PASS (1) c'=127 beta=0.4: Laplace of V at beta: 6.28070989027e+71 vs closed form 6.28070989027e+71 
+PASS (1) c'=127 beta=0.4: g_vac(Xi_beta) = -3.94628641012e+72, -2 pi int Xi V = -3.94628641012e+72 
+PASS (1) c'=127: sign g_vac(Xi_0.4) < 0 
+PASS (1) c'=127 beta=0.7: Laplace of V at beta: 4.09972205559e+40 vs closed form 4.09972205559e+40 
+PASS (1) c'=127 beta=0.7: g_vac(Xi_beta) = -2.57593133832e+41, -2 pi int Xi V = -2.57593133832e+41 
+PASS (1) c'=127: sign g_vac(Xi_0.7) < 0 
+PASS (2) t_0(beta) increasing on (0,1/2]: 0.0012097, 0.0084334, 0.029429, 0.04816, 0.076347, 0.099539, 0.12198, 0.14709 
+PASS (2) t_0(1/2) = 0.1470904 < 0.15 
+PASS (2) 2 Xi_beta(t) >= exp(-2 pi beta t) on the grid beta in (0,1/2], t >= 0.15 (min of the relative slack 0.0270498) 
+PASS (2) negative regression: beta = 1/2, t = 0.05 < t_0 violates the majorant (slack -1.2793) 
+PASS (3) c'=39: C_0 = -h_vac = 2.6095077e+16 > 0 finite; M[h] <= 4.1531827e+15 finite 
+PASS (4) c'=39: h >= w_* on [0.15,inf) (grid; min of h/w_* - 1 = 0.0426665) 
+PASS (4) c'=39: w_*(t) >= beta_1 exp(-4 pi beta_1 t - 4 pi a (1/beta_1 - 2)), beta_1 = 0.1 (min ratio 2.42271e+117 >= 1) 
+PASS (4) c'=39: sup_{t>=0.15} e^{-2 pi t}/w_*(t) = 103.869 at t = 0.15 (finite; tends to 0 as t grows: last/first = 4.446e-58) 
+PASS (4) c'=39: |psi_5|/w_* at t = 5, 20, 40: 109.4, 1.938e-16, 8.078e-45 (decreasing, -> 0) 
+PASS (3) c'=127: C_0 = -h_vac = 8.5617867e+55 > 0 finite; M[h] <= 1.3626594e+55 finite 
+PASS (4) c'=127: h >= w_* on [0.15,inf) (grid; min of h/w_* - 1 = 0.0319583) 
+PASS (4) c'=127: w_*(t) >= beta_1 exp(-4 pi beta_1 t - 4 pi a (1/beta_1 - 2)), beta_1 = 0.1 (min ratio 9.24114e+435 >= 1) 
+PASS (4) c'=127: sup_{t>=0.15} e^{-2 pi t}/w_*(t) = 333.978 at t = 0.15 (finite; tends to 0 as t grows: last/first = 3.148e-55) 
+PASS (4) c'=127: |psi_5|/w_* at t = 5, 20, 40: 403.8, 1.603e-15, 1.949e-41 (decreasing, -> 0) 
+PASS (3) c'=1023: C_0 = -h_vac = 3.3346832e+462 > 0 finite; M[h] <= 5.3073497e+461 finite 
+PASS (4) c'=1023: h >= w_* on [0.15,inf) (grid; min of h/w_* - 1 = 0.0276648) 
+PASS (4) c'=1023: w_*(t) >= beta_1 exp(-4 pi beta_1 t - 4 pi a (1/beta_1 - 2)), beta_1 = 0.1 (min ratio 7.17223e+3694 >= 1) 
+PASS (4) c'=1023: sup_{t>=0.15} e^{-2 pi t}/w_*(t) = 2676.81 at t = 0.15 (finite; tends to 0 as t grows: last/first = 5.382e-55) 
+PASS (4) c'=1023: |psi_5|/w_* at t = 5, 20, 40: 3406.0, 1.592e-14, 2.676e-40 (decreasing, -> 0) 
+ALL CHECKS PASS

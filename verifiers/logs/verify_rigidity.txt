@@ -1,0 +1,21 @@
+PASS (1) K = 2.649689, beta = 1.5806563, xi_* = 0.2805499, (4/3)beta^{3/2} = K 
+PASS (1) A_opt = (2/3)xi_*|a_1|/beta = 0.2766597045 = |a_1| arcsinh1/(3 sqrt2 pi^4)^{1/3} 
+PASS (2) I = int_{a_1}^inf Ai^2/(u-a_1) du = 0.4105012779, 1/(2 L_*) = 1/(2I) = 1.2180230048 (the external claim 1.21802298 is off by 2e-8; I = 0.41050127792584) 
+PASS (2) int_{-inf}^{a_1} Ai^2/(a_1-u) du = 0.4105013 vs I = 0.4105013: int Phi_* = 0 (tail 1/(pi sqrt V) added, V = 3600) 
+PASS (2) int |Phi_*| = 2 I/(2 L_*) = 1 and int Phi_*^- = 1/2 
+     s_n = |a_n|/beta: 1.47920, 2.58624, 3.49257, 4.29360, 5.02584, 5.70817
+PASS (3) (|a_2|/|a_1| - 1) A_opt = 0.2070524 (claimed 0.2070524; Conjecture 1(a): 0.20705) 
+     (|a_n|/|a_1| - 1) A_opt, n = 2..6: 0.207052, 0.376568, 0.526387, 0.663341, 0.790958
+     NOTE: (|a_3|/|a_1| - 1) A_opt = 0.376568 is NOT the quantity in Conjecture 1(a)
+     c'=1e+06: (t(s_2) - t(s_1))/c'^{1/3} = 0.2072024
+     c'=1e+09: (t(s_2) - t(s_1))/c'^{1/3} = 0.2070539
+     c'=1e+12: (t(s_2) - t(s_1))/c'^{1/3} = 0.2070524
+PASS (3) (t(s_2)-t(s_1))/c'^{1/3} -> (|a_2|/|a_1|-1)A_opt as c' -> infinity (c'=1e12: 0.207052) 
+PASS (3) Phi_* >= 0 on [s_1, s_1+40]; Phi_*(s) < 0 on [-5, s_1) 
+PASS (4) n=2 eps=1e-08: zero at s_n + (1.499e-11)(+ i 2.650e-06), predicted +- i 2.650e-06 
+PASS (4) n=2 eps=1e-10: zero at s_n + (1.499e-13)(+ i 2.650e-07), predicted +- i 2.650e-07 
+PASS (4) n=3 eps=1e-08: zero at s_n + (1.446e-13)(+ i 2.111e-07), predicted +- i 2.111e-07 
+PASS (4) n=3 eps=1e-10: zero at s_n + (1.526e-15)(+ i 2.111e-08), predicted +- i 2.111e-08 
+PASS (4) n=4 eps=1e-08: zero at s_n + (4.864e-16)(+ i 1.048e-08), predicted +- i 1.048e-08 
+PASS (4) n=4 eps=1e-10: zero at s_n + (3.862e-17)(+ i 1.048e-09), predicted +- i 1.048e-09 
+ALL CHECKS PASS

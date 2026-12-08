@@ -1,0 +1,107 @@
+== [1] Exact SymPy Langer, CFU, Q_0, and residue algebra
+PASS exact: c3 = 7*pi^2/240
+PASS exact: linear Langer slope = 1/beta_1
+PASS exact: c1^Langer / A^2 = 9*pi^2/25
+PASS exact: constant term 2^(-2/3)*psi0/beta_1 = theta_1/pi^2
+PASS exact: gamma_0 = -(7/25)*theta_1 - (12/pi^2)*theta_3
+PASS exact: Q_0 = -(7/200)*(18*pi^2)^(1/3)
+PASS exact: residue integral int_0^infty t^2(6-2t^2)/((1+t^2)^3(t^2+n^2)) dt = pi/(n+1)^3
+
+== [2] Elementary integral identities (50 dps)
+PASS J_1 = -log 2 err=1.227e-28
+PASS a_{1t2} = 1 - 2 log 2 err=3.424e-26
+PASS c_{3,1t2} = zeta(3)/2 - 1/3 err=3.424e-26
+
+== [3] Five-term constants (45 dps), sign split, and large-tau phase limits
+PASS h'(0) = 1 - 3 log 2 + I_0 err=7.673e-29
+PASS sign split kappa_+ - kappa_- = -1/pi < -2/pi^2 diff=-0.318309886184
+PASS simplified d_2^{*,eps} = A*(pi^2*kappa_eps + 12*theta_3^eps/pi^2) (both signs) diff=(-6.68e-52, 0.0)
+PASS d_2^{*,+} - d_2^{*,-} = pi*A diff=2.67e-51
+PASS exp(pi^2*kappa_-) = exp(I_0)/8
+PASS log vol B_(r/2) = log[e^I0/(8 sqrt(2 pi c)) (e/2pi)^c exp(pi^2 A c^(1/3))] + O(c^(-1/3)) at c=1.0e+12 diff=-0.000604559 pred=-0.000604623
+PASS log vol B_(r/2) = log[e^I0/(8 sqrt(2 pi c)) (e/2pi)^c exp(pi^2 A c^(1/3))] + O(c^(-1/3)) at c=1.0e+18 diff=-6.04622e-6 pred=-6.04623e-6
+PASS pi^2*c1^Langer - pi^4*A^2/2 = -7*pi^4*A^2/50
+PASS pi^2*d2^(*,-) - pi^4*A*kappa_- = 12*A*theta_3^-
+PASS c*log(1+x) five-term expansion, sign -, c=1.0e+12: error*c bounded error*c=-2.80806
+PASS c*log(1+x) five-term expansion, sign -, c=1.0e+18: error*c bounded error*c=-2.80755
+PASS pi^2*d2^(*,+) - pi^4*A*kappa_+ = 12*A*theta_3^+
+PASS c*log(1+x) five-term expansion, sign +, c=1.0e+12: error*c bounded error*c=-13.5183
+PASS c*log(1+x) five-term expansion, sign +, c=1.0e+18: error*c bounded error*c=-13.5117
+PASS c*[log(1+x_+)-log(1+x_-)] = -pi + 2 pi^3 A c^(-2/3) + O(1/c), c=1.0e+12: error*c bounded error*c=-10.7103
+PASS (r_+-r_-)*sqrt(d) = -1 + (3/2) pi^2 A c^(-2/3) + O(1/c), d=2c, c=1.0e+12: error*c bounded error*c=-1.70444
+PASS c*[log(1+x_+)-log(1+x_-)] = -pi + 2 pi^3 A c^(-2/3) + O(1/c), c=1.0e+18: error*c bounded error*c=-10.7041
+PASS (r_+-r_-)*sqrt(d) = -1 + (3/2) pi^2 A c^(-2/3) + O(1/c), d=2c, c=1.0e+18: error*c bounded error*c=-1.70361
+  I_0         = 0.24303392521569018973
+  theta_1^-   = -1.8364076164641457385
+  theta_1^+   = -4.978000270053938977
+  theta_3^-   = 0.89437982155802946412
+  theta_3^+   = 6.0620926016079994934
+  kappa_-     = -0.18606699334995149913
+  kappa_+     = -0.50437687953374217067
+  c1^Langer   = 0.44107996613134230157
+  d2^*,-      = -0.26389016986414578273
+  d2^*,+      = 0.84300735391238589209
+PASS large-tau phase limit: theta_-(10) = -pi/2 + O((1+tau^2)*e^{-pi*tau}) rem=7.223e-12
+PASS large-tau phase limit: theta_+(10) = -pi + O((1+tau^2)*e^{-pi*tau}) rem=7.268e-12
+PASS phase alignment E_8 (d=8): residue mod 1 == 0 res=0.0
+PASS phase alignment CG (d=12): residue mod 1 == 0 res=0.0
+PASS phase alignment Leech (d=24): residue mod 1 == 0 res=0.0
+
+== [4] Strip Cauchy duality & Weber--modular identity + wrong-parity regressions
+PASS duality identity k=1 (eps_f=-1, matching G) val=-1.301e-13
+PASS negative regression k=1 (wrong parity G_{-eps} != 0) val=3.2921e-02
+PASS duality identity k=3 (eps_f=-1, matching G) val=1.656e-13
+PASS negative regression k=3 (wrong parity G_{-eps} != 0) val=-2.9429e-02
+PASS duality identity k=2 (eps_f=+1, matching G) val=-1.115e-13
+PASS negative regression k=2 (wrong parity G_{-eps} != 0) val=-3.9396e-02
+PASS duality identity k=4 (eps_f=+1, matching G) val=6.017e-14
+PASS negative regression k=4 (wrong parity G_{-eps} != 0) val=3.2220e-02
+PASS modular identity c=4.5 k=1 (eps=-1) err=9.24e-33
+PASS modular negative regression c=4.5 k=1 wrong_diff=0.144
+PASS modular identity c=4.5 k=2 (eps=+1) err=1.23e-32
+PASS modular negative regression c=4.5 k=2 wrong_diff=0.395
+PASS modular identity c=12.0 k=1 (eps=-1) err=1.2e-35
+PASS modular negative regression c=12.0 k=1 wrong_diff=0.000388
+PASS modular identity c=12.0 k=2 (eps=+1) err=2.15e-34
+PASS modular negative regression c=12.0 k=2 wrong_diff=0.00252
+
+== [5] Airy identities, outer-band -sin phase, Boas strip inequality, single-seed ratio
+PASS Airy id (ct:airy-id1) u=-3 err=0.0
+PASS Airy id (ct:airy-id2) u=-3 err=0.0
+PASS Airy id (ct:airy-id1) u=-1 err=1.29e-26
+PASS Airy id (ct:airy-id2) u=-1 err=0.0
+PASS Airy id (ct:airy-id1) u=0 err=2.11e-34
+PASS Airy id (ct:airy-id2) u=0 err=0.0
+PASS Airy id (ct:airy-id1) u=1 err=0.0
+PASS Airy id (ct:airy-id2) u=1 err=1.29e-26
+PASS outer-band -sin phase eps=-1 (c=40, L=1.0) K=-0.9820, -sin=-0.9873, -cos=+0.1588
+PASS outer-band -sin phase eps=+1 (c=40, L=1.0) K=+0.1509, -sin=+0.1497, -cos=+0.9887
+PASS strengthened Boas strip ratio >= 4/5 across tau >= 3*tau0/2 min_ratio=0.98333373
+PASS single-seed ratio peak & damping cost tau1=1.02593304, tau_pk=0.5942954793, r_pk=1.258687691, dk=0.06574143185
+
+== [6] [numerical evidence only] LP comparison at c = 12, 24, 48
+  c   eps  gf   T_LP         Delta_5      T_LP - D5    c*(T_LP - D5)
+  12  -1   4     1.999985     1.978749    +0.021236     +0.255
+  12  -1   8     1.999997     1.978749    +0.021248     +0.255
+  12  +1   4     1.734282     1.871620    -0.137337     -1.648
+  12  +1   8     1.734294     1.871620    -0.137325     -1.648
+  24  -1   4     3.395508     3.383153    +0.012355     +0.297
+  24  -1   8     3.395542     3.383153    +0.012389     +0.297
+  24  +1   4     3.122567     3.197878    -0.075311     -1.807
+  24  +1   8     3.122589     3.197878    -0.075289     -1.807
+  48  -1   4     6.066206     6.059213    +0.006992     +0.336
+  48  -1   8     6.066298     6.059213    +0.007085     +0.340
+  48  +1   4     5.784879     5.824710    -0.039832     -1.912
+  48  +1   8     5.784949     5.824710    -0.039761     -1.909
+PASS LP grid refinement gf 4 -> 8, c=12 eps=-1: monotone and small c*dT=+0.0001
+PASS LP grid refinement gf 4 -> 8, c=24 eps=-1: monotone and small c*dT=+0.0008
+PASS LP grid refinement gf 4 -> 8, c=48 eps=-1: monotone and small c*dT=+0.0044
+PASS LP grid refinement gf 4 -> 8, c=12 eps=+1: monotone and small c*dT=+0.0001
+PASS LP grid refinement gf 4 -> 8, c=24 eps=+1: monotone and small c*dT=+0.0005
+PASS LP grid refinement gf 4 -> 8, c=48 eps=+1: monotone and small c*dT=+0.0034
+PASS LP eps=-1 (gf=8): c*(T_LP - D5) positive and increasing with c seq=+0.255, +0.297, +0.340
+PASS LP eps=+1 (gf=8): T_LP below Delta_5 at every c tested seq=-1.648, -1.807, -1.909
+PASS high-c first-node c*(T* - Delta_5) at c=1e6 eps=-1 val=0.157395
+PASS high-c first-node c*(T* - Delta_5) at c=1e6 eps=+1 val=-2.08954
+
+ALL_CHECKS_PASSED

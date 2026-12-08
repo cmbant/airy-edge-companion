@@ -1,0 +1,9 @@
+[PASS] (1) e_beta = (1-phi)^w sum phi^k L_k^(p) e^{-u/2}: max err 2.3e-41
+[PASS] (1) Xi_beta = 2(2/(beta+1))^w sum_odd phi^k L_k^(p) e^{-u/2}: max err 2.76e-40
+[PASS] (2) orthonormality in L^2(u^p du), j, k < 4, w in {1, 3}: max err 8.14e-44
+[PASS] (3) Hille-Hardy kernel = Abel-summed Laguerre series (relative err 8.96e-41)
+[PASS] (3) mass m_r(u) = (2/(1+r))^w e^{-(1-r)u/(2(1+r))} (err 2.76e-40)
+[PASS] (4) Cartesian Mehler diagonal and completed-square identities
+[PASS] (5) Laplace identity 2 pi int K_alpha e^{-2 pi beta t} = beta^{-w} e^{2 pi alpha/beta} (rel err 1.26e-40)
+[PASS] (6) two-block thermal difference has the odd total-index expansion
+ALL PASS

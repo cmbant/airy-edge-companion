@@ -1,0 +1,235 @@
+\section{Soft-edge stability and quantitative two-level consequences}
+\label{se:two-level}
+\providecommand{\gG}{\mathcal{G}}
+\providecommand{\pa}{\psi_\alpha}
+\providecommand{\Aopt}{A_{\mathrm{opt}}}
+\providecommand{\oo}{\infty}
+
+This appendix quantifies the Hermite--Biehler boundary of Appendix~\ref{gt:sec}. The local variation of all prescribed nodes is given in \ref{se:terminal-stability}; \ref{se:3.1} specialises it to the local stability of the
+two-node Airy problem: if the second threshold is lowered by $\delta$ below the Clark value, the best attainable integral of a test with
+$f(u_1)\ge0$ is of order $\delta$ with an explicit slope $\kappa_2(u_1)$. \ref{se:3.2} transfers this to finite
+central charge, with an $O(1)$ loss $D_J$ when the first level is pinned and the additional loss $L_J(e_n)_-$ when it sits an offset $e_n$ below $\bar\xi n+A_1n^{1/3}$ (so $O(\log n)$ for offsets $O(\log n)$),
+and \ref{se:3.3} turns it into the existence of positive crossing measures with a prescribed first level.
+\ref{se:cdual} is the constrained strong duality behind the corollary, and the remarks record how several prescribed levels reduce to the highest one.
+
+\begin{result}[Local Hermite--Biehler boundary and stability]{Theorem}
+\label{se:terminal-stability}
+Use the fixed strict Hermite--Biehler data $P,Q_{\mathrm{HB}},N,D,G_N,t_1>\cdots>t_m$
+of \ref{lem:hb-uniqueness} (its polynomial $Q$ is written $Q_{\mathrm{HB}}$ here, to distinguish it from the vacuum product), and the quadrature weights
+$\omega_j=D(t_j)/N'(t_j)^2$ of \ref{gt:1.0pp}.
+For a real displacement vector $\mathbf h=(h_1,\ldots,h_m)$ let
+\begin{equation}
+ I(\mathbf h)=\inf_{\substack{0\ne f\in\mathcal G,\ f(t_j+h_j)\ge0\ (j<m)\\
+                  f\ge0\ {\rm on}\ (-\infty,t_m+h_m]}}
+       \frac{\int f}{\|f\|_1}.
+\end{equation}
+Then, with $L=\|G_N\|_1$,
+\begin{equation}\label{se:multilevel-slope}
+ I(\mathbf h)=\sum_{i=1}^m b_i h_i+o(|\mathbf h|),\qquad
+ b_i=-\frac{\omega_iG_N'(t_i)}{L}
+     =\frac{D(t_i)}{L\prod_{j\ne i}(t_j-t_i)}.
+\end{equation}
+In particular, $b_m>0$; the original terminal problem
+$I_N(\delta):=I(0,\ldots,0,\delta)$ is positive for all $\delta>0$, with
+\begin{equation}\label{se:terminal-slope}
+ \lim_{\delta\downarrow0}\frac{I_N(\delta)}{\delta}
+ =\frac{\omega_m|G_N'(t_m)|}{\|G_N\|_1}
+ =\frac{D(t_m)}{\|G_N\|_1\prod_{j<m}(t_j-t_m)}.
+\end{equation}
+Near the reference $(m-1)$-tuple, the first $m-1$ nodes
+$y_1,\ldots,y_{m-1}$ determine a unique strict Hermite--Biehler pair of
+intrinsic index $m$ up to common scaling, depending real-analytically on
+the sites in a fixed normalisation. Its $m$th node
+$Z_m(\boldsymbol y)$ is the local critical boundary: the infimum of the
+normalised integral for these prescribed sites is zero at terminal node
+$Z_m(\boldsymbol y)$, strictly positive above it and strictly negative
+below it. Its derivatives at the reference tuple are
+\begin{equation}\label{se:hb-boundary-diff}
+ \frac{\partial Z_m}{\partial y_i}=-\frac{b_i}{b_m}\qquad(i<m).
+\end{equation}
+\end{result}
+\begin{proof}
+For the upper bound in \eqref{se:multilevel-slope}, use the trial family
+\begin{equation}
+ G_{\mathbf h}(u)=G_N(u)\prod_{i=1}^m\frac{u-t_i-h_i}{u-t_i}.
+\end{equation}
+The apparent poles cancel at the simple zeros of $G_N$. Equivalently,
+$G_{\mathbf h}=N^2\prod_i(t_i+h_i-u)/\prod_i(t_i-u)^2$, so it is
+nonnegative up to the displaced terminal node for small displacements
+(the displaced nodes stay ordered), and vanishes at the earlier displaced
+sites. It lies in $\mathcal G$: the rational multiplier is bounded at
+infinity and every pole is removable in the product. Each term in the
+finite expansion of $G_{\mathbf h}-G_N$ is an integrable entire function
+times at least one $h_i$, so $\|G_{\mathbf h}\|_1=L+O(|\mathbf h|)$.
+All old quadrature samples vanish except possibly the first $m$, where
+$G_{\mathbf h}(t_i)=-h_iG_N'(t_i)+O(|\mathbf h|^2)$.
+Quadrature and normalisation give the upper bound with $O(|\mathbf h|^2)$
+error.
+
+For the lower bound take norm-one near-minimisers $f_j$ for
+$\mathbf h_j\to0$, within $o(|\mathbf h_j|)$ of the infimum.
+The Airy envelope of \ref{ap:thmQ}(2) gives a normal family,
+uniform bounds on the derivatives near the first $m$ nodes, and an
+integrable common bound on the positive real axis. All samples beyond
+the first $m$ are nonnegative for small displacements, and at the first
+$m$ nodes Taylor's formula gives
+\begin{equation}
+ f_j(t_i)\ge -h_{j,i} f_j'(t_i)-C|\mathbf h_j|^2 .
+\end{equation}
+Hence $\int f_j\ge-O(|\mathbf h_j|)$ by positive quadrature, while the trial
+bound gives $\int f_j\le O(|\mathbf h_j|)$. All negative mass is to the
+right of a fixed bound near $t_m$ and is tight by the positive-axis
+envelope. Pass to a locally uniform subsequence.
+The tight negative-mass \suppref{dsl:compact-mass}, with
+$d\lambda=du$, requires only locally uniform convergence, unit norm,
+$\limsup_j\int f_j\le0$ and tightness of the negative parts (not compact
+support), all of which hold here. Hence the limit is nonzero, integrable
+with norm at most one, and has nonpositive integral. The envelope and the limiting
+signs pass to the limit, so it belongs to $\mathcal G$ and quadrature
+gives zero integral. The equality clause of the mass lemma gives norm
+one and $L^1$ convergence, and \ref{lem:hb-uniqueness} identifies the limit
+as $G_N/L$. Cauchy's estimate gives convergence of derivatives locally.
+Inserting this into the displayed Taylor bound and summing the first
+$m$ quadrature samples proves the lower bound in
+\eqref{se:multilevel-slope}, along every subsequence realising a lower
+limit. The explicit coefficients follow by differentiating the simple
+zeros of $G_N$. The positive terminal slope and monotonicity in $h_m$
+give positivity for every $\delta>0$ in \eqref{se:terminal-slope}.
+
+For the local coordinates, when $m=2p+1$ the allowed coefficient space
+has $\deg P\le p$, $\deg Q_{\mathrm{HB}}\le p-1$; when $m=2p+2$ both degrees are at
+most $p$. Its real dimension is $m$ in either case (the $m=1$ case is
+constant $P$ and $Q_{\mathrm{HB}}=0$).
+At the reference sites the $m-1$ linear equations
+$P(t_i)\Ai(t_i)+Q_{\mathrm{HB}}(t_i)\Ai'(t_i)=0$ have a one-dimensional kernel:
+if $(\widetilde P,\widetilde Q_{\mathrm{HB}})$ is another solution, then
+$P\widetilde Q_{\mathrm{HB}}-Q_{\mathrm{HB}}\widetilde P$ vanishes at all those sites since
+$(\Ai,\Ai')$ never vanishes simultaneously. Its degree is at most $m-2$,
+so it is identically zero. Strict Hermite--Biehler implies that $P,Q_{\mathrm{HB}}$
+are coprime (a common root, or its conjugate, would give a root of
+$Q_{\mathrm{HB}}+iP$ in the closed upper half-plane). Thus the other solution is a
+polynomial multiple of the reference pair, and the saturated degree
+condition makes that multiple constant.
+
+Normalise one nonzero coefficient and impose the same equations at the
+nearby sites $y_i$. A nonsingular linear minor gives a unique analytic
+solution, with strict Hermite--Biehler and the intrinsic index preserved
+by openness. All nodes are simple by \ref{gt:1.0pp}; the implicit function
+theorem therefore follows the first $m$ nodes analytically.
+Their ordering is preserved: on a fixed compact interval this follows
+from simplicity and uniform convergence, and no extra zero can enter
+from $+\infty$, since $\Ai'/\Ai\sim-\sqrt u$ there and the dominant term
+in $P+Q_{\mathrm{HB}}\Ai'/\Ai$ is the saturated $P$ (odd $m$) or
+$Q_{\mathrm{HB}}\Ai'/\Ai$ (even $m$), uniformly in a small coefficient neighbourhood.
+At the resulting terminal node quadrature gives a nonnegative integral
+with equality attained by the new $G_N$. The terminal slope just proved,
+applied to that pair, gives the strict signs on both sides locally,
+and monotonicity extends them away from the boundary.
+Along the analytic boundary $I=0$, so \eqref{se:multilevel-slope}
+gives \eqref{se:hb-boundary-diff}.
+\end{proof}
+
+The coordinate description is local; it does not assert a strict
+Hermite--Biehler interpolant for an arbitrary tuple. The determinant
+argument gives uniqueness wherever a strict interpolant of the given
+intrinsic index exists. Since $D(t_i)>0$ and the $t_i$ are ordered,
+$\operatorname{sgn} b_i=(-1)^{m-i}$, so for $m\ge2$ the boundary derivatives
+alternate in sign with $\partial Z_m/\partial y_{m-1}>0$.
+There is also a strict common-shift inequality. Since
+$\deg D=m-1$ and $(-1)^{m-1}[u^{m-1}]D>0$ (from the leading
+term of $P^2$ for odd $m$ or $-uQ_{\mathrm{HB}}^2$ for even $m$), polynomial
+interpolation at the first $m$ nodes gives
+\begin{equation}\label{se:common-shift}
+ \sum_{i=1}^{m-1}\frac{\partial Z_m}{\partial y_i}
+ =1-\frac{\sum_{i=1}^m b_i}{b_m}<1,\qquad
+ \sum_{i=1}^m b_i=\frac{(-1)^{m-1}[u^{m-1}]D}{\|G_N\|_1}>0 .
+\end{equation}
+These derivatives are unchanged when all coordinates are converted to
+dimension coefficients by multiplication by $-c_*$. Raising the
+prescribed dimension coefficients by a common increment therefore
+locally decreases the spacing from the last prescribed level to the
+terminal boundary.
+In the two-level case
+\eqref{se:hb-boundary-diff} reduces to $D(t_1)/D(t_2)$, the Clark node-motion
+formula. At finite charge the boundary has the following locally uniform
+leading-order interpretation. With prescribed sites
+$s_{i,n}=\bar\xi n-c_*y_i n^{1/3}$ ($i<m$) and terminal optimum
+$B_n(\boldsymbol y)$, one has
+\begin{equation}
+ B_n(\boldsymbol y)=\bar\xi n-c_*Z_m(\boldsymbol y)n^{1/3}
+                         +o(n^{1/3})
+\end{equation}
+uniformly on compact subsets of the coordinate neighbourhood, for the
+fixed sources of \suppref{pmix:dominated} (and positive mixtures, using
+rebasing). Otherwise a violating sequence of tuples would have a
+convergent subsequence; relative to its limiting strict HB pair the
+sites have $o(n^{1/3})$ offsets, to which \suppref{pmix:rigidity}(c)
+applies. Continuity of $Z_m$ gives a contradiction. This does not give
+an $O(1)$ upper error or differentiability of the finite-charge optimum.
+
+Let $u_1>a_1$, let $\alpha=\alpha(u_1)\in(-\pi/2,\pi/2]\setminus\{0\}$ be the unique Clark angle with $z_1(\alpha)=u_1$, and set $z_2=z_2(\alpha)\in(a_2,a_1)$ and
+\begin{equation}\label{se:galpha_def}
+ g_\alpha(u)=\frac{\psi_\alpha(u)^2}{(u-u_1)(u-z_2)},\qquad
+ L_*(\alpha)=\int_{z_2}^{u_1}|g_\alpha(u)|\,du
+            =\tfrac12\|g_\alpha\|_1 .
+\end{equation}
+For $\delta>0$, define
+\begin{equation}\label{se:I2_def}
+ I_2(\delta;u_1)=
+ \inf_{\substack{0\ne f\in\gG,\ f(u_1)\ge0\\
+                  f\ge0\ \mathrm{on}\ (-\oo,z_2+\delta]}}
+     \frac{\int_\R f}{\|f\|_1}.
+\end{equation}
+
+\begin{result}[Sharp two-level stability]{Theorem}
+\label{se:3.1}
+For every $u_1>a_1$ and $\delta>0$, $I_2(\delta;u_1)>0$, and
+\begin{equation}\label{se:kappa2}
+ \lim_{\delta\downarrow0}\frac{I_2(\delta;u_1)}{\delta}
+ =\kappa_2(u_1)
+ =\frac{\cos^2\alpha-z_2\sin^2\alpha}
+        {2L_*(\alpha)(u_1-z_2)}.
+\end{equation}
+Moreover $\kappa_2(u_1)\to(2L_*^{(0)})^{-1}=1.2180230048\ldots$ as $u_1\to+\oo$, where $L_*^{(0)}=\int_{a_1}^\oo\Ai(u)^2/(u-a_1)\,du$ is the one-level constant of the Airy equality-case stability theorem (\suppref{rem:thmBstab} of the supplement).
+\end{result}
+\begin{proof}
+Take $N=\psi_\alpha$ in \ref{se:terminal-stability}. For $(P,Q_{\mathrm{HB}})=(\cos\alpha,-\sin\alpha)$, $D(z_2)=\cos^2\alpha-z_2\sin^2\alpha$ and $\|G_N\|_1=2L_*(\alpha)$. These give \eqref{se:kappa2}. As $u_1\to+\infty$ ($\alpha\to0^-$), $z_2\to a_1$ and $D(z_2)\to1$. The negative lobe is $(z_2,u_1)$. On compact subsets of $(a_1,\infty)$, $-u_1g_\alpha\to \Ai^2/(u-a_1)$. On a fixed neighbourhood of $a_1$, Taylor expansion at $z_2$ bounds $\psi_\alpha(u)^2/(u-z_2)$ uniformly. On $[1,u_1/2]$, $u_1/(u_1-u)\le 2$ and Airy decay gives an integrable majorant. On $[u_1/2,u_1]$, the zero at $u_1$ and the exponentially decaying bound for $\psi_\alpha'$ absorb $1/(u_1-u)$, so the integral there tends to zero. Hence $u_1L_*(\alpha)\to L_*^{(0)}$, giving the claimed limit.
+\end{proof}
+
+For the quantitative finite-charge bound, work in setting \Hw\ (any fixed $(w,Q)$ with $n=\tilde c$; Virasoro is $n=c'=c-1$) or any fixed positive finite mixture in setting $(H_{w,\mathrm{mix}})$, with $\bar\xi=\xi_*^2/3$, $c_*=2\xi_*/(3\beta)$, $A_{\mathrm{opt}}=c_*|a_1|$, and $A_2^*(A_1)=c_*|z_2(\alpha(-A_1/c_*))|$ (\ref{gt:2.1}).
+
+\begin{result}[Moving-site two-level lower bound]{Theorem}
+\label{se:3.2}
+Fix a compact interval $J\subset(-\oo,A_{\mathrm{opt}})$. There exist $n_J,D_J<\oo$ (depending only on the fixed vacuum data and $J$) such that for every $n\ge n_J$, every nonzero weakly feasible $g\in\overline{\mathcal A}_w$ ($g_{\mathrm{vac}}\ge0$, $g\ge0$ on $[\tau,\oo)$) obeying $g(t_{1,n})\ge0$ at a site $t_{1,n}=\bar\xi n+A_{1,n}n^{1/3}$ with $A_{1,n}\in J$ satisfies
+\begin{equation}\label{se:tau_lb}
+ \tau\ge\bar\xi n+A_2^*(A_{1,n})n^{1/3}-D_J .
+\end{equation}
+In particular, writing $t_{1,n}=\bar\xi n+A_1n^{1/3}+e_n$ with $A_1,A_{1,n}\in J$ (including offsets larger than $O(1)$), the derivative bound of \ref{gt:2.1} yields, with $L_J:=\max_J(A_2^*)'<1$ and $(e_n)_-:=\max(0,-e_n)$,
+\begin{equation}\label{se:lip}
+ \tau\ge\bar\xi n+A_2^*(A_1)n^{1/3}-D_J-L_J(e_n)_-,
+\end{equation}
+which specialises to $-D_J-L_JC_1\log n$ when $e_n\ge-C_1\log n$ and to $-D_J$ when $e_n\ge0$.
+\end{result}
+\begin{proof}
+In setting $(H_{w,\mathrm{mix}})$ rebase to $n'=n-12r_{\min}$ (\suppref{pmix:rebase}; put $n'=n$, $r_{\min}=0$ in \Hw). Then $(w,V)$ satisfies \ref{vlo:W1}--\ref{vlo:W4} (\ref{n1:L4}, \suppref{pmix:weight}(c)). Write $t_{1,n}=\bar\xi n'+A'_{1,n}(n')^{1/3}$, so $A'_{1,n}=A_{1,n}+12\bar\xi r_{\min}(n')^{-1/3}+O(n^{-1})$ lies in the enlarged compact interval $J':=[\min J-1,\tfrac12(\max J+A_{\mathrm{opt}})]\subset(-\oo,A_{\mathrm{opt}})$ for all large $n$. Applying the uniformity clause of \ref{wone:genlower}(2) at the actual site $A'_{1,n}\in J'$ with zero offset ($r_{n'}=0$) gives
+\[
+ \tau\ge\bar\xi n'+A_2^*(A'_{1,n})(n')^{1/3}-D_{J'}
+\]
+with $D_{J'}$ independent of $A'_{1,n}\in J'$. Since $A_2^*$ is real-analytic on $J'$ (\ref{gt:2.1}), $A_2^*(A'_{1,n})(n')^{1/3}=A_2^*(A_{1,n})n^{1/3}+O_{J'}(1)$ uniformly on $J$, yielding \eqref{se:tau_lb}. For \eqref{se:lip}, $A_2^*$ is strictly increasing on $J$, so $A_2^*(A_{1,n})\ge A_2^*(A_1)$ when $e_n\ge0$, and $A_2^*(A_1)-A_2^*(A_{1,n})\le L_J(A_1-A_{1,n})=L_J(e_n)_-n^{-1/3}$ when $e_n<0$.
+\end{proof}
+
+\begin{result}[Constrained strong duality, recalled]{Theorem}\label{se:cdual}
+Fix a source in the standing fixed-charge class $(H_{w,\lambda})$ of Appendix~\ref{ds:sec} (in particular a product or a rebased positive mixture). Let $F\subset(0,\infty)$ be compact (possibly empty; for $F=\{t_1,\dots,t_m\}$ we write $T_V(\tilde c;t_1,\dots,t_m):=T_V(\tilde c;F)$) and put $X_\tau:=F\cup[\tau,\oo)$. Then $0<T_V(\tilde c)\le T_V(\tilde c;F)<\infty$ and $T_V(\tilde c;F)=\max\{\tau>0:\exists\text{ positive crossing measure supported on }X_\tau\}$, attained; every attaining crossing measure on $X_{T_V(\tilde c;F)}$ is locally finite atomic with a positive atom at $T_V(\tilde c;F)$ (\ref{ds:primal}); and if $\nu$ is a positive crossing measure on $X_\tau$ with $\tau>T_V(\tilde c)$, then $\nu(F)>0$ (for $F=\{t_1\}$, $\nu(\{t_1\})>0$).
+\end{result}
+This is \ref{ds:E}(b) combined with \ref{ds:primal} in the common source class.
+
+\begin{result}[Crossing-measure corollary]{Corollary}
+\label{se:3.3}
+In the setting of \ref{se:3.2}, for any compact $J\subset(-\oo,A_{\mathrm{opt}})$, all $n\ge n_J$, any $t_{1,n}=\bar\xi n+A_{1,n}n^{1/3}$ with $A_{1,n}\in J$, and any $T\le\bar\xi n+A_2^*(A_{1,n})n^{1/3}-D_J$ (in particular $T\le\bar\xi n+A_2^*(A_1)n^{1/3}-D_J-L_J(e_n)_-$ when $t_{1,n}=\bar\xi n+A_1n^{1/3}+e_n$), there exists a positive crossing measure supported in $\{t_{1,n}\}\cup[T,\oo)$ with strictly positive mass at $t_{1,n}$. (This is a statement about positive crossing measures, not realization by a unitary CFT.)
+\end{result}
+\begin{proof}
+Set $T_0:=\bar\xi n+A_2^*(A_{1,n})n^{1/3}-D_J$. By \ref{se:3.2}, $T_V(n;t_{1,n})\ge T_0$, so \ref{se:cdual} supplies an attaining crossing measure $\nu_n$ on $\{t_{1,n}\}\cup[T_V(n;t_{1,n}),\oo)\subset\{t_{1,n}\}\cup[T,\oo)$. Since $\min_JA_2^*>A_{\mathrm{opt}}$, we have $T_V(n;t_{1,n})\ge T_0>T_V(n)$ for all large $n$ (\suppref{pmix:o1}), whence \ref{se:cdual} gives $\nu_n(\{t_{1,n}\})>0$.
+\end{proof}
+
+\emph{Remark} (several prescribed points below the Airy threshold). Let $t_1<\dots<t_m$ be prescribed with $(t_m-\bar\xi n)n^{-1/3}\in J$. A test that is nonnegative at every $t_j$ is in particular nonnegative at $t_m$, so the bounds \eqref{se:tau_lb} and \eqref{se:lip} of \ref{se:3.2} hold with the site $t_{1,n}$ replaced by the highest prescribed point $t_m$, which determines $A_2^*$. In the Airy model the two-node extremal $g_\alpha$ of \eqref{se:galpha_def} is positive on $(u_1,\infty)$, with $u_1$ the Airy coordinate of $t_m$, so the lower sites impose no further constraint there. If the highest prescribed site has a fixed limiting Airy coordinate $u_1$, lower sites with Airy images in a fixed compact subset of $(u_1,\infty)$ leave the finite-charge optimum unchanged and carry zero mass in every attaining measure, by \suppref{dsl:hb-clusters}(b); no sharpness is claimed for sites outside the Airy window. By \ref{se:cdual} there is a measure on the union of the prescribed points and the terminal ray, and for $T>T_V(c)$ it has positive mass on at least one prescribed point (not necessarily on each one).
+

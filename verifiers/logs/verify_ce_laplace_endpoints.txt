@@ -1,0 +1,3 @@
+PASS [exact] averaged left-tail coefficient = 1/sqrt(pi)
+PASS [exact] positive-axis saddle coefficient in modulus = 2/sqrt(pi)
+PASS [numerical] one-level ODE quadrature agrees with both endpoint coefficients

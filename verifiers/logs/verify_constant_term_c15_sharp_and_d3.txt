@@ -1,0 +1,14 @@
+[1] Global tip-kernel identity & Lemma PM.4 Virasoro Hadamard eps -> 0+ limit
+  [1] d_y K(xi_*, xi_*)=7*pi/(15*sqrt(2)); tip identity err=8.797e-35; PM.4 Virasoro Hadamard constant=0: PASS
+[2] Secant Weierstrass division & 1D Parseval test of all-orders h_{0,vac} capture
+  [2] |I_rem| * c'^(7/3) / log^(1/2) at c'=200,800,3200: [0.67301, 0.68538, 0.68972] (omitting secant J_3/2 gives c'^(-1/3)*log^(-3/2) coeff 0.03935): PASS
+[3] Exact Airy-ODE identity (d_u + X) E_J = S(v, u), Wronskian v'(n), & square-completion bound
+  [3] ODE err=9.71e-15, Wronskian err=7.52e-37, square-completion max ratio=0.338524 (< 0.5); |E_J(v,0+) + 2^(1/3) cos(4v^(3/2)/3)/(4v)| v^(5/2) at v=50,200,800: ['0.00352', '0.177', '0.245']: PASS
+[4] Proposition PM.6(1)-(2) first-cell threshold shift & Remark PM.5a d_3^CFU baseline
+  [4] mu_0=1.287832 < mu_crit=3.3321622; coeff(mu_crit)=-35.9518 < 0; d_3^CFU=-0.18240390646149: PASS
+[5] Finite-c' actual comb -h_0^hat band-density comparison (c' in {500, 2000, 8000})
+  [5] chi'_1 |act-pred|*c'^(1/3) at c'=500,2000,8000: true=[2.5706, 1.3523, 0.495] (double-phase=7.695, no-sec=18.054 at 8000)
+      chi'_3 |act-pred|*c'^(2/3) at c'=500,2000,8000: true=[3.9498, 6.059, 1.936] (double-phase * c'^(1/3) = 8.553 at 8000)
+      [5] scaling & negative regressions: PASS
+
+PASS: verify_constant_term_c15_sharp_and_d3 ([1], [2], [3], [4], [5])

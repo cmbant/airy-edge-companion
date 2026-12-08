@@ -1,0 +1,18 @@
+Constants: c_0* = -0.0713300993429, c_1^Langer = 0.699041522, Q_0 = 0.2595340624
+PASS: Theorem C4(2) quadratic gap (J-c0*)/delta^2 in (9e-4, 1.2e-3): [0.000975, 0.00111, 0.001125, 0.001126]
+PASS: Negative regression: phase-free (J_pf-c0*)/delta ~ 0.01177: [0.011633, 0.011753, 0.011765, 0.011766]
+PASS: Lemma C5(2) two-term remainder O(c'^-2 (1+v)^-1/2), max drift=0.0044
+PASS: Lemma C6 Step 2 eps-uniform bounds: max|d1|=1.257, L1(d1)=1.215, max|d2|=2.783, L1(d2)=3.234
+PASS: Lemma C6 Step 3 cubic IBP (cts:airy-sub-id), max err=8.72e-26
+PASS: Lemma C6 Step 4 Q_0 = 0.25953406242
+PASS: Lemma C6 y(v) closed form, max err=3.23e-27
+PASS: Lemma C10 u_E(v) closed form, max err=5.17e-26
+PASS: Lemma C14(b) finite-part vanishing |S Ai(-S)^2 + Ai'(-S)^2 - sqrt(S)/pi|*S <= 1/(4pi): [0.02153, 0.07868, 0.07849, 0.02148]
+  comb cp=  1e+04 ( 0.7s): c_Sm=-0.8491, xdep*cp^0.7=0.4411 | C14 err=+1.4485e-02, *cp^(31/45)=+8.2507, *cp^(2/3)=+6.7236 | comb_Hilb_rel=1.42e-08
+  comb cp=  1e+05 ( 3.3s): c_Sm=-0.8585, xdep*cp^0.7=0.3728 | C14 err=+2.9543e-03, *cp^(31/45)=+8.2204, *cp^(2/3)=+6.3648 | comb_Hilb_rel=3.04e-08
+  comb cp=  1e+06 (34.9s): c_Sm=-0.8670, xdep*cp^0.7=0.2944 | C14 err=+5.8620e-04, *cp^(31/45)=+7.9686, *cp^(2/3)=+5.8620 | comb_Hilb_rel=6.91e-08
+PASS: Lemma C14(a) comb-psi_rem Hilbert cancellation rel err < 1e-06: ['1.42e-08', '3.04e-08', '6.91e-08']
+PASS: Test (ii) Lemma C13(1) explicit comb (numerical evidence; envelope dominated by the far-window lambda*|x-xi*| term): c_Sm=[-0.8491, -0.8585, -0.867], xdep*cp^0.7=[0.4411, 0.3728, 0.2944]
+PASS: Test (i) Lemma C14 explicit comb V_c(d) (numerical evidence, weak discrimination of 31/45 vs 2/3): err*cp^(31/45)=[8.2507, 8.2204, 7.9686], err*cp^(2/3)=[6.7236, 6.3648, 5.862], slope=0.6964
+PASS: Remark C16 (numerical evidence): c'^(2/3)*r(c) on c=48..512 in [-0.3518, -0.3367] (2-7% from cross term -0.3605)
+ALL CHECKS PASSED

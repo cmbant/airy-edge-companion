@@ -1,0 +1,12 @@
+c=127 bump=None p=0: min g*exp(cL)=0.00876709 x=2.455; max hat/h0=0.25018; g positive at sampled points=True
+c=127 bump=None p=1: min g*exp(cL)=0.010043 x=2.455; max hat/h0=0.34011; g positive at sampled points=True
+c=127 bump=None p=2: min g*exp(cL)=0.00716435 x=2.227; max hat/h0=0.53825; g positive at sampled points=True
+c=127 bump=None p=3: min g*exp(cL)=0.00619448 x=2.227; max hat/h0=0.68366; g positive at sampled points=True
+c=127 bump=None p=4: min g*exp(cL)=0.00727647 x=2.455; max hat/h0=0.49177; g positive at sampled points=True
+c=127 bump=None p=8: min g*exp(cL)=-28.2261 x=0.395; max hat/h0=1.49919; g positive at sampled points=False
+c=127 bump=0.5 p=0: min g*exp(cL)=0.00877298 x=2.455; max hat/h0=0.16799; g positive at sampled points=True
+c=127 bump=0.5 p=1: min g*exp(cL)=0.0100478 x=2.455; max hat/h0=0.32323; g positive at sampled points=True
+c=127 bump=0.5 p=2: min g*exp(cL)=0.00717283 x=2.227; max hat/h0=0.53595; g positive at sampled points=True
+c=127 bump=0.5 p=3: min g*exp(cL)=0.00620873 x=2.227; max hat/h0=0.63959; g positive at sampled points=True
+c=127 bump=0.5 p=4: min g*exp(cL)=0.00728239 x=2.455; max hat/h0=0.39812; g positive at sampled points=True
+c=127 bump=0.5 p=8: min g*exp(cL)=0.00615898 x=2.455; max hat/h0=0.81621; g positive at sampled points=True

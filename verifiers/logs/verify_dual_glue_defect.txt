@@ -1,0 +1,18 @@
+c' = 127.0, a = 10.583333, eps = 0.039578942, u_0 = beta xi_*/eps = 11.204266
+zeros a_1..a_8 = -2.33811, -4.08795, -5.52056, -6.78671, -7.94413, -9.02265, -10.0402, -11.0085
+PASS (0) n=1: g_vac = 1.01137904504e+31, -2 pi int g V dt = 1.01137904504e+31 
+PASS (0) n=5: g_vac = 3.14260138075e+37, -2 pi int g V dt = 3.14260138075e+37 
+PASS (0) J = |dt/du|: 0.754023255856 vs 0.754023255856 
+
+ radius r = 3.2: N = 1 atoms, t(-r) = 5.5070399, t(r) = 1.7005092
+PASS (G) r=3.2 n=1: R direct 8.435328963e+26 | via P_r - I 8.435328963e+26 | via arcs - tail 8.435328963e+26 
+      |R|/(2 pi int|g V|) = 8.3404e-5   (g_vac/(2 pi int|gV|) = 1.0)
+PASS (G) r=3.2 n=5: R direct 1.347307159e+32 | via P_r - I 1.347307159e+32 | via arcs - tail 1.347307159e+32 
+      |R|/(2 pi int|g V|) = 4.2872e-6   (g_vac/(2 pi int|gV|) = 1.0)
+
+ radius r = 7.3: N = 4 atoms, t(-r) = 9.0882377, t(r) = 0.40458968
+PASS (G) r=7.3 n=1: R direct -6.181434959e+28 | via P_r - I -6.181434959e+28 | via arcs - tail -6.181434959e+28 
+      |R|/(2 pi int|g V|) = 0.0061119   (g_vac/(2 pi int|gV|) = 1.0)
+PASS (G) r=7.3 n=5: R direct -2.99196364e+34 | via P_r - I -2.99196364e+34 | via arcs - tail -2.99196364e+34 
+      |R|/(2 pi int|g V|) = 0.00095207   (g_vac/(2 pi int|gV|) = 1.0)
+ALL CHECKS PASS

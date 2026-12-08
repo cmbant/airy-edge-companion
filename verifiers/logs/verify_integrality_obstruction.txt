@@ -1,0 +1,9 @@
+PASS (1a) Airy reserve slope constants kappa_*^res = 1/(2 l_V L_*) and Gamma_* = pi A_opt/xi_* | L_*=0.410501277926, c_*=0.118326345163, kappa_*^res=10.2937600506, 2pi|a1|/(3beta)=3.09803002624
+PASS (1b) Airy-model sharpness f_test integral = x/(2 L_*) | x=0.0099999999999999999999999999999998151107253388253581066261175118469774203422417713, exact=0.01218023, quad+tail=0.01221497, rel_err=0.00285
+PASS (2a) Weighted Bessel derivative identity (w=1..4, m=1..5; three rational points, 35 digits)
+PASS (2b) Monotonicity g_w'(t) > 0 on grid (a>=2, t>=1, w=1..4, L>=0) | min g'=0.2738
+PASS (3a) d/dx [L_3/L_1] = (x^3-6x^2+9x-6)/(3(x-1)^2) (exact symbolic)
+PASS (3b) P=2 exact 2-atom integer spectra (residual < 1e-90) and window lower-bound constants (numerical) | c=28: d*=8.6756e+13, ln(d*)/c'=1.189, ||d*||=0.2325, lb=3.199e-17 < eta_fl=7.351e-16; c=40: d*=2.6315e+19, ln(d*)/c'=1.147, ||d*||=0.3286, lb=1.465e-22 < eta_fl=1.479e-21; c=48: d*=1.1705e+23, ln(d*)/c'=1.13, ||d*||=0.3397, lb=3.382e-26 < eta_fl=5.186e-25; c=80: d*=4.386e+37, ln(d*)/c'=1.097, ||d*||=0.4226, lb=1.106e-40 < eta_fl=1.047e-39
+PASS (5b') c=1 coset unfolding: Fourier coefficient of zero-mass seed vs eq. (int:K-def) (J=0,1,2,-1) | J=0: -0.051250584 vs -0.051250469; J=1: 0.003008062 vs 0.003008062; J=2: 0.000041082 vs 0.000041082; J=-1: -0.000045753 vs -0.000045753
+PASS (5c) Lemma INT-5B: AM-GM exponents | 4pi*sqrt2/7=2.53879025, 10gamma/7=1.331199991
+ALL_CHECKS_PASSED

@@ -1,0 +1,48 @@
+[1] Exact closed forms of g_3, gamma_0, d_2* (Theorem C4(3))
+  g_1      = -1.43826085108613226  (Chebyshev Schwarz err = 9.886e-21)
+  g_3      = -0.845618007371190852  (Chebyshev Schwarz err = 4.565e-15)
+  gamma_0  = -0.0513737608092663444
+  d_2*     = -0.346249283152281306
+  d_{2,c}* = -0.438469184644878582
+
+[2] Lower-bound checks (Lemmas C6-C7)
+  [2a] Toy model of Weierstrass-division step: residual*c'^(4/3) at cp=1e5, 1e8: 0.619356, 0.652990 (exact 0.656725)
+  [2c] Indented u^(-3/2) integral on f_* (rho=0.01, R=25): -0.001185 (< 1e-2)
+
+[3] Upper-bound identities (Lemmas C11-C14)
+  Involution identity max err = 4.906e-35
+  Q_0^up(0) = -0.9678071676 (< 0 => C_pos(x) > 0 on |a(x)| <= C r_0)
+  Measured Laplace-Airy constants (tau=0.05, v in [2,5,10,20]):
+    |Delta_I - M| * v / tau           = [0.4981, 0.3743, 0.147, 0.5528] (max 0.5528)
+    |J_{3/2} - s0^(1/2) e^(-tau s0)|*s0 = [0.4459, 0.3418, 0.1277, 0.496] (max 0.4960)
+  Exact (-tau)^(3/2) lobe cancellation sum = -4.702e-36
+  Four-term O(c'^-1) split cancellation c'*(A+B+C+D)/y as r -> 0:
+    r = 1e-2: 1.2702686
+    r = 1e-3: 1.2928575
+    r = 1e-4: 1.2951658
+    r = 1e-5: 1.2953971
+    O(r) step ratio |val(1e-3)-val(1e-4)| / |val(1e-4)-val(1e-5)| = 9.978 (extrapolated limit ~ 1.29542)
+
+[4a] Hand-entered exponent table (rational arithmetic check only)
+  Hand-entered arithmetic check: 7 lower terms >= 7/6 (Delta >= 5/6) and 27 upper terms >= 7/10 (log-free; gap 5/7 - 7/10 = 1/70): PASS
+
+[4b] Corrected Region-I buffer scaling check & negative regression (old buffer)
+    c'      | old/c'^(-2/3) | new/c'^(-2/3) | S_rk/(c'^-22/21 log^2) | S_rd/c'^-227/210 | S_rc/c'^-31/30 | S_add/(c'^-22/21 log)
+      1e+06 |      0.328328 |  6.512831e-01 |               0.647055 |         0.874892 |       0.874892 |              0.045096
+      1e+09 |      0.330452 |  1.224979e-01 |               0.758481 |         1.079791 |       1.079791 |              0.043378
+      1e+12 |      0.330487 |  1.667979e-02 |               0.809818 |         1.219787 |       1.219787 |              0.042862
+      1e+15 |      0.330487 |  1.941763e-03 |               0.839689 |         1.315534 |       1.315534 |              0.042637
+  Negative regression (old buffer flat ~ c'^{-2/3}) and corrected buffer scaling (exact asymptotic scales): PASS
+
+[5] Negative regression: m_delta^{(3/2)} modulus defect
+  At t=0.1: Re((it/(1+it))^(3/2)) = -0.018641 < 0 (forces Omega(delta) modulus defect)
+
+[6] Numerical evidence (Remark C16; NOT a proof input)
+  Proved d_2*               = -0.346249
+  Without -A_opt*gamma_0    = -0.360462  (shift = -0.014213)
+  c >= 24 (n=24): 3-param d_2 = -0.363599 +/- 0.001099 (chi2/dof=0.184); 4-param d_2 = -0.348125 +/- 0.008019 (chi2/dof=0.004)
+  c >= 48 (n=23): 3-param d_2 = -0.356187 +/- 0.004158 (chi2/dof=0.023); 4-param d_2 = -0.348340 +/- 0.013420 (chi2/dof=0.004)
+  c >= 64 (n=22): 3-param d_2 = -0.354819 +/- 0.004785 (chi2/dof=0.007); 4-param d_2 = -0.340999 +/- 0.055015 (chi2/dof=0.003)
+  3-param range: [-0.3636, -0.3548]; 4-param range: [-0.3483, -0.3410]
+
+ALL CHECKS PASSED

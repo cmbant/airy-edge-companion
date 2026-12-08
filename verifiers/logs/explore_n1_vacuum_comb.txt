@@ -1,0 +1,5 @@
+kappa=127  a+t*(M0=1.2)=15.6144  [kappa/Lambda_V + A_opt kappa^(1/3) = 15.3060]  Vir: g_vac=+45.95 M0_vac=-0.178 h0_vac=-1.885 | N=1: g_vac=+29.97 M0_vac=+0.068 h0_vac=-1.361
+kappa=255  a+t*(M0=1.2)=29.9642  [kappa/Lambda_V + A_opt kappa^(1/3) = 29.6946]  Vir: g_vac=+66.57 M0_vac=-0.167 h0_vac=-1.884 | N=1: g_vac=+41.38 M0_vac=+0.097 h0_vac=-1.366
+kappa=511  a+t*(M0=1.2)=58.4423  [kappa/Lambda_V + A_opt kappa^(1/3) = 58.2018]  Vir: g_vac=+96.04 M0_vac=-0.168 h0_vac=-1.884 | N=1: g_vac=+57.93 M0_vac=+0.108 h0_vac=-1.369
+kappa=1023  a+t*(M0=1.2)=115.0955  [kappa/Lambda_V + A_opt kappa^(1/3) = 114.8772]  Vir: g_vac=+137.80 M0_vac=-0.170 h0_vac=-1.884 | N=1: g_vac=+81.51 M0_vac=+0.114 h0_vac=-1.371
+kappa=2047  a+t*(M0=1.2)=228.0029  [kappa/Lambda_V + A_opt kappa^(1/3) = 227.8014]  Vir: g_vac=+197.03 M0_vac=-0.174 h0_vac=-1.884 | N=1: g_vac=+115.16 M0_vac=+0.114 h0_vac=-1.372

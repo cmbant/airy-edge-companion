@@ -1,0 +1,37 @@
+=== 1. Theorem B-stab: Sharp Quantitative Sign Uncertainty on G ===
+a_1                        = -2.338107410459767
+Ai'(a_1)^2 = K(a_1, a_1)   = 0.491696617900629
+L_* = int_{a_1}^inf f_*_- = 0.410501277925840   (||f_*||_1 = 2 L_* = 0.821002555851679)
+Sharp L^1 stability slope  = 1 / (2 L_*) = 1.218023004767184
+Sharp lobe stability slope = 1 / L_*     = 2.436046009534368
+  delta=0.1000: (int f / ||f||_1)/delta = 1.2265426985 (diff from 1/(2L_*): +8.520e-03), max_{t in [a1,a1+d]} f(t)/K(t,t) = 0.10000000 (<= delta=0.1000)
+  delta=0.0500: (int f / ||f||_1)/delta = 1.2241030568 (diff from 1/(2L_*): +6.080e-03), max_{t in [a1,a1+d]} f(t)/K(t,t) = 0.05000000 (<= delta=0.0500)
+  delta=0.0100: (int f / ||f||_1)/delta = 1.2195265007 (diff from 1/(2L_*): +1.503e-03), max_{t in [a1,a1+d]} f(t)/K(t,t) = 0.01000000 (<= delta=0.0100)
+  delta=0.0020: (int f / ||f||_1)/delta = 1.2183350845 (diff from 1/(2L_*): +3.121e-04), max_{t in [a1,a1+d]} f(t)/K(t,t) = 0.00200000 (<= delta=0.0020)
+  delta=0.0004: (int f / ||f||_1)/delta = 1.2180858748 (diff from 1/(2L_*): +6.287e-05), max_{t in [a1,a1+d]} f(t)/K(t,t) = 0.00040000 (<= delta=0.0004)
+  LP (K=4) at delta=0.050: LP value of min(int f / ||f||_1)/delta = 1.21102240  (grid LP, evidence only; exact limit 1/(2L_*) = 1.21802300)
+  LP (K=4) at delta=0.020: LP value of min(int f / ||f||_1)/delta = 1.20749849  (grid LP, evidence only; exact limit 1/(2L_*) = 1.21802300)
+  LP (K=4) at delta=0.005: LP value of min(int f / ||f||_1)/delta = 1.20526196  (grid LP, evidence only; exact limit 1/(2L_*) = 1.21802300)
+
+=== 2. Theorem L* ingredients: Holomorphic Langer Coordinate u_tilde(b) & Half-Disc Arc Scaling ===
+At |b - xi_*| = 0.08, c' = 1000 (|u| ~ 12.6):
+  Linear window coordinate |-(4/3)Re(u_lin^1.5) - c'(U+Re L)| max drift : 5.6832e-01
+  Holomorphic Langer coord |-(4/3)Re(u_tilde^1.5) - c'(U+Re L)| max err : 4.2633e-14 (ZERO drift!)
+  Good-radii avg kernel sup_t <K_{a_j,eps}(t)> (A=12.0, eps=0.20): sup = 0.80717,  (eps*A)*sup = 1.9372
+  Good-radii avg kernel sup_t <K_{a_j,eps}(t)> (A=24.0, eps=0.20): sup = 0.46832,  (eps*A)*sup = 2.2479
+  Good-radii avg kernel sup_t <K_{a_j,eps}(t)> (A=24.0, eps=0.10): sup = 0.66348,  (eps*A)*sup = 1.5924
+  Good-radii avg kernel sup_t <K_{a_j,eps}(t)> (A=48.0, eps=0.10): sup = 0.47737,  (eps*A)*sup = 2.2914
+
+=== 3. SVD-WLS Asymptotic Expansion Analysis of Table 2 (Hexagon 2611.00174v1) ===
+  c>= 48 (n=23), m=3: c0=-0.07017+-0.00010 (B0=-0.17974+-0.00010), c1=+0.6827+-0.0009, c2=-0.2935, chi2/dof=4.54/20
+  c>= 48 (n=23), m=4: c0=-0.07143+-0.00060 (B0=-0.18100+-0.00060), c1=+0.7027+-0.0095, c2=-0.3971, chi2/dof=0.07/19
+  c>= 64 (n=22), m=3: c0=-0.07020+-0.00010 (B0=-0.17977+-0.00010), c1=+0.6830+-0.0009, c2=-0.2940, chi2/dof=1.07/19
+  c>= 64 (n=22), m=4: c0=-0.07135+-0.00115 (B0=-0.18092+-0.00115), c1=+0.7015+-0.0184, c2=-0.3904, chi2/dof=0.06/18
+  c>= 96 (n=21), m=3: c0=-0.07061+-0.00045 (B0=-0.18018+-0.00045), c1=+0.6879+-0.0054, c2=-0.3086, chi2/dof=0.19/18
+  c>= 96 (n=21), m=4: c0=-0.07145+-0.00235 (B0=-0.18101+-0.00235), c1=+0.7033+-0.0429, c2=-0.4019, chi2/dof=0.06/17
+  c>=128 (n=19), m=3: c0=-0.07069+-0.00050 (B0=-0.18026+-0.00050), c1=+0.6889+-0.0060, c2=-0.3115, chi2/dof=0.05/16
+  c>=128 (n=19), m=4: c0=-0.07076+-0.00709 (B0=-0.18032+-0.00709), c1=+0.6901+-0.1349, c2=-0.3190, chi2/dof=0.05/15
+  Competing fit [c_{1/6}*(c')^(1/6)]: coeff = -0.001247 +- 0.001252, B0 = -0.17435, chi2/dof = 0.08/18
+  Competing fit [c_log*log(c')     ]: coeff = -0.000934 +- 0.000936, B0 = -0.17087, chi2/dof = 0.07/18
+
+ALL CHECKS PASSED in 0.2s

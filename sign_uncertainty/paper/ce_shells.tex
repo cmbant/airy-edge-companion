@@ -1,0 +1,287 @@
+\subsection{Prescribed shells and the limiting Airy program}\label{sec:ce-shells}
+
+The negative Fourier projection gives the Hankel lower bound for
+Hermite--Biehler shells, but it need not retain the information
+$\widehat h\ge0$. To recover that information, we take the limit of
+the physical profile of $h$ itself and use reflection on the Mellin
+strip. This gives a Laplace positivity constraint, even when the
+normalized Fourier profile tends to zero, and a potentially
+stronger lower bound for arbitrary prescribed shells.
+
+For a real-$c$ Cohn--Elkies Hankel pair $(h,\widehat h)$ of Section~\ref{sec:fourier-mellin} (so $h(0)=\widehat h(0)>0$ and $\widehat h\ge0$), put
+$p=\tfrac12(\widehat h+h)$, $q=\tfrac12(\widehat h-h)$ and
+$f=\widehat h-h=2q$. Thus $h=p-q$, $\widehat h=p+q$, and
+$\widehat p=p$, $\widehat q=-q$.
+The difference $f$ is nonzero by
+Section~\ref{sec:fourier-mellin}; it belongs to $\mathcal A_c^-$,
+has $f(0)=0$ and is
+nonnegative at the shells and on the terminal ray.
+In the shell results write $R_d^{\rm CE}=\sqrt{2T}$ for the infimal
+radius parameter, where $T$ is the infimal terminal threshold for the
+indicated shells and $d=2c$ may be real. For integer $d$ this is the
+radial Cohn--Elkies radius in $\mathbb R^d$; only the Schwartz and
+packing statements require integer dimension.
+
+\begin{result}[Shell reduction]{Theorem}\label{thm:ce-shell-reduction}
+Fix $P,Q$ as in \eqref{eq:hb-extremal-intro} and a bound on the shell offsets.
+For sufficiently large real $c$, suppose a Cohn--Elkies Hankel
+pair satisfies $h(\Delta_{j,c})\le0$ at the first $m-1$ shells, where
+\begin{equation}
+ \Delta_{j,c}=\frac{c}{\pi^2}-\frac{t_j}{\beta_1}c^{1/3}+O(1).
+\end{equation}
+If $h\le0$ for $\Delta\ge T$, then
+\begin{equation}
+ T\ge \frac{c}{\pi^2}-\frac{t_m}{\beta_1}c^{1/3}-O(1),
+\end{equation}
+uniformly over the allowed offsets.
+\end{result}
+\begin{proof}
+Apply the prescribed-level Hankel lower bound \ref{u1cl:multilevel}
+to the negative projection $f=\widehat h-h$ of the setting above.
+\end{proof}
+
+The shell analysis uses the Hermite--Biehler extremal $G_N$
+of \eqref{eq:hb-extremal-intro}. For $F\in\mathcal G$ and $y\ge0$ write
+\begin{equation}\label{eq:ce-laplace-def}
+ L_F(y)=\int_{\mathbb R}F(u)e^{yu}\,du,\qquad
+ \mathscr L_y(F)=e^{-y^3/12}L_F(y).
+\end{equation}
+The cubic factor is positive, so $L_F$ and $\mathscr L_y(F)$ have
+the same signs and positive zeros with the same multiplicities.
+The twisted functional $\mathscr L_y$ arises by evaluating the
+normalized Mellin transform of $h$ at
+$z=c-(3/\pi^2)^{1/3}yc^{2/3}$ for fixed $y>0$, after division
+by the strip majorant. By reflection this is a positive real
+Mellin integral of $\widehat h$ at $c-z$.
+The cubic twist is precisely the one from the phase in
+Section~\ref{sec:fourier-mellin}.
+Physical limits satisfy weak inequalities. To construct a lift
+whose signs persist at moving sites, we use witnesses with a strict
+margin there. This leads to two cutoffs of the same Airy linear
+program. For a set $S\subset\mathbb R$ of prescribed
+shell coordinates and a cutoff $v\in\mathbb R$, a \emph{weak witness at $v$} is a nonzero
+$H\in\mathcal G$ with
+\begin{equation}\label{eq:ce-witness}
+ H|_S\le0,\qquad H|_{(-\infty,v]}\le0,\qquad
+ \mathscr L_y(H)\ge0\quad(y\ge0).
+\end{equation}
+Here $\mathscr L_0(H)=\int H$. A \emph{strict-site witness} additionally satisfies
+$H(s)<0$ for every $s\in S$ (the ray sign and Laplace inequalities
+remain weak). Larger $v$ means a smaller physical radius, so the
+optimization in Airy coordinates is a supremum. Denote the suprema of the two sets of cutoffs by
+$u_{\rm LP}(S)$ and $u_{\rm sh}(S)$, with $\sup\emptyset=-\infty$. A weak witness at
+$u_{\rm LP}(S)$ is an \emph{optimizer}; by \ref{prop:ce-one-profile} one exists if
+the weak problem is feasible. For a finite list $s=(s_1,\ldots,s_k)$ of distinct
+sites we also write $u_{\rm LP}(s)$ and $u_{\rm sh}(s)$; the empty list is allowed.
+
+\begin{result}[Physical-profile lower transfer]{Theorem}
+\label{thm:ce-physical-profile}
+Let real $c\to\infty$ and let
+$E_c=\{c/\pi^2-(s/\beta_1)c^{1/3}:s\in S_c\}\subset(0,\infty)$,
+where $\operatorname{dist}(s,S_c)\to0$ for every $s\in S$ (vacuously
+if $S=\emptyset$).
+Suppose Cohn--Elkies Hankel pairs $(h_c,\widehat h_c)$, along a sequence
+of such $c$, satisfy $h_c\le0$ on $E_c$ and for $\Delta\ge T_c$, with
+$T_c\le c/\pi^2-(v/\beta_1)c^{1/3}+o(c^{1/3})$ for a fixed cutoff $v$.
+Normalize by $M[h_c]=1$; the equal-origin condition and
+$\widehat h_c\ge0$ imply $M[\widehat h_c]=\int h_c\rho_0\le1$.
+Every subsequence has a further subsequence on which
+$\Psi_{h_c,c}$ converges locally uniformly to $H\in\mathcal G$ with
+\begin{equation}\label{eq:ce-physical-profile}
+ \|H\|_1\le1,\quad \int H_+\ge\tfrac12,\quad
+ H|_S\le0,\quad H|_{(-\infty,v]}\le0,\quad \mathscr L_y(H)\ge0\quad(y\ge0).
+\end{equation}
+If a subsequential limit $H$ has $\int H=0$, then along that
+subsequence the physical profiles converge also in $L^1$, with
+$\|H\|_1=1$, and $\Psi_{\widehat h_c,c}\to0$ in $L^1$ and locally
+uniformly, in the normalization $M[h_c]=1$.
+
+Independently of the existence of the above sequence of pairs,
+let $R_d^{\rm CE}$ be the infimal radius parameter for the shell sets $E_c$.
+Then
+\begin{equation}\label{eq:ce-physical-lower}
+ \liminf_{d\to\infty}
+ \frac{(R_d^{\rm CE})^2/2-c/\pi^2}{c^{1/3}}
+ \ge-\frac{u_{\rm LP}(S)}{\beta_1},\qquad c=d/2,
+\end{equation}
+with the extended-real convention for an infeasible problem.
+\end{result}
+
+The proof is in \suppsection{sec:shells-supp}.
+The key compactness step uses $-\Psi_{h_c,c}$ in
+\ref{lem:qual-compact}: the ray sign and deep-lobe mass bound give
+tightness of its negative part. The lower bound $\int H_+\ge1/2$
+prevents the entire normalized physical profile from disappearing
+in the limit. The Laplace sign is then passed separately via
+Mellin reflection, using the decay in the lobe to justify the
+exponential weight.
+
+\begin{result}[Attainment in the limiting Airy problem]{Proposition}
+\label{par:ce-one-profile}\label{prop:ce-one-profile}
+For any set $S$ of real sites, if a weak witness exists (as in
+\eqref{eq:ce-witness}), its optimal cutoff $u_{\rm LP}(S)\le a_1$ is attained.
+More generally, if $S_n,S\subset\mathbb R$ satisfy
+$\operatorname{dist}(s,S_n)\to0$ for every $s\in S$ and weak witnesses for $S_n$
+exist at cutoffs $v_n\to v$, then a weak witness for $S$ exists at $v$.
+In particular $\limsup_nu_{\rm LP}(S_n)\le u_{\rm LP}(S)$. For the top $m-1$ sites of strict
+Hermite--Biehler data one has $u_{\rm LP}\le t_m$, with equality exactly when
+$\mathscr L_y(-G_N)\ge0$ for all $y>0$.
+
+At every feasible cutoff $v$ there is a weak witness $H^\circ$
+whose zeros on $S\cup(-\infty,v]$ and positive Laplace zeros are
+exactly the common zeros of all weak witnesses there. At each common
+positive height its zero order is the least order among the witnesses.
+In particular a strict-site witness exists at $v$ if and only if
+each site can separately be made strict by a weak witness at $v$.
+\end{result}
+The proof is in \suppsection{sec:shells-supp}.
+
+\subsection{Canonical Laplace signs and deflation}
+
+Two elementary facts control these Laplace signs: the number of
+positive zeros is at most the number of sign changes of the
+profile, and the right tail of the profile fixes the sign at
+large heights.
+
+\begin{result}[Laplace sign changes and large-height asymptotics]{Lemma}
+\label{lem:airy-laplace-general}
+Let $H\in\mathcal G$ be nonzero.
+\begin{enumerate}
+\item If $H$ has $n<\infty$ real sign changes, its Laplace transform
+$L_H(y)=\int H(u)e^{yu}\,du$ has at most $n$ zeros on $(0,\infty)$,
+counted with multiplicity. More generally, if $M\ge0$ is an integer,
+$\int |u|^M|H(u)|\,du<\infty$ and $\int u^\ell H(u)\,du=0$ for
+$0\le\ell\le M$, then $n\ge M+1$ and the bound improves to $n-M-1$.
+In particular zero mass improves the bound to $n-1$ without
+any assumption of a finite first moment.
+\item If for some $p\in\mathbb R$, $\delta>0$, and $C\ne0$,
+\[
+ H(u)=e^{-4u^{3/2}/3}\bigl(Cu^{-p}+O(u^{-p-\delta})\bigr)\qquad(u\to+\infty),
+\]
+then $\mathscr L_y(H)\sim C\,2^{2p}\sqrt\pi\,y^{1/2-2p}$ as $y\to\infty$. The equivalent is uniform under uniform tail estimates, a uniform $L^1$ bound, and $|C|$ bounded away from zero (for fixed $p,\delta$).
+\end{enumerate}
+\end{result}
+\begin{proof}
+For (1), denote the sign-changing zeros by $z_j$. The product $\prod_j(u-z_j)H(u)$ has fixed sign and is nonzero on an interval. Thus $\prod_j(\partial_y-z_j)L_H$ has strict sign on $y>0$ by differentiation under the integral. Multiplication by $e^{-z_jy}$ preserves zeros and multiplicities, and
+$(\partial_y-z_j)L=e^{z_jy}(e^{-z_jy}L)'$.
+Iterating Rolle's theorem gives the bound. In the moment case, $n\le M$
+would contradict the vanishing integral of the fixed-sign function
+$\prod_j(u-z_j)H(u)$. Moreover $L_H$ is $C^M$ up to $0$ from the right
+by absolute moment integrability and Airy decay, and $L_H^{(\ell)}(0)=0$
+for $\ell\le M$. Each of the first $M+1$ weighted differentiations
+therefore has an additional zero at the left endpoint before
+differentiation, so loses no positive zeros by Rolle's theorem.
+Each remaining differentiation loses at most one; the last transform
+has strict sign, giving $n-M-1$.
+
+For (2), the part below a fixed sufficiently large $U>0$ is bounded by $\|H\|_1e^{yU-y^3/12}$. Put $u=t^2$ on $[U,\infty)$ and use the exact identity
+\[
+ yt^2-\tfrac43t^3-y^3/12=-\tfrac43(t-y/2)^2(t+y/4).
+\]
+The range $\sqrt U\le t<y/4$ is exponentially small, even after multiplication by any fixed power of $y$. On $t\ge y/4$ put $t=y/2+s/\sqrt y$. The exponent tends to $-s^2$ and is at most $-2s^2/3$ there. The leading density $2t^{1-2p}\,dt$, divided by $y^{1/2-2p}$, tends to $2^{2p}\,ds$ and is bounded by a fixed polynomial in $1+|s|$ times $ds$. The remainder has an extra factor $O(y^{-2\delta})$ on this range. Dominated convergence against the Gaussian proves the formula and the stated uniformity.
+\end{proof}
+
+\begin{result}[Endpoints and zeros of the canonical Laplace transform]{Corollary}
+\label{thm:ce-laplace-zeros}
+For Hermite--Biehler data with $m$ levels let $\gamma_N$ be the leading
+coefficient of $P$ if $\deg P>\deg Q$, and of $Q$ otherwise. Put
+$F_N(y)=\int_{\mathbb R}(-G_N(u))e^{yu}\,du$, so that $\mathscr L_y(-G_N)=e^{-y^3/12}F_N(y)$ has the same sign. Then
+\begin{equation}\label{eq:ce-laplace-endpoints}
+ \mathscr L_y(-G_N)=\frac{\gamma_N^2}{\sqrt\pi}\sqrt y+O(y)
+ \quad(y\downarrow0),\qquad
+ \mathscr L_y(-G_N)\sim (-1)^{m+1}\frac{2\gamma_N^2}{\sqrt\pi}y^{-5/2}
+ \quad(y\to\infty).
+\end{equation}
+Both estimates are uniform for fixed degrees, bounded coefficients and
+bounded selected roots $t_1,\ldots,t_m$, with $|\gamma_N|$ bounded away from zero.
+The function $F_N$ has at most $m-1$ positive zeros, counting
+multiplicity, and their total multiplicity is congruent to $m-1$ modulo $2$. Consequently:
+\begin{enumerate}
+\item for odd $m$, $\{F_N<0\}$ has at most $(m-1)/2$ components, all bounded, and if $F_N\ge0$ it has at most $(m-1)/2$ distinct zeros, all of even multiplicity;
+\item for even $m$, $\{F_N<0\}$ has one unbounded component and at most $(m-2)/2$ bounded ones;
+\item for $m=3$, $F_N$ is either strictly positive everywhere, positive
+except for a single double zero, or negative on exactly one interval
+whose two endpoints are simple zeros.
+\end{enumerate}
+The same statements hold for $\mathscr L_y(-G_N)$.
+
+\emph{Openness.} For odd $m$, the set of strict Hermite--Biehler data of fixed
+degrees for which $F_N>0$ on $(0,\infty)$ is open in the coefficients of $P,Q$. For even $m$ it is
+empty, by the second estimate of \eqref{eq:ce-laplace-endpoints}.
+\end{result}
+The zero count comes from the $m$ sign changes of $-G_N$ and its zero
+integral. Near $y=0$ its first absolute moment diverges: the averaged
+$x^{-3/2}$ negative-axis tail gives the $\sqrt y$ term instead
+of a linear Taylor term. At large $y$ the positive-axis saddle is
+at $u=y^2/4$, where the leading coefficient of $-G_N$ has
+sign $(-1)^{m+1}$. Thus even $m$ is excluded by a large-height sign
+obstruction, while odd $m$ can fail only at an intermediate height.
+The endpoint estimates, parity and openness arguments are proved in
+\suppsection{sec:ce-lift-proofs}.
+
+\subsection{Canonical endpoint rigidity and examples of a gap}
+
+\begin{result}[Endpoint rigidity and the shell gap]{Corollary}
+\label{thm:ce-shell-gap}
+Under the hypotheses of \ref{thm:ce-physical-profile} with Hermite--Biehler
+sites $S=\{t_1,\ldots,t_{m-1}\}$, one has $v\le t_m$. At $v=t_m$ the physical and Fourier profiles satisfy
+\begin{equation}
+ \frac{\Psi_{h_c,c}}{M[h_c]}\longrightarrow-\frac{G_N}{\|G_N\|_1},
+ \qquad \frac{\Psi_{\widehat h_c,c}}{M[h_c]}\longrightarrow0
+\end{equation}
+locally uniformly and in $L^1$. In particular, with
+$f_c=\widehat h_c-h_c$,
+$\Psi_{f_c,c}/M[f_c]\to G_N/\|G_N\|_1$ in both senses,
+$M[\widehat h_c]/M[f_c]\to0$, and $\mathscr L_y(-G_N)\ge0$ for all $y>0$.
+Independently of the existence of a sequence with $v=t_m$,
+if $\mathscr L_y(-G_N)<0$ for some $y>0$ (in particular for every
+even $m$), the infimal radius parameter for these shell sets satisfies
+\begin{equation}\label{eq:strict-gap}
+ \liminf_{d\to\infty}\frac{(R_d^{\rm CE})^2/2-d/(2\pi^2)}{(d/2)^{1/3}}
+ \ge -u_{\rm LP}/\beta_1 >-t_m/\beta_1.
+\end{equation}
+\end{result}
+\begin{proof}
+The bound on $v$ follows from \ref{prop:ce-one-profile}. At equality,
+$H=-bG_N$ for some $b\ge0$ by \ref{lem:hb-uniqueness}, with $b>0$ because
+$\int H_+\ge\frac12$ in \eqref{eq:ce-physical-profile}, and $\int H=0$. The zero-mass conclusion
+of \ref{thm:ce-physical-profile} now gives $\|H\|_1=1$, strong
+convergence of the physical profile and vanishing Fourier profile.
+In the physical normalization $M[h_c]=1$,
+$|M[f_c]-1|\le M[\widehat h_c]\to0$ by the reverse triangle inequality.
+The limit $-G_N/\|G_N\|_1$ is unique, so these conclusions hold for the
+whole family; subtraction gives the negative-eigenfunction profile.
+The lower radius inequality is \eqref{eq:ce-physical-lower}.
+Attainment of the Airy supremum gives the strict inequality when $-G_N$ fails
+Laplace positivity. For even $m$ the large-height asymptotic in
+\ref{thm:ce-laplace-zeros} gives this failure.
+\end{proof}
+
+The following families show that at every odd number of levels greater
+than one both a strict gap and canonical attainment occur.
+
+\begin{result}[Analytic odd-level shell gaps and attainment]{Corollary}
+\label{thm:ce-odd-family}
+For every odd $m=2\ell+1\ge3$ there are strict polynomial
+Hermite--Biehler data with $m$ levels for which $\mathscr L_y(-G_N)<0$ at some $y>0$, and others with
+$\mathscr L_y(-G_N)>0$ for every $y>0$.
+\end{result}
+Both families are obtained by moving real polynomial roots slightly
+into the lower half-plane. One limit inserts an extra sign change
+on the positive axis; the other reduces to the one-level Airy
+extremal. The construction, including the uniform endpoint
+estimates needed for strict positivity, is in \suppsection{sec:ce-lift-proofs}.
+
+The specific odd configuration $N=u\Ai-\Ai'$ gives a strict
+Airy-scale gap: its twisted Laplace transform is negative at
+$y=4/5$ (\cite{SoftEdgeSupplement}, \suppref{prop:odd-shell-certificate}).
+
+At one level $-G_{\Ai}=\Ai^2/(u-a_1)$ has integral zero and
+the sign of $u-a_1$ away from its zeros. Subtracting $e^{ya_1}$
+from the Laplace weight proves strict positivity for $y>0$.
+The canonical lift therefore gives an $O(1)$ upper remainder
+independently of the five-term construction. The next subsection
+treats general Hermite--Biehler profiles, including those whose
+Laplace transforms touch zero.
+
+\input{ce_canonical_iff}

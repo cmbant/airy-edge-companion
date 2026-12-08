@@ -1,0 +1,38 @@
+\subsection{A Gaussian test and finite-parameter attainment}\label{sec:finite-ce}
+An elementary quadratic Gaussian supplies a Cohn--Elkies Hankel
+pair for every real $c>1/2$. Dilations of this pair give both the
+strict sign correction and the compact-shell feasibility construction
+in \ref{prop:ce-finite-attainment}.
+
+\begin{result}[Quadratic Gaussian test]{Lemma}\label{thm:ce-gaussian}
+For real $c>1/2$, put $d=2c$, $t_d=(2/(d+2))^{2/d}$,
+$a_d=2\pi t_d/(d+2)$ and $h_c(\Delta)=(1-2a_d\Delta)e^{-2\pi t_d\Delta}$.
+Then $h_c(0)=\widehat h_c(0)=1$,
+$\widehat h_c>0$ and
+$h_c<0$ for $\Delta>1/(2a_d)$.
+For integer $d\ge2$, the radial Schwartz function
+$H_d(x)=h_c(|x|^2/2)$ is thus Cohn--Elkies admissible with last sign
+radius $r_d^2=1/a_d$. For the optimal Cohn--Elkies density bound
+$V_{\rm CE}(d)=\operatorname{vol}B_{r_{\rm CE}(d)/2}$ we have
+\begin{equation}\label{eq:finite:E.1}
+ V_{\rm CE}(d)\le D_d:=\frac{d+2}{2\Gamma(d/2+1)}\Bigl(\frac{d+2}{8}\Bigr)^{d/2}.
+\end{equation}
+\end{result}
+\begin{proof}
+For $h(\Delta)=(1-2a\Delta)e^{-2\pi t\Delta}$, differentiate the
+Gaussian transform $\widehat g_t=t^{-c}g_{1/t}$ from the proof
+of \ref{gt:7.4}(1) in $t$
+(the Gaussian identity also gives $\widehat{\widehat h}=h$):
+\begin{equation}
+ \widehat h(s)=t^{-c}e^{-2\pi s/t}
+ \left(1-\frac{ac}{\pi t}+\frac{2as}{t^2}\right).
+\end{equation}
+The equal unit origin values require $a=\pi t(1-t^c)/c$; then the bracket is
+$t^c+2as/t^2$, so $\widehat h>0$, and $a>0$ requires $0<t<1$.
+Also $h>0$ for $\Delta<1/(2a)$ and $h<0$ beyond. The smallest squared sign radius
+$1/a$ within this family maximizes $t(1-t^c)$, whose derivative vanishes
+exactly at $t^c=1/(c+1)$, giving $t=t_d$ and $a=a_d$.
+For integer $d=2c$, since $t_d^{-c}=(d+2)/2$, the ball volume is $\operatorname{vol}B_{r_d/2}
+=(\pi/(4a_d))^c/\Gamma(c+1)=\frac{d+2}{2}\bigl(\frac{d+2}{8}\bigr)^c/\Gamma(c+1)=D_d$,
+and the Cohn--Elkies bound \cite{CE2003} gives $V_{\rm CE}(d)\le D_d$.
+\end{proof}

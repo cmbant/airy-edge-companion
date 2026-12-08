@@ -1,0 +1,190 @@
+
+\subsection{Hermite--Biehler shells: thresholds and the canonical criterion}
+\label{sec:ce-canonical-iff}
+
+At the terminal node $t_m$, quadrature leaves only the canonical
+profile $-G_N$ up to scale. Thus its Laplace sign decides whether
+the optimal Cohn--Elkies cutoff can reach $t_m$. When the weak
+cutoff lies below $t_m$, quadrature also gives lower bounds and
+criteria for equality with the strict-site cutoff.
+
+Fix strict polynomial Hermite--Biehler data $(P,Q)$ as in
+\eqref{eq:hb-extremal-intro} with $m$ levels and zeros $t_1>t_2>\cdots$
+of $N$, and prescribe
+the sites $s_j=t_j$ for $j<m$. Let $u_{\rm LP}$ and $u_{\rm sh}$
+be the weak and strict-site cutoffs. Put $k_n(u)=\Ai(u)/(u-a_n)$; these
+functions are orthonormal in $L^2(\mathbb R)$. For $M\ge m$ the Rayleigh bound
+on the span of $k_1,\ldots,k_M$, with the functions required to vanish at the
+prescribed sites, is
+\begin{equation}\label{eq:hb-rayleigh-section}
+ \Lambda_M=\max\Bigl\{\frac{\sum_{n=1}^M a_nc_n^2}{\sum_{n=1}^M c_n^2}:
+ 0\ne c\in\mathbb R^M,\ \sum_{n=1}^M c_nk_n(t_j)=0\ (1\le j<m)\Bigr\};
+\end{equation}
+the $m-1<M$ linear conditions leave a nonzero subspace. Write
+$\lambda=\sup_M\Lambda_M$ for the limiting bound
+(\suppsection{sec:ce-airy-lp}). For $d=2c$ the normalized
+coefficient for the physical problem is
+\begin{equation}\label{eq:rho-d}
+ \rho_d=\frac{(R_d^{\rm CE})^2/2-c/\pi^2}{c^{1/3}}.
+\end{equation}
+For $m\ge2$, put $\nu=\lfloor m/2\rfloor$, $D=P(P+Q')-Q(P'+uQ)$ and
+$T_0=\{m,\ldots,m+\nu\}$. The Hermite--Biehler weights give the explicit square bound
+\begin{equation}\label{eq:hb-node-bound}
+ \omega_n=\frac{D(t_n)}{\prod_{k\in T_0\setminus\{n\}}(t_n-t_k)^2}>0,\qquad
+ \tau_N=\frac{\sum_{n\in T_0}\omega_nt_n}{\sum_{n\in T_0}\omega_n}
+ \in(t_{m+\nu},t_m).
+\end{equation}
+
+\begin{result}[Hermite--Biehler shells]{Theorem}
+\label{thm:ce-canonical-iff}\label{thm:intro-gap}\label{prop:airy-strictification}\label{lem:airy-last-gap}
+Fix $(P,Q)$ as above.
+\begin{enumerate}
+\item \emph{(Thresholds.)} $u_{\rm LP}\le t_m$, with equality if and only if $\mathscr L_y(-G_N)\ge0$ for all $y>0$.
+If $m\ge2$, then
+\begin{equation}
+ \begin{gathered}
+ \Lambda_M\le\lambda<u_{\rm sh}\le u_{\rm LP}\ \ (M\ge m),\qquad
+ \Lambda_m>a_m,\qquad \lambda>\tau_N>t_{m+\nu}.
+ \end{gathered}
+\end{equation}
+If $u_{\rm LP}<t_m$, there is a common positive height $y_*$ at
+which every optimizer has a Laplace zero, necessarily of even order.
+In particular $L_{H_*}(y_*)=L'_{H_*}(y_*)=0$ for every optimizer
+(with $L_H$ as in \eqref{eq:ce-laplace-def}).
+For such an optimizer $H_*$, at every real zero $z>u_{\rm LP}$ that is not
+a prescribed site, and at every site zero $z$ with $H_*'(z)\le0$,
+\begin{equation}\label{eq:airy-deflation-obstruction}
+ \int_{\mathbb R}\frac{H_*(u)}{u-z}\,du<0 .
+\end{equation}
+\item \emph{(Weak equals strict.)} Let $b=u_{\rm LP}<t_m$ and let $H_*$ be an optimizer. Then $u_{\rm sh}=b$ if either
+\begin{enumerate}
+\item[(a)] $\int_{\mathbb R}H_*(u)/(u-b)\,du\ge0$ (the quotient is in $\mathcal G$), or
+\item[(b)] (node-sign criterion) there are no zeros $t'<t''<t'''$ of $N$ in $(b,t_m]$ with $H_*(t')>0$, $H_*(t'')<0$, $H_*(t''')>0$.
+\end{enumerate}
+More generally the cumulative node-sum criterion of \suppref{thm:airy-node-sign} suffices. Consequently $u_{\rm sh}=u_{\rm LP}$ whenever $u_{\rm LP}\ge t_{m+2}$: this contains the canonical case $u_{\rm LP}=t_m$,
+the last-gap case $u_{\rm LP}\ge t_{m+1}$, and every case in which $\lambda\ge t_{m+2}$ (certifiable by a finite-section lower bound $\Lambda_M$, or by a node square bound of the form \eqref{eq:hb-node-bound} on a larger node set (\suppsection{sec:hb-node-squares-supp}), reaching $t_{m+2}$).
+It also holds for every configuration with $m\le5$:
+for $2\le m\le5$, $\nu\le2$, and the square bound of (1)
+puts $u_{\rm LP}$ above $t_{m+\nu}\ge t_{m+2}$.
+For $m=1$ there are no prescribed sites.
+\item \emph{(Canonical coefficient.)} The following are equivalent:
+\begin{enumerate}
+\item[(i)] $\mathscr L_y(-G_N)\ge0$ for every $y>0$ (in particular $m$ is odd; positive Laplace zeros are allowed, each of even multiplicity since $\mathscr L_y(-G_N)\ge0$, and at most $m-1$ in total by \ref{thm:ce-laplace-zeros});
+\item[(ii)] for every offset bound $R_{\mathrm{off}}\ge0$ and
+prescribed shells $\Delta_{j,c}=c/\pi^2-(t_j/\beta_1)c^{1/3}+r_{j,c}$
+with $|r_{j,c}|\le R_{\mathrm{off}}$ ($1\le j<m$),
+\begin{equation}\label{eq:ce-canonical-iff}
+ \frac{(R_d^{\rm CE})^2}{2}
+ =\frac{d}{2\pi^2}-\frac{t_m}{\beta_1}\Bigl(\frac d2\Bigr)^{1/3}+O(1)
+ \qquad(d=2c,\ c\to\infty);
+\end{equation}
+\item[(iii)] $\lim\rho_d=-t_m/\beta_1$ for all prescribed shells with offsets $o(c^{1/3})$;
+\item[(iv)] $\liminf_{d\to\infty}\rho_d=-t_m/\beta_1$ for some prescribed shells with offsets $o(c^{1/3})$
+(for instance with offsets $0$).
+\end{enumerate}
+\end{enumerate}
+\end{result}
+
+Whether $u_{\rm sh}=u_{\rm LP}$ for every strict configuration with $m\ge6$ and
+$u_{\rm LP}<t_{m+2}$ is not known. For offsets $o(c^{1/3})$, \suppref{thm:ce-airy-transfer} gives
+$-u_{\rm LP}/\beta_1\le\liminf\rho_d\le\limsup\rho_d\le
+-u_{\rm sh}/\beta_1$. Thus the coefficient has a limit in the
+weak--strict equality cases above, whether or not it is canonical.
+A bounded remainder at a noncanonical optimum is not asserted. Explicit
+node-square bounds, the finite-dimensional cone at covered cutoffs and the proofs are in
+\suppsection{sec:shells-supp} and \suppsection{sec:airy-lp-proofs}.
+
+\begin{result}[Inactive additional shells]{Corollary}\label{cor:hb-inactive-shells}
+For fixed Hermite--Biehler data, let the first $m-1$ prescribed
+levels have bounded offsets as in \ref{thm:hb-thresholds}, and
+let $K\subset\{u:G_N(u)>0\}$ be compact. Adding any set of
+sites of the form $c/\pi^2-(s/\beta_1)c^{1/3}$ with $s\in K$
+leaves the exact optimal Hankel threshold unchanged, for both
+eigenvalues and all sufficiently large real $c$. If
+$\mathscr L_y(-G_N)\ge0$ for all $y>0$, the same holds for the
+Cohn--Elkies threshold. In each case every original minimizer
+satisfies the additional signs strictly, uniformly over the
+allowed original offsets. The conclusion about strict signs
+also holds for any sequence of near-minimizers with thresholds
+exceeding the original optimum by $o(c^{1/3})$.
+\end{result}
+The proof is in \suppsection{sec:shells-supp}.
+
+Shells inside the terminal contact behave differently. With the
+constrained signs taken nonpositive, the canonical profile
+$-G_N$ vanishes simply at $t_m$ and is positive immediately inside
+it. A shell inserted just inside the finite-$c$ optimum therefore
+cannot be accommodated by a profile whose cutoff stays near $t_m$,
+and the next cutoff allowed by quadrature is $t_{m+1}$: one added
+shell moves the threshold by a full node gap.
+
+\begin{result}[Insertion of a shell at the terminal contact]{Theorem}
+\label{thm:terminal-shell-jump}
+Fix Hermite--Biehler data as above and the first $m-1$ shells with
+offsets $o(c^{1/3})$. Write $E_c(u)=c/\pi^2-(u/\beta_1)c^{1/3}$.
+Let $B_c$ be the weak optimal threshold in any one of the three
+continuous-integrable Hankel problems (either eigenvalue or
+Cohn--Elkies). Assume
+$B_c=E_c(t_m)+o(c^{1/3})$.
+This holds for the eigenfunction problems by \ref{gt:7.5} and
+\ref{thm:hb-construction}, and for Cohn--Elkies under the canonical
+Laplace condition of \ref{thm:ce-canonical-iff}.
+Add one physical shell $s_c=E_c(w_c)$ with $w_c\to t_m$; let
+$W_c$ and $S_c$ be the new weak and strict infimal thresholds,
+where strictness is required only at this added site.
+\begin{enumerate}
+\item If $s_c\ge B_c$, then $W_c=B_c$. If $s_c>B_c$, then
+every original minimizer has the strict added-site sign for all
+sufficiently large $c$, so $S_c=B_c$.
+\item Along the indicated branches,
+\[
+ W_c=E_c(t_{m+1})+o(c^{1/3})\quad(s_c<B_c),\qquad
+ S_c=E_c(t_{m+1})+o(c^{1/3})\quad(s_c\le B_c).
+\]
+For Cohn--Elkies in integer dimensions the two inward-branch
+asymptotics also hold for the Schwartz infima, including the
+strict added-site case at $s_c=B_c$.
+For $m=1$ both Schwartz infima equal $B_c$ on the exterior
+branch $s_c>B_c$.
+\end{enumerate}
+\end{result}
+The proof and its extension to fold families with exact local
+holomorphy are in \suppsection{sec:shells-supp}.
+Local $C^1$ convergence controls the sign between nearby sites.
+Orient the profiles to have nonpositive constrained signs.
+For an inward site, any limiting cutoff above $t_{m+1}$ forces the
+canonical profile $-G_N/\|G_N\|_1$ by quadrature and rigidity.
+Its positive slope at $t_m$, together with the ray sign and the
+added-site sign, extends the terminal ray to the added site
+(or past it if strict). This contradicts optimality of $B_c$.
+The matching upper bound uses a separate lift.
+
+The discontinuity in \ref{thm:terminal-shell-jump} is centred
+at the actual finite-$c$ optimum, not at its leading Airy
+approximation. For the unconditioned problems the supplementary refinement
+\ref{thm:ct-upper} gives $B_c=E_c(a_1)+c_0^{\varepsilon}+
+(9\pi^2A^2/25)c^{-1/3}+o(c^{-1/3})$ (use $\varepsilon=-1$ for
+Cohn--Elkies). Thus for a shell $E_c(a_1)+r$ with fixed offset $r$,
+the weak and strict thresholds keep the first Airy zero if
+$r>c_0^{\varepsilon}$ and jump to the second if
+$r\le c_0^{\varepsilon}$; equality is on the inward branch because
+the coefficient of $c^{-1/3}$ is positive. In particular the fixed
+Airy shell $r=0$ is strictly exterior for both signs and Cohn--Elkies.
+Choosing $c_0^{+}<r<c_0^{-}$ amplifies the constant-order parity
+splitting to Airy order: the positive-eigenvalue threshold is
+unchanged, whereas the other two become $E_c(a_2)+o(c^{1/3})$.
+
+For Cohn--Elkies the increase of the squared radius divided by two
+on the inward branch is $(t_m-t_{m+1})c^{1/3}/\beta_1+o(c^{1/3})$.
+The corresponding ratio of the bounds obtained from the weak
+continuous-integrable LP infima (with and without the added shell,
+in integer dimensions) is therefore
+\[
+ \left(\frac{W_c}{B_c}\right)^c
+ =\exp\!\left(\frac{\pi^2(t_m-t_{m+1})}{\beta_1}c^{1/3}
+                 +o(c^{1/3})\right).
+\]
+Even an arbitrarily small inward displacement of a canonical
+terminal shell thus has a stretched-exponential cost in the bound.
+For $m=1$ this is the usual unconditioned Cohn--Elkies LP bound
+compared with the one subject to the additional shell sign.

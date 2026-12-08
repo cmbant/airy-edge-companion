@@ -1,0 +1,3 @@
+PASS K.4(1) analytic real collar: h_4/xi^2 < -0.59999, w_4 < 0.037,
+  M15 < 69000, signed M_e05 < 0.397, q_orig < -2.99
+ALL PASS (exact rational; no subdivisions)

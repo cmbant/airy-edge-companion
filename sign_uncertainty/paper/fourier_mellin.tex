@@ -1,0 +1,168 @@
+\section{Fourier and Mellin coordinates}\label{sec:fourier-mellin}
+
+The radial Fourier transform gives a Hankel sign problem whose
+dimension parameter can be varied continuously. In Mellin
+coordinates the transform is a reflection, and a bound on the
+edges of the strip gives the Airy scaling in the interior.
+
+For a radial function write $f(\Delta)$ for its value at $|x|=\sqrt{2\Delta}$.
+For real $c>1/2$ we use the normalized Hankel transform
+\begin{equation}\label{eq:hankel}
+  \widehat f(\Delta)=\int_0^\infty f(s)K^{(c)}(\Delta,s)\rho_0(s)\,ds,\qquad
+  \rho_0(s)=\frac{(2\pi)^c}{\Gamma(c)}s^{c-1},
+\end{equation}
+where $K^{(c)}(\Delta,s)=\Gamma(c)(2\pi\sqrt{\Delta s})^{1-c}
+J_{c-1}(4\pi\sqrt{\Delta s})$. For $d=2c$ integral this is the radial Fourier
+transform with kernel $e^{-2\pi i x\cdot y}$. The integral representation
+of $J_{c-1}$ gives $|K^{(c)}|\le1$ for $c>1/2$.
+The strip majorant and Airy estimates below are stated for $c\ge1$;
+Mellin reflection and the finite-parameter arguments of
+Section~\ref{sec:thresholds} hold for all $c>1/2$. Write $M[f]=\int_0^\infty |f|\rho_0$
+and let $\mathcal A_c^\varepsilon$ consist of real continuous functions of
+finite $M[f]$ with $\widehat f=\varepsilon f$. A nonzero member is feasible
+at $T$ if $f\ge0$ on $[T,\infty)$ and $\varepsilon f(0)=\int f\rho_0\le0$.
+Write $T_c^\varepsilon$ for the infimum of feasible thresholds.
+This uses the relaxed origin inequality for both eigenvalues;
+imposing $f(0)=0$ instead gives the same infimum by
+\ref{gt:7.9b}.
+For the same real $c>1/2$, write $T_c^{\rm CE}$ for the infimum of $T$
+over real continuous mutual Hankel transforms $h,g$ of finite
+$M[h],M[g]$ such that $h(0)=g(0)>0$, $g\ge0$ on $[0,\infty)$ and $h\le0$ on $[T,\infty)$.
+This is a Hankel sign problem; its Euclidean Cohn--Elkies interpretation
+requires integer $d=2c$.
+
+For every such pair the difference $f=g-h$ satisfies
+$\widehat f=-f$, $f(0)=0$, and $f\ge g\ge0$ wherever $h\le0$.
+It is nonzero: if $f=0$, then $h=g\ge0$ has compact support, and its
+Hankel transform is entire in $\Delta$ by the normalized Bessel power
+series, locally uniform for the integration variable in a compact
+interval. Since $\widehat h=h$ vanishes on a ray, it is identically zero,
+contradicting $h(0)>0$. Thus $T_c^-\le T_c^{\rm CE}$, and the same
+comparison holds with additional signs at any prescribed positive sites.
+
+Write
+\begin{equation}
+ \Mt_f(z)=\frac{(2\pi)^z}{\Gamma(z)}
+             \int_0^\infty f(\Delta)\Delta^{z-1}\,d\Delta
+ \qquad (0<\operatorname{Re}z<c).
+\end{equation}
+Reflection gives equal bounds on the two edges of this strip for
+an eigenfunction, as detailed in \ref{gt:7.4} below. Combining the strip majorant
+with the Gamma factor in Mellin inversion gives the exponential
+factor $\exp(c\Pi_{\mathrm M}(\zeta;\xi))$, with $\zeta=1-z/c$
+and $\xi=\Delta/c$ (\ref{mat:T2}).
+\begin{equation}
+ \Pi_{\mathrm M}(\zeta;\xi)=\zeta\log(\pi^2\xi)+
+ \int_0^\zeta\log\frac{\tan(\pi t/2)}{\pi t/2}\,dt
+ =\zeta\log(\pi^2\xi)+\frac{\pi^2}{36}\zeta^3+O(\zeta^5).
+\end{equation}
+At $\xi=1/\pi^2$ the linear term vanishes, leaving a cubic
+turning point. To keep both terms of order one in the exponent
+as $c\to\infty$, put $\zeta=(3/\pi^2)^{1/3}c^{-1/3}w$ and
+$\xi=1/\pi^2-(u/\beta_1)c^{-2/3}$, with $\beta_1$ as in
+\eqref{eq:intro-constants}. Then
+\begin{equation}
+ c\Pi_{\mathrm M}(\zeta;\xi)=\frac{w^3}{12}-uw+O(c^{-2/3})
+\end{equation}
+uniformly for bounded $u,w$. This explains the $c^{1/3}$ scale
+in $\Delta$ and the cubic Airy phase in
+Appendix~\ref{app:mellin-proofs}. For a radial function $f$, define
+its signed density in the Airy coordinate by
+\begin{equation}\label{eq:window-profile}
+ \Psi_{f,c}(u)=\frac{c^{1/3}}{\beta_1}(f\rho_0)
+       \left(\frac{c}{\pi^2}-\frac{u}{\beta_1}c^{1/3}\right),
+\end{equation}
+extended by zero outside the physical interval.
+The change of variables gives
+\begin{equation}
+ \|\Psi_{f,c}\|_1=M[f],\qquad
+ \int_{\mathbb R}\Psi_{f,c}(u)\,du=\int_0^\infty f\rho_0.
+\end{equation}
+For an eigenfunction the signed integral is $\varepsilon f(0)$.
+The variable $u$ increases towards the origin: the terminal sign
+$f\ge0$ for $\Delta\ge T$ becomes $\Psi_{f,c}\ge0$ for
+$u\le\beta_1(c/\pi^2-T)c^{-1/3}$.
+For the quantitative argument, the exact Langer
+coordinate $\widetilde u$ makes the saddle phase $-4\widetilde u^{3/2}/3$.
+On bounded windows it equals $u+O(c^{-2/3})$ by \ref{gt:7.7b}.
+
+The following lemma records the reflection symmetry and the exponential
+bound on the whole strip. Its proof is in Appendix~\ref{app:mellin-proofs}.
+\begin{result}[Mellin strip and its majorant]{Lemma}\label{gt:7.4}\label{lem:mellin-reflection}
+\begin{enumerate}
+\item For $c>1/2$, let $f,g$ be continuous mutual Hankel transforms with
+$M[f],M[g]<\infty$. Their normalized Mellin transforms are holomorphic
+on $0<\Rp z<c$, extend continuously to the closed strip with
+$\Mt_f(0)=f(0)$ and $\Mt_g(0)=g(0)$, and satisfy
+\begin{equation}\label{eq:hankel-mellin-pair}
+ \Mt_g(z)=\Mt_f(c-z).
+\end{equation}
+In particular, if $g=\varepsilon f$ with $\varepsilon=\pm1$, then
+$\Mt_f(c-z)=\varepsilon\Mt_f(z)$ and
+$|\Mt_f(c+ic\nu)|=|\Mt_f(-ic\nu)|\le\Gamma(c)M[f]/|\Gamma(c(1+i\nu))|$.
+\item Assume $c\ge1$ and $f\in\gA_c^\varepsilon$. Let $\mathcal{H}(\zeta):=\int_0^\zeta\log[(1-z)\tan(\pi z/2)/z]\,dz$. Then $\Rp\mathcal{H}$ is the harmonic function of linear growth on $0\le\Rp\zeta\le 1$ with boundary values $h_B(\nu)=\nu\arctan\nu-\tf12\log(1+\nu^2)$ on both edges $\zeta=-i\nu$ and $\zeta=1-i\nu$, and
+\begin{equation}\label{eq:mellin-majorant}
+|\Mt_f(c(1-\zeta))|\le M[f]\,|1+\zeta|^{1/2}\exp(c\,\Rp\mathcal{H}(\zeta)+1/(6c)).
+\end{equation}
+\end{enumerate}
+\end{result}
+
+For bounded-mass sequences of eigenfunctions the window profiles
+have subsequential limits in the class defined below. The cubic
+phase $w^3/12-uw$ has a saddle at $w=2\sqrt u$, with value
+$-4u^{3/2}/3$ on the principal branch. This gives the envelope
+\begin{equation}\label{eq:airy-envelope}
+ e(z)=\exp\!\left(-\tfrac43\operatorname{Re}z^{3/2}\right)
+\end{equation}
+where we take the principal branch. The Airy growth class
+$\mathcal G$ consists of real entire functions $F$ in
+$L^1(\mathbb R)$ that satisfy
+\begin{equation}\label{eq:airy-class}
+ |F(z)|\le C(1+|z|)^n e(z)
+\end{equation}
+for some $C$ and $n$.
+
+We reserve $\Phi$ for Airy translates and $\Psi$ for rescaled
+densities (of unit mass in absolute value when $M[f]=1$).
+The Mellin, imaginary-edge and cubic model phases are denoted by
+$\Pi_{\mathrm M}$, $\Pi$ and $\Pi_0$ respectively
+(Appendix~\ref{mat:sec}), where the strip exponent $\Upsilon$
+is also defined. In the quantitative estimates the Airy window
+is the disc $|u|\le\mathfrak W_c^2$, with
+$\mathfrak W_c\asymp c^{1/3}$, and $\upsilon_c$ is the envelope
+slope of \ref{ft:H2}. The rational Airy seeds
+$\mathcal R_{\Ai}$ are defined in Appendix~\ref{sec:u1c}.
+Auxiliary estimates may use local notation where explicitly defined.
+
+\begin{result}[Compactness in the Airy window]{Lemma}\label{lem:radial-compactness}
+Let $f_c\in\mathcal A_c^\varepsilon$ with $M[f_c]\le M_0$. There are
+absolute constants $C,\kappa>0$ such that for $c$ sufficiently large and
+$1\le r\le c^{2/3}/48$,
+\begin{equation}\label{eq:deep-lobe}
+ \left|(f_c\rho_0)(c/\pi^2-rc^{1/3})\right|
+ \le CM_0c^{-1/3}r^{-1/4}e^{-5r^{3/2}}.
+\end{equation}
+For $R\ge1$ the absolute mass below $c/\pi^2-Rc^{1/3}$ is at most
+$CM_0(e^{-5R^{3/2}}+e^{-\kappa c})$.
+On every sequence $c\to\infty$ a subsequence of $\Psi_{f_c,c}$ converges
+locally uniformly on $\mathbb R$, together with its first derivative,
+to the restriction of an entire, real-on-real function $F\in\mathcal G$.
+The limit satisfies $\|F\|_1\le\liminf M[f_c]$ along that subsequence.
+\end{result}
+
+The proof, in Appendix~\ref{app:mellin-proofs}, inverts the Mellin transform on a vertical line close to the edge, bounds the integrand by the majorant of \ref{gt:7.4}, and passes to the limit after the Airy rescaling.
+The deep-lobe mass bound gives uniform tightness as $u\to+\infty$.
+
+Geometrically, the Airy coordinate reverses the radial half-line
+about the turning point $\Delta=c/\pi^2$, where $u=0$. The interior
+$\Delta<c/\pi^2$ becomes the lobe $u>0$, where the rescaled density
+decays like the envelope $e(u)$ of \eqref{eq:airy-envelope}; the
+exterior becomes the band $u<0$, where Airy functions oscillate.
+Thresholds at Airy scale lie in the band, and the exterior sign
+condition becomes a sign condition on a left half-line
+$u\le u_T$. The origin condition makes the integral of the limit
+nonpositive. The limiting problem is therefore a sign problem for
+functions in $\mathcal G$ on the real line.
+In the next section we combine it with the ray sign and
+\ref{lem:qual-compact} to rule out a zero limit and preserve the
+signed-integral inequality.

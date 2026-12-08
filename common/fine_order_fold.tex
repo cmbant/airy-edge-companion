@@ -1,0 +1,42 @@
+\begin{result}[Fine-order fold reduction]{Lemma}\label{fj:lemma}
+Let $\Theta(s,a)$ be jointly real analytic near $(0,0)$ and odd in $s$, so $\Theta(s,a)=s h(s^2,a)$ with $h$ analytic. Use the cubic fold $as+s^3/3$.
+\begin{enumerate}
+\item The unique analytic saddle shift is $\psi(a)=h(-a,a)$: one has
+\begin{equation}\label{fj:phase}
+ \Theta(s,a)=s\psi(a)+s(s^2+a)H(s^2,a)
+\end{equation}
+with $H$ analytic. If $\Theta(s,a)=\theta(t(s,a))$, $\theta(t)=\theta_1t+\theta_3t^3+O(t^5)$ and $t(\sqrt{-a},a)=k\sqrt{-a}+m(-a)^{3/2}+O((-a)^{5/2})$, then $\psi(a)=k\theta_1-(m\theta_1+k^3\theta_3)a+O(a^2)$.
+The exact cubic parameter of $as+s^3/3+\lambda\Theta(s,a)$ (the critical-value branch continuing $a$ at $\lambda=0$) is $a+\lambda\psi(a)+O(\lambda^2)$, uniformly near the fold, including the collision.
+\item Let $\psi_n(a)=p_n+\gamma_n a+O(a^2)$ be real on the real axis and holomorphic and uniformly bounded on a fixed complex disc about zero. Put
+\[
+ J_n(u)=u+2^{-2/3}n^{-1/3}\psi_n(2^{2/3}n^{-2/3}u),
+ \qquad b_n=2^{-2/3}p_n .
+\]
+On a smaller scaled disc its inverse $I_n$ satisfies
+\begin{equation}\label{fj:inverse}
+ I_n(z)=z-2^{-2/3}n^{-1/3}\psi_n(2^{2/3}n^{-2/3}z)+O(n^{-4/3})
+ =z-b_n n^{-1/3}-\gamma_n z/n+O(n^{-4/3}+n^{-5/3}|z|^2).
+\end{equation}
+Both derivatives are $1+O(n^{-1})$. For a physical chart $D_n(u)=nD(n^{-2/3}u)$ with $D$ analytic, $D(v)=d_0-\ell v+Bv^2+O(v^3)$, $\ell>0$, let $a_1<0$ be the first Airy zero and set
+\[
+ A=\ell|a_1|,\quad C_{0,n}=\ell b_n,\quad C_1=B a_1^2,\quad
+ D_{2,n}=\frac{2C_{0,n}C_1}{A}-A\gamma_n .
+\]
+Uniformly for bounded real $z$,
+\begin{equation}\label{fj:transport}
+ \begin{aligned}
+ D_n(I_n(z))={}&nd_0+A n^{1/3}+C_{0,n}+C_1 n^{-1/3}+D_{2,n}n^{-2/3}\\
+ &-\ell n^{1/3}(z-a_1)+O(n^{-1}+n^{-1/3}|z-a_1|).
+ \end{aligned}
+\end{equation}
+For fixed jets, $z-a_1=o(n^{-1})$ fixes all five coefficients; for varying jets the displayed formula retains their $n$-dependence. Writing $u_{\rm ref}=I_n(a_1)$, one also has
+\[
+ D_n(u)-D_n(u_{\rm ref})=\bigl(-\ell n^{1/3}+O(n^{-1/3})\bigr)(u-u_{\rm ref})
+\]
+for bounded real $u$. Thus one-sided errors in either coordinate transfer in both directions, with reversed sign and factor $\ell n^{1/3}(1+O(n^{-2/3}))$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+For (1), subtract $h(-a,a)$ from $h(s^2,a)$ and divide by $s^2+a$ using the analytic divided difference. Evaluation at $s=\sqrt{-a}$ for $a<0$ gives uniqueness by analytic continuation; dividing the stated saddle expansion of $\theta(t)$ by $\sqrt{-a}$ gives the jet formula. For the perturbed phase let $w$ be the squared saddle, solving $a+w+\lambda(h+2wh_w)(w,a)=0$ analytically by the implicit-function theorem. Its signed critical value is $-\frac23 w^{3/2}(1+3\lambda h_w(w,a))$ (with the continued square root). Hence the exact cubic parameter is $-w(1+3\lambda h_w(w,a))^{2/3}$. At $\lambda=0$, $w=-a$ and $\partial_\lambda w=-(h+2wh_w)(-a,a)$, so the parameter derivative is $-\partial_\lambda w-2wh_w=h(-a,a)$. Analyticity on a fixed smaller neighbourhood supplies the uniform quadratic error even at $w=0$. This is a parameter shift, not subtraction of the unperturbed saddle phase from the Airy action.
+For (2), $J_n-u=O(n^{-1/3})$ and $J_n'=1+O(n^{-1})$ on the scaled disc, so injectivity and Rouch\'e's theorem give the inverse on a smaller disc. Substituting $I_n(z)=z+O(n^{-1/3})$ back into $J_n$ gives \eqref{fj:inverse}. At $z=a_1$, insert that expansion into $D_n=nd_0-\ell n^{1/3}u+Bn^{-1/3}u^2+O(n^{-1})$; the $n^{-2/3}$ term is $2B|a_1|b_n-A\gamma_n=D_{2,n}$. On bounded real intervals, $D_n'=-\ell n^{1/3}+O(n^{-1/3})$ and $I_n'=1+O(n^{-1})$, so the same derivative estimate holds for $D_n\circ I_n$. The mean-value theorem proves \eqref{fj:transport} and the two error transfers.
+\end{proof}

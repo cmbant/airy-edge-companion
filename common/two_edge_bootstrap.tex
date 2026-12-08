@@ -1,0 +1,575 @@
+\emergencystretch=4em
+\section{Two-edge bootstrap: from local Airy stability to a bounded remainder}\label{teb:sec}
+
+This appendix proves the analytic engine that turns the local Airy
+picture into a bound at finite $c$. After the Langer change of
+variable, a feasible test is represented by a function $\widetilde\Psi$,
+holomorphic on the disc $|\tilde u|\le \Wwin_c^2=2b^2c^{2/3}$ and real
+on the real axis. On the real axis $\widetilde\Psi$ is, to leading
+order, the Airy extremal for the quadrature at hand (one Airy level,
+two Clark levels, or a polynomial Hermite--Biehler configuration).
+The sign constraint holds to the left of a cutoff, the
+\emph{threshold} $\tilde u_T$, which need not be a sign change. The
+test is a \emph{violator} if the threshold lies above the
+corresponding Airy node $u_*$, at displacement $\tilde x=\tilde
+u_T-u_*>0$. The bounded-remainder results need $K:=c^{1/3}\tilde x$
+to stay bounded.
+\ifdefined\cftHasPaperI
+In this paper the tests are Hankel eigenfunctions, including the
+negative projection of a Cohn--Elkies pair, and the engine gives the
+lower half of the bounded remainder of \ref{thm:hb-thresholds}; its
+use is in Section~\ref{sec:thresholds}.
+\fi
+\ifdefined\cftHasPaperII
+In this paper the tests are crossing tests of the modular bootstrap, and the engine gives the bounded remainder in the central-charge expansion of the spinless gap; its use is outlined in Section~\ref{sec:mechanism}, and the verification of its hypotheses for the Virasoro and related problems is in the supplement~\cite{modular-supplement}.
+\fi
+
+The argument has four parts. (i) Local stability (\ref{teb:quant_c1} and \ref{teb:quant_c1_hb}) shows, from an a-priori envelope and the sign and mass data of the test, that $\widetilde\Psi$ converges in $C^1$ to the Airy extremal on compact sets, which fixes its slope at the first node. (ii) The bootstrap (\ref{teb:bootstrap}) evaluates the quadrature of Appendix~\ref{app:airy} on a large good circle for a contour shifted by $\ell$; it turns a bound $L$ on the envelope of $\widetilde\Psi$ near the circle into a bound $K=O(1+\log L)$ on the displacement. (iii) The Mellin band reduction (\ref{teb:mellin}), built on the Poisson representation by the two edges of the Mellin strip $0<\operatorname{Re}\zeta<1$ (\ref{teb:kernel}) and an oscillatory-integral lemma (\ref{teb:edge-osc}), shows that the envelope is bounded in terms of the band moments $B_1,B_2$ of the test. (iv) Together these close the loop: $L\le C(1+\log L)$ forces $L$, and then $K$, to be bounded (\ref{teb:mellin_o1}). All estimates apply to both signs of the strip reflection.
+
+\subsection*{Local stability at the Airy nodes and the shifted-contour bootstrap}
+
+The hypotheses on $\widetilde\Psi$ come in two groups. The first (hypothesis \ref{teb:Q1} below) is an a-priori envelope: $\widetilde\Psi$ is bounded by a multiple of the weight $e$ times a negative power of $\operatorname{Re}\sqrt u$ (the distance to the cut in the unfolded variable $u=-z^2$ of Appendix~\ref{app:airy}). Two forms occur in the applications, called type~(I) and type~(II); type~(II) allows an extra factor $e^{\upsilon_c\operatorname{Re}\sqrt u}$ with $\upsilon_c\to0$ and a different power of $|u|$, and is the form available for fixed-weight problems, with the bound near the cut now derived from either envelope. The second group (hypothesis \ref{teb:Q2}) is the real-axis information coming from the sign constraint and the normalization of the test: $\widetilde\Psi$ is nonnegative, up to an exponentially small error, to the left of the threshold, has total variation about $1$, and its negative part to the right of the threshold carries mass about $\tfrac12$.
+
+Fix a level parameter: either \emph{one level} ($\alpha=0$, $\psi_0:=\Ai$, Airy nodes $z_n:=a_n$, weights $w_n^*:=\Ai'(a_n)^2$, threshold node $u_*:=a_1$, node gap $\delta_*:=a_1-a_2>0$, target extremal $G_0:=f_*/(2L_*)$ with $f_*(u):=\Ai(u)^2/(a_1-u)$ and $L_*:=\int_{a_1}^\infty\Ai^2/(u-a_1)=\frac12\|f_*\|_1$), or \emph{two levels} ($\alpha\in(-\pi/2,\pi/2]\setminus\{0\}$, $\psi_\alpha:=\cos\alpha\,\Ai-\sin\alpha\,\Ai'$, Clark nodes $z_n:=z_n(\alpha)$ of $\psi_\alpha$ from \ref{gt:1.0}, weights $w_n^*:=K(z_n,z_n)$, prescribed lobe node $u_1:=z_1(\alpha)>a_1$, threshold node $u_*:=z_2(\alpha)\in(a_2,a_1)$, node gap $\delta_*:=z_2(\alpha)-z_3(\alpha)>0$, target extremal $G_\alpha:=g_\alpha/\|g_\alpha\|_1$ with $g_\alpha(u):=\psi_\alpha(u)^2/((u-u_1)(u-z_2))$). The weight is $e(u)=\exp(-\tfrac43\operatorname{Re}u^{3/2})$ of Appendix~\ref{app:airy}, so that $|e(u)|=e(u)$ (the modulus is kept in formulas below for emphasis).
+
+These two cases are the Hermite--Biehler pairs $(P,Q)=(1,0)$ and $(P,Q)=(\cos\alpha,-\sin\alpha)$ (with $m_0=1,2$), and the stability statement is proved once for all Hermite--Biehler pairs: \ref{teb:quant_c1_hb} below is the single proof, and \ref{teb:quant_c1} (Airy/Clark) and \ref{teb:quant_c1_near} (near-threshold tests) are its special cases. Fix real polynomials $P,Q$, not both zero, such that $Q+iP$ is a Hermite--Biehler polynomial (a nonzero constant or all roots in $\C_-$), and put $N:=P\Ai+Q\Ai'$, $M:=P\Bi+Q\Bi'$, $D:=P(P+Q')-Q(P'+uQ)$, $p:=\deg P$, $q:=\deg Q$ ($\deg 0:=-\infty$), and $m_0:=\max(2p+1,2q+2)\ge 1$. Let $t_1>t_2>\cdots$ be the real, simple zeros of $N$, with weights $w_n^*:=N'(t_n)^2/D(t_n)>0$ and good-circle contour bound $|P_{N,R}(H)-I_R(H)|\le C_N\oint_{|u|=R}|H|/|e|\,|du|$ from \ref{gt:1.0p} and \ref{gt:1.0pp}, and put $u_*:=t_{m_0}\le a_1<0$ (\ref{ap:thmB}), $\delta_*:=t_{m_0}-t_{m_0+1}>0$, $p_N(z):=\prod_{j=1}^{m_0}(t_j-z)$, $h_N(z):=N(z)^2/p_N(z)$ (the profile $G_N$ of \eqref{eq:hb-profile}), and $\overline G_N:=h_N/\|h_N\|_1$ (the $L^1$-normalized target extremal). For $(1,0)$: $N=\Ai$, $m_0=1$, $t_n=a_n$, and $\overline G_N=G_0$ above, since $f_*=h_N$. For $(\cos\alpha,-\sin\alpha)$: $N=\psi_\alpha$, $m_0=2$, $t_n=z_n(\alpha)$, $t_1=u_1$, $t_2=u_*$ and $\overline G_N=G_\alpha$; the weights agree, since at a zero $t$ of $N$ one has $N'(t)=sD(t)$ and $s^2D(t)=K(t,t)$ for some $s\ne0$ (proof of \ref{gt:1.0pp}(1)).
+
+\begin{result}[quantitative Hermite--Biehler $C^1$ stability without compactness in $c$]{Proposition}\label{teb:quant_c1_hb}\label{prop:hb-local-stability}
+Let $(P,Q)$, $N$, $m_0$, $t_j$, $w_n^*$, $u_*=t_{m_0}$, $\delta_*$, $\overline G_N$ be as above. Fix $b,C_0,\kappa>0$ and let $d_c\ge0$ tend to zero (for fixed offsets take $d_c=\max(D_1,K_1)c^{-1/3}$, with fixed $D_1,K_1\ge0$). Consider any family of functions $\widetilde\Psi$ indexed by $c\ge c_0$, holomorphic on $|u|\le \Wwin_c^2:=2b^2c^{2/3}$ and real on $\R$, with a threshold $\tilde u_T\ge t_{m_0}-d_c$ in the real chart (a \emph{violator} if $\tilde x:=\tilde u_T-t_{m_0}>0$), satisfying:
+\begin{enumerate}
+\tagitem{teb:Q1}{(Q1)} \emph{(A-priori envelope.)} On $|u|\le \Wwin_c^2$, $u\notin(-\infty,0]$, $\widetilde\Psi$ obeys either type~\textup{(I)} ($|\widetilde\Psi(u)|\le C_0|e(u)|(\operatorname{Re}\sqrt u)^{-1/2}$) or type~\textup{(II)} ($|\widetilde\Psi(u)|\le C_0|e(u)|e^{\upsilon_c\operatorname{Re}\sqrt u}|u|^{-1/2}(\operatorname{Re}\sqrt u)^{-1}$ with $0\le\upsilon_c\le C_0c^{-1/3}\log c$).
+\tagitem{teb:Q2N}{(Q2$_N$)} \emph{(Real-axis transport, mass, and prescribed nodes.)} On $[-\Wwin_c^2,\Wwin_c^2]$, $\widetilde\Psi\ge-r_\infty$ on $[-\Wwin_c^2,\tilde u_T]$ with $0\le r_\infty\le C_0c^{1/3}e^{-\kappa c}$; $\int_{-\Wwin_c^2}^{\Wwin_c^2}|\widetilde\Psi|\le 1+\eta_{\mathrm{tr}}$, $\int_{\tilde u_T}^{\Wwin_c^2}\widetilde\Psi_-\ge\frac12-\eta_{\mathrm{tr}}$, and $\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\le\eta_{\mathrm{tr}}$ for all $0\le R'\le \Wwin_c^2$ with $-R'<\tilde u_T$, where $0\le\eta_{\mathrm{tr}}=o(1)$. Moreover, for each $1\le j\le m_0-1$ there is a point $\tilde u_{j,c}\in\R$ with $|\tilde u_{j,c}-t_j|\le d_c$ and $\widetilde\Psi(\tilde u_{j,c})\ge-r_\infty$.
+\end{enumerate}
+Put $\delta_c=\max(4\upsilon_c,40\pi\log \Wwin_c/\Wwin_c)$ (with $\upsilon_c=0$ in type~\textup{(I)}) and $E_c=\delta_c+d_c+\eta_{\mathrm{tr}}$. The multiplicative constants in (1)--(3) depend effectively only on $(C_0,P,Q)$ (and on $R_1$ in (1)); the parameters $b$ and $\kappa$ enter only the threshold ``$c$ large'' and $E_c$, and the thresholds additionally depend on the moduli of convergence of $d_c,\eta_{\mathrm{tr}}$. No compactness in $c$ is needed:
+\begin{enumerate}
+\item[\textup{(1)}] \emph{(Quantitative $C^1$ convergence.)} For every fixed $R_1\ge1$, $\|\widetilde\Psi-\overline G_N\|_{C^1(\bar D(0,R_1))}\le C(R_1)E_c^{1/6}$ for all sufficiently large $c$. The same rate holds in $L^1$ after extending the real-disc density by zero. In particular fixed offsets and exponentially small transport slack give $O_{R_1}(c^{-1/18}(\log c)^{1/6})$.
+\item[\textup{(2)}] \emph{(Effective local $C^1$ stability and $\theta$-slope lower bound for violators.)} Put $\kappa_*:=|\overline G_N'(t_{m_0})|/4>0$ and $C_1:=1+\max_{1\le j\le m_0}\sup_{[t_j-1,t_j+1]}|\overline G_N'|$. There are effective $\eta_0=\eta_0(P,Q)\in(0,\min(\delta_*,\frac12)]$ and $c_1'$ such that every violator with $c\ge c_1'$ satisfies $\tilde x\le CE_c\le\eta_0$ for an effective $C$ (in particular $\tilde u_T\in[-|t_{m_0}|-1,0)$), $|\widetilde\Psi'|\le C_1$ on $\bigcup_{j=1}^{m_0}[t_j-1,t_j+1]$, $\widetilde\Psi'\le-2\kappa_*$ on $[t_{m_0},t_{m_0}+\eta_0]$, and, for every $\theta\in(0,1)$,
+\begin{equation}
+\widetilde\Psi(t_{m_0}+\theta\tilde x)\ \ge\ 2\kappa_*(1-\theta)\tilde x-r_\infty.
+\end{equation}
+\item[\textup{(3)}] \emph{(Slopes at the nodes, for every admissible threshold.)} With $\kappa_*,\eta_0,c_1'$ as in \textup{(2)}: for $c\ge c_1'$ and every threshold $\tilde u_T\ge t_{m_0}-d_c$ satisfying \ref{teb:Q2N} (violator or not), $|\widetilde\Psi'|\le1+\sup_{[t_j-1,t_j+1]}|\overline G_N'|$ on $[t_j-1,t_j+1]$ ($1\le j\le m_0$), $\widetilde\Psi'\le-2\kappa_*$ on $[t_{m_0}-\eta_0,t_{m_0}+\eta_0]$, and $(-1)^{m_0-j+1}\widetilde\Psi'\ge\lambda_j:=|\overline G_N'(t_j)|/2>0$ on $[t_j-\eta_0,t_j+\eta_0]$ ($1\le j<m_0$).
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Write $F=\widetilde\Psi$, $\Wwin=\Wwin_c$, $\delta=\delta_c$, $E_c=\epsilon$, $m=m_0$, $h=h_N$ and $\omega_j=1/w_j^*$. All constants may depend on the fixed data. The asymptotics of \ref{gt:1.0p} give $\omega_j\asymp X_j^{-1/2}$, $X_j=1+|t_j|$, $m-2\kappa_N=3/2$, where $\kappa_N=p-1/4$ for $p>q$ and $q+1/4$ otherwise. In particular $|h(-x)|\le C(1+x)^{-3/2}$ for $x\ge0$, and $h$ has exponential decay on the positive ray.
+
+\emph{1. Shifted nodal bound.}
+Both envelopes give $|F(u)|\le C(1+|u|)^{1/2}e(u)$ for $|u|\le \Wwin^2-1$ with $\upsilon_c\sqrt{|u|+1}\le1$. Indeed, take logarithmic subharmonic means on the disc of radius $\rho=\frac12(1+|u|)^{-1/2}$. The logarithm of $e$ varies there by $O(1)$. Off the cut $\operatorname{Re}\sqrt v\ge|\operatorname{Im}v|/(2\sqrt{|v|})$, and the average of $\log(1/|\operatorname{Im}v|)$ is at most $\log(1/\rho)+C$. The type~(I) bound is thus $C(1+|u|)^{1/4}\rho^{-1/2}e(u)$, and type~(II) is $C\rho^{-1}e(u)$. This also gives uniform Cauchy bounds on every fixed compact disc. On the positive ray $u\ge3$ the original envelopes imply $|F(u)|\le C e^{-u^{3/2}}$ for large $c$. The negative-mass condition therefore forces $\tilde u_T\le U_0$ for some fixed effective $U_0$.
+
+Take a good radius $R_b\in[\Wwin^2/2,\Wwin^2/2+1]$, $a=\sqrt{R_b}$, $k=\lceil4\log \Wwin\rceil$, and apply \ref{gt:1.0pp}(2) to $H(u)=(1+u/R_b)^{k+1}F(u+\delta)$. On the upper circle set $s=\sin\varphi$, $u=R_b e^{i(\pi-2\varphi)}$; then $\operatorname{Re}\sqrt u=as$, $|1+u/R_b|=2s$, $|e(u+\delta)|/e(u)\le e^{-2\delta as}$. Type~(II) also has $\upsilon_c\operatorname{Re}\sqrt{u+\delta}-2\delta as\le1-\frac32\delta as$, since $\operatorname{Re}\sqrt{u+\delta}\le as+O(\delta/a)$ and $\delta\ge4\upsilon_c$. In either type extract
+\[
+ (2s)^k e^{-\delta as}\le (2k/(e\delta a))^k.
+\]
+The remaining arc integral is $O(\Wwin^{3/2})$ in type~(I) (weight $s^{1/2}$), and $O(1)$ in type~(II) (weight $1$). The choice of $\delta,k$ makes the defect $O(\Wwin^{-6})$, including the reflected arc.
+
+On the line write $W(v)=(1+(v-\delta)/R_b)^{k+1}$. It is increasing on the integration interval. Split at $\tilde u_T$: on its left the replacement of $W$ by $W(\tilde u_T)$ costs at most $2R_b W(U_0)r_\infty$, by the sign constraint; on its right the replacement costs $O((k+1)/R_b)$, by the variation bound on bounded intervals and exponential positive-ray decay. More explicitly, there $|W(v)-W(\tilde u_T)|\le C(k+1)(1+|v|)R_b^{-1}\exp((k+1)(1+|v|+U_0)/R_b)$, integrable against that decay. Apply the signed-integral hypothesis at $R'=R_b-\delta$.
+The positive-axis envelope on the real diameter gives
+$\int_{R_b+\delta}^{\Wwin^2}|F(v)|\,dv\le Ce^{-R_b^{3/2}}$.
+After removing this part of the diameter integral, we obtain
+$I_{R_b}(H)\le C(\eta_{\rm tr}+(k+1)/R_b+R_b r_\infty+e^{-R_b^{3/2}})$. Since $t_j+\delta<\tilde u_T$ for $j>m$ and all large $c$, these samples are $\ge-r_\infty$. For the first $m$ nodes the fixed-disc derivative bound and their assumed signs give $F(t_j+\delta)\ge-r_\infty-C(\delta+d_c)$ (at the terminal node use $\tilde u_T$ if $t_m+\delta>\tilde u_T$). The factors $w_j=(1+t_j/R_b)^{k+1}$ are bounded above and below at the first $m$ nodes, and $0<w_j\le1$ for the remaining nodes inside the circle. Dropping nonnegative terms, using $\sum_{|t_j|<R_b}w_j\omega_j=O(R_b)$ (the number of nodes per unit length is $O(\sqrt{1+|u|})$ and $\omega_j=O(X_j^{-1/2})$), and shifting the first $m$ nodes back by the fixed-disc derivative bound yields
+\begin{equation}\label{teb:node-small}
+ |F(t_j)|\le C\epsilon\quad(j\le m),\qquad
+ \sum_{j>m,\ |t_j|<R_b}w_j\omega_j\bigl(F(t_j+\delta)+r_\infty\bigr)\le C\epsilon.
+\end{equation}
+
+\emph{2. Finite-disc Hardy bounds.}
+\emph{Conventions (Steps~2--3).} $C$ denotes an effective constant depending only on $(C_0,P,Q)$ (the precise dependence is recorded after this list), through the constants $c_N,C_N,R_0$ of \ref{gt:1.0p} ($c_N$ is its $c$ in (1)), the separation constant $\sigma$ of \ref{gt:1.0p}(3) (so $t_j-t_{j+1}\ge\sigma X_j^{-1/2}$ and $\mathcal N(T):=\#\{j:|t_j|\le T\}\le CT^{3/2}$) and the DLMF~9.7 error constants; absolute numbers are written out. ``$c$ large'' means $\epsilon\le\epsilon_0$ for an effective $\epsilon_0$; since $\epsilon\ge40\pi\log \Wwin/\Wwin$ this forces $\Wwin\ge \Wwin_0$, and with it $\upsilon_c$, $r_\infty$ and $\Wwin^{-1}$ as small as needed. Write $y=\operatorname{Im}z$, $P_y(x)=y/(\pi(x^2+y^2))$, $B(z_0,\rho)$ for open discs, $D_+=\{|z|<\Wwin,\ y>0\}$ and $\mathcal C_{\Wwin}=\{\Wwin e^{i\varphi}:0\le\varphi\le\pi\}$. The principal parts of $F/h$ below are written $\Pi_j$ (not $P_j$) to avoid the polynomial $P$. We use four textbook facts (e.g.\ Ransford, \emph{Potential Theory in the Complex Plane}, Ch.~2 and~4).
+\begin{itemize}
+\item[(H1)] If $g$ is holomorphic near $\bar D_+$, then $|g|$ is subharmonic and $|g(z)|\le\int_{\partial D_+}|g|\,d\omega_z$, with $\omega_z$ the harmonic measure of $D_+$.
+\item[(H2)] For Borel $E\subset(-\Wwin,\Wwin)$, $\omega_z(E)\le\int_EP_y(x-t)\,dt$: the difference is harmonic in $D_+$ with nonnegative boundary values.
+\item[(H3)] For Borel $E\subset\mathcal C_{\Wwin}$, $\omega_z(E)=\pi_z(E)-\pi_{\bar z}(E)$, with $\pi_z$ the Poisson measure of $|\zeta|<\Wwin$ (the right side is harmonic, odd under conjugation, with boundary values $1_E$ on $\mathcal C_{\Wwin}$). As $|\zeta-\bar z|^2-|\zeta-z|^2=4y\operatorname{Im}\zeta$, its density with respect to $|d\zeta|$ is $\frac{\Wwin^2-|z|^2}{2\pi \Wwin}\,\frac{4y\operatorname{Im}\zeta}{|\zeta-z|^2|\zeta-\bar z|^2}\le\frac{32\,y}{\pi \Wwin^2}$ for $|z|\le \Wwin/2$.
+\item[(H4)] If $f$ is holomorphic near $\bar B(z_0,\rho)$, then $|f(z_0)|\le(\pi\rho^2)^{-1}\int_{B(z_0,\rho)}|f|\,dA$ and $|f^{(\ell)}(z_0)|\le\ell!\,\rho^{-\ell}\sup_{|z-z_0|=\rho}|f|$.
+\end{itemize}
+
+\emph{Dependence of the constants.} Every constant $C$ (and $c$, $C_K$, $b_*$, $K_{\mathrm{ker}}$, $C_M$, \dots) in Steps~1--4 depends only on $C_0$ and $(P,Q)$, together with $R_1$ in conclusion~(1) and the fixed radius $M$ below. Through $(P,Q)$ they depend on: the constants $c_N,C_N,R_0$ and the separation and counting constants of \ref{gt:1.0p}; the gap $\delta_*$, which fixes $c_*$, $C_2=376c_*^{-2}$ and $C_3=422c_*^{-2}$ in \eqref{teb:node-deriv} (the radius $c_*X_j^{-1/2}$ of the local discs is chosen below $\delta_*/4$ so that they stay to the left of the threshold, and below $\frac1{60}$ so that they lie in $B_j$); the point $w_0=t_m-\frac12\delta_*$; and the fixed-disc derivative bounds of Step~1. The parameters $b$ and $\kappa$, the moduli of convergence of $d_c$ and $\eta_{\rm tr}$, and the size of the offsets enter only through the thresholds ``$c$ large'' ($\epsilon\le\epsilon_0$, $\delta\le\frac14c_*(1+2r)^{-1/2}$, $d_c+\delta<\frac12\delta_*$, $r_\infty r^{3/2}\le\epsilon$, $\Wwin\ge \Wwin_0$), and through $\epsilon=E_c$ itself, in which $d_c$ appears linearly. In particular, for $d_c=\max(D_1,K_1)c^{-1/3}$ the constants in (1)--(3) do not depend on $D_1,K_1$; only $E_c\le\max(D_1,K_1)c^{-1/3}+\delta_c+\eta_{\rm tr}$ and the thresholds $c_1'$ do. The summability constant in \eqref{teb:budget-sum} is uniform in $r$ and in the family, because it involves only $\int|J|\le2$, the geometric sums $\sum_jd_j^2$, $\sum_jX_j^{-1/2}\le Cr$ and $\mathcal K\le K_{\mathrm{ker}}$, the last depending only on the separation constant $\sigma'=\sigma/2$ and on $d_*$ (see the end of Step~2(c)).
+
+\emph{(2a) Boundary values.} Let $\lambda=\Wwin^{-1/2}$, $\mu:=\lambda \Wwin=\Wwin^{1/2}$, $\Omega(z):=(1-z^2/\Wwin^2)^2z\,e^{4iz^3/3+i(\upsilon_c+\lambda)z}$, and $J(z):=\Omega(z)F(-z^2)$, holomorphic on $|z|\le \Wwin$. For $y\ge0$ the principal branch gives $\operatorname{Re}(-z^2)^{3/2}=-\operatorname{Im}z^3$, so $|e^{4iz^3/3}|\,e(-z^2)=1$ and
+\begin{equation}\label{teb:J-mod}
+|J(z)|=|1-z^2/\Wwin^2|^2\,|z|\,\frac{|F(-z^2)|}{e(-z^2)}\,e^{-(\upsilon_c+\lambda)y}\qquad(y\ge0).
+\end{equation}
+\emph{Diameter.} For real $x$, $e(-x^2)=1$, and $v=x^2$ gives $\int_{-\Wwin}^{\Wwin}|J|\,dx=\int_0^{\Wwin^2}(1-v/\Wwin^2)^2|F(-v)|\,dv\le\int|F|\le1+\eta_{\rm tr}\le2$ by (Q2$_N$). \emph{Arc.} For $z=\Wwin e^{i\varphi}$: $|1-z^2/\Wwin^2|=2\sin\varphi$, $\operatorname{Re}\sqrt{-z^2}=\Wwin\sin\varphi=y$. The envelope (Q1) and \eqref{teb:J-mod} give (the factor $e^{\upsilon_cy}$ of type~(II) cancels $e^{-\upsilon_cy}$)
+\[
+|J|\le4C_0\Wwin^{1/2}(\sin\varphi)^{3/2}e^{-\mu\sin\varphi}\ \text{(type (I))},\qquad
+|J|\le4C_0\Wwin^{-1}\sin\varphi\,e^{-\mu\sin\varphi}\ \text{(type (II))}.
+\]
+With $\sin\varphi\ge\frac2\pi\min(\varphi,\pi-\varphi)$ and $\mu=\Wwin^{1/2}$:
+$\int_{\mathcal C_{\Wwin}}|J||dz|\le8C_0\Wwin^{3/2}\Gamma(\tfrac52)(\tfrac{\pi}{2\mu})^{5/2}\le33C_0\Wwin^{1/4}$ in type~(I), and $\le8C_0(\frac\pi{2\mu})^2\le20C_0\Wwin^{-1}$ in type~(II). Hence $\|J\|_{\mathcal C_{\Wwin}}\le40C_0\Wwin^{1/4}$ in both types. \emph{Poisson bound.} By (H1)--(H3), for $|z|\le \Wwin/2$, $y>0$,
+\begin{equation}\label{teb:J-poisson}
+|J(x+iy)|\le\int_{-\Wwin}^{\Wwin}P_y(x-t)|J(t)|\,dt+\vartheta_{\Wwin}y,\qquad\vartheta_{\Wwin}:=\tfrac{32}{\pi}\cdot40C_0\Wwin^{-7/4}\le410C_0\Wwin^{-7/4}.
+\end{equation}
+
+\emph{(2b) A good circle.} Fix $r_0\le r\le \Wwin^{2/3}$ ($r_0\ge10$ effective) and let $\mathcal A_r=\{\sqrt r\le|z|\le\sqrt{2r},\ y>0\}$. Integrating \eqref{teb:J-poisson} over $\mathcal A_r$, with $\int_{\mathbb R}P_y(x-t)\,dx=1$ for each $y\le\sqrt{2r}$ and $\int_{\mathcal A_r}y\,dA=\frac23(2^{3/2}-1)r^{3/2}\le1.22\,r^{3/2}$,
+\[
+\int_{\mathcal A_r}|J|\,dA\le2\sqrt{2r}+1.22\,\vartheta_{\Wwin}r^{3/2}\le3\sqrt r\qquad(c\text{ large; }\vartheta_{\Wwin}r\le410C_0\Wwin^{-13/12}).
+\]
+On $\mathcal A_r$: $|1-z^2/\Wwin^2|^2\ge(1-2r/\Wwin^2)^2\ge\frac34$ and $e^{-(\upsilon_c+\lambda)y}\ge e^{-(\upsilon_c+\lambda)\sqrt{2r}}\ge\frac12$ (as $\lambda\sqrt{2r}\le\sqrt2\Wwin^{-1/6}$ and $\upsilon_c\sqrt{2r}\le C\Wwin^{-2/3}\log \Wwin$), so \eqref{teb:J-mod} gives $|z|\,|F(-z^2)|/e(-z^2)\le\frac83|J(z)|$. The map $u=-z^2$ takes $\{|z|=\rho,\ y\ge0\}$ once around $|u|=\rho^2$, with $|du|=2\rho|dz|$, so $\oint_{|u|=\rho^2}\frac{|F|}{e}|du|\le\frac{16}3\int_{|z|=\rho,\,y\ge0}|J||dz|$; hence
+\[
+\int_{\sqrt r}^{\sqrt{2r}}\Bigl(\oint_{|u|=\rho^2}\frac{|F|}{e}|du|\Bigr)d\rho\le\frac{16}3\int_{\mathcal A_r}|J|\,dA\le16\sqrt r.
+\]
+Let $T=\cos$ if $p>q$ and $T=\sin$ otherwise, $\mathcal L_{\cos}=\pi\mathbb Z$, $\mathcal L_{\sin}=\frac\pi2+\pi\mathbb Z$. The proof of \ref{gt:1.0p}(1)--(2) uses only $R\ge R_0$ and $\operatorname{dist}(\frac23R^{3/2}-\frac\pi4,\mathcal L_T)\le\frac\pi4$, so every $R=\rho^2\ge R_0$ with this property is a good radius of $N$. The phase $\phi(\rho)=\frac23\rho^3-\frac\pi4$ increases by $\Delta\phi=\frac23(2^{3/2}-1)r^{3/2}\ge1.21\,r^{3/2}$ on $[\sqrt r,\sqrt{2r}]$ with $\phi'=2\rho^2\le4r$, so at least $\Delta\phi/\pi-2$ complete windows $\{\operatorname{dist}(\phi,\mathcal L_T)\le\pi/4\}$ lie inside, each of $\rho$-length $\ge\pi/(8r)$: the good $\rho$ have measure $\ge\Delta\phi/(8r)-\pi/(4r)\ge\sqrt r/10$ for $r\ge10$. Dividing the integral above by this measure gives a good radius $R=\rho^2\in[r,2r]$ of $N$ with
+\begin{equation}\label{teb:ml_circ}
+\oint_{|u|=R}|F(u)|/e(u)\,|du|\le160 .
+\end{equation}
+
+\emph{(2c) Local budgets at the band nodes.} Put $d_*=\frac1{20}$, $c_*=\min(\frac1{60},\frac14\delta_*)$ (fixed, unrelated to the large parameter) and let $X_0\ge2$ be effective, so large that the statements below hold for $X_j\ge X_0$. For $j>m$ with $X_j\ge X_0$ and $|t_j|\le2r$ put $x_j=\sqrt{|t_j|}\ (\ge X_j^{1/2}/\sqrt2)$, $d_j=d_*/X_j$, $B_j=B(x_j,2d_j)$ and
+\[
+b_j=d_j^{-1}\int_{B_j\cap\{y>0\}}|J|\,dA+r_\infty X_j^{-1/2};
+\]
+for $X_j<X_0$ put $b_j=b_*:=\max(1,C_K/46)$, where $C_K$ bounds $|F|$ on $|u|\le X_0+2$ by Step~1. On $B_j$: $|\operatorname{Im}z^3|\le3(x_j+2d_j)^2\,2d_j+8d_j^3\le7d_*$ (as $x_j^2d_j<d_*$), $(\upsilon_c+\lambda)|y|\le0.01$, $|z|\ge0.9x_j$, so $|\Omega(z)|\ge\frac34\cdot0.9x_j\,e^{-\frac43(7d_*)-0.01}\ge0.4\,x_j$. Thus $f(z):=F(-z^2)=J/\Omega$ is holomorphic on $B_j$, $|f(\bar z)|=|f(z)|$ ($F$ real), and
+\[
+\int_{B_j}|f|\,dA=2\int_{B_j\cap\{y>0\}}|f|\,dA\le5x_j^{-1}d_jb_j .
+\]
+By (H4), for $|z_0-x_j|\le d_j$: $|f(z_0)|\le\frac{5b_j}{\pi d_jx_j}\le\frac{5\sqrt2}{\pi d_*}X_j^{1/2}b_j\le46X_j^{1/2}b_j$. If $|v-t_j|\le2c_*X_j^{-1/2}$ and $z_0=\sqrt{-v}$ ($\operatorname{Re}z_0\ge0$), then $|z_0-x_j|=|v-t_j|/|z_0+x_j|\le2c_*X_j^{-1/2}/x_j\le2\sqrt2c_*/X_j\le d_j$. So $|F|\le46X_j^{1/2}b_j$ on $\{|v-t_j|\le2c_*X_j^{-1/2}\}$, and Cauchy's estimate on discs of radius $c_*X_j^{-1/2}$ gives
+\begin{equation}\label{teb:local-budget}
+|F^{(\ell)}(v)|\le46\,\ell!\,c_*^{-\ell}X_j^{(\ell+1)/2}b_j\quad(0\le\ell\le2,\ |v-t_j|\le c_*X_j^{-1/2}),
+\end{equation}
+which for $X_j<X_0$ holds by Step~1 and Cauchy with the same constants. \emph{Summability.} Let $|t_j|\le2r$, $X_j\ge X_0$. Since $|z|\le\sqrt{2r}+2d_j\le \Wwin/2$ on $B_j$, \eqref{teb:J-poisson} applies there and gives
+\[
+\sum_jb_j\le\int|J(t)|\,\mathcal K(t)\,dt+\tfrac{16}3\vartheta_{\Wwin}\sum_jd_j^2+r_\infty\sum_jX_j^{-1/2}+\#\{j:X_j<X_0\}\,b_*,
+\]
+with $\mathcal K(t):=\sum_jd_j^{-1}\int_{B_j\cap\{y>0\}}P_y(x-t)\,dA$ (sums over the nodes just described), where $\int_{B_j\cap\{y>0\}}y\,dA=\frac{16}3d_j^3$ was used. Here $\sum_jd_j^2\le d_*^2\sum_jX_j^{-2}\le C$, $\sum_jX_j^{-1/2}\le C\,r$ (as $\mathcal N(T)\le CT^{3/2}$), so these terms are $\le C+Cr_\infty r$. For $\mathcal K$: if $|x_j-t|<4d_j$ the summand is $\le d_j^{-1}\int_0^{2d_j}\!\!\int P_y(x-t)\,dx\,dy\le2$, and at most $1+C$ indices qualify. Indeed, \ref{gt:1.0p}(3) gives $\sigma X_j^{-1/2}\le t_j-t_{j+1}\le\sigma^{-1}X_j^{-1/2}$ for $X_j\ge X_0$; after increasing $X_0$ so that the upper gap bound is at most $1$, we have $x_j,x_{j+1}\le X_j^{1/2}$ and $x_{j+1}-x_j=(|t_{j+1}|-|t_j|)/(x_j+x_{j+1})$, this gives $x_{j+1}-x_j\ge\sigma'X_j^{-1}$ with $\sigma'=\sigma/2$, so consecutive $x_j$ are $\sigma'/X_j$-separated. Every qualifying $x_j$ lies within $4d_j\le\frac15$ of $t$ and has $x_j\ge1$, so the corresponding $X_j$ lie in $[X,5X]$ for some $X\ge X_0$; the qualifying centres lie in an interval of length $\le8d_*/X$, whence their number is at most $1+8d_*\cdot5/\sigma'=1+2/\sigma'$. If $|x_j-t|\ge4d_j$ then $P_y(x-t)\le8d_j/(\pi|x_j-t|^2)$ on $B_j$ and the summand is $\le16d_j^2/|x_j-t|^2$, which sums to $\le C$: for $|x_j-t|\ge1$ by $\sum d_j^2\le C$; and for $|x_j-t|<1$ because then the $X_j$ lie in $[X,5X]$ again, the nearest such index on each side contributes at most $1$, and the $\ell$-th nearest on that side ($\ell\ge2$) is at distance $\ge(\ell-1)\sigma'/(5X)$ while $d_j\le d_*/X$, so the terms are $\le16\cdot25\,d_*^2\ell^{-2}\sigma'^{-2}\cdot4$ and sum to a constant depending on $\sigma'$ only. So $\mathcal K\le K_{\mathrm{ker}}=K_0(\sigma')$ and, by the diameter bound,
+\begin{equation}\label{teb:budget-sum}
+\sum_{j>m,\,|t_j|\le2r}b_j\le C\qquad\text{uniformly in }r_0\le r\le \Wwin^{2/3}.
+\end{equation}
+
+\emph{3. One-subtraction reconstruction.}
+Put $r=\epsilon^{-2/3}$. For $c$ large, $r_0\le r\le(\Wwin/(40\pi\log \Wwin))^{2/3}\le \Wwin^{2/3}$, so Step~2 applies; let $R\in[r,2r]$ be the radius of \eqref{teb:ml_circ}. All nodes with $|t_j|<R$ have $X_j\le1+2r$, and for $c$ large
+\[
+\delta\le\tfrac14c_*(1+2r)^{-1/2},\qquad w_j\ge\tfrac12\ (|t_j|<R),\qquad r_\infty r^{3/2}\le\epsilon,\qquad d_c+\delta<\tfrac12\delta_*
+\]
+($\delta\le\epsilon=r^{-3/2}$; $w_j=(1+t_j/R_b)^{k+1}\ge1-4r(k+1)/\Wwin^2$). Write $v_j=F(t_j+\delta)+r_\infty$ for $j>m$. Then $v_j\ge0$ because $t_j+\delta\le t_{m+1}+\delta<\tilde u_T$, and $\omega_j\ge c_\omega X_j^{-1/2}$ by \ref{gt:1.0p}(3), so \eqref{teb:node-small} gives
+\begin{equation}\label{teb:S1}
+S_1:=\sum_{j>m,\,|t_j|<R}X_j^{-1/2}v_j\le C\epsilon,\qquad S_2:=\sum_{j>m,\,|t_j|<R}X_jb_j\le(1+2r)\sum b_j\le Cr\quad\text{by \eqref{teb:budget-sum}.}
+\end{equation}
+
+\emph{(3a) Derivatives at the band nodes.} We use: \emph{(H5) if $g\in C^2[x-s,x+s]$, $g\ge0$, $|g''|\le M$ and $0\le g(x)\le Ms^2/2$, then $|g'(x)|\le\sqrt{2Mg(x)}$.} Indeed, take $\eta=\mp1$ according to $\pm g'(x)>0$ (any $\eta$ if $g'(x)=0$) and $0\le\tau\le s$: $0\le g(x+\eta\tau)\le g(x)-|g'(x)|\tau+M\tau^2/2$. If $|g'(x)|>Ms$, then $\tau=s$ gives $|g'(x)|s\le g(x)+Ms^2/2\le Ms^2$, a contradiction; so $\tau=|g'(x)|/M\le s$ is admissible and gives the claim ($M>0$ w.l.o.g.). Apply (H5) to $g=F+r_\infty$, $x=t_j+\delta$, $s=\frac12c_*X_j^{-1/2}$ and $M=C_2X_j^{3/2}b_j$, $C_2=376c_*^{-2}$: the interval lies in $\{|v-t_j|\le c_*X_j^{-1/2}\}$ (as $\delta\le\frac14c_*X_j^{-1/2}$) and in $(-\Wwin^2,\tilde u_T)$ (since $t_j\le t_m-\delta_*$, $c_*\le\frac14\delta_*$, $d_c+\delta<\frac12\delta_*$ and $\tilde u_T\ge t_m-d_c$), so $g\ge0$ there by (Q2$_N$); $|g''|\le92c_*^{-2}X_j^{3/2}b_j\le M$ by \eqref{teb:local-budget}; and $v_j\le|F(t_j+\delta)|+r_\infty\le47X_j^{1/2}b_j\le Ms^2/2$ (using $r_\infty\le X_j^{1/2}b_j$, by definition of $b_j$). Hence $|F'(t_j+\delta)|\le\sqrt{2C_2}\,X_j^{3/4}\sqrt{b_jv_j}$. Taylor's formula from $t_j+\delta$ back to $t_j$ with \eqref{teb:local-budget} ($|F''|\le92c_*^{-2}X_j^{3/2}b_j$), and $\delta|F'(t_j+\delta)|\le\frac12\bigl(v_j+2C_2\delta^2X_j^{3/2}b_j\bigr)$ (arithmetic--geometric mean), give, with $C_3:=422c_*^{-2}$ and $|F(t_j+\delta)|\le v_j+r_\infty$,
+\begin{equation}\label{teb:node-deriv}
+|F'(t_j)|\le C_3\bigl(X_j^{3/4}\sqrt{b_jv_j}+\delta X_j^{3/2}b_j\bigr),\qquad|F(t_j)|\le2v_j+r_\infty+C_3\delta^2X_j^{3/2}b_j\quad(j>m,\ |t_j|<R).
+\end{equation}
+
+\emph{(3b) Principal parts.} Put $\Theta:=F/h$ and use $p_N$ as defined above, so $h=N^2/p_N$ has simple zeros at $t_i$ ($i\le m$), double zeros at $t_j$ ($j>m$) and no others (all zeros of $N$ are real, \ref{gt:1.0pp}(1)). Thus $\Theta$ is meromorphic on $|z|<R$ with principal part $\Pi_j=c_{1,j}/(z-t_j)$ at $t_j$, $j\le m$, $c_{1,j}=F(t_j)/h'(t_j)$, so $|c_{1,j}|\le C\epsilon$ by \eqref{teb:node-small}; and for $j>m$, writing $h=(z-t_j)^2h_j$,
+\[
+\Pi_j=\frac{c_{2,j}}{(z-t_j)^2}+\frac{c_{1,j}}{z-t_j},\quad c_{2,j}=\frac{F(t_j)}{h_j(t_j)},\quad c_{1,j}=\frac{F'(t_j)}{h_j(t_j)}-c_{2,j}\frac{h_j'}{h_j}(t_j),
+\]
+with $h_j(t_j)=N'(t_j)^2/p_N(t_j)$ and $\frac{h_j'}{h_j}(t_j)=\frac{N''(t_j)}{N'(t_j)}+\sum_{i\le m}\frac1{t_i-t_j}$. For $X_j\ge X_0$: $N'(t_j)^2\asymp X_j^{2\kappa_N+1}$ (\ref{gt:1.0p}(3) and the exact degree $2\kappa_N+\frac12$ of $D$), $|p_N(t_j)|\asymp X_j^m$ and $m-2\kappa_N=\frac32$, so $|h_j(t_j)|\ge c_hX_j^{-1/2}$; and $N''/N'=D'/D$ at $t_j$. Indeed, with $(\Ai,\Ai')(t_j)=s(-Q,P)(t_j)$ and $\Ai''=u\Ai$, differentiating $N'=(P'+uQ)\Ai+(P+Q')\Ai'$ once more gives $N''=(P''+Q+2uQ'+uP)\Ai+(2P'+uQ+Q'')\Ai'$, and substitution gives exactly $N'(t_j)=sD(t_j)$ and $N''(t_j)=sD'(t_j)$, with $D=P(P+Q')-Q(P'+uQ)$ as in \ref{gt:1.0pp}. Since $D$ is a polynomial with $|D(t_j)|\asymp X_j^{\deg D}$ and $\deg D'\le\deg D-1$, $|N''/N'|(t_j)=|D'/D|(t_j)\le CX_j^{-1}$. Also $\sum_{i\le m}|t_i-t_j|^{-1}\le CX_j^{-1}$, so $|\frac{h_j'}{h_j}(t_j)|\le CX_j^{-1}$. Therefore
+\[
+|c_{2,j}|\le CX_j^{1/2}|F(t_j)|,\qquad|c_{1,j}|\le C\bigl(X_j^{1/2}|F'(t_j)|+X_j^{-1/2}|F(t_j)|\bigr)
+\]
+(for the finitely many $X_j<X_0$ these hold with $C$ enlarged). \emph{Basis functions.} For $\ell=1,2$ and $j>m$, with $M\ge|w_0|$ fixed,
+\[
+\|h/(\cdot-t_j)^\ell\|_{L^1(\mathbb R)}+\sup_{B(0,M)}|h/(\cdot-t_j)^\ell|\le C_MX_j^{-1};
+\]
+and $\|h/(\cdot-t_j)\|_1+\sup_{B(0,M)}|h/(\cdot-t_j)|\le C_M$ for $j\le m$. Indeed, for $X_j\ge X_0$: $|h(u)|\le CX_j^{-1/2}|u-t_j|^2$ for $|u-t_j|\le c_*X_j^{-1/2}$ (since $|N(u)|\le|u-t_j|\sup|N'|$ and $|p_N|\gtrsim X_j^m$); $|h(u)|\le CX_j^{-3/2}$ for $|u-t_j|\le|t_j|/2$ (decay $|h(-x)|\le C(1+x)^{-3/2}$); and $|u-t_j|\ge|t_j|/2$ elsewhere, so $\int|h|/|u-t_j|^\ell\le CX_j^{-1/2}X_j^{-(3-\ell)/2}+CX_j^{-3/2}(X_j^{1/2}+\log X_j)+C\|h\|_1X_j^{-\ell}\le CX_j^{-1}$. On $B(0,M)$ and $|t_j|\ge2M$, $|u-t_j|\ge|t_j|/2$ and $|h|\le C_M$. Let $S_R:=h\sum_{|t_j|<R}\Pi_j$. By the bounds on $c_{1,j},c_{2,j}$, the basis-function bounds (for $X_j<X_0$ they hold with $C_M$ in place of $C_MX_j^{-1}$) and \eqref{teb:node-deriv},
+\[
+\|S_R\|_{L^1(\mathbb R)}+\sup_{B(0,M)}|S_R|\le C_M\Bigl(\epsilon+\sum_{j>m,\,|t_j|<R}\bigl[X_j^{-1/2}|F'(t_j)|+|F(t_j)|\bigr]\Bigr).
+\]
+Now $\sum X_j^{-1/2}|F'(t_j)|\le C_3\bigl(\sum X_j^{1/4}\sqrt{b_jv_j}+\delta S_2\bigr)\le C(\sqrt{S_1S_2}+\delta S_2)$ by Cauchy--Schwarz ($X^{1/4}\sqrt{bv}=(X^{-1/4}\sqrt v)(X^{1/2}\sqrt b)$), and $\sum|F(t_j)|\le2(1+2r)^{1/2}S_1+r_\infty\mathcal N(2r)+C_3\delta^2(1+2r)^{3/2}\sum b_j$. With \eqref{teb:S1}, $\delta\le\epsilon$ and $r=\epsilon^{-2/3}$,
+\begin{equation}\label{teb:SR}
+\|S_R\|_1+\sup_{B(0,M)}|S_R|\le C_M\bigl(\epsilon+\sqrt{\epsilon r}+\delta r+\epsilon\sqrt r+\delta^2r^{3/2}+r_\infty r^{3/2}\bigr)\le C_M\epsilon^{1/6},
+\end{equation}
+the terms after the first being $\epsilon^{1/6},\ \le\epsilon^{1/3},\ \epsilon^{2/3},\ \le\epsilon,\ \le\epsilon$. (The exponent is the balance of $\sqrt{\epsilon r}$ against the $r^{-1/4}$ of Step~4.)
+
+\emph{(3c) The subtracted Cauchy formula.} Fix $w_0=(t_m+t_{m+1})/2$, where $h(w_0)>0$ and $F(w_0)\ge-r_\infty$ ($w_0<t_m-d_c\le\tilde u_T$), and let $R\ge4|w_0|$. The function $\Theta-\sum_{|t_j|<R}\Pi_j$ is holomorphic on $|z|<R$, so for $|w|<R$, $w\ne w_0$, Cauchy's formula for $\bigl(g(w)-g(w_0)\bigr)/(w-w_0)$ gives
+\begin{equation}\label{teb:ml_id}
+F(w)=a_0h(w)+S_R(w)+E_R(w),\qquad a_0=\Bigl(\Theta-\sum\Pi_j\Bigr)(w_0),
+\end{equation}
+\[
+E_R(w)=\frac{(w-w_0)h(w)}{2\pi i}\oint_{|\zeta|=R}\frac{\Theta(\zeta)\,d\zeta}{(\zeta-w_0)(\zeta-w)} .
+\]
+Here $\Theta$ replaces $\Theta-\sum\Pi_j$ in $E_R$ because each $\Pi_j(\zeta)/((\zeta-w_0)(\zeta-w))$ is rational, $O(|\zeta|^{-3})$, with all poles inside $|\zeta|=R$, hence has zero integral over $|\zeta|=R$ (let the radius tend to $\infty$). The scalar $a_0$ is real ($F,h$ real on $\mathbb R$). From \eqref{teb:ml_id} at $w_0$: $a_0h(w_0)=F(w_0)-S_R(w_0)$, so $|a_0|\le C$ (since $F(w_0)=O(1)$ by Step~1 and $S_R(w_0)=O(\epsilon^{1/6})$ by \eqref{teb:SR}) and $a_0\ge-C\epsilon^{1/6}$. For $|\zeta|=R$ (a good circle of $N$): $|N|^2\ge c_N^2R^{2\kappa_N}e$ and $|p_N(\zeta)|\le(2R)^m$ give $|h(\zeta)|\ge cR^{-3/2}e(\zeta)$, so $|\Theta|\le CR^{3/2}|F|/e$; for $|w|\le R/2$, $|\zeta-w_0|,|\zeta-w|\ge R/2$, and \eqref{teb:ml_circ} yields
+\begin{equation}\label{teb:ER}
+|E_R(w)|\le\frac{|w-w_0||h(w)|}{2\pi}\cdot\frac{4}{R^2}\cdot CR^{3/2}\cdot160\le CR^{-1/2}|w-w_0||h(w)|\qquad(|w|\le R/2).
+\end{equation}
+Thus $F=a_0h+S_R+E_R$ with \eqref{teb:SR}--\eqref{teb:ER}, $R\ge r=\epsilon^{-2/3}$, which is what Step~4 uses.
+
+\emph{4. Normalisation and slopes.}
+Integrate on $[-\sqrt r,\sqrt r]$: the $E_R$ contribution is $O(r^{-1/4})$ by the real-axis decay of $h$, and the omitted $h$ mass is $O(r^{-1/4})$. The negative-mass condition (whose integration starts at the bounded threshold) and positive-ray decay give negative mass at least $1/2-\eta_{\rm tr}-O(e^{-r^{3/4}})$ on that interval, while total variation is at most $1+\eta_{\rm tr}$. Since $h\ge0$ on $(-\infty,t_m]$ and $\int h=0$ by \ref{gt:1.0pp}(3), its negative mass is $\|h\|_1/2$. The approximation just proved forces $a_0=\|h\|_1^{-1}+O(\epsilon^{1/6})$ (first use the negative mass for the lower bound, then total variation for the upper bound). This proves the compact sup estimate, hence the $C^1$ estimate by Cauchy on a slightly larger compact. It also proves the $L^1$ estimate on the central interval, and the upper bound on total variation bounds the mass outside that interval by $O(\epsilon^{1/6})$, including after extension by zero.
+
+The first $m$ zeros of $\overline G_N$ are simple with derivative signs $(-1)^{m-j+1}$. Choose $\eta_0>0$ small enough that $|\overline G_N'|\ge(3/4)|\overline G_N'(t_j)|$ with this sign on $[t_j-\eta_0,t_j+\eta_0]$, and $\eta_0\le\min(\delta_*,1/2)$. The compact $C^1$ bound yields (3), and with it the slope bounds of (2). For a violator use $F(t_m)=O(\epsilon)$ and $F'\le-2\kappa_*$ near $t_m$; at a point $t_m+C\epsilon$ with $C$ sufficiently large the value is $<-r_\infty$, so $\tilde x<C\epsilon$. Integration of that slope from $t_m+\theta\tilde x$ to $\tilde u_T$, where $F\ge-r_\infty$, gives (2).
+\end{proof}
+
+\begin{result}[quantitative Airy/Clark $C^1$ stability without compactness in $c$]{Proposition}\label{teb:quant_c1}\label{prop:airy-local-stability}
+Fix $\alpha$ as above, $b,C_0,\kappa>0$, and $D_1\ge0$. Consider any family of functions $\widetilde\Psi$ indexed by $c\ge c_0$, holomorphic on $|u|\le \Wwin_c^2:=2b^2c^{2/3}$ and real on $\R$, with violator threshold $\tilde u_T=u_*+\tilde x$, $\tilde x>0$, satisfying \ref{teb:Q1} of \ref{teb:quant_c1_hb} and
+\begin{enumerate}
+\tagitem{teb:Q2}{(Q2)} \emph{(Real-axis transport and mass.)} On $[-\Wwin_c^2,\Wwin_c^2]$, $\widetilde\Psi\ge-r_\infty$ on $[-\Wwin_c^2,\tilde u_T]$ with $0\le r_\infty\le C_0c^{1/3}e^{-\kappa c}$; $\int_{-\Wwin_c^2}^{\Wwin_c^2}|\widetilde\Psi|\le1+\eta_{\mathrm{tr}}$, $\int_{\tilde u_T}^{\Wwin_c^2}\widetilde\Psi_-\ge\frac12-\eta_{\mathrm{tr}}$, and $\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\le\eta_{\mathrm{tr}}$ for all $0\le R'\le \Wwin_c^2$ with $-R'<\tilde u_T$, where $\eta_{\mathrm{tr}}\le C_0ce^{-\kappa c}$. If $\alpha\ne0$, there is also a point $\tilde u_{1,c}$ with $|\tilde u_{1,c}-u_1|\le D_1c^{-1/3}$ and $\widetilde\Psi(\tilde u_{1,c})\ge-r_\infty$.
+\end{enumerate}
+Then, with all constants and thresholds depending effectively on $(b,C_0,\kappa,D_1,\alpha)$---using no compactness, Montel, or contradiction argument:
+\begin{enumerate}
+\item[\textup{(1)}] \emph{(Quantitative $C^1$ convergence.)} For every $\varepsilon>0$ and $R_1\ge1$ there is an effective threshold $c_1(\varepsilon,R_1)$ such that $\|\widetilde\Psi-G_\alpha\|_{C^1(\bar D(0,R_1))}\le\varepsilon$ for all $c\ge c_1(\varepsilon,R_1)$; quantitatively the error is $O_{R_1}(c^{-1/18}(\log c)^{1/6})$.
+\item[\textup{(2)}] \emph{(Effective hypothesis \ref{teb:B2}.)} There are effective $\eta_0=\eta_0(\alpha)\in(0,\min(\delta_*,\frac12)]$, $C_{\mathrm{log}}$, and $c_1'$ such that for every violator with $c\ge c_1'$: $\tilde x\le C_{\mathrm{log}}c^{-1/3}\log c\le\eta_0$; $|\widetilde\Psi'|\le C_1:=1+\sup_{[u_*-1,u_*+1]}|G_\alpha'|$ on $[u_*-1,u_*+1]$; $\widetilde\Psi(u_*+\tilde x/2)\ge\kappa_*\tilde x-r_\infty$ with $\kappa_*:=|G_\alpha'(u_*)|/4>0$ ($\kappa_*=\Ai'(a_1)^2/(8L_*)$ for $\alpha=0$); and, if $\alpha\ne0$, $\widetilde\Psi'\ge\lambda_\alpha:=G_\alpha'(u_1)/2>0$ on $[u_1-\eta_0,u_1+\eta_0]$.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+For $\alpha=0$ take $(P,Q)=(1,0)$ ($m_0=1$, no prescribed node, $K_1=0$); for $\alpha\ne0$ take $(P,Q)=(\cos\alpha,-\sin\alpha)$ ($m_0=2$, $t_1=u_1$, and \ref{teb:Q2} is \ref{teb:Q2N} with the single node $\tilde u_{1,c}$). Then (1) is \ref{teb:quant_c1_hb}(1). Conclusion (2) is \ref{teb:quant_c1_hb}(2) at $\theta=\frac12$ ($2\kappa_*(1-\theta)=\kappa_*$) together with the bound $|\widetilde\Psi'|\le1+\sup_{[u_*-1,u_*+1]}|G_\alpha'|$ and, for $\alpha\ne0$, the signed slope $\lambda_1=\lambda_\alpha$ at $u_1$ from \ref{teb:quant_c1_hb}(3) (here $m_0-1+1=2$, so $\widetilde\Psi'\ge\lambda_\alpha$).
+\end{proof}
+
+\begin{remarkx}[near-threshold tests at one level]{Remark}\label{teb:quant_c1_near}
+Let $\alpha=0$ and let $\widetilde\Psi$ satisfy \ref{teb:Q1} and \ref{teb:Q2} of \ref{teb:quant_c1}, except that the threshold $\tilde u_T\in\R$ is not required to exceed $a_1$: instead $\tilde u_T\ge a_1-K_1c^{-1/3}$ for a fixed $K_1\ge0$ (in particular $|\tilde u_T-a_1|\le K_1c^{-1/3}$ is allowed, so $\tilde u_T\le a_1$ is allowed; $\widetilde\Psi\ge-r_\infty$ on $[-\Wwin_c^2,\tilde u_T]$ still holds, hence $\widetilde\Psi(\tilde u_T)\ge-r_\infty$). Then, with constants now also depending on $K_1$, conclusion \textup{(1)} of \ref{teb:quant_c1} holds, and there are effective $\eta_0\in(0,\min(\delta_*,\frac12)]$ and $c_1'$ such that for $c\ge c_1'$
+\[
+ |\widetilde\Psi'|\le C_1:=1+\sup_{[a_1-1,a_1+1]}|G_0'|\ \text{ on }[a_1-1,a_1+1],\qquad \widetilde\Psi'\le-2\kappa_*=-\frac{\Ai'(a_1)^2}{4L_*}\ \text{ on }[a_1-\eta_0,a_1+\eta_0].
+\]
+Nothing is claimed about $\tilde x=\tilde u_T-a_1$ for non-violators. This is \ref{teb:quant_c1_hb}(1) and (3) for $(P,Q)=(1,0)$, $m_0=1$ with $d_c=K_1c^{-1/3}$.
+\end{remarkx}
+
+\begin{result}[abstract two-edge Riesz--Airy--Poisson bootstrap]{Theorem}\label{teb:bootstrap}\label{thm:strip-feedback}
+Fix $\alpha$ as above, $b>0$, $C_D\ge1$, and a family of pairs $(\widetilde\Psi,dm)$ indexed by $c\ge c_2$, where $\widetilde\Psi$ is holomorphic on $|\tilde u|\le \Wwin_c^2:=2b^2c^{2/3}$ and real on $\R$, $dm$ is a real Borel measure on $(0,\infty)$ with $\int|dm|=1$, $\tilde u=\tilde u(\xi)$ is a real-decreasing chart map (inverse $\Delta(\tilde u)$), and $T=\Delta(\tilde u_T)$ is a threshold with $\tilde x:=\tilde u_T-u_*>0$ (\emph{violator}) and $K:=c^{1/3}\tilde x$ (the near-threshold alternative in (6) below replaces the violator condition). Let $R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ be a good radius of $\Ai$ ($\alpha=0$, \ref{gt:1.0p}) or $\psi_\alpha$ ($\alpha\ne0$, \ref{gt:1.0}), with $a:=\sqrt R\ge bc^{1/3}$, and define the nonnegative band moments
+\begin{equation}
+B_1:=\frac1R\int_T^{\Delta(-R)}(-\tilde u)\,dm,\qquad B_2:=\int_{\Delta(-R)}^\infty dm.
+\end{equation}
+Put $\varphi_0:=C_Dc^{-1/12}$ and $\mathcal D:=\{\tilde u':\operatorname{Im}\tilde u'\ge0,\ R-1\le|\tilde u'|\le R+1,\ \sin\varphi'\ge\varphi_0\}$ ($\tilde u'=|\tilde u'|e^{i(\pi-2\varphi')}$, $\varphi'\in(0,\pi/2]$). Say that $(\widetilde\Psi,dm)$ satisfies $(\mathrm{Env}_L)$ ($L\ge1$) if
+\begin{equation}
+|\widetilde\Psi(\tilde u')|\le L\,|e(\tilde u')|\,(\operatorname{Re}\sqrt{\tilde u'})^{-1/2}\,|\tilde u'|^{-5/4}\,(\sin\varphi')^{-1}\qquad(\tilde u'\in\mathcal D).
+\label{teb:env}
+\end{equation}
+Assume that there exist constants $C_0,C_1,\kappa_*,\kappa,\eta_0>0$ and $D_1\ge0$ (independent of $c$ and the violator) and an a-priori envelope class of type \textup{(I)} or \textup{(II)} below such that for every violator with $c\ge c_2$:
+\begin{enumerate}
+\tagitem{teb:B1}{(B1)} \emph{(A-priori envelope and transport.)} On $|\tilde u|\le \Wwin_c^2$, $\tilde u\notin(-\infty,0]$, either:
+\begin{itemize}
+\item[\textup{(I)}] $|\widetilde\Psi(\tilde u)|\le C_0|e(\tilde u)|(\operatorname{Re}\sqrt{\tilde u})^{-1/2}$ (set $k_0:=9$), or
+\item[\textup{(II)}] $|\widetilde\Psi(\tilde u)|\le C_0|e(\tilde u)|e^{\upsilon_c\operatorname{Re}\sqrt{\tilde u}}|\tilde u|^{-1/2}(\operatorname{Re}\sqrt{\tilde u})^{-1}$ with $0\le\upsilon_c\le C_0c^{-1/3}\log c$ (set $k_0:=5$).
+\end{itemize}
+Moreover, $dm\ge0$ on $[T,\infty)$, $\int dm\le0$, $|\widetilde\Psi(v)\,dv-\nu|\le r_\infty\,dv$ as an inequality of total-variation measures on $I=[-\Wwin_c^2,\Wwin_c^2]$, where $\nu=(\Delta^{-1})_*(dm|_{\Delta(I)})$ is the pushforward of the physical signed measure (in particular it has no atoms in the chart), with $r_\infty\le C_0c^{1/3}e^{-\kappa c}$, and $\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\,dv=\int_0^{\Delta(-R')}dm+O(ce^{-\kappa c})$ for $0\le R'\le \Wwin_c^2$.
+\tagitem{teb:B2}{(B2)} \emph{(Local $C^1$ stability.)} $\tilde x\le\min(\delta_*,\eta_0,\tfrac12)$ (in particular $\tilde u_T\in[-|u_*|-1,0)$), $|\widetilde\Psi'|\le C_1$ on $[u_*-1,u_*+1]$, and $\widetilde\Psi(u_*+\tilde x/2)\ge\kappa_*\tilde x-r_\infty$. If $\alpha\ne0$, there is in addition a point $\tilde u_{1,c}$ with $|\tilde u_{1,c}-u_1|\le D_1c^{-1/3}$, $\widetilde\Psi(\tilde u_{1,c})\ge-r_\infty$, and $\widetilde\Psi'\ge0$ on $[u_1-\eta_0,u_1+\eta_0]$ (if $\alpha=0$, set $D_1:=0$).
+\end{enumerate}
+Consider also the feedback hypothesis (for a constant $C_{\mathrm{fb}}\ge1$, without loss of generality, independent of $c$ and the violator):
+\begin{enumerate}
+\tagitem{teb:B3}{(B3)} \emph{(Two-edge feedback.)} Every violator with $c\ge c_2$ satisfies $(\mathrm{Env}_{L'})$ for $L':=C_{\mathrm{fb}}\bigl(c^{1/3}(B_1+B_2)+1\bigr)$.
+\end{enumerate}
+Then, enlarging $c_2$ if necessary (depending only on the constants above and $\alpha$), \ref{teb:B1} gives existence of the least $L=L(\widetilde\Psi)\ge1$ satisfying $(\mathrm{Env}_L)$ with $1\le L\le Cc^\gamma$, \ref{teb:B1}--\ref{teb:B2} imply \textup{(1)} below, and \ref{teb:B1}--\ref{teb:B3} imply \textup{(2)--(3)} below (with $C_X,C_*,L_\sharp,K_{\mathrm{bs}}$ depending only on the constants above and $\alpha$):
+\begin{enumerate}
+\item[\textup{(1)}] $B_1+B_2\le C_X(1+\log L)\,c^{-1/3}$;
+\item[\textup{(2)}] $L\le C_*(1+\log L)$, hence $L\le L_\sharp$;
+\item[\textup{(3)}] $K=c^{1/3}(\tilde u_T-u_*)\le K_{\mathrm{bs}}$;
+\item[\textup{(4)}] \emph{(All-level Hermite--Biehler extension.)} More generally, let $(P,Q)$, $N=P\Ai+Q\Ai'$, $m_0$, real simple zeros $t_1>t_2>\cdots$ ($u_*:=t_{m_0}\le a_1<0$, $\delta_*:=t_{m_0}-t_{m_0+1}>0$), weights $w_n^*:=N'(t_n)^2/D(t_n)>0$, and good-circle bound $|P_{N,R}(H)-I_R(H)|\le C_N\oint_{|u|=R}|H|/|e|\,|du|$ ($R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ good for $N$) be as in \ref{teb:quant_c1_hb} (which fixes the notation $N$, $t_j$, $w_n^*$, $\kappa_*$), and replace \ref{teb:B2} by \textlabel{teb:B2HB}{(B2$_{\mathrm{HB}}$)}\ref{teb:B2HB}: $\tilde x:=\tilde u_T-t_{m_0}\in(0,\min(\delta_*,\eta_0,\frac12)]$, $|\widetilde\Psi'|\le C_1$ on $\bigcup_{j\le m_0}[t_j-1,t_j+1]$, $\widetilde\Psi(t_{m_0}+\theta\tilde x)\ge2\kappa_*(1-\theta)\tilde x-r_\infty$ for all $\theta\in(0,1)$, and $|\tilde u_{j,c}-t_j|\le D_1c^{-1/3}$ with $\widetilde\Psi(\tilde u_{j,c})\ge-r_\infty$ ($1\le j<m_0$). Then \ref{teb:B1}+\ref{teb:B2HB} imply \textup{(1)}, and \ref{teb:B1}+\ref{teb:B2HB}+\ref{teb:B3} imply \textup{(2)} and $K=c^{1/3}(\tilde u_T-t_{m_0})\le K_{\mathrm{bs}}$.
+\item[\textup{(5)}] \emph{Vacuum error and weak feedback.} In either setting,
+allow $\int dm\le\eta_{\mathrm{vac}}$ with
+$0\le\eta_{\mathrm{vac}}\le C_{\mathrm{vac}}c^{-1/3}$ in \ref{teb:B1}.
+In the Hermite--Biehler setting it suffices to assume the terminal slope
+at one fixed $\theta\in(0,\tfrac12]$ with
+$2\theta C_1\sum_{j<m_0}1/w_j^*\le\kappa_* /(4w_{m_0}^*)$.
+Then \textup{(1)} holds and $K\le C(1+\log L)$ (with constants also depending on $C_{\mathrm{vac}}$ and the chosen $\theta$).
+If, additionally, every violator satisfies $(\mathrm{Env}_{L'})$ with
+$L'=C_{\mathrm{fb}}(c^{1/3}(B_1+B_2)+\Upsilon_c)$ for a
+deterministic $\Upsilon_c\ge1$, then
+$L\le C'\Upsilon_c$ and $K\le C''(1+\log\Upsilon_c)$.
+\item[\textup{(6)}] \emph{Near-threshold one-level tests.} For $\alpha=0$ replace $\tilde x>0$ and (B2) by $|\tilde u_T-a_1|\le K_1c^{-1/3}$ with fixed $K_1$ and $|\widetilde\Psi'|\le C_1$ on $[a_1-1,a_1+1]$. Assume (B1), which includes $\int dm\le0$, and (B3) for these tests. Then (1)--(2) hold, with constants also depending on $K_1$. No terminal slope is required.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Set $\eta_{\mathrm{vac}}=0$ in the original hypotheses (and keep the stated allowance in (5)). Under \ref{teb:B1}, the ratio of the a-priori bound to the weight in \eqref{teb:env} on $\mathcal D$ is $\le C c^{5/6}$ in type~(I) and $\le Cc^{1/3}e^{\upsilon_c \Wwin_c}\le Cc^{1/3+C'b}$ in type~(II); hence $1\le L\le Cc^\gamma$ for a fixed $\gamma>0$, so $\log L=O(\log c)$.
+
+For (6) take $D_1=0$, $\eta_0=\min(\delta_*/2,1/2)$; the threshold is negative and lies in a fixed bounded interval for large $c$, so the following arc and line estimates apply to it as well.
+
+For any $\ell\in(0,\min(\delta_*,\eta_0,\tfrac12)]$ and integer
+$1\le k\le R/5$, set $H(u)=(1+u/R)^{k+1}\widetilde\Psi(u+\ell)$ and
+$I_R(H)=\int_{-R}^{R}H$. Use the Airy, Clark or Hermite--Biehler
+quadrature on its good circle, as in \ref{ap:thmD}
+and \ref{gt:1.0pp}. In each case the node sum $P_R(H)$ obeys
+\[
+ |P_R(H)-I_R(H)|\le C_N\,\mathrm{Arc},\qquad
+ \mathrm{Arc}=\oint_{|u|=R}\frac{|H(u)|}{|e(u)|}\,|du| .
+\]
+We estimate the three pieces.
+
+\emph{Arc.} Parametrise $|u|=R$ on $\operatorname{Im}u>0$ by $u=Re^{i(\pi-2\varphi)}$, $\varphi\in(0,\pi/2)$ (lower half by conjugation). Then $|1+u/R|=2\sin\varphi$, $|du|=2a^2\,d\varphi$, $\operatorname{Re}\sqrt u=a\sin\varphi$; by \ref{ap:E3} among the standard inputs of \ref{ap:thmD}, $|e(u+\ell)|\le|e(u)|e^{-2\ell a\sin\varphi}$ and $\operatorname{Re}\sqrt{u+\ell}\ge a\sin\varphi$; moreover $|u+\ell|\in[R-1,R+1]$ and the angle $\varphi'$ of $u+\ell$ satisfies $\sin\varphi'\ge\sin\varphi$.
+\begin{itemize}
+\item On the covered arc $\sin\varphi\ge\varphi_0$ we have
+$u+\ell\in\mathcal D$. The envelope gives
+\begin{equation}
+ \frac{|H|}{|e|}\le
+ CL\,2^{k+1}a^{-3}(\sin\varphi)^{k-1/2}e^{-2\ell a\sin\varphi}.
+\end{equation}
+Use $2\varphi/\pi\le\sin\varphi\le\varphi$ and integrate
+$\varphi^{k-1/2}e^{-s\varphi}$ with $s=4\ell a/\pi$. This gives
+\begin{equation}
+\mathrm{Arc}_{\mathrm{cov}}\le C_aL\,a^{-1}\,2^{k+1}\Gamma(k+\tfrac12)\Bigl(\frac{\pi}{4\ell a}\Bigr)^{k+1/2}.
+\label{teb:arccov}
+\end{equation}
+\item On the uncovered wedge $\sin\varphi<\varphi_0$: in type~(I), $|H|/|e|\le C_0(2\sin\varphi)^{k+1}(a\sin\varphi)^{-1/2}$ integrates (with $\varphi\le\frac\pi2\sin\varphi$) to $\mathrm{Arc}_{\mathrm{unc}}\le C_a^{k+3/2}a^{3/2}\varphi_0^{k+3/2}\le C_a'^{k+3/2}c^{1/2-(k+3/2)/12}$; in type~(II), $\operatorname{Re}\sqrt{u+\ell}\le a\sin\varphi+O(\ell/a)=O(c^{1/4})$ makes $\upsilon_c\operatorname{Re}\sqrt{u+\ell}=O(c^{-1/12}\log c)=O(1)$, so $|H|/|e|\le C(2\sin\varphi)^{k+1}a^{-2}(\sin\varphi)^{-1}$ integrates to $\mathrm{Arc}_{\mathrm{unc}}\le C_a'^{k+1}\varphi_0^{k+1}=C_a'^{k+1}c^{-(k+1)/12}$. Once $c\ge(C_a')^{12}$ (so $C_a'c^{-1/12}\le1$), every $k\ge k_0$ obeys $\mathrm{Arc}_{\mathrm{unc}}\le C_{\mathrm{unc}}\,c^{-3/8}\ll c^{-1/3}$ with $C_{\mathrm{unc}}:=(C_a')^{k_0+3/2}$ independent of $k$ (since $\frac12-\frac{9+3/2}{12}=-\frac38$ in type~(I) and $-\frac{5+1}{12}=-\frac12<-\frac38$ in type~(II)).
+\end{itemize}
+
+\emph{Line.} Put $W(v):=(1+(v-\ell)/R)^{k+1}$, $B_1^{(k)}:=\int_T^{\Delta(-R+\ell)}\min(1,\frac{(k+1)\tilde v}{R})\,dm\ge0$ ($\tilde v:=-\tilde u$) and $B_2':=\int_{\Delta(-R+\ell)}^\infty dm\ge0$. There are no atoms at the splitting points in the chart by \ref{teb:B1}. Splitting $[T,\Delta(-R)]=[T,\Delta(-R+\ell)]\cup(\Delta(-R+\ell),\Delta(-R)]$ (since $\Delta$ is decreasing), using $\tilde v/R\le\min(1,(k+1)\tilde v/R)$ on the first interval and $\tilde v/R\le1$ on the second, and combining the second with $B_2=\int_{\Delta(-R)}^\infty dm$ yields $B_1+B_2\le B_1^{(k)}+B_2'$. Writing $I_R(H)=\int_{-R+\ell}^{R+\ell}\widetilde\Psi-\int_{-R+\ell}^{R+\ell}(1-W)\widetilde\Psi$: by \ref{teb:B1}, $\int_{-R+\ell}^{R+\ell}\widetilde\Psi\le\int dm-B_2'+O(e^{-R^{3/2}})+O(ce^{-\kappa c})\le-B_2'+\eta_{\mathrm{vac}}+O(ce^{-\kappa' c})$ (for $v\in[R+\ell,\Wwin_c^2]$, $|\widetilde\Psi|\le Ce^{-v^{3/2}}$ in both types; $\kappa'=\min(\kappa,b^3)>0$). On the band $v<\tilde u_T<0$, $1-W\ge(1-e^{-1})\min(1,(k+1)\tilde v/R)$ and $\widetilde\Psi\,dv\ge\nu-r_\infty\,dv$, giving $-\int_{\mathrm{band}}(1-W)\widetilde\Psi\le-0.63B_1^{(k)}+Rr_\infty$. On the lobe $v\in[\tilde u_T,0]$, $|1-W|\le C(k+1)/R$ and $\int_{-\Wwin_c^2}^{\Wwin_c^2}|\widetilde\Psi|\le1+O(\Wwin_c^2r_\infty)$; on $v\in(0,1]$ use the same total-variation bound, since $|W-1|\le C(k+1)/R$ there; on $v\in[1,R+\ell]$, $|W-1|\le\frac{(k+1)(v+1)}{R}e^{(k+1)(v+1)/R}$ with $(k+1)(v+1)/R\le v/2$ for $v\ge1$ ($k\le R/5$), while $|\widetilde\Psi|\le C(1+v)^{-1/4}e^{-v^{3/2}}$ (absorbing $e^{\upsilon_c\sqrt v}$ in type~(II)), giving $\le C(k+1)/R$. Hence
+\begin{equation}
+I_R(H)\le-0.63\,B_1^{(k)}-B_2'+\eta_{\mathrm{vac}}+\frac{C_a(k+1)}{R}+Rr_\infty+O(ce^{-\kappa' c}).
+\label{teb:line}
+\end{equation}
+
+\emph{Nodes.} We use $t_n,w_n^*$ for the nodes and weights of
+the chosen rule, and $m$ for the terminal index. This is $m=1$ for
+Airy and $m=2$ for Clark under \ref{teb:B2}, and $m=m_0$ under
+\ref{teb:B2HB}. Write $w_n=(1+t_n/R)^{k+1}$. For
+$k=O(\log c)$ the factors at $n\le m$ lie in $[3/4,5/4]$,
+while $0<w_n\le1$ for $n>m$ with $|t_n|<R$. By \ref{gt:1.0p}(3), each large-index inverse weight is comparable to the adjacent node gap, so $\sum_{|t_n|<R}w_n/w_n^*=O(R)$, using $k=O(\log c)$ at the finitely many positive nodes.
+Take $0<\ell\le\min(\delta_*,\eta_0,\tfrac12)$ with
+$\ell\ge D_1 c^{-1/3}$. For $n>m$, $t_n+\ell\le u_*<\tilde u_T$,
+so $\widetilde\Psi(t_n+\ell)\ge-r_\infty$ by transport. In (6), $m=1$ and instead $a_n+\ell\le a_1-\delta_*/2<\tilde u_T$ for $n\ge2$ and large $c$.
+At the terminal node, comparison with the value at $\tilde u_T$
+when $t_m+\ell>\tilde u_T$ gives
+$\widetilde\Psi(t_m+\ell)\ge-r_\infty-C_1\ell$ for a violator. In (6) the same argument gives $-r_\infty-C_1(\ell+K_1c^{-1/3})$; for the first shift $\ell=\lambda k c^{-1/3}$ chosen below this is $-r_\infty-O(\ell)$.
+Under \ref{teb:B2} the prescribed Clark node, when present, contributes
+at least $-r_\infty$ before weighting, by monotonicity.
+Under \ref{teb:B2HB} the mean-value theorem gives
+$\widetilde\Psi(t_j+\ell)\ge-r_\infty-2C_1\ell$ for $j<m$.
+
+Thus the two node estimates, with constants depending on the fixed data, are
+\begin{equation}
+ P_R(H)\ge-C_N\ell-C_NRr_\infty,\qquad
+ P_R(H)\big|_{\ell=\theta\tilde x}\ge a_N\tilde x-C_NRr_\infty
+ \quad(a_N>0).
+ \label{teb:nodes}
+\end{equation}
+Here $P_R$ denotes the corresponding quadrature on the good circle.
+For the second estimate take $\theta=1/2$ under \ref{teb:B2}.
+Under \ref{teb:B2HB}, choose and fix $\theta\in(0,\tfrac12]$ satisfying the inequality in (5); it exists because there are only finitely many prescribed nodes. The terminal contribution
+before the transport error is at least
+$3\kappa_*\tilde x/(4w_m^*)$. The total loss at prescribed sites
+is at most $(5/2)C_1\theta\tilde x\sum_{j<m}1/w_j^*$.
+The restriction on $\theta$ in \textup{(5)} makes the difference
+at least $\kappa_*\tilde x/(4w_m^*)$.
+The transport errors are bounded by $r_\infty$ times the node-weight sum $O(R)$ above.
+The second estimate is used only when $\theta\tilde x$
+is in the allowed range of shifts, and is not needed in (6). The first estimate holds for (6) with the first shift chosen below.
+
+\emph{Band mass and terminal displacement.}
+By Legendre's duplication formula $\Gamma(k+\frac12)=\sqrt\pi\,(2k)!/(4^kk!)$. The Stirling ratio $s_n:=n!/(\sqrt{2\pi n}\,(n/e)^n)$ decreases in $n$, so $\Gamma(k+\frac12)=\sqrt{2\pi}\,(s_{2k}/s_k)\,k^ke^{-k}\le\sqrt{2\pi}\,k^ke^{-k}$ for every integer $k\ge1$. Whenever $\ell a\ge\frac{\pi}{2}k$, we have $\frac{\pi}{4\ell a}\le\frac1{2k}$, so \eqref{teb:arccov} simplifies for every $k\ge1$ to
+\begin{equation}
+2^{k+1}\Gamma(k+\tfrac12)\Bigl(\frac{\pi}{4\ell a}\Bigr)^{k+1/2}\le\sqrt{2\pi}\,k^ke^{-k}\cdot2^{k+1}(2k)^{-k-1/2}=2\sqrt\pi\,k^{-1/2}e^{-k}\le4e^{-k}.
+\label{teb:stirling}
+\end{equation}
+Put $\varsigma=c^{-1/3}$ and
+$k=\max(k_0,\lceil\log L\rceil)$. Whenever $\ell a\ge\pi k/2$,
+\eqref{teb:arccov} and \eqref{teb:stirling} now give
+$\mathrm{Arc}_{\mathrm{cov}}\lesssim\varsigma$.
+Also $\mathrm{Arc}_{\mathrm{unc}}=O(c^{-3/8})$,
+$(k+1)/R=O(\varsigma^2\log c)$, and
+$\eta_{\mathrm{vac}}=O(\varsigma)$, including $\eta_{\mathrm{vac}}=0$.
+
+First choose $\ell=\lambda k\varsigma$ with
+$\lambda=\max(\pi/(2b),D_1/k_0)$.
+This satisfies the shift restrictions for large $c$.
+Combining the first bound in \eqref{teb:nodes} with
+\eqref{teb:line} and the arc bounds gives
+\[
+ B_1+B_2\le B_1^{(k)}+B_2'
+ \ \lesssim\ (k+1)\varsigma .
+\]
+For (6) this already proves (1), and the closure below gives (2). In the other cases, if $K\le\max(D_1/\theta,\pi k/(2b\theta))$ then
+$K=O(k+1)$. Otherwise use $\ell=\theta\tilde x$,
+which satisfies both $\ell\ge D_1\varsigma$ and $\ell a\ge\pi k/2$.
+The second bound in \eqref{teb:nodes}, the same arc estimates and
+\eqref{teb:line} with the nonpositive band terms dropped give
+$a_N\tilde x\lesssim\varsigma$. This proves $K=O(1+\log L)$
+without feedback.
+
+\emph{Closure.}
+By minimality of $L$, the feedback in \textup{(5)} now gives
+$L\le C(1+\log L+\Upsilon_c)$. For large enough $L$ the logarithmic
+term is at most $L/2$, so $L\lesssim\Upsilon_c$. Substituting in the
+displacement estimate gives $K=O(1+\log\Upsilon_c)$.
+With $\eta_{\mathrm{vac}}=0$ and $\Upsilon_c=1$, this also proves
+\textup{(1)--(4)} under their respective hypotheses and \textup{(1)--(2)} for (6).
+\end{proof}
+
+\subsection*{Band reduction and Mellin transport}
+
+The band reduction is built from two elementary estimates for functions on the Mellin strip: the Poisson representation by the two edges of the strip, with bounds on its kernel (\ref{teb:kernel}), and an estimate for oscillatory integrals along an edge (\ref{teb:edge-osc}).
+
+\begin{result}[strip Poisson representation and kernel bounds]{Lemma}\label{teb:kernel}\label{lem:strip-poisson}
+For $\zeta_0=\sigma_0+i\eta_0$ with $0<\sigma_0<1$ and $\rho:=|\zeta_0|$, define the edge Poisson kernels on the strip $0<\operatorname{Re}\zeta<1$ by
+\begin{equation}
+p(s):=\frac{\tfrac12\sin\pi\sigma_0}{\cosh\pi s-\cos\pi\sigma_0},\qquad
+p_1(s):=\frac{\tfrac12\sin\pi\sigma_0}{\cosh\pi s+\cos\pi\sigma_0}.
+\label{teb:kernels}
+\end{equation}
+\begin{enumerate}
+\item[(a)] Both kernels are positive, even and unimodal on $\R$, with exact masses $\int_\R p=1-\sigma_0$ and $\int_\R p_1=\sigma_0$. For any bounded holomorphic function $H$ on $0<\operatorname{Re}\zeta<1$, continuous up to the boundary, satisfying $H(1-\zeta)=\varepsilon H(\zeta)$ ($\varepsilon\in\{\pm1\}$),
+\begin{equation}
+H(\zeta_0)=\int_\R Q(\tau)\,H(i\tau)\,d\tau,\qquad Q(\tau):=p(\tau-\eta_0)+\varepsilon\,p_1(\tau+\eta_0).
+\label{teb:poisson}
+\end{equation}
+\item[(b)] Assume $0<\sigma_0\le0.04$, and put $r:=\sqrt{s^2+\sigma_0^2}$ and $\mathcal Q(\tau):=p(\tau-\eta_0)+p_1(\tau+\eta_0)\ge|Q(\tau)|$. Then:
+\begin{itemize}
+\item[\textup{(K1)}] $p(s)\le\sigma_0e^{-\pi|s|/2}/r^2$, and $p(0)=\tfrac12\cot(\pi\sigma_0/2)\le1/(\pi\sigma_0)$;
+\item[\textup{(K2)}] $|p'(s)|\le\pi(1+1/r)\,p(s)$;
+\item[\textup{(K3)}] $p_1(s)\le\pi\sigma_0e^{-\pi|s|}$ and $|p_1'(s)|\le\pi\,p_1(s)$;
+\item[\textup{(K4)}] $\mathrm{TV}_\R(Q)\le\cot(\pi\sigma_0/2)+\pi\sigma_0\le1/\sigma_0$;
+\item[\textup{(Q-a)}] $\mathcal Q\le1/\sigma_0$ on $\R$, and $\int_J|Q'|\le1/\sigma_0$ for every interval $J$;
+\item[\textup{(Q-b)}] for $|\tau|\ge2\rho$ (so $|\tau\mp\eta_0|\ge|\tau|/2$), $\mathcal Q(\tau)\le4\sigma_0(1+\tau^{-2})e^{-\pi|\tau|/4}$ and $|Q'(\tau)|\le\pi(1+2/|\tau|)\mathcal Q(\tau)$; hence on any block $J=[s,2s]\subset\{|\tau|\ge2\rho\}$, $q_J:=\sup_{\pm J}\mathcal Q\le4\sigma_0(1+s^{-2})e^{-\pi s/4}$ and $v_J:=\int_{\pm J}|Q'|\le2\pi(s+2)q_J$.
+\end{itemize}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(a) Put $\theta:=\pi\sigma_0\in(0,\pi)$ and $K(\zeta):=\pi i\bigl[(e^{i\pi(\zeta-\zeta_0)}-1)^{-1}-(e^{i\pi(\zeta+\bar\zeta_0)}-1)^{-1}\bigr]$. The poles of the two terms are $\zeta_0+2k$ and $-\bar\zeta_0+2k$ ($k\in\mathbb Z$); since $0<\sigma_0<1$, the only one in the closed strip $0\le\operatorname{Re}\zeta\le1$ is $\zeta_0$, and it is a simple pole of $K$ with residue $1$. Apply Cauchy's formula to $HK$ on the rectangle with vertices $\pm iT$, $1\pm iT$ ($H$ is holomorphic inside and continuous on the closed rectangle). On the horizontal sides $|e^{i\pi(\zeta-\zeta_0)}|=|e^{i\pi(\zeta+\bar\zeta_0)}|=e^{\mp\pi(T\mp\eta_0)}$ at $\operatorname{Im}\zeta=\pm T$, so $K=O(e^{-\pi(T-|\eta_0|)})$ there, and since $H$ is bounded these sides contribute $o(1)$ as $T\to\infty$. On the vertical sides put $s=\tau-\eta_0$ and $a=e^{-\pi s}$. At $\zeta=i\tau$ the two exponentials are $ae^{\mp i\theta}$, and
+\begin{equation}
+\frac1{ae^{-i\theta}-1}-\frac1{ae^{i\theta}-1}=\frac{2ia\sin\theta}{a^2-2a\cos\theta+1}=\frac{i\sin\theta}{\cosh\pi s-\cos\theta},
+\end{equation}
+so $K(i\tau)=-\pi\sin\theta/(\cosh\pi s-\cos\theta)$. At $\zeta=1+i\tau$ the exponentials are $-ae^{\mp i\theta}$ and the same computation gives $K(1+i\tau)=\pi\sin\theta/(\cosh\pi s+\cos\theta)$. Traversing the left edge downward and the right edge upward, and letting $T\to\infty$ (the integrals converge absolutely, as $H$ is bounded and $p,p_1\in L^1$),
+\begin{equation}
+H(\zeta_0)=\frac1{2\pi i}\oint HK\,d\zeta=\int_\R p(\tau-\eta_0)H(i\tau)\,d\tau+\int_\R p_1(\tau-\eta_0)H(1+i\tau)\,d\tau.
+\end{equation}
+The masses are $\int_\R(\cosh x\mp\cos y)^{-1}dx=2(\pi-y)/\sin y$ resp.\ $2y/\sin y$ for $y=\pi\sigma_0$ (as a check, $H\equiv1$ gives total mass $1$). Substituting $H(1+i\tau)=\varepsilon H(-i\tau)$ and $\tau\mapsto-\tau$ in the second integral gives \eqref{teb:poisson}.
+
+(b) Write $x=\pi s$ and $y=\pi\sigma_0\le0.04\pi<0.126$, so $\pi r=\sqrt{x^2+y^2}$ and $p'(s)/p(s)=-\pi\sinh x/(\cosh x-\cos y)$.
+\begin{itemize}
+\item \emph{(K1):} Clearly $p(0)=\frac{\sin y}{2(1-\cos y)}=\frac12\cot(y/2)\le1/y=1/(\pi\sigma_0)$. For $|x|\le2$, $\cosh x-1\ge x^2/2$ and $1-\cos y\ge\frac12y^2(1-y^2/12)\ge0.998\,y^2/2$, so $\cosh x-\cos y\ge0.998\,(x^2+y^2)/2$; with $\sin y\le y$ and $e<2.72<3.13<0.998\pi$,
+\begin{equation}
+p(s)\le\frac{y}{0.998\,(x^2+y^2)}=\frac{\sigma_0}{0.998\,\pi r^2}\le\frac{e}{0.998\pi}\,\frac{\sigma_0e^{-|x|/2}}{r^2}<\frac{\sigma_0e^{-|x|/2}}{r^2}.
+\end{equation}
+For $|x|\ge2$, $\cos y\le1$ gives $p(s)\le\frac{y}{2(\cosh x-1)}$. Now $(\cosh x-1)e^{-|x|/2}=\frac12(1-e^{-|x|})^2e^{|x|/2}$. On $(0,\infty)$, $t\mapsto e^{t/2}/t^2$ attains its unique minimum at $t=4$, with value $e^2/16$; since $1-e^{-|x|}\ge1-e^{-2}$ for $|x|\ge2$,
+\begin{equation}
+(\cosh x-1)e^{-|x|/2}\ge\frac{(e-e^{-1})^2}{32}\,x^2>0.172\,x^2.
+\end{equation}
+Meanwhile $(x^2+y^2)/(2\pi)\le\frac{1+(0.04\pi/2)^2}{2\pi}x^2<0.160\,x^2$, whence $\frac{y}{2(\cosh x-1)}\le\frac{\pi ye^{-|x|/2}}{x^2+y^2}=\frac{\sigma_0e^{-|x|/2}}{r^2}$.
+\item \emph{(K2):} If $|x|\ge y$, then $\sqrt{x^2+y^2}\le\sqrt2\,|x|<\frac\pi2|x|$, so $\frac{\sinh|x|}{\cosh x-\cos y}\le\frac{\sinh|x|}{\cosh x-1}=\coth(|x|/2)\le1+\frac2{|x|}\le1+\frac\pi{\sqrt{x^2+y^2}}$. If $|x|<y$, then $\sinh|x|\le|x|\cosh y\le1.008\,|x|$ and $\cosh x-\cos y\ge0.998\,(x^2+y^2)/2$, so $\frac{\sinh|x|}{\cosh x-\cos y}\le\frac{2.03\,|x|}{x^2+y^2}\le\frac{1.02}{y}<\frac\pi{\sqrt{x^2+y^2}}$ (as $1.02\sqrt2<\pi$).
+\item \emph{(K3):} $\cosh x+\cos y\ge\cosh x\ge\frac12e^{|x|}$, $\sin y\le y$, and $|\sinh x|\le\cosh x+\cos y$.
+\item \emph{(K4):} Unimodality gives $\mathrm{TV}_\R(p)=2p(0)=\cot(\pi\sigma_0/2)$ and $\mathrm{TV}_\R(p_1)=2p_1(0)=\frac{\sin y}{1+\cos y}\le y=\pi\sigma_0$ (as $\cos y>0$). Using $t\cot t\le1$ on $(0,\pi/2)$, $\sigma_0\cot(\pi\sigma_0/2)+\pi\sigma_0^2\le\frac2\pi+\pi(0.04)^2<0.65<1$.
+\item \emph{(Q-a)--(Q-b):} (Q-a) follows from $p\le p(0)\le1/(\pi\sigma_0)$, $p_1\le\pi\sigma_0/2$ and (K4). For $|\tau|\ge2\rho$, $|\tau\mp\eta_0|\ge|\tau|/2$ and $r\ge|\tau|/2$, so (K1)--(K3) give $\mathcal Q(\tau)\le4\sigma_0\tau^{-2}e^{-\pi|\tau|/4}+\pi\sigma_0e^{-\pi|\tau|/2}\le4\sigma_0(1+\tau^{-2})e^{-\pi|\tau|/4}$ and $|Q'(\tau)|\le\pi(1+2/|\tau|)\mathcal Q(\tau)$; integrating over $\pm J$ of total length $2s$ gives $v_J\le2s\cdot\pi(1+2/s)q_J=2\pi(s+2)q_J$.
+\end{itemize}
+\end{proof}
+
+\begin{result}[oscillatory edge estimate]{Lemma}\label{teb:edge-osc}
+Let $w=w(\tau)\in C^1((0,\infty))$ satisfy $w'(\tau)>0$, let a real phase $\phi\in C^2(w((0,\infty)))$ have monotone first derivative $\phi'(w)$, and fix $\tau_0\ge0$, $A>0$, $b_0>0$, and $N\in\R$. Suppose that
+\begin{equation}
+ |\phi'(w(\tau))|\ge b_0\min(\tau^2,1)\quad(\tau>2\tau_0),\qquad
+ |\phi'(w(\tau))|\ge b_0\min(\tau_0^2,1)\quad(0<\tau<\tau_0/2),
+\end{equation}
+and $|\phi''(w(\tau))|\ge b_0\tau_0/(1+\tau_0^3)$ on $\tau_0/2\le\tau\le2\tau_0$ when $\tau_0>0$. Let the amplitude $h:(0,\infty)\to\C$ be continuous and of locally bounded variation, vanish for $\tau\le2Ac^{-1/3}$, and satisfy
+\begin{equation}
+ \sup_{J}|h|+\mathrm{TV}_J(h)\le M s^{5/2}(1+s)^N e^{-s^2}
+ \qquad(J\subseteq[s,2s],\ s>0).
+\end{equation}
+Then for $c\ge1$,
+\begin{equation}\label{teb:edge-osc-est}
+ \left|\int_{\tau>0} h(\tau)\,e^{ic\phi(w(\tau))}\,dw(\tau)\right|
+ \le C M\left(c^{-1}+c^{-1/2}\min(\tau_0^2,1)
+                      \mathbf 1_{\{\tau_0>Ac^{-1/3}\}}\right),
+\end{equation}
+where $C$ depends only on $b_0$ and $N$. Here the integral is the improper Riemann--Stieltjes integral $\lim_{a\downarrow0,\,b\to\infty}\int_a^b h(\tau)e^{ic\phi(w(\tau))}\,dw(\tau)$, which exists; no growth bound on $w'$ is assumed. When $hw'\in L^1((0,\infty))$ (for instance if $w'$ grows at most polynomially, as in every application below) it coincides with the Lebesgue integral $\int_0^\infty h(\tau)w'(\tau)e^{ic\phi(w(\tau))}\,d\tau$.
+\end{result}
+\begin{proof}
+On each compact $[a,b]\subset(0,\infty)$ the substitution $u=w(\tau)$ turns the integral into $\int_{w(a)}^{w(b)}(h\circ w^{-1})(u)e^{ic\phi(u)}\,du$, so $w'$ does not enter the estimates below. Each bound below holds for every subinterval of a dyadic block with the same constant, and the dyadic bounds are summable, so the truncated integrals are Cauchy as $a\downarrow0$, $b\to\infty$; the limit exists and obeys the same bound. Since $w=w(\tau)$ is strictly increasing and $C^1$, $h\circ w^{-1}$ is continuous and of locally bounded variation on $w((0,\infty))$, with the same supremum and total variation on $w(J)$ as $h$ on $J$.
+For any compact interval on which $\phi'$ is monotone and
+$|\phi'|\ge\lambda>0$, the first-derivative van der Corput
+estimate~\cite{Stein1993} bounds the integral by
+$C(c\lambda)^{-1}(\sup|h|+\mathrm{TV}(h))$.
+For $|\phi''|\ge\lambda>0$, the
+second-derivative estimate gives
+$Cc^{-1/2}\lambda^{-1/2}(\sup|h|+\mathrm{TV}(h))$.
+Split $(0,\infty)$ at $\tau_0/2$ and $2\tau_0$
+(the middle interval is empty when $\tau_0=0$), and subdivide
+$(2\tau_0,\infty)$ and $(0,\tau_0/2)$ into dyadic intervals $[2^k\tau_0,2^{k+1}\tau_0]$ ($k\ge1$ resp.\ $k\le-2$; for $\tau_0=0$, into $[2^k,2^{k+1}]$, $k\in\mathbb Z$).
+
+On the upper region $\tau>2\tau_0$, the first-derivative
+bound and the amplitude hypothesis give, after summing,
+\begin{equation}
+ \frac{CM}{c}
+ \sum_{\text{dyadic }s}
+ \frac{s^{5/2}(1+s)^N e^{-s^2}}{\min(s^2,1)}
+ \le\frac{CM}{c}.
+\end{equation}
+Indeed, $(1+s)^N\le2^{\max(N,0)}$ on $s\le1$, so the summands are $O(s^{1/2})$ for $s\le1$
+(a convergent geometric sum toward zero), and are
+summable by Gaussian decay for $s\ge1$.
+If $\tau_0>0$, the lower region $0<\tau<\tau_0/2$ has
+$|\phi'|\ge b_0\min(\tau_0^2,1)$.
+The sum of its dyadic amplitude bounds is at most
+$CM\min(\tau_0^{5/2},1)$: for $\tau_0\le1$
+use $(1+s)^N\le2^{\max(N,0)}$ and the geometric sum in $s^{5/2}$, and for
+$\tau_0\ge1$ use the global Gaussian sum.
+Dividing by $b_0\min(\tau_0^2,1)$ yields $CM/c$,
+since $\tau_0^{5/2}/\tau_0^2=\tau_0^{1/2}\le1$
+when $\tau_0\le1$.
+
+For $\tau_0>0$, cover the middle interval
+$[\tau_0/2,2\tau_0]=[\tau_0/2,\tau_0]\cup[\tau_0,2\tau_0]$ by two dyadic
+blocks. Its amplitude supremum and total variation
+are at most
+$CM\tau_0^{5/2}(1+\tau_0)^{\max(N,0)}(1+\tau_0/2)^{\min(N,0)}e^{-\tau_0^2/4}$.
+The second-derivative lower bound therefore gives
+\begin{equation}
+ \frac{CM}{\sqrt c}\,
+ \tau_0^2(1+\tau_0^3)^{1/2}
+ (1+\tau_0)^{\max(N,0)} e^{-\tau_0^2/4}
+ \le \frac{CM}{\sqrt c}\min(\tau_0^2,1).
+\end{equation}
+If $\tau_0\le Ac^{-1/3}$, this middle interval is
+contained in $\{\tau\le2Ac^{-1/3}\}$, on which $h=0$;
+hence the middle term is absent. The remaining
+bounds prove \eqref{teb:edge-osc-est}, with constants
+depending only on $b_0$ and $N$.
+\end{proof}
+
+\begin{result}[unified strip band reduction and Mellin two-edge feedback]{Proposition}\label{teb:mellin}\label{prop:mellin-feedback}
+Let $0<\xi_*<\infty$ (used only in the pure Mellin specialisation and in \ref{teb:MS3}), $M\ge0$, and $b,\kappa_\zeta,A_0,C_W,C_a,C_\nu,C_\tau,\kappa_{\mathrm{sub}},c_1,c_2>0$ be fixed constants with $2\kappa_\zeta b<0.035$, and let $(\widetilde\Psi,dm)$ be a family of strip densities indexed by $c\ge c_2'$ and $\varepsilon\in\{\pm1\}$, with $\Wwin_c^2=2b^2c^{2/3}$, $R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$, $\rho_R:=\kappa_\zeta c^{-1/3}\sqrt R$ (so $\rho_R=\kappa_\zeta b(1+O(c^{-2/3}))$ and $2\rho_R\le0.035$ for large $c$), annulus $\mathfrak A:=\{\rho_R/3\le|\zeta|\le2\rho_R\}$, sector $\mathfrak S:=\{\zeta\in\mathfrak A:\operatorname{Re}\zeta\ge c^{-1/12}|\zeta|\}$, and band moments $B_1,B_2\ge0$ at threshold $T$ as in \ref{teb:bootstrap}. Assume:
+\begin{enumerate}
+\tagitem{teb:MS1}{(MS1)} \emph{(Strip symmetry and growth.)} $\widetilde W_c(\zeta)$ is holomorphic on $0<\operatorname{Re}\zeta<1$, continuous on $0\le\operatorname{Re}\zeta\le1$, $\widetilde W_c(1-\zeta)=\varepsilon\widetilde W_c(\zeta)$, and $|\widetilde W_c(\zeta)|\le C_W(1+|\zeta|)^M$.
+\tagitem{teb:MS2}{(MS2)} \emph{(Edge kernel, damping, and dispersion.)} On $\zeta=i\tau$, $\widetilde W_c(i\tau)=\int_0^\infty\mathcal K(\tau,\xi)\,dm(\xi)$ in the physical coordinate $\xi$ of the band moments, with $\int|dm|=1$ and $dm\ge0$ on $\{\xi\ge T\}$. Optionally on a set $E_{\mathrm{sub}}\subseteq(0,T)$ where the kernel is exponentially damped (the sub-Cardy set in the modular application), $|\mathcal K(\tau,\xi)|\le C_ae^{-\kappa_{\mathrm{sub}}c}$ uniformly in $\tau\in\R$ ($\kappa_{\mathrm{sub}}>0$; take $E_{\mathrm{sub}}=\varnothing$ when none is needed). For $\xi\notin E_{\mathrm{sub}}$,
+\begin{equation}
+ \mathcal K(\tau,\xi)=a_0(\tau)a_2(\xi)\,e^{c(R_0(\tau;\xi)-i\PhiPh(\tau;\xi))},
+\end{equation}
+where $|a_2(\xi)|\le C_a$, $|a_0(\tau)|+|a_0'(\tau)|\le C_a(1+|\tau|)^M$, $R_0(\tau;\xi)\le0$ is continuous, even in $\tau$ and unimodal on $\tau>0$ for each $\xi$, and $\PhiPh(-\tau;\xi)=-\PhiPh(\tau;\xi)$ is odd in $\tau$. In an increasing coordinate $w=\nu(\tau)\in C^2([0,\infty))$ with $\nu(0)=0$, $0<1/\nu'(\tau)\le C_\nu$, $1/\nu'$ absolutely continuous, and $\int_0^\infty|(1/\nu')'(\tau)|\,d\tau\le C_\nu$, one has $\partial_w\PhiPh(\tau;\xi)=\mu(\xi)-m(\tau)$ for $\tau>0$, where $m\in C^1([0,\infty))$ is strictly increasing with $m(0)=0$ and obeys
+\begin{equation}
+ m(\tau)-m(\tau/2)\ge c_1\min(\tau^2,1),\qquad \frac{m'(\tau)}{\nu'(\tau)}\ge c_2\frac{\tau}{1+\tau^3}\qquad(\tau>0).
+\end{equation}
+\emph{(Pure Mellin specialization, with a constant $C_2>0$: $E_{\mathrm{sub}}=\varnothing$, $a_2\equiv1$, $R_0\equiv0$, $\nu(\tau)=\tau$, $\mu(\xi)=\log(\xi/(c\xi_*))$, and $\PhiPh(\tau;\xi)=\tau\log(\xi/(c\xi_*))-\int_0^\tau m(t)\,dt$ with
+\begin{equation}
+m(\tau)-m(\tau/2)\ge c_1\frac{\tau^2}{1+\tau^2},\qquad c_2\frac{\tau}{1+\tau^2}\le m'(\tau)\le C_2\frac{\tau}{1+\tau^2}\qquad(\tau>0),
+\label{teb:mbounds}
+\end{equation}
+which satisfies \ref{teb:MS2} with $c_1\mapsto c_1/2$ and $c_2\mapsto c_2/2$: for $\tau<1$, $\frac{\tau}{1+\tau^2}\ge\frac12\frac{\tau}{1+\tau^3}$ (and without the factor $\frac12$ for $\tau\ge1$), so $m'\ge c_2\frac{\tau}{1+\tau^2}$ gives $m'/\nu'\ge\frac{c_2}2\frac{\tau}{1+\tau^3}$.)} The lower dyadic increment bound implies $m(2^n)\ge m(1)+nc_1$, so $m$ is unbounded. Let $\tau_0(\xi)\ge0$ be the unique root of $m(\tau_0)=\mu(\xi)$ when $\mu(\xi)>0$ and $\tau_0(\xi):=0$ when $\mu(\xi)\le0$.
+\end{enumerate}
+Consider also, for vertical-contour Mellin instances (with constants $0<r_0<\xi_*$ and $\sigma_*,\rho_1,\kappa_0,\kappa_2>0$), the local saddle hypothesis:
+\begin{enumerate}
+\tagitem{teb:MS3}{(MS3)} \emph{(Langer chart and local Mellin contour.)} Here $\xi$ denotes the scaled Mellin coordinate, so $\Delta(\tilde u)=c\xi(\tilde u)$, and the inverse chart $\xi(\tilde u)$ is holomorphic on a neighbourhood of $|\tilde u|\le\Wwin_c^2$ with image in $D=\{|\xi-\xi_*|\le r_0\}$. Assume $\sigma_*<1$ and $\widetilde\Psi(\tilde u)=-c\xi'(\tilde u)(2\pi\xi)^{-1}\int_{|\tau|\le\rho_1}F_\xi(\sigma_*+i\tau)\,d\tau$ with $c|\xi'(\tilde u)|\le C_a c^{1/3}$ on $|\tilde u|\le \Wwin_c^2$ and $F_\xi(\zeta)=K_{\mathrm{pre}}(\zeta)e^{c\PhiMel(\zeta;\xi)}\widetilde W_c(\zeta)$, where $F_\xi$ is holomorphic on a neighbourhood of the closed rectangle between the two vertical contours below, and $|K_{\mathrm{pre}}|\le C_a$ on $0<\operatorname{Re}\zeta\le\sigma_*$, $|\operatorname{Im}\zeta|\le\rho_1$. For $|\tilde u|\le \Wwin_c^2$ in the closed upper half-plane off $(-\infty,0]$ ($\tilde u=a'^2e^{i(\pi-2\varphi')}$, $0<\varphi'\le\pi/2$), the saddle $\zeta_+=\sigma_++i\tau_+$ ($0<\sigma_+<\sigma_*$, $|\tau_+|\le\rho_1/2$) satisfies $e^{c\operatorname{Re}\PhiMel(\zeta_+;\xi)}=|e(\tilde u)|$,
+\begin{equation}
+|\zeta_+|=\kappa_\zeta c^{-1/3}a'(1+\delta_1),\qquad \sigma_+=\kappa_\zeta c^{-1/3}a'\sin\varphi'(1+\delta_2)\qquad(|\delta_1|,|\delta_2|\le10^{-2}),
+\end{equation}
+with $\operatorname{Re}\PhiMel(\sigma_++i\tau;\xi)\le\operatorname{Re}\PhiMel(\zeta_+;\xi)-\kappa_0\sigma_+(\tau-\tau_+)^2$ for $|\tau|\le\rho_1$ and $\partial_\sigma\operatorname{Re}\PhiMel(\sigma\pm i\rho_1;\xi)\le-\kappa_2$ for $\sigma\in[\sigma_+,\sigma_*]$. On the band $\tilde u=-\tilde v<0$, $\tau_0(c\xi)=\kappa_\zeta c^{-1/3}\sqrt{\tilde v}(1+\delta_1)$, and at the physical threshold $T$ the stationary point satisfies $\tau_0(T)\le A_0c^{-1/3}$. In these expressions $\tau_0$ takes the physical argument of \ref{teb:MS2}; equivalently the stationary point in the scaled Mellin variable is $\tau_0^{\rm Mel}(\xi)=\tau_0(c\xi)$.
+\end{enumerate}
+Then for all sufficiently large $c$ (depending only on the constants above), with constants $C_Y,C_B\ge1$ also depending only on them:
+\begin{enumerate}
+\item[\textup{(1)}] \emph{(Universal strip band reduction, from \ref{teb:MS1}--\ref{teb:MS2} alone.)} Suppose \ref{teb:MS1}--\ref{teb:MS2} hold, $\tau_0(\xi)\le A_0c^{-1/3}$ on $\{\xi<T\}\setminus E_{\mathrm{sub}}$, and $\tau_0(\xi)^2\le C_\tau c^{-2/3}\tilde v$ on the near band $\{T\le\xi\le\Delta(-R)\}$ (with $\tilde v:=-\tilde u(\xi)$ and $\Delta$ the inverse Langer chart of \ref{teb:bootstrap}; here $\xi$ is the physical coordinate on which $\Delta$ is defined, and it coincides with the energy $t$ in the modular application) (under \ref{teb:MS3} the near-band estimate follows on the chart, and the subthreshold estimate follows if $\mu(\xi)$ is nondecreasing below the threshold, or may be checked separately). Then for every $\zeta_0=\rho e^{i\psi}\in\mathfrak S$,
+\begin{equation}
+|\widetilde W_c(\zeta_0)|\le C_Yc^{-5/6}\,\frac{c^{1/3}(B_1+B_2)+c^{-1/6}}{\cos\psi}\le C_Yc^{-5/6}\Bigl[\frac{c^{1/3}(B_1+B_2)}{\cos\psi}+c^{-1/12}\Bigr].
+\label{teb:wbound}
+\end{equation}
+\item[\textup{(2)}] \emph{(Mellin window lemma, under \ref{teb:MS1} and \ref{teb:MS3}.)} If \ref{teb:MS1} and \ref{teb:MS3} hold and $|\widetilde W_c(\zeta)|\le\Lambda c^{-5/6}/\cos\psi_\zeta$ on $\mathfrak S$ ($\Lambda\ge1$), then $\widetilde\Psi$ satisfies $(\mathrm{Env}_{C_B\Lambda})$ on $\mathcal D$ ($\varphi_0=2c^{-1/12}$).
+\item[\textup{(3)}] \emph{(Mellin two-edge feedback, under \ref{teb:MS1}--\ref{teb:MS3} and the two stationary-point bounds of (1).)} Hypothesis \ref{teb:B3} of \ref{teb:bootstrap} holds with $C_D=2$ (so $\varphi_0=2c^{-1/12}$) and $C_{\mathrm{fb}}=C_BC_Y$ (taking $C_Y\ge1$), by setting $\Lambda:=C_Y\bigl(c^{1/3}(B_1+B_2)+1\bigr)$ in~\textup{(2)}.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+\emph{(1) Band reduction.} Set $H(\zeta):=c^{5/6}(\zeta(1-\zeta))^{5/2}e^{-\zeta(1-\zeta)}\widetilde W_c(\zeta)$ (principal power; $\operatorname{Re}\zeta(1-\zeta)=\sigma(1-\sigma)+\tau^2>0$ off $\{0,1\}$). By \ref{teb:MS1}, $H$ is bounded and continuous on $0\le\operatorname{Re}\zeta\le1$ with $H(1-\zeta)=\varepsilon H(\zeta)$, and \ref{teb:kernel}(a) gives $H(\zeta_0)=\int_\R Q(\tau)H(i\tau)\,d\tau$ with $Q(\tau)=p(\tau-\eta_0)+\varepsilon p_1(\tau+\eta_0)$. Put $\mathcal A_0(\tau):=c^{5/6}(i\tau(1-i\tau))^{5/2}e^{-\tau^2-i\tau}$ and $\mathcal A(\tau):=\mathcal A_0(\tau)a_0(\tau)$.
+
+Let $\chi(\tau):=\min\{1,\max\{0,\,|\tau|c^{1/3}/(2A_0)-1\}\}$, the even continuous piecewise-linear ramp, nondecreasing on $\tau>0$, with $\chi=0$ on $|\tau|\le2A_0c^{-1/3}$ and $\chi=1$ on $|\tau|\ge4A_0c^{-1/3}$. Split $H(\zeta_0)=\int_\R Q(1-\chi)H(i\tau)\,d\tau+I_{\mathrm{sub}}+\int_{\xi\notin E_{\mathrm{sub}}}\mathcal J_\chi(\xi)\,dm(\xi)$, where $I_{\mathrm{sub}}:=\int_{E_{\mathrm{sub}}}\int_\R\chi Q\mathcal A_0\mathcal K\,d\tau\,dm(\xi)$ and $\mathcal J_\chi(\xi):=\int_\R\chi Q\mathcal A a_2(\xi)e^{c(R_0(\tau;\xi)-i\PhiPh(\tau;\xi))}\,d\tau$ (Fubini by $Q\in L^1$, Gaussian decay of $\mathcal A_0,\mathcal A$, the uniform polynomial bound on $\mathcal K$ from \ref{teb:MS2}, and $\int|dm|=1$).
+\begin{itemize}
+\item \emph{Core and sub-Cardy tail:} on $|\tau|\le4A_0c^{-1/3}$, $|\mathcal A_0(\tau)|\le Cc^{5/6}|\tau|^{5/2}\le C_{A_0}$ and $|\widetilde W_c(i\tau)|\le C$ by \ref{teb:MS1}, so $|H(i\tau)|\le C'$ uniformly in $c$; with $|Q|\le1/\sigma_0$ (\ref{teb:kernel}(Q-a)), $|\int Q(1-\chi)H|\le Cc^{-1/3}/\sigma_0$. On $E_{\mathrm{sub}}$, $\|Q\|_1\le1$ and $|\mathcal K|\le C_ae^{-\kappa_{\mathrm{sub}}c}$ give $|I_{\mathrm{sub}}|\le Cc^{5/6}e^{-\kappa_{\mathrm{sub}}c}\ll c^{-1/6}/\sigma_0$.
+\item \emph{Oscillatory integral.} For $\xi\notin E_{\mathrm{sub}}$ and $\tau>0$, write $d\tau=(1/\nu'(\tau))\,dw$ with $w=\nu(\tau)$, phase $\phi(w):=-\PhiPh(\tau(w);\xi)$, and amplitude $h(\tau):=\chi(\tau)Q(\tau)\mathcal A(\tau)a_2(\xi)e^{cR_0(\tau;\xi)}/\nu'(\tau)$. On every block $J\subseteq[s,2s]$ ($s>0$), $\sup_J\chi+\mathrm{TV}_J(\chi)\le2$ ($\chi$ is monotone with values in $[0,1]$), $\sup_J|Q|+\mathrm{TV}_J(Q)\le2/\sigma_0$ (\ref{teb:kernel}(Q-a)), $\sup_J(1/\nu')+\mathrm{TV}_J(1/\nu')\le2C_\nu$, and unimodality of $R_0(\cdot;\xi)\le0$ gives $\sup_J(e^{cR_0})+\mathrm{TV}_J(e^{cR_0})\le3$ independently of $c$ and $\xi$, while $|\mathcal A(\tau)|$ and $|\mathcal A'(\tau)|$ yield $\sup_J|\mathcal A|+\mathrm{TV}_J(\mathcal A)\le Cc^{5/6}s^{5/2}(1+s)^{M+9/2}e^{-s^2}$. By the variation product rule, $\sup_J|h|+\mathrm{TV}_J(h)\le(Cc^{5/6}/\sigma_0)s^{5/2}(1+s)^{M+9/2}e^{-s^2}$. Moreover $\phi'(w)=m(\tau)-\mu(\xi)$ is strictly increasing with $\phi''(w)=m'(\tau)/\nu'(\tau)\ge c_2\tau/(1+\tau^3)$: if $\mu(\xi)>0$ ($m(\tau_0)=\mu(\xi)$), then $\phi'(w)\ge m(\tau)-m(\tau/2)\ge c_1\min(\tau^2,1)$ on $\tau>2\tau_0$, $-\phi'(w)\ge m(\tau_0)-m(\tau_0/2)\ge c_1\min(\tau_0^2,1)$ on $0<\tau<\tau_0/2$, and $\phi''(w)\ge(c_2/16)\tau_0/(1+\tau_0^3)$ on $[\tau_0/2,2\tau_0]$; if $\mu(\xi)\le0$ ($\tau_0=0$), then $\phi'(w)\ge m(\tau)\ge m(\tau)-m(\tau/2)\ge c_1\min(\tau^2,1)$ for all $\tau>0$. Reflecting $\tilde\tau=-\tau>0$ gives the identical bounds on $\tau<0$ (as $R_0$ is even and $\PhiPh$ is odd in $\tau$). \ref{teb:edge-osc} therefore yields $|\mathcal J_\chi(\xi)|\le(Cc^{5/6}/\sigma_0)\bigl(c^{-1}+c^{-1/2}\min(\tau_0(\xi)^2,1)\mathbf 1_{\{\tau_0(\xi)>A_0c^{-1/3}\}}\bigr)$ uniformly in $\xi\notin E_{\mathrm{sub}}$.
+\item \emph{Integration against $dm$.} The stationary indicator vanishes on $\{\xi<T\}\setminus E_{\mathrm{sub}}$, so it integrates only against $dm\ge0$ on $\{\xi\ge T\}$. Using $\tau_0^2\le C_\tau c^{-2/3}\tilde v\le C'\tilde v/R$ on $\tilde v\le R$ and $\min(\tau_0^2,1)\le1$ on $\tilde v>R$ gives
+\begin{equation}
+ |H(\zeta_0)|\le \frac{C}{\sigma_0}\bigl(c^{1/3}(B_1+B_2)+c^{-1/6}\bigr).
+\end{equation}
+\end{itemize}
+On $\mathfrak A$, the prefactor of $\widetilde W_c$ in $H$ has modulus $\asymp c^{5/6}\rho_R^{5/2}\asymp c^{5/6}|\zeta_0|^{5/2}\asymp c^{5/6}$ (as $\rho_R\asymp|\zeta_0|\asymp1$), and $\sigma_0=|\zeta_0|\cos\psi\asymp\cos\psi$, giving the first inequality in \eqref{teb:wbound}; $\cos\psi\ge c^{-1/12}$ on $\mathfrak S$ gives the second.
+
+\emph{(2) Window lemma.} For $\tilde u'\in\mathcal D$ ($\sin\varphi'\ge2c^{-1/12}$), shift the local integral of \ref{teb:MS3} from $\operatorname{Re}\zeta=\sigma_*$ to $\operatorname{Re}\zeta=\sigma_+$ plus connectors at $\tau=\pm\rho_1$. Set $h_w^2:=\kappa_0^{-1}\log c/(c\sigma_+)$. Since $c\sigma_+|\zeta_+|^2\ge c(\rho_R/2)^3c^{-1/12}\gg\log c$, we have $h_w\le|\zeta_+|/4$ for large $c$. On $|\tau-\tau_+|\le h_w$, $|\zeta|\in[\frac12|\zeta_+|,\frac32|\zeta_+|]\subset[\rho_R/3,2\rho_R]$ (as $|\zeta_+|/\rho_R\in[0.98,1.02]$) and $\operatorname{Re}\zeta=\sigma_+\ge\frac{1-10^{-2}}{1+10^{-2}}|\zeta_+|\sin\varphi'\ge1.96c^{-1/12}|\zeta_+|\ge c^{-1/12}|\zeta|$, so $\zeta\in\mathfrak S$ with $\cos\psi_\zeta\ge\frac23\sigma_+/|\zeta_+|\ge0.65\sin\varphi'$. Thus $|\widetilde W_c|\le C\Lambda c^{-5/6}/\sin\varphi'\le C'\Lambda|\tilde u'|^{-5/4}(\sin\varphi')^{-1}$ on the window, whose Gaussian integral against $c|\xi'|\le C_ac^{1/3}$ contributes $\le C\Lambda|e(\tilde u')|(\operatorname{Re}\sqrt{\tilde u'})^{-1/2}|\tilde u'|^{-5/4}(\sin\varphi')^{-1}$ (using $c^{1/3}(c\sigma_+)^{-1/2}\asymp(\operatorname{Re}\sqrt{\tilde u'})^{-1/2}$). Outside $|\tau-\tau_+|\le h_w$, $|\widetilde W_c|\le C$; scaling the Gaussian and using $\int_A^\infty e^{-s^2}\,ds\le e^{-A^2}/(2A)$ at $A=\sqrt{\log c}$ shows that these tails contribute $\le C|e|(\operatorname{Re}\sqrt{\tilde u'})^{-1/2}c^{-1}$, absorbed into $|\tilde u'|^{-5/4}\ge Cc^{-5/6}$. On the connectors, $\operatorname{Re}c\PhiMel\le\operatorname{Re}c\PhiMel(\zeta_+)-\kappa_0(\rho_1/2)^2c\sigma_+-\kappa_2c(\sigma-\sigma_+)$ with $c\sigma_+\gtrsim c^{11/12}$, contributing $O(e^{-\kappa'c^{11/12}}|e|)$.
+
+\emph{(3)} Enlarging $C_Y\ge1$ if needed, the first inequality in \eqref{teb:wbound} gives $|\widetilde W_c(\zeta_0)|\le\Lambda c^{-5/6}/\cos\psi$ on $\mathfrak S$ with $\Lambda:=C_Y\bigl(c^{1/3}(B_1+B_2)+1\bigr)\ge1$ (for $c\ge1$). Applying~\textup{(2)} delivers $(\mathrm{Env}_{C_B\Lambda})$ on $\mathcal D$ with $\varphi_0=2c^{-1/12}$ ($C_D=2$), which is \ref{teb:B3} with $C_{\mathrm{fb}}=C_BC_Y$.
+\end{proof}
+
+\begin{result}[Mellin-strip $O(1)$ lower remainder at one and two levels]{Corollary}\label{teb:mellin_o1}\label{cor:mellin-feedback}
+Let a Mellin-strip instance (for either sign $\varepsilon\in\{\pm1\}$, and for either one level $\alpha=0$ or two levels $\alpha\in(-\pi/2,\pi/2]\setminus\{0\}$) satisfy \ref{teb:B1}--\ref{teb:B2} of \ref{teb:bootstrap} (with $C_D=2$) and \ref{teb:MS1}--\ref{teb:MS3} of \ref{teb:mellin} together with the two stationary-point bounds of its clause (1), with chart expansion $\tilde u(\xi)=\beta c^{2/3}(\xi_*-\xi)(1+O(\xi-\xi_*))$ ($\beta>0$) on $|\xi-\xi_*|\le r_0$. For thresholds in this chart, $K=c^{1/3}(\tilde u_T-u_*)\le K_{\mathrm{bs}}$ uniformly for $c\ge c_2$, and hence
+\begin{equation}
+T\ge\xi_*c+\frac{|u_*|}{\beta}c^{1/3}-C.
+\end{equation}
+\end{result}
+\begin{proof}
+By \ref{teb:mellin}(3), hypothesis \ref{teb:B3} of \ref{teb:bootstrap} holds with $C_D=2$ and $C_{\mathrm{fb}}=C_BC_Y$. Hence \ref{teb:bootstrap}(3) gives $K=c^{1/3}(\tilde u_T-u_*)\le K_{\mathrm{bs}}$ for every violator with $c\ge c_2$ (and $K\le0$ for non-violators). For thresholds in the chart, write $T=c\xi(\tilde u_T)$. If $K\le0$, the decreasing inverse gives $T\ge c\xi(u_*)$, so it suffices to estimate at $K=0$. Otherwise $0<K\le K_{\mathrm{bs}}$, and $\tilde u_T=u_*+Kc^{-1/3}$ stays in a fixed bounded interval. The stated chart expansion, its monotonicity, and its inverse on the window imply uniformly for bounded $u$ that $\xi(u)-\xi_*=O(c^{-2/3})$ and $c\xi(u)=c\xi_*-c^{1/3}u/\beta+O(c^{-1/3})$. Indeed, first bracket $u$ by the chart values at $\xi_*\pm A c^{-2/3}$ for a sufficiently large fixed $A$, then substitute the resulting distance estimate into the expansion. Applying this to $u=u_*+Kc^{-1/3}$ (or $u=u_*$ for non-violators), with $-u_*=|u_*|$, gives
+\begin{equation}
+T\ge\xi_*c+\frac{|u_*|}{\beta}c^{1/3}-\frac{\max(K,0)}{\beta}-O(c^{-1/3})\ge\xi_*c+\frac{|u_*|}{\beta}c^{1/3}-C.\qedhere
+\end{equation}
+\end{proof}

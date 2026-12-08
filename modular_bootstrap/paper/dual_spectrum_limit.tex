@@ -1,0 +1,491 @@
+\section{Proofs for the infinite-order derivative limit}\label{dsl:sec}
+
+This section contains the proofs of the shared lemmas and of the theorems on the infinite-order derivative limit stated in Appendix~\ref{ds:LPsec} (scalar and mixtures, \ref{ds:LP}) and in Subsection~1.2 of Appendix~\ref{sd:sec} (spin-resolving, \ref{sd:LP}), together with fixed-charge primal attainment, discreteness, exact one-level Airy clusters, and the first-cluster mass asymptotics (\ref{ds:primal}, \ref{sr:single-level}). The notation is that of Appendix~\ref{ds:LPsec}: $P_k$, $\mathcal O_N$, $\mu_C$, $\mathscr L$ and $T_F^{[N]}$, with the vacuum identity \eqref{ds:vac-form}.
+
+\subsection{Shared lemmas: Cayley, continuation, and polynomial moment compactness}
+
+\begin{result}[Cayley identity]{Lemma}\label{ds:cay}
+ Let $\nu$ be a positive measure on $(0,\infty)$, let $\theta\in(0,1)$ and $s_\theta:=(1-\theta)/(1+\theta)$, and suppose $\int e^{-2\pi s_\theta t}d\nu<\infty$. For $\beta\in(s_\theta,1/s_\theta)$ and $\varpi=(\beta-1)/(\beta+1)$ the series
+\[
+ \int\Xi_\beta\,d\nu=2(1-\varpi)^w\sum_{k\ \mathrm{odd}}\varpi^k\int\psi_k\,d\nu
+\]
+converges absolutely, and so does the same series for $\rho_C\,dt$ in place of $\nu$. Hence (Z2) holds for all $\beta\in(s_\theta,1/s_\theta)$ if and only if $\int\psi_k\,d\nu=\int\psi_k\rho_C\,dt$ for every odd $k$.
+\end{result}
+\begin{proof}
+The generating function $\sum_kL_k^{(w-1)}(x)z^k=(1-z)^{-w}e^{-xz/(1-z)}$ gives $e^{-x/2}\sum_kL^{(w-1)}_k(x)z^k=(1-z)^{-w}\exp[-\tfrac x2\tfrac{1+z}{1-z}]$. Take $x=4\pi t$ and $z=\varpi$, so that $\tfrac{1+z}{1-z}=\beta$, and then $z=-\varpi$, so that $\tfrac{1+z}{1-z}=1/\beta$. Since $\beta^{-w}=(1-\varpi)^w(1+\varpi)^{-w}$ this gives
+\begin{equation}\label{ds:eLagscalar}
+ \Xi_\beta(t)=2(1-\varpi)^w\sum_{k\ \mathrm{odd}}\varpi^k\psi_k(t).
+\end{equation}
+Cauchy's formula on $|z|=\theta$, where $|1-z|^{-w}\le(1-\theta)^{-w}$ and $\operatorname{Re}\frac{1+z}{1-z}=\frac{1-|z|^2}{|1-z|^2}\ge s_\theta$, gives $|\psi_k(t)|\le(1-\theta)^{-w}\theta^{-k}e^{-2\pi s_\theta t}$ for $t\ge0$. For $|\varpi|<\theta$, that is $\beta\in(s_\theta,1/s_\theta)$, dominated convergence integrates \eqref{ds:eLagscalar} termwise against $\nu$ and against $\rho_C\,dt$ (the latter because $\int e^{-2\pi s_\theta t}\rho_C\,dt<\infty$). For the last assertion note $\int\Xi_\beta d\nu=Z(\beta)-\beta^{-w}Z(1/\beta)$ with both terms finite, since $\beta,1/\beta>s_\theta$; and a power series in $\varpi$ that vanishes on an interval vanishes identically.
+\end{proof}
+
+\begin{result}[all positive temperatures from one neighbourhood]{Lemma}\label{ds:cont}
+ Let $w>0$, let $v$ be holomorphic on $\{\operatorname{Re}\beta>0\}$, and let $\nu$ be a positive measure on $[\tau,\infty)$ with $\tau>0$. Write $Z(\beta)=\int e^{-2\pi\beta t}d\nu$, and suppose that for some $s\in(0,1)$ one has $Z(s)<\infty$ and
+\begin{equation}\label{ds:cross-hat}
+ Z(\beta)+v(\beta)=\beta^{-w}\bigl[Z(1/\beta)+v(1/\beta)\bigr]\qquad(s<\beta<1/s).
+\end{equation}
+Then $Z(\beta)<\infty$ for every $\beta>0$, and \eqref{ds:cross-hat} holds for every $\beta>0$.
+\end{result}
+\begin{proof}
+Let $\beta_c\in[-\infty,s]$ be the abscissa of convergence of $Z$: $Z<\infty$ on $(\beta_c,\infty)$ and $Z=\infty$ below $\beta_c$ (as $t>0$ on the support, $Z$ decreases). $Z$ is holomorphic on $\operatorname{Re}\beta>\beta_c$ and $Z^{(k)}(\beta)=(-2\pi)^k\int t^ke^{-2\pi\beta t}d\nu$ there. Suppose $\beta_c>0$; then $\beta_c<1$. The function $G(\beta):=\beta^{-w}[Z(1/\beta)+v(1/\beta)]-v(\beta)$ is holomorphic on the disc $D=\{\operatorname{Re}(1/\beta)>\beta_c\}=\{|\beta-\tfrac1{2\beta_c}|<\tfrac1{2\beta_c}\}\subset\{\operatorname{Re}\beta>0\}$, which contains $(0,1/\beta_c)\ni\beta_c$. By \eqref{ds:cross-hat}, $Z=G$ on $(s,1/s)\subset(\beta_c,1/\beta_c)$, hence on the convex, so connected, set $D\cap\{\operatorname{Re}\beta>\beta_c\}$. Therefore $Z$ continues holomorphically to $\Omega=D\cup\{\operatorname{Re}\beta>\beta_c\}\ni\beta_c$. Choose $r>0$ with $B(\beta_c,r)\subset\Omega$, and put $\beta_1=\beta_c+r/2$, $\rho=3r/4$. Then $B(\beta_1,\rho)\subset\Omega$ (since $|\beta-\beta_1|<\rho$ with $\operatorname{Re}\beta\le\beta_c$ gives $|\beta-\beta_c|^2<\rho^2-r^2/4<r^2$), so the Taylor series of $Z$ at $\beta_1$ converges at $\beta_1-\sigma$ for $\sigma=5r/8\in(r/2,\rho)$. Its terms are $(2\pi\sigma)^k(k!)^{-1}\int t^ke^{-2\pi\beta_1t}d\nu\ge0$, so by monotone convergence $\int e^{-2\pi(\beta_1-\sigma)t}d\nu<\infty$ with $\beta_1-\sigma<\beta_c$, a contradiction. Hence $\beta_c\le0$. Both sides of \eqref{ds:cross-hat} are then holomorphic on $\operatorname{Re}\beta>0$ and agree on $(s,1/s)$, hence on $(0,\infty)$.
+\end{proof}
+
+\begin{result}[moment bounds from the odd equations]{Lemma}\label{ds:mom}
+ Let $T_0\ge0$ and let $b_k$ ($k$ odd) be real targets with $|b_k|\le(C_2 k)^k$ for some fixed $C_2>0$. Let $p_k$ ($k$ odd) be continuous real functions on $[0,\infty)$ satisfying, for a fixed $C>0$,
+\[
+ |p_k(t)|\le(t+Ck)^k\quad(t\ge0),\qquad p_k(t)\ge(t/2)^k\quad(t\ge2Ck).
+\]
+Fix $M<\infty$. There is a constant $C_1<\infty$ depending only on $(C,C_2,M)$ such that every positive measure $\mu$ on $[T_0,\infty)$ with mass at most $M$, finite moments through order $K$, and $\int p_k\,d\mu=b_k$ for odd $k\le K$, satisfies $\int t^k\,d\mu\le(C_1k)^k$ for $1\le k\le K-1$. If the hypotheses hold for every $K$, then $\int e^{\epsilon t}\,d\mu\le M+1$ for $\epsilon=1/(2eC_1)>0$.
+In particular the target bound holds for $b_k=\int p_k\,d\mu_0$ with $\int e^{\pi t}\,d|\mu_0|<\infty$ on $[0,\infty)$.
+The monic Laguerre polynomials $P_k$ at any weight $w>0$ satisfy the hypotheses with $C=C_w=(2+w)/(2\pi)$. In this case, if $T_0>w/(4\pi)$ and $\int P_1\,d\mu=b_1$, the mass is bounded by $M=b_1/(T_0-w/(4\pi))$.
+\end{result}
+\begin{proof}
+For odd $k$, the two growth bounds imply
+\[
+ t^k\le2^kp_k(t)+(8Ck)^k\quad(t\ge0)
+\]
+(use $t^k+2^k|p_k(t)|\le(2Ck)^k+(6Ck)^k$ below $2Ck$). For the reference-measure case the target bound follows from
+\begin{equation}
+ \int |p_k|\,d|\mu_0|\le k!\,\pi^{-k}e^{\pi Ck}\int e^{\pi t}\,d|\mu_0|
+ \le(C_2k)^k
+\end{equation}
+by the exponential series. Integrating the pointwise inequality and substituting the odd equation gives $\int t^k\,d\mu\le2^k(C_2k)^k+(8Ck)^k M\le(C_3k)^k$. For even $k<K$, H\"older's inequality gives
+$\int t^k\,d\mu\le(\int t^{k+1}d\mu)^{k/(k+1)}M^{1/(k+1)}
+\le(2C_3k)^k\max(1,M)$. Take $C_1=2C_3\max(1,M)$. With all moments available, summing the exponential series by monotone convergence and using $k!\ge(k/e)^k$ gives $\int e^{\epsilon t}d\mu\le M+\sum_{k\ge1}2^{-k}=M+1$ at $\epsilon=1/(2eC_1)$.
+
+For the Laguerre application the Jacobi matrix of $L_k^{(w-1)}$ has diagonal entries $2j+w$ and off-diagonal entries $\sqrt{(j+1)(j+w)}$ ($0\le j<k-1$). Its eigenvalues, the positive Laguerre zeros, are at most $4k+2w$ by Gershgorin and AM--GM. Scaling the argument by $4\pi$ places the zeros of $P_k$ in $[0,C_wk]$; each monic factor has modulus at most $t+C_wk$ for $t\ge0$ and is at least $t/2$ for $t\ge2C_wk$. Finally $P_1(t)=t-w/(4\pi)$ gives the mass bound.
+\end{proof}
+
+\begin{result}[shared polynomial moment compactness]{Lemma}\label{dsl:poly-compact}
+
+Let $X$ be a closed subset of a locally compact Hausdorff space, let $t:X\to[T_0,\infty)$ ($T_0\ge0$) be continuous and proper, and let $\mathcal V_1\subset\mathcal V_3\subset\cdots$ be an increasing chain of finite-dimensional spaces of real continuous functions on $X$ such that:
+\begin{enumerate}
+\item[(i)] every $q\in\mathcal V_k$ satisfies $|q|\le C_q(1+t)^k$ on $X$ for some $C_q<\infty$;
+\item[(ii)] $\mathcal V_k$ contains $p_j\circ t$ for every odd $j\le k$, for a family $p_j$ satisfying the bounds of \ref{ds:mom} (in particular the monic Laguerre family at any fixed weight $w>0$);
+\item[(iii)] there is an odd $N_0\ge1$ and $p_0\in\mathcal V_{N_0}$ with $\inf_X p_0=\eta>0$ (for the Laguerre family take $p_0=P_1\circ t$, $N_0=1$ whenever $T_0>w/(4\pi)$).
+\end{enumerate}
+Let $\mathscr L$ be a linear functional on $\mathcal V:=\bigcup_N\mathcal V_N$ such that $|\mathscr L(p_j\circ t)|\le(C_2j)^j$ for all odd $j$ and some fixed $C_2>0$ (in particular if these are the moments of a reference measure as in \ref{ds:mom}). Suppose $\mathscr L(q)\ge0$ whenever $q\in\mathcal V$ is nonnegative on $X$. Then there exists a positive Radon measure $\mu$ on $X$ with $\int e^{\epsilon t}\,d\mu<\infty$ for some $\epsilon>0$ and $\int q\,d\mu=\mathscr L(q)$ for every $q\in\mathcal V$. If a finite group $G$ acts continuously on $X$ preserving $t$, each $\mathcal V_N$ and $\mathscr L$, then $\mu$ may be chosen $G$-invariant.
+\end{result}
+\begin{proof}
+For every odd $N\ge N_0$, choose $B_N\ge0$ so that $p_N\ge-B_N$ on $[T_0,\infty)$, and set
+\[
+ h_N=p_N\circ t+\frac{B_N+1}{\eta}p_0\in\mathcal V_N.
+\]
+Then $h_N\ge1$ and $h_N\ge p_N\circ t$, so by the lower growth bound of \ref{ds:mom} $h_N\ge c_N(1+t^N)$ on $X$ for some $c_N>0$. In particular the $h_N$ majorize, up to constant multiples, every continuous function of polynomial growth in $t$.
+
+Let $\mathcal E$ be the real vector space of all such continuous functions, and define
+\[
+ p(f):=\inf\{\mathscr L(v):v\in\mathcal V,\ v\ge f\text{ on }X\}
+ \qquad(f\in\mathcal E).
+\]
+The majorants just constructed bound $f$ above and below by elements of $\mathcal V$. Positivity of $\mathscr L$ therefore makes $p(f)$ finite; $p$ is sublinear and $p(v)=\mathscr L(v)$ for $v\in\mathcal V$ (if $v'\ge v$ on $X$ then $\mathscr L(v')\ge\mathscr L(v)$ by positivity; in particular, if some $v\in\mathcal V$ vanishes on $X$, positivity applied to $\pm v$ gives $\mathscr L(v)=0$, so $\mathscr L$ is well defined on restrictions to $X$, which may be a bounded or finite set). The real Hahn--Banach theorem gives a linear extension $\Lambda\le p$ on $\mathcal E$. It is positive, since $p(-f)\le0$ for $f\ge0$. Its restriction to $C_c(X)$ is thus represented by a positive Radon measure $\mu$ by the Riesz representation theorem.
+
+To see that no moment is lost in passing to this measure, take continuous cutoffs $\chi_R=\chi(t/R)$, with $0\le\chi\le1$, $\chi=1$ on $[0,1]$ and $\chi=0$ on $[2,\infty)$. Properness of $t$ makes $\chi_R$ compactly supported. Positivity gives $\int\chi_R h_N\,d\mu=\Lambda(\chi_R h_N)\le\mathscr L(h_N)$, and Fatou's lemma yields $\int h_N\,d\mu\le\mathscr L(h_N)$. If $|f|\le C(1+t)^k$, choose an odd $N>k$ with $N\ge N_0$. For $R\ge1$,
+\[
+ |(1-\chi_R)f|\le C'R^{k-N}h_N .
+\]
+Both the $\Lambda$-error and the integral error from replacing $f$ by $\chi_R f$ are bounded by $C'R^{k-N}\mathscr L(h_N)$. Hence $\Lambda(f)=\int f\,d\mu$ for every $f\in\mathcal E$, in particular for every $q\in\mathcal V$.
+
+Now $\mu(X)\le\mathscr L(p_0)/\eta$ and $t_*\mu$ has the prescribed odd equations. \ref{ds:mom} gives the exponential moment bound. Finally, if $G$ acts as in the statement, averaging the representing measure over $G$ preserves all its moments and the exponential bound and gives the required invariant measure.
+\end{proof}
+
+\begin{result}[positive odd-polynomial majorant on a positive ray]{Lemma}\label{dsl:positive-ray}
+
+For every $w>0$ and $T_0>0$ there exists $p\in\bigcup_N\mathcal O_N$ with $p\ge1$ on $[T_0,\infty)$. No reference vacuum is needed.
+\end{result}
+\begin{proof}
+Suppose otherwise. On the direct sum $\mathbb R+\bigcup_N\mathcal O_N$ define $\mathscr L_0(c+q)=c$. This is positive on the ray: if $c+q\ge0$ there and $c<0$, then $q/(-c)\ge1$, contrary to the hypothesis. The sum is direct since the $P_j$ are monic of distinct odd degrees.
+
+Apply \ref{dsl:poly-compact} on $X=[T_0,\infty)$ with $t$ the identity, $\mathcal V_k=\mathbb R+\mathcal O_k$, $p_0=1$ and the zero radial targets $\mathscr L_0(P_j)=0$. The functional $\mathscr L_0$ is positive by the preceding argument. We obtain a probability measure $\mu$ on the ray with all odd moments zero and $\int e^{\epsilon t}d\mu<\infty$ for some $\epsilon>0$. Put $d\nu=e^{2\pi t}d\mu$. Write $Z(b)=\int e^{-2\pi bt}d\nu$. Choose $\theta\in(0,1)$ small enough that $2\pi(1-s_\theta)<\epsilon$, so $Z(s_\theta)=\int e^{2\pi(1-s_\theta)t}d\mu<\infty$. Since each odd $\psi_k$ is $e^{-2\pi t}$ times a nonzero multiple of $P_k$, all its $\nu$-moments vanish. The absolutely convergent series \eqref{ds:eLagscalar} therefore gives $Z(b)-b^{-w}Z(1/b)=0$ for $s_\theta<b<1/s_\theta$. \ref{ds:cont} with source $v=0$ now gives finiteness of $Z(b)$ and homogeneous crossing at every $b>0$. For $0<b<1$,
+\[
+ 1=Z(1)\le Z(b)=b^{-w}Z(1/b)
+ \le b^{-w}e^{-2\pi(1/b-1)T_0}Z(1)\longrightarrow0.
+\]
+This contradiction proves the lemma.
+\end{proof}
+The restriction $T_0>0$ is essential. Indeed the measure $d\nu=t^{w/2-1}dt$ on $[0,\infty)$ has Laplace transform proportional to $b^{-w/2}$ and hence homogeneous crossing. Its positive tilt $e^{-2\pi t}d\nu$ annihilates every odd $P_j$ by the Cayley identity, precluding a polynomial in the odd span that is bounded below by one on the whole half-line.
+
+\subsection{Common scalar and tensor moment argument}\label{dsl:moment-common}
+
+Fix $d\ge1$, $B\ge0$, coordinates $t_i\ge-B$ and weights $w_i>0$ ($1\le i\le d$), and put $t:=\sum_i t_i$, $w:=\sum_i w_i$. Multiplying the Laguerre generating functions $\sum_{k_i\ge0}L_{k_i}^{(w_i-1)}(x_i)z^{k_i}=(1-z)^{-w_i}e^{-x_iz/(1-z)}$ yields the multivariate addition formula
+\begin{equation}\label{dsl:lag-add}
+ L_k^{(w-1)}\!\left(\sum_{i=1}^d x_i\right)=\sum_{k_1+\dots+k_d=k}\;\prod_{i=1}^d L_{k_i}^{(w_i-1)}(x_i),
+\end{equation}
+and for $\operatorname{Re}\beta_i>0$ with $\beta_{\min}:=\min_i\operatorname{Re}\beta_i>0$, writing $\sum_i(\operatorname{Re}\beta_i)t_i=\beta_{\min}t+\sum_i(\operatorname{Re}\beta_i-\beta_{\min})t_i$ gives the multivariate exponential domination
+\begin{equation}\label{sd:eE-B-bound}
+ \bigl|e^{-2\pi\sum_{i=1}^d\beta_it_i}\bigr|\le e^{2\pi B\sum_{i=1}^d(\operatorname{Re}\beta_i-\beta_{\min})}\,e^{-2\pi\beta_{\min}t}.
+\end{equation}
+
+The moment argument in fact needs no positive reference measure. Let
+$X\subset[-B,\infty)^d$ be closed with $t\ge T_0>0$, and let
+$v(\boldsymbol\beta)$ be holomorphic on the product of right half-planes
+and real for positive real arguments. Write $z_i=(\beta_i-1)/(\beta_i+1)$
+and define the odd analytic germ
+\begin{equation}\label{dsl:source-germ}
+ F_v(\boldsymbol z)=
+ \frac{\prod_i\beta_i^{-w_i}v(\boldsymbol\beta^{-1})-v(\boldsymbol\beta)}
+      {2\prod_i(1-z_i)^{w_i}} .
+\end{equation}
+Indeed simultaneous inversion is $\boldsymbol z\mapsto-\boldsymbol z$,
+under which \eqref{dsl:source-germ} changes sign.
+The polynomial spaces $\mathcal V_N$ are the spans of
+$\prod_i L_{k_i}^{(w_i-1)}(4\pi t_i)$ for odd total index
+$|\mathbf k|:=\sum_i k_i\le N$. Define $\mathscr L_v$ on the odd span
+$\mathcal V=\bigcup_N\mathcal V_N$ by assigning to each such basis element
+the coefficient $[\boldsymbol z^{\mathbf k}]F_v$.
+If a positive reference measure $\rho$ on $[0,\infty)^d$ with Laplace
+transform $Z_\rho(\boldsymbol\beta)=\prod_i\beta_i^{-w_i}v(\boldsymbol\beta^{-1})$
+exists, this is just $\mathscr L_v(p)=\int p\,d\mu_C$ with
+$\mu_C=e^{-2\pi t}\rho$, as follows from the generating identity below.
+
+The following extends both \ref{ds:LP}(i) and \ref{sd:LP}(i).
+
+\begin{result}[Exact derivative separation and reserve]{Theorem}\label{dsl:reserve}
+Under the above assumptions, let $\sigma$ be a positive Radon measure on $X$ with
+$\int e^{-2\pi s t}\,d\sigma<\infty$ for some $0<s<1$ (allow $\sigma=0$).
+There exists a positive measure $\nu\ge\sigma$ on $X$, obeying crossing
+\eqref{sd:eloc} at all positive temperatures and with all positive
+diagonal Laplace transforms finite, if and only if
+\begin{equation}\label{dsl:analytic-reserve}
+ \mathscr L_v(p)\ge\int e^{-2\pi t}p\,d\sigma
+ \qquad(p\in\mathcal V,\ p\ge0\text{ on }X).
+\end{equation}
+One may also use the invariant spans for a finite permutation group
+preserving $X$, the weights, $v$ and $\sigma$, and obtain an invariant
+measure. If $X$ carries a crossing measure and $\sigma\ne0$, the
+maximal coefficient of $\sigma$ which a crossing measure on $X$ can
+dominate is attained and is given by
+\begin{equation}\label{dsl:reserve-ratio}
+ \inf_{\substack{p\in\mathcal V,\ p\ge0\ {\rm on}\ X\\
+                  \int e^{-2\pi t}p\,d\sigma>0}}
+ \frac{\mathscr L_v(p)}{\int e^{-2\pi t}p\,d\sigma}.
+\end{equation}
+\end{result}
+\begin{proof}
+The generating-function calculation of \ref{ds:cay} gives,
+with $\psi_{k_i}^{(i)}(t_i)=L_{k_i}^{(w_i-1)}(4\pi t_i)e^{-2\pi t_i}$,
+\begin{equation}\label{dsl:tensor-cayley}
+ \begin{split}
+ &e^{-2\pi\sum_i\beta_it_i}
+  -\prod_i\beta_i^{-w_i}e^{-2\pi\sum_i t_i/\beta_i}\\
+ &\qquad=2\prod_i(1-z_i)^{w_i}
+       \sum_{|\mathbf k|\ {\rm odd}}\prod_i z_i^{k_i}\psi_{k_i}^{(i)}(t_i).
+ \end{split}
+\end{equation}
+On $|z_i|=\theta<1$, the real part of $(1+z_i)/(1-z_i)$ lies in
+$[s_\theta,s_\theta^{-1}]$, $s_\theta=(1-\theta)/(1+\theta)$.
+Since $t_i\ge-B$, Cauchy's estimate bounds $\prod_i|\psi_{k_i}^{(i)}(t_i)|$
+by $C_{\theta,B,w,d}\theta^{-|\mathbf k|}e^{-2\pi s_\theta t}$,
+as in \eqref{sd:eCauchy}. Thus a measure with a diagonal Laplace
+bound at $s_\theta$ permits termwise integration for $|z_i|<\theta$.
+This proves the reference identity above by applying the formula to
+$Z_\rho$, whose crossing difference equals the numerator of
+\eqref{dsl:source-germ}.
+
+For sufficiency put
+$\mathscr L(p)=\mathscr L_v(p)-\int e^{-2\pi t}p\,d\sigma$.
+If $p$ vanishes on $X$, positivity applied to both signs gives
+$\mathscr L(p)=0$, so the functional is well defined on restrictions.
+Since $-B\le t_i\le t+(d-1)B$, the total variable $t$ is proper on $X$
+and the spaces have the growth required in \ref{dsl:poly-compact}(i).
+The addition formula \eqref{dsl:lag-add} includes every scalar odd
+monic Laguerre polynomial $P_k(t)=(-1)^kk!(4\pi)^{-k}
+L_k^{(w-1)}(4\pi t)$, also in the invariant spans.
+For the radial target, the same addition formula gives
+\begin{equation}
+ \mathscr L_v(P_k)=(-1)^kk!(4\pi)^{-k}
+ [z^k]F_v(z,\ldots,z)\qquad(k\ \mathrm{odd}).
+\end{equation}
+The source germ is analytic at zero, so Cauchy's coefficient bound
+gives $|\mathscr L_v(P_k)|\le(C_2k)^k$.
+By the Laplace hypothesis on $\sigma$ and \eqref{dsl:tensor-cayley},
+the residual targets are the coefficients of the local germ
+$F_{v+Z_\sigma}$, where $Z_\sigma$ is its Laplace transform.
+This germ is analytic near zero by \eqref{sd:eE-B-bound}, so the
+same radial bound holds for $\mathscr L$ with a possibly larger constant.
+There is no need for $v+Z_\sigma$ to be holomorphic at all positive
+temperatures.
+
+The positive radial majorant of \ref{dsl:positive-ray} belongs to
+$\mathcal V$. For $X\ne\varnothing$, \ref{dsl:poly-compact} now supplies
+a positive measure $\mu$ on $X$ with all the residual moments and
+$\int e^{\epsilon t}d\mu<\infty$. For $X=\varnothing$, positivity forces
+$\mathscr L=0$ and one may take $\mu=0$ and any $\epsilon>0$.
+In the symmetry case, average $\mu$ over the group. For each odd
+polynomial its moment against the averaged measure is the moment of its
+invariant projection against $\mu$, which is the prescribed residual
+target by invariance of $v$ and $\sigma$.
+
+Put $\nu=\sigma+e^{2\pi t}\mu$,
+$Z(\boldsymbol\beta)=\int e^{-2\pi\sum_i\beta_it_i}d\nu$.
+Choose $\theta$ small enough that $2\pi(1-s_\theta)<\epsilon$ and
+$s_\theta>s$. The exponential moment and the reserve bound permit
+termwise integration in \eqref{dsl:tensor-cayley}. The matched odd
+moments give
+\begin{equation}\label{sd:eloc}
+ Z(\boldsymbol\beta)+v(\boldsymbol\beta)=
+ \prod_i\beta_i^{-w_i}\bigl[Z(\boldsymbol\beta^{-1})+v(\boldsymbol\beta^{-1})\bigr]
+ \qquad(\boldsymbol\beta\in(s_\theta,1/s_\theta)^d).
+\end{equation}
+On the diagonal this is \eqref{ds:cross-hat} for $t_*\nu$ at weight
+$w=\sum_i w_i$, with a holomorphic diagonal source, so \ref{ds:cont}
+gives all positive-temperature diagonal Laplace bounds.
+Here it is essential to continue the positive total measure $\nu$
+with source $v$, not the residual measure with its local source.
+By \eqref{sd:eE-B-bound} the joint transform is then holomorphic on the
+product of right half-planes. Successive one-variable analytic
+continuation extends \eqref{sd:eloc} to every positive $\boldsymbol\beta$.
+
+Conversely, if $\nu$ satisfies crossing and all diagonal Laplace
+bounds, the same absolutely convergent Cayley series and uniqueness
+of coefficients give $\mathscr L_v(p)=\int e^{-2\pi t}p\,d\nu$.
+For $\nu\ge\sigma$ this proves \eqref{dsl:analytic-reserve}.
+This implication does not require symmetry of $X$.
+For the reserve ratio \eqref{dsl:reserve-ratio}, the infimum is finite
+by the positive majorant and nonnegative by existence of a crossing
+measure. At the infimum all inequalities \eqref{dsl:analytic-reserve}
+still hold for the scaled reserve, including tests with zero denominator.
+Hence the maximal coefficient is attained.
+\end{proof}
+
+This is a derivative version of \eqref{ds:reserve-max} without a
+reference density. The equivalence concerns the derivative class only,
+not the full spinning analytic test class or the spinning Airy lower
+bounds. For fixed $X$, feasible sources form a closed convex cone in
+the compact-open topology, by \eqref{dsl:analytic-reserve} with
+$\sigma=0$ and continuity of the Taylor coefficient functionals.
+For fixed nonzero $\sigma$ satisfying the Laplace condition the reserve coefficient is concave and positively
+homogeneous on this cone, by \eqref{dsl:reserve-ratio}.
+
+\paragraph{Compactness of crossing measures.}
+On any support with $t\ge T_0>0$ one can obtain the required Laplace
+bounds directly from crossing, without a derivative majorant.
+Write $Z_b=Z(b,\ldots,b)$, $v_b=v(b,\ldots,b)$ and choose $b\in(0,1)$
+small enough that $\chi_b:=b^{-w}e^{-2\pi(1/b-b)T_0}<1$.
+Then $Z_{1/b}\le e^{-2\pi(1/b-b)T_0}Z_b$ gives
+\begin{equation}\label{dsl:compact-diagonal}
+ 0\le (1-\chi_b)Z_b\le b^{-w}v_{1/b}-v_b .
+\end{equation}
+For any given positive temperature, choose such a $b$ smaller
+than half that temperature. The bound on $Z_b$, monotonicity and
+\eqref{sd:eE-B-bound} give uniform masses on compacts and exponentially
+small joint Laplace tails. A vague subsequential limit therefore
+preserves crossing and all positive Laplace bounds, also for decreasing
+closed supports (with limit supported in their intersection) or for
+compact-open converging sources with common $B,T_0$.
+One also has the derivative bound $Z_1\le\mathscr L_v(p_0)$ for any odd
+radial polynomial $p_0\ge1$ on the support.
+The stronger weighted budget and finite-atom approximation in
+\ref{ds:E}(a) are separate assertions.
+
+\subsection{Proof of \ref{ds:LP}}\label{dsl:LPproof}
+
+\begin{proof}[Proof of \ref{ds:LP}]
+(b)$\Rightarrow$(a). Let $\nu$ be a crossing measure on $X$. By (Z1) the hypothesis of \ref{ds:cay} holds for every $\theta<1$, so (Z2) gives $\int\psi_kd\nu=\int\psi_k\rho_C\,dt$ for odd $k$. Thus $\int g\,d\nu=-g_{\mathrm{vac}}$ for every finite odd Laguerre test, and $g\ge0$ on $X\supset\operatorname{supp}\nu$ forces $g_{\mathrm{vac}}\le0$.
+
+(a)$\Rightarrow$(b). Apply Section~\ref{dsl:moment-common} with $\sigma=0$, $d=1$, reference $\rho=\rho_C(t)\,dt$, and $w_1=w$. Here $\int e^{-2\pi\beta t}\rho_C(t)\,dt=\beta^{-w}v(1/\beta)$, and $\mathcal V_N=\mathcal O_N$ since $P_k$ is a nonzero multiple of $L_k^{(w-1)}(4\pi t)$. The vacuum functional is $-\mathscr L$ and \eqref{sd:eloc} is precisely \eqref{ds:cross-hat}.
+
+(ii) A crossing measure at gap $T_V$ (\ref{ds:E}(b)) is supported on $X_\tau$ for every $\tau\le T_V$, so by (i) $T^{[N]}_F\ge T_V>0$ for all $N$; replacing $T_0$ by $\min(T_0,T_V/2)$ we may assume $T_0<T^{[\infty]}_F$. By (i), every $\tau\in[T_0,T^{[\infty]}_F)$ carries a crossing measure on $X_\tau$, whereas a crossing measure on $X_\tau$ forces $\tau\le T^{[N]}_F$ for all $N$. Apply the crossing-measure compactness of Section~\ref{dsl:moment-common} to $X_{\tau_j}$ for $\tau_j\uparrow T^{[\infty]}_F$ to attain the limit (also given by \ref{ds:E}(a) with its weighted budget).
+
+(iii) Always $T_V\le\inf_PT_P=T^{[\infty]}_\varnothing$. If $T^{[\infty]}_\varnothing>T_V$, pick $\tau$ strictly between; then $\tau>T_V>0$, no finite test is feasible at $\tau$, and (i) with $X=[\tau,\infty)$, $T_0=\tau$, gives a crossing measure at gap $\tau$, contradicting \ref{ds:D1}. Hence $T_V=T^{[\infty]}_\varnothing$; the last equality is \ref{ds:E}(b). The same argument for $X_\tau=F\cup[\tau,\infty)$ gives $T^{[\infty]}_F=T_F$ for every compact $F\subset(0,\infty)$: both the compact set and the ray are bounded away from zero, so \ref{dsl:positive-ray} supplies the required majorant.
+\end{proof}
+
+\textbf{Remarks.} (a) The statement is at fixed source and fixed charge. It gives no rate in $N$, no uniformity in $\tilde c$, and says nothing about exchanging the large-charge limit with $N\to\infty$; each $T_P$ is only an upper bound for $T_V$, so a finite programme cannot certify a lower bound. (b) For $T_0>w/(4\pi)$ the majorant in \ref{dsl:positive-ray} can be taken as $P_1/(T_0-w/(4\pi))$; \ref{dsl:positive-ray} is existential and gives no bound on its degree as $T_0\downarrow0$. (c) A single finite-order majorant does not control all the tails (Remark~(i) after \ref{ds:E}); the coercive majorants $h_N$ of arbitrarily high degree in \ref{dsl:poly-compact} do, and the exponential moment comes from the growth bound $(C_1k)^k$, not from any one test. The positive-extension argument itself needs only a subspace of continuous functions of polynomial growth and coercive majorants of arbitrarily high degree. Alternatively, finite truncations can still be represented by \ref{ds:farkas}: use $h_N$ as the weight and the constraints $\mathcal V_{N-2}$, whose ratios to $h_N$ vanish at infinity; the budget $\mathscr L(h_N)+1$ and positivity give the required separation inequality. (d) Finiteness of $T_F^{[\infty]}$ in part~(ii) is automatic when $F\subset(0,\infty)$ is compact (with $X_\tau=F\cup[\tau,\infty)$ adding the terminal ray): by part~(i) every $\tau<T_F^{[\infty]}$ carries a crossing measure on $X_\tau$, so by the argument of \ref{ds:D1} no test of $\overline{\mathcal A}_w$ is feasible on $X_\tau$, whence $\tau\le T_V(\tilde c;F)<\infty$ by \ref{ds:E}(b) (\ref{se:cdual}). The equality with $T_V(\tilde c;F)$ holds by (iii) and the preceding constrained argument. (e) By \ref{ds:primal}, a weak extremal $g_*\in\overline{\mathcal A}_w$ exists for every source and charge in the stated scope and is real-analytic on $(-a,\infty)$ (\ref{n1:L4}(a)), so every zero of $g_*$ strictly above $T_V$ has even multiplicity.
+
+\subsection{Proof of \ref{sd:LP}}\label{dsl:SDproof}
+
+\begin{proof}[Proof of \ref{sd:LP}]
+(b)$\Rightarrow$(a) follows from the exact pairing \ref{sd:P} on any closed support bounded below in $t$ by a positive constant; symmetry of the support is not needed.
+
+(a)$\Rightarrow$(b). Apply Section~\ref{dsl:moment-common} with $\sigma=0$, $d=2$, $w_1=w_2=\frac12$ and the swap group. The Gaussian identity in the proof of \ref{sd:W} gives the required product Laplace identity with $v(\boldsymbol\beta)=q(\beta_L)q(\beta_R)$. Its diagonal reference is the scalar Virasoro Cardy measure, $\mathcal V_N=\mathcal Q_N$, and $\Phi_{\rm vac}=-\mathscr L(q)$ for $\Phi=e^{-2\pi t}q$. We obtain a swap-invariant measure obeying \eqref{sd:eloc} and all diagonal Laplace bounds, i.e.\ \eqref{sd:eSD1}.
+
+(ii) Use $X_\tau=F\cup\Omega(\tau)$ as in \ref{sd:SD}, with $F=\varnothing$
+for the unconstrained case. The inclusion $e^{-2\pi t}\mathcal Q_N\subset\mathcal B$
+bounds the certified infimum by every derivative infimum. If the limiting
+derivative infimum were strictly larger, choose $T'>0$ strictly between.
+By (i) there is a crossing measure on $X_{T'}$; exact pairing
+\ref{sd:P} contradicts any certified strictly feasible test at a threshold
+below $T'$. Equality with the attained maximum is \ref{sd:SD}.
+\end{proof}
+
+\subsection{Fixed-charge primal attainment, discreteness, and exact Airy clusters}\label{dsl:primal-sec}
+
+This subsection proves \ref{ds:primal} (together with the fixed-charge strip bound and $T_w>0$ for the standing source class) and \ref{sr:single-level} (\ref{dsl:one-level-clusters} and \ref{dsl:near-opt-mass}).
+
+\begin{result}[fixed-charge strip bound and positive weak threshold]{Lemma}\label{dsl:strip-fixed}
+
+Use a source in the standing class $(H_{w,\lambda})$ of Appendix~\ref{ds:sec}, with charge $n'=12a'$ (rebased for mixtures), weight $V$, test class $\overline{\mathcal A}$, norm $M$ and thresholds $T_w,T_V$. Then:
+\begin{enumerate}
+\item[(a)] There is $C=C(a',\text{data})<\infty$ such that every $g\in\overline{\mathcal A}$ obeys $\|g\|_\infty\le C_0M[g]$ (with $C_0$ independent of $a'$), $\int_0^\infty|g|K^{(w)}_{a'}\,dt\le CM[g]$, and $G(b):=g(n'b^2/3)$ extends to an even holomorphic function on $\{|\operatorname{Im}b|<\frac12\}$, continuous on $\{|\operatorname{Im}b|\le\frac12\}$, with $\sup_{|\operatorname{Im}b|\le1/2}|G(b)|\le2\pi CM[g]$. In particular, $g$ is real-analytic on $(-a',\infty)$.
+\item[(b)] $0<T_w\le T_V<\infty$, and for every compact set $F\subset(0,\infty)$ (possibly empty) the constrained threshold $T_F:=\inf\{\tau>0:\exists\,g\in\overline{\mathcal A},\ g_{\mathrm{vac}}>0,\ g\ge0\text{ on }F\cup[\tau,\infty)\}$ obeys $0<T_V\le T_F<\infty$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) By \eqref{ds:source-floor}, $g$ lies in the test class of the comparison product $Q_0$ at the same $a'$, and $M_{Q_0}[g]\le d_\lambda^{-1}M[g]$. Hence \ref{n1:L4}(e) gives $\|g\|_\infty\le C_0M[g]$ with $C_0$ independent of $a'$ when the floor constant is fixed. Since $a'\ge S_0$, \ref{n1:L4}(a) for $Q_0$ at $a'$ gives $\int|g|K^{(w)}_{a'}\le C_{a',w,Q_0}M_{Q_0}[g]\le C_{a',w,Q_0}d_\lambda^{-1}M[g]$. The integral representation
+\[
+ G(b)=-2\pi\int_0^\infty g(s)K^{(w)}_{-n'b^2/3}(s)\,ds
+\]
+of \ref{n1:L4}(a) gives the strip holomorphy, bound and real-analyticity on $(-a',\infty)$, using the same spherical Bessel bound as there.
+
+(b) Let $g\in\overline{\mathcal A}\setminus\{0\}$ satisfy $M[g]=1$, $g_{\mathrm{vac}}\ge0$ (i.e.\ $\int_0^\infty gV\,dt\le0$), and $g\ge0$ on $[T,\infty)$. Then $g_-$ is supported in $[0,T]$ and $\frac12\le\int_0^Tg_-V\,dt\le\|g\|_\infty\int_0^TV\,dt\le C_0\int_0^TV\,dt$. Since $V$ is continuous on $[0,\infty)$ by the standing-source assumptions and Bessel series, $\int_0^TV\,dt\to0$ as $T\downarrow0$, forcing $T\ge T_{\min}>0$ and hence $T_V\ge T_w>0$. Finiteness $T_F<\infty$ is proved in \ref{ds:E}(b).
+\end{proof}
+
+\begin{result}[tight negative mass, recalled]{Lemma}\label{dsl:compact-mass}
+Let $\lambda$ be a positive Radon measure on a closed subset of Euclidean space, and let real continuous functions
+$f_j$ converge locally uniformly to $f$, with $\int |f_j|\,d\lambda=1$,
+$\limsup_j\int f_j\,d\lambda\le0$, and suppose the negative masses are tight: for every $\varepsilon>0$ there is a compact $K$ with $\sup_j\int_{K^c}(f_j)_-\,d\lambda<\varepsilon$.
+Then $\int |f|\,d\lambda\le1$, $\int f\,d\lambda\le0$ and $f\ne0$.
+If also $\int f\,d\lambda\ge0$, then
+$\int f\,d\lambda=0$, $\int|f|\,d\lambda=1$ and
+$\int|f_j-f|\,d\lambda\to0$.
+\end{result}
+This is the qualitative mass-transfer lemma of Paper~I
+(\ref*{P1-lem:qual-compact}):
+local uniform convergence implies local $L^1(\lambda)$ convergence,
+and the hypotheses here imply its negative-part tightness condition.
+
+\begin{proof}[Proof of \ref{ds:primal}]
+Work in the setting of \ref{dsl:strip-fixed}, with $n'=12a'$, $V$, $\overline{\mathcal A}$, $M$, and $0<T_V\le T_F<\infty$. Let $g_j\in\overline{\mathcal A}$ be any strictly feasible minimizing sequence, on $X_{T_j}=F\cup[T_j,\infty)$ with $T_j\to T_F$ (discarding finitely many terms, $T_j\le T_F+1$), so $g_{j,\mathrm{vac}}>0$ and $g_j\ge0$ on $X_{T_j}$, normalised to $M[g_j]=1$. Then $\int_0^\infty g_jV\,dt=-g_{j,\mathrm{vac}}/(2\pi)<0$ and
+all negative parts are supported in $[0,T_F+1]$.
+
+By \ref{dsl:strip-fixed}(a), the even holomorphic functions $G_j(b):=g_j(n'b^2/3)$ satisfy $\sup_{|\operatorname{Im}b|\le1/2}|G_j(b)|\le2\pi C$ uniformly in $j$. By Montel's theorem, passing to a subsequence, $G_j\to G$ locally uniformly on $\{|\operatorname{Im}b|<\frac12\}$, where $G$ is even, holomorphic on $\{|\operatorname{Im}b|<\frac12\}$, and real on $\R$. Define $g_*(t):=G(\sqrt{3t/n'})$ for $t\ge0$; then $g_*$ is real-analytic on $(-a',\infty)$ (continuous on $[0,\infty)$) and $g_j\to g_*$ uniformly on every compact interval $[0,R]\subset[0,\infty)$.
+
+By \ref{dsl:compact-mass} with $d\lambda=V(t)dt$,
+$M[g_*]\le1$, $g_*\ne0$ and $g_{*,\mathrm{vac}}\ge0$.
+We verify $g_*\in\overline{\mathcal A}$. Since $V(t)\asymp K^{(w)}_{a'}(t)\asymp t^{(w-1)/2-1/4}e^{4\pi\sqrt{a't}}$ as $t\to\infty$ with $a'>0$, we have $\varepsilon(R):=\sup_{t\ge R}t^{w-1}/V(t)\to0$ as $R\to\infty$. Thus for every $R>0$ and every $j$,
+\[
+ \int_R^\infty|g_j(t)|t^{w-1}\,dt\le\varepsilon(R)M[g_j]=\varepsilon(R),
+ \qquad
+ \int_R^\infty|g_*(t)|t^{w-1}\,dt\le\varepsilon(R)M[g_*]\le\varepsilon(R).
+\]
+Uniform convergence on $[0,R]$ gives $\limsup_j\int_0^\infty|g_j-g_*|t^{w-1}\,dt\le2\varepsilon(R)$, and letting $R\to\infty$ gives $g_j\to g_*$ in $L^1((0,\infty),t^{w-1}\,dt)$. For every $t\ge0$, the spherical Bessel kernel satisfies $|2\pi(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{st})|\le2\pi(2\pi s)^{w-1}/\Gamma(w)$ (the bound of \ref{n1:L4}(e)), so
+\[
+ |(\mathcal H_wg_j)(t)-(\mathcal H_wg_*)(t)|\le\frac{(2\pi)^w}{\Gamma(w)}\int_0^\infty|g_j(s)-g_*(s)|s^{w-1}\,ds\longrightarrow0.
+\]
+Since $\mathcal H_wg_j=-g_j\to-g_*$ pointwise, $\mathcal H_wg_*=-g_*$, proving $g_*\in\overline{\mathcal A}$.
+
+Pointwise convergence gives $g_*\ge0$ on $F$ and on $(T_F,\infty)$, hence on $X_{T_F}$ by continuity.
+By constrained strong duality (\ref{ds:E}(b)), there exists at least one positive crossing measure $\nu_*$ supported on $X_{T_F}$. Since $g_*\in\overline{\mathcal A}$ is nonnegative on the terminal interval $[T_F,\infty)$ and on $X_{T_F}\supset\operatorname{supp}\nu_*$, the one-sided sum rule (\ref{fw:crossing}(1)) yields
+\[
+ 0\le\int g_*\,d\nu_*\le-g_{*,\mathrm{vac}}=2\pi\int_0^\infty g_*V\,dt\le0.
+\]
+Hence $g_{*,\mathrm{vac}}=0$; \ref{dsl:compact-mass} gives $M[g_*]=1$
+and $\int|g_j-g_*|V\,dt\to0$. Since the strip continuation $G$ is linear in $g$ and bounded by $2\pi CM[g]$ on the closed strip, the strip convergence is uniform on $\{|\operatorname{Im}b|\le\frac12\}$, proving (a). Repeating the same inequality for \emph{any} positive crossing measure $\nu_*$ supported on $X_{T_F}$ gives $\int g_*\,d\nu_*=0$; because $g_*\ge0$ is continuous on $X_{T_F}\supset\operatorname{supp}\nu_*$, this forces $g_*=0$ everywhere on $\operatorname{supp}\nu_*$, proving (b).
+
+Finally, because $g_*\not\equiv0$ is real-analytic on $(-a',\infty)$, its zero set in $[0,\infty)$ has no finite accumulation point, so $\operatorname{supp}\nu_*\subset\{t\in X_{T_F}:g_*(t)=0\}$ is discrete and closed in $[0,\infty)$; thus $\nu_*$ is locally finite atomic. In particular the zeros on the compact set $F$ are finite, so all attaining measures are carried by $F_{\rm act}\cup[T_F,\infty)$. The reduced problem has the same threshold and optimisers by support inclusion in both directions at $T_F$. Choose $\varepsilon>0$ so small that $(T_F,T_F+\varepsilon)$ contains no zero of $g_*$. If $T_F\in F$, or if an attaining measure has no support at $T_F$, that measure is supported on $X_{T_F+\varepsilon}$, contradicting maximality by \ref{ds:E}(b). Thus $T_F\notin F$ and every attaining measure has a positive atom at $T_F$.
+
+For (d), if $g_*>0$ on $E$, then $g_*\ge0$ on $F\cup E\cup[\tau,\infty)$ for $\tau\ge T_F$. The same complementary-slackness inequality forces every crossing measure on that set to give $E$ zero mass. It is therefore a crossing measure for the original problem at $\tau$, which implies $\tau\le T_F$. Conversely the old attaining measure is allowed on the enlarged support. Strong duality gives $T_{F\cup E}=T_F$.
+\end{proof}
+
+\begin{result}[common exact clusters at prescribed Hermite--Biehler levels]{Theorem}\label{dsl:hb-clusters}
+
+Fix a product vacuum, a positive finite mixture, or a uniformly dominated source of \ref{pmix:dominated}, and a fixed strict Hermite--Biehler pair as in \ref{pmix:rigidity}(c), with intrinsic index $m_0$, ordered nodes $z_k$ and weights $\omega_k$; include the canonical case $m_0=1$, $N=\Ai$. Use the original charge parameter $n$, the Airy coordinate $u_n$ and $J_n=|dt/du_n|$. Prescribe $m_0-1$ sites $s_{i,n}=\bar\xi n-\ell_V z_i n^{1/3}+o(n^{1/3})$ and let $B_n$ be the optimal terminal threshold on $X_\tau=F_n\cup[\tau,\infty)$, $F_n=\{s_{i,n}:i<m_0\}$. For the canonical case $F_n=\varnothing$ and $B_n=T_{\mathrm{opt}}(n)$. Write $G_N=N^2/\prod_{i=1}^{m_0}(z_i-u)$.
+
+(a) Fix $K\ge m_0$ and a compact real interval with left endpoint strictly between $z_{K+1}$ and $z_K$ and right endpoint strictly above $z_1$. For all sufficiently large $n$, every attaining real crossing measure has exactly $K$ support points in this window, at the same positions $t_{k,n}^*$ ($1\le k\le K$). The first $m_0-1$ are the prescribed sites and $t_{m_0,n}^*=B_n$. Each is a zero of every weak extremal of \ref{ds:primal}, simple for $k\le m_0$ and double for $k>m_0$. Moreover, uniformly over attaining measures,
+\begin{equation}\label{dsl:hb-dk}
+ u_n(t_{k,n}^*)\longrightarrow z_k,\qquad
+ \frac{\nu_*(\{t_{k,n}^*\})}{\rho(t_{k,n}^*)J_n(t_{k,n}^*)}\longrightarrow\omega_k.
+\end{equation}
+With $b_{k,n}=t_{k,n}^*-\bar\xi n+\ell_V z_kn^{1/3}=o(n^{1/3})$, the raw mass satisfies
+\begin{equation}\label{dsl:hb-raw}
+\begin{split}
+ \nu_*(\{t_{k,n}^*\}) &\sim
+ \frac{2\sqrt{\xi_*}(2\xi_*)^{w-1}A(\xi_*)\,\omega_k}{\sqrt3\,\beta}\,
+ n^{-1/6}\\
+ &\quad\times \exp\left[nL(\xi_*)-\frac{2\pi z_k}{3\beta}n^{1/3}
+                 +\frac{\pi}{\xi_*}b_{k,n}\right],
+\end{split}
+\end{equation}
+where $A(x)=Q(e^{-4\pi x})$ for products, the un-rebased amplitude $A_{\rm orig}(x)$ for mixtures, and the Laplace amplitude of \ref{pmix:dominated} for dominated sources.
+The same raw equivalent holds at prescribed sites for every sequence of crossing measures on $X_{\tau_n}$ with $\tau_n\ge B_n-o(n^{1/3})$.
+
+(b) Additional compact sets of allowed sites $E_n$ whose Airy images lie in a fixed compact subset of $\{u>z_{m_0}:G_N(u)>0\}$ are exactly inactive for large $n$: the threshold on $F_n\cup E_n\cup[\tau,\infty)$ is still $B_n$, and every attaining measure gives $E_n$ zero mass.
+\end{result}
+\begin{proof}
+Rebase mixtures by \ref{pmix:rebase}; original and rebased coordinates differ by $O(n^{-1/3})$ on fixed windows and their Jacobian ratio tends to one. In this proof use the rebased variables, returning to the original variables in the final mass formula. By \ref{ds:primal}, a normalised weak extremal $g_{*,n}$ is nonnegative on $X_{B_n}$, has zero vacuum value, and vanishes on the support of every attaining measure; in particular it vanishes at $B_n$. By the threshold conclusion of \ref{pmix:rigidity}(c) (products are one-component mixtures), or its canonical case (a), $u_n(B_n)\to z_{m_0}$. For dominated sources these threshold and vague-limit conclusions hold by \ref{pmix:dominated}; throughout the proof use them in place of the corresponding product/mixture statements. Thus \ref{bl:norm}(b) gives locally holomorphic convergence of the density in Airy coordinates, $f_n(u)=g_{*,n}(t(u))V(t(u))J_n(t(u))\to G_N(u)/\|G_N\|_1$. The extra holomorphic factors $V$ and $J_n$ have no zeros on fixed discs for large $n$, by the local Cardy asymptote and the chart formula.
+
+Choose pairwise disjoint small closed discs about the first $K$ nodes in the stated window. By Rouch\'e's theorem, $f_n$ has exactly one zero counting multiplicity in each of the first $m_0$ discs and two in each remaining disc, and none on the rest of the compact real window. By spectral rigidity \ref{pmix:rigidity}(a),(c), the normalised mass of every attaining measure in the corresponding real intervals converges to $\omega_k>0$, uniformly in the measure (otherwise a contrary sequence violates vague convergence). Thus each disc contains a real zero carrying positive mass. For $k<m_0$ the only allowed site in the disc is $s_{k,n}$; at $k=m_0$ the terminal atom already occupies the unique zero. For $k>m_0$ the disc meets the real axis only in the interior of the positive ray, where any real zero has even multiplicity. Hence both zeros counted by Rouch\'e belong to a single double zero. Complementary slackness now gives the common support points, and the same argument for any choice of the normalised extremal gives the multiplicity assertion. Uniformity in the choice of extremal follows by applying \ref{bl:norm} to any contrary sequence. Shrinking the discs gives convergence of their positions and the mass limit \eqref{dsl:hb-dk}. In the canonical case \ref{bl:norm}(b) gives the quantitative compact $C^1$ error $O((n^{-1/3}\log n+d_n+\delta_n^+)^{1/6})$ (the $E_c^{1/6}$ rate of \ref{teb:quant_c1_hb}(1)); with $d_n=O(n^{-1/3})$ by the bounded remainder and zero vacuum slack $\delta_n^+=0$ for the extremal, this is $O(n^{-1/18}(\log n)^{1/6})$ and gives $|u_n(t_{k,n}^*)-a_k|=O_k(n^{-1/18}(\log n)^{1/6})$ for every fixed $2\le k\le K$: use the nonzero second derivative at a double node together with the vanishing first derivative of the transported density there. For $k=1$ no such argument is needed: $t_{1,n}^*=B_n=T_V$ and $d_n=O(n^{-1/3})$ give directly $u_n(t_{1,n}^*)=a_1+O(n^{-1/3})$. The linear and Langer charts at the same charge differ by $O_k(n^{-2/3})$ on these fixed windows; returning from a rebased mixture to its original chart adds only $O_k(n^{-1/3})$. This rate is for positions only, not for the masses.
+
+For \eqref{dsl:hb-raw}, return to the original variables and put $x_k=\sqrt{3t_{k,n}^*/n}$. Taylor expansion at $\xi_*$ gives
+\[
+ nL(x_k)=nL(\xi_*)-\frac{2\pi z_k}{3\beta}n^{1/3}
+                  +\frac{\pi}{\xi_*}b_{k,n}+O(n^{-1/3}),
+\]
+since $b_{k,n}=o(n^{1/3})$ and $L(x)=2\pi x/3$. The Cardy formula \eqref{sr:eRJ}, \ref{pmix:rigidity}(a) (or \ref{pmix:dominated}(a)), is uniform on fixed windows and its prefactor tends to $2\sqrt{\xi_*}(2\xi_*)^{w-1}A(\xi_*)/(\sqrt3\,\beta)$. This proves the equivalent. For a near-attaining measure the prescribed-site normalised weights still converge by \ref{pmix:rigidity}(c), since no other support is allowed near these nodes.
+
+For (b), local convergence makes the old extremal strictly positive on $E_n$ for large $n$, so \ref{ds:primal}(d) applies. In particular, in the Clark case $m_0=2$, extra lower sites at fixed distinct coordinates $u>z_1$ are inactive provided they avoid the zero set. Nothing is asserted about moving sites approaching a zero or sites leaving the fixed window.
+\end{proof}
+
+\begin{result}[exact one-level Airy clusters and unconditional first mass]{Theorem}\label{dsl:one-level-clusters}
+
+Fix $(w,Q)$ in setting $(H_w)$ (with $A(x):=Q(e^{-4\pi x})$, $T_{\mathrm{opt}}(n):=T_V(n)$, $\rho:=2\pi V_{w,Q}$, $b_n:=c_0^*(w,Q)$) or a positive finite mixture in setting $(H_{w,\mathrm{mix}})$ (with $A(x):=A_{\mathrm{orig}}(x)=\sum_{i=1}^sd_ie^{-4\pi r_ix}Q_i(e^{-4\pi x})$, $T_{\mathrm{opt}}(n):=T_{\mathrm{mix}}(n)$, $\rho:=\rho_{\mathrm{mix}}$, $b_n:=T_{\mathrm{mix}}(n)-T_*(n)=O(1)$), or a uniformly dominated source (use its amplitude $A$ and $b_n:=T_{\mathrm{opt}}(n)-T_*(n)=O(1)$, with $\rho=2\pi V$). Fix an integer $K\ge1$ and $R_K\in(|a_K|,|a_{K+1}|)$. Then for all sufficiently large $n$:
+\begin{enumerate}
+\item[(a)] There exist $K$ points $T_{\mathrm{opt}}(n)=t_1^*(n)<t_2^*(n)<\dots<t_K^*(n)$ (depending only on $n$ and the fixed vacuum data) such that every attaining crossing measure $\nu_*$ at $n$ (supported on $[T_{\mathrm{opt}}(n),\infty)$) satisfies
+\[
+ \operatorname{supp}\nu_*\cap\bigl\{t\ge T_{\mathrm{opt}}(n):|u_n(t)|\le R_K\bigr\}=\bigl\{t_1^*(n),\dots,t_K^*(n)\bigr\}.
+\]
+Moreover, for every weak extremal $g_{*,n}$ of \ref{ds:primal}, $t_1^*(n)=T_{\mathrm{opt}}(n)$ is a simple zero and $t_2^*(n),\dots,t_K^*(n)$ are double zeros of $g_{*,n}$, with $(t_k^*(n)-\bar\xi n)n^{-1/3}\to(|a_k|/|a_1|)\Aopt$ ($1\le k\le K$), so $(t_2^*(n)-t_1^*(n))n^{-1/3}\to(|a_2|/|a_1|-1)\Aopt$. Quantitatively, $u_n(t_1^*(n))=a_1+O(n^{-1/3})$ and, for each fixed $2\le k\le K$, $u_n(t_k^*(n))=a_k+O_k(n^{-1/18}(\log n)^{1/6})$ (proved in the proof of \ref{dsl:hb-clusters}).
+\item[(b)] Uniformly over all attaining crossing measures $\nu_*$ at $n$, the atomic weights $d_k(\nu_*):=\nu_*(\{t_k^*(n)\})$ satisfy
+\begin{equation}\label{dsl:dk-norm}
+ \frac{d_k(\nu_*)}{\rho(t_k^*(n))J_n(t_k^*(n))}\longrightarrow\frac1{\Ai'(a_k)^2}\qquad(1\le k\le K),
+\end{equation}
+the local density ratios satisfy $d_k(\nu_*)/\bigl(\rho(t_k^*(n))\frac12(t_{k+1}^*(n)-t_{k-1}^*(n))\bigr)\to R_k:=1/\bigl(\Ai'(a_k)^2\frac12(|a_{k+1}|-|a_{k-1}|)\bigr)$ ($2\le k<K$), and the first atomic weight obeys
+\begin{equation}\label{dsl:d1-asym}
+ d_1(\nu_*)\sim\frac{2\sqrt{\xi_*}(2\xi_*)^{w-1}A(\xi_*)}{\sqrt3\,\beta\,\Ai'(a_1)^2}\,n^{-1/6}
+ \exp\!\left[\frac23\operatorname{arcsinh}(1)\,n+\frac{2\pi|a_1|}{3\beta}\,n^{1/3}+\frac{\pi}{\xi_*}\,b_n\right].
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Apply \ref{dsl:hb-clusters}(a) with $N=\Ai$, $m_0=1$, $z_k=a_k$ and $\omega_k=\Ai'(a_k)^{-2}$. The same Rouch\'e argument applies to the window $[-R_K,R_K]$, whose endpoints lie strictly outside the first $K$ nodes. This gives (a), \eqref{dsl:dk-norm}, and the local density ratios in (b), since $J_n(t_k^*)=\ell_Vn^{1/3}(1+o(1))$ and $(t_{k+1}^*-t_{k-1}^*)n^{-1/3}\to\ell_V(|a_{k+1}|-|a_{k-1}|)$. In \eqref{dsl:hb-raw} at $k=1$, $b_{1,n}=c_0^*(w,Q)+o(1)$ by \ref{ctu:main}, or $b_{1,n}=T_{\mathrm{mix}}(n)-T_*(n)$ for mixtures. This is \eqref{dsl:d1-asym}.
+\end{proof}
+
+\begin{result}[near-optimal cluster concentration and raw masses]{Proposition}\label{dsl:hb-mass}
+
+In the setting of \ref{dsl:hb-clusters}, let $\nu_n$ be crossing measures on $X_{B_n-\eta_n}$ with $0\le\eta_n=o(n^{1/3})$, and put $d\mu_n(t)=d\nu_n(t)/(\rho(t)J_n(t))$. For each $k\ge m_0$ choose a fixed small radius $r>0$ so that the window $W_{k,n}=\{|u_n(t)-z_k|<r\}$ isolates the node. Then
+\[
+ \int_{W_{m_0,n}}(t-B_n)_+\,d\mu_n\le C_r\eta_n,\qquad
+ \int_{W_{k,n}}|t-t_{k,n}^*|^2\,d\mu_n\le C_{k,r}n^{1/3}\eta_n\quad(k>m_0).
+\]
+On any compact part of the allowed Airy window a fixed positive distance from the nodes, the normalised mass is $O(\eta_n/n^{1/3})$. For the terminal canonical node one may take any $0<r<|a_1-a_2|$.
+
+For shrinking physical windows $U_{k,n}=[t_{k,n}^*-h_n,t_{k,n}^*+h_n]$ with $h_n>0$, $h_n=o(1)$, one has
+\begin{equation}\label{dsl:hb-shrinking-raw}
+ \frac{\nu_n(U_{k,n})}{\rho(t_{k,n}^*)J_n(t_{k,n}^*)}\longrightarrow\omega_k
+\end{equation}
+provided $\eta_n/h_n\to0$ for $k=m_0$, or $n^{1/3}\eta_n/h_n^2\to0$ for $k>m_0$. Such windows exist whenever $\eta_n=o(1)$ or $\eta_n=o(n^{-1/3})$, respectively.
+
+For the entire fixed Airy window, let $D_{k,n}=\sup_{W_{k,n}}|t-t_{k,n}^*|=\ell_V r n^{1/3}+o(n^{1/3})$, and let $q_{k,n}=\sup_{W_{k,n}}\pi/\sqrt{3t/n}=\pi/\xi_*+o(1)$. For $k=m_0$, if $\eta_ne^{q_{k,n}D_{k,n}}/D_{k,n}\to0$ (which forces $\eta_n=o(1)$, since $D_{k,n}\asymp n^{1/3}$), then
+\begin{equation}\label{dsl:hb-near-raw}
+ \frac{\nu_n(W_{k,n})}{\rho(t_{k,n}^*)J_n(t_{k,n}^*)}\longrightarrow\omega_k .
+\end{equation}
+For $k>m_0$ the same holds if $n^{1/3}\eta_ne^{q_{k,n}D_{k,n}}/D_{k,n}^2\to0$ (which forces $\eta_n=o(n^{-1/3})$). In particular $\eta_n\le e^{-\gamma n^{1/3}}$ for any $\gamma>2\pi r/(3\beta)$ suffices in either case.
+\end{result}
+\begin{proof}
+Take the extremal of \ref{dsl:hb-clusters}, $M[g_{*,n}]=1$, and write $f_n(u)=g_{*,n}(t(u))V(t(u))J_n(t(u))$; one may use the original chart since rebasing changes it by $o(1)$ locally holomorphically. The rescaling converges locally with all derivatives to $G_N/\|G_N\|_1$, and the vague spectral limit is that of \ref{pmix:rigidity} or \ref{pmix:dominated}(c). The only possible negative contribution to the pairing with $\nu_n$ is on $[B_n-\eta_n,B_n)$, since the prescribed sites are zeros and the rest of the ray is nonnegative. At the simple terminal zero $f_n$ has bounded derivative in $u$ and $J_n\asymp n^{1/3}$; hence on this short interval $|f_n|\le C\eta_n/n^{1/3}$. Spectral rigidity bounds its normalised mass by a constant. By the one-sided sum rule \ref{fw:crossing}(1), $\int f_n(u_n(t))\,d\mu_n(t)=(2\pi)^{-1}\int g_{*,n}\,d\nu_n\le0$. The positive part of the integral is therefore at most $C\eta_n/n^{1/3}$.
+
+Near the simple terminal zero on the band side, the limiting slope in $u$ is strictly negative, so $f_n\ge c(t-B_n)n^{-1/3}$ there. At a later double zero the limiting second derivative is strictly positive, so Taylor's theorem with the exact double zero gives $f_n\ge c_k|t-t_{k,n}^*|^2 n^{-2/3}$ on its window. Both estimates hold uniformly by local derivative convergence and the Jacobian bounds. For the canonical node, the first estimate extends to the rest of every stated window by strict positivity of the limit on the band side away from the first zero. Integrating these estimates proves the two moment bounds. The off-node claim follows by strict positivity of the limiting profile on compact subsets of the allowed band away from its zeros.
+
+For the raw mass use \eqref{sr:eRJ}, \ref{pmix:rigidity}(a) or the Cardy asymptote of \ref{pmix:dominated}(a): the ratio of the prefactors in $\rho(t)J_n(t)$ tends uniformly to one on a fixed window, and the ratio of exponential factors is $\exp(n[L(x(t))-L(x(t_{k,n}^*))])$. Since $\partial_t(nL)=\pi/x(t)$, its logarithm has modulus bounded by $q_{k,n}|t-t_{k,n}^*|$ (the extremal point is in the window for large $n$). For the shrinking windows, $U_{k,n}\subset W_{k,n}$ for large $n$, since $h_n=o(1)$ while $W_{k,n}$ has length $\asymp n^{1/3}$; the moment bounds and Markov's inequality show that $\mu_n(W_{k,n}\setminus U_{k,n})\to0$ under the stated conditions. (For large $n$ the window $W_{k,n}$ contains no other prescribed site, since the sites' Airy images converge to the other nodes, at distance more than $r$ from $z_k$; so the only support in $W_{k,n}$ is on the ray.) Here $t_{k,n}^*$ are the extremal positions of \ref{dsl:hb-clusters}: $t_{m_0,n}^*=B_n$, and for $k>m_0$ the common double zero of the weak extremals. At the terminal node all negative displacements in the support inside $W_{k,n}$ have size at most $\eta_n$, hence eventually lie in $U_{k,n}$. Vague rigidity gives $\mu_n(W_{k,n})\to\omega_k$, and the Cardy--Jacobian ratio tends uniformly to one on $U_{k,n}$ because $h_n=o(1)$. This proves \eqref{dsl:hb-shrinking-raw}.
+
+For the full fixed window, on $0\le y\le D=D_{k,n}$ and with $q=q_{k,n}$,
+\[
+ e^{qy}-1\le\frac{e^{qD}-1}{D}\,y,\qquad
+ e^{qy}-1\le qy+\frac{e^{qD}-1-qD}{D^2}\,y^2.
+\]
+The first inequality follows by convexity; the second follows term by term in the positive power series. At the terminal node, negative displacements on the support have size at most $\eta_n$, and the first inequality and first moment bound control positive displacements. At later nodes the second inequality and Cauchy--Schwarz bound the integrated absolute error by $O(\sqrt{n^{1/3}\eta_n})+O(n^{1/3}\eta_ne^{qD}/D^2)$. The negative exponential difference is bounded by the same absolute-displacement estimate. Under the respective hypotheses these errors vanish. Since $\mu_n(W_{k,n})\to\omega_k$ by rigidity, this proves \eqref{dsl:hb-near-raw}. The stated exponential criterion follows from $qD=(2\pi r/(3\beta)+o(1))n^{1/3}$.
+\end{proof}
+
+\begin{result}[first-cluster total mass for exponentially near-optimal spectra]{Proposition}\label{dsl:near-opt-mass}
+
+In the setting of \ref{dsl:one-level-clusters}, fix $r\in(0,|a_1-a_2|)$ and $\gamma>2\pi r/(3\beta)$. Let $\nu_j$ be positive crossing measures at $n_j\to\infty$ with gaps $\tau_j\ge T_{\mathrm{opt}}(n_j)-\eta_j$, where $0\le\eta_j\le e^{-\gamma n_j^{1/3}}$ (in particular, $\eta_j\le n_j^Ce^{-\kappa n_j}$ for fixed $\kappa>0$ and $C\in\R$ suffices for all sufficiently large $j$). Then the raw first-cluster mass $D_1(r;\nu_j):=\nu_j(\{t:|u_{n_j}(t)-a_1|<r\})$ satisfies
+\begin{equation}\label{dsl:D1-exact}
+ \frac{D_1(r;\nu_j)}{\rho(T_{\mathrm{opt}}(n_j))J_{n_j}(T_{\mathrm{opt}}(n_j))}\longrightarrow\frac1{\Ai'(a_1)^2},
+\end{equation}
+and hence obeys the asymptotic \eqref{dsl:d1-asym} in place of $d_1(\nu_*)$.
+\end{result}
+
+\begin{proof}
+This is \ref{dsl:hb-mass} at $m_0=1$, $N=\Ai$ and $k=1$, with the mass equivalent of \ref{dsl:one-level-clusters}(b).
+\end{proof}

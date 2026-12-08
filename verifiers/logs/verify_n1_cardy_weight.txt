@@ -1,0 +1,9 @@
+PASS (1) eta^3/theta_3(i/beta) = beta * eta^3/theta_3(i beta) 
+PASS (1) chiral NS vacuum / generic = 1 - q^{1/2} 
+PASS (1) S-image of the N=1 vacuum = int 2 pi V e^{-2 pi beta t} 52891880871897.3
+PASS (2) series v_0 = v_1 = 0, v_2 = 2 pi^4, v_k > 0 (k <= 30), and sandwich, a in {3.25, 10, 100}, t in 1e-3..1e2 
+PASS (3) K_a <= 10 a max(1,1/t) V on t in [4/kappa, 4 kappa], kappa in {39,100,1000,1e4} max ratio = 0.4477
+PASS (3) V >= 0.62 K_a for t >= xibar kappa min V/K_a = 0.6881
+PASS (4) V(1/(4 pi)) >= v_2 t^2 = pi^2/8 (a = 3.25) 
+PASS (5) kappa |eps_V| bounded on x in [xi_*/2, xi_*/2 + 2] kappa*max|eps_V| at kappa = 39..39000: 0.4836, 0.418, 0.4162, 0.416; (1-e^(-2 pi xi_*))^2 = 0.686292
+ALL PASS

@@ -1,0 +1,2 @@
+PASS exact: general phi_{p,q}, p,q=1..9: derivative p*C(p+q-1,p)*a^q*z^(p-1)/(z+a)^(p+q) and all admissible Cauchy-moment residues at -a vanish 360 residues
+ALL CHECKS PASSED in 53.54s

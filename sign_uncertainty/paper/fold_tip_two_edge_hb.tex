@@ -1,0 +1,173 @@
+
+\begin{result}[two-edge quantitative fold-tip theorem]{Theorem}
+\label{fto1:thm}\label{thm:fold-two-edges}
+Consider a family of sign-uncertainty problems satisfying hypotheses
+\ref{ft:H1} and \ref{ft:H2} of \ref{ft:FT}, with large effective
+parameter $\tilde c\to\infty$ (as in \ref{ft:FT}), fold coordinate
+$u_c(\xi)=\tilde c^{2/3}u_\infty(\xi)$, and
+$u_\infty(\xi)=\beta(\xi_*-\xi)(1+O(\xi-\xi_*))$, $\beta>0$.
+Fix polynomial Hermite--Biehler data $(P,Q)$ as in
+\eqref{eq:hb-extremal-intro}, with $N=P\Ai+Q\Ai'$, terminal index
+$m=\max(2\deg P+1,2\deg Q+2)\ge1$, real simple zeros $t_1>t_2>\cdots$,
+and terminal node $u_*:=t_m\le a_1<0$ (in particular $(P,Q)=(1,0)$ is
+the Airy model $m=1$, $u_*=a_1$, and $(P,Q)=(\cos\alpha,-\sin\alpha)$
+with $\sin\alpha\ne0$ is the Clark model $m=2$, $u_*=z_2(\alpha)$).
+Fix an offset bound $R_{\mathrm{off}}\ge0$, and consider feasible
+competitors $g$ at terminal threshold $T$ that additionally satisfy
+the prescribed-level signs
+\begin{equation}\label{fto1:levels}
+ g(T_{j,c})\ge0,\qquad
+ T_{j,c}=\xi_*\tilde c-\frac{t_j}{\beta}\tilde c^{1/3}+r_{j,c},
+ \qquad |r_{j,c}|\le R_{\mathrm{off}},\qquad 1\le j<m
+\end{equation}
+(empty when $m=1$).
+
+Suppose that, for every sufficiently large $\tilde c$ and every such
+competitor whose threshold $T$ lies in the Langer chart and has
+$u_c(T/\tilde c)>t_m$, its normalized physical measure $dm$ and holomorphic
+local density $\widetilde\Psi$ satisfy \ref{teb:B1} and \ref{teb:B3}
+of \ref{teb:bootstrap}, together with \ref{teb:B2HB} of
+\ref{teb:bootstrap}(4) (or \ref{teb:B2} when $m\in\{1,2\}$), with $c$
+there replaced by $\tilde c$, the chart inverse $\Delta(u)=\tilde c\xi_c(u)$, and
+all constants uniform over competitors and over all offsets
+$|r_{j,c}|\le R_{\mathrm{off}}$. In particular, $\int|dm|=1$,
+$dm\ge0$ above $T$, the transport errors are exponentially small, the
+quantitative node-slope bounds hold, and the two-edge envelope
+feedback is uniform.
+
+Then for all sufficiently large $\tilde c$, every feasible
+threshold subject to \eqref{fto1:levels} satisfies
+\begin{equation}
+ T\ \ge\ \xi_*\tilde c+\frac{|t_m|}{\beta}\tilde c^{1/3}-K_-,
+ \label{fto1:lower}
+\end{equation}
+where $K_-$ depends only on $(P,Q)$, $R_{\mathrm{off}}$, and the
+uniform constants in the hypotheses. If the instance also admits a
+matching feasible construction with
+$T\le\xi_*\tilde c+|t_m|\tilde c^{1/3}/\beta+K_+$ for fixed $K_+$ (uniformly over
+$|r_{j,c}|\le R_{\mathrm{off}}$), then its optimal threshold (the infimum over competitors
+satisfying \eqref{fto1:levels}) has the two-sided expansion
+\begin{equation}
+ T_c^{\mathrm{opt}}
+ =\xi_*\tilde c+\frac{|t_m|}{\beta}\tilde c^{1/3}+O(1).
+ \label{fto1:two}
+\end{equation}
+\end{result}
+
+\begin{proof}
+A threshold with $T\ge\xi_*\tilde c+(|t_m|/\beta)\tilde c^{1/3}$ satisfies
+\eqref{fto1:lower} trivially (so does every $T$ with $T/\tilde c>\xi_*+r_0$,
+for large $\tilde c$). Since imposing the prescribed-level constraints
+\eqref{fto1:levels} restricts the class of feasible competitors,
+conclusion~\ref{ft:C1} of \ref{ft:FT} still gives
+$T\ge\xi_*\tilde c-O(\tilde c^{1/3})$ for every feasible threshold. Consequently it
+suffices to consider thresholds $T=\xi_*\tilde c+O(\tilde c^{1/3})$, which lie in
+the fixed Langer chart for large $\tilde c$. If $u_c(T/\tilde c)\le t_m$, strict
+monotonicity of the chart and
+$u_\infty(\xi)=\beta(\xi_*-\xi)(1+O(\xi-\xi_*))$ give
+$T\ge\xi_*\tilde c-(t_m/\beta)\tilde c^{1/3}-O(\tilde c^{-1/3})$, which implies
+\eqref{fto1:lower} because $t_m\le a_1<0$ so $-t_m=|t_m|$.
+
+Otherwise put $\tilde x:=u_c(T/\tilde c)-t_m>0$ and $K:=\tilde c^{1/3}\tilde x>0$.
+For the fixed configuration $(P,Q)$, \ref{gt:1.0p} and \ref{gt:1.0pp}
+supply good radii $R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$, the contour quadrature
+bound $|P_{N,R}(H)-I_R(H)|\le C_N\oint_{|u|=R}|H|/|e|\,|du|$, and the
+spacing and weight bounds $1/w_n^*\asymp|t_n|^{-1/2}$ with consecutive
+separation $\asymp|t_n|^{-1/2}$, whence
+$\sum_{|t_n|<R}1/w_n^*\le C_NR$: for large $n$, the quadrature
+weight is comparable to the adjacent node spacing, so the sum
+is bounded by the length of the covered interval plus a fixed
+contribution from the first few nodes. The uniform
+assumptions \ref{teb:B1}, \ref{teb:B2HB} (or \ref{teb:B2} for
+$m\in\{1,2\}$) and \ref{teb:B3} therefore allow
+\ref{teb:bootstrap}(4) (resp.\ \ref{teb:bootstrap}(1)--(3)) to be
+applied, yielding $K\le K_{\mathrm{bs}}$ independently of the competitor and of
+the offsets $|r_{j,c}|\le R_{\mathrm{off}}$. Inverting the analytic
+chart at $t_m+K\tilde c^{-1/3}$ gives
+\begin{equation}
+ T=\xi_*\tilde c-\frac{t_m}{\beta}\tilde c^{1/3}
+   -\frac{K}{\beta}+O(\tilde c^{-1/3})
+  \ \ge\ \xi_*\tilde c+\frac{|t_m|}{\beta}\tilde c^{1/3}-K_-.
+\end{equation}
+Taking the infimum of feasible thresholds together with the matching
+upper construction gives \eqref{fto1:two}.
+\end{proof}
+
+\begin{result}[local-stability and Mellin-strip discharge for the two-edge fold-tip theorem]{Corollary}
+\label{fto1:mellin}
+In the setting of \ref{fto1:thm}, fix Hermite--Biehler data $(P,Q)$
+and $R_{\mathrm{off}}\ge0$, and assume the vacuum defect vanishes,
+$\eta_{\mathrm{vac}}\equiv0$, that is $\int dm\le0$ for every competitor
+(the form of \ref{teb:B1} used in \ref{fto1:thm}, not the weaker
+$\int dm\le\eta_{\mathrm{vac}}$ of \ref{teb:bootstrap}(5); the proof of~(a)
+uses it). For every violator ($u_c(T/\tilde c)>t_m$) in
+the chart at large $\tilde c$:
+\begin{enumerate}
+\item[(a)] \emph{(Local stability.)} Hypothesis \ref{teb:B2HB} is
+supplied uniformly by \ref{teb:quant_c1_hb}(2) whenever \ref{teb:Q1} and \ref{teb:Q2N} hold uniformly over violators and
+allowed offsets. In particular, given \ref{teb:B1}, it suffices that
+the far-lobe mass obey $\delta_{\mathrm{lobe}}(\tilde c)\le C_0\tilde c\,e^{-\kappa\tilde c}$,
+and that the
+transported site bounds $\widetilde\Psi(u_c(T_{j,c}/\tilde c))\ge-r_\infty$
+hold for $1\le j<m$.
+\item[(b)] \emph{(Mellin-strip feedback.)} Hypothesis \ref{teb:B3} is
+supplied uniformly (with $C_D=2$) by \ref{teb:mellin}(3) whenever the
+strip hypotheses \ref{teb:MS1}--\ref{teb:MS3} and the two stationary-point bounds of \ref{teb:mellin}(1) hold uniformly over
+violators, with $R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ a good radius of $N$ from
+\ref{gt:1.0p}.
+\end{enumerate}
+Hence any family satisfying \ref{ft:H1}--\ref{ft:H2}, \ref{teb:B1},
+and the uniform hypotheses in \textup{(a)} and \textup{(b)} obeys the
+bounded lower remainder \eqref{fto1:lower}. With an exponentially small vacuum slack the same conclusion follows through \ref{teb:bootstrap}(5) (see the remark below).
+\end{result}
+
+\begin{proof}
+For (a), the chart expansion
+$u_c(\xi)=\beta \tilde c^{2/3}(\xi_*-\xi)(1+O(\xi-\xi_*))$ gives
+$\tilde u_{j,c}:=u_c(T_{j,c}/\tilde c)=t_j-\beta r_{j,c}\tilde c^{-1/3}+O(\tilde c^{-2/3})$,
+so $|\tilde u_{j,c}-t_j|\le(\beta R_{\mathrm{off}}+1)\tilde c^{-1/3}$ for
+all sufficiently large $\tilde c$; with the transported site bounds
+this is the node clause of \ref{teb:Q2N}, with $D_1=\beta R_{\mathrm{off}}+1$.
+The other clauses of \ref{teb:Q2N} follow from the data of \ref{teb:B1}:
+$\int|dm|=1$, $dm\ge0$ on $[T,\infty)$, $\int dm\le0$,
+$|\widetilde\Psi\,dv-(\Delta^{-1})^*dm|\le r_\infty\,dv$ on
+$[-\Wwin_c^2,\Wwin_c^2]$ with $r_\infty\le C_0\tilde c^{1/3}e^{-\kappa\tilde c}$, the identity
+$\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\,dv=\int_0^{\Delta(-R')}dm+O(\tilde c\,e^{-\kappa\tilde c})$,
+and $\int_0^{\Delta(\Wwin_c^2)}|dm|\le\delta_{\mathrm{lobe}}(\tilde c)\le C_0\tilde c\,e^{-\kappa\tilde c}$.
+Since $\Wwin_c^2=2b^2\tilde c^{2/3}$, the quantity
+$\eta_{\mathrm{tr}}:=\delta_{\mathrm{lobe}}(\tilde c)+2\Wwin_c^2r_\infty+O(\tilde c\,e^{-\kappa\tilde c})$
+is at most $C_0'\tilde c\,e^{-\kappa\tilde c}$. The clauses are:
+\begin{itemize}
+\item \emph{Sign:} $\widetilde\Psi\ge-r_\infty$ on $[-\Wwin_c^2,\tilde u_T]$,
+because there $\Delta(v)\ge T$ and $dm\ge0$.
+\item \emph{Total variation:}
+$\int_{-\Wwin_c^2}^{\Wwin_c^2}|\widetilde\Psi|\le\int|dm|+2\Wwin_c^2r_\infty\le1+\eta_{\mathrm{tr}}$.
+\item \emph{Negative mass beyond the threshold:}
+$\int_{\tilde u_T}^{\Wwin_c^2}\widetilde\Psi_-\ge\frac12-\eta_{\mathrm{tr}}$.
+Indeed, with $a:=\int_{[T,\infty)}dm\ge0$ we have $|dm|((0,T))=1-a$ and
+$\int_{(0,T)}dm\le\int dm-a\le-a$, so $\int_0^T(dm)_-\ge\frac12$. Discarding
+$\int_0^{\Delta(\Wwin_c^2)}|dm|\le\delta_{\mathrm{lobe}}$ and using
+$|\widetilde\Psi\,dv-(\Delta^{-1})^*dm|\le r_\infty\,dv$ (which can lower the
+negative part on $[\tilde u_T,\Wwin_c^2]$ by at most $2\Wwin_c^2r_\infty$) gives the claim.
+\item \emph{Tail integral:} $\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\le\eta_{\mathrm{tr}}$
+for $0\le R'\le \Wwin_c^2$ with $-R'<\tilde u_T$. Here $\Delta(-R')>T$ and
+$dm\ge0$ on $[T,\infty)$, so
+$\int_0^{\Delta(-R')}dm=\int dm-\int_{\Delta(-R')}^\infty dm\le\int dm\le0$
+(this uses $\eta_{\mathrm{vac}}\equiv0$), and the identity above gives the bound.
+\end{itemize}
+Thus \ref{teb:quant_c1_hb}(2) yields
+\ref{teb:B2HB} uniformly with $D_1=\beta R_{\mathrm{off}}+1$. Part (b)
+is immediate from \ref{teb:mellin}(3), and \ref{fto1:thm} then yields
+\eqref{fto1:lower}.
+\end{proof}
+
+\begin{remark}[Exponential vacuum slack]
+The same argument, with the change described below, gives a bounded
+lower remainder \eqref{fto1:lower} if the origin condition is relaxed
+to an exponentially small slack and the remaining two-edge hypotheses
+are verified for that relaxed class,
+$\int dm\le e^{-\kappa\tilde c}$ for a fixed $\kappa>0$; for the Hankel problem this is $\varepsilon f(0)\le e^{-\kappa c}M[f]$.
+The vacuum term enters the proof of \ref{fto1:mellin}(a) only through the tail integral and the negative-mass count, where it adds
+$e^{-\kappa\tilde c}$ to $\eta_{\mathrm{tr}}$ (still at most $C\tilde c\,e^{-\kappa'\tilde c}$), and \ref{teb:bootstrap}(5) allows a vacuum error up to
+$C\tilde c^{-1/3}$ in the bootstrap itself. The slack version is thus obtained through \ref{teb:bootstrap}(5) in place of (1)--(4), as in the lower bounds of the companion paper~\cite{ModularCompanion}, which already carry the slack.
+\end{remark}

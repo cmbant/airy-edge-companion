@@ -1,0 +1,11 @@
+c_0* = -0.07133009934294042   B_0* = -0.1808995197008612
+PASS c_0* closed form value
+PASS B_0* = c_0* - 1/Lambda_V
+PASS t_4 quadrature = 4 + 8/pi - 16 sqrt2 xi* (diff 1.8e-23)
+PASS G'(0) = t1+t2+t3+t4 = 3 + 6/pi - 16 sqrt2 xi* = -1.43826085108613
+PASS c_0* = inf J = alpha_tip G'(0), alpha_tip = xi*/(4 sqrt2)
+     c>=48: d0=-0.07143+-0.00060 (pull vs c_0* -0.16 sigma), d1=0.7027+-0.0095 (c_1^Langer 0.6990), chi2/dof=0.07/19
+PASS Table 2 fit (c>=48): d0 and d1 within 2 sigma of c_0* and c_1^Langer (numerical evidence)
+     c>=64: d0=-0.07135+-0.00115 (pull vs c_0* -0.01 sigma), d1=0.7015+-0.0184 (c_1^Langer 0.6990), chi2/dof=0.06/18
+     c>=96: d0=-0.07145+-0.00235 (pull vs c_0* -0.05 sigma), d1=0.7033+-0.0429 (c_1^Langer 0.6990), chi2/dof=0.06/17
+ALL PASS

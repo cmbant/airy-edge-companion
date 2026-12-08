@@ -1,0 +1,46 @@
+=== Certificate C.1 for Theorem N.1 (Neumann-shell notes, a research note) ===
+--- Step 1: ordering and unweighted kernel norms ---
+  [PASS] a_2 < -3.777 < t_0 (q_3 < -3.777 puts t_0 above the third node)
+  [PASS] t_0 < s = a_1' and a_1 < -1.5 < s
+  [PASS] a_2 < -3.65 and t_0 < a_2' = [-3.24820 +/- 2.42e-6] (so (-3.65, t_0) lies in (a_2, a_2'), N.1(3))
+  [PASS] K_0(s,s) = Ai'^2 - z Ai^2 = [0.29232 +/- 2.85e-7] < 1 (so ||phi_z|| < 1)
+  [PASS] K_0(t_0,t_0) = Ai'^2 - z Ai^2 = [0.62456 +/- 4.05e-6] < 1 (so ||phi_z|| < 1)
+--- Step 2: operator-tail hypotheses and lambda-brackets are well posed ---
+  [PASS] heights 1 <= 2.32 < 2.35 < 2.39 (top branch of Lemma M.5 exists for y >= 1)
+  [PASS] y=2.32: rho = R^2/(2y(N+1)) = [0.69522 +/- 3.10e-6] < 1 (C.5)
+  [PASS] y=2.32: bracket [10.88602, 10.88605] is a nonempty interval
+  [PASS] y=2.35: rho = R^2/(2y(N+1)) = [0.68634 +/- 1.80e-6] < 1 (C.5)
+  [PASS] y=2.35: bracket [10.45196, 10.45199] is a nonempty interval
+  [PASS] y=2.39: rho = R^2/(2y(N+1)) = [0.67485 +/- 4.91e-6] < 1 (C.5)
+  [PASS] y=2.39: bracket [9.88984, 9.88987] is a nonempty interval
+  [PASS] lam_hi(y) <= lam_hi(2.32) for all three heights (hypothesis of (C.10) at Y = 2.39)
+--- Step 3: second-node index test q_2 < -1.5 < s at the tested crossings (C.9)-(C.10) ---
+  [PASS] rank-one tail hypotheses at (y, z) = (2.39, -1.5): y in [2,3], z in [-4,0], kappa <= 1/20, C_y < 2
+  [PASS] q_2 < -1.5: lam*||S-L||_HS = [0.35131 +/- 3.61e-6] < z - a_1 = [0.83811 +/- 2.59e-6]
+--- Step 4: endpoint brackets h(s) > 0 > h(s) and signs of h(t_0) throughout each bracket ---
+  [PASS] y=2.32: h_(lam=10.88602)(s) = [1.8e-7 +/- 5.07e-9] > 0
+  [PASS] y=2.32: h_(lam=10.88605)(s) = [-2.3e-7 +/- 1.28e-9] < 0
+  [PASS] y=2.32: sign h(t_0) = + on the whole bracket: [3e-5 +/- 5.83e-6] => t(y) > t_0
+  [PASS] y=2.35: h_(lam=10.45196)(s) = [2.41e-7 +/- 9.06e-10] > 0
+  [PASS] y=2.35: h_(lam=10.45199)(s) = [-1.9e-7 +/- 2.29e-9] < 0
+  [PASS] y=2.35: sign h(t_0) = - on the whole bracket: [-3e-5 +/- 7.64e-6] => t(y) < t_0
+  [PASS] y=2.39: h_(lam=9.88984)(s) = [1.78e-7 +/- 8.08e-10] > 0
+  [PASS] y=2.39: h_(lam=9.88987)(s) = [-2.8e-7 +/- 5.02e-9] < 0
+  [PASS] y=2.39: sign h(t_0) = + on the whole bracket: [3e-5 +/- 6.80e-6] => t(y) > t_0
+--- Step 5: third-node bound q_3 < -3.777 on [2.32, 2.39] by (C.9)-(C.10) at j = 2 ---
+  [PASS] rank-one tail hypotheses at (y, z) = ([2.350 +/- 3e-8], -3.777)
+  [PASS] y in [[2.320 +/- 3e-8], [2.350 +/- 3e-8]]: lam*||S-L||_HS = [0.28867 +/- 4.70e-6] < z - a_2 = [0.31095 +/- 5.57e-7] => q_3 < -3.777
+  [PASS] rank-one tail hypotheses at (y, z) = ([2.390 +/- 3e-8], -3.777)
+  [PASS] y in [[2.350 +/- 3e-8], [2.390 +/- 3e-8]]: lam*||S-L||_HS = [0.28956 +/- 2.72e-6] < z - a_2 = [0.31095 +/- 5.57e-7] => q_3 < -3.777
+--- Step 6: lower bound t(y) > -3.649 on [2.32, 2.39] (C.3(b) contrapositive, sign pattern C.4) ---
+  [PASS] K_0(z,z) = [0.62935 +/- 3.54e-6] < 1 at z=-3.649 (hypothesis of Lemma C.2)
+  [PASS] -3.777 < z = -3.649 < a_1, so q_3 < z < a_1 <= q_1 at every lam >= 0
+  [PASS] y in [[2.320 +/- 3e-8], [2.350 +/- 3e-8]]: h_(Lam=[9.3681864 +/- 2.81e-8], y=[2.320 +/- 3e-8])(-3.649) = [0.010845 +/- 4.45e-7] > 0 => q_2(Lam, y_L) > -3.649 => t(y) >= -3.649
+  [PASS] y in [[2.350 +/- 3e-8], [2.390 +/- 3e-8]]: h_(Lam=[8.5467233 +/- 1.87e-8], y=[2.350 +/- 3e-8])(-3.649) = [0.0045130 +/- 1.90e-8] > 0 => q_2(Lam, y_L) > -3.649 => t(y) >= -3.649
+--- Step 7: negative regressions ---
+  [PASS] K_0(z,z) = [0.62464 +/- 4.07e-6] < 1 at the regression point z=-3.6035 (hypothesis of Lemma C.2)
+  [PASS] regression 1: at y=2.35 the test at z=-3.6035 gives h = [0.00042 +/- 5.67e-6] > 0, so 'second node below -3.6035' is correctly NOT certified
+  [PASS] regression 2: rank-one test at z=-4 is correctly NOT satisfied (residual [0.31730 +/- 3.62e-6] >= z - a_2 = [0.087949 +/- 4.45e-7])
+
+Elapsed: 1.41s
+ALL 35 CHECKS PASSED. C.1: t(2.32) > t_0 > t(2.35) < t_0 < t(2.39), q_3 < -3.777 and t >= -3.649 on [2.32, 2.39].

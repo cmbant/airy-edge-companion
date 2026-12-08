@@ -1,0 +1,23 @@
+outer progress 0 1 28 0.0
+outer progress 25 96 8270 0.0
+outer progress 50 213 25469 0.0
+outer progress 75 238 27315 0.0
+outer progress 100 263 29159 0.0
+outer progress 125 318 37268 0.099534771619859
+outer progress 150 343 39142 0.128739659380703
+outer progress 175 368 40994 0.13493934925209
+outer progress 200 393 43148 0.136418785836976
+outer progress 225 418 45444 0.139017769418181
+outer progress 250 443 47968 0.139017769418181
+outer progress 275 468 50434 0.1400147291768
+outer progress 300 493 52686 0.140206364557365
+outer progress 325 518 55166 0.140216883868187
+outer progress 350 543 57622 0.140216891077904
+outer progress 375 568 60050 0.140216891077904
+outer total 592 62274 0.140218141490709
+PASS P4 finite outer edge: additional quadratic cost <.5, no angle/Delta subdivisions
+PASS u>=100: 20 scaled coefficient cells, 800 saddle form checks, no angle search
+PASS [4,6]: 100 coefficient intervals, 7236 processed radial rectangles
+PASS [1/.41^2,100]: 159 coefficient intervals, 13125 processed radial rectangles
+PASS P4 noncompact edge: D_e(u>=4) < .059 uniformly in Delta, no Delta tiers
+PASS P4 whole edge: D_e < 4.759; D_tot < 15.70; c1 > 43.10

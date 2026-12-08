@@ -1,0 +1,112 @@
+\providecommand{\tc}{\tilde c}\providecommand{\hx}[1]{\texttt{#1}}\emergencystretch=6em
+\section{N=1 super-Virasoro and other chiral algebras: the Airy-scale bootstrap bounds transfer}\label{n1:sec}
+
+At modular weight one, the reduced $\mathcal N=1$ NS crossing equation has the same Hankel transform and Airy geometry as Virasoro, with $c'$ replaced by $\tc=c-\frac32$ and null factor $Q(q)=(1-q^{1/2})^2$; it is therefore a direct instance of the fixed-weight five-term expansion \ref{ctu:main} and of \ref{wone:clark}. More generally, every chiral-algebra problem of the fixed-weight form \Hw, defined in Subsection~4 below (a reduced crossing equation of integer modular weight $w$ with a vacuum null factor $Q$), satisfies the weight-$w$ two-edge lower $-O(1)$ bound (\ref{wone:genlower}), the five-term gap expansion (\ref{ctu:main}), CFT-level certification (\ref{fw:FWC}), and the full duality, spectral-rigidity and two-level Clark package (\ref{wone:clark}). This appendix sets up the $\mathcal N=1$ and fixed-weight crossing equations, proves the properties of the Cardy weight that the supplement's general-weight arguments need (\ref{n1:L2} and \ref{n1:L4}), and collects the resulting statements in \ref{n1:T3} and \ref{n1:T5}.
+
+\subsection*{1. The reduced $\mathcal N=1$ NS crossing equation}
+
+\textbf{Hypotheses $(H_1)$.} A unitary 2D CFT with $\mathcal N=1$ superconformal symmetry and central charge $c>3/2$, with discrete spectrum and a unique normalisable vacuum. Its NS--NS partition function $Z_{\mathrm{NS}}(\tau,\bar\tau)=\operatorname{Tr}_{\mathrm{NS}}\,q^{L_0-c/24}\bar q^{\bar L_0-c/24}$ (no $(-1)^F$; all states, half-integer spins included) is $S$-invariant. Every superconformal primary other than the vacuum has $h>0$ and $\bar h>0$, i.e.\ there are no further currents. The gap is the superconformal-primary gap.
+
+\begin{result}[reduction]{Proposition}\label{n1:P1}
+Put $\tc:=c-3/2=(3/2)(\hat c-1)$, $a:=\tc/12$, $q=e^{-2\pi\beta}$, $\Delta=h+\bar h$ and $t:=\Delta-a$. On $\tau=i\beta$,
+\[
+\hat Z(\beta):=\frac{\eta^3}{\vartheta_3}(i\beta)\cdot Z_{\mathrm{NS}}(i\beta)=e^{2\pi a\beta}(1-q^{1/2})^2+\sum_n d_n e^{-2\pi\beta t_n},\qquad d_n\ge 0,\qquad \hat Z(1/\beta)=\beta\hat Z(\beta).
+\]
+\end{result}
+\begin{proof}
+For $c>3/2$ the NS Kac determinant has no zeros at $h>0$ (the standard Kac--Friedan--Qiu--Shenker fact), so a primary with $h>0$ has the generic character $\chi_h=q^{h-\tc/24}(\vartheta_3/\eta)^{1/2}/\eta$, while the vacuum lacks $L_{-1}$ and $G_{-1/2}$: $\chi_0=(1-q)(1+q^{1/2})^{-1}\,q^{-\tc/24}(\vartheta_3/\eta)^{1/2}/\eta=(1-q^{1/2})\cdot(\text{generic at }h=0)$. On $\tau=i\beta$ the product of the two chiral factors is $(\vartheta_3/\eta)/\eta^2$, and $\eta^3/\vartheta_3$ has weight one ($\eta(i/\beta)=\beta^{1/2}\eta(i\beta)$, $\vartheta_3(i/\beta)=\beta^{1/2}\vartheta_3(i\beta)$).
+\end{proof}
+
+Thus $\mathcal N=1$ NS--NS is the instance $w=1$, $Q(q)=(1-q^{1/2})^2$ and $\tc=c-3/2$ of \Hw\ below, with $V:=K_a-2K_{a-\frac12}+K_{a-1}$, $\rho:=2\pi V$, and $g_{\mathrm{vac}}:=g(-a)-2g(-a+\tfrac12)+g(-a+1)=-\int_0^\infty g\,\rho\,dt$.
+
+\subsection*{2. The half-step Cardy weight}
+
+\begin{result}[corollary of \ref{n1:L4}]{Lemma}\label{n1:L2}
+For $Q(q)=(1-q^{1/2})^2$ and all sufficiently large $\tc$, all conclusions of \ref{n1:L4} hold at $w=1$ with $m=2$, lowest coefficient $v_2=2\pi^4$, and limiting Cardy factor $Q(e^{-4\pi b})=(1-e^{-2\pi b})^2$, which is holomorphic and zero-free on $\operatorname{Re}b>0$ (in particular $|1-e^{-2\pi b}|^2\ge(1-e^{-2\pi(\xi_*-0.1)})^2>0$ on $|b-\xi_*|\le 0.1$). Moreover, for all $\tc>12$ ($a>1$), $(\pi^2t/(a-1))I_2(4\pi\sqrt{(a-1)t})\le V(t)\le(\pi^2t/a)I_2(4\pi\sqrt{at})\le(\pi^2t/a)K_a(t)$.
+\end{result}
+\begin{proof}
+The first part is \ref{n1:L4} at $Q(q)=(1-q^{1/2})^2$. Its Peano representation and the monotonicity of $\partial_\alpha^2K_\alpha$ give
+\[
+ \tfrac14\left.\partial_\alpha^2K_\alpha(t)\right|_{\alpha=a-1}
+ \le V(t)\le\tfrac14\left.\partial_\alpha^2K_\alpha(t)\right|_{\alpha=a}.
+\] The Bessel series in \ref{n1:L4}(b) gives
+$\partial_\alpha^m K_\alpha=(2\pi)^m(t/\alpha)^{(w-1+m)/2}I_{w-1+m}(4\pi\sqrt{\alpha t})$ for $\alpha>0$. At $w=1,m=2$ this gives the stated sandwich, and $I_2\le I_0$ gives the last inequality.
+\end{proof}
+
+\subsection*{3. The $\mathcal N=1$ NS theorem}
+
+\begin{result}{Theorem}\label{n1:T3}
+Under $(H_1)$, all conclusions of \ref{n1:T5}, with the ranges of $\tilde c$ stated there, hold for $\mathcal N=1$ NS--NS, with $(w,Q)=(1,(1-q^{1/2})^2)$, $\tc=c-3/2$, the $\mathcal N=1$ constant \eqref{eq:main-n1-constant}, and the unchanged order-zero combs of \suppref{ut:T2} and \ref{sr:P}.
+\end{result}
+\begin{proof}
+By \ref{n1:P1}, $\mathcal N=1$ NS--NS is the instance $w=1$, $Q(q)=(1-q^{1/2})^2$ and $\tc=c-3/2$ of \Hw\ below, so \ref{n1:T5} applies.
+\end{proof}
+
+\subsection*{4. General fixed-weight chiral algebras: data table, Cardy weight and summary}
+
+\textbf{Setting $(H_w)$.}\phantomsection\label{n1:Hw} A reduced spinless crossing equation of fixed integer weight $w\ge 1$ and null factor $Q(q)=\prod_{l\le m}(1-q^{\mu_l})=\sum_r c_r q^r$ ($m\ge 0$, $\mu_l>0$, including $m=0$, $Q\equiv 1$):
+\[
+\begin{aligned}
+ \hat Z(\beta)&=e^{2\pi a\beta}Q(e^{-2\pi\beta})
+                          +\sum_n d_n e^{-2\pi\beta t_n},\qquad d_n\ge0,\\
+ \hat Z(\beta)&=\beta^{-w}\hat Z(1/\beta),\qquad a=\tc/12,\quad \tc\to\infty .
+\end{aligned}
+\]
+The principal instances are collected below (every non-vacuum primary is assumed to carry a generic character; for $\mathcal N=1$ NS this follows from $(H_1)$ by \ref{n1:P1}, for $\mathcal W_N$, $N\ge3$, this excludes representations at the unitarity boundary, and for $U(1)^k\times\mathrm{Vir}$ it excludes primaries with $h'=0$ or $\bar h'=0$):
+\begin{center}\small
+\begin{tabular}{@{}llllcc@{}}
+\hline
+Family & Strip factor & $w$ & $\tilde c$ & $Q(q)$ & $S=\sum\mu_l$ \\\hline
+Virasoro & $\eta^2$ & $1$ & $c-1$ & $(1-q)^2$ & $2$ \\
+$\mathcal N=1$ NS & $\eta^3/\vartheta_3$ & $1$ & $c-\frac32$ & $(1-q^{1/2})^2$ & $1$ \\
+$U(1)^k\times\mathrm{Vir}$ & $\eta^{2(k+1)}$ & $k+1$ & $c-k-1$ & $(1-q)^2$ & $2$ \\
+$\mathcal W_N$ ($N\ge2$) & $\eta^{2(N-1)}$ & $N-1$ & $c-N+1$ & $\prod_{n<N}(1-q^n)^{2(N-n)}$ & $\frac{N(N^2-1)}{3}$ \\
+Pure spin-$w$ ($m=0$) & --- & $w$ & $\tilde c$ & $1$ & $0$ \\\hline
+\end{tabular}
+\end{center}
+$\Delta_{\mathrm{best}}^{(w,Q)}(\tc)$ is the optimal LP bound of this problem.
+
+Radial functions live on $\mathbb R^{2w}$: the crossing involution is the Hankel transform $\mathcal H_w$ of order $w-1$, and
+\[
+\begin{aligned}
+ K_\alpha(t)&:=(t/\alpha)^{(w-1)/2}I_{w-1}(4\pi\sqrt{\alpha t})
+  =(2\pi t)^{w-1}\sum_k\frac{(4\pi^2\alpha t)^k}{k!\,\Gamma(k+w)},\\
+ 2\pi\int_0^\infty K_\alpha(t)e^{-2\pi\beta t}\,dt
+      &=\beta^{-w}e^{2\pi\alpha/\beta},
+\end{aligned}
+\]
+so the eigen-identity is $g(-\alpha)=-2\pi\int gK_\alpha$ and $g_{\mathrm{vac}}:=\sum_r c_r\,g(-a+r)=-2\pi\int gV$ with $V:=\sum_r c_r K_{a-r}$.
+
+\begin{result}[the weight for $(w,Q)$]{Lemma}\label{n1:L4}\label{wone:weightlem}
+Let $S:=\sum\mu_l$ and $\tc>0$. Constants below depend only on $(w,Q)$ unless explicitly indicated. Parts (b), (d), (e) and the fixed-charge clause of (a) hold for every $\tc>0$ with $\tc\ge12S$ (that is, $a>0$ and $a\ge S$; for $Q=1$, $m=S=0$, $V=K_a$, this is every $\tc>0$). Parts (c) and (f), and the uniform $\tc$-dependence in (a), hold for $\tc\ge\tc_0$, where $\tc_0\ge\max(24S,1)$ is a constant fixed in (f); in particular for $Q=1$ a positive threshold $\tc_0$ is still needed for (f), because the two-sided comparison in (f) fails as $\tc\to0^+$ (there $x^{w-1}t^{-1/2}e^{\tc L(x)}/V\asymp\tc^{1/2-w}\to\infty$).
+\begin{itemize}
+\item (a) \emph{Strip.} $|K_\alpha(t)|\le K_{(\operatorname{Re}\sqrt\alpha)^2}(t)\le K_a(t)$ for $|\operatorname{Re}\sqrt\alpha|\le\sqrt a$. For every fixed $\tc>0$ with $\tc\ge12S$ ($a>0$, $a\ge S$), there is $C_{a,w,Q}<\infty$ such that $\int_0^\infty|g|K_a\,dt\le C_{a,w,Q}M[g]$ for all $g\in\overline{\mathcal A}_w$, and every $g\in\overline{\mathcal A}_w$ extends to an even function $G(b)=g(\tc b^2/3)$ holomorphic on $|\operatorname{Im}b|<\tfrac12$ and continuous on $|\operatorname{Im}b|\le\tfrac12$ (in particular $g$ is real-analytic on $(-a,\infty)$), with $\sup_{|\operatorname{Im}b|\le1/2}|g(\tc b^2/3)|\le 2\pi C_{a,w,Q}M[g]$. For $\tc\ge\tc_0$, this holds uniformly with $\sup_{|\operatorname{Im}b|\le1/2}|g(\tc b^2/3)|\le C(1+\tc^m)M[g]$.
+\item (b) \emph{Positivity.} $V=\mu_1\cdots\mu_m\int\partial_\alpha^mK_\alpha(t)\,dP(\alpha)$ for a probability measure $P$ on $[a-S,a]$ (the law of $a-\sum_l U_l$ for independent $U_l$ uniform on $[0,\mu_l]$; for $m=0$ take the point mass at $a$), and $\partial_\alpha^mK_\alpha=(4\pi^2t)^m(2\pi t)^{w-1}\sum_k(4\pi^2\alpha t)^k/(k!\,\Gamma(k+m+w))\ge 0$, increasing in $\alpha\ge 0$. Hence for $\tc\ge 12S$, $0<V\le K_a$ on $(0,\infty)$ (with $V(0)=0$ unless $m=0$ and $w=1$), $V/t^{w-1}$ is increasing with non-negative Taylor coefficients, its lowest term is $\mu_1\cdots\mu_m(4\pi^2)^m(2\pi)^{w-1}t^m/\Gamma(m+w)$, $s\mapsto\log V(e^s)$ is convex, and $V\asymp_{w,Q}t^{m+w-1}$ as $t\to 0$ (in particular $V(t)\ge c_{w,Q}t^{m+w-1}$ on $(0,\infty)$).
+\item (c) \emph{Comparison.} $K_a\le C\tc^mV$ for $t\ge 4/\tc$, and $V\ge c_QK_a$ for $t\ge\bar\xi\tc$, with $c_Q\to Q(e^{-4\pi\xi_*})>0$.
+\item (d) \emph{Upper.} $V\le C t^mK_a\le C t^m(t/a)^{(w-1)/2}e^{\tc L(x)}$.
+\item (e) \emph{Threshold window.} For continuous $g$ with $\mathcal H_wg=-g$ and $\int|g|t^{w-1}dt<\infty$ (the $L^1$ condition for the radial lift of $g$ to $\mathbb R^{2w}$; at $w=1$ it is $\int|g|\,dt<\infty$; it is implied by $M[g]<\infty$ and continuity of $g$ at $0$, because $V\ge c_{w,Q}t^{m+w-1}$ by (b) gives $\int_1^\infty|g|t^{w-1}dt\le c_{w,Q}^{-1}M[g]$ while $g$ is bounded on $[0,1]$), $\sup|g|\le 2\pi\int|g|(2\pi t)^{w-1}dt/\Gamma(w)$, and splitting at a small $t_*$ gives $\int|g|t^{w-1}dt\le CM[g]$ and $\sup|g|\le CM[g]$.
+\item (f) \emph{Lobe asymptote.} With $L(x)=2\pi x/3$, $a_s(z)=e^z/\sqrt{2\pi z}$ and $t=\tc x^2/3$: for every fixed $x_0>0$, uniformly in $x\ge x_0$ (also as $x\to\infty$), $V=(t/a)^{(w-1)/2}a_s(\tc L(x))[Q(e^{-4\pi x})+\varepsilon]$ with $|\varepsilon|\le C_{x_0}/\tc$ for $\tc\ge\max(24S,1)$, and $(t/a)^{(w-1)/2}=(2x)^{w-1}$. For every compact $I\subset(0,\infty)$ the same expansion, with $x$ replaced by $b$, holds holomorphically and uniformly on a fixed complex neighbourhood of $I$ (principal roots), with $|\varepsilon|\le C_I/\tc$ there and each fixed $b$-derivative of $\varepsilon$ bounded by $C_I/\tc$ on $I$; in particular on $|b-\xi_*|\le 0.1$. The factor $Q(e^{-4\pi b})$ is holomorphic and zero-free on $\operatorname{Re}b>0$. For $\tc\ge\tc_0:=\max\bigl(24S,\,1,\,2C_{\xi_*/2}/Q(e^{-2\pi\xi_*})\bigr)$, with $C_{\xi_*/2}$ the constant of the real expansion at $x_0=\xi_*/2$, one has on $x\ge\xi_*/2$ that $V\asymp_{w,Q}K_a$ and $x^{w-1}t^{-1/2}e^{\tilde c L(x)}/V(t)\asymp_{w,Q}x^{-1/2}$.
+\end{itemize}
+\end{result}
+\begin{proof}
+\begin{itemize}
+\item (a) $F(z):=I_{w-1}(z)(z/2)^{1-w}=\Gamma(w-\tfrac12)^{-1}\pi^{-1/2}\int_{-1}^1e^{zs}(1-s^2)^{w-3/2}\,ds$ is entire and even, with a positive measure ($w\ge 1$), so $|F(z)|\le F(\operatorname{Re}z)$, $F(x)$ is increasing in $|x|$, and $K_\alpha(t)=(2\pi t)^{w-1}F(4\pi\sqrt{\alpha t})$ is entire in $\alpha$ with $|K_\alpha(t)|\le K_{(\operatorname{Re}\sqrt\alpha)^2}(t)$. For $\alpha=-\tc b^2/3$ one has $|\operatorname{Re}\sqrt\alpha|=|\operatorname{Im}b|\sqrt{\tc/3}\le\sqrt a$ iff $|\operatorname{Im}b|\le\frac12$, which is the stated comparison. At any fixed $a>0$ with $a\ge S$, every shift $r>0$ in $V=\sum_rc_rK_{a-r}$ satisfies $K_{a-r}(t)/K_a(t)\to0$ as $t\to\infty$ (when $a-r>0$ by the fixed-order Bessel asymptotic, and when $a-r=0$ because $K_0(t)=(2\pi t)^{w-1}/\Gamma(w)$ grows polynomially while $K_a$ grows like $e^{4\pi\sqrt{at}}$), so $V(t)/K_a(t)\to1$ as $t\to\infty$. Since $V/K_a$ is positive and continuous on $[1,\infty)$ by (b), $K_a\le c_{a,w,Q}^{-1}V$ on $[1,\infty)$, while on $[0,1]$ part (e) gives $\int_0^1|g|K_a\,dt\le\|g\|_\infty\int_0^1K_a\,dt\le C'_{a,w,Q}M[g]$. Hence $\int_0^\infty|g|K_a\,dt\le C_{a,w,Q}M[g]$. For $\tc\ge\tc_0$, splitting instead at $t=4/\tc$ and using (e) on $[0,4/\tc]$ (where $K_a\le Ct^{w-1}$, as $4\pi\sqrt{at}\le4\pi/\sqrt3$) and (c) on $[4/\tc,\infty)$ gives $\int|g|K_a\le C(1+\tc^m)M[g]$. Now $\mathcal H_wg=-g$ at real $t'=\tc b^2/3\ge0$ reads $g(t')=-2\pi\int gK_{-t'}\,dt$, since $K_{-t'}(s)=(s/t')^{(w-1)/2}J_{w-1}(4\pi\sqrt{st'})$. The right-hand side, $G(b):=-2\pi\int g\,K_{-\tc b^2/3}\,dt$, is even in $b$, dominated on $|\operatorname{Im}b|\le\frac12$ by $2\pi|g|K_a\in L^1$, and its integrand is entire in $b$. Hence $G$ is even, holomorphic for $|\operatorname{Im}b|<\frac12$ (Fubini and Morera) and continuous on $|\operatorname{Im}b|\le\frac12$ (dominated convergence), with $\sup|G|\le2\pi\int|g|K_a$. In particular $g(t)=G(\sqrt{3t/\tc})$ is holomorphic on the open parabola $\{\operatorname{Re}t>(3/\tc)(\operatorname{Im}t)^2-a\}\supset(-a,\infty)$, hence real-analytic on $(-a,\infty)$.
+\item (b) The Peano representation of an $m$-fold difference with positive steps; the $k=0$ term gives the lowest coefficient and $V(t)\ge c_{w,Q}t^{m+w-1}$. For $V\le K_a$, write $V=F_m(a)$ with $F_0=K_\alpha$ and $F_r(\alpha)=F_{r-1}(\alpha)-F_{r-1}(\alpha-\mu_r)$. By the same Peano representation, $F_{r-1}$ has a nonnegative power series in $t$ for $\alpha\ge\mu_1+\dots+\mu_{r-1}$; since $a-\mu_r\ge\mu_1+\dots+\mu_{r-1}$, $F_r(a)\le F_{r-1}(a)$, and induction gives $V\le K_a$. The logarithm of a positive-coefficient series in $e^s$ has second derivative equal to the variance of its exponent, so it is convex.
+\item (c) Put $p=w-1$ and use (b) at $\alpha=a-S$. For $a\ge2S$ and $4/\tilde c\le t\le a$ the two Bessel arguments $z_a=4\pi\sqrt{at}$ and $z_{a-S}$ are bounded away from zero and differ by $O_Q(1)$. The identity $\partial_\alpha^mK_\alpha=(2\pi)^m(t/\alpha)^{(p+m)/2}I_{p+m}(z_\alpha)$ follows from the series. The ratio $I_{p+m}(z_{a-S})/I_p(z_a)$ is bounded below by a positive constant, by the fixed-order asymptotic at infinity and continuity and positivity on compact intervals. Thus $V/K_a\gtrsim_{w,Q}(t/a)^{m/2}$ on this range, and $a/t\le\tc^2/48$ there, so $K_a\le C\tc^mV$ on $[4/\tc,a]$. For $t\ge a$ and for the stated lobe comparison, use (f) ($V\ge c_QK_a$ there, and $\tc\ge1$).
+\item (d) By (b), $V\le\mu_1\cdots\mu_m\partial_\alpha^mK_a$, and termwise $\Gamma(k+m+w)\ge\Gamma(k+w)$ ($k+w\ge 1$) gives $\partial_\alpha^mK_\alpha\le(4\pi^2t)^mK_a$. Finally $I_{w-1}(z)\le I_0(z)\le e^z$ for $z\ge 0$ ($I_\nu$ decreases in $\nu\ge 0$) and $4\pi\sqrt{at}=\tc L(x)$.
+\item (e) The normalized spherical Fourier kernel is bounded by $1$, giving the displayed $L^1$ bound for $\|g\|_\infty$. Choose $t_*$ so small that the integral of that bound against $t^{w-1}dt$ on $[0,t_*]$ costs at most half of $\int|g|t^{w-1}dt$. Above $t_*$, the nonnegative Peano series gives $V(t)\gtrsim_{w,Q}t^{m+w-1}$.
+\item (f) The integral representation in (a) and Laplace's method give $I_{w-1}(z)=a_s(z)(1+O_w(|z|^{-1}))$ uniformly in every fixed sector $|\arg z|\le\pi/2-\epsilon$ as $|z|\to\infty$ (\cite[10.40.1]{DLMF}). For a shift $r\in[0,S]$ write $z_r=\tilde cL(x)\sqrt{1-12r/\tilde c}$. For $\tilde c\ge24S$ one has $u:=12r/\tilde c\le\frac12$, and $\rho(u):=1-\frac u2-\sqrt{1-u}$ satisfies $\rho(0)=\rho'(0)=0$, $0\le\rho''\le1$ on $[0,\frac12]$; hence $z_r=\tilde cL(x)-4\pi rx-\delta_r$ with $\delta_r=\tilde cL(x)\rho(u)\in[0,48\pi r^2x/\tilde c]$. The prefactors $(t/(a-r))^{(w-1)/2}=(2x)^{w-1}(1-u)^{-(w-1)/2}$ and $(z_r/z_0)^{-1/2}=(1-u)^{-1/4}$ are $1+O(\tilde c^{-1})$, the Bessel asymptotic is uniform since $z_r\gtrsim_{x_0}\tilde c\ge1$ (for $z$ in a compact subset of $(0,\infty)$ the bound $|I_{w-1}(z)/a_s(z)-1|\le C/z$ is a continuity statement), and $|e^{-\delta_r}-1|\le\delta_r$. Thus $K_{a-r}(t)/((2x)^{w-1}a_s(z_0))=e^{-4\pi rx}[1+O_{x_0}((1+r^2x)/\tilde c)]$, and for $r>0$ the factor $e^{-4\pi rx}$ makes the error $O_{x_0}(\tilde c^{-1})$ uniformly as $x\to\infty$. Summing the finitely many shifts with weights $c_r$ gives the real statement. On $N=\{b:\operatorname{dist}(b,I)\le r_0\}$, $r_0=\frac12\min I$, one has $\operatorname{Re}b\ge r_0\ge|\operatorname{Im}b|$, hence $|\arg b|\le\pi/4$, and $|b|\le C_I$ (for $I=[0.2,0.4]\ni\xi_*$ one has $r_0=0.1$ and $N\supset\{|b-\xi_*|\le0.1\}$, which is the disc quoted above). For $\tilde c\ge24S$ the same computation applies with $z_r=\tilde cL(b)\sqrt{1-u}$ (again in the sector $|\arg z_r|\le\pi/4$, with $|z_r|\gtrsim_I\tilde c$) and $\delta_r(b)=\tilde cL(b)\rho(u)$. Here $\rho(u)\in[0,u^2/2]$ is real and $\operatorname{Re}L(b)>0$, so $\operatorname{Re}\delta_r\ge0$ and $|\delta_r|\le48\pi r^2C_I/\tilde c$; consequently $|e^{-\delta_r}-1|=|\int_0^1\delta_re^{-s\delta_r}ds|\le|\delta_r|$. Together with $|e^{-4\pi rb}|\le e^{-4\pi rr_0}$ for $r>0$ this gives $K_{a-r}(\tilde cb^2/3)=(2b)^{w-1}a_s(\tilde cL(b))\,e^{-4\pi rb}[1+O_I(\tilde c^{-1})]$ uniformly on $N$, and the bracket $\varepsilon(b):=V(\tilde cb^2/3)/((2b)^{w-1}a_s(\tilde cL(b)))-Q(e^{-4\pi b})$ obeys $|\varepsilon|\le C_I/\tilde c$ on $N$. It is holomorphic on $N$: $V(\tilde cb^2/3)$ is entire in $b$ (part (a)) and $a_s(\tilde cL(b))=e^{z}/\sqrt{2\pi z}$, $z=\tilde cL(b)$, is holomorphic and zero-free on $\operatorname{Re}b>0$. Cauchy's estimate on the discs of radius $r_0$ about the points of $I$ (contained in $N$) gives $|\varepsilon^{(j)}|\le j!\,r_0^{-j}C_I/\tilde c$ on $I$. Zero-freeness follows from $|e^{-4\pi\mu_lb}|<1$. Finally $x^{w-1}t^{-1/2}e^{\tilde cL(x)}/V(t)=2^{2-w}\pi x^{-1/2}/[Q(e^{-4\pi x})+\varepsilon]$ exactly, $Q(e^{-4\pi x})\in[Q(e^{-2\pi\xi_*}),1]$ on $x\ge\xi_*/2$ and $|\varepsilon|\le\frac12Q(e^{-2\pi\xi_*})$ for $\tc\ge\tc_0$, so the bracket lies in $[\frac12Q(e^{-2\pi\xi_*}),2]$; $K_a$ is the $r=0$ term.
+\end{itemize}
+\end{proof}
+
+\begin{result}[summary for every fixed weight $(w,Q)$]{Theorem}\label{n1:T5}
+Under \Hw, for every fixed integer $w\ge1$ and fixed positive product $Q(q)=\prod_{l=1}^m(1-q^{\mu_l})$ ($m\ge0$, $\mu_l>0$, including $Q\equiv1$), the axioms \ref{vlo:W1}--\ref{vlo:W4} hold by \ref{n1:L4}. Consequently:
+\begin{enumerate}
+\item[(1)] \emph{(Five-term gap and certification.)} $\Delta_{\mathrm{best}}^{(w,Q)}(\tc)$ obeys Theorem~\ref{thm:fixed-weight-expansion} (with the universal Virasoro $\Lambda_V,\Aopt,c_1^{\mathrm{Langer}}$), its upper side bounds every admissible spectrum (\ref{fw:FWC}), and integer-degeneracy spectra attain the same five-term expansion up to an exponentially small gap (\suppref{int:main}, \suppref{int:obstr}(a)).
+\item[(2)] \emph{(Duality, Hermite--Biehler thresholds, and Clark boundary.)} Strong duality, primal discreteness, the infinite-order derivative limit (\ref{ds:E}, \ref{ds:primal}, \ref{ds:LP}), the general Hermite--Biehler spectral theorem (\ref{gt:hb}), the sharp Clark two-level boundary and rigidity (\ref{gt:2.1}, \ref{gt:2.4}), and the moving-site lower bound (\ref{se:3.2}) all hold in $(H_w)$: the fixed-charge statements (\ref{ds:E}, \ref{ds:primal}, \ref{ds:LP}) for every $\tilde c>0$ with $\tilde c\ge12S$, $S=\sum_l\mu_l$ (for $\mathcal N=1$ NS, $c\ge27/2$), and the asymptotic ones for all sufficiently large $\tilde c$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+\ref{n1:L4} verifies \ref{vlo:W1}--\ref{vlo:W4} (with $p_0=m+w-1$, $p_K=p_e=m$, $p_u=0$); every item then follows directly from the cited general theorems.
+\end{proof}
+

@@ -1,0 +1,27 @@
+PASS (e) c'=10000: |c' N(chi_a) - (a - 1/4)| <= 1e-6 on test sites (max 1.1e-13)
+PASS (a) c'=10000 f=1: 0 <= J_end <= C_J(f) = 0.7638 (sampled range [0.0152, 0.3439])
+PASS (b) c'=10000 f=1: 0 <= sum log(q/T^2)/eta0^2 <= 17.8 (sampled range [0.386, 2.218])
+PASS (c) c'=10000 f=1: k_0 <= n-1 and x - chi_a >= (5/23)(x - xi*) on all sampled cells n = 6..119
+PASS (d) c'=10000 f=1: e_L <= main terms of (E-eL-explicit) (max e_L/bound = 0.043) and e_L <= 0.25 (max e_L = 0.00272)
+PASS (a) c'=10000 f=2: 0 <= J_end <= C_J(f) = 0.6268 (sampled range [0.0123, 0.3260])
+PASS (b) c'=10000 f=2: 0 <= sum log(q/T^2)/eta0^2 <= 17.8 (sampled range [0.442, 2.218])
+PASS (c) c'=10000 f=2: k_0 <= n-1 and x - chi_a >= (5/23)(x - xi*) on all sampled cells n = 6..119
+PASS (d) c'=10000 f=2: e_L <= main terms of (E-eL-explicit) (max e_L/bound = 0.027) and e_L <= 0.25 (max e_L = 0.00148)
+PASS (a) c'=10000 f=4: 0 <= J_end <= C_J(f) = 0.5627 (sampled range [0.0103, 0.3165])
+PASS (b) c'=10000 f=4: 0 <= sum log(q/T^2)/eta0^2 <= 17.8 (sampled range [0.498, 2.218])
+PASS (c) c'=10000 f=4: k_0 <= n-1 and x - chi_a >= (5/23)(x - xi*) on all sampled cells n = 6..119
+PASS (d) c'=10000 f=4: e_L <= main terms of (E-eL-explicit) (max e_L/bound = 0.015) and e_L <= 0.25 (max e_L = 0.00035)
+PASS (e) c'=100000: |c' N(chi_a) - (a - 1/4)| <= 1e-6 on test sites (max 1.5e-13)
+PASS (a) c'=100000 f=1: 0 <= J_end <= C_J(f) = 0.7638 (sampled range [0.0156, 0.3444])
+PASS (b) c'=100000 f=1: 0 <= sum log(q/T^2)/eta0^2 <= 17.8 (sampled range [0.386, 2.217])
+PASS (c) c'=100000 f=1: k_0 <= n-1 and x - chi_a >= (5/23)(x - xi*) on all sampled cells n = 6..119
+PASS (d) c'=100000 f=1: e_L <= main terms of (E-eL-explicit) (max e_L/bound = 0.047) and e_L <= 0.25 (max e_L = 0.00271)
+PASS (a) c'=100000 f=2: 0 <= J_end <= C_J(f) = 0.6268 (sampled range [0.0127, 0.3263])
+PASS (b) c'=100000 f=2: 0 <= sum log(q/T^2)/eta0^2 <= 17.8 (sampled range [0.442, 2.217])
+PASS (c) c'=100000 f=2: k_0 <= n-1 and x - chi_a >= (5/23)(x - xi*) on all sampled cells n = 6..119
+PASS (d) c'=100000 f=2: e_L <= main terms of (E-eL-explicit) (max e_L/bound = 0.029) and e_L <= 0.25 (max e_L = 0.00148)
+PASS (a) c'=100000 f=4: 0 <= J_end <= C_J(f) = 0.5627 (sampled range [0.0106, 0.3168])
+PASS (b) c'=100000 f=4: 0 <= sum log(q/T^2)/eta0^2 <= 17.8 (sampled range [0.498, 2.217])
+PASS (c) c'=100000 f=4: k_0 <= n-1 and x - chi_a >= (5/23)(x - xi*) on all sampled cells n = 6..119
+PASS (d) c'=100000 f=4: e_L <= main terms of (E-eL-explicit) (max e_L/bound = 0.016) and e_L <= 0.25 (max e_L = 0.00034)
+ALL CHECKS PASS

@@ -1,0 +1,14 @@
+PASS (1) Mt(z) + Mt(c-z) = 0 for (n,c) in {(1,6),(3,6),(5,10),(3,2.5)} max rel = 6.54e-20
+PASS (1) Mellin inversion constant 1/(2 pi xi) (c=6, n=1, xi=0.15) -5.6273742986 vs -5.6273742986
+PASS (2) Re H = h_B on both edges, nu in {0.3,1,2.5,6} max err = 7.94e-17
+PASS (2) Re H(sigma - i nu) = strip Poisson solution with data h_B max err = 8.43e-18
+PASS (2) majorant |Mt(c(1-zeta))| <= M[f]|1+zeta|^{1/2} e^{c Re H + 1/6c} on 48 points, c in {6, 2.5, 10} max ratio = 0.4709
+PASS (3) G0(nu) >= 0.15 min(nu, 1/nu) on a grid nu in [0.05, 59] (G0 odd, G0'(0) > 0, nu G0(nu) -> 1/pi) min ratio = 0.2317; nu*G0(nu) at nu=200: 0.3183
+PASS (3) -d_nu Psi(1-sigma,nu) >= sin(pi sigma) G0(nu) at 16 points 
+PASS (4) log(tan x/x) <= 1.18 x^2/3 on (0, pi/4] 
+PASS (4) psi(a) <= -5 a^{3/2} on (0, 1/(2pi^2)] max psi/a^1.5 = -22.824; psi(1e-8)/a^1.5 = -22.792876 vs -4pi^2/sqrt3 = -22.792875
+PASS (5) log K_c(w,s) -> pi^2 w^3/36 + pi^2 s w max err at c = 1e4..1e10: 1.27, 0.045, 0.00345, 0.000736
+PASS (6) saddle identity u^3/12 - x u + y^2/u at u = 2 Re sqrt z equals -(4/3) Re z^{3/2} 
+PASS (6) beta_U1 (pi^2/beta)(3/pi^2)^{1/3} = 1 and beta^{3/2} = sqrt3 pi^2 beta = 6.63600821776
+PASS (6) A_opt^U1 = |a_1|/beta = 0.35233642 and A_2^{*,U1}(0) = |z_2|/beta = 0.45629866 0.35233642481, z_2 = -3.028001671, 0.45629866199
+ALL PASS

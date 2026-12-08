@@ -1,0 +1,19 @@
+PASS (1a) closed form FQ_A (sigma > 0) = quadrature (max err 1.4e-12)
+    FQ_A(s) - 2 pi s_-^{3/2} - FQ_A(0) - 6 sqrt(A) s at s = -4,-1,0,1,3 and A = 100, 400, 1600, 6400 (should be O(s^2/sqrt(A))):
+    A=  100 [-4.75808 -0.29934  0.      -0.30067 -2.71825]
+    A=  400 [-2.39469 -0.14992  0.      -0.15008 -1.35226]
+    A= 1600 [-1.19933 -0.07499  0.      -0.07501 -0.67528]
+    A= 6400 [-0.59992 -0.0375   0.      -0.0375  -0.33754]
+    after adding 3 s^2/sqrt(A) (the first correction, from d/ds FQ_A = 6 sqrt(A) - 6 s/sqrt(A) + ... for s > 0): max residual [4.1916e-02 5.3095e-03 6.6592e-04 8.3307e-05]
+PASS (1b) FQ_A(s) - 2 pi s_-^{3/2} - FQ_A(0) - 6 sqrt(A) s = -3 s^2/sqrt(A) + o(1/sqrt(A)) on the whole line (residual*A^{1}: [4.19 2.12 1.07 0.53]) 
+    K=  2000  log Wt_ref - log Ai(-kappa s)^2: min 3.0477095  max 3.0477246
+    K= 20000  log Wt_ref - log Ai(-kappa s)^2: min 3.0477524  max 3.0477527
+    K=200000  log Wt_ref - log Ai(-kappa s)^2: min 3.0477556  max 3.0477556
+PASS (2a) reference comb: log Wt - log Ai^2 independent of sigma (spread < 3e-4 at K = 2e5) 
+PASS (2b) ... and of K (|diff| < 3e-4 between K = 2e4 and 2e5) 
+PASS (3) design N=30 eta_*=0.02 d=0.10: log Wt - log W_Ai = 4.08122  (= log C_* + log kappa = 4.08122 from the reference) , spread 1.8e-08 
+PASS (3) design N=200 eta_*=0.05 d=0.25: log Wt - log W_Ai = 4.08122  (= log C_* + log kappa = 4.08122 from the reference) , spread 1.8e-08 
+PASS (3) design N=1 eta_*=0.25 d=0.30: log Wt - log W_Ai = 4.08122  (= log C_* + log kappa = 4.08122 from the reference) , spread 1.8e-08 
+    log Wt_ref + 2 pi |s|^{3/2} + (1/2) log|s| at s = -5,-10,-20,-40,-80: [-3.89984e-03 -1.39139e-03 -4.93725e-04 -1.74965e-04 -6.20868e-05]  Airy prediction -0.00000
+PASS (4) the lobe asymptotics has no linear term in s and matches the Airy asymptotics (spread of the last three < 2e-3, |last - prediction| < 2e-3) 
+ALL CHECKS PASS

@@ -1,0 +1,789 @@
+\providecommand{\sech}{\operatorname{sech}}
+\providecommand{\ktip}{k_{\mathrm{tip}}}
+\providecommand{\lref}{\ell^{\mathrm{ref}}}
+\providecommand{\Mwt}{M_{\mathrm{wt}}}
+\providecommand{\Rl}{\operatorname{Re}}
+\providecommand{\Impart}{\operatorname{Im}}
+\providecommand{\bl}{\bigl}\providecommand{\br}{\bigr}\providecommand{\Bl}{\Bigl}\providecommand{\Br}{\Bigr}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\vac}{\mathrm{vac}}
+\providecommand{\rf}{\mathrm{ref}}
+\providecommand{\cK}{\mathcal K}
+\providecommand{\gG}{\mathcal G}
+\providecommand{\Att}{\textsf{Att}}
+
+\section{Positive mixtures and dominated thermal sources}\label{pmix:sec}
+
+This section extends the leading Airy-scale package of the main article to positive finite mixtures of shifted product vacua at every fixed integer modular weight $w\ge1$: the two-sided bounded remainder $T_{\mathrm{mix}}(n)=\bar\xi n+\Aopt n^{1/3}+O(1)$ for both the positive-measure problem and the strict spinless test infimum, strong duality with attainment, equality with the infinite-order finite-derivative LP limit, functional rigidity, and spectral rigidity with the mixed Cardy normalisation at canonical, Clark, and arbitrary fixed intrinsic Hermite--Biehler levels. The $+O(1)$ upper bound is proved via a self-contained fixed-weight ramped Blaschke comb and smooth-multiplier vacuum transfer (Section~\ref{pmix:s-upper}), avoiding the complex-collar five-term analysis of Sections~\ref{ctu:sec}--\ref{cts:sec}; the intrinsic Hermite--Biehler threshold and rigidity theorem uses only two-simple-zero windows and the Airy product-space theorem (Section~\ref{pmix:s-rigidity}). Section~\ref{pmix:s-boundary} records the exact minimisation and odd outer-function jets of the mixed slit-strip boundary functional, together with the complex-zero obstruction showing why this does not yield a five-term expansion without additional collar hypotheses.
+
+\emph{Notation.} The large parameter is written $n$ here and in the spinning sections of this supplement; it is the effective central charge $\tilde c$ of the article ($\tilde c=c'=c-1$ for Virasoro) and $a=n/12$.
+
+\paragraph{Setting $(H_{w,\mathrm{mix}})$.}\label{pmix:Hwmix}
+Fix an integer modular weight $w\ge1$ ($p:=w-1$), an integer $s\ge1$, positive coefficients $d_1,\dots,d_s>0$, shifts $r_1,\dots,r_s\ge0$, and fixed finite products
+\[
+ Q_i(q):=\prod_{\ell=1}^{m_i}(1-q^{\mu_{i,\ell}})=\sum_{u} c_{i,u}\,q^u\qquad(1\le i\le s,\ m_i\ge0,\ \mu_{i,\ell}>0),
+\]
+where an empty product ($m_i=0$) equals $1$ (with $c_{i,0}=1$). Put $S_i:=\sum_{\ell=1}^{m_i}\mu_{i,\ell}$ ($S_i=0$ if $m_i=0$), $r_{\min}:=\min_{1\le i\le s}r_i$, $S_{\max}:=\max_{1\le i\le s}(r_i+S_i)$, $D_{\mathrm{tot}}:=\sum_{i=1}^s d_i$, and $C_{\mathrm{mix}}:=\sum_{i=1}^s d_i\sum_u|c_{i,u}|\le\sum_{i=1}^s d_i 2^{m_i}$. For a large real parameter $n\to\infty$ with $a:=n/12$, define the mixed vacuum source ($q=e^{-2\pi\beta}$)
+\begin{equation}\label{pmix:vn}
+ v_n(\beta):=\sum_{i=1}^s d_i\,e^{2\pi(a-r_i)\beta}\,Q_i(e^{-2\pi\beta})\qquad(\beta>0).
+\end{equation}
+No normalisation $\sum_i d_i=1$ is imposed: the crossing problem is linear in the source, and $v_n$ need not represent a unique physical vacuum character. With a common reduced spectral variable $t=\Delta-a$, the reduced weight-$w$ crossing equation for a positive Radon measure $\nu$ on $[0,\infty)$ with finite Laplace transform $\int_0^\infty e^{-2\pi\beta t}\,d\nu(t)<\infty$ for all $\beta>0$ is
+\begin{equation}\label{pmix:cross}
+ \widehat Z(\beta):=v_n(\beta)+\int_0^\infty e^{-2\pi\beta t}\,d\nu(t),\qquad \widehat Z(\beta)=\beta^{-w}\widehat Z(1/\beta)\qquad(\beta>0).
+\end{equation}
+For $a\ge S_{\max}$ and $a>r_{\min}$ (so $a-r_i-u\ge0$ for every term and $a-r_{\min}>0$), the mixed Cardy weight and density are
+\begin{equation}\label{pmix:Vmix}
+ V_{\mathrm{mix}}(t):=\sum_{i=1}^s d_i\sum_u c_{i,u}\,K^{(w)}_{a-r_i-u}(t),\qquad
+ \rho_{\mathrm{mix}}(t):=2\pi V_{\mathrm{mix}}(t),
+\end{equation}
+where $K^{(w)}_\alpha(t):=(t/\alpha)^{(w-1)/2}I_{w-1}(4\pi\sqrt{\alpha t})=(2\pi t)^{w-1}\sum_{k\ge0}(4\pi^2\alpha t)^k/(k!\,\Gamma(k+w))$ is the weight-$w$ Bessel kernel of \ref{n1:L4}. In the notation of Appendix~\ref{ds:sec}, $\Xi_\beta(t):=e^{-2\pi\beta t}-\beta^{-w}e^{-2\pi t/\beta}$, $\psi_k(t):=L_k^{(w-1)}(4\pi t)e^{-2\pi t}$, and \eqref{pmix:cross} is equivalent to $\int_0^\infty\Xi_\beta(t)\,(d\nu(t)-\rho_{\mathrm{mix}}(t)\,dt)=0$ for all $\beta>0$ (\ref{pmix:weight}). A positive Radon measure $\nu$ on $[\tau,\infty)$ ($\tau>0$) with finite positive-temperature Laplace transforms obeying \eqref{pmix:cross} is a \emph{mixed crossing measure at gap $\tau$} (more generally, on a closed set $X\subset(0,\infty)$, a \emph{mixed crossing measure on $X$}).
+
+Let $\overline{\mathcal A}_{w,\mathrm{mix}}$ be the class of real continuous functions $g$ on $[0,\infty)$ with $\int_0^\infty|g(t)|t^{w-1}\,dt<\infty$, $M_{\mathrm{mix}}[g]:=\int_0^\infty|g(t)|V_{\mathrm{mix}}(t)\,dt<\infty$, and $\mathcal H_w g=-g$, where
+\[
+ (\mathcal H_w g)(t):=2\pi\int_0^\infty g(s)(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{st})\,ds.
+\]
+Set
+\[
+ g_{\mathrm{vac,mix}}:=-2\pi\int_0^\infty g(t)V_{\mathrm{mix}}(t)\,dt=-\int_0^\infty g(t)\rho_{\mathrm{mix}}(t)\,dt .
+\]
+Define the strict, weak, and finite-order odd-Laguerre thresholds by
+\begin{align}
+ T_{\mathrm{mix}}(n)&:=\inf\{T>0:\exists\,g\in\overline{\mathcal A}_{w,\mathrm{mix}},\ g_{\mathrm{vac,mix}}>0,\ g|_{[T,\infty)}\ge0\},\\
+ T_{\mathrm{weak,mix}}(n)&:=\inf\{T>0:\exists\,g\in\overline{\mathcal A}_{w,\mathrm{mix}}\setminus\{0\},\ g_{\mathrm{vac,mix}}\ge0,\ g|_{[T,\infty)}\ge0\},\\
+ T_{\mathrm{mix},P}(n)&:=\inf\Bigl\{T>0:\exists\,g\in\operatorname{span}\{\psi_{2j-1}\}_{j=1}^P,\ g_{\mathrm{vac,mix}}>0,\ g|_{[T,\infty)}\ge0\Bigr\},
+\end{align}
+and $\Delta_{\mathrm{mix}}(n):=a+T_{\mathrm{mix}}(n)$. Throughout, $\xi_*=\pi^{-1}\operatorname{arcsinh}1$, $\bar\xi=\xi_*^2/3$, $\Lambda_V=12\pi^2/(\pi^2+4\operatorname{arcsinh}^2 1)$, $K_{\mathrm{tip}}=(8/9)\sqrt{2\sqrt2\,\pi}$, $\ktip=K_{\mathrm{tip}}/(2\pi)$, $\beta=(3K_{\mathrm{tip}}/4)^{2/3}$, $c_*=2\xi_*/(3\beta)$, $\kappa_{\mathrm{comb}}=(3\pi/2)^{2/3}$, $\Aopt=c_*|a_1|$, and $T_*(n):=\bar\xi n+\Aopt n^{1/3}$ are the universal Virasoro fold constants. For $t>0$ set $b_n(t):=\sqrt{3t/n}$, $u_n(t):=-\beta n^{2/3}(b_n(t)-\xi_*)$, and $J_n(t):=|dt/du_n|=2b_n(t)n^{1/3}/(3\beta)$, and for a mixed crossing measure $\nu$ define its mixed Cardy-normalised window measure
+\begin{equation}\label{pmix:win-meas}
+ \mu_\nu:=(u_n)_*\!\left(\frac{d\nu}{2\pi V_{\mathrm{mix}}\,J_n}\right)=(u_n)_*\!\left(\frac{d\nu}{\rho_{\mathrm{mix}}\,J_n}\right).
+\end{equation}
+
+\begin{result}[leading Airy package for positive vacuum mixtures]{Theorem}\label{pmix:main}
+Under $(H_{w,\mathrm{mix}})$, with all implied constants depending only on the fixed mixture data $(w,\{d_i,r_i,Q_i\}_{i=1}^s)$, the following hold for all sufficiently large $n$:
+\begin{enumerate}
+\item[(1)] \emph{(Two-sided bounded remainder and sharp lower constant.)} There exist constants $C_-,C_+>0$ such that
+\begin{equation}\label{pmix:main-o1}
+ \bar\xi n+\Aopt n^{1/3}-C_-\ \le\ T_{\mathrm{weak,mix}}(n)\ \le\ T_{\mathrm{mix}}(n)\ \le\ \bar\xi n+\Aopt n^{1/3}+C_+,
+\end{equation}
+and hence $\Delta_{\mathrm{mix}}(n)=n/\Lambda_V+\Aopt n^{1/3}+O(1)$; moreover, the single-component constant $c_0^*$ of \ref{ctu:c0}, together with \ref{int:strict-weak} ($T_{w,i}=T_{V,i}$ for large $n_i$; this is not circular, since \ref{int:strict-weak} rests on \ref{int:hb-reserve}, which uses only the common estimate \eqref{pmix:main-o1}, via \ref{ctu:O1} for single products, and not the sharpening below), sharpens the lower constant explicitly to
+\begin{equation}\label{pmix:main-liminf}
+ \liminf_{n\to\infty}\bigl[T_{\mathrm{mix}}(n)-\bar\xi n-\Aopt n^{1/3}\bigr]\ \ge\ \liminf_{n\to\infty}\bigl[T_{\mathrm{weak,mix}}(n)-\bar\xi n-\Aopt n^{1/3}\bigr]\ \ge\ \min_{1\le i\le s}\bigl[c_0^*(w,Q_i)-12\bar\xi r_i\bigr].
+\end{equation}
+Every positive measure $\nu$ obeying \eqref{pmix:cross} has $\nu([0,T_{\mathrm{mix}}(n)])>0$ (a level $\le T_{\mathrm{mix}}(n)$), in particular a level $\le\bar\xi n+\Aopt n^{1/3}+C_+$: if $\nu([0,T_{\mathrm{mix}}(n)])=0$, then $\nu$ is carried by $[T_{\mathrm{mix}}(n),\infty)$, so it is attaining, and \ref{ds:primal}(c) forces $\nu(\{T_{\mathrm{mix}}(n)\})>0$, a contradiction.
+\item[(2)] \emph{(Attainment, strong duality, primal discreteness, and derivative limit.)} For every $n$ with rebased $a'=a-r_{\min}>0$ and $a'\ge S'_{\max}$, $0<T_{\mathrm{weak,mix}}(n)\le T_{\mathrm{mix}}(n)<\infty$, the positive-measure optimum is attained and agrees with the strict test infimum, $T_{\mathrm{mix}}(n)=\max\{\tau>0:\text{a mixed crossing measure at gap }\tau\text{ exists}\}$; and at every such charge it agrees with the infinite-order finite-derivative LP limit. For all sufficiently large $n$ it also agrees with the weak infimum:
+\begin{equation}\label{pmix:main-dual}
+ \text{(all large $n$)}\qquad T_{\mathrm{weak,mix}}(n)=T_{\mathrm{mix}}(n)=\inf_{P\ge1}T_{\mathrm{mix},P}(n)=\max\{\tau>0:\text{a mixed crossing measure at gap }\tau\text{ exists}\}.
+\end{equation}
+There is a nonzero weak extremal $g_*\in\overline{\mathcal A}_{w,\mathrm{mix}}$ with $M_{\mathrm{mix}}[g_*]=1$, $g_{*,\mathrm{vac,mix}}=0$, and $g_*\ge0$ on $[T_{\mathrm{mix}}(n),\infty)$, and every attaining mixed crossing measure is supported on $\{g_*=0\}$, hence locally finite atomic with a positive atom at $T_{\mathrm{mix}}(n)$. The same attainment, primal discreteness, and infinite-order LP equality hold on $F\cup[\tau,\infty)$ for any compact $F\subset(0,\infty)$. Moreover, the linear reserve, integer-optimum attainment, and exponentially small integrality gap hold for positive mixtures (\ref{int:reserve}, \ref{int:main}, \ref{int:obstr}).
+\item[(3)] \emph{(Canonical Airy rigidity and exact one-level clusters.)} Unconditional $L^1$ and Hurwitz functional rigidity (\ref{rig:R}) hold for near-optimal tests. Along any sequence $n_j\to\infty$ of mixed crossing measures $\nu_j$ at gaps $\tau_j\ge T_*(n_j)-o(n_j^{1/3})$ (in particular, attaining measures), $\tau_j=T_*(n_j)+o(n_j^{1/3})$ and $\mu_{\nu_j}\to\mu_A=\sum_{k\ge1}\delta_{a_k}/\Ai'(a_k)^2$ vaguely, with no escaping positive pairing mass and first-cluster raw degeneracy $\log D_1(r)=\frac23\operatorname{arcsinh}(1)\,n+\frac{2\pi|a_1|}{3\beta}n^{1/3}+O(rn^{1/3}+\log n)$. For attaining real mixed crossing measures, each fixed Airy cluster is a single atom at large $n$, with unconditional first-atom asymptotic \eqref{dsl:d1-asym} (\ref{dsl:one-level-clusters}), and exponentially near-optimal mixed crossing measures obey the same sharp prefactor for their total first-cluster mass (\ref{dsl:near-opt-mass}).
+\item[(4)] \emph{(Two-level Clark boundary and rigidity.)} For every $A_1<\Aopt$ and $R_{\mathrm{off}}\ge0$, the two-level threshold for a prescribed level $t_1=\bar\xi n+A_1n^{1/3}+r_n$ ($|r_n|\le R_{\mathrm{off}}$) satisfies $T_2\ge\bar\xi n+A_2^*(A_1)n^{1/3}-D_2$ (uniform on compact $A_1$-ranges), matching leading-order exclusion above $A_2^*(A_1)$, existence of constrained mixed crossing measures with positive mass at $t_1$ below $A_2^*(A_1)$, and vague convergence $\mu_{\nu_j}\to\mu_{\alpha}$ to the Clark quadrature measure for near-extremal sequences.
+\item[(5)] \emph{(Intrinsic Hermite--Biehler thresholds, reserve, and rigidity.)} For every strict Hermite--Biehler pair $(P,Q_{\mathrm{HB}})$ with $N=P\Ai+Q_{\mathrm{HB}}\Ai'$, intrinsic index $m_0=\max(2\deg P+1,2\deg Q_{\mathrm{HB}}+2)\ge2$, real simple zeros $z_1>z_2>\cdots$ ($z_{m_0}\le a_1<0$), quadrature weights $\omega_j=D(z_j)/N'(z_j)^2$, and prescribed sites $s_{j,n}=\bar\xi n-c_*z_jn^{1/3}+r_{j,n}$ with $r_{j,n}=o(n^{1/3})$ ($1\le j<m_0$), the maximal terminal threshold $B_n$ of a mixed crossing measure on $\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[B_n,\infty)$ is attained, equals the infinite-order constrained derivative LP limit and (for large $n$) the constrained weak infimum, and satisfies $B_n=\bar\xi n-c_*z_{m_0}n^{1/3}+o(n^{1/3})$, sharpened for bounded offsets $|r_{j,n}|\le R_{\mathrm{off}}$ to
+\begin{equation}\label{pmix:main-hb}
+ \bar\xi n-c_*z_{m_0}n^{1/3}-D_-\ \le\ B_n\ =\ \bar\xi n-c_*z_{m_0}n^{1/3}+o(n^{1/3}).
+\end{equation}
+For any sequence of mixed crossing measures on $\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[\tau_n,\infty)$ with $\tau_n\ge B_n-o(n^{1/3})$, $\mu_{\nu_n}\to\sum_{j\ge1}\omega_j\delta_{z_j}$ vaguely; in particular every prescribed site $s_{1,n},\dots,s_{m_0-1,n}$ carries strictly positive mass for all sufficiently large $n$. Moreover, the constrained linear reserve holds below $B_n$ (\ref{int:hb-reserve}), the exact common atomic positions at optimality are given by \ref{dsl:hb-clusters}, and the terminal threshold can be approached with integer degeneracies without moving the prescribed sites, to within $\exp[-L(\xi_*)n+O(n^{2/3})]$ (\ref{int:hb-integer}).
+\end{enumerate}
+\end{result}
+
+The proof of \ref{pmix:main} is assembled at the end of Section~\ref{pmix:s-rigidity} from \ref{pmix:o1}, \ref{pmix:duality}, and \ref{pmix:rigidity}. In particular, taking $s=1$, $d_1=1$, $r_1=0$ supplies the proof of the attained intrinsic Hermite--Biehler threshold and occupancy statement of \ref{ut:T2.1} (part~(c) of \ref{pmix:rigidity}).
+
+\subsection{Rebasing, mixed Cardy weight, crossing sum rule, and axioms \textup{(W1)--(W4)}}\label{pmix:s-weight}
+
+When all shifts $r_i$ are strictly positive, rebasing $n$ by the fixed amount $12r_{\min}$ restores an unshifted term without altering the reduced spectral variable $t$, the crossing equation, the $O(1)$ threshold asymptotics, or the vague limits of Cardy-normalised window measures.
+
+\begin{result}[rebasing to $\min_i r_i=0$]{Lemma}\label{pmix:rebase}
+In $(H_{w,\mathrm{mix}})$, put $r_{\min}:=\min_{1\le i\le s}r_i$, $n':=n-12r_{\min}$, $a':=n'/12=a-r_{\min}$, and $r'_i:=r_i-r_{\min}\ge0$, so that $\min_i r'_i=0$ and $v_n(\beta)=\sum_{i=1}^s d_ie^{2\pi(a'-r'_i)\beta}Q_i(e^{-2\pi\beta})=:v'_{n'}(\beta)$ identically. Then:
+\begin{enumerate}
+\item[(a)] The crossing equation \eqref{pmix:cross}, the Cardy weight $V_{\mathrm{mix}}(t)$, the test class $\overline{\mathcal A}_{w,\mathrm{mix}}$, the functional $g_{\mathrm{vac,mix}}$, and the thresholds $T_{\mathrm{mix}},T_{\mathrm{weak,mix}},T_{\mathrm{mix},P}$ are unchanged as functions of $t$ and $n$.
+\item[(b)] For every fixed $z\in\R$, $\bar\xi n'-c_*z(n')^{1/3}=\bar\xi n-c_*zn^{1/3}-12\bar\xi r_{\min}+O(n^{-2/3})$, so $O(1)$-bounded threshold bounds and bounded offsets $|r_{j,n}|\le R_{\mathrm{off}}$ are preserved (with $R'_{\mathrm{off}}=R_{\mathrm{off}}+12\bar\xi r_{\min}+1$ for large $n$).
+\item[(c)] On every compact window $|u_{n'}(t)|\le R$, as $n\to\infty$,
+\[
+ u_n(t)-u_{n'}(t)=\frac{6\beta r_{\min}\xi_*}{n^{1/3}}+O_R(n^{-1}),\qquad
+ \frac{J_n(t)}{J_{n'}(t)}=1+O_R(n^{-1}).
+\]
+Consequently, for any sequence of positive Radon measures $\nu_j$ at $n_j\to\infty$ carried by $(0,\infty)$ whose normalized pushforwards below are locally finite (for instance, $\nu_j$ supported in $[\tau_j,\infty)$ with $\tau_j>0$), the pushforwards $(u_{n_j})_*((2\pi V_{\mathrm{mix}}J_{n_j})^{-1}d\nu_j)$ converge vaguely to $\mu$ if and only if $(u_{n'_j})_*((2\pi V_{\mathrm{mix}}J_{n'_j})^{-1}d\nu_j)$ do.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) follows from $a-r_i=a'-r'_i$, and (b) from $(n')^{1/3}=n^{1/3}+O(n^{-2/3})$. For (c), set $m=n^{1/6}$ and $m'=(n')^{1/6}$. The definitions of $u_n$ and $J_n$ give the exact identities
+\[
+ u_n=\frac m{m'}u_{n'}+\beta\xi_*m(m^3-(m')^3),\qquad
+ J_n/J_{n'}=m'/m .
+\]
+The constant term of the affine map is $6\beta\xi_*r_{\min}n^{-1/3}+O(n^{-4/3})$ and its slope is $1+O(n^{-1})$, proving the estimates. If $\mu_n'$ denotes the normalised pushforward at $n'$, the one at $n$ is exactly $(m/m')(\ell_n)_*\mu_n'$, where $\ell_n$ is the displayed affine map. Both $\ell_n$ and $\ell_n^{-1}$ tend to the identity uniformly on compacts, and the preimages of any fixed compact lie in a common compact. Testing against $C_c(\R)$, uniform continuity and local boundedness of vaguely convergent positive measures prove the equivalence in either direction.
+\end{proof}
+
+We next record the properties of $V_{\mathrm{mix}}$ after rebasing so that $\min_i r_i=0$. The leading-order proofs below work in a wider common class, with the following convention. Set
+\begin{equation}\label{pmix:Amix}
+ A(x):=\sum_{i=1}^s d_i\,e^{-4\pi r_i x}\,Q_i(e^{-4\pi x}),\qquad
+ D_0:=\sum_{i:\,r_i=0} d_i>0,\qquad
+ m_{\min}:=\min_{i:\,r_i=0} m_i .
+\end{equation}
+For each component $i$, let $V_i(t):=\sum_u c_{i,u}K^{(w)}_{a-r_i-u}(t)$ be the single-component Cardy weight of \ref{n1:L4} at parameter $n_i:=n-12r_i$ and product $Q_i$, so $V_{\mathrm{mix}}=\sum_{i=1}^s d_i V_i$. Fix an index $i_0$ with $r_{i_0}=0$ and $m_{i_0}=m_{\min}$.
+
+\paragraph{Common source convention.} In the leading-order arguments we also allow the standing class $(H_{w,\lambda})$ of Appendix~\ref{ds:sec}, with the same fixed $w,\lambda,Q_0,d_\lambda>0$ and uniform floor \eqref{ds:source-floor} for all sufficiently large $n=12a$. Write $m$ for the number of factors in $Q_0$, $C_{\rm up}=C_{\rm vac}=\|\lambda\|_{\rm TV}$, and $A(b)=\int e^{-4\pi rb}\,d\lambda(r)$. For an already rebased mixture take $\lambda=\sum_{i,u}d_ic_{i,u}\delta_{r_i+u}$, $Q_0=Q_{i_0}$, $d_\lambda=d_{i_0}$, $m=m_{\min}$, $C_{\rm up}=D_{\mathrm{tot}}$, $C_{\rm vac}=C_{\mathrm{mix}}$. For mixtures with positive common shift use \ref{pmix:rebase} first. For a general dominated source write $r_{\min}=0$, $n'=n$, $a'=a$, $A_{\rm orig}=A$ (no rebasing), and use the symbols $V_{\mathrm{mix}},\rho_{\mathrm{mix}},g_{\mathrm{vac,mix}},T_{\mathrm{mix}},T_{\mathrm{weak,mix}},\mu_\nu$ of this section for the corresponding quantities with $V=V_n$ and $v=v_n$ from $(H_{w,\lambda})$. Assertions involving individual positive components, nonnegative Taylor coefficients or the special boundary collar are restricted explicitly to positive mixtures; the common argument needs none of these.
+
+\begin{result}[Cardy weight and structural axioms \textup{(W1)--(W4)} for the common source class]{Lemma}\label{pmix:weight}
+Use the common source convention above at the rebased parameter (denoted $n$ here). Constants depend only on the fixed source data. For (a) at fixed charge it suffices that the floor holds at that charge, with $a>0$ and $a\ge\max(S_\lambda,S_0)$.
+\begin{enumerate}
+\item[(a)] \emph{(Laplace identity and positivity.)} At every charge in the fixed-charge scope above,
+\[
+ 2\pi\int_0^\infty V_{\mathrm{mix}}(t)e^{-2\pi\beta t}\,dt=\beta^{-w}v_n(1/\beta)\qquad(\beta>0),
+\]
+and on $(0,\infty)$,
+\begin{equation}\label{pmix:Vsandwich}
+ d_\lambda V_{w,Q_0}(t)\ \le\ V_{\mathrm{mix}}(t)\ \le\ C_{\rm up}\,K^{(w)}_a(t).
+\end{equation}
+In particular $V_{\mathrm{mix}}>0$ on $(0,\infty)$, $V_{\mathrm{mix}}(t)\ge c_0 t^{m+w-1}$ on $(0,\infty)$, and $V_{\mathrm{mix}}(t)/t^{w-1}$ extends continuously to $0$ by its convergent power series. For a positive mixture the coefficients of this series are nonnegative.
+\item[(b)] \emph{(Real and complex Cardy asymptotes.)} Put $L(x)=2\pi x/3$ and $\mathrm{as}(z)=e^z/\sqrt{2\pi z}$. For every fixed $x_0>0$ and all sufficiently large $n$ (with $n\ge\max(24S_\lambda,1)$), uniformly on $x\ge x_0$ (also as $x\to\infty$),
+\begin{equation}\label{pmix:Vasym}
+ V_{\mathrm{mix}}(nx^2/3)=(2x)^{w-1}\,\mathrm{as}(nL(x))\,\bigl[A(x)+\eps_{\mathrm{mix}}(x)\bigr],\qquad |\eps_{\mathrm{mix}}(x)|\le\frac{C_{x_0}}{n},
+\end{equation}
+with $A(x)\in[d_\lambda Q_0(e^{-4\pi x_0}),\,C_{\rm up}]\subset(0,\infty)$ on $x\ge x_0$. For positive mixtures the expansion holds already for $n\ge\max(24S_{\max},1)$. Moreover, $A(b)$ is entire with $A(\xi_*)>0$, so there exists a fixed $r_1\in(0,\min(0.1,\xi_*/2)]$ such that $|A(b)|\ge\frac12 A(\xi_*)>0$ on $|b-\xi_*|\le r_1$; on this disc, \eqref{pmix:Vasym} holds holomorphically with $x$ replaced by $b$ and $\sup_{|b-\xi_*|\le r_1}|\eps_{\mathrm{mix}}(b)|\le C/n$.
+\item[(c)] \emph{(Equivalence of test classes and axioms \ref{vlo:W1}--\ref{vlo:W4}.)} For $n\ge n_0$ depending only on the fixed source data, $\overline{\mathcal A}_{w,\mathrm{mix}}$ is the class $\overline{\mathcal A}_w$ of Section~\ref{vlo:secJ1} built with the weight $V=K^{(w)}_a$ (so $M[g]=M_K[g]:=\int_0^\infty|g|K^{(w)}_a\,dt$), as sets, and $(w,V_{\mathrm{mix}})$ satisfies the structural axioms \ref{vlo:W1}--\ref{vlo:W4} of Section~\ref{vlo:secJ1} with $p_0=m+w-1$, $p_K=p_e=m$, $p_u=0$, $Q_*(b)=A(b)$ on $|b-\xi_*|\le r_1$, and $g_{\mathrm{vac,mix}}=\int g(-a+r)\,d\lambda(r)$ (the original sum $\sum_{i,u}d_ic_{i,u}g(-a+r_i+u)$ for mixtures).
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) The Laplace identity, upper bound by $\|\lambda\|_{\rm TV}K_a^{(w)}$, and continuity at zero of the quotient by $t^{w-1}$ follow from the standing-source argument after \eqref{ds:source-floor}. In the mixture case each $a-r_i\ge S_i$, so \ref{n1:L4}(b) gives $0<V_i\le K^{(w)}_{a-r_i}\le K^{(w)}_a$ and nonnegative Taylor coefficients of $V_i/t^{w-1}$. Summation gives the sharper $D_{\mathrm{tot}}$ upper bound and the same coefficient positivity. In both cases the lower floor and \ref{n1:L4}(b) for $Q_0$ give the stated lower power bound.
+
+(b) Use the absolute Cardy expansion \eqref{ctu:V-exp-A} of \ref{ctu:weight}, which holds for any finite signed measure on a compact shift interval and does not require the comparison floor. Its first-order coefficient $B$ is bounded on $x\ge x_0$ by \eqref{ctu:Bx} and $|A^{(j)}(x)|\le C_j\|\lambda\|_{\rm TV}x^{-j}$ ($j=1,2$); the locally holomorphic expansion holds on compact subsets of $\Rl b>0$. Consequently \eqref{pmix:Vasym} holds uniformly on the ray and on every fixed disc about $\xi_*$ of radius at most $\xi_*/2$. The Laplace transform of the floor at any one charge where it holds gives $d_\lambda Q_0(e^{-4\pi x})\le A(x)$ for $x>0$ (the necessity argument of \ref{pmix:floor-criterion}), and $A(x)\le C_{\rm up}$ trivially. For mixtures this also follows directly from \eqref{pmix:Amix}. Since $A$ is entire with $A(\xi_*)>0$, continuity gives the asserted zero-free disc.
+
+(c) Take $n_0$ large enough for \ref{n1:L4}(a),(c),(e),(f) for $Q_0$, and for the floor. The norm comparisons $d_\lambda M_{Q_0}[g]\le M_{\mathrm{mix}}[g]\le C_{\rm up}M_K[g]$ and $K_a^{(w)}\le C n^m V_{w,Q_0}$ on $t\ge4/n$ (continuity of $g$ on $[0,4/n]$) give equality of the test classes; $\int|g|t^{w-1}dt<\infty$ follows from the same product bounds. For W1, \ref{n1:L4}(a),(e) for $Q_0$ give $\|g\|_\infty\le C M_{\mathrm{mix}}[g]$, strip continuation with continuous boundary values and $\sup_{|\operatorname{Im}b|\le1/2}|g(nb^2/3)|\le C(1+n^m)M_{\mathrm{mix}}[g]$. The identity $g(-\alpha)=-2\pi\int_0^\infty g(t)K_\alpha^{(w)}(t)\,dt$ for $0\le\alpha\le a$ integrates against $\lambda$ at $\alpha=a-r$, by $\int|g|K_a^{(w)}<\infty$. For W2, the product lower bounds give $V_{\mathrm{mix}}\ge c_0t^{m+w-1}$ on $(0,4/n]$, $K_a^{(w)}\le C_K n^m V_{\mathrm{mix}}$ on $[4/n,\infty)$ and $V_{\mathrm{mix}}\ge c_{\mathrm{band}}K_a^{(w)}$ on $[\bar\xi n,\infty)$; \eqref{pmix:Vsandwich} gives $p_u=0$. Part~(b) gives W3, and W4 is the definition of weak feasibility.
+\end{proof}
+
+In the un-rebased parameter $n$ (when $r_{\min}>0$), the absolute
+amplitude expansion \eqref{pmix:Vasym} still holds on $x\ge x_0$ with
+$A_{\mathrm{orig}}(x)=\sum_i d_i e^{-4\pi r_i x}Q_i(e^{-4\pi x})$, by
+\ref{ctu:weight}. Indeed, the error in the exponent expansion
+$4\pi\sqrt{(a-r_i)(nx^2/3)}=nL(x)-4\pi r_i x-s_i$ satisfies
+$0\le s_i\le Cr_i^2x/n$; it is the exponentially weighted error
+$e^{-4\pi r_i x}|e^{-s_i}-1|\le Cn^{-1}r_i^2x e^{-4\pi r_i x}
+=O(n^{-1}x^{-1})$ that is uniform, not $s_i$ itself.
+The amplitude is positive on $(0,\infty)$ but tends to zero as $x\to\infty$,
+so one must rebase to $\min_i r'_i=0$ before using the lower amplitude
+bound in \ref{vlo:W2}--\ref{vlo:W3}.
+
+\begin{result}[mixed crossing sum rule and comb vacuum identity]{Lemma}\label{pmix:crossing}
+Use the common source convention, at any fixed charge satisfying $(H_{w,\lambda})$ after rebasing (in particular $a'\ge S'_{\max}$ and $a'>0$ for mixtures). In the general case \eqref{pmix:cross} denotes the same crossing equation with the standing source $v_n$.
+\begin{enumerate}
+\item[(a)] \emph{(Crossing sum rule.)} Let $\nu$ be a positive Radon measure on $[0,\infty)$ with finite positive-temperature Laplace transforms obeying \eqref{pmix:cross}, and let $g\in\overline{\mathcal A}_{w,\mathrm{mix}}$ be real.
+\begin{enumerate}
+\item[(1)] If $g\ge0$ on a terminal interval, then $\int|g|\,d\nu<\infty$ and $\int g\,d\nu\le-g_{\mathrm{vac,mix}}$.
+\item[(2)] If $|g(t)|\le C(1+t)^{-q}e^{-4\pi\sqrt{a't}}$ for some $q>(w+1)/2$, then $\int|g|\,d\nu<\infty$ and $\int g\,d\nu=-g_{\mathrm{vac,mix}}$.
+\item[(3)] If $\operatorname{supp}\nu\subset[\tau,\infty)$, $g\ge0$ on $[\tau,\infty)$, and $g_{\mathrm{vac,mix}}\ge0$, then $g_{\mathrm{vac,mix}}=0$ and $g=0$ $\nu$-almost everywhere.
+\end{enumerate}
+In particular, if $g\in\overline{\mathcal A}_{w,\mathrm{mix}}$ satisfies $g\ge0$ on $[T,\infty)$ ($T>0$) and $g_{\mathrm{vac,mix}}>0$, then no mixed crossing measure (hence no admissible discrete spectrum obeying \eqref{pmix:cross}) is supported on $[T,\infty)$.
+\item[(b)] \emph{(Comb membership and vacuum identity.)} Let $h_0=\sech^2(\pi b/2)B(b)$ be a comb at parameter $n'=12a'$ satisfying the hypotheses of \ref{fw:FWM} (comb hypotheses (a)--(c) of \ref{fw:SDp}, $\max_k\eps_k<\frac12$, and $|h_0(t(x))|\le C(n')e^{-n'L(x)-\pi x}$ for $x\ge0$), and put $g_w:=\frac12(h_0-\mathcal H_wh_0)$. Then $g_w\in\overline{\mathcal A}_{w,\mathrm{mix}}$, $|g_w(t)|\le C'_p(n')e^{-n'L(x)-\pi x}$ ($t=n'x^2/3$), and
+\begin{equation}\label{pmix:comb-vac}
+ g_{w,\mathrm{vac,mix}}=\frac12\int h_0(-a'+r)\,d\lambda(r)-\pi\int_0^\infty h_0(t)V_{\mathrm{mix}}(t)\,dt,
+\end{equation}
+with the first term bounded in absolute value by $C_{\rm vac}$; for mixtures this term is $\frac12\sum_{i,u}d_ic_{i,u}h_0(-a'+r'_i+u)$ as before.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) The standing-source argument after \eqref{ds:source-floor} verifies the hypotheses of \ref{fw:crossing}, in particular the floor and upper bound $d_\lambda V_{w,Q_0}\le V_{\mathrm{mix}}\le C_\lambda K^{(w)}_{a'}$ of \eqref{ds:source-floor}, the shifts $\le a'$, and continuity of $V_{\mathrm{mix}}/t^{w-1}$ at zero (the limit $V_{\mathrm{mix}}/K^{(w)}_{a'}\to\lambda(\{0\})$ is not needed). Its conclusions give (1)--(3) and exclusion.
+
+(b) \ref{fw:FWM}(1)--(3) at $(w,Q\equiv1)$ and parameter $n'$ gives continuity, decay, anti-invariance, $M_K[g_w]<\infty$ (so $M_{\mathrm{mix}}[g_w]\le C_{\rm up}M_K[g_w]<\infty$), and $g_w(-\alpha)=\frac12h_0(-\alpha)-\pi\int h_0 K^{(w)}_\alpha\,dt$ with $|h_0(-\alpha)|\le2$ for every $\alpha\in[0,a']$ (part~(3) of \ref{fw:FWM}: $-\alpha=n'b^2/3$ with $b\in i[0,\frac12]$, where $|B(b)|\le1$ by \ref{cmb:K1}(a) and $|\sech^2(\pi b/2)|=\cos^{-2}(\pi y/2)\le2$ for $b=iy$, $0\le y\le\frac12$). Integrating at $\alpha=a'-r$ against $\lambda$ proves \eqref{pmix:comb-vac} by domination by $K^{(w)}_{a'}$ and the finite variation bound.
+\end{proof}
+
+\subsection{Ramped comb and smooth-multiplier $+O(1)$ upper bound}\label{pmix:s-upper}
+
+To prove $T_{\mathrm{mix}}(n)\le T_*(n)+O(1)$ without requiring the complex-collar outer function of Sections~\ref{ctu:sec}--\ref{cts:sec}, we construct a single fixed-weight ramped Blaschke comb whose first zero can be shifted freely by $d=Mn^{-1/3}$ while preserving global band positivity, and pair it with any smooth positive multiplier of the Virasoro Cardy weight. Throughout this subsection, $n$ denotes the large parameter (playing the role of $c'$ in Sections~\ref{ut:sec}, \ref{rem:sec}, and \ref{cmb:sec}), $\lambda_n:=(\ktip n)^{-2/3}$, $\tau$ is the Langer coordinate of \ref{rem:P1.2}(1), $\Phi_k:=(k-\frac14)^{2/3}$, $\chi_k:=\tau^{-1}(\lambda_n\Phi_k)$ are the reference quantiles solving $nN(\chi_k)=k-\frac14$, and $\lref_k:=\chi_{k+1}-\chi_k$.
+
+\paragraph{The near-tip ratio and the ramped design $D_*(n)$.}
+Let $\rho_\infty(x):=v\rho_\infty(x;\frac34)=\frac12(|b_0(x)|/(xF'(v_0(x))))^{1/2}\coth(\pi x/2)|T_{\xi_*}(x)|^{3/2}$ be the $n_1=\frac34$ saddle-ratio function of \ref{cmb:K8}. As $r=x-\xi_*\downarrow0$, $\sinh\pi x-1$ has a simple zero, so $F'(v_0)=\sqrt{\sinh^2\pi x-1}/\cosh\pi x$ is $r^{1/2}$ times a positive real-analytic function, $v_0^2=\pi^{-2}\operatorname{arccosh}(\sinh\pi x)^2$ and hence $|b_0|=(v_0^2+\frac14)^{1/2}$ are real-analytic and positive, and $|T_{\xi_*}(x)|$ is $r$ times a positive real-analytic function. Therefore $\rho_\infty(\xi_*+r)=r^{5/4}m(r)$ with $m$ continuous and positive on $[0,1]$, so with $C_v:=\max_{[0,1]}m<\infty$,
+\begin{equation}\label{pmix:neartip}
+ \rho_\infty(\xi_*+r)\le C_v\,r^{5/4}\qquad(0<r\le1).
+\end{equation}
+
+For parameters $C_I,C_{\mathrm{mid}}\ge1$ and $0\le d\le d_0:=\min\{1,(a_1-a_2)/8\}$, put $\xi_I:=\xi_*+n^{-3/5}$, $N_{\mathrm{tr}}:=nN(\xi_I)\asymp n^{1/10}$, and $N_{\mathrm{Ai}}:=\lceil n^{1/6}\rceil$. The \emph{ramped comb} $D_*(n)$ has:
+\begin{itemize}
+\item \emph{Sites:} a simple zero at $\chi'_1(d):=\tau^{-1}(\lambda_n(|a_1|+d)/\kappa_{\mathrm{comb}})$ ($u_1=a_1-d$), conjugate pairs at $\chi'_k\pm i\eps'_k$ with $\chi'_k:=\tau^{-1}(\lambda_n|a_k|/\kappa_{\mathrm{comb}})$ for $2\le k\le N_{\mathrm{Ai}}$ and $\chi'_k:=\chi_k$ for $k>N_{\mathrm{Ai}}$;
+\item \emph{Heights:} $\eps'_k:=\eta_k\lref_k$ ($k\ge2$), where
+\begin{equation}\label{pmix:ramp-eta}
+ \eta_k^2:=\min\!\left\{\frac1{16},\ C_I^2\frac{\min(k,N_{\mathrm{tr}})}{\sqrt n}+C_{\mathrm{mid}}^2\Bigl(\frac{k}{n}\Bigr)^{5/6}\right\}.
+\end{equation}
+\end{itemize}
+Set $h_0^{\mathrm{ramp}}(\cdot\,;d):=\sech^2(\pi b/2)B_{D_*}$, $t_*(d):=n\chi'_1(d)^2/3$, and $n_{\mathrm{cap}}:=\min\{k\ge2:\eta_k=\frac14\}$. Because $C_I^2N_{\mathrm{tr}}/\sqrt n\asymp C_I^2n^{-2/5}\to0$, for fixed $C_I,C_{\mathrm{mid}}\ge1$ we have $n_{\mathrm{cap}}\le n(4C_{\mathrm{mid}})^{-12/5}+1$ always and $n_{\mathrm{cap}}/n=(4C_{\mathrm{mid}})^{-12/5}(1+o(1))$ as $n\to\infty$. Write $\Delta_k:=\chi'_k-\chi_k$ ($\Delta_k=0$ for $k>N_{\mathrm{Ai}}$). Since $\tau'\ge c_\tau>0$ on $[\xi_*/2,\infty)$ (\ref{rem:P1.2}, (F1)) and $|a_k-u_k^W|\le Ck^{-4/3}$ (\ref{ut:Z}), we have $|\Delta_k|\le C\lambda_n k^{-4/3}$ for $k\ge2$ and $|\Delta_1|\le C\lambda_n$ uniformly for $d\in[0,d_0]$, hence $|\Delta_k|/\lref_k\le C/k$ while $\chi_k-\xi_*\le0.63$.
+
+\begin{result}[uniform Airy profile bounds]{Lemma}\label{pmix:punif}
+There are absolute constants $C,N_0$ such that for every $N\ge1$, $d\in[0,1]$, sites $u_f=a_1-d$, $u_k=a_k$ ($2\le k\le N$), $u_k=u_k^W$ ($k>N$), and arbitrary heights $0\le\eta_k\le\frac14$ with $\eps_{k,u}=\kappa_{\mathrm{comb}}\eta_k(\Phi_{k+1}-\Phi_k)$, the Airy product $W_D(u;d)=W_0(u)-d\,G(u)$ of \ref{ut:G}—where $W_0(u)=-\Ai(u)^2P(u)/(u-a_1)$ and $G(u)=\Ai(u)^2P(u)/(u-a_1)^2\ge0$ with $P(u)=\prod_{k\ge2}((u-u_k)^2+\eps_{k,u}^2)/(u-a_k)^2$—satisfies, uniformly in $N,d$ and $(\eta_k)$,
+\begin{equation}\label{pmix:WG-bnds}
+ |W_D(u;d)|\le C(1+|u|)^{-3/2}e(u),\qquad
+ |G(u)|\le C(1+|u|)^{-5/2}e(u)\qquad(u\in\C).
+\end{equation}
+Furthermore, the nonnegative Airy sampling sum $E_0=\int_\R W_0\,du=\sum_{k\ge2}\Pi_k(0)$ of \ref{ut:V} obeys
+\begin{equation}\label{pmix:E0-unif}
+ E_0\le C\left[\sum_{k=2}^N\eta_k^2 k^{-4/3}+\sum_{k>N}\bigl(\eta_k^2 k^{-4/3}+k^{-10/3}\bigr)\right],
+\end{equation}
+and if $N\ge N_0$ then $\int_\R G(u)\,du\ge R_1=P(a_1)\in[\frac12,C]$.
+\end{result}
+\begin{proof}
+The summation estimate in \ref{ut:G} and the three-range
+bound in \ref{ut:E} use only $|a_k-u_k|\le C_0 k^{-4/3}$,
+$0\le\eps_{k,u}\le C_0 k^{-1/3}$ and Airy gap separation. They apply
+to variable heights uniformly in $N$ and give $|P(u)|\le e^{C'}$
+outside the discs $D_k=D(a_k,\mathrm{gap}_k/4)$ for $k\ge2$.
+Also exclude $D_1=D(a_1,(a_1-a_2)/4)$ to control the first-site factors.
+On the complement, $|u-u_f|/|u-a_1|^2\le C/(1+|u|)$ and
+$|u-a_1|^{-2}\le C/(1+|u|)^2$ uniformly for $d\in[0,1]$.
+The Airy estimate $|\Ai(u)|^2\le C(1+|u|)^{-1/2}e(u)$ gives
+\eqref{pmix:WG-bnds} there.
+
+Both $W_D$ and $G$ are entire, since the double Airy zeros cancel
+the site denominators. On each $D_k$, $\operatorname{Re}u^{3/2}$
+is continuous across the negative axis and varies by
+$O(|a_k|^{1/2}\operatorname{rad}(D_k))=O(1)$. The polynomial
+factors are likewise comparable throughout each disc. The maximum
+principle therefore extends \eqref{pmix:WG-bnds} across all the
+discs, including $D_1$.
+
+At $a_k$ ($k\ge2$), the off-diagonal product $\prod_{j\ne k}(1+z_j(a_k))$ is uniformly bounded by \ref{ut:E}, and the diagonal factor is $((a_k-u_k)^2+\eps_{k,u}^2)/|a_k-a_1|\le C((a_k-u_k)^2k^{-2/3}+\eta_k^2k^{-4/3})$; using $a_k-u_k=0$ for $k\le N$ and $O(k^{-4/3})$ for $k>N$ (\ref{ut:Z}) proves \eqref{pmix:E0-unif}. By \ref{ap:corD1} ($G\in\gG_{-5/2}$), $\int_\R G\,du=\sum_{k\ge1}G(a_k)/\Ai'(a_k)^2\ge G(a_1)/\Ai'(a_1)^2=P(a_1)=R_1$; every factor of $R_1$ with $k\le N$ is $\ge1$, and those with $k>N$ are $\ge(1-Ck^{-2})^2$, whose product is $\ge\frac12$ for $N\ge N_0$ (and similarly bounded above).
+\end{proof}
+
+\begin{result}[ramped comb with macroscopic bump at fixed weight $w\ge1$]{Proposition}\label{pmix:ramped}
+Fix an integer $w\ge1$, $p:=w-1$, and $d_0:=\min\{1,(a_1-a_2)/8\}$. Put $R_p(x):=(|b_0(x)|/x)^p$ \eqref{fw:e1.5}, $\bar R_p:=\sup_{\xi_*<x\le\xi_*+1}R_p(x)$, $C_2:=C_v(2/\ktip)^{5/6}$, and $c_{\mathrm{fl}}:=0.700\cdot0.7056>0.493$.
+\begin{itemize}
+\item For $w=1$, set $R_{\mathrm{bump}}\equiv1$, $r_p:=\frac12$, and $C_{\mathrm{mid}}^{\mathrm{sep}}:=1$.
+\item For $w\ge2$, let $r_p\in(0,\frac14]$, $X_p>\xi_*+4r_p+2$, and $\eta_{\mathrm{big}}:=M_{\mathrm{amp}}+1$ ($M_{\mathrm{amp}}:=\sup_{[\xi_*+3r_p,X_p-1]}\rho_\infty R_p$) be the fixed-$p$ bump parameters of Section~\ref{fw:s1} (\eqref{fw:e2.2}--\eqref{fw:e2.3}), let $\mathfrak B:=\{k:\xi_*+2r_p\le\chi_k\le X_p\}$, let $R_{\mathrm{bump}}(x):=\prod_{k\in\mathfrak B}|T_{\chi_k+i\eta_{\mathrm{big}}\lref_k}(x)|^2/|T_{\chi_k+i\lref_k/4}(x)|^2$ be the bump factor \eqref{fw:e3.3}, and set $C_{\mathrm{mid}}^{\mathrm{sep}}(r_p):=\frac14(\ktip^{-2/3}/r_p)^{5/8}$.
+\end{itemize}
+Define $h_0^{(p)}(\cdot\,;d):=R_{\mathrm{bump}}\,h_0^{\mathrm{ramp}}(\cdot\,;d)$ and $g_w(\cdot\,;d):=\frac12(h_0^{(p)}-\mathcal H_wh_0^{(p)})$. Then there exist constants $C_I=C_I(w)\ge1$, $C_{\mathrm{mid}}:=\max\{1,(C_2\bar R_p/(4c_{\mathrm{fl}}))^{1/2},C_{\mathrm{mid}}^{\mathrm{sep}}\}$, and $n_0=n_0(w,r_p,X_p,\eta_{\mathrm{big}},C_I,C_{\mathrm{mid}})$—chosen in the acyclic order $(r_p,X_p,\eta_{\mathrm{big}})\to(C_I,C_{\mathrm{mid}})\to n_0$—such that for every $n\ge n_0$ and every $d\in[0,d_0]$:
+\begin{enumerate}
+\item[(1)] $h_0^{(p)}(\cdot\,;d)$ satisfies the hypotheses of \ref{fw:FWM} (and of \ref{pmix:crossing}(b)), with $1\le R_{\mathrm{bump}}\le K_{\mathrm b}$ on $x\ge0$ and $R_{\mathrm{bump}}=1+O_p(n^{-1})$ on $x\le\xi_*+r_p$ (where $K_{\mathrm b}$ depends on $p$ only);
+\item[(2)] $g_w(t;d)>0$ for all $t\ge t_*(d)+1$, where $t_*(d)=\bar\xi n+\Aopt n^{1/3}+(\Aopt/|a_1|)d\,n^{1/3}+O(n^{-1/3})$ uniformly for $d\in[0,d_0]$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Write $t=nx^2/3$, $L(x)=2\pi x/3$, and $\mathrm{Lev}:=\mathrm{Lev}^{(1)}$ of \ref{cmb:K5}. All $o(1)$ are as $n\to\infty$ uniformly in $x$ and $d\in[0,d_0]$.
+
+\emph{Step 0 (comparison and separation).} On $x>\chi'_1(d)$, $h_0^{\mathrm{ramp}}>0$ and each factor of $R_{\mathrm{bump}}$ is $\ge1$ \eqref{fw:e3.1}, so $h_0^{(p)}\ge h_0^{\mathrm{ramp}}>0$ and $1\le R_{\mathrm{bump}}\le K_{\mathrm b}$ (\eqref{fw:e3.3}, trivial at $w=1$). Put $r_1(C):=\ktip^{-2/3}(4C)^{-8/5}$, so $r_1(C_{\mathrm{mid}})\le r_p$ by choice of $C_{\mathrm{mid}}$. By \ref{cmb:K0}(c) and $n_{\mathrm{cap}}\le n(4C_{\mathrm{mid}})^{-12/5}+1$,
+\[
+ \chi_{n_{\mathrm{cap}}+8}-\xi_*\le\lambda_n\Phi_{n_{\mathrm{cap}}+8}
+ \le\Bl(\frac{(4C_{\mathrm{mid}})^{-12/5}+9/n}{\ktip}\Br)^{2/3}
+ =r_1(C_{\mathrm{mid}})(1+o(1))<2r_p
+\]
+for large $n$ (and $<0.20$ at $w=1$, since $C_{\mathrm{mid}}\ge1$). Hence for $w\ge2$ the bump block $\mathfrak B$ contains no index $k\le n_{\mathrm{cap}}+8$: it modifies only reference pairs of height $\frac14$, so $R_{\mathrm{bump}}$ depends only on $(n,r_p,X_p,\eta_{\mathrm{big}})$ (not on $C_I,C_{\mathrm{mid}},d$), and \eqref{fw:e3.1}--\eqref{fw:e3.5} apply verbatim: $1\le R_{\mathrm{bump}}\le K_{\mathrm b}$ on $x\ge0$, $R_{\mathrm{bump}}=1+O_p(n^{-1})$ on $0\le x\le\xi_*+r_p$, and for any $\tau>0$ and $n\ge n_0(\tau)$,
+\begin{equation}\label{pmix:bump-floor}
+ R_{\mathrm{bump}}(x)\ge(1-\tau)\tfrac{16}5\bigl(\eta_{\mathrm{big}}^2+\tfrac14\bigr)\qquad(\xi_*+3r_p\le x\le X_p-1).
+\end{equation}
+
+\emph{Step 1 (comb hypotheses, saddle bounds, and item (1)).} For the ramped comb relative to $B_{\rf}$, $\sum_{k=1}^{N_{\mathrm{Ai}}}|\Delta_k|\le C\lambda_n(1+\sum_{k\ge2}k^{-4/3})=O(n^{-2/3})$, and since $\chi_k-\xi_*\le r_1(C_{\mathrm{mid}})<1$ for $k\le n_{\mathrm{cap}}$, \ref{cmb:K0}(c) gives $\lref_k\le C\lambda_n k^{-1/3}$ there, so
+\[
+ \sum_{k=2}^{n_{\mathrm{cap}}}\bigl|(\eps'_k)^2-(\eps_k^{\rf})^2\bigr|\le\frac1{16}\sum_{k=2}^{n_{\mathrm{cap}}}(\lref_k)^2\le C\lambda_n^2\,n_{\mathrm{cap}}^{1/3}=O(n^{-1}),
+\]
+with $C$ absolute (independent of $C_I,C_{\mathrm{mid}}\ge1$ and $d\in[0,d_0]$, since $n_{\mathrm{cap}}\le n$). For $w\ge2$, the bump adds $\sum_{k\in\mathfrak B}|(\eta_{\mathrm{big}}\lref_k)^2-(\lref_k/4)^2|=O_p(n^{-1})$ \eqref{fw:e3.4}, and $\max_k\eps'_k\le\frac18$ for $n$ large. Applying \ref{ut:Phi}(c) (\eqref{eq:ut:PCsum}, which requires no bound on the number of modified pairs) bounds $\sup_{\mathcal N_{1/4}}|\Delta_D^{(i)}|\le 2K$ ($i=0,1,2$) for $n$ large, with $K$ absolute. Together with \ref{cmb:K1}(a) and \ref{cmb:K3}, this verifies hypotheses (a)--(c) of \ref{fw:SDp} with constants $M_{\mathrm{sd}},M'_{\mathrm{sd}}$ depending on $p$ only (independent of $C_I,C_{\mathrm{mid}},d$). Hence for $n\ge n_0$:
+\begin{enumerate}
+\item[(T1)] $|\mathcal H_wh_0^{(p)}(nx^2/3)|e^{nL(x)}\le K_p\sqrt n$ for $x\ge\xi_*/2$, with $K_p=K_p(w)$ \eqref{fw:e1.3};
+\item[(T2)] $|\mathcal H_wh_0^{(p)}(nx^2/3)|/\mathrm{Lev}(x)\le\rho_\infty(x)R_p(x)(1+C_p^{\mathrm{sd}}n^{-1/10})$ for $x\ge\xi_I=\xi_*+n^{-3/5}$ (\eqref{fw:e1.4}, \eqref{fw:e1.6}, and \ref{ut:II} Step~(1)), with $C_p^{\mathrm{sd}}=C_p^{\mathrm{sd}}(w)$.
+\end{enumerate}
+For $x\ge\xi_*+\frac12$, $0<B_{D_*}\le(1+C\lambda_n)B_{\rf}$ (as $\chi'_1(d)\ge\chi_1$, $q'_k\le q(\chi'_k,\eps_k^{\rf})$, and $|\log q(\chi'_k,\eps_k^{\rf})-\log q_k^{\rf}|\le C|\Delta_k|$ at distance $\ge\frac14$), so \ref{cmb:K6}(a) (with $(f,r_0)=(1,\frac12)$, where $B_{\rf}=B^{(1)}$) gives an absolute constant $C_0$ with $|B_{D_*}(x;d)|e^{nL(x)}\le(1+C\lambda_n)C_0\le2C_0$ on $x\ge\xi_*+\frac12$ for $n\ge n_0$, uniformly in $C_I,C_{\mathrm{mid}}\ge1$ and $d\in[0,d_0]$, while $|B_{D_*}|\le1$ on the real axis below that, so $|B_{D_*}(x;d)|e^{nL(x)}\le C(n)$ for all $x\ge0$. With $R_{\mathrm{bump}}\le K_{\mathrm b}$ this gives $|h_0^{(p)}(t(x))|\le C(n)e^{-nL(x)-\pi x}$ for all $x\ge0$. This proves item~(1).
+
+\emph{Step 2 (Region~I: $t_*(d)+1\le t\le t(\xi_I)$).} The design $D_*(n)$ satisfies the hypotheses of \ref{rem:P1.2}(2) on $[\xi_*/2,\xi_*+\frac12]$ with absolute constants uniformly in $C_I,C_{\mathrm{mid}}\ge1$ and $d\in[0,d_0]$ (for $k=1$, $\sigma_2-\sigma_1=(a_1-a_2-d)/\kappa_{\mathrm{comb}}\ge\frac78(a_1-a_2)/\kappa_{\mathrm{comb}}$; for $2\le k<N_{\mathrm{Ai}}$, Airy separation; for $k\ge N_{\mathrm{Ai}}$, WKB separation plus $O(N_{\mathrm{Ai}}^{-4/3})$). Thus $h_0^{\mathrm{ramp}}(t(x))e^{nL(x)}\asymp n|W_D(u)|$ with $u=-\kappa_{\mathrm{comb}}\tau(x)/\lambda_n$. For real $u$ outside the nearest zero disc, $\prod_{j\ne k}(1+z_j(u))$ is bounded below by an absolute $e^{-C'}$: factors with $j\le N_{\mathrm{Ai}}$ are $\ge1$, and those with $j>N_{\mathrm{Ai}}$ satisfy $1+z_j\ge(1-|\delta_j|/|u-a_j|)^2$ with $|\delta_j|/|u-a_j|\le C/N_{\mathrm{Ai}}\le\frac12$ and $\sum|\delta_j|/|u-a_j|\le C$ by the summation lemma of \ref{ut:G}.
+\begin{itemize}
+\item On $u_f-\frac12(a_1-a_2)\le u<u_f$ (left half of cell~1): $t\ge t_*(d)+1$ implies $u_f-u\ge c\,n^{-1/3}$, while $d\le(a_1-a_2)/8$ keeps $u\in[a_1-\frac58(a_1-a_2),a_1]$, where $\Ai(u)^2/(u-a_1)^2\asymp1$; hence $h_0^{\mathrm{ramp}}e^{nL}\gtrsim n^{2/3}\gg\sqrt n$.
+\item On $u<u_f-\frac12(a_1-a_2)$ with $x\le\xi_I$: let $k\ge2$ minimise $|u-a_k|$. Since $nN(x)\le nN(\xi_I)=N_{\mathrm{tr}}$, we have $(2/(3\pi))|u|^{3/2}\le N_{\mathrm{tr}}$ and hence $k\le N_{\mathrm{tr}}+2\ll N_{\mathrm{Ai}}$; in particular $\min(k,N_{\mathrm{tr}})\ge\frac12k$ and the cap $\frac1{16}$ in \eqref{pmix:ramp-eta} is inactive ($C_I^2N_{\mathrm{tr}}/\sqrt n+C_{\mathrm{mid}}^2(k/n)^{5/6}\to0$), so $\eta_k^2\ge\frac12C_I^2k/\sqrt n$. Inside $|u-a_k|\le\mathrm{gap}_k/4$, $\Ai(u)^2/(u-a_k)^2\asymp k^{1/3}$, $(u_f-u)/(u-a_1)^2\asymp k^{-2/3}$, and $(u-a_k)^2+\eps_{k,u}^2\ge\eps_{k,u}^2\asymp\eta_k^2k^{-2/3}$, giving $|W_D(u)|\gtrsim\eta_k^2/k$. Outside all discs $|u-a_j|\le\mathrm{gap}_j/4$, the Airy phase stays bounded away from $\pi\mathbb Z$, so $|\Ai(u)|^2\gtrsim|u|^{-1/2}$ and $|W_D(u)|\gtrsim|u|^{-3/2}\asymp k^{-1}\ge\eta_k^2/k$. In both cases $h_0^{\mathrm{ramp}}e^{nL}\ge c_{\mathrm{dip}}n\eta_k^2/k\ge\frac12 c_{\mathrm{dip}}C_I^2\sqrt n$ with $c_{\mathrm{dip}}>0$ absolute.
+\end{itemize}
+By $h_0^{(p)}\ge h_0^{\mathrm{ramp}}$ and (T1), choosing $C_I=C_I(w)\ge1$ with $\frac12 c_{\mathrm{dip}}C_I^2>K_p$ gives $2g_w e^{nL}\ge(\frac12 c_{\mathrm{dip}}C_I^2-K_p)\sqrt n>0$ throughout Region~I. Notice $C_I$ depends on $w$ alone, not on $C_{\mathrm{mid}}$ or $d$.
+
+\emph{Step 3 (near-tip Region~II: $\xi_I\le x<\chi_{n_{\mathrm{cap}}+7}$).} Let $x$ lie in reference cell $j$, $\chi_j\le x<\chi_{j+1}$, so $N_{\mathrm{tr}}-1\le j\le n_{\mathrm{cap}}+6$ (hence $j\to\infty$ uniformly) and $x-\xi_*\le\chi_{j+1}-\xi_*\le r_1(C_{\mathrm{mid}})(1+o(1))<1$. Let $k_0\in\{j,j+1\}$ minimise $|x-\chi_k|$ (so $|x-\chi_{k_0}|\le\lref_j/2$), and let $\mathcal H:=\{j-3,\dots,j+4\}$ be the $8$-site hole. Running \ref{cmb:K4} and \ref{cmb:K5} ($j_{\mathrm{hole}}=4$, $\mu_4>0.700$ by \ref{rem:analyticII}) for $B_{D_*}$, bounding every pair $k\notin\mathcal H$ by $q'_k\ge T_{\chi'_k}(x)^2$, gives
+\[
+ h_0^{\mathrm{ramp}}(x)/\mathrm{Lev}(x)\ge\mu_4[1-C_4(j^{-1}+\lref_j)]e^{-2e_L-S}\prod_{k\in\mathcal H}\rho_k,
+\]
+where $\rho_k:=q'_k/q_k^{\rf}$, $e_L\le C_L\lambda_n/(x-\xi_*)\le C_L\lambda_n n^{3/5}\to0$ (\ref{cmb:K4}), and $S:=|f_x(\chi'_1)-f_x(\chi_1)|+\sum_{2\le k\notin\mathcal H}2|f_x(\chi'_k)-f_x(\chi_k)|$. For $k\notin\mathcal H$ ($k\le N_{\mathrm{Ai}}$), $|\Delta_k|\le\frac12|x-\chi_k|$ for large $n$ and $|x-\chi_k|\ge c\lambda_n|\sigma-\Phi_k|$, so \ref{cmb:K1}(c) and the three-range sum of \ref{ut:E} give $S\le C(j^{-2/3}+j^{-1}\log j)+C\lambda_n n^{3/5}\to0$.
+\begin{itemize}
+\item \emph{Nearest pair $k_0$:} in \ref{cmb:K1}(b), $z_-=\frac\pi2(x-\chi_{k_0})$, $z'_-$ and the heights are $O(\lambda_n)$ while $z_+\ge\pi\xi_*$, so with $y:=x-\chi_{k_0}$, $\Delta:=\Delta_{k_0}$, $\eta:=\eta_{k_0}$, $\ell:=\lref_{k_0}$,
+\[
+ \rho_{k_0}\ge(1-C\lambda_n)\frac{(y-\Delta)^2+\eta^2\ell^2}{y^2+\ell^2/16}.
+\]
+If $\Delta=0$, the ratio is $\ge\min(1,16\eta^2)$. If $\Delta\ne0$, then $k_0\le N_{\mathrm{Ai}}$, so $\eta^2\le\frac1{32}$ for large $n$; setting $\theta:=32\Delta^2/\ell^2\le C/k_0^2\le\frac12$ and $m:=16\eta^2(1-\theta)\le\frac12$, the quadratic $(y-\Delta)^2+\eta^2\ell^2-m(y^2+\ell^2/16)=(1-m)y^2-2\Delta y+\Delta^2+\eta^2\ell^2\theta$ has discriminant $4(m\Delta^2-(1-m)\eta^2\ell^2\theta)\le 4(16\eta^2\Delta^2-\frac12\eta^2\ell^2\theta)=0$ and is therefore $\ge0$ for all $y$. Since $\eta_{k_0}\ge\eta_j$ ($\eta_k$ is nondecreasing), in both cases $\rho_{k_0}\ge\min(1,16\eta_j^2)(1-C/j^2-C\lambda_n)$.
+\item \emph{Remaining seven hole pairs:} for $k\in\mathcal H\setminus\{k_0\}$, $q'_k\ge T_{\chi'_k}(x)^2$, $2|f_x(\chi'_k)-f_x(\chi_k)|\le C|\Delta_k|/\lref_j\le C/j$, and $q_k^{\rf}/T_{\chi_k}(x)^2\le(1+(\eps_k^{\rf})^2/(x-\chi_k)^2)(1+C\lambda_n^2)$. The gaps in $\mathcal H$ are $\lref_j(1+O(1/j))$ and the seven sites lie at distances $\ge(m-\frac12)\lref_j(1-C/j)$ ($m=1,2,3,4$) on one side of $x$ and $\ge m\lref_j(1-C/j)$ ($m=1,2,3$) on the other, giving
+\[
+ \prod_{k\in\mathcal H\setminus\{k_0\}}\rho_k
+ \ge\Bigl(1-\frac Cj\Bigr)\prod_{m=1}^4\Bl(1+\frac1{16(m-\frac12)^2}\Br)^{-1}\prod_{m=1}^3\Bl(1+\frac1{16m^2}\Br)^{-1}
+ =\Bigl(1-\frac Cj\Bigr)\frac{16647192576}{23591176505},
+\]
+with $\frac{16647192576}{23591176505}>0.7056$.
+\end{itemize}
+Thus $h_0^{(p)}/\mathrm{Lev}\ge h_0^{\mathrm{ramp}}/\mathrm{Lev}\ge(c_{\mathrm{fl}}-o(1))\min(1,16\eta_j^2)$. On the amplitude side, \ref{cmb:K0}(c) gives $x-\xi_*\le\chi_{j+1}-\xi_*\le((j+\frac34)/(\ktip n))^{2/3}\le(2j/(\ktip n))^{2/3}$, so (T2) and \eqref{pmix:neartip} yield $|\mathcal H_wh_0^{(p)}|/\mathrm{Lev}\le C_2\bar R_p(j/n)^{5/6}(1+o(1))$. If $\eta_j<\frac14$, then $\eta_j^2\ge C_{\mathrm{mid}}^2(j/n)^{5/6}$, so $16c_{\mathrm{fl}}\eta_j^2\ge 4C_2\bar R_p(j/n)^{5/6}$ by choice of $C_{\mathrm{mid}}$. If $\eta_j=\frac14$, then $n_{\mathrm{cap}}\le j\le n_{\mathrm{cap}}+6$ and $C_{\mathrm{mid}}^2((n_{\mathrm{cap}}-1)/n)^{5/6}<\frac1{16}$, so $C_2\bar R_p(j/n)^{5/6}\le\frac{C_2\bar R_p}{16C_{\mathrm{mid}}^2}(1+o(1))\le\frac14c_{\mathrm{fl}}(1+o(1))<c_{\mathrm{fl}}-o(1)$. Hence $g_w>0$ throughout near-tip Region~II.
+
+\emph{Step 4 (macroscopic Region~II: $x\ge\chi_{n_{\mathrm{cap}}+7}$).} Now $\mathcal H\subset[n_{\mathrm{cap}}+4,\infty)$ consists entirely of reference pairs ($\rho_k=1$ on $\mathcal H$), while $x-\xi_*\ge c(C_{\mathrm{mid}})>0$ gives $S=O(\lambda_n)$, so $h_0^{\mathrm{ramp}}/\mathrm{Lev}\ge\mu_4(1-o(1))\ge0.69$.
+\begin{itemize}
+\item At $w=1$ ($p=0$, $R_0\equiv1$): (T2) and \ref{cmb:K8} give $|\mathcal H_1 h_0^{\mathrm{ramp}}|/\mathrm{Lev}\le\frac12(11/8)^{1/4}(1+o(1))<0.55$, so $2g_1/\mathrm{Lev}\ge0.14$.
+\item At $w\ge2$: by Step~0, $\chi_{n_{\mathrm{cap}}+7}<\xi_*+3r_p$. On $[\chi_{n_{\mathrm{cap}}+7},\xi_*+3r_p]$, (T2) and \eqref{fw:e2.2} bound the transform ratio by $0.10+o(1)$ against floor $\ge0.69$. On $[\xi_*+3r_p,X_p-1]$, \eqref{pmix:bump-floor} with $\tau=0.01$ gives $h_0^{(p)}/\mathrm{Lev}\ge 0.68\cdot\frac{16}5(\eta_{\mathrm{big}}^2+\frac14)>2M_{\mathrm{amp}}+1$ against transform ratio $\le M_{\mathrm{amp}}(1+o(1))$. On $x\ge X_p-1$, $h_0^{(p)}/\mathrm{Lev}\ge0.69$ against transform ratio $\le0.60(1+o(1))$ by \eqref{fw:e2.3}.
+\end{itemize}
+Steps~2--4 cover all $t\ge t_*(d)+1$. Finally, $\tau(\chi'_1(d))=\lambda_n(|a_1|+d)/\kappa_{\mathrm{comb}}$ and $\tau(\xi_*)=0,\tau'(\xi_*)=1$ give $\chi'_1(d)=\xi_*+\lambda_n(|a_1|+d)/\kappa_{\mathrm{comb}}+O(\lambda_n^2)$, whence $t_*(d)=n\chi'_1(d)^2/3=\bar\xi n+\Aopt n^{1/3}+(\Aopt/|a_1|)d\,n^{1/3}+O(n^{-1/3})$.
+\end{proof}
+
+\begin{result}[universal smooth-multiplier vacuum transfer]{Lemma}\label{pmix:smooth}
+In the setting of \ref{pmix:ramped} (with fixed $w\ge1$, $r:=r_p\in(0,\frac12]$, and $C_I,C_{\mathrm{mid}}$ fixed independently of $d\in[0,d_0]$), let $V_n>0$ on $(0,\infty)$ satisfy:
+\begin{enumerate}
+\item[(i)] $V_n(nx^2/3)=\mathfrak q(x)\,V_{\mathrm{Vir}}(nx^2/3)\bigl(1+O(n^{-1})\bigr)$ uniformly on $[\xi_*/2,\xi_*+r]$ for a smooth positive function $\mathfrak q$ on $[\xi_*/2,\xi_*+r]$ (in particular $\mathfrak q(\xi_*)>0$);
+\item[(ii)] $V_n(nx^2/3)\le K_1(1+x)^{K_2}(nx)^{-1/2}e^{nL(x)}$ on $x\ge\xi_*+r$.
+\end{enumerate}
+Here $V_{\mathrm{Vir}}$ is the Virasoro Cardy weight (the case $(w,Q)=(1,(1-q)^2)$ of \ref{n1:L4}, with the asymptotics of \ref{rem:cardy}) at parameter $n$, and $C_*=4\pi\sqrt\kappa_{\mathrm{comb}}$ is the absolute constant of \ref{rem:P1.2}. Let $\mathrm{FK}_n:=(2\sqrt2/(\pi\lambda_n))^{3/2}(n^{1/2}\lambda_n/(\sqrt3\,\pi))\sqrt{\xi_*}(1-e^{-4\pi\xi_*})^2\sech^2(\pi\xi_*/2)\asymp n^{5/6}$ be the Virasoro reference Airy scale of Section~\ref{ut:s5}. Then there are constants $K,K'$, independent of $d\in[0,d_0]$, such that for all sufficiently large $n$,
+\begin{equation}\label{pmix:vacbound}
+ \int_0^\infty h_0^{(p)}(t;d)V_n(t)\,dt
+ \le C_*\,\mathfrak q(\xi_*)\,\mathrm{FK}_n\bigl[-\tfrac38 d+Kn^{-1/3}\bigr]+K'\sqrt n .
+\end{equation}
+Consequently, choosing $M>0$ sufficiently large (independently of $n$) and setting $d=Mn^{-1/3}$ gives $\int_0^\infty h_0^{(p)}(t;d)V_n(t)\,dt\le-\sqrt n$ for all sufficiently large $n$.
+\end{result}
+\begin{proof}
+Split $\int_0^\infty h_0^{(p)}(t;d)V_n(t)\,dt$ at $x=\xi_*/2$ and $x=\xi_*+r$:
+\begin{enumerate}
+\item \emph{Deep lobe $0<x<\xi_*/2$:} $h_0^{(p)}\le0$ (since $R_{\mathrm{bump}}>0$ and $h_0^{\mathrm{ramp}}\le0$ left of its unique real zero $\chi'_1>\xi_*$) while $V_n>0$, so this integral is $\le0$ and is dropped.
+\item \emph{Outer band $x>\xi_*+r$:} for $n$ large enough that $\chi'_1(d)<\xi_*+r/2$, $T_{\chi'_1(d)}(x)$ decreases in $d$ while $R_{\mathrm{bump}}$ is independent of $d$, so $0\le h_0^{(p)}(t(x);d)\le K_{\mathrm b}h_0^{\mathrm{ramp}}(t(x);0)$. On $x>\xi_*+\frac12$, $|B_{D_*}(x;0)|e^{nL(x)}\le2C_0$ with $C_0$ absolute (Step~1 of \ref{pmix:ramped}, from \ref{cmb:K6}(a) at $(f,r_0)=(1,\frac12)$), so hypothesis~(ii) and $dt=\frac23nx\,dx$ give $\int_{x>\xi_*+1/2}h_0^{(p)}V_n\,dt\le C'\sqrt n\int_{\xi_*+1/2}^\infty x^{1/2}(1+x)^{K_2}\sech^2(\pi x/2)\,dx=O(\sqrt n)$, uniformly in $d$. If $r<\frac12$, on $\xi_*+r\le x\le\xi_*+\frac12$, \ref{rem:P1.2}(2) (with $r_0=\frac12$, $d=0$) and \ref{pmix:punif} give $h_0^{\mathrm{ramp}}(t(x);0)e^{nL(x)}\le C n(1+\sigma)^{-3/2}$ for $\sigma=\tau(x)/\lambda_n\ge\sigma_0:=\tau(\xi_*+r)/\lambda_n\asymp_r n^{2/3}$, while hypothesis~(ii) gives $V_n e^{-nL}\,dt\le C' n^{1/2}\lambda_n\,d\sigma$, so this segment contributes $\le C'' n^{3/2}\lambda_n\int_{\sigma_0}^\infty\sigma^{-3/2}\,d\sigma=O_r(\sqrt n)$, independent of $d$.
+\item \emph{Langer window $\xi_*/2\le x\le\xi_*+r$:} write $W_D(u;d)=W_0(u)-d\,G(u)$ as in \ref{pmix:punif} (sites other than $u_f=a_1-d$ do not depend on $d$). Substituting \eqref{pmix:ramp-eta} into \eqref{pmix:E0-unif} with $N=N_{\mathrm{Ai}}=\lceil n^{1/6}\rceil$, $N_{\mathrm{tr}}\asymp n^{1/10}$, $n_{\mathrm{cap}}\asymp n$ gives
+\[
+ E_0=\int_\R W_0\,du\le C\bigl(N_{\mathrm{Ai}}^{-7/3}+C_I^2 n^{-1/2}N_{\mathrm{tr}}^{2/3}+C_{\mathrm{mid}}^2 n^{-5/6}n_{\mathrm{cap}}^{1/2}+n_{\mathrm{cap}}^{-1/3}\bigr)=O(n^{-1/3}),
+\]
+while $\int_\R G\,du\ge R_1\ge\frac12$ for large $n$. By \ref{rem:P1.2}(2), \ref{rem:cardy}, hypothesis~(i), and $R_{\mathrm{bump}}=1+O_p(n^{-1})$ on $[\xi_*/2,\xi_*+r]$,
+\[
+ \int_{\xi_*/2}^{\xi_*+r}h_0^{(p)}(t;d)V_n(t)\,dt
+ =C_*\,\mathfrak q(\xi_*)\,\mathrm{FK}_n\int_{-\sigma_-}^{\sigma_+}\kappa_{\mathrm{comb}}\,W_D(-\kappa_{\mathrm{comb}}\sigma;d)\,\widetilde M(x(\sigma))\,(1+\mathcal E(\sigma))\,d\sigma,
+\]
+where $\sigma_-=|\tau(\xi_*/2)|/\lambda_n\asymp n^{2/3}$, $\sigma_+=\tau(\xi_*+r)/\lambda_n\asymp_r n^{2/3}$, $\widetilde M(x):=\Mwt(x)\mathfrak q(x)/\mathfrak q(\xi_*)$ (with $\Mwt(x)=\frac{\sqrt x(1-e^{-4\pi x})^2\sech^2(\pi x/2)e^{-\frac32K_s(x)}/\tau'(x)}{\sqrt{\xi_*}(1-e^{-4\pi\xi_*})^2\sech^2(\pi\xi_*/2)}$ smooth and $\Mwt(\xi_*)=1$) satisfies $|\widetilde M(x(\sigma))-1|\le C'\lambda_n|\sigma|$, and $|\mathcal E(\sigma)|\le C''n^{-2/3}$, all independent of $d$. For $W_0$, \eqref{pmix:WG-bnds} makes the tails beyond $[-\sigma_-,\sigma_+]$ at most $O(\sigma_+^{-1/2}+e^{-cn})=O(n^{-1/3})$, the $\widetilde M-1$ integral at most $O(\lambda_n\sigma_+^{1/2})=O(n^{-1/3})$, and the $\mathcal E$ integral $O(n^{-2/3})$. For $-d\,G$, \eqref{pmix:WG-bnds} puts $|\sigma|G(-\kappa_{\mathrm{comb}}\sigma)\in L^1(\R)$, so the tails, $\widetilde M-1$, and $\mathcal E$ errors are $O(d\,n^{-2/3})$, leaving coefficient of $-d$ at least $\frac12-O(n^{-2/3})\ge\frac38$ for large $n$.
+\end{enumerate}
+Summing the three pieces gives \eqref{pmix:vacbound}. Since $\mathrm{FK}_n n^{-1/3}=A_0\sqrt n$ ($A_0>0$ absolute), choosing $M>\frac83(K+(K'+1)/(C_*\mathfrak q(\xi_*)A_0))$ and $d=Mn^{-1/3}$ ($\le d_0$ for large $n$) yields $\le-\sqrt n$.
+\end{proof}
+
+\begin{result}[two-sided bounded remainder; sharper component comparison for positive mixtures]{Corollary}\label{pmix:o1}
+In the common source convention, there exist $n_0,C_-,C_+>0$ depending only on the fixed source data such that for all $n\ge n_0$,
+\[
+ \bar\xi n+\Aopt n^{1/3}-C_-\ \le\ T_{\mathrm{weak,mix}}(n)\ \le\ T_{\mathrm{mix}}(n)\ \le\ \bar\xi n+\Aopt n^{1/3}+C_+,
+\]
+and every admissible spectrum obeying \eqref{pmix:cross} has a level below $\bar\xi n+\Aopt n^{1/3}+C_+$. Furthermore, for a positive mixture, letting $T_{w,i}(n_i)$ be the weak threshold of the single component $(w,Q_i)$ at parameter $n_i:=n-12r_i$ in the same variable $t$, one has $T_{\mathrm{mix}}(n)\ge\min_i T_{V,i}(n-12r_i)$ for the strict component thresholds, and $T_{\mathrm{mix}}(n)\ge T_{\mathrm{weak,mix}}(n)\ge\min_{1\le i\le s}T_{w,i}(n-12r_i)$ for every $n>12\max_ir_i$ with $n\ge12S_{\max}$, with $T_{\mathrm{mix}}(n)>\min_i T_{V,i}(n_i)$ if some $T_{w,i}(n_i)>\min_jT_{V,j}(n_j)$ (in particular, for sufficiently large $n$ if the constants $c_0^*(w,Q_i)-12\bar\xi r_i$ are not all equal, by \ref{ctu:c0} and \ref{int:strict-weak}). Consequently
+\begin{equation}\label{pmix:liminf}
+ \liminf_{n\to\infty}\bigl[T_{\mathrm{mix}}(n)-\bar\xi n-\Aopt n^{1/3}\bigr]\ \ge\ \liminf_{n\to\infty}\bigl[T_{\mathrm{weak,mix}}(n)-\bar\xi n-\Aopt n^{1/3}\bigr]\ \ge\ \min_{1\le i\le s}\bigl[c_0^*(w,Q_i)-12\bar\xi r_i\bigr].
+\end{equation}
+\end{result}
+\begin{proof}
+\emph{Lower bound.} Rebased to $n'=n-12r_{\min}$ (\ref{pmix:rebase}), $(w,V_{\mathrm{mix}})$ satisfies \ref{vlo:W1}--\ref{vlo:W4} by \ref{pmix:weight}(c), so \ref{wone:genlower}(1) gives $T_{\mathrm{weak,mix}}(n)\ge\bar\xi n+\Aopt n^{1/3}-C_-$ (and with exponentially small vacuum slack) without invoking the five-term expansion.
+
+\emph{Upper bound.} Throughout this paragraph the parameter is $n'$ ($n'=n-12r_{\min}$ for mixtures, $n'=n$ otherwise), and \ref{pmix:ramped}, \ref{pmix:smooth} and \ref{pmix:crossing}(b) are applied with $n'$ in place of $n$ (the comb, the Cardy weight $V_{\mathrm{mix}}$ and $g_{w,\mathrm{vac,mix}}$ are all defined at $n'$, using \ref{pmix:rebase}(a) for mixtures). By \ref{pmix:weight}(b) and \ref{rem:cardy}, $V_{\mathrm{mix}}$ satisfies hypotheses (i)--(ii) of \ref{pmix:smooth} with $\mathfrak q(x)=\mathfrak q_{\mathrm{mix}}(x):=(2x)^{w-1}A(x)/(1-e^{-4\pi x})^2$ (smooth and strictly positive on $[\xi_*/2,\infty)$) and $K_2=w-1$. Apply \ref{pmix:ramped} and \ref{pmix:smooth} at $n'$ with $d=M(n')^{-1/3}$ ($M$ fixed large after $C_I,C_{\mathrm{mid}}$). By \ref{pmix:crossing}(b) and \ref{pmix:ramped}, $g_w\in\overline{\mathcal A}_{w,\mathrm{mix}}$, $g_w(t)>0$ for all $t\ge t_*(d)+1=\bar\xi n'+\Aopt (n')^{1/3}+(\Aopt/|a_1|)M+1+O(n^{-1/3})$, and
+\[
+ g_{w,\mathrm{vac,mix}}\ge\pi\sqrt{n'}-C_{\rm vac}>0
+\]
+for all sufficiently large $n$. By \ref{pmix:rebase}(b), $\bar\xi n'+\Aopt(n')^{1/3}=\bar\xi n+\Aopt n^{1/3}-12\bar\xi r_{\min}+O(n^{-2/3})$, so $t_*(d)=\bar\xi n+\Aopt n^{1/3}+O(1)$. Thus $T_{\mathrm{mix}}(n)\le t_*(d)+1\le\bar\xi n+\Aopt n^{1/3}+C_+$, and \ref{pmix:crossing}(a) certifies this bound for every admissible spectrum.
+
+\emph{Sharper mixture-only comparison.} The common two-sided estimate above, which is the input to \ref{int:hb-reserve}, is independent of the following refinement and of strict--weak equality. Work directly (for positive mixtures) in the un-rebased variable $n$ with $n>12\max_ir_i$ and $n\ge12S_{\max}$, so every component satisfies $a_i:=a-r_i=n_i/12>0$, $a_i\ge S_i$, and $V_i>0$ on $(0,\infty)$ (\ref{n1:L4}(b)). Let $g\in\overline{\mathcal A}_{w,\mathrm{mix}}\setminus\{0\}$ be weakly feasible at $T$ ($g\ge0$ on $[T,\infty)$ and $g_{\mathrm{vac,mix}}=\sum_{i=1}^sd_ig_{\mathrm{vac},i}\ge0$). Since $d_i>0$, some index $i_*$ has $g_{\mathrm{vac},i_*}\ge0$; moreover $d_{i_*}V_{i_*}\le V_{\mathrm{mix}}$ gives $M_{i_*}[g]\le d_{i_*}^{-1}M_{\mathrm{mix}}[g]<\infty$, so $g$ is weakly feasible at $T$ for the single component $(w,Q_{i_*})$ at parameter $n_{i_*}=n-12r_{i_*}$. Thus $T\ge T_{w,i_*}(n_{i_*})\ge\min_iT_{w,i}(n-12r_i)$, and taking the infimum over $g$ yields $T_{\mathrm{mix}}(n)\ge T_{\mathrm{weak,mix}}(n)\ge\min_iT_{w,i}(n-12r_i)$. The comparison of the strict thresholds follows by the same argument with $g_{\mathrm{vac,mix}}>0$, since at least one component then has $g_{\mathrm{vac},i}>0$. Equivalently, one may sum the component attaining measures with weights $d_i>0$, which supplies a mixed crossing measure at the smallest component threshold. Thus the real-optimum lower bound is a direct consequence of the strict component expansion; for the weak-optimum bound use \ref{ctu:c0} together with \ref{int:strict-weak} ($T_{w,i}=T_{V,i}$ for large $n_i$), which supply the single-component constant $c_0^*(w,Q_i)$, $T_{w,i}(n_i)\ge\bar\xi n_i+\Aopt n_i^{1/3}+c_0^*(w,Q_i)+O(n_i^{-1/3})=\bar\xi n+\Aopt n^{1/3}+c_0^*(w,Q_i)-12\bar\xi r_i+O(n^{-1/3})$ for each $i$, giving \eqref{pmix:liminf}. (There is no corresponding max-component upper bound by this argument, since component extremal tests need not coincide.)
+
+In fact the strict component comparison is strict whenever some component
+has weak threshold larger than $T_{\min}:=\min_i T_{V,i}(n_i)$.
+Otherwise, at $T_{\mathrm{mix}}=T_{\min}$ take a mixed weak extremal from
+\ref{ds:primal}. It belongs to every component test class by
+$d_iV_i\le V_{\mathrm{mix}}$. Pairing with each component attaining
+measure (supported above $T_{\min}$) gives $g_{\mathrm{vac},i}\le0$
+by \ref{fw:crossing}(1). The mixed vacuum pairing vanishes, so each
+component pairing vanishes. The same test is then weakly feasible for
+every component at $T_{\min}$, a contradiction. More generally, equality
+of the mixed and minimum strict optima requires a common weakly feasible
+nonzero test for all components at $T_{\min}$. If the mixed strict and
+weak infima coincide, that condition is also sufficient: such a test is
+weakly feasible for the mixture. Thus at large charge, equality requires
+all component optima to agree and a common weak extremal there.
+Strictness at finite charge does not give a uniform improvement of the
+large-charge constant.
+\end{proof}
+
+\subsection{Strong duality, attainment, and the infinite-order derivative limit}\label{pmix:s-duality}
+
+\begin{result}[duality, primal attainment, and derivative limit for positive mixtures]{Proposition}\label{pmix:duality}
+Assume $(H_{w,\mathrm{mix}})$, rebased to $\min_i r_i=0$ with $a'=a-r_{\min}\ge S'_{\max}$ and $a'>0$. Then $0<T_{\mathrm{weak,mix}}(n)\le T_{\mathrm{mix}}(n)<\infty$ (\ref{dsl:strip-fixed}), and all conclusions of \ref{ds:E} (arbitrary closed-support separation, constrained and unconstrained strong duality on $X_\tau=F\cup[\tau,\infty)$ for any compact $F\subset(0,\infty)$, and reserve separation), \ref{ds:primal} (weak primal attainment, discreteness of every attaining measure, and positive atom at $T_{\mathrm{mix}}(n;F)$), and \ref{ds:LP} (infinite-order finite-derivative LP limit on any closed $X\subset[T_0,\infty)$ with $T_0>0$, in particular $T_{\mathrm{mix}}(n)=\inf_{P\ge1}T_{\mathrm{mix},P}(n)$ and $T_{\mathrm{mix}}(n;F)=T_{\mathrm{mix},F}^{[\infty]}$ for every compact $F\subset(0,\infty)$ at all charges in the stated scope) hold for $v_n$.
+\end{result}
+\begin{proof}
+After rebasing, the finite signed shift measure of the mixture satisfies \eqref{ds:source-floor} with $Q_0=Q_{i_0}$ and $d_\lambda=d_{i_0}$ for any unshifted component $i_0$. Thus the mixture is a standing source of Appendix~\ref{ds:sec}; the conclusions are precisely \ref{dsl:strip-fixed}, \ref{ds:E}, \ref{ds:primal} and \ref{ds:LP}.
+\end{proof}
+
+\subsection{Fixed-design transfer, tapered Hermite--Biehler approximation, and spectral rigidity}\label{pmix:s-rigidity}
+
+We first transfer \ref{ut:Vac} for every fixed-design pair $(f,r)$ (hence all families $\mathcal F_m$, $m\ge1$, of \ref{ut:ideal}) to $V_{\mathrm{mix}}$; we then deduce spectral rigidity at canonical, Clark, and arbitrary fixed intrinsic Hermite--Biehler levels (\ref{pmix:rigidity}) from the two-simple-zero windows $\mathcal F_2$ alone. The self-contained tapered Hermite--Biehler approximation (\ref{pmix:hbphase}--\ref{pmix:hbtap}), an ideal window with prescribed Hermite--Biehler zeros and a summable tail, is proved separately and is not used in that deduction.
+
+\begin{result}[fixed-design transfer for the common source class]{Proposition}\label{pmix:vac}
+Use the common source convention with parameter $n'$ (equal to $n$ for a general dominated source). Fix $(f,r)$ with $\gamma=2f-\frac12-r\ge\frac32$ and $n_{\mathrm{eff}}=f-\frac14-\frac r2\ge\frac34$, and take any compact family $\mathcal K$ of fixed designs $B_D^{(f)}$ and real Blaschke factors $P_r$ as in \ref{ut:Vac}. Let $h_r^{(p)}$ be the bumped comb of \ref{ut:Vac} built at parameter $n'$ and weight $w$ (independent of $V_{\mathrm{mix}}$), and set $g_w:=\frac12(h_r^{(p)}-\mathcal H_wh_r^{(p)})$. With $\mathfrak q_{\mathrm{mix}}(\xi_*):=(2\xi_*)^{w-1}A(\xi_*)/(1-e^{-4\pi\xi_*})^2>0$, the mixed normalisation $F_{f,r}^{\mathrm{mix}}:=\mathfrak q_{\mathrm{mix}}(\xi_*)\cdot F_{f,r}^{\mathrm{Vir}}(n')\asymp (n')^{2\gamma/3-1/6}$ (the Virasoro factor of \ref{ut:Vac} at $n'$ multiplied by $\mathfrak q_{\mathrm{mix}}(\xi_*)$), and $\Psi_{g_w}^{\mathrm{mix}}(u):=g_w(t)V_{\mathrm{mix}}(t)J_{n'}(t)$ ($u=u_{n'}(t)$), we have for $n'\ge n_0(\mathcal K)$:
+\begin{enumerate}
+\item[(1)] $g_w\in\overline{\mathcal A}_{w,\mathrm{mix}}$, $|g_w(t)|\le C(n')e^{-n'L(x)-\pi x}$, and $g_w(t)>0$ for $t\ge t_f+1$ (indeed for $t-t_f\ge C(n')^{5/6-2\gamma/3}$);
+\item[(2)] uniformly over $\mathcal K$,
+\begin{equation}\label{pmix:fixed-transfer}
+ (F_{f,r}^{\mathrm{mix}})^{-1}\Psi_{g_w}^{\mathrm{mix}}\to C_{f,r}W_{f,r}\quad\text{locally uniformly},\qquad
+ (F_{f,r}^{\mathrm{mix}})^{-1}\int_\R\Psi_{g_w}^{\mathrm{mix}}\,du\to C_{f,r}\int_\R W_{f,r}\,du,
+\end{equation}
+where $C_{f,r}$ and $W_{f,r}$ are the exact Airy-window constant and product of \ref{ut:Vac}.
+\end{enumerate}
+In particular, \ref{sr:P}, \ref{ut:T2}, and the finite-window transfer of every family $\mathcal F_m$ ($m\ge1$) of \ref{ut:ideal} hold for $V_{\mathrm{mix}}$.
+\end{result}
+\begin{proof}
+Item~(1) is \ref{ut:Vac} at $(w,Q\equiv1)$ combined with \ref{pmix:crossing}(b) (positivity and decay depend only on $h_r^{(p)}$, not on $V_{\mathrm{mix}}$). On any compact $u$-window, $x=\xi_*+O((n')^{-2/3})$, so \ref{pmix:weight}(b) gives $V_{\mathrm{mix}}(t)/V_{\mathrm{Vir}}(t)=\mathfrak q_{\mathrm{mix}}(\xi_*)(1+O((n')^{-2/3}))$, while the transform part $\mathcal H_wh_r^{(p)}$ is negligible by $\sqrt{n'}\,\lambda_{n'}^\gamma=o(1)$; hence $(F_{f,r}^{\mathrm{mix}})^{-1}\Psi_{g_w}^{\mathrm{mix}}\to C_{f,r}W_{f,r}$ locally uniformly. For the global integral, \eqref{pmix:Vsandwich} bounds $0<V_{\mathrm{mix}}\le C_{\rm up}K^{(w)}_{a'}$, so the absolute tail bound \ref{ut:T} for $Q\equiv1$ ($V=K^{(w)}_{a'}$, where $F_{f,r}^{(w,1)}/F_{f,r}^{\mathrm{mix}}=1/A(\xi_*)$ is fixed, so the constant below carries the factor $C_{\rm up}/A(\xi_*)$) gives
+\[
+ \limsup_{n'\to\infty}\sup_{\mathcal K}(F_{f,r}^{\mathrm{mix}})^{-1}\int_{|x-\xi_*|>S\lambda_{n'}}|h_r^{(p)}|V_{\mathrm{mix}}\,dt\le\frac{C_{\rm up}}{A(\xi_*)}\,C_{\mathcal K}S^{1-\gamma}
+\]
+for every sufficiently large $S$. By \ref{pmix:crossing}(b), $\int_\R\Psi_{g_w}^{\mathrm{mix}}\,du=-\frac1{2\pi}g_{w,\mathrm{vac,mix}}=\frac12\int_0^\infty h_r^{(p)}V_{\mathrm{mix}}\,dt+O(C_{\rm vac})$ (since $|P_r(b)|\le1$ on $b\in i[0,\frac12]$ preserves $|h_r^{(p)}(-a'+s)|\le2$ for every source shift $s$). Dividing by $F_{f,r}^{\mathrm{mix}}\to\infty$ ($\gamma\ge\frac32$) and letting $S\to\infty$ yields the second limit in \eqref{pmix:fixed-transfer}.
+\end{proof}
+
+\paragraph{Tapered Hermite--Biehler ideal windows.}
+Fix real polynomials $P,Q_{\mathrm{HB}}$, not both zero, such that $H:=Q_{\mathrm{HB}}+iP$ is Hermite--Biehler (either a nonzero constant, or all roots lie in the open lower half-plane $\C_-$), and put $N:=P\Ai+Q_{\mathrm{HB}}\Ai'$, $D:=P(P+Q'_{\mathrm{HB}})-Q_{\mathrm{HB}}(P'+uQ_{\mathrm{HB}})$, $m_0:=\max(2\deg P+1,2\deg Q_{\mathrm{HB}}+2)$, $d:=\deg H$, and $\gamma_{\mathrm{HB}}:=(m_0-1)/2$. Assume $m_0\ge2$ (the sole excluded case $m_0=1$ is $N=\mathrm{const}\cdot\Ai$, whose nodes are already $\{a_k\}$); in particular $Q_{\mathrm{HB}}\not\equiv0$, because a nonconstant real polynomial $P$ cannot have all roots in $\C_-$. By \ref{gt:1.0pp} and \ref{lem:hb-uniqueness}, the zeros $z_1>z_2>\cdots$ of $N$ are real and simple, $z_{m_0}\le a_1<0$, the quadrature weights $\omega_k:=D(z_k)/N'(z_k)^2$ are positive, and $G_N(u):=(-1)^{m_0}N(u)^2/\prod_{i=1}^{m_0}(u-z_i)\in\gG$. Write $\zeta_1>\zeta_2>\cdots$ for the zeros of $\Ai'$ and $\Delta_k:=a_{k-1}-a_k\asymp k^{-1/3}$ ($k\ge2$).
+
+\begin{result}[relative Hadamard product and HB--Airy index offset]{Lemma}\label{pmix:hbphase}
+With $(P,Q_{\mathrm{HB}})$, $N$, $m_0\ge2$, $d=\deg H$, and $\gamma_{\mathrm{HB}}=(m_0-1)/2$ as above:
+\begin{enumerate}
+\item[(a)] \emph{(Eventual index offset.)} If $m_0=2d+1$ ($\deg P=d$, $\deg Q_{\mathrm{HB}}=d-1$), then for $j\gg1$,
+\[
+ z_{j+d}=a_j-\frac{Q_{\mathrm{HB}}(a_j)}{P(a_j)}+O_H(j^{-4/3}),\qquad
+ c_H j^{-2/3}\le|z_{j+d}-a_j|\le C_H j^{-2/3},
+\]
+so $k=n-d$ is the unique asymptotically resonant Airy site for $z_n$. If $m_0=2d+2$ ($\deg Q_{\mathrm{HB}}=d$, $\deg P\le d$), then $z_{j+d}=\zeta_j+O_H(j^{-2/3})$ for $j\gg1$, and every Airy site lies at distance $\ge c_H n^{-1/3}$ from $z_n$ for $n\gg1$. In both parities,
+\begin{equation}\label{pmix:hboffset}
+ z_k-a_k=\gamma_{\mathrm{HB}}\,\Delta_k+O_H(k^{-2/3})\qquad(k\to\infty).
+\end{equation}
+\item[(b)] \emph{(Relative Hadamard product.)} For any fixed $u_0>\max(z_1,0)$, locally uniformly away from $\{a_k\}$,
+\begin{equation}\label{pmix:hadamard}
+ \frac{N(u)/\Ai(u)}{N(u_0)/\Ai(u_0)}=\lim_{K\to\infty}\prod_{k=1}^K\frac{u-z_k}{u-a_k}\frac{u_0-a_k}{u_0-z_k}.
+\end{equation}
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) On $\R$, write $\Ai(u)+i\Ai'(u)=iR(u)e^{-i\vartheta(u)}$ with $R=(\Ai^2+(\Ai')^2)^{1/2}>0$ and continuous real Pr\"ufer phase $\vartheta$: then $\tan\vartheta=\Ai/\Ai'$, so $\vartheta'=((\Ai')^2-\Ai\Ai'')/R^2=K(u,u)/R^2>0$ \eqref{eq:main-diagonal-kernel}, $\vartheta(+\infty)=\pi$ (approached from below since $\Ai>0>\Ai'$ at $+\infty$), $\vartheta(a_j)=-(j-1)\pi$, and $\vartheta(\zeta_j)=(\frac32-j)\pi$. Likewise $H(u)=h_d\prod_{\ell=1}^d(u-w_\ell)$ ($\Impart w_\ell<0$) is zero-free on $\R$ with continuous phase $\Phi(u)=\arg H(u)$ obeying $\Phi'(u)=\sum_{\ell=1}^d\Impart w_\ell/|u-w_\ell|^2\le0$ and $\Phi(-\infty)-\Phi(+\infty)=d\pi$. Since $N=\Impart[H(\Ai+i\Ai')]=|H|R\cos(\vartheta-\Phi)$, the zeros of $N$ are exactly the crossings of $\Lambda(u):=\vartheta(u)-\Phi(u)$ (which is strictly increasing) through $\pi(\mathbb Z+\frac12)$.
+
+\emph{Odd $m_0=2d+1$:} scale $(P,Q_{\mathrm{HB}})$ so $P$'s leading coefficient $p_d>0$. Then $\Phi(+\infty)=\frac\pi2$, $\Lambda(+\infty)=\frac\pi2$ (from below), and $\Lambda(z_n)=(\frac12-n)\pi$. For $j\gg1$, $\Phi(a_j)=\frac\pi2+d\pi+O(j^{-2/3})$, so $\Lambda(a_j)=(\frac12-(j+d))\pi+O(j^{-2/3})$. The equation $P(a_j+\delta)\Ai(a_j+\delta)+Q_{\mathrm{HB}}(a_j+\delta)\Ai'(a_j+\delta)=0$ has a unique root $\delta=-Q_{\mathrm{HB}}(a_j)/P(a_j)+O(j^{-4/3})$ within $Cj^{-2/3}$ of $a_j$, which must be $z_{j+d}$. Because $H=ip_d\prod(u-w_\ell)$ has real coefficient $+p_d\sum_\ell\Impart w_\ell\ne0$ at $u^{d-1}$, $\deg Q_{\mathrm{HB}}=d-1$ and $Q_{\mathrm{HB}}(a_j)/P(a_j)\asymp_H|a_j|^{-1}\asymp j^{-2/3}$.
+
+\emph{Even $m_0=2d+2$:} scale so $Q_{\mathrm{HB}}$'s leading coefficient $q_d>0$. Then $\Phi(+\infty)\in(-\frac\pi2,\frac\pi2)$, $\Lambda(+\infty)\in(\frac\pi2,\frac{3\pi}2)$, and $\Lambda(z_n)=(\frac32-n)\pi$. For $j\gg1$, $\Lambda(a_j)=(1-j-d)\pi-\Phi(+\infty)+O(j^{-2/3})$ and $\Lambda(a_{j-1})=(2-j-d)\pi-\Phi(+\infty)+O(j^{-2/3})$, bracketing the unique level $(\frac32-j-d)\pi$ inside $(a_j,a_{j-1})$. Since $(\Ai'/\Ai)'(\zeta_j)=\zeta_j$ and $P/Q_{\mathrm{HB}}=p_d/q_d+O(|u|^{-1})$, the Riccati expansion of $\Ai'/\Ai=-P/Q_{\mathrm{HB}}$ about $\zeta_j$ yields a unique root within $O_H(|\zeta_j|^{-1})=O_H(j^{-2/3})$ of $\zeta_j$, which is $z_{j+d}$.
+
+Substituting the standard expansions $a_k=-\kappa(k-\frac14)^{2/3}+O(k^{-4/3})$ (\ref{ut:Z}) and $\zeta_k=-\kappa(k-\frac34)^{2/3}+O(k^{-4/3})$ (DLMF~9.9.18~\cite{DLMF}) gives \eqref{pmix:hboffset} in both parities.
+
+(b) By \eqref{pmix:hboffset}, $|z_k-a_k|\le C_Hk^{-1/3}$ and $\sum_k|z_k-a_k|/|a_k|^2<\infty$, so the product on the right of \eqref{pmix:hadamard} converges locally uniformly away from $\{a_k\}$. Both $N$ and $\Ai$ are entire of order $3/2$, so by Hadamard factorisation the ratio of the two sides of \eqref{pmix:hadamard} equals $e^{b(u-u_0)}$ for some constant $b\in\C$. Taking logarithmic derivatives at large real $x>\max(z_1,0)$ gives
+\[
+ \frac{N'(x)}{N(x)}-\frac{\Ai'(x)}{\Ai(x)}=b+\sum_{k\ge1}\Bigl(\frac1{x-z_k}-\frac1{x-a_k}\Bigr).
+\]
+Splitting the sum at $k\asymp x^{3/2}$ bounds it by $O_H(x^{-2}\sum_{k\le x^{3/2}}k^{-1/3}+\sum_{k>x^{3/2}}k^{-5/3})=O_H(x^{-1})$. Meanwhile $N(x)/\Ai(x)=P(x)+Q_{\mathrm{HB}}(x)\Ai'(x)/\Ai(x)$ behaves as a nonzero constant times $x^{\max(\deg P,\deg Q_{\mathrm{HB}}+1/2)}(1+O(x^{-1/2}))$ as $x\to+\infty$ (the two powers differ by a half-integer and cannot cancel), so its logarithmic derivative tends to $0$. Hence $b=0$.
+\end{proof}
+
+Fix $u_0>\max(z_1,0)$. For even $K>2m_0$, put $r:=K/2$, $L:=K-r=K/2$, and define the linear taper weights and sites
+\begin{equation}\label{pmix:taper-def}
+ \theta_{k,K}:=\begin{cases}1,&1\le k\le r,\\ (K-k)/L,&r<k\le K,\end{cases}\qquad
+ s_{k,K}:=a_k+\theta_{k,K}(z_k-a_k),
+\end{equation}
+\[
+ R_K^{\mathrm{tap}}(u):=\prod_{k=1}^K\frac{u-s_{k,K}}{u-a_k},\qquad
+ A_K:=\left[\frac{N(u_0)/\Ai(u_0)}{R_K^{\mathrm{tap}}(u_0)}\right]^2>0,
+\]
+\begin{equation}\label{pmix:Wtap-def}
+ W_{m_0,K}^{\mathrm{tap}}(u):=(-1)^{m_0}\Ai(u)^2\frac{\prod_{i=1}^{m_0}(u-z_i)}{\prod_{i=1}^{m_0}(u-a_i)^2}\prod_{m_0<k\le K}\left(\frac{u-s_{k,K}}{u-a_k}\right)^2.
+\end{equation}
+For $k>m_0$, both $a_k<a_1<0$ and $z_k<z_{m_0}\le a_1<0$, so their convex combination $s_{k,K}$ is strictly negative. Thus $W_{m_0,K}^{\mathrm{tap}}$ is an ideal window of \ref{ut:ideal} at index $m=m_0$.
+
+\begin{result}[tapered Hermite--Biehler ideal-window tail]{Lemma}\label{pmix:hbtap}
+With $m_0\ge2$, $d=\deg H$, and $\gamma_{\mathrm{HB}}=(m_0-1)/2$ as above, as even $K\to\infty$:
+\begin{enumerate}
+\item[(a)] $A_K\asymp_H K^{4\gamma_{\mathrm{HB}}/3}$ and $A_KW_{m_0,K}^{\mathrm{tap}}\to G_N$ locally uniformly on $\C$;
+\item[(b)] $W_{m_0,K}^{\mathrm{tap}}(z_n)=0$ for all $1\le n\le r$, and for all sufficiently large even $K$,
+\begin{equation}\label{pmix:tap-tail}
+ 0\le A_K\int_\R W_{m_0,K}^{\mathrm{tap}}(u)\,du=A_K\sum_{n>r}\omega_n\,W_{m_0,K}^{\mathrm{tap}}(z_n)\le C_H K^{-1/3}.
+\end{equation}
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) By \eqref{pmix:hboffset}, $(z_k-a_k)/(u_0-a_k)=2\gamma_{\mathrm{HB}}/(3k)+O_H(k^{-4/3})$, so $\log R_K^{\mathrm{tap}}(u_0)=\sum_{k\le r}\log(1-(z_k-a_k)/(u_0-a_k))+O_H(\sum_{r<k\le K}k^{-1})=-\frac{2\gamma_{\mathrm{HB}}}{3}\log r+O_H(1)$, giving $A_K\asymp_H K^{4\gamma_{\mathrm{HB}}/3}$. For fixed $u$ away from $\{a_k,z_k\}$, the ratio of $R_K^{\mathrm{tap}}(u)/R_K^{\mathrm{tap}}(u_0)$ to $\prod_{k\le K}\frac{u-z_k}{u-a_k}\frac{u_0-a_k}{u_0-z_k}$ has logarithm $O_{H,u,u_0}(\sum_{r<k\le K}|s_{k,K}-z_k|/|a_k|^2+\sum_{k>K}|z_k-a_k|/|a_k|^2)=O_{H,u,u_0}(K^{-2/3})$, the second sum being the omitted tail $k>K$ of the Hadamard product \eqref{pmix:hadamard} (where $|z_k-a_k|\le C_Hk^{-1/3}$ by \eqref{pmix:hboffset}). Squaring \eqref{pmix:hadamard} and cancelling the first $m_0$ factors gives $A_KW_{m_0,K}^{\mathrm{tap}}\to G_N$ locally uniformly away from $\{a_k,z_k\}$, and hence on all of $\C$ by the maximum principle on small fixed circles around the removable singularities.
+
+(b) Every $W_{m_0,K}^{\mathrm{tap}}\in\gG_{-m_0-1/2}\subset\gG$ vanishes at $z_1,\dots,z_r$ (simple zeros at $z_1,\dots,z_{m_0}$ and double zeros at $z_{m_0+1},\dots,z_r$; any coincidence $z_n=a_j$ cancels only its own denominator factor in the entire function $W_{m_0,K}^{\mathrm{tap}}$). For $n>r$ and large $K$, $Q_{\mathrm{HB}}(z_n)\ne0$, and differentiating $N=P\Ai+Q_{\mathrm{HB}}\Ai'$ with $\Ai''=u\Ai$ and $\Ai'(z_n)=-(P/Q_{\mathrm{HB}})\Ai(z_n)$ gives the exact Wronskian identity $N'(z_n)=-D(z_n)\Ai(z_n)/Q_{\mathrm{HB}}(z_n)$. By \ref{gt:1.0pp}(3),
+\begin{equation}\label{pmix:node-wt}
+ \omega_n W_{m_0,K}^{\mathrm{tap}}(z_n)
+ =\frac{D(z_n)}{N'(z_n)^2}\,W_{m_0,K}^{\mathrm{tap}}(z_n)
+ =\frac{Q_{\mathrm{HB}}(z_n)^2}{D(z_n)}\,\frac{|R_K^{\mathrm{tap}}(z_n)|^2}{\prod_{i=1}^{m_0}|z_n-z_i|}\ \ge0\qquad(n>r).
+\end{equation}
+We bound $|R_K^{\mathrm{tap}}(z_n)|$ for $n>r$. Put $q:=\lfloor r/2\rfloor$ and $\sigma:=\frac13$ if $m_0$ is odd, $\sigma:=0$ if $m_0$ is even.
+
+\emph{Range 1 ($r<n\le K$).} For $k\le q$, $|z_n-a_k|\ge c_H K^{2/3}$, so $\sum_{k\le q}|z_k-a_k|/|z_n-a_k|=O_H(K^{-2/3}\sum_{k\le q}k^{-1/3})=O_H(1)$. For $q<k\le K$, set $j:=n-d$ if $m_0=2d+1$ and $j:=n-d-1$ if $m_0=2d+2$; since $m_0\ge2$, $j\le K-1$ always ($d\ge1$ when $m_0$ is odd). By \ref{pmix:hbphase}(a) and the mean-value theorem on $a_k=-\kappa(k-\frac14)^{2/3}+O(k^{-4/3})$, outside the $O(m_0)$ near-diagonal indices $|k-j|\le m_0+2$ we have
+\[
+ \frac{|z_k-a_k|}{|z_n-a_k|}=\frac{\gamma_{\mathrm{HB}}}{|j-k|}+O_H\!\left(\frac1K+\frac{K^{-1/3}}{|j-k|}+\frac1{|j-k|^2}\right),
+\]
+whose error terms sum to $O_H(1)$ over $q<k\le K$. For $k<j-m_0-2$ we have $z_n<a_k\le s_{k,K}$ (since $z_k-a_k>0$ for large $k$), giving factor $1+\theta_{k,K}(z_k-a_k)/(a_k-z_n)$; for $k>j+m_0+2$ we have $a_k\le s_{k,K}\le z_k<z_n$, giving factor $1-\theta_{k,K}(z_k-a_k)/(z_n-a_k)\in(0,1]$. Among the $O(m_0)$ exceptional indices $|k-j|\le m_0+2$, every factor is $O_H(1)$ when $m_0$ is even, while when $m_0$ is odd only the resonant factor $k=j=n-d$ has denominator $\asymp_H K^{-2/3}$ and size $O_H(K^{1/3})$. Using $\log(1+x)\le x$ and $\log(1-x)\le-x$ therefore yields
+\[
+ \log|R_K^{\mathrm{tap}}(z_n)|\le C_H+\sigma\log K+\gamma_{\mathrm{HB}}S_K(j),\qquad
+ S_K(j):=\sum_{k=q+1}^{j-1}\frac{\theta_{k,K}}{j-k}-\sum_{k=j+1}^K\frac{\theta_{k,K}}{k-j}.
+\]
+Because $\theta_{k,K}$ is globally $1/L$-Lipschitz in $k$ with $0\le\theta_{k,K}\le1$, writing $\theta_{k,K}=\theta_{j,K}+(\theta_{k,K}-\theta_{j,K})$ gives
+\[
+ S_K(j)\le\theta_{j,K}(H_{j-q-1}-H_{K-j})+\frac{K-q}{L}\le C_{m_0}+\theta_{j,K}\log\frac{CK}{K-j+1}\le C'_{m_0},
+\]
+since $K-j\ge L$ for $j\le r$, while for $r<j\le K-1$ the variable $u:=(K-j)/L\in(0,1)$ makes $\theta_{j,K}\log(CK/(K-j+1))\le u\log(C'/u)\le C''$. Hence $|R_K^{\mathrm{tap}}(z_n)|\le C_H K^\sigma$ on $r<n\le K$.
+
+\emph{Range 2 ($K<n\le K+m_0+2$).} Here the near-diagonal indices satisfy $k\ge K-O(m_0)$, so $\theta_{k,K}\le C_{m_0}/L$ and even a resonant factor is $1+O_H(K^{1/3}/L)\le C_H$. The remaining indices $q<k<K-O(m_0)$ satisfy $\theta_{k,K}/|j-k|\le C_{m_0}/L$ for $k>r$ and $|j-k|\gtrsim K$ for $k\le r$, so their sum is $O_H(1)$. Thus $|R_K^{\mathrm{tap}}(z_n)|\le C_H$.
+
+\emph{Range 3 ($n>K+m_0+2$).} For large $K$, $z_n<a_K<s_{k,K}$ for all $k\le K$ (by \ref{pmix:hbphase}(a)). For all sufficiently large $k$, $z_k-a_k>0$, so the factor $1+\theta_{k,K}(z_k-a_k)/(a_k-z_n)$ decreases as $n$ increases; the finitely many early factors are uniformly bounded away from $0$ and $\infty$ as $z_n\to-\infty$. Hence Range~2 controls all $n>K+m_0+2$, giving $|R_K^{\mathrm{tap}}(z_n)|\le C_H$ there too.
+
+\emph{Summation.} As $u\to-\infty$, $Q_{\mathrm{HB}}(u)^2/D(u)\asymp_H|u|^{-2}$ for odd $m_0=2d+1$ and $\asymp_H|u|^{-1}$ for even $m_0=2d+2$, while $|z_n|\asymp n^{2/3}$. Summing \eqref{pmix:node-wt} over $n>r$ gives
+\begin{align*}
+ A_K\int_\R W_{m_0,K}^{\mathrm{tap}}\,du
+ &\le C_HK^{4d/3}\Bigl(K^{2/3}\!\!\!\sum_{r<n\le K+m_0+2}\!\!n^{-2(m_0+2)/3}
+   \\&\hspace{9em}+\!\!\sum_{n>K+m_0+2}\!\!n^{-2(m_0+2)/3}\Bigr)
+ &&(m_0=2d+1),\\
+ A_K\int_\R W_{m_0,K}^{\mathrm{tap}}\,du
+ &\le C_HK^{(4d+2)/3}\sum_{n>r}n^{-2(m_0+1)/3}
+ &&(m_0=2d+2).
+\end{align*}
+In both parities the right-hand side is $O_H(K^{-1/3})$, proving \eqref{pmix:tap-tail}.
+\end{proof}
+
+\begin{result}[from ideal-window inequalities to the weight-recovery tests]{Corollary}\label{pmix:hbtap-wr}
+With $(P,Q_{\mathrm{HB}})$, $N$, $m_0\ge2$ and $z_k,\omega_k$ as above, let $S=\{z_1,\dots,z_{m_0-1}\}\cup(-\infty,z_{m_0}]$ and let $\mu$ be a positive Radon measure carried by $S$ with $\int H\,d\mu\le\int H\,du$ for every ideal window $H$ of \ref{ut:ideal} at index $m_0$. Then $\mu=\sum_{\ell\ge1}\omega_\ell\delta_{z_\ell}$.
+\end{result}
+\begin{proof}
+Let $R\in\mathcal R$ be a rational perturbation of \ref{sr:WR} for $N$ at index $m_0$. For every even $K>2\max(m_0,k)$ ($k$ the index in type (ii)), $RW_{m_0,K}^{\mathrm{tap}}$ is an ideal window at index $m_0$ whose terminal real zero $q_{\mathrm{term}}\in\{z_{m_0},p,q\}$ is independent of $K$, so $\int A_KRW_{m_0,K}^{\mathrm{tap}}\,d\mu\le\int A_KRW_{m_0,K}^{\mathrm{tap}}\,du$. By \ref{pmix:hbtap}(a) and the maximum principle around the finitely many removable poles, $A_KRW_{m_0,K}^{\mathrm{tap}}\to RG_N$ locally uniformly on $\C$. By \ref{gt:1.0pp}(3), the integral $\int A_KRW_{m_0,K}^{\mathrm{tap}}\,du$ is the node sum with weights $\omega_j$; the finitely many nodes modified by $R$ converge, the unchanged prefix nodes vanish, and since $R(z_j)\to1$ the tail is $O_H(K^{-1/3})$ by \ref{pmix:hbtap}(b). Hence $\int A_KRW_{m_0,K}^{\mathrm{tap}}\,du\to\sum_\ell\omega_\ell(RG_N)(z_\ell)=\int_\R RG_N\,du$. On the measure side all $A_KRW_{m_0,K}^{\mathrm{tap}}$ are nonnegative on $(-\infty,q_{\mathrm{term}}]$, so Fatou's lemma on $(-\infty,-R_0)$ ($R_0>|q_{\mathrm{term}}|+|z_{m_0}|$) and local uniform convergence on $[-R_0,\max S]$ give $\int RG_N\,d\mu\le\int RG_N\,du$ for every $R\in\mathcal R$. Now apply \ref{sr:WR}.
+\end{proof}
+
+\begin{result}[recovery from two-zero Airy windows]{Lemma}\label{pmix:two-zero-recovery}
+Let $\mu$ be a positive Radon measure carried by $(-\infty,B]$ for some finite $B$, and suppose $\int W\,d\mu\le\int W\,du$ for every $W\in\mathcal F_2$ of \ref{ut:ideal}. Then $\int F\,d\mu=\int F\,du$ absolutely for every real $F\in\mathcal G$.
+
+In particular, let $P,Q_{\mathrm{HB}}$ be a strict Hermite--Biehler pair as in \ref{gt:1.0pp}, with $N=P\Ai+Q_{\mathrm{HB}}\Ai'$, ordered zeros $z_i$, and quadrature weights $\omega_i=D(z_i)/N'(z_i)^2$. Take the intrinsic index $m=\max(2\deg P+1,2\deg Q_{\mathrm{HB}}+2)$, with $\deg0=-\infty$ (in the canonical Airy case $N=\Ai$, $m=1$, $z_i=a_i$ and $\omega_i=\Ai'(a_i)^{-2}$). If $\mu$ is carried by $S=\{z_1,\dots,z_{m-1}\}\cup(-\infty,z_m]$, then $\mu=\sum_{i\ge1}\omega_i\delta_{z_i}$. No crossing assumption is needed.
+\end{result}
+\begin{proof}
+\emph{Step 1 (ideal-window pairings).} By \ref{ut:ideal}(b) the assumed inequalities extend to every ideal window at index $2$. Let
+\[
+ P(u)=\Ai(u)^2\frac{\prod_{2<k\le K}(u-b_k)^2}{\prod_{k\le K}(u-a_k)^2}\quad(K\ge2,\ b_k<0),\qquad H=(u-p)(u-q)P,\quad q<\min(p,0).
+\]
+The negative part of $H$ is supported in $[q,p]$, so its $\mu$-integral is finite by local finiteness. The inequality $\int H\,d\mu\le\int H\,du<\infty$ then bounds its positive part. On the unbounded negative tail, $(u-p)(u-q)\asymp u^2$, and the support of $\mu$ is bounded above; hence $u^jP\in L^1(\mu)$ for $j=0,1,2$. The same holds for Lebesgue measure by the Airy decay on both tails. With $d_j:=\int u^jP\,d(\mu-du)$ the inequality reads
+\[
+ d_2-p\,d_1+q\,(p\,d_0-d_1)\le0\qquad(q<\min(p,0)).
+\]
+Letting $q\to-\infty$ at fixed $p$ gives $p\,d_0-d_1\ge0$ for every real $p$, hence $d_0=0$:
+\begin{equation}\label{pmix:P-exact}
+ \int P\,d\mu=\int P\,du\qquad\text{for every such }P .
+\end{equation}
+
+\emph{Step 2 (unweighted zero-sum cardinal isometry).} Put $k_i:=\Ai/(u-a_i)=K(\cdot,a_i)/\Ai'(a_i)$, so $\pm k_i$ is the orthonormal basis of $\mathrm{PW}$ of \ref{lam:Q2}, and $\int k_ik_j\,du=\delta_{ij}$. For $i\ne j$, $(k_i-k_j)^2=(a_i-a_j)^2P_{ij}$ with $P_{ij}=\Ai^2/((u-a_i)^2(u-a_j)^2)$, which is of the form above (take $K\ge\max(i,j,2)$ and $\{b_k:2<k\le K\}=\{a_l:l\le K,\ l\ne i,j\}$). By \eqref{pmix:P-exact}, $k_i-k_j\in L^2(\mu)$ and
+\[
+ \int(k_i-k_j)^2\,d\mu=\int(k_i-k_j)^2\,du=2 .
+\]
+Let $f_c=\sum c_ik_i$ with $c$ real, finitely supported and $\sum c_i=0$, so $f_c=\sum_{i\ge2}c_i(k_i-k_1)\in L^2(\mu)$. The bilinear forms $(f,g)\mapsto\int fg\,d\mu$ and $\int fg\,du$ agree on the generators $k_i-k_1$: the diagonal values are $2$, and for $i\ne j$ the polarisation $\tfrac12[\int(k_i-k_1)^2+\int(k_j-k_1)^2-\int(k_i-k_j)^2]$ has the same value $1$ for both. Hence $\int f_c^2\,d\mu=\int f_c^2\,du=\sum c_i^2$.
+
+\emph{Step 3 (exactness on $\mathcal G$).} Such $f_c$ are dense in $\mathrm{PW}$: a finite sum with coefficient sum $s$ is corrected by $-s/L$ on a block of $L$ unused indices, at squared cost $s^2/L$. Let $f\in\mathrm{PW}$ be real and $f_n\to f$ in $\mathrm{PW}$ with $f_n$ zero-sum. By Step 2, $(f_n)$ is Cauchy in $L^2(\mu)$ and converges there to some $\varphi$; a subsequence converges $\mu$-almost everywhere, while $f_n\to f$ locally uniformly (the kernel bound $|f(u)|^2\le\|f\|^2K(u,\bar u)$ of \ref{lam:Q2}), so $\varphi=f$ $\mu$-a.e. Thus $f\in L^2(\mu)$ and $\int f^2\,d\mu=\|f\|^2=\int f^2\,du$. By polarisation, $\int fg\,d\mu=\int fg\,du$ for real $f,g\in\mathrm{PW}$, with $fg\in L^1(\mu)$ by Cauchy--Schwarz. Every real $F\in\mathcal G$ is a finite real sum of such products (\ref{thm:airy-product}), so
+\begin{equation}\label{pmix:G-exact}
+ \int F\,d\mu=\int F\,du\qquad\text{for every real }F\in\mathcal G .
+\end{equation}
+
+\emph{Step 4 (weights on the intrinsic support).} For the intrinsic $m$, \ref{lem:hb-uniqueness} gives $z_m\le a_1<0$ and $G_N=N^2/\prod_{j=1}^m(z_j-u)\in\mathcal G$. The rational perturbations $RG_N$ of \ref{sr:WR} also lie in $\mathcal G$, and \ref{gt:1.0pp}(3) gives their absolutely convergent quadrature. Thus \eqref{pmix:G-exact} yields $\int RG_N\,d\mu=\sum_\ell\omega_\ell(RG_N)(z_\ell)$ for every $R\in\mathcal R$. Since $\mu$ is carried by $S$, \ref{sr:WR} gives $\mu=\sum_{\ell\ge1}\omega_\ell\delta_{z_\ell}$. The intrinsic-support condition is essential for this uniqueness statement: for example, with $N=\Ai'$ and terminal index $1$ the half-line $(-\infty,a'_1]$ carries both the Airy and Neumann quadrature measures, each satisfying all the window equalities.
+\end{proof}
+
+\begin{result}[spectral rigidity at canonical, Clark, and intrinsic Hermite--Biehler levels]{Theorem}\label{pmix:rigidity}
+Use the common source convention and let $\mu_{\nu_j}$ be the Cardy-normalised window measures \eqref{pmix:win-meas}.
+\begin{enumerate}
+\item[(a)] \emph{(Canonical Airy level.)} Unconditional $L^1$ and Hurwitz functional rigidity (\ref{rig:R}) hold for near-optimal tests in $\overline{\mathcal A}_{w,\mathrm{mix}}$. For any sequence $n_j\to\infty$ of mixed crossing measures $\nu_j$ with gaps $\tau_j\ge T_*(n_j)-o(n_j^{1/3})$, one has $\tau_j=T_*(n_j)+o(n_j^{1/3})$ and $\mu_{\nu_j}\to\mu_A=\sum_{k\ge1}\delta_{a_k}/\Ai'(a_k)^2$ vaguely, with no escaping positive pairing mass and first-cluster raw degeneracy $D_1(r):=\nu_j(\{t:|u_{n_j}(t)-a_1|<r\})$ satisfying
+\begin{equation}\label{pmix:D1}
+ \log D_1(r)=\frac23\operatorname{arcsinh}(1)\,n_j+\frac{2\pi|a_1|}{3\beta}n_j^{1/3}+O(rn_j^{1/3}+\log n_j)
+\end{equation}
+for fixed $0<r<|a_1-a_2|$ (and with error $o(n_j^{1/3})$ along a slowly shrinking window $r_j\downarrow0$). Every attaining real mixed crossing measure has exact one-level Airy clusters at large $n$, with first atomic weight obeying \eqref{dsl:d1-asym} ($A=A_{\mathrm{orig}}$, $b_n=T_{\mathrm{mix}}(n)-T_*(n)=O(1)$; \ref{dsl:one-level-clusters}), and exponentially near-optimal mixed crossing measures obey the same sharp prefactor for their total first-cluster mass (\ref{dsl:near-opt-mass}).
+\item[(b)] \emph{(Clark two-level boundary and rigidity.)} For every $A_1<\Aopt$ and $R_{\mathrm{off}}\ge0$, let $t_{1,n}=\bar\xi n+A_1n^{1/3}+r_n$ with $|r_n|\le R_{\mathrm{off}}$. Every weakly feasible test $g\in\overline{\mathcal A}_{w,\mathrm{mix}}$ with $g(t_{1,n})\ge0$ and $g\ge0$ on $[T_2,\infty)$ obeys $T_2\ge\bar\xi n+A_2^*(A_1)n^{1/3}-D_2$ (uniform on compact $A_1$-ranges); for every $A_2<A_2^*(A_1)$ there exist mixed crossing measures on $\{t_{1,n}\}\cup[\bar\xi n+A_2n^{1/3},\infty)$ with positive mass at $t_{1,n}$; for every $A_2>A_2^*(A_1)$ there is a strict exclusion test in $\overline{\mathcal A}_{w,\mathrm{mix}}$; and along any sequence of mixed crossing measures $\nu_j$ on $\{t_{1,n_j}\}\cup[\tau_j,\infty)$ with $t_{1,n_j}=\bar\xi n_j+A_1n_j^{1/3}+o(n_j^{1/3})$ and $\tau_j\ge\bar\xi n_j+A_2^*(A_1)n_j^{1/3}-o(n_j^{1/3})$, $\mu_{\nu_j}\to\mu_\alpha=\sum_{k\ge1}\delta_{z_k(\alpha)}/K(z_k(\alpha),z_k(\alpha))$ vaguely.
+\item[(c)] \emph{(Intrinsic Hermite--Biehler levels $m_0\ge2$.)} Fix a strict Hermite--Biehler pair $(P,Q_{\mathrm{HB}})$ as in \ref{gt:1.0pp} with $N=P\Ai+Q_{\mathrm{HB}}\Ai'$, intrinsic index $m_0=\max(2\deg P+1,2\deg Q_{\mathrm{HB}}+2)\ge2$, zeros $z_1>z_2>\cdots$, and weights $\omega_k=D(z_k)/N'(z_k)^2$. For prescribed sites $s_{j,n}=\bar\xi n-c_*z_jn^{1/3}+r_{j,n}$ with $r_{j,n}=o(n^{1/3})$ ($1\le j<m_0$), the maximal terminal threshold $B_n:=T_{\mathrm{mix}}(n;s_{1,n},\dots,s_{m_0-1,n})$ of a mixed crossing measure on $\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[B_n,\infty)$ is attained, equals the infinite-order finite-derivative LP limit on that support, and satisfies $B_n=\bar\xi n-c_*z_{m_0}n^{1/3}+o(n^{1/3})$; when $|r_{j,n}|\le R_{\mathrm{off}}$ is bounded, the lower bound sharpens to \eqref{pmix:main-hb}. Along any sequence of mixed crossing measures $\nu_j$ on $\{s_{1,n_j},\dots,s_{m_0-1,n_j}\}\cup[\tau_j,\infty)$ with $r_{i,n_j}=o(n_j^{1/3})$ and $\tau_j\ge\bar\xi n_j-c_*z_{m_0}n_j^{1/3}-o(n_j^{1/3})$ (in particular, attaining or near-attaining measures at $B_n$), $\mu_{\nu_j}\to\sum_{k\ge1}\omega_k\delta_{z_k}$ vaguely; hence every prescribed site $s_{1,n},\dots,s_{m_0-1,n}$ carries strictly positive mass (normalised weight $\to\omega_i>0$) for all sufficiently large $n$, and the first support point of an attaining measure in $[B_n,\infty)$ is $B_n$. The exact common positions, simple and double zeros, raw mass equivalents and inactivity of additional sites in positive lobes are given by \ref{dsl:hb-clusters}; \ref{dsl:hb-mass} controls near-optimal clusters.
+\end{enumerate}
+\end{result}
+\begin{proof}
+For mixtures use \ref{pmix:rebase}: vague convergence of the rebased measures $\mu'_{\nu_j}$ is equivalent to vague convergence of $\mu_{\nu_j}$ and bounded offsets remain bounded. For general dominated sources $n'=n$, $\mu'_{\nu_j}=\mu_{\nu_j}$. All subsequent arguments use the common weight and crossing conclusions of \ref{pmix:weight}, \ref{pmix:crossing}, \ref{pmix:o1}, \ref{pmix:vac}, and the fixed-charge duality of \ref{ds:E}, \ref{ds:primal}, \ref{ds:LP}.
+
+\emph{Proof of (a).} Functional rigidity \ref{rig:R} uses only \ref{vlo:W1}--\ref{vlo:W4} (verified in \ref{pmix:weight}(c)) and \Att\ (supplied by \ref{pmix:o1}), as noted in the second remark of Appendix~\ref{rig:sec}. For mixtures, \ref{rig:R} holds exactly in the rebased parameter $n'=n-12r_{\min}$ (the profiles $\Phi_{n'}$ and errors $E_{n'}$ are those of the theorem at charge $n'$). In the original variable the blow-up profile is $\Phi_n(s)=\alpha\,\Phi_{n'}(\alpha s+\delta)$ with $\alpha=(n'/n)^{1/6}=1-O(1/n)$ and $\delta=O(n^{-1/3})$ (both $s$ and $s'$ are affine in $\sqrt{3t}$, with the same $t$), while $E_{n'}\le KE_n$ for a constant $K$. The rates of \ref{rig:R} are preserved: the map $f\mapsto\alpha f(\alpha\,\cdot+\delta)$ is an isometry of $L^1(\R)$, so $\|\alpha\Phi_{n'}(\alpha\,\cdot+\delta)-\alpha\Phi_*(\alpha\,\cdot+\delta)\|_1=\|\Phi_{n'}-\Phi_*\|_1=O(E_{n'}^{1/6})$ by the global estimate of \suppref{bl:norm}(b), and it remains to compare $\alpha\Phi_*(\alpha s+\delta)$ with $\Phi_*(s)$. Truncate at $R=n^{1/6}$. As $\Phi_*$ and $\Phi_*'$ are bounded on $\R$, the integrand is $O(|\alpha-1|+|\alpha-1||s|+|\delta|)$ on $|s|\le R$, costing $O(R^2|\alpha-1|+R|\delta|)=O(n^{-1/6})$, and since $\Phi_*(s)=O((1+|s|)^{-3/2})$ on $\R$ each tail costs $O(R^{-1/2})=O(n^{-1/12})$. The total extra error is $O(n^{-1/12})$, which is $O(E_n^{1/6})$ because $E_n\ge n^{-1/3}\log n$ gives $E_n^{1/6}\ge n^{-1/18}$. The compact estimates (R1) change by $O(|\alpha-1|+|\delta|)=O(n^{-1/3})$ for the profile and each fixed derivative (Cauchy), again within $E_n^{1/6}$. The same affine map transfers (R2) and (R3). It preserves $\int\Phi$, which is the normalised vacuum ratio $-g_{\mathrm{vac}}/(2\pi M)$, so the vacuum bound of (R2) is unchanged. It preserves zero multiplicities, and moves each zero in a fixed window by $O(|\alpha-1|+|\delta|)=O(n^{-1/3})$, which is within the rates $E_n^{1/12}$ and $E_n^{1/6}$ of (R3). The holomorphy strip is narrower in the original variable by the factor $\sqrt{n'/n}$, and still contains every fixed disc. For spectral rigidity, \ref{pmix:vac} at $(f,r)=(1,0)$ gives \ref{sr:P} and the transfer of $\mathcal F_1$, \ref{pmix:crossing}(a)(2) gives the exact spectral pairing $\int\Psi_g^{\mathrm{mix}}\,d\mu'_{\nu_j}=\int\Psi_g^{\mathrm{mix}}\,du$ for all comb tests, and the normalisation $F_{1,0}^{\mathrm{mix}}\propto\mathfrak q_{\mathrm{mix}}(\xi_*)$ cancels from both sides. The proofs of \ref{sr:Sigma0} and \ref{sr:Sigma} via \ref{ut:ideal}(b), \ref{sr:window-pairing}, and \ref{sr:WR} therefore hold verbatim. For \eqref{pmix:D1}, in the original coordinate $t=nx^2/3$, \eqref{pmix:Vasym} (with $A_{\mathrm{orig}}$) and $J_n=2xn^{1/3}/(3\beta)$ give
+\[
+ \rho_{\mathrm{mix}}(t)J_n(t)=\frac{2\sqrt x}{\sqrt3\,\beta}(2x)^{w-1}A_{\mathrm{orig}}(x)\,n^{-1/6}e^{nL(x)}\bigl(1+O(n^{-1})\bigr)
+\]
+uniformly on bounded $u_n$-windows, since $A_{\mathrm{orig}}$ is bounded away from zero on a fixed neighbourhood of $\xi_*$ and the amplitude in the display is evaluated at $x$. In this chart $x=\xi_*-u_n/(\beta n^{2/3})$ and $L(x)=2\pi x/3$, so the exponent is exactly $nL(x)=\frac23\operatorname{arcsinh}(1)\,n-\frac{2\pi}{3\beta}u_n n^{1/3}$, with no quadratic remainder. Integrating against $\mu_{\nu_j}$ over $|u_{n_j}-a_1|<r$ (vague convergence gives mass $1/\Ai'(a_1)^2$ in the limit on both the open and the closed window, since $r<|a_1-a_2|$) yields \eqref{pmix:D1}, and \ref{dsl:one-level-clusters} and \ref{dsl:near-opt-mass} supply the exact one-level cluster and first-mass asymptotics.
+
+\emph{Proof of (c) (and hence (b)).} We prove (c) for every fixed $m_0\ge2$; setting $(P,Q_{\mathrm{HB}})=(\cos\alpha,-\sin\alpha)$ ($m_0=2$, $N=\psi_\alpha$) then yields (b) as a special case (with $\alpha$ chosen so that $z_1=-A_1/c_*$, whence $A_2^*(A_1)=-c_*z_2$). Uniformity of $D_2$ on compact $A_1$-ranges follows from \ref{wone:genlower}(2) applied to $(w,V_{\mathrm{mix}})$ in the rebased parameter: by \ref{pmix:rebase}(b) the offset becomes $R_{\mathrm{off}}+12\bar\xi r_{\min}+1$, uniformly for $A_1$ in a compact set because $A_1(n^{1/3}-(n')^{1/3})=O(n^{-2/3})$, and the conclusion transfers back with $D_2$ enlarged by $12\bar\xi r_{\min}+1$. For the positive mass at $t_{1,n}$ when $A_2<A_2^*(A_1)$, let $\nu_n$ be an attaining measure at $B_n$ for the single prescribed site $s_{1,n}=t_{1,n}$. By the lower bound below, $B_n\ge\bar\xi n+A_2^*(A_1)n^{1/3}-D_2>\bar\xi n+A_2n^{1/3}$ for large $n$, so $\nu_n$ is a mixed crossing measure on $\{t_{1,n}\}\cup[\bar\xi n+A_2n^{1/3},\infty)$. If $\nu_n(\{t_{1,n}\})=0$ for $n$ along some sequence $n_j\to\infty$, then these $\nu_{n_j}$ satisfy the hypotheses of the occupancy statement of (c) at $m_0=2$ (with $\tau_j=B_{n_j}$ and $r_{1,n}=O(1)$), which gives positive mass at $t_{1,n_j}$ for large $j$, a contradiction; hence $\nu_n(\{t_{1,n}\})>0$ for all large $n$.
+
+\emph{Lower bound and attainment.} For arbitrary $o(n^{1/3})$ offsets $r_{j,n}$, \ref{bl:norm}(a) (applied in the rebased parameter $n'$, where \ref{pmix:weight}(c) supplies \ref{vlo:W1}--\ref{vlo:W4}) immediately yields $B_n\ge\bar\xi n-c_*z_{m_0}n^{1/3}-o(n^{1/3})$. When $|r_{j,n}|\le R_{\mathrm{off}}$ is bounded, \ref{wone:ftlfw} applies to the rebased mixture by \ref{pmix:weight}(c) and strengthens the lower bound to $B_n\ge\bar\xi n-c_*z_{m_0}n^{1/3}-D_-$. In both cases, for large $n$ every prescribed site is positive, so \ref{ds:E}(b) and \ref{ds:LP} show that $B_n$ is attained by a mixed crossing measure on $\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[B_n,\infty)$ and equals the infinite-order constrained derivative LP limit.
+
+\emph{Rigidity and the upper bound.} Let $\nu_j$ be mixed crossing measures on $\{s_{1,n_j},\dots,s_{m_0-1,n_j}\}\cup[\tau_j,\infty)$ with $r_{i,n_j}=o(n_j^{1/3})$ and $\tau_j\ge\bar\xi n_j-c_*z_{m_0}n_j^{1/3}-o(n_j^{1/3})$. In the rebased chart $u_{n'_j}$ the supports of $\mu'_{\nu_j}$ are uniformly bounded above, with all finite limit points in $S:=\{z_1,\dots,z_{m_0-1}\}\cup(-\infty,z_{m_0}]$. For large $j$ every prescribed site lies below $\tau_j$ (as $z_{m_0-1}>z_{m_0}$ and the offsets are $o(n_j^{1/3})$), so in (b) $t_{1,n_j}$ is the lowest admissible site; the occupancy conclusion below shows that it is indeed a support point. Only two simple zeros are used below; $m_0$ enters through $S$ and through the weights of \ref{sr:WR}.
+
+\emph{Two-zero pairing.} Fix $z_{m_0}<q_0<p_0<z_{m_0-1}$ with $q_0<0$. A window $W_0\in\mathcal F_2$ of \ref{ut:ideal} with simple zeros $p_0>q_0$ and detuned pair factors is strictly positive on $S$, since $(u-p_0)(u-q_0)>0$ on $S$. By \ref{pmix:vac} at $(f,r)=(2,1)$ (the transfer of \ref{ut:T2}, tests positive for $t\ge t(q)+1$), \ref{pmix:crossing}(a)(2) (an equality, so no sign condition on the tests at the prescribed sites is needed), \ref{sr:window-pairing}, the measures $\mu'_{\nu_j}$ are locally bounded, and every vague subsequential limit $\mu$ is carried by $S$ and satisfies $\int W\,d\mu\le\int W\,du$ for every $W\in\mathcal F_2$. By \ref{pmix:two-zero-recovery}, every such limit equals $\sum_{\ell\ge1}\omega_\ell\delta_{z_\ell}$. Every subsequential limit agrees, so $\mu'_{\nu_j}\to\sum_{\ell\ge1}\omega_\ell\delta_{z_\ell}$ vaguely along the full sequence, and hence so does $\mu_{\nu_j}$. Isolating each $z_i$ ($i<m_0$) by a small neighbourhood disjoint from the other nodes and from $(-\infty,z_{m_0}]$ shows that $s_{i,n}$ carries normalised mass tending to $\omega_i>0$, hence strictly positive mass for large $n$.
+
+\emph{Upper bound and first support point.} Suppose $B_{n_j}\ge\bar\xi n_j-c_*(z_{m_0}-\delta)n_j^{1/3}$ along a subsequence, for some small $\delta>0$. Attaining measures $\nu_j$ at $B_{n_j}$ exist by the lower bound and attainment above, and satisfy the hypotheses above with $\tau_j=B_{n_j}$, so $\mu'_{\nu_j}\to\sum_\ell\omega_\ell\delta_{z_\ell}$. But $\operatorname{supp}\mu'_{\nu_j}$ misses $(z_{m_0}-\delta/2,z_{m_0}+\delta/2)$ for large $j$, because $u_{n'_j}(B_{n_j})\le z_{m_0}-\delta+o(1)$ and the prescribed sites tend to $z_i$, $i<m_0$. Vague convergence then gives mass $0$ to this neighbourhood of $z_{m_0}$, contradicting $\omega_{m_0}>0$. Hence $B_n\le\bar\xi n-c_*z_{m_0}n^{1/3}+o(n^{1/3})$, which with the lower bound gives \eqref{pmix:main-hb}. In particular no mixed crossing measure exists on $\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[\tau,\infty)$ once $\tau>\bar\xi n-c_*z_{m_0}n^{1/3}+\epsilon n^{1/3}$, and for every $\tau>B_n$ there is a test $g\in\overline{\mathcal A}_{w,\mathrm{mix}}$ with $g_{\mathrm{vac,mix}}>0$ and $g\ge0$ on $\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[\tau,\infty)$ (the exclusion statement of (b) at $m_0=2$): $B_n=T_F$ of \ref{ds:E}(b) is the infimum of the thresholds admitting such a strictly feasible test, and equals the maximal crossing-measure threshold by strong duality. Finally, for an attaining measure at $B_n$ the first support point in $[B_n,\infty)$ cannot exceed $B_n$ by maximality of $B_n$.
+\end{proof}
+
+\begin{proof}[Proof of \ref{pmix:main}]
+Part (1) is \ref{pmix:o1}. Part (2) combines \ref{pmix:duality}, \ref{int:strict-weak}, \ref{int:reserve}, \ref{int:main}, and \ref{int:obstr}. Parts (3)--(5) combine \ref{pmix:rigidity}, \ref{dsl:one-level-clusters}, \ref{dsl:near-opt-mass}, and \ref{int:hb-reserve}; the exact HB clusters and integerisation at fixed sites follow from \ref{dsl:hb-clusters} and \ref{int:hb-integer}.
+\end{proof}
+
+\subsection{Laplace-positive compactly supported sources}
+
+The preceding leading-order arguments depend on the Cardy weight and the bounded comb vacuum term, not on a finite number of positive components. The following gives an extension without any new fold or comb estimates.
+
+\begin{result}[Uniform Cardy comparison from real-temperature positivity]{Proposition}\label{pmix:floor-criterion}
+For a fixed finite real signed shift measure $\lambda$ supported on a compact
+interval $[0,S_\lambda]$ and a fixed integer $w\ge1$, existence of a comparison product
+and a constant $d_\lambda>0$ in \eqref{ds:source-floor} for all sufficiently
+large $a$ is equivalent to
+\begin{equation}\label{ds:uniform-floor}
+ \lambda(\{0\})>0,\qquad A(x):=\int e^{-4\pi rx}\,d\lambda(r)>0
+ \quad(x>0).
+\end{equation}
+In fact, if $m$ is the order of vanishing of $A$ at zero, then for
+every $h>0$ the product $Q_0(q)=(1-q^h)^m$ gives a two-sided
+comparison, coefficientwise in $V(t)/t^{w-1}$ and hence pointwise:
+\begin{equation}\label{pmix:two-sided-source}
+ d_\lambda V_{w,Q_0}(t)\le V_{w,\lambda}(t)\le
+ D_\lambda V_{w,Q_0}(t)\qquad(t>0)
+\end{equation}
+with positive constants (depending on $\lambda,h,w$) independent
+of $a$ for all large $a$. In particular $V_{w,\lambda}(t)\ge c_0t^{m+w-1}$ for small $t>0$, since $V_{w,Q_0}(t)/t^{m+w-1}$ has a positive limit at $t=0$ (cf.\ \ref{pmix:weight}(a)).
+Here $m=0$ when $A(0)>0$.
+This gives a charge-independent source criterion for the leading-order
+results below; it does not require the complex zero-free collar used in
+the five-term analysis.
+\end{result}
+\begin{proof}
+For necessity, fix one charge $a\ge\max(S_\lambda,S_0)$ at which \eqref{ds:source-floor} holds (one suffices). Both $V=V_{w,\lambda}$ and the comparison source $V_{w,Q_0}$, which is the case $\lambda_0$ of the signed measure of $Q_0$, are dominated by a multiple of $K^{(w)}_a$, so the Laplace identity of Appendix~\ref{ds:sec},
+$\int_0^\infty e^{-2\pi bt}\,2\pi V(t)\,dt=b^{-w}v(1/b)$ with $v(\beta)=e^{2\pi a\beta}\int e^{-2\pi r\beta}\,d\lambda(r)=e^{2\pi a\beta}A(\beta/2)$, holds for both. Integrating the floor $V\ge d_\lambda V_{w,Q_0}$ against the positive kernel $e^{-2\pi bt}$ gives, with $x=1/(2b)$,
+\[
+ e^{4\pi ax}A(x)\ \ge\ d_\lambda\,e^{4\pi ax}\,Q_0(e^{-4\pi x}),\qquad\text{that is}\qquad A(x)\ge d_\lambda Q_0(e^{-4\pi x})>0\quad(x>0),
+\]
+since $Q_0(q)=\prod_l(1-q^{\mu_l})>0$ on $(0,1)$. As $x\to\infty$, $e^{-4\pi rx}\to\mathbf 1_{\{r=0\}}$ boundedly, so dominated convergence for the finite signed measure $\lambda$ gives $A(x)\to\lambda(\{0\})$, while $Q_0(e^{-4\pi x})\to1$; hence $\lambda(\{0\})\ge d_\lambda>0$.
+
+Conversely, under \eqref{ds:uniform-floor} let $m$ be the order of the
+zero of $A$ at zero ($m=0$ if $A(0)>0$). Thus
+$\int r^j\,d\lambda=0$ for $j<m$ and
+$b_m:=(-1)^m\int r^m\,d\lambda$, and $b_m>0$ because
+$A(x)=\frac{b_m(4\pi x)^m}{m!}(1+O(x))>0$ for small $x>0$. The order is finite since $A$ is entire
+and not identically zero. Choose any $h>0$ and compare with
+$Q_0(q)=(1-q^h)^m$, whose signed shift measure is
+$\lambda_0=\sum_{j=0}^m(-1)^j\binom mj\delta_{jh}$.
+For $a>\max(S_\lambda,mh)$ set
+$U_{a,k}=\int(1-r/a)^k\,d\lambda(r)$, and similarly $U^0_{a,k}$ for
+$\lambda_0$. Both vanish for $k<m$. For $k\ge m$, repeated integration of
+the finite differences gives
+\begin{equation}
+ 0\le U^0_{a,k}=\frac{(k)_m}{a^m}
+ \int_{[0,h]^m}\left(1-\frac{s_1+\cdots+s_m}{a}\right)^{k-m}
+ d\boldsymbol s\le h^m\frac{(k)_m}{a^m},
+\end{equation}
+where $(k)_m=k(k-1)\cdots(k-m+1)$ and the empty-product convention includes
+$m=0$. Also $U^0_{a,k}\le 2^m$. For $k/a\le\delta$, Taylor's formula gives
+\begin{equation}
+ \left|U_{a,k}-\frac{b_m(k)_m}{m!a^m}\right|
+ \le\frac{(k)_{m+1}}{(m+1)!a^{m+1}}
+      \int r^{m+1}\,d|\lambda|(r).
+\end{equation}
+Here the remainder vanishes for $k=m$. Taking $\delta>0$ small makes
+the right side at most half the leading term. In the integral for
+$U^0_{a,k}$ the integrand is between $1-(k-m)mh/a$ and $1$
+by Bernoulli's inequality, so by decreasing $\delta$ if necessary
+both coefficients are bounded above and below by positive constants
+times $(k)_m/a^m$. More precisely, for $k\ge m$ in this range,
+\begin{equation}
+ \frac{U_{a,k}}{U^0_{a,k}}
+ =\frac{b_m}{m!h^m}\bigl(1+O(k/a)\bigr).
+\end{equation}
+
+For $\delta\le k/a\le R$ the uniform expansion
+$(1-r/a)^k=e^{-rk/a}(1+O_R(a^{-1}))$ gives
+$U_{a,k}=A(k/(4\pi a))+O_R(a^{-1})$, bounded below by a positive
+constant for sufficiently large $a$; the same holds for $U^0_{a,k}$,
+with limiting amplitude $(1-e^{-hk/a})^m$. Both coefficients
+are bounded above by their total variations. Finally, when $k/a\ge R$,
+\begin{equation}
+ U_{a,k}\ge\lambda(\{0\})-\int_{(0,S_\lambda]}e^{-Rr}\,d|\lambda|(r)
+ \ge \tfrac12\lambda(\{0\})
+\end{equation}
+for $R$ sufficiently large (by dominated convergence, since $e^{-Rr}\to0$ for $r>0$; no atomicity of $\lambda$ is used), and the same argument applies to $\lambda_0$,
+whose atom at zero is one. The total variation upper bounds again hold.
+Thus all three ranges give
+$d_\lambda U^0_{a,k}\le U_{a,k}\le D_\lambda U^0_{a,k}$.
+Multiplying by $(2\pi t)^{w-1}(4\pi^2at)^k/(k!\Gamma(k+w))$ and summing
+the Bessel series proves \eqref{pmix:two-sided-source}. In particular
+the two Cardy-weighted $L^1$ norms are uniformly equivalent.
+\end{proof}
+
+\begin{result}[leading thermal and HB transfer for Laplace-positive sources]{Corollary}\label{pmix:dominated}
+
+Fix an integer $w\ge1$ and a finite real signed shift measure $\lambda$ of compact support in $[0,\infty)$ with $\lambda(\{0\})>0$ and
+$A(x)=\int e^{-4\pi rx}\,d\lambda(r)>0$ for all $x>0$.
+Equivalently, assume $(H_{w,\lambda})$ of Appendix~\ref{ds:sec} for all
+sufficiently large $n=12a$, with the same fixed comparison product and
+constant, by \eqref{ds:uniform-floor}. Put $C_\lambda=\|\lambda\|_{\rm TV}$.
+Then:
+\begin{enumerate}
+\item[(a)] The test class equals the class for $Q=1$. The axioms \ref{vlo:W1}--\ref{vlo:W4}, the real and local complex Cardy asymptotes of \ref{pmix:weight}(b), the crossing sum rule \ref{fw:crossing}, and the fixed-design transfer \ref{pmix:vac} hold with $V=V_n$, $n'=n$, and amplitude $A$. The comb term in \eqref{pmix:comb-vac} is $\frac12\int h_0(-a+r)\,d\lambda(r)$, bounded in absolute value by $C_\lambda$.
+\item[(b)] The two-sided $O(1)$ estimate of \ref{pmix:o1} holds for the weak and strict thresholds. Fixed-charge strong duality, primal attainment, discreteness and derivative-limit equality are those of \ref{ds:E}, \ref{ds:primal} and \ref{ds:LP}.
+\item[(c)] All threshold, functional and spectral rigidity conclusions of \ref{pmix:rigidity} at the canonical, Clark and all fixed intrinsic Hermite--Biehler levels hold, in the same chart and with the normalised measure $(u_n)_*(d\nu/(2\pi VJ_n))$. In particular the $o(n^{1/3})$ prescribed offsets and the bounded-offset lower estimates in that theorem are unchanged.
+\end{enumerate}
+The sharper minimum-component lower constant of \ref{pmix:o1} is a statement about positive sums of components and is not asserted for general signed sources. Nor is a five-term expansion asserted.
+\end{result}
+\begin{proof}
+The uniform floor follows from \eqref{ds:uniform-floor}. The conclusions collect the common-source statements of \ref{pmix:weight}(a)--(c), \ref{pmix:crossing}, \ref{pmix:o1}, \ref{pmix:vac}, and \ref{pmix:rigidity} (with $n'=n$, $A_{\rm orig}=A$); the fixed-charge conclusions are \ref{ds:E}, \ref{ds:primal}, \ref{ds:LP}. The explicit integral formula for the comb term is \eqref{pmix:comb-vac}. The mixture-only component comparisons in \ref{pmix:o1} are not used in the common-source proof.
+\end{proof}
+
+For example, $\lambda=\delta_0-\epsilon\delta_r$ with $r>0$ and $0<\epsilon<1$ satisfies the uniform floor with $Q_0=1$, $d_\lambda=1-\epsilon$. Also
+$\lambda=\delta_0-2\delta_1+2\delta_2-\delta_3$ is allowed:
+$A(x)=(1-q)(1-q+q^2)>0$, $q=e^{-4\pi x}$, although its cumulative signed
+mass is negative on $(1,2)$. This also includes positive mixtures of product vacua parametrised continuously, provided their total shift and total variation are uniformly bounded, with a fixed unshifted comparison component of positive weight. The positive unshifted atom and real Laplace positivity, rather than the signs of the individual coefficients, are the conditions for the uniform floor.
+
+\subsection{Exact boundary minima for mixtures and dominated sources}\label{pmix:s-boundary}
+
+The leading-order source transfer above does not require a zero-free complex collar. The same is true of the exact boundary problem of \ref{ctu:common-functional}, although not of its use in the finite-$n$ five-term proof. We record the boundary consequence separately.
+
+\begin{result}[boundary functional and odd outer jets for the common source class]{Proposition}\label{pmix:jets}
+
+Let $\lambda$ satisfy the comparison floor \eqref{ds:source-floor} of $(H_{w,\lambda})$ at one admissible charge (in particular, a positive mixture rebased to $\min_i r_i=0$). Then $A(x)=\int e^{-4\pi rx}\,d\lambda(r)$ satisfies the hypotheses of \ref{ctu:jets} and \ref{ctu:common-functional}. The outer function and its odd jets are given by \eqref{ctu:IA13} and \eqref{ctu:g13A}; the exact minimum of $\mathcal J_{w,A}$ is
+\[
+ j(w,A):=\inf_{\mathcal F\in\mathcal H_{\mathrm{adm}}(\Omega)}\mathcal J_{w,A}[\mathcal F]
+       =\alpha_{\mathrm{tip}}g_1(w,A).
+\]
+The full defect identity \eqref{ctu:common-defect}, its equality criterion and the regularisation estimate \eqref{ctu:J-quad} hold for this amplitude.
+On the convex slice of common-source amplitudes normalised by
+$A(\xi_*)=1$, this boundary minimum is strictly concave; this is
+not a claim about the finite-charge optimal gap. In fact,
+for $A_s=(1-s)A_0+sA_1$,
+\begin{equation}
+ \frac{d^2}{ds^2}j(w,A_s)=
+ -\frac{8\alpha_{\mathrm{tip}}}{\pi}
+ \int_0^\infty\frac{(A_1(x(t))-A_0(x(t)))^2}{A_s(x(t))^2}
+ \frac{dt}{t^2}.
+\end{equation}
+
+For a rebased positive mixture, write $A_i(x)=e^{-4\pi r_i x}Q_i(e^{-4\pi x})$ and
+\[
+ p_i=\frac{d_iA_i(\xi_*)}{A(\xi_*)},\qquad \sum_i p_i=1 .
+\]
+Let $p_i(t)=d_iA_i(x(t))/A(x(t))$ for $t\ge0$, with $x(t)$ as in \ref{ctu:jets}. Then
+\begin{equation}\label{pmix:jensen}
+ \begin{aligned}
+ j(w,A)-\sum_i p_i\bigl[c_0^*(w,Q_i)-12\bar\xi r_i\bigr]
+ &=\frac{8\alpha_{\mathrm{tip}}}{\pi}\int_0^\infty
+     \sum_i p_i\log\frac{p_i}{p_i(t)}\,\frac{dt}{t^2}\ \ge0 .
+ \end{aligned}
+\end{equation}
+The sum in the integrand is the relative entropy of $p$ with respect to $p(t)$. Equality holds precisely when all normalized component amplitudes $A_i(x)/A_i(\xi_*)$ coincide on $[\xi_*,\infty)$.
+\end{result}
+\begin{proof}
+The necessity argument of \ref{pmix:floor-criterion} at that charge gives $A(x)\ge d_\lambda Q_0(e^{-4\pi\xi_*})>0$ on $x\ge\xi_*$. The finite signed measure on $[0,S_\lambda]$ gives an entire amplitude, with $|A(x)|\le\|\lambda\|_{\mathrm{TV}}$ and $|A'(x)|\le4\pi S_\lambda\|\lambda\|_{\mathrm{TV}}$ there. Thus \ref{ctu:jets} and \ref{ctu:common-functional} apply without requiring a finite number of shifts or any positive separation of the nonzero shifts from zero.
+For normalised amplitudes the second derivative follows from
+\eqref{ctu:g13A} by writing $I_1(A_s)=\int\log A_s(x(t))\,dt/t^2$
+by parts. Differentiation is dominated at zero by
+$A_1(x(t))-A_0(x(t))=O(t^2)$ and at infinity by the uniform upper
+and lower bounds on $A_s$. Equality in the second derivative forces
+$A_1=A_0$ on the band and hence everywhere by analyticity.
+
+For the comparison write $f_i(t)=\log(A_i(x(t))/A_i(\xi_*))$ and $f=\log\sum_i p_ie^{f_i}$. Then $p_i(t)=p_i e^{f_i(t)-f(t)}$, so
+\[
+ f-\sum_i p_i f_i=\sum_i p_i\log\frac{p_i}{p_i(t)}\ge0
+\]
+by $-\log x\ge1-x$, with equality exactly when $p_i(t)=p_i$ for all $i$. All the logarithms are $O(t^2)$ at zero and $O(1+\log t)$ at infinity; their derivatives are $O(t)$ and $O(t^{-1})$, respectively, by the formula for $x(t)$ and the component amplitudes. Thus the endpoint terms vanish and integration by parts gives $\int f\,dt/t^2=I_1(A)$ and $\int f_i\,dt/t^2=\int f_i'\,dt/t$, all over $(0,\infty)$.
+
+Write $f_i=-4\pi r_i(x(t)-\xi_*)+\sum_\ell f_{\mu_{i,\ell}}$. By $t=\sinh u$, $v=\tanh(u/2)$,
+\[
+ \int_0^\infty \frac{x'(t)}{t}\,dt
+ =\frac{1}{2\pi}\int_0^\infty\frac{du}{\sqrt{\cosh u(1+\cosh u)}}
+ =\frac{1}{\pi\sqrt2}\int_0^1\frac{dv}{\sqrt{1+v^2}}
+ =\frac{\xi_*}{\sqrt2}.
+\]
+Consequently, using \eqref{ctu:tau}, \eqref{ctu:g13A}, $\alpha_{\mathrm{tip}}=\xi_*/(4\sqrt2)$ and $\bar\xi=\xi_*^2/3$,
+\[
+ \alpha_{\mathrm{tip}}(2w-3-2/\pi)+
+ \frac{8\alpha_{\mathrm{tip}}}{\pi}\int_0^\infty f_i(t)\frac{dt}{t^2}
+ =c_0^*(w,Q_i)-12\bar\xi r_i.
+\]
+This uses only the convergent logarithmic integral for the shifted component, not the bounded-below amplitude hypothesis of \ref{ctu:jets}. Integrating the pointwise identity now gives \eqref{pmix:jensen}. The defect is continuous and nonnegative for $t>0$, so equality forces $p_i(t)=p_i$ for every $t>0$ and all $i$. Since $x([0,\infty))=[\xi_*,\infty)$, this is exactly the stated equality criterion.
+\end{proof}
+
+The integral formula for $I_1$ shows that $j(w,A)$ is monotone and (strictly, by the second-variation formula in \ref{pmix:jets}) concave in the normalized positive amplitude $A(x)/A(\xi_*)$, and that its amplitude-dependent part is additive under multiplication of amplitudes. Inequality \eqref{pmix:jensen} is a comparison of exact boundary minima, not an improvement to the finite-charge mixture gap bound \eqref{pmix:liminf}: such an improvement would require a link between the boundary minimum and the finite-charge threshold for general mixtures.
+
+\begin{remarkx}[non-scope and conditional wider-mixture collar remark]{Remark}\label{pmix:nonscope}
+\ref{pmix:jets} determines only the exact boundary functional $\mathcal J_{w,\mathrm{mix}}$ and its odd jets; it does \emph{not} establish a five-term expansion $\Delta_{\mathrm{mix}}=n/\Lambda_V+\Aopt n^{1/3}+c_0^*+c_1^{\mathrm{Langer}}n^{-1/3}+d_2^*n^{-2/3}+O(n^{-1}\log n)$ for general positive mixtures. Unlike a single product $Q(e^{-4\pi b})$, which is zero-free on the entire right half-plane $\Rl b>0$, a positive sum of shifted exponentials $A(b)=\sum_i d_ie^{-4\pi r_ib}Q_i(e^{-4\pi b})$ can vanish in $\Rl b>0$—and even inside the strip collar $|\Impart v|\le\frac18$ required by \ref{ctu:main} (Section~\ref{ctu:s4}, \ref{cts:smooth-env}). For example, the positive two-component mixture $A(b)=1+d\,e^{-12\pi b}$ ($r_1=0,r_2=3,Q_1=Q_2=1$) vanishes at $b=F(v)$ for $v=1+iy_*$ with $y_*\simeq0.083928<\frac18$ and $d=\exp(12\pi\Rl F(1+iy_*))>0$, creating a logarithmic branch point of $\log A(F(v))$ strictly inside the collar $|\Impart v|\le\frac18$.
+
+\emph{Conditional remark on a zero-free subclass.} For the narrower class $A(b)=Q(e^{-4\pi b})\bigl(d_0+\sum_{i>0}d_ie^{-4\pi r_ib}\bigr)$ ($d_0>0$, $d_i,r_i>0$) obeying the domination condition $\sum_{i>0}d_ie^{-4\pi r_ib_{\min}}<d_0$ on a half-plane $\Rl b\ge b_{\min}>0$ containing the collar image $F(\{|\Impart v|\le\frac18\})$, the extra factor has strictly positive real part, bounded inverse, and holomorphic logarithm on $\Rl b\ge b_{\min}$, removing this specific complex-zero obstruction (and the amplitude identities \ref{ctu:weight}, \ref{ctu:jets}, \eqref{ctu:Csub-wQ} apply). However, transferring \ref{cts:edge-hankel}--\ref{cts:upper-vac} in full still requires verifying all contour hypotheses on that collar and is \emph{not} proved here; accordingly no unconditional five-term expansion is claimed for mixtures. Weights $w$ growing with $n$ are not treated here; for signed sources satisfying a uniform positive comparison floor, \ref{pmix:dominated} gives the leading finite-charge package and \ref{pmix:jets} gives the exact boundary functional only. Positivity or domination on the real line does not ensure the higher-order collar estimates.
+\end{remarkx}
+

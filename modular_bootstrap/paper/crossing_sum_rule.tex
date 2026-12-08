@@ -1,0 +1,166 @@
+\section{The crossing sum rule}\label{fw:s11}
+
+The thermal crossing equation fixes the odd Laguerre moments of the spectrum.
+Positive Mehler regularisation extends this identity from polynomial-Gaussian
+tests to the Fourier-odd tests used in the paper. \ref{fw:abel} gives the argument for positive measures on a product of radial
+blocks. \ref{fw:crossing} specialises it to the reduced crossing
+equation at fixed weight $w$ and vacuum factor $Q$ (the setting \Hw\ of
+Appendix~\ref{n1:sec}, which contains spinless Virasoro as $w=1$,
+$Q=(1-q)^2$) and gives the sum rules \eqref{eq:crossing-inequality} and
+\eqref{eq:crossing-equality} of Section~\ref{sec:setup}. It is stated for an
+arbitrary positive measure obeying reduced crossing, so the counting measure of
+an admissible spectrum and any crossing measure (Appendix~\ref{ds:sec}) are
+instances. Its three parts serve different purposes: the one-sided inequality
+(1) excludes gaps, the exact identity (2) lets tests of either sign recover
+spectral weights, and complementary slackness (3) restricts the support of an
+attaining measure to the zeros of the test. \ref{fw:FWC} uses
+part (1) to show that a test which is nonnegative above $T$ and has positive
+vacuum pairing excludes every spectrum with gap at least $T$.
+
+\begin{result}[Mehler crossing sum rule]{Lemma}\label{fw:abel}
+Write $x=(x_1,\ldots,x_m)\in\prod_j\R^{d_j}$ with each $d_j\ge1$, and let
+$e_{\boldsymbol\beta}(x)=\exp(-\sum_j\beta_j|x_j|^2/2)$. The unitary Fourier
+transform satisfies $\widehat e_{\boldsymbol\beta}=
+(\prod_j\beta_j^{-d_j/2})e_{\boldsymbol\beta^{-1}}$.
+Let $\nu$ and $\rho$ be positive Borel measures on $\R^D$, $D=\sum_jd_j$, both
+integrating $e^{-\epsilon|x|^2}$ for every $\epsilon>0$. (All integrands below
+are block-radial, so only the images of $\nu$ and $\rho$ in the block radii
+matter; no radiality of the measures is assumed.) The thermal equalities
+\begin{equation}\label{fw:thermal}
+ \int(e_{\boldsymbol\beta}-\widehat e_{\boldsymbol\beta})\,d(\nu-\rho)=0
+ \qquad(\beta_j>0)
+\end{equation}
+are equivalent to equality of all odd product Laguerre moments (odd total
+index). For each bounded continuous block-radial $f\in L^2(dx)$ with
+$\widehat f=-f$ (the Plancherel transform, which is the unitary Fourier transform
+when also $f\in L^1$), let $A_rf(x)=\int K_r(x,y)f(y)\,dy$ be its Mehler mean,
+with the Gaussian kernel \eqref{fw:mehler}. It multiplies the Hermite degree $k$
+by $r^{k/2}$; equivalently, it multiplies the block-radial Laguerre function of
+total index $n$ (Hermite degree $2n$) by $r^{n}$. Then
+\begin{enumerate}
+\item $\int A_rf\,d\nu=\int A_rf\,d\rho$ for $0<r<1$, with absolute convergence.
+\item If $f$ is real, $f_-:=\max(-f,0)$ is compactly supported, and
+$\int A_rf\,d\rho\to\int f\,d\rho$ with $f\in L^1(\rho)$, then
+$\int |f|\,d\nu<\infty$ and $\int f\,d\nu\le\int f\,d\rho$.
+\item If $|f(x)|\le C W(x)$ for a weight $W(x)=(1+|x|^2)^b e^{d|x|}$
+integrable against both measures, then $\int f\,d\nu=\int f\,d\rho$.
+\end{enumerate}
+The same statements hold with $e_{\boldsymbol\beta}+\widehat e_{\boldsymbol\beta}$
+in \eqref{fw:thermal} and even Laguerre moments and Fourier-even tests.
+\end{result}
+
+\begin{proof}
+Put $w_j=d_j/2$ and $z_j=(\beta_j-1)/(\beta_j+1)$. The generating function
+\begin{equation}
+ \sum_{k\ge0}z^k L_k^{(w-1)}(u)e^{-u/2}
+ =(1-z)^{-w}\exp\!\left(-\frac{1+z}{1-z}\frac u2\right)
+\end{equation}
+expresses $(e_{\boldsymbol\beta}-\widehat e_{\boldsymbol\beta})/
+\prod_j(1-z_j)^{w_j}$ as twice the odd-total-index part of the product
+series with $u_j=|x_j|^2$. On $|z|=\theta<1$, the coefficient of $z^k$
+is bounded by $\theta^{-k}(1-\theta)^{-w}e^{-\epsilon_\theta u}$, where
+$\epsilon_\theta=(1-\theta)/(2(1+\theta))$. Thus both measures integrate
+the series termwise for $|z_j|<\theta$. Comparing coefficients gives the
+moment equivalence, since $\theta$ can be arbitrarily close to $1$.
+
+The Mehler kernel in dimension $D$ is
+\begin{equation}\label{fw:mehler}
+ K_r(x,y)=(\pi(1-r))^{-D/2}
+ \exp\!\left[-\frac{(1+r)(|x|^2+|y|^2)-4\sqrt r\,x\cdot y}{2(1-r)}\right].
+\end{equation}
+Completing the square gives
+\[
+ A_re_{\boldsymbol\beta}=\kappa_{\boldsymbol\beta}e_{\boldsymbol\beta'},\qquad
+ \beta'_j=\frac{1-r+\beta_j(1+r)}{1+r+\beta_j(1-r)},\qquad
+ \kappa_{\boldsymbol\beta}=\prod_j\Bigl(\frac{2}{1+r+\beta_j(1-r)}\Bigr)^{d_j/2}.
+\]
+With $z_j=(\beta_j-1)/(\beta_j+1)$ and $z'_j=(\beta'_j-1)/(\beta'_j+1)$,
+direct algebra gives $z'_j=rz_j$ and
+$\kappa_{\boldsymbol\beta}\prod_j(1-z_j)^{-w_j}=\prod_j(1-rz_j)^{-w_j}$.
+For $|z_j|<1$ the product Laguerre generating series converges in $L^2(dx)$;
+applying the unitary Fourier transform ($z_j\mapsto-z_j$) and the
+$L^2$-bounded operator $A_r$ ($z_j\mapsto rz_j$) termwise shows that each
+product radial Laguerre function of index $(k_j)$ has Fourier eigenvalue
+$(-1)^{\sum_jk_j}$ and $A_r$-eigenvalue $r^{\sum_jk_j}$.
+
+For (1), the Gaussian integral
+$\|K_r(x,\cdot)\|_2=(\pi(1-r^2))^{-D/4}e^{-\epsilon_r|x|^2}$,
+where $\epsilon_r=(1-r)/(2(1+r))$, gives
+\[
+ \left|\int A_r h\,d(\nu-\rho)\right|
+ \le C_r\|h\|_2\int e^{-\epsilon_r|x|^2}\,d(\nu+\rho).
+\]
+Thus the pairing is continuous on $L^2(dx)$, and each integral is absolutely
+convergent. The normalized product radial Laguerre functions form an
+orthonormal basis of the block-radial $L^2$ space, and those of odd total
+index form an orthonormal basis of its Fourier-odd subspace. On each of
+these basis functions the pairing vanishes by the odd moment identities
+above and the eigenvalue $r^{\sum_jk_j}$. Continuity proves (1).
+
+For (2) and (3), the mass of $K_r(x,\cdot)$ is bounded and tends to one at each $x$. For $r\ge1/2$, the kernel
+is bounded by $C(1-r)^{-D/2}\exp(-c|x-y|^2/(1-r))$. It follows that
+$A_rf\to f$ pointwise and that $A_rf_-$, with $f_-$ supported in a fixed
+ball, is dominated outside a larger ball by a decaying Gaussian,
+uniformly for $r\ge1/2$. Thus $\int A_rf_-\,d\nu\to\int f_-\,d\nu$.
+Apply Fatou to $A_rf_+=A_rf+A_rf_-$ and use (1) to get (2).
+Finally $W(y)/W(x)\le C(1+|y-x|)^{2|b|}e^{|d||y-x|}$, so the same
+Gaussian bound gives $A_rW\le C'W$. Dominated convergence proves (3).
+With the plus sign in \eqref{fw:thermal}, the generating series selects
+the even indices instead; the Mehler and convergence arguments are unchanged.
+\end{proof}
+
+\begin{result}[crossing sum rule at fixed weight]{Lemma}\label{fw:crossing}
+Fix a weight $w>0$ with $2w\in\mathbb Z$ and $a>0$, and let $\rho(t)=2\pi V(t)$ be a positive continuous reference density on $(0,\infty)$ whose Cartesian lift $\varrho(x)\propto V(|x|^2/(4\pi))/|x|^{2(w-1)}$ on $\R^{2w}$ is continuous at $0$ and satisfies $\varrho(x)\le CW(x)$ on $\R^{2w}$ and $\varrho(x)\ge cW(x)$ for large $|x|$, where $W(x)=(1+|x|^2)^{-(w-1)/2-1/4}e^{2\sqrt{\pi a}|x|}$, and whose Laplace transform obeys $\int_0^\infty e^{-2\pi\beta t}\rho(t)\,dt=\beta^{-w}v(1/\beta)$ ($\beta>0$) for a source $v(\beta)>0$ with $v(1/\beta)\le C_ve^{2\pi a/\beta}$ on $(0,1]$. (This holds in particular for every $(w,Q)$ in setting \Hw\ with $a\ge\sum\mu_l$ and $a>0$ by \ref{n1:L4}, and for every rebased positive finite mixture in setting $(H_{w,\mathrm{mix}})$ with $a'=a-r_{\min}>0$ and $a'\ge S'_{\max}$ by \suppref{pmix:weight}.) Let $\overline{\mathcal A}_w(V)$ be the class of real continuous functions $g$ on $[0,\infty)$ with $\int_0^\infty|g|t^{w-1}dt<\infty$, $\int_0^\infty|g|V\,dt<\infty$, and $\mathcal H_wg=-g$, where $(\mathcal H_wg)(t):=2\pi\int_0^\infty(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{st})\,g(s)\,ds$ is the Hankel transform of order $w-1$ (the Fourier transform of the radial lift to $\R^{2w}$; Appendix~\ref{n1:sec}), and put $g_{\mathrm{vac}}:=-\int_0^\infty g\rho\,dt$. Let $\nu$ be a positive Radon measure on $[0,\infty)$ with finite Laplace transform at every positive argument and obeying $\int_0^\infty\Xi_\beta\,d(\nu-\rho\,dt)=0$ for all $\beta>0$, where
+$\Xi_\beta(t)=e^{-2\pi\beta t}-\beta^{-w}e^{-2\pi t/\beta}$ is the weight-$w$ form of
+\eqref{eq:thermal-measure}. For any $g\in\overline{\mathcal A}_w(V)$:
+\begin{enumerate}
+\item If $g\ge0$ on a terminal interval, then $\int|g|\,d\nu<\infty$ and
+$\int g\,d\nu\le-g_{\rm vac}$. If also $g\ge0$ on $\operatorname{supp}\nu$,
+then $0\le\int g\,d\nu$.
+\item If $|g(t)|\le C(1+t)^{-q}e^{-4\pi\sqrt{at}}$ for some $q>(w+1)/2$,
+then $\int|g|\,d\nu<\infty$ and $\int g\,d\nu=-g_{\rm vac}$.
+\item (Complementary slackness.) If $g\ge0$ on a terminal interval and on $\operatorname{supp}\nu$ (in particular if $\operatorname{supp}\nu\subset[\tau,\infty)$ and $g\ge0$ on $[\tau,\infty)$) and $g_{\rm vac}\ge0$, then
+$g_{\rm vac}=0$ and $g=0$ $\nu$-almost everywhere.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Lift $g$ to the radial test $f(x)=g(|x|^2/(4\pi))$ on $\R^{2w}$. The test
+class ($\int|g|t^{w-1}dt<\infty$, the $L^1$ condition for the radial lift) gives
+$f\in L^1(dx)$ and $\hat f=-f$, so $f$ is bounded and in $L^2(dx)$. Put $d\rho=\rho(t)\,dt$; the thermal hypothesis gives \eqref{fw:thermal} and $\int f\,d\rho=-g_{\rm vac}$. By the two-sided comparison of $\varrho$ with $W$ and $\int|f|\varrho\,dx<\infty$ we have $\int|f|W\,dx<\infty$. For any continuous density bounded by $CW$, the Gaussian kernel bound of \ref{fw:abel} forces the tail outside any fixed ball $|y-x|<\delta$ to vanish as $r\uparrow1$, giving pointwise convergence $A_r\varrho\to\varrho$; kernel symmetry and $A_rW\le CW$ therefore give $\int A_rf\,d\rho\to\int f\,d\rho$. This gives (1) by \ref{fw:abel}(2).
+
+For (3), (1) gives $0\le\int g\,d\nu\le-g_{\rm vac}\le0$, so $\int g\,d\nu=0$ with $g\ge0$ on $\operatorname{supp}\nu$, and $g_{\rm vac}=0$.
+
+For (2), writing $N(R)=\nu([0,R])$, crossing and positivity of $v$ give
+$\widehat Z(\beta)=\beta^{-w}(v(1/\beta)+\int e^{-2\pi t/\beta}d\nu)\le C\beta^{-w}e^{2\pi a/\beta}$ for $\beta\le1$.
+Use $N(R)e^{-2\pi\beta R}\le\widehat Z(\beta)$ with $\beta=\sqrt{a/R}$
+for large $R$ to obtain
+\begin{equation}\label{fw:counting}
+ N(R)\le C(1+\sqrt R)^w e^{4\pi\sqrt{aR}}.
+\end{equation}
+The weight in (2) is integrable against $\nu$ by summing in unit shells
+in $\sqrt t$, since $w-2q<-1$. It is also integrable against $\rho$ by
+$\varrho\le CW$. \ref{fw:abel}(3) now gives equality.
+\end{proof}
+
+\begin{result}[certification at fixed weight]{Theorem}\label{fw:FWC}
+Let $(w,Q)$ satisfy \Hw, with $\tilde c\ge12\sum\mu_l$ and $\tilde c>0$
+(so $a>0$). An admissible
+spectrum is a locally finite family $(t_n,d_n)$ with $d_n>0$, $t_n>-a$
+and finite $\widehat Z(\beta)$ satisfying reduced crossing for every
+$\beta>0$. If $g\in\overline{\mathcal A}_w$ is feasible at $T>0$
+($g\ge0$ on $[T,\infty)$ and $g_{\rm vac}>0$), every admissible spectrum
+has a primary with $t_n<T$. With the tests of \ref{ctu:main}, this gives
+$\Delta<\tilde c/\Lambda_V+\Aopt\tilde c^{1/3}+c_0^*(w,Q)+c_1^{\mathrm{Langer}}\tilde c^{-1/3}+d_2^*(w,Q)\tilde c^{-2/3}+C_+\tilde c^{-1}\log\tilde c$ for at least one
+primary when $\tilde c$ is sufficiently large; at lower precision, \ref{ctu:O1} gives $\Delta<\tilde c/\Lambda_V+\Aopt\tilde c^{1/3}+O_{w,Q}(1)$ for some primary.
+\end{result}
+\begin{proof}
+Suppose all $t_n\ge T$. Then $T>0$ puts the support of the counting measure
+$\nu=\sum_nd_n\delta_{t_n}$ in $[T,\infty)\subset[0,\infty)$, as
+\ref{fw:crossing} requires. Its Laplace transform is finite for every $\beta>0$,
+and $\nu$ obeys reduced crossing, so $\nu$ satisfies \ref{fw:crossing}(1), which
+contradicts $g_{\rm vac}>0$. Apply this to the tests of
+\ref{ctu:main} for the stated bound (enlarging the
+upper error constant if needed to take a feasible threshold strictly
+above the infimum).
+\end{proof}
+

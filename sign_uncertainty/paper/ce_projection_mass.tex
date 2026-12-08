@@ -1,0 +1,51 @@
+\section{Additional Cohn--Elkies profile information}\label{sec:ce-projection-mass}
+
+For a Cohn--Elkies Hankel pair write $p_c=(\widehat h_c+h_c)/2$ and $q_c=(\widehat h_c-h_c)/2$, as in Section~\ref{sec:ce-shells}. The following equivalent two-profile formulation also records an origin-value bound; the one-profile LP suffices for the main threshold theorems.
+
+\begin{result}[The eigenprojection normalization]{Corollary}
+\label{cor:ce-projection-mass}
+Under \ref{thm:ce-physical-profile}, write $S_0$ for the limiting set $S$ of
+that theorem (renamed, since $S$ denotes $P_\infty+Q_\infty$ here). With $f_c=\widehat h_c-h_c$,
+the ratios $M[p_c]/M[q_c]$ and $h_c(0)/M[f_c]$ stay bounded. In the
+normalization $M[f_c]=1$, every sequence has a subsequence with profile limits
+$P_\infty,Q_\infty$ for $p_c,q_c$. Put $S=P_\infty+Q_\infty$ and $H=P_\infty-Q_\infty$.
+Then
+\begin{equation}\label{eq:ce-laplace-constraint}
+\begin{gathered}
+ S\ge0,\qquad \|2Q_\infty\|_1\le1,\qquad \int 2Q_\infty\le0,\qquad
+ \int_v^\infty(2Q_\infty)_-=\tfrac12,\\
+ H|_{S_0}\le0,\qquad H|_{(-\infty,v]}\le0,\qquad \mathscr L_y(H)\ge0\quad(y\ge0).
+\end{gathered}
+\end{equation}
+Along the extracted subsequence the negative parts of the normalized difference profiles converge in $L^1$ to $(2Q_\infty)_-$. The escaping positive mass is $-\int 2Q_\infty$, so the full normalized difference profiles converge in $L^1$ if and only if $\int 2Q_\infty=0$. Moreover
+\begin{equation}\label{eq:ce-origin-floor}
+ \liminf_{c\to\infty}\frac{h_c(0)}{M[f_c]}
+ \ge\|S\|_1\ge\sup_{y>0}\mathscr L_y(2Q_\infty).
+\end{equation}
+The system \eqref{eq:ce-laplace-constraint} is feasible in $\mathcal G$
+exactly when there is a weak witness for $S_0$ at $v$. Every such witness takes
+positive values arbitrarily far to the right.
+\end{result}
+\begin{proof}
+In the physical normalization, $M[f_c]$ is bounded away from zero. Otherwise
+$(h_c)_-\le |f_c|$ would imply $H\ge0$ on a subsequence, contradicting the
+ray sign and analyticity of the nonzero limit. Also $M[f_c]\le2$.
+Extract simultaneous projection limits after rescaling to $M[f_c]=1$
+and, on a further subsequence, let the physical normalization's $M[f_c]$
+converge to a positive constant. The signs and Laplace bounds for $H$
+then follow from \ref{thm:ce-physical-profile}. The function $f_c$ has
+zero signed mass $\int_0^\infty f_c(\Delta)\rho_0(\Delta)\,d\Delta=0$ since $f_c(0)=0$ and $\widehat f_c=-f_c$.
+In the linear Airy coordinate the negative part of the normalized difference profile has mass $1/2$ and is supported in $u\ge v-o(1)$. Local uniform convergence and the deep-lobe bound of \ref{lem:radial-compactness} give tightness of this part and hence $L^1$ convergence to $(2Q_\infty)_-$, of mass $1/2$ on $[v,\infty)$. The positive parts have mass $1/2$, and by local uniform convergence their mass on $[-R,R]$ tends to $\int_{-R}^R(2Q_\infty)_+$. So the positive mass outside $[-R,R]$ tends to $1/2-\int_{-R}^R(2Q_\infty)_+\ge0$ as $c\to\infty$ along the subsequence, and then, as $R\to\infty$, to $1/2-\int(2Q_\infty)_+=-\int2Q_\infty\ge0$. Hence $\int2Q_\infty\le0$ and $\|2Q_\infty\|_1=1+\int2Q_\infty\le1$. Vanishing of this escaping mass is equivalent to tightness of the positive parts, hence to $L^1$ convergence by local uniform convergence.
+Fourier positivity gives $S\ge0$ and
+$\|S\|_1\le\liminf h_c(0)/M[f_c]$. Since
+$\mathscr L_y(2Q_\infty)=\mathscr L_y(S)-\mathscr L_y(H)
+\le\mathscr L_y(S)\le\|S\|_1$ (by \ref{gt:3.1} applied to $S\in\mathcal G$ at $\zeta=iy$, $y\ge0$), this proves
+\eqref{eq:ce-origin-floor}.
+
+For feasibility, $H=0$ would give $S=2Q_\infty\ge0$ and hence $Q_\infty=0$
+by $\int2Q_\infty\le0$, contrary to the negative mass bound. Conversely,
+a weak witness $H_0$ gives $S=0$ and $H=H_0/(2\int(H_0)_+)$, $2Q_\infty=-H$, $P_\infty=-Q_\infty$. Indeed $\int(H_0)_+>0$ since $H_0\not\equiv0$ and $\int H_0\ge0$; the new normalization gives $\int_v^\infty(2Q_\infty)_-=1/2$ and $\|2Q_\infty\|_1\le1$. The equivalence is of the abstract limiting feasibility systems and does not assert that every such pair of profiles is realized by a finite-$c$ sequence.
+If $H$ had no positive values above $U$, analyticity would give an interval
+$[a,b]\subset(U,\infty)$ of strict negativity with $H\le-\epsilon<0$. The negative Laplace contribution there has modulus at least $\epsilon(b-a)e^{ya}$, whereas the entire positive contribution is at most $e^{yU}\|H\|_1$. The former dominates as $y\to\infty$. This contradicts Laplace nonnegativity.
+\end{proof}
+

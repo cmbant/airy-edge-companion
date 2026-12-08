@@ -1,0 +1,162 @@
+\providecommand{\cpeLfour}{\ref{cel:L4}}
+\providecommand{\cpeLfive}{\ref{cel:L5}}
+\providecommand{\cpeGlab}[2]{\csname cft@setlabel\endcsname{#1}\label{#2}}
+\section{Fourier positivity before the Airy edge}\label{cepe:sec}
+
+The saddle interval and the compact origin interval of the lifts use the
+following common criterion. Its relative form applies across the whole dual range
+$0<x\le\varsigma^{-1}$ (the strict lifts). When the limiting dual Laplace
+transform vanishes at some positive arguments the relative constants degenerate
+there. On a fixed compact dual interval $J=[a,b]\subset(0,\infty)$, however, the
+saddle width is $O_J(\varsigma^2)$ and oddness cancels the first-order terms,
+so an absolute $O_J(\varsigma^2)$ saddle error suffices whenever the perturbation
+supplies an $O(\varsigma)$ floor (\ref{cepe:abs-saddle}). One criterion covers both
+cases, with $J=\varnothing$ for the relative form.
+
+\begin{result}[Pre-edge Fourier criterion]{Proposition}
+\label{cepe:general}\label{cepe:tangency}
+Let $S_c,D_c$ be admissible seeds of \mainref{ceo:O11ak}, with
+uniform $L^1$ norms, and put $\varsigma=c^{-1/3}$ and
+$W_X=M_{\psi,c}\widetilde X(ic_s\,\cdot)$. For every $J$, the
+spline order $m_{\rm spl}\ge4$ and the coefficient $\kappa>0$
+are fixed, and the spline width is $\delta_0=\kappa\varsigma$.
+Assume that $S_c\ge0$, that $D_c\le0$ on $(-\infty,u_*]$ for
+some $u_*<0$ in a fixed bounded interval, and that $D_c$ has a
+uniform $O((1+|u|)^{-3/2})$ left tail and a uniform first
+exponential moment on $[u_*,\infty)$. Assume $W_D(0)\gtrsim\varsigma$.
+For $\Re w\ge0$ assume $|W_S(w)|\lesssim\varsigma(1+\Re w)^{-5/2}$.
+Let $J$ be empty or a fixed compact interval $[a,b]\subset(0,\infty)$,
+and put $I:=(0,\varsigma^{-1}]\setminus J$. Assume $W_S(x)>0$ for real
+$0<x\le\varsigma^{-1}$, $W_D(x)>0$ for $x\in I$, and
+\[
+ |W_X(x+iy)-W_X(x)|\lesssim (|y|/x)W_X(x)
+ \quad (|y|\le x/4),
+\]
+for $X=S$ and $0<x\le\varsigma^{-1}$, and for $X=D$ and $x\in I$.
+Assume $|W_X(x+iy)|\lesssim W_X(x)$ on the full vertical line (same ranges of $x$),
+allowing the additive term $C\min(\sqrt{|y|},1)$ only for $X=D$,
+$x<x_0$ and $|y|>x/2$, where $x_0>0$ is fixed and
+$W_D(x)\gtrsim\varsigma$ for $x<x_0$.
+If $J\ne\varnothing$, assume moreover that $W_D(x)\ge c_J\varsigma$ on $J$ for some $c_J>0$. All implied constants in these hypotheses, and $c_J$, $x_0$ and the bounded interval containing $u_*$, are independent of $c$. No finite-dimensional assumption is needed: the uniform $L^1$ bound on $D_c$ supplies the absolute multiplier bound used below.
+Then $f[S_c,D_c](\Delta)>0$ for
+$0\le\Delta\le(c/\pi^2)e^{-\pi^2U\varsigma^2}$ for some fixed $U>0$
+and all large $c$. The constant $U$ depends only on the implied constants in the
+hypotheses (the multiplier constants, the floor constants and the constants of the
+spline and seed bounds) and on absolute constants, not on $c$.
+\end{result}
+
+\begin{proof}
+Write $\widehat h_c=f[S_c,D_c]$.
+\par\textbf{Relative range $x_-\in I$: application of \cpeLfive.}
+Let $x_+=\sigma_+/\varsigma$ and $x_-=(1-\sigma_+)/\varsigma\in(0,\varsigma^{-1})$, and suppose $x_-\in I$. The hypothesized relative bounds at $x_+$ and $x_-$ give (A1)--(A2) with no additive term when $x_-\ge x_0$. For $x_-<x_0$, the stated additional term is allowed by (A2). Only in this last case do we need $W_0=W_S(x_+)+W_D(x_-)\ge b\varsigma$ and $\sigma_+>1/2$. The small-$x$ floor supplies the first bound and $1-\sigma_+=\varsigma x_-=O(\varsigma)$ supplies the second. In all cases the two real-axis multipliers are positive, so (A0) holds. The absolute convergence required by \ref{cel:L5} follows from \mainref{ceo:O11ak} on the saddle line. All amplitude constants are uniform in $c$ for the fixed seed and spline.
+
+Both $W_S$ and $W_D$ are real on $(0,\infty)$. Hence \cpeLfive{} applies, with $M,\Lambda,\Lambda_{\mathrm{add}}$ uniform, for $\Delta_1,U$ with $\max(0.27U^{-3/4},\Delta_1^{-1/2})\le\epsilon_0(M)$, and gives the leading saddle form with
+\begin{equation}
+ |\mathcal E_{\rm moving}(\Delta,c)|
+ \le C_{\rm seed}\big(\epsilon_L+e^{-3z_+/320}\big),
+ \label{cepe:eqPE2}
+\end{equation}
+Here $z_+=c(1-\sigma_+)$ and $\epsilon_L$ is the saddle-width parameter of \cpeLfour. The multiplicative error is $C_{\mathrm{L2}}(M,\Lambda)\epsilon_L$. The additive error is bounded by $C_*\Lambda_{\mathrm{add}}b^{-1}e^{-3z_+/320}$ because $W_0\ge b\varsigma$ whenever that term is present. The leading saddle amplitude is positive by (A0).
+By \cpeLfour, \eqref{cel:5.2}--\eqref{cel:5.3}, choose $U,\Delta_1$ fixed and sufficiently large that the right-hand side of \eqref{cepe:eqPE2} is below $1/2$ throughout the saddle interval (on those $\Delta$ with $x_-\in I$). Then take $c$ sufficiently large for the amplitude bounds to apply and for the interval to be nonempty.
+
+\par\textbf{Tangency interval $x_-\in J\ne\varnothing$.}
+Here \ref{cepe:abs-saddle} applies by the uniform $L^1$ bound on the dual seeds and the assumed bound on $W_{S_c}$. Together with $W_D(x_-)\ge c_J\varsigma$ and $W_S(x_+)>0$ it gives
+\[
+ \frac{2\pi\xi\,(\widehat h_c\rho_0)(c\xi)}{K_0(\sigma_+,\xi)\sqrt{2\pi/(c\,g_{\mathrm{tan}}'(\sigma_+))}}
+ \ge c_J\varsigma-O_J(\varsigma^2)>0
+\]
+for all large $c$, with no relative constants and no further choice of $U,\Delta_1$.
+So $\widehat h_c>0$ on the saddle interval for $x_-$ in $I$ and in $J$, without requiring a relative multiplier bound on $J$.
+
+\emph{Compact origin interval.}\label{cepe:PE3} (This part uses no lower bound on $W_D(x)$ for $x>0$, so it holds whatever $J$ is.)
+Use the exact Mellin representation in \mainref{ceo:O11ak} with the Fourier bracket
+\begin{equation}
+ J_c(z)=W_S(\varsigma^{-1}-\varsigma^2z)+W_D(\varsigma^2z),\qquad J_c(0)=\widehat h_c(0).
+\end{equation}
+Define the positive measure
+\begin{equation}
+ d\nu_c(X)=k\varsigma^{-3}[-D_c(-X/\varsigma^2)]\,\mathbf{1}_{X>-\varsigma^2u_*}\,dX .
+\end{equation}
+The negative sign on $u\le u_*$ makes the measure nonnegative. The uniform left-tail bound gives $d\nu_c/dX\le C_\nu X^{-3/2}$ with $C_\nu$ independent of $c$. In particular
+\begin{equation}
+\begin{gathered}
+ \int_0^\infty\min(X,1)\,d\nu_c(X)\le 4C_\nu,
+ \qquad
+ B_c^*(z):=\int_0^\infty(1-e^{-c_szX})\,d\nu_c(X),\\
+ |B_c^*(z)|\le(2c_s+4)\,C_\nu|z|^{1/2}
+ \quad(\Re z\ge0).
+\end{gathered}
+ \label{cepe:PE3a}
+\end{equation}
+Indeed $\int_0^1X\cdot C_\nu X^{-3/2}dX=2C_\nu$ and $\int_1^\infty C_\nu X^{-3/2}dX=2C_\nu$. For the second bound use $|1-e^{-v}|\le\min(|v|,2)$ for $\Re v\ge0$ and split at $X=|z|^{-1}$: the part $X\le|z|^{-1}$ contributes at most $c_s|z|\cdot2C_\nu|z|^{-1/2}$ and the part $X>|z|^{-1}$ at most $2\cdot2C_\nu|z|^{1/2}$. No uniform bound on the total mass $\nu_c((0,\infty))$ is needed.
+
+For $z=iy$, $|y|\le T=b_T\log(1/\varsigma)$, the exact Airy Laplace integral, after subtracting $W_D(0)$, has negative-tail term $\varsigma B_c^*(z)$. The remainder from $u\ge u_*$ is $O(\varsigma^2|z|)$ by the uniform weighted first moment there. The twist and spline differ from one by $O(\varsigma^6|z|^3+\varsigma^3|z|)$. The positive-source contribution is $O(\varsigma^{7/2})$ on a fixed-proportion disk centered at $\varsigma^{-1}$, by the assumed upper bound on $W_S$. Cauchy's estimate on that disk bounds its change by $O(\varsigma^{13/2}|z|)$. With $E_c(z)=\exp(c\mathcal H(z/c)-z\log(\pi/2))=1+O(|z|^2/c)$ on this segment, these bounds give
+\begin{equation}
+ E_c(z)J_c(z)-J_c(0)-\varsigma B_c^*(z)
+ =O\big(\varsigma^2(|z|+|z|^4)\big).
+\end{equation}
+Moreover $J_c$ is bounded on $0\le\Re z\le\frac12$ (the uniform half-plane bound $|W_X(w)|\le k\|X\|_1$, $\Re w\ge0$) and real on $(0,\infty)$, and $J_c(z)-J_c(0)=O(|z|^{1/2})$ for small $\Re z\ge0$: for $W_D(\varsigma^2z)-W_D(0)$ this follows from the left tail and bounded exponential moments on the right, and $W_S(\varsigma^{-1}-\varsigma^2z)-W_S(\varsigma^{-1})=O(\varsigma^2|z|)$ by Cauchy's estimate on the disk centered at $\varsigma^{-1}$. Hence \ref{cel:L3a}(2) applies to the exact Mellin representation:
+\begin{equation}
+ \widehat h_c(\Delta)-\widehat h_c(0)e^{-4\Delta}=\frac1{2\pi}\int_{\mathbb R}G_c(iy)\Delta^{-iy}\,dy,\qquad G_c(z)=4^{-z}\Gamma(z)\bigl[E_c(z)J_c(z)-J_c(0)\bigr],\quad\Delta>0.
+\end{equation}
+Put $R_c(iy):=G_c(iy)-4^{-iy}\Gamma(iy)\,\varsigma B_c^*(iy)$. Then $\int_{\mathbb R}|R_c|\,dy=O(\varsigma^2)$. On $|y|\le T$ this is the displayed bound against $|\Gamma(iy)|$, which is $O(|y|^{-1})$ near $0$ and $O(|y|^{-1/2}e^{-\pi|y|/2})$ beyond $1$. For $|y|>T$ use \ref{cel:L3a}(1) \eqref{cel:4.6} with $|J_c|\le C$ and $b_T\ge8/\pi$: the term $\Gamma E_cJ_c$ contributes $O(e^{-\pi T/4})=O(\varsigma^2)$ on $T<|y|\le c$ and $O(2^{-c/2}c^4)$ beyond $c$, and the reference terms $J_c(0)\Gamma(iy)$ and $\varsigma\Gamma(iy)B_c^*(iy)$ contribute $O(e^{-\pi T/2})$. The integral $\int\Gamma(iy)B_c^*(iy)\,dy$ converges absolutely: near zero $\Gamma B_c^*=O(|y|^{-1/2})$, and at infinity the gamma decay dominates $O(|y|^{1/2})$.
+
+For each $X>0$, inverting $4^{-z}\Gamma(z)(1-e^{-c_szX})$
+on the imaginary axis gives $e^{-4\Delta}-e^{-4e^{c_sX}\Delta}\ge0$:
+the factor cancels the pole at zero, and gamma decay permits the
+same contour shift. Fubini applies directly to the full measure,
+even without a uniform bound on its total mass. Indeed, the split
+at $X=|y|^{-1}$ used in \eqref{cepe:PE3a} gives
+\[
+ \int_0^\infty |1-e^{-ic_syX}|\,d\nu_c(X)
+ \le (2c_s+4)C_\nu|y|^{1/2},
+\]
+and the product with $|\Gamma(iy)|$ is integrable in $y$.
+Thus, for $c$ large and all $\Delta>0$,
+\begin{equation}
+ \widehat h_c(\Delta)
+ =\widehat h_c(0)e^{-4\Delta}
+   +\varsigma\int (e^{-4\Delta}-e^{-4e^{c_sX}\Delta})\,d\nu_c(X)
+   +\mathcal R(\Delta),\qquad|\mathcal R(\Delta)|\le\frac1{2\pi}\int|R_c|\,dy=O(\varsigma^2),
+\end{equation}
+uniformly in $\Delta>0$ because $|\Delta^{-iy}|=1$. All three other terms are continuous at $\Delta=0$ ($\widehat h_c\in C[0,\infty)$, and the kernel difference tends to $0$ with the bound $C\min(X,1)$ uniform on $\Delta\le\Delta_1$), so $\mathcal R$ is continuous on $[0,\infty)$ and the formula holds for all $\Delta\ge0$ with $|\mathcal R|=O(\varsigma^2)$. The first term is bounded below by a positive multiple of $\varsigma$ on the fixed interval $[0,\Delta_1]$ by $J_c(0)\gtrsim\varsigma$. The second term is nonnegative, which gives the origin sign and completes the overlap with the saddle interval.
+
+\end{proof}
+
+\begin{result}[Second-order absolute saddle estimate on a fixed dual interval]{Lemma}
+\label{cepe:abs-saddle}
+Fix a compact interval $J=[a,b]\subset(0,\infty)$ and spline order
+$m_{\mathrm{spl}}\ge4$ with fixed width parameter $\kappa>0$
+($\delta_0=\kappa\varsigma$, $\varsigma=c^{-1/3}$). Let $D_c$ be admissible seeds with uniformly bounded $L^1$ norms, and let $S_c$ be admissible
+seeds of \mainref{ceo:O11ak} obeying
+$|W_{S_c}(w)|\le C_S\varsigma(1+\operatorname{Re}w)^{-5/2}$ on
+$\operatorname{Re}w\ge0$. For $\Delta=c\xi$ whose saddle
+$\sigma=\sigma_+(\xi)\in(0,1)$ of \ref{cel:L4} satisfies
+$x:=x_-=(1-\sigma)/\varsigma\in J$, put $x_+:=\sigma/\varsigma$.
+Then, uniformly in $x\in J$ as $c\to\infty$, the saddle integral
+$I(\xi,c)=(\widehat h_c\rho_0)(c\xi)$ of \eqref{cel:1.8} obeys
+\begin{equation}\label{cepe:abs-saddle-eq}
+ \frac{2\pi\xi\,I(\xi,c)}{K_0(\sigma,\xi)\sqrt{2\pi/(c\,g_{\mathrm{tan}}'(\sigma))}}
+ =W_{D_c}(x)+W_{S_c}(x_+)+O_J(\varsigma^2),
+\end{equation}
+where the implied constant depends only on $J$, $\kappa$, $C_S$, and
+the uniform bound on $\|D_c\|_1$ (and not on
+$\inf_J W_{D_c}$). More generally the same conclusion holds for any real-symmetric holomorphic two-edge multipliers bounded uniformly on the two half-planes, whenever the saddle integral converges absolutely.
+\end{result}
+
+\begin{proof}
+Write $L$ for a uniform bound on $\|D_c\|_1$.
+
+\emph{Saddle scales.} Since $x\in J=[a,b]$, $d:=\min(\sigma,1-\sigma)=1-\sigma=\varsigma x$ for large $c$ (as $\sigma>\frac12$), and $z_+:=c(1-\sigma)=x\varsigma^{-2}$. By \ref{cel:L4}(1) (\mainref{cel:5.1}), $\frac38(1-\sigma)^{-1}<g_{\mathrm{tan}}'(\sigma)<2(1-\sigma)^{-1}$; with $c=\varsigma^{-3}$ this gives
+$\varsigma^2(x/2)^{1/2}<t:=(c\,g_{\mathrm{tan}}'(\sigma))^{-1/2}<\varsigma^2(8x/3)^{1/2}$, hence
+$\epsilon_L=t/d=O_J(\varsigma)$ (and $\epsilon_L\asymp_J\varsigma$).
+
+\emph{Saddle range.} Take $M=1$ below, so $\epsilon_0(M)=3\cdot10^{-3}$, and fix $\Delta_1=2\cdot10^5$ and $U=500$; then $\max(0.27U^{-3/4},\Delta_1^{-1/2})<3\cdot10^{-3}$. By \eqref{cel:5.6} the saddle equation reads $\Delta=\frac c{2\pi}\,\sigma\tan\frac{\pi\varsigma x}{2}=\frac x4c^{2/3}(1+O_J(\varsigma))$. Hence, uniformly in $x\in J$ and for $c$ large (depending only on $J$), $\Delta_1\le\Delta\le\frac c{\pi^2}e^{-\pi^2U\varsigma^2}$ and $c\ge\max(20\Delta_1,60U^{3/2})$, so $\Delta$ lies in the saddle range of \ref{cel:L5}, and $\sigma=\sigma_+(\xi)$ is its saddle.
+
+\emph{Amplitude hypotheses.} By \mainref{gt:3.1}, $\sup_{\Re w\ge0}|\widetilde D_c(ic_sw)|\le k\|D_c\|_1\le kL$, and $|M_{\psi,c}(w)|\le1$ for $\Re w\ge0$ (a product of factors $\int_0^1e^{-\theta tw}d\theta$). Hence $|W_{D_c}|\le kL$ on $\Re w\ge0$, and $|W_{S_c}|\le C_S\varsigma\le C_S$ by hypothesis. Put $A:=kL+C_S$ and
+$V(\zeta):=W_{S_c}(\zeta/\varsigma)+W_{D_c}((1-\zeta)/\varsigma)$, holomorphic on $0<\Re\zeta<1$. Both $W_{S_c}$ and $W_{D_c}$ are real on $(0,\infty)$ (the seeds are real), so $V(\bar\zeta)=\overline{V(\zeta)}$ (real symmetry). On the disc $|\zeta-\sigma|\le d/2$ and on the saddle line $\Re\zeta=\sigma$ the arguments satisfy $\Re(\zeta/\varsigma)\ge(\sigma-d/2)/\varsigma>0$ and $\Re((1-\zeta)/\varsigma)\ge d/(2\varsigma)>0$, so $|V|\le A$ there. Consequently the hypotheses of \eqref{cel:total-saddle-2} hold with $\Lambda=D=M=1$, $\Lambda_{\rm add}=0$ and budget $A$: $|V(\sigma)|\le A$, $|V(\sigma+i\tau)|\le A$ for all $\tau$, $V$ is holomorphic and bounded by $A$ on $|\zeta-\sigma|\le d/2$, and Cauchy's estimate on discs of radius $d/4$ about the points $\sigma+it$, $|t|\le d/4$ (which lie in $|\zeta-\sigma|\le d/2$) gives $|V(\sigma+i\tau)-V(\sigma)|\le4A|\tau|/d$ for $|\tau|\le d/4$. Absolute convergence of $I(\xi,c)$ holds because $|W_{X}(w)|\le C_c(1+|w|)^{-m_{\rm spl}}$ on $\Re w\ge0$ for $X=S_c,D_c$ (by (\mainref{ceo:O11ak.6}), at the fixed $c$) while $|K_0(\sigma+i\tau,\xi)|=O_{c,\sigma}(|\tau|^{-1/2})$.
+
+\emph{Conclusion.} \eqref{cel:total-saddle-2} gives
+$\dfrac{2\pi\xi\,I}{K_0\sqrt{2\pi}\,t}=V(\sigma)+O(A\epsilon_L^2)=W_{D_c}(x)+W_{S_c}(x_+)+O_J(\varsigma^2)$, and $K_0\sqrt{2\pi}\,t=K_0\sqrt{2\pi/(c\,g_{\mathrm{tan}}'(\sigma))}$, which is \eqref{cepe:abs-saddle-eq}. The error constant depends only on $J$, $C_S$ and $L$, and the argument uses neither finite-dimensionality nor a lower bound on either multiplier at the saddle ($V(\sigma)$ may vanish).
+\end{proof}
+

@@ -1,0 +1,80 @@
+\providecommand{\cgtOak}{\ref{ceo:O11ak}}
+\providecommand{\cgtOtwo}{\ref{u1co:O2}}
+\providecommand{\cgtOthree}{\ref{u1co:O3}}
+\providecommand{\cgtOfive}{\ref{u1co:O5}}
+\providecommand{\cgtGlab}[2]{\csname cft@setlabel\endcsname{#1}\label{#2}}
+\section{Fourier transfer estimates}\label{cegt:sec}
+
+This appendix turns symbol estimates for a seed pair into signs of its Mellin lift (\cgtOak{}). It is used by \suppref{thm:ce-hb-lift}. Throughout, $\varsigma=c^{-1/3}$, $L=\log(\pi^2\xi)$ and $S=L/(\pi^2\varsigma^2)$; the spline has fixed integer order $m\ge4$ and width $\delta_0=\kappa\varsigma$. In the two-edge formula the main and reflected seeds are $(S_c,D_c)$ for $\widehat h_c$ and $(F_c,-S_c)$ for $-h_c$, with $D_c=-F_c$ and a positive source $S_c$, and the common profile normalization is $c^{1/3}\rho_0(c\xi)$.
+
+\subsection{Fixed Airy windows}
+
+Let $G\in\mathcal G$ range over a family bounded in $L^1$ whose untapered transform satisfies the conclusion of \ref{cegt:GT1} at $\delta_0=0$; this holds for every family satisfying the hypotheses of \ref{cegt:GT1}. Every seed in $\mathcal G$ obeys the Airy Paley--Wiener bound $\|\widetilde G\|_{H^\infty}\le k\|G\|_1$ of \ref{gt:3.1}. Apply Phragm\'en--Lindel\"of to $(1+w)^{5/2}\widetilde G(ic_sw)$ in the right half-plane, using the analytic branch of $(1+w)^{5/2}$ there. The vertical-boundary estimate is the untapered bound \eqref{cegt:eqGT1} with $j=0$ for $|v|\ge1$ and boundedness for $|v|\le1$; the Paley--Wiener bound gives polynomial interior growth. Phragm\'en--Lindel\"of gives the uniform bound $|\widetilde G(ic_sw)|\le C(1+|w|)^{-5/2}$ for $\Re w\ge0$. This is the symbol bound needed on the shifted contour in the proof of \cgtOfive(1), which uses only this bound on the seed and the probability spline. In particular for fixed $S_{\max}$,
+\begin{equation}\label{cegt:fixed-window}
+ \xi I_{\rm main}[G](\xi)=\frac{k}{c_s}
+ G_\psi\!\left(-\beta_1 S-\frac{\varsigma}{2c_s}\right)
+ +O_{S_{\max}}(\varsigma^2)
+ \qquad (|S|\le S_{\max}).
+\end{equation}
+\par\textbf{Absolute reflected integration.} If a reflected seed $G$ satisfies $|\widetilde G(ic_s\varsigma^{-1}(1-i\tau))|\le B\varsigma^{\beta}(1+\tau^2)^{-1/4}$ on the reflected line, its contribution to $\xi I_{\rm dual}[G](\xi)$ in the window is $O_{\kappa,m}(B\varsigma^{\beta-1})$. For $\kappa\ge1$ this improves to $O_m(\kappa^{-m}B\varsigma^{\beta-1})$, uniformly in $\kappa$: with $E=1-i\tau$ and $\beta_\kappa=c_s\kappa/m$, the spline multiplier is bounded by $(2/\beta_\kappa)^m|E|^{-m}$, which makes the bound integrable, and the kernel prefactor is $\varsigma^{-1}$.
+
+\subsection{Reflected seeds on the dual line}
+
+\begin{result}[reflected seeds on the dual line]{Lemma}\label{cegt:GT2b}
+Let $G\in\mathcal G$ satisfy \eqref{ceo:O11ak.1}, and suppose that its untapered transform on the reflected line obeys
+\begin{equation}
+ \big|\partial_\tau^j\widetilde G\big(ic_s\varsigma^{-1}(1-i\tau)\big)\big|\le A(1+\tau^2)^{-1/4}\qquad(j=0,1,2,\ \tau\in\mathbb R).
+ \label{cegt:GT2b.1}
+\end{equation}
+Then for $S\ge1$,
+\begin{equation}
+ c\,\xi\,\big|I_{\rm dual}[G](\xi)\big|\le C_\kappa\,\varsigma^{-5/2}A\min(L^{-1/4},L^{-3/2}),
+ \label{cegt:GT2b.2}
+\end{equation}
+and for $\kappa\ge1$ one may take $C_\kappa=C\kappa^{-m}$ with $C$ independent of $\kappa$.
+\end{result}
+
+\begin{proof}
+On the reflected line put $E=1-i\tau$. The spline factor is $\mu(\tau)=M_\psi(\varsigma^{-1}E)=E_1(\beta_\kappa E)^m$ with $\beta_\kappa=c_s\kappa/m$ and $E_1(\zeta)=\int_0^1e^{-\zeta s}\,ds=(1-e^{-\zeta})/\zeta$; it does not depend on $\varsigma$. On $\Re\zeta=\beta_\kappa$, $|E_1^{(l)}(\zeta)|\le1$ from the integral, and $|E_1^{(l)}(\zeta)|\le C_l|\zeta|^{-1}$ from one integration by parts in $s$, for $l\le2$. Hence $|\partial_\tau^j\mu(\tau)|\le C_{\kappa,m}(1+|\tau|)^{-m}$ for $j\le2$.
+
+For $\kappa<1$, apply the phase estimate \eqref{u1co:dual-phase} to the amplitude $\mu(\tau)\widetilde G(ic_s\varsigma^{-1}E)$ times $(1-i\tau)^{-1/2}e^{B_c(i\tau)}$, whose $C^2$ bounds are $C_\kappa A(1+\tau^2)^{-3/2}$ by Leibniz and $m\ge3$ (here $m\ge4$ is fixed). For $\kappa\ge1$ use the binomial expansion in \cgtOthree(1): expanding $(1-e^{-\beta_\kappa E})^m$ writes the spline as a sum of terms $\beta_\kappa^{-m}E^{-m}e^{-j\beta_\kappa E}$, and including $(1-i\tau)^{-m-1/2}e^{B_c(i\tau)}$ the amplitude has the weight required by \eqref{u1co:dual-phase}. The expansion has shifts $L_j\ge L$ and coefficient sum $O(\kappa^{-m})$. In both cases the kernel prefactor $c^{1/3}$ of \eqref{e314} and the factor $c$ turn the bound $CA'c^{-1/2}$ of \eqref{u1co:dual-phase} into \eqref{cegt:GT2b.2}.
+\end{proof}
+
+\subsection{Fourier sign after the Airy window}\label{cegt:GT3}
+
+The post-edge sign needs four properties of the positive source: symbol bounds in the shrinking band, a positive floor in the fixed windows and on the moving scale $x\asymp h^{-1}$, and a positive far transfer. The convolution source of \ref{ceo:conv} has them (see the proof of \suppref{thm:ce-hb-lift}).
+
+\begin{result}[Post-edge Fourier sign]{Proposition}
+\label{thm:ce-post-edge}
+Fix $1/2<p<1$ and $\lambda>0$, put $h=\lambda\varsigma^2$, and let $S_c\in\mathcal G$ be nonnegative seeds, bounded in $L^1$, with $S_c(-x)\le C(1+x)^{-3/2}$ for $x\ge0$, such that:
+\begin{enumerate}
+\item[(a)] $W_{S_c}$ satisfies \eqref{cegt:eqGT1}, $W_{S_c}(0)=O(1)$ and $W_{S_c}(iv)-W_{S_c}(0)=O(|v|^{1/2})$ for $|v|\le1$, uniformly in $c$ and $0\le\delta_0\le2$;
+\item[(b)] on every fixed compact interval $S_c\ge b\varsigma$, and $S_c(-x)\ge b\min(1,hx)^px^{-3/2}$ for $x\ge x_1$, with $b,x_1>0$ independent of $c$;
+\item[(c)] for every $L_F>0$ there is $b_F>0$, independent of $\kappa\ge1$, such that for each fixed $\kappa\ge1$, $c\xi I_{\rm main}[S_c](\xi)\ge(b_F-E_c)(1+L)^{-3/2}$ for all $L\ge L_F$, with $E_c\to0$ as $c\to\infty$.
+\end{enumerate}
+Let $D_c$ be any admissible dual seed with the reflected
+$C^2$ bound $C\varsigma^{5/2}(1+\tau^2)^{-1/4}$ on
+$\widetilde D_c(ic_s\varsigma^{-1}(1-i\tau))$.
+If $C$ is independent of $\kappa\ge1$, then for $\kappa$ sufficiently
+large and fixed, and any fixed $U>0$, the lift $f[S_c,D_c]$ is positive
+on $\Delta\ge(c/\pi^2)e^{-\pi^2U\varsigma^2}$ for all large $c$.
+\end{result}
+
+\begin{proof}
+For $S\ge S_*$ and $L\le L_F$ with $L_F>0$ sufficiently small, apply \ref{cegt:GT2a} to the seed $S_c$, which satisfies its hypotheses by (a). The reference at the phase-matched argument in \ref{cegt:GT2a} is at least $bL^pS^{-3/2}$ by (b), since the spline samples $x\asymp S$ and $hx\asymp L$ there. The normalized main error relative to that floor is $O(L^{1-p}+c^{-3/2}L^{3/2-p})$.
+
+For any dual in \ref{thm:ce-post-edge}, \ref{cegt:GT2b} with $A=C\varsigma^{5/2}$ gives, for $\kappa\ge1$ and $S\ge1$,
+\begin{equation}
+ c\xi |I_{\rm dual}[D_c](\xi)|\le C\kappa^{-m}\min(L^{-1/4},L^{-3/2}).
+ \label{cegt:GT3a}
+\end{equation}
+In particular, the reflected error relative to the normalized small-$L$ floor $L^{p-3/2}$ is $O(\kappa^{-m}L^{5/4-p})$. The constants of \ref{cegt:GT2a} are uniform for spline widths at most $2$ and the reference floor for widths at most $1$ and large fixed $S_*$, so $L_F$ is fixed independently of the later choice of $\kappa\ge1$.
+
+The constants are chosen in the order $S_*\to L_F\to\kappa\to c$. First fix $S_*\ge100$ large enough that \ref{cegt:GT2a} applies for $S\ge S_*$ and the phase-matched argument lies beyond $x_1$ of (b). Then choose $L_F\in(0,0.002]$ small enough that the relative main error $O(L_F^{1-p})$ of \ref{cegt:GT2a}, and the small-$L$ reflected bound $O(L_F^{5/4-p})$ for $\kappa\ge1$, are both subordinate to the moving-source floor; this choice can be made \textbf{independently of $\kappa$}. Let $b_F$ be the constant of (c) for this $L_F$. If $C$ is the constant of \eqref{cegt:GT3a}, put $C_{L_F}=2^{3/2}C\max(1,L_F^{-1/4})$. Then the choice $\kappa=\max(1,(4C_{L_F}/b_F)^{1/m})$ bounds the reflected error by $b_F(1+L)^{-3/2}/4$ for $L\ge L_F$. Finally take $c$ large enough that $E_c\le b_F/4$ in (c), that the remaining relative main error $O(c^{-3/2}L_F^{3/2-p})$ is subordinate to the moving-source floor, and that all overlap conditions for \ref{cegt:GT2a} and \eqref{cegt:GT3a} hold for this $\kappa$. Then $f[S_c,D_c]>0$ both on $S\ge S_*,\,0<L\le L_F$ and throughout $L\ge L_F$. In any fixed window $-U\le S\le S_*+1$, the
+main-edge formula \eqref{cegt:fixed-window} for $S_c$, which applies by (a), has a floor
+$\gtrsim\varsigma$ by the compact floor in (b).
+The reflected term is $O_\kappa(\varsigma^{3/2})$ by absolute
+integration of the assumed bound against the spline and the kernel
+prefactor, as in the fixed-window estimate above.
+Since $\varsigma^2=o(\varsigma)$ and $\varsigma^{3/2}=o(\varsigma)$, the fixed-window floor dominates both errors, including at $S=-U$. The union of the three regions is $S\ge-U$, which is exactly the stated ray in $\Delta=c\xi$.
+\end{proof}

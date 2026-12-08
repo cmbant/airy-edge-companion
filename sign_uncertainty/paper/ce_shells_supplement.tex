@@ -1,0 +1,345 @@
+\section{Prescribed shells: the general Airy program, lifts and proofs}\label{sec:shells-supp}
+
+This section contains the material on prescribed shells that the article states briefly or only
+cites: the proofs of the shell reduction (\mainref{thm:ce-physical-profile}, \mainref{prop:ce-one-profile}),
+the deflation lemmas, the general compact-shell Airy program with contact duality and mass
+rigidity, the Hermite--Biehler node-square bounds and the proofs of the canonical criterion's
+corollaries, the common Cohn--Elkies lifts, the two-level and Neumann thresholds, and the
+proofs of the canonical Laplace signs and shell lifts.
+
+\subsection{Proofs for the shell reduction}
+\begin{proof}[Proof of \mainref{thm:ce-physical-profile}]
+Since $\widehat h_c\ge0$, the equal origin values give
+$M[\widehat h_c]=h_c(0)=\widehat h_c(0)=\int h_c\rho_0\in(0,1]$.
+Thus $M[p_c],M[q_c]\le1$ for the two eigenprojections, and
+$|h_c|\le M[\widehat h_c]\le1$ by the kernel bound.
+Apply \mainref{lem:radial-compactness} to both projections and subtract their
+locally uniform limits to obtain $\Psi_{h_c,c}\to H\in\mathcal G$ along
+a subsequence $c_j$. To pass the signs and the signed mass, set
+$F_j=-\Psi_{h_{c_j},c_j}$, extended by zero off the physical interval.
+Then $\|F_j\|_1=1$, $\int F_j=-M[\widehat h_{c_j}]<0$, and
+$F_j\ge0$ on $(-\infty,v_j]$, where
+$v_j=\min(u_j,v)\to v$ and
+$u_j=\beta_1c_j^{-1/3}(c_j/\pi^2-T_{c_j})\ge v-o(1)$.
+The deep-lobe estimates for the two projections give
+(\mainref{eq:qual-compact-tight}), so \mainref{lem:qual-compact} applied to
+$F_j\to-H$ gives $\|H\|_1\le1$, $H|_{(-\infty,v]}\le0$,
+$\int H\ge0$ and $\int_v^\infty H_+\ge\tfrac12$.
+For each $s\in S$ choose $s_c\in S_c$ with $s_c\to s$;
+local uniform convergence gives $H(s)\le0$.
+
+For the Laplace constraint, put $c_s=(\pi^2/3)^{1/3}$ and
+$\zeta_c=(y/c_s)c^{-1/3}$ for $y>0$. The Gamma identity
+(\mainref{u1cl:weighted-mellin}) gives
+\begin{equation}\label{eq:ce-laplace-limit}
+ e^{-c\mathcal H(\zeta_c)}\Mt_{g_c}(c(1-\zeta_c))
+ \longrightarrow \mathscr L_y(G_\infty)
+ \qquad(g_c=p_c,q_c,h_c)
+\end{equation}
+when $\Psi_{g_c,c}\to G_\infty$. Indeed, the prefactor in the
+identity tends to $e^{-y^3/12}$ by the cubic expansion.
+The weight tends to $e^{yu}$ uniformly on fixed windows. Fix
+$R\ge1$ while sending $c$ to infinity. On the
+side $\Delta\ge c/\pi^2+Rc^{1/3}$ the weight is at most
+$e^{-\beta_1yR/2}$ for large $c$. On
+$c/\pi^2-c/48\le\Delta\le c/\pi^2-Rc^{1/3}$ put
+$r=(c/\pi^2-\Delta)c^{-1/3}$. The weight is bounded by $e^{2\beta_1 y r}$,
+and (\mainref{eq:deep-lobe}) gives the integrable majorant
+$Cr^{-1/4}e^{-5r^{3/2}+2\beta_1yr}$. The remaining compact
+macroscopic lobe is exponentially small by the proof of
+\mainref{lem:radial-compactness}, even after multiplying by
+$2^{(y/c_s)c^{2/3}}$. For $0<\Delta\le c/(2\pi^2)$, use $|g_c|\le1$
+(the kernel bound for the eigenprojections and for $h_c$) and integrate
+the power against $\rho_0$ to bound the
+weighted mass there by
+$O_y(c^{-1/2}(e/\pi)^c2^{(y/c_s)c^{2/3}})$. These bounds justify
+passing to the limit and then letting $R\to\infty$.
+
+The pair reflection (\mainref{eq:hankel-mellin-pair}) reads
+\begin{equation}\label{eq:ce-strip-balance}
+ \Mt_{\widehat h_c}(z)=\Mt_{h_c}(c-z).
+\end{equation}
+Thus $\Mt_{h_c}(c(1-\zeta_c))=\Mt_{\widehat h_c}(c\zeta_c)\ge0$
+for large $c$, since $0<c\zeta_c<c$ and $\widehat h_c\ge0$.
+The prefactor in \eqref{eq:ce-laplace-limit} is positive on this
+real line, so $\mathscr L_y(H)\ge0$ for every $y>0$; the case $y=0$
+is the signed-mass bound. If $\int H=0$, the equality
+case of \mainref{lem:qual-compact} gives $\|H\|_1=1$ and $L^1$ convergence.
+Consequently $M[\widehat h_c]=\int h_c\rho_0\to0$, which is precisely
+the $L^1$ norm of the Fourier profile. Its local uniform convergence
+to zero follows by the same compactness of the two eigenprojections:
+every locally uniform subsequential limit has zero $L^1$ norm.
+
+For the infimal-radius bound, if (\mainref{eq:ce-physical-lower}) failed,
+one could choose a finite $v>u_{\rm LP}(S)$ with
+$\liminf ((R_d^{\rm CE})^2/2-c/\pi^2)c^{-1/3}<-v/\beta_1$
+(also when $u_{\rm LP}=-\infty$).
+Along a subsequence there would be admissible pairs with
+$T_c\le(R_d^{\rm CE})^2/2+1\le c/\pi^2-(v/\beta_1)c^{1/3}+1$.
+The profile just obtained would be a weak witness at $v$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{prop:ce-one-profile}]
+The one-node extremal result \mainref{ap:thmB}, applied to $-H$, gives $u_{\rm LP}\le a_1$.
+At a Hermite--Biehler cutoff $v\ge t_m$, \mainref{lem:hb-uniqueness} forces $H=-bG_N$,
+$b>0$. Its simple terminal zero rules out $v>t_m$, and $-G_N$ itself is feasible
+at $t_m$ exactly under the stated Laplace condition.
+
+For the closure statement (attainment is the case $S_n=S$,
+$v_n\uparrow u_{\rm LP}(S)$), normalize
+$\|H_n\|_1=1$ (the conditions (\mainref{eq:ce-witness}) are invariant under positive scaling).
+\mainref{ap:thmQ}(2) gives the uniform entire bound
+$|H_n(z)|\lesssim(1+|z|)^{1/2}e(z)$ (that result gives this for $|z|\ge1$; on $|z|\le1$ the maximum principle bounds $H_n$ by its maximum on $|z|=1$, while $e\ge e^{-4/3}$ there), supplying a locally uniform subsequential
+limit $H$ and a fixed integrable majorant on $(0,\infty)$. Applying \mainref{lem:qual-compact} to $F_n:=-H_n$ yields $\|H\|_1\le1$ (so $H\in\mathcal G$), $H|_{(-\infty,v]}\le0$, $\int H\ge0$, and $\int_v^\infty H_+\ge\tfrac12$ (hence $H\not\equiv0$). For $s\in S$ choose $s_n\in S_n$ with $s_n\to s$;
+local convergence gives $H(s)=\lim H_n(s_n)\le0$. For $y>0$, the omitted left tail in the Laplace integral
+is bounded by $e^{-yR}$ on $u<-R$, and the Airy bound controls the
+right tail, so $\mathscr L_y(H)\ge0$. For the last inequality, if the limsup is $-\infty$ there is nothing to prove; otherwise it is finite (at most $a_1$), and one takes feasible cutoffs tending to that limsup along a subsequence. This includes Hausdorff convergence and increasing finite sets with dense union in $S$
+(\ref{rem:ce-compact-shells}).
+
+For the common-zero assertion, take a normalized witness $H_0$ at $v$.
+Its zeros on the constrained set and those of $L_{H_0}$ on $(0,\infty)$
+form countable sets, since both functions are analytic and not identically
+zero (for the latter use Fourier uniqueness on any vertical line
+$\operatorname{Re}y>0$). For each noncommon zero choose a normalized
+witness nonzero there; at each common positive height choose one
+with the least zero order. Include $H_0$ and form a sum of the chosen
+witnesses with strictly positive summable coefficients.
+The uniform Airy bound above gives locally uniform convergence and
+an Airy envelope for the sum; the normalization also gives $L^1$
+convergence. The Laplace integrals converge locally uniformly on
+$\operatorname{Re}y>0$ by the same right-lobe bound and left-tail damping.
+All signs pass to the sum, which is strictly negative at some point
+below $v$ where $H_0<0$. At a constrained point or positive height,
+all summands have the same weak sign, so a zero of the sum is precisely
+a common zero. At a common positive height the least order is even,
+with strictly positive leading Taylor coefficient for every summand
+of that order. Termwise differentiation on compact subsets therefore
+gives the least order for the sum. This proves the assertion,
+including the strict-site criterion for arbitrary $S$.
+\end{proof}
+
+\subsection{Deflation}
+\begin{result}[Deflation identity]{Lemma}
+\label{lem:deflation-identity}
+Let $H\in\mathcal G$ with $H(b)=0$, $b\in\mathbb R$. Then
+$Q(u)=H(u)/(u-b)$ belongs to $\mathcal G$, and
+\begin{equation}\label{eq:deflation-identity}
+ L_Q(y)=e^{by}\Bigl(\int_{\mathbb R}Q+\int_0^ye^{-bs}L_H(s)\,ds\Bigr)\qquad(y\ge0).
+\end{equation}
+If $L_H\ge0$ on $[0,\infty)$, then $L_Q(y)\ge e^{by}\int Q$; if moreover $H\not\equiv0$ and $\int Q\ge0$, then
+$L_Q(y)>0$ for all $y>0$.
+\end{result}
+\begin{proof}
+The quotient is entire by removability, and division by $u-b$
+preserves the Airy growth and integrability bounds outside a compact
+set; on that set it is bounded. Differentiating under the integral for
+$y>0$ gives $(\partial_y-b)L_Q=L_H$ (the exponential damps the left
+tail and Airy decay controls the right tail). Both transforms are
+continuous at $y=0$ from the right. Multiplication by $e^{-by}$ and
+integration give \eqref{eq:deflation-identity}.
+If $H\not\equiv0$, then $L_H$ is holomorphic on $\operatorname{Re}y>0$
+and not identically zero by Fourier uniqueness on a vertical line.
+Thus, under $L_H\ge0$, its positive real zeros are isolated and the
+integral in \eqref{eq:deflation-identity} is strictly positive for $y>0$.
+\end{proof}
+
+\begin{result}[Terminal-cardinal deflation]{Lemma}
+\label{lem:ce-terminal-deflation}
+Let $H_N(u):=G_N(u)/(t_m-u)=(-G_N(u))/(u-t_m)$ be the terminal cardinal
+of \mainref{lem:hb-seed-mass}. Then $H_N\in\mathcal R_{\Ai}^{\mathrm{gen}}$ and
+$I_N:=\int_{\mathbb R}H_N(u)\,du=D(t_m)/\prod_{j<m}(t_j-t_m)>0$,
+where $D=P(P+Q')-Q(P'+uQ)$ is the positive node-weight numerator. If moreover
+$\mathscr L_y(-G_N)\ge0$ for every $y>0$, then
+\begin{equation}\label{eq:ce-deflation-pos}
+ \mathscr L_y(H_N)\ge I_N\,e^{t_my-y^3/12}>0\qquad(\forall\,y\ge0).
+\end{equation}
+\end{result}
+\begin{proof}
+The rational--Airy membership and the quadrature evaluation of $I_N$
+are those of \mainref{lem:hb-seed-mass}: the only nonzero sample is
+$H_N(t_m)=N'(t_m)^2/\prod_{j<m}(t_j-t_m)$ (empty product $1$ for
+$m=1$); its sign is that of $D(t_m)>0$ because $t_j>t_m$ for $j<m$, for every $m$. Under the
+Laplace hypothesis, apply \ref{lem:deflation-identity} to $H=-G_N$, $b=t_m$,
+$Q=H_N$, and multiply the inequality for $L_{H_N}$ by $e^{-y^3/12}$.
+\end{proof}
+
+\input{ce_airy_lp}
+
+\subsection{Hermite--Biehler shells: node squares, inactive shells and the terminal jump}
+\label{sec:hb-node-squares-supp}
+Use the notation of \mainref{thm:ce-canonical-iff} of the article.
+The square $q=N/\prod_{n\in T_0}(u-t_n)$ is admissible for the full Rayleigh problem of
+\ref{thm:airy-square-attained}, with quotient $\tau_N$ by Hermite--Biehler quadrature.
+More generally, for $m\ge2$ and any finite node index set $T$
+of size $K\ge\nu+1$
+one can use $q_p=Np/\prod_{n\in T}(u-t_n)$ with $\deg p\le K-\nu-1$.
+For an arbitrary finite shell set $S$ impose $p(s)=0$ at its sites
+other than the nodes outside $T$, where $q_p$ vanishes automatically.
+If the resulting polynomial space is nonzero, its optimized Rayleigh
+quotient is
+\begin{equation}\label{eq:hb-node-square-general}
+ \tau_T(S)=
+ \max_{p\ne0}\frac{\sum_{n\in T}t_n\omega_n(T)p(t_n)^2}
+                    {\sum_{n\in T}\omega_n(T)p(t_n)^2},
+ \qquad
+ \omega_n(T)=\frac{D(t_n)}{\prod_{k\in T\setminus\{n\}}(t_n-t_k)^2}.
+\end{equation}
+These bounds are nondecreasing under inclusion of $T$, strictly
+below $\lambda(S)$ at every finite section, and converge to it
+as $T$ exhausts the nodes. For $T_M=\{1,\ldots,M\}$ the error is
+$O(M^{-1/3})$ at even levels and $O(M^{-1})$ at odd levels
+(\ref{lem:airy-node-square}).
+Taking $T=T_0$ and the first $m-1$ sites recovers (\mainref{eq:hb-node-bound}).
+A cutoff $u_{\rm LP}\ge t_{m+2}$ leaves at most two zeros of $N$ in $(b,t_m]$;
+$\lambda\ge\tau_N>t_{m+\nu}$ guarantees this for $m\le5$.
+In part~(3) of \mainref{thm:ce-canonical-iff}, (ii) is the bounded-remainder form and (iii)
+the Airy-order form of the same condition (i); (iv) is its weakest form, one offset sequence and only the $\liminf$.
+Whether $u_{\rm sh}=u_{\rm LP}$ for every strict configuration with $m\ge6$ and $u_{\rm LP}<t_{m+2}$ is not known. Since
+$u_{\rm sh}\le u_{\rm LP}$, the Airy-order coefficient of the radius lies between $-u_{\rm LP}/\beta_1$ and $-u_{\rm sh}/\beta_1$,
+and the two coincide in the cases above. The proofs are in Section~\ref{sec:airy-lp-proofs}.
+
+More generally, suppose $S$ contains every node of an auxiliary
+Hermite--Biehler rule strictly above a trial cutoff $v$. Put
+$r=\#\{n:t_n\ge v\}$. By quadrature and rigidity the weak witnesses
+at $v$ must have the form $N^2R/\prod_{j=1}^r(u-t_j)$,
+$\deg R\le r-m$, and zero mass. The ray and extra site signs are
+polynomial inequalities. The remaining constraints are linear
+inequalities in $R$ indexed by positive Laplace heights. This
+gives an exact finite-dimensional cone (not necessarily finitely
+many inequalities) at such cutoffs, including $r>m$.
+If $r<m$ or the rule has even level, $u_{\rm LP}(S)<v$.
+Otherwise every nonzero feasible polynomial has
+$\deg R\equiv r-m\pmod 2$ (\ref{lem:airy-even-node-obstruction});
+for $r=m$ the test reduces to the canonical profile with all
+the extra site signs.
+In particular, covering the first $p-1$ nodes of any even-level
+rule gives $u_{\rm LP}(S)<t_p$, whether or not $p=m$.
+
+\begin{proof}[Proof of \mainref{cor:hb-inactive-shells}]
+For Hankel, the original thresholds are attained and have the
+claimed terminal coefficient by \mainref{thm:hb-thresholds}.
+Along any sequence of the indicated minimizers or near-minimizers,
+\mainref{gt:7.5} gives local uniform convergence of the normalized
+linear-window profiles to $G_N/\|G_N\|_1$. Its minimum on nonempty
+$K$ is positive. Hence a contradicting sequence proves strict
+positivity uniformly over the allowed offsets and sites.
+Since the density weight and Jacobian are positive, every original
+minimizer is feasible for the enlarged problem, whose infimum
+cannot be smaller. For Cohn--Elkies, \mainref{prop:ce-one-profile} gives
+the unique weak optimizer up to scale, $-G_N$, at $t_m$;
+\mainref{thm:ce-canonical-iff}(2)--(3) gives the common cutoff and the
+optimal coefficient. The physical inactivity argument of
+\ref{rem:ce-compact-shells} applies.
+The corresponding inactivity of positive lobes in the modular
+crossing problem is treated in the companion paper~\cite{ModularCompanion}.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{thm:terminal-shell-jump}]
+Orient all window profiles so that the imposed sign is nonpositive:
+for Cohn--Elkies use $H_c=\Psi_{h_c,c}/M[h_c]$, and for an
+eigenfunction use $H_c=-\Psi_{f_c,c}/M[f_c]$.
+The original infimum is attained by \mainref{gt:7.9a}--\mainref{gt:7.9b}
+or \mainref{prop:ce-finite-attainment}; a minimizer satisfies the
+new weak sign whenever $s_c\ge B_c$. Its normalized profile
+converges locally in $C^1$ to $-G_N/\|G_N\|_1$ by
+\mainref{gt:7.5} or \mainref{thm:ce-shell-gap}, together with the
+derivative compactness in \mainref{lem:radial-compactness}
+(applied to both projections for Cohn--Elkies).
+The limit has positive derivative at $t_m$:
+\begin{equation}
+ \left(-\frac{G_N}{\|G_N\|_1}\right)'(t_m)
+ =\frac{N'(t_m)^2}{\|G_N\|_1\prod_{j<m}(t_j-t_m)}>0,
+\end{equation}
+since $N(t_m)=0$ and $t_j>t_m$ for $j<m$.
+The minimizer vanishes at $B_c$, so its oriented profile is
+strictly negative at $w_c<E_c^{-1}(B_c)$ for all sufficiently large
+$c$ with $s_c>B_c$: both coordinates tend to $t_m$ and the derivative
+is positive throughout a fixed neighbourhood. This proves (1).
+
+If a lower bound in (2) failed, pass to a subsequence of competitors
+with terminal thresholds at most $E_c(v)$ for a fixed
+$v\in(t_{m+1},t_m)$.
+For Cohn--Elkies, \mainref{thm:ce-physical-profile} gives a nonzero
+limit $H\in\mathcal G$ with $\int H\ge0$.
+For an eigenfunction the same conclusion follows from
+\mainref{lem:radial-compactness} and \mainref{lem:qual-compact}
+applied to $-H_c=\Psi_{f_c,c}/M[f_c]$:
+its negative parts are tight by the ray sign and deep-lobe bound.
+After reversing the sign, $\int H\ge0$ and $\int H_+\ge1/2$.
+In both cases convergence is locally in $C^1$ on the real line,
+by \mainref{lem:radial-compactness} (applied to both projections in
+the Cohn--Elkies case).
+
+All $H(t_n)\le0$: the first $m$ nodes are covered by the
+original and new sites, and the remaining nodes by the ray.
+Positive Hermite--Biehler quadrature forces zero mass and
+zero values at every node. At every $t_n$ with $n>m$ the
+contact is at least double, since $t_n<v$.
+By \mainref{lem:hb-uniqueness}, with exceptional set
+$\{1,\ldots,m\}$, we obtain $H=-bG_N$, $b>0$.
+In particular $H<0$ on $(t_{m+1},t_m)$ and $H'(t_m)>0$.
+Choose a sufficiently small $\delta>0$ with $v<t_m-\delta$
+and $H'>0$ on $[t_m-\delta,t_m+\delta]$.
+For all large $c$, $H_c<0$ on $[v,t_m-\delta]$
+and $H_c'>0$ on $[t_m-\delta,t_m+\delta]$.
+Since $w_c\to t_m$ and $H_c(w_c)\le0$, these facts together with
+the terminal ray sign give $H_c\le0$ on $(-\infty,w_c]$.
+The positive profile weight then gives a competitor for the
+original problem with terminal threshold $s_c$ and the original
+site signs unchanged. This contradicts $s_c<B_c$; if $s_c=B_c$
+and the added sign is strict, continuity allows an even smaller
+terminal threshold, again a contradiction. This gives the lower
+bounds in (2).
+
+For the matching Hankel upper bound in (2), take the seed in
+\mainref{lem:hb-seed-mass} with $J=\{1,\ldots,m-1,m+1\}$ and
+$S=\{t_1,\ldots,t_m\}$. The generalized lift of
+\mainref{thm:hb-construction} is strictly positive at all these
+moving sites and on the ray starting at $E_c(t_{m+1})+o(c^{1/3})$.
+For Cohn--Elkies the hypothesis on $B_c$ forces the canonical
+Laplace condition by \mainref{thm:ce-shell-gap}.
+Thus \ref{prop:ce-canonical-site-gap} with $S=\{t_1,\ldots,t_m\}$ gives
+$u_{\rm sh}(S)=t_{m+1}$, and \ref{thm:ce-airy-transfer}(1)
+gives the matching upper bound with strict signs at all moving sites.
+The upper bound has strict signs at all sites, so strict-site
+approximation by Schwartz pairs (\mainref{cor:ce-schwartz-shells}(1))
+transfers it in integer dimensions; the continuous lower bounds
+apply to both Schwartz infima. For $m=1$ the same approximation
+also transfers the strict exterior infimum of (1).
+\end{proof}
+
+The lower-jump argument is not specific to the Hankel transform.
+For a fold family satisfying \mainref{ft:H1}, \mainref{ft:H2} and
+\mainref{ft:H2hol}, suppose the first $m-1$ sites tend to $t_1,\ldots,t_{m-1}$
+in the fold chart and their weak threshold is $B_c=\xi_*\tilde c-(t_m/\beta)\tilde c^{1/3}
++o(\tilde c^{1/3})$. The compactness of \mainref{ft:L2} and Cauchy's
+derivative formula give the same local $C^1$ convergence in the
+fold chart. An added site tending to $t_m$ in this chart, strictly
+inside $B_c$ (or at $B_c$ with strict sign), therefore forces
+\[
+ \liminf (T-\xi_*\tilde c)\tilde c^{-1/3}\ge-t_{m+1}/\beta.
+\]
+This uses only the argument of (2), with the chart replacing the
+linear coordinate. The matching upper bound remains a separate
+construction, just as in \mainref{ft:FT}.
+
+\begin{remarkx}[the second gap at every even level]{Remark}\label{rem:airy-even-deep-gap}
+Let $m=2k\ge4$ be even and fix real numbers $c_i,d_i$ with
+$a_{m}'<c_{k-1}<d_{k-2}<c_{k-2}<\cdots<d_1<c_1<a_{m-1}'$ ($2k-3$ numbers; for $k=2$ only $c_1\in(a_4',a_3')$).
+Put $Q=\prod_{i=1}^{k-1}(u-c_i)$, $P_\eta=\eta\prod_{i=1}^{k-2}(u-d_i)$ and
+$N_\eta=P_\eta\Ai+Q\Ai'$. Then $Q+iP_\eta$ is strict Hermite--Biehler data of level $m$ for every $\eta>0$, and for all
+sufficiently small $\eta$, $0<\eta\le\eta_0(c,d)$,
+\begin{equation}
+ t_{m+k}<u_{\rm sh}\le u_{\rm LP}<t_{m+k-1}.
+\end{equation}
+For $k=2$ this is the family $N_\eta=\eta\Ai+(u-c)\Ai'$, $c\in(a_4',a_3')$, with $t_6<u_{\rm LP}<t_5$, so that the node-sign criterion is needed already at $m=4$.
+Thus for each even $m\ge6$ there are strict Hermite--Biehler data with $u_{\rm LP}<t_{m+2}$, so the condition
+$u_{\rm LP}\ge t_{m+2}$ of (2) fails for these data. Indeed for $k\ge3$ and small $\eta$,
+$\lambda<u_{\rm sh}\le u_{\rm LP}<t_{m+k-1}\le t_{m+2}$, so even the optimal full square
+bound cannot reach the two-gap criterion for these data. The proof is in Section~\ref{sec:airy-lp-proofs}.
+\end{remarkx}
+
+\input{ce_hb_lift}
+\input{ce_shifted_witnesses}
+\input{ce_two_level}
+\input{ce_lift_proofs}

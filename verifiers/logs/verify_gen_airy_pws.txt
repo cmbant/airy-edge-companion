@@ -1,0 +1,17 @@
+PASS (1) cubic saddle identity, 200 random complex (s, zeta): max err 1.4e-14 
+PASS (1) saddle value of the exponent = -(4/3) Re u^{3/2}: 4.274666666667 vs 4.274666666667 
+PASS (2) n=1: ODE (1/4)m'' - (tau+a_n) m = c_0 tau^{-1/2}, centred difference h=1e-3, residual max 4.2e-07 (scale of terms ~ 1) 
+PASS (2) n=1: m(tau) = O(tau^{3/2}) at 0: m(1e-3)/1e-3^{1.5} = 1.3474, m(1e-2)/1e-2^{1.5} = 1.3473 
+PASS (2) n=1: decay m ~ -c_0 tau^{-3/2}: m tau^{3/2}/(-c_0) = 1.1326, 1.0406, 1.0118 (-> 1) 
+PASS (2) n=2: ODE (1/4)m'' - (tau+a_n) m = c_0 tau^{-1/2}, centred difference h=1e-3, residual max 1.0e-06 (scale of terms ~ 1) 
+PASS (2) n=2: m(tau) = O(tau^{3/2}) at 0: m(1e-3)/1e-3^{1.5} = 1.3474, m(1e-2)/1e-2^{1.5} = 1.3472 
+PASS (2) n=2: decay m ~ -c_0 tau^{-3/2}: m tau^{3/2}/(-c_0) = 1.2572, 1.0731, 1.0209 (-> 1) 
+PASS (2) int_0^inf m_1 = 1.39e-05 (exact 0; tail by the formal series -c_0 tau^{-3/2} + c_0 a_1 tau^{-5/2} - c_0 a_1^2 tau^{-7/2}) 
+PASS (2) reconstruction Ai(u)^2/(u-a_1) = int_0^inf m_1(tau) Ai(k(u+tau)) dtau at 4 real and 2 complex u: max err 8.7e-14 
+PASS (2) reconstruction Ai(u)^2/(u-a_2) = int_0^inf m_2(tau) Ai(k(u+tau)) dtau at 4 real and 2 complex u: max err 7.4e-14 
+PASS (3) Ftilde(zeta) = k e^{-i zeta^3/12} f_hat(zeta) equals int_0^inf e^{i zeta tau} m_1(tau) dtau at 6 points of the upper half plane (eta >= 0.4): max diff 5.0e-10 
+PASS (3) ||f||_1 = 0.821003; sup of |Ftilde| over 49 x 9 points of the upper half plane (eta >= 0.3, via m_1) = 0.4747 at zeta = (np.float64(-1.0), np.float64(0.3)) <= k ||f||_1 = 1.3033 (H^infty bound, ratio 0.364) 
+PASS (3) |Ftilde(i eta)|, eta = 1, 2, 4, 6: 0.2328, 0.1180, 0.0382, 0.0167 (bounded, no exponential growth) 
+PASS (4a) x = -1.5 not an Airy zero: m_x(4) = 1.346e+02 = 1.7062 Bi(k(tau+x)) = 1.346e+02 (no decaying solution) 
+PASS (4b) f(u - 1) (entire, L^1, growth e(u-1) > e(u), not in G): |Ftilde(i eta)| = 0.633, 0.872, 2.086, 6.719, ratio to e^{eta}|Ftilde_f| = 1.0000, 1.0000, 1.0000, 1.0000: exponential growth, outside H^infty 
+ALL CHECKS PASSED

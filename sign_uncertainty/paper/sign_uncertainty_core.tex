@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hypertexnames=false,hidelinks}{hyperref}
+\input{../../common/cft_preamble}
+\input{paper_style}
+\input{fourier_notation}
+\def\cftHasPaperI{}\def\cftPaperLayout{}
+
+\IfFileExists{sign_uncertainty_supplement.aux}{\externaldocument[S-]{sign_uncertainty_supplement}}{}
+\title{Soft-edge extremal theory for Fourier sign uncertainty and the Cohn--Elkies bound}
+\author{\PaperIAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The two Fourier sign-uncertainty radii and the optimal Cohn--Elkies
+radius have the same first two terms in high dimension. For each
+radius $r(d)$, we prove
+$r(d)^2/2=d/(2\pi^2)+A(d/2)^{1/3}+O(1)$, where
+$A=|a_1|/(\pi^2\sqrt3)^{2/3}$ and $a_1$ is the largest Airy zero.
+We determine three further terms of $r(d)^2/2$, with errors $O(d^{-1})$
+below and $O(d^{-3/4})$ above. The positive-eigenvalue constant term is
+$1/\pi$ smaller than the negative-eigenvalue one. The Cohn--Elkies
+and negative-eigenvalue expansions agree through all five terms,
+giving the prefactor and first two decaying corrections to the
+packing-density bound.
+
+The Airy term comes from a cubic turning point in Mellin inversion.
+We identify the full integrable Airy growth class with the product
+space of the Airy de Branges space. Positive quadrature gives sharp
+Fourier sign-uncertainty thresholds with prescribed
+Hermite--Biehler shells, up to a bounded remainder, and a unique
+limiting profile for near-extremizers. For Cohn--Elkies a Laplace
+positivity condition determines whether the same threshold is
+retained up to a bounded remainder. The condition fails at every
+even number of levels and can hold or fail at every odd number
+greater than one. More generally, the Airy-order coefficient is
+bounded by two cutoffs of a limiting linear program, obtained with
+weak and strict signs at the prescribed sites. The cutoffs agree
+for Hermite--Biehler configurations with at most five levels and
+whenever the weak cutoff lies within two node gaps of the canonical
+cutoff. At a canonical endpoint, inserting a shell just inside
+the finite-dimensional optimum shifts the threshold by one Airy
+node spacing at leading order.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How small can a ball be if a function and its Fourier transform must
+each have a fixed sign outside it, subject to a sign constraint at
+the origin? Bourgain, Clozel and Kahane \cite{BCK2010} proved a
+positive lower bound when both exterior signs are nonnegative and
+both origin values are nonpositive. Gon\c{c}alves, Oliveira e Silva
+and Steinerberger \cite{GOSS2017} improved the one-dimensional
+bounds and proved that extremizers exist. Cohn and Gon\c{c}alves
+\cite{CG2019} studied opposite exterior signs, related that problem
+to sphere packing, and found the exact radius for the original
+problem in dimension twelve. Gon\c{c}alves, Oliveira e Silva and Ramos
+\cite{GOR2021} established equivalent formulations and studied the
+distribution of mass in near-minimizers.
+
+We use the Fourier kernel $e^{-2\pi i x\cdot y}$. In the
+eigenfunction formulation, $\Asign_\pm(d)$ is the infimum of the
+radii $r$ for which there is a real nonzero continuous integrable
+$f$ with $\widehat f=\pm f$ and $f(x)\ge0$ for $|x|\ge r$.
+At the origin we require $f(0)\le0$ for the positive eigenvalue
+and $f(0)=0$ for the negative eigenvalue.
+
+The Cohn--Elkies linear program \cite{CE2003} uses an auxiliary
+function $h$ that is nonpositive for $|x|\ge r$ and has
+$\widehat h\ge0$ everywhere. When $h$ is dilated so that
+$h(0)=\widehat h(0)>0$, the volume of the ball of radius $r/2$
+bounds the packing density from above. Write $r_{\rm CE}(d)$
+for the infimum of $r$ in this normalization. Viazovska
+\cite{Viazovska2017} and Cohn, Kumar, Miller, Radchenko and
+Viazovska \cite{CKMRV2017} found auxiliary functions giving sharp
+packing bounds in dimensions eight and twenty-four.
+
+Radial averaging preserves the Cohn--Elkies conditions and the
+normalization. For a normalized radial pair, $f=\widehat h-h$
+has negative Fourier eigenvalue, vanishes at the origin and is
+nonnegative wherever $h\le0$. This gives
+$\Asign_-(d)\le r_{\rm CE}(d)$.
+Cohn and Elkies conjectured that the radii agree and that each
+optimal negative eigenfunction can be obtained from a Cohn--Elkies
+pair at the same radius \cite[Conjecture~7.2]{CE2003}.
+See also \cite[Section~1]{CG2019}.
+We quantify the agreement in high dimension and ask how it changes
+when both problems are given additional signs at specified radii.
+The latter is a constrained version of the question, not a
+counterexample to the original conjecture.
+
+The same radial transform appears in the $U(1)^c$ modular
+bootstrap, where its Hankel parameter $c=d/2$ can be treated as
+real. Using this connection, Afkhami-Jeddi, Cohn, Hartman, de Laat
+and Tajdini conjectured the leading high-dimensional behaviour
+\cite{ACHLT2020}. The leading radius, $\sqrt d/\pi$ in our normalization, was proved
+for all three problems in \cite[Chapter~1]{OpenAI2026}. The corresponding
+exponential rate of the Cohn--Elkies density bound is
+$(e/(2\pi))^{d/2}=2^{-(0.6044\ldots)d}$, compared with
+$2^{-(0.5990\ldots+o(1))d}$ in the classical bound of
+Kabatiansky and Levenshtein \cite{KL1978}; Cohn and Zhao
+\cite{CohnZhao2014} showed that the Cohn--Elkies bound is always at
+least as strong as that bound. Our two-sided bounds
+give an independent proof of the leading radius and determine the
+corrections that this exponential rate leaves unspecified.
+
+We work in the squared-radius coordinate $\Delta=|x|^2/2$ and use
+$c=d/2$ throughout. Let $a_1>a_2>\cdots$ be the zeros of the
+Airy function $\Ai$ and put
+\begin{equation}\label{eq:intro-constants}
+ \beta_1=(\pi^2\sqrt3)^{2/3},\qquad A=\frac{|a_1|}{\beta_1}.
+\end{equation}
+We write $\varepsilon\in\{+1,-1\}$ for the Fourier eigenvalue
+and $\varsigma=c^{-1/3}$ for the small parameter in the Airy
+rescaling. The Hankel problems for real $c>1/2$ have optimal
+thresholds $T_c^\varepsilon$ and $T_c^{\rm CE}$
+(Section~\ref{sec:fourier-mellin}). For integer $d=2c\ge2$ these
+are the corresponding squared radii divided by two
+(\ref{gt:7.9b}, \ref{thm:ct-upper}).
+Without prescribed shells all three thresholds are
+$c/\pi^2+Ac^{1/3}+O(1)$ (\ref{thm:unconditioned-airy}).
+The additional Fourier positivity required by Cohn--Elkies
+can change the coefficient of $c^{1/3}$ at prescribed shells,
+even though the unconstrained expansions agree through five
+terms for Cohn--Elkies and the negative eigenvalue.
+\paragraph{Airy extremals and the Fourier-positivity obstruction.}
+An Airy coordinate $u$ specifies the half squared radius
+$\Delta=c/\pi^2-(u/\beta_1)c^{1/3}$, so larger $u$ corresponds
+to smaller radius. A family of positive quadrature rules supplies
+the shell coordinates we study. Fix real polynomials $P,Q$ such
+that $Q+iP$ is a nonzero constant or has all its zeros in the open
+lower half-plane. Write $t_1>t_2>\cdots$ for the simple zeros of
+$N=P\Ai+Q\Ai'$ and put $m=\max(2\deg P+1,2\deg Q+2)$, with
+$\deg0=-\infty$. At one level we can take $(P,Q)=(1,0)$.
+For either Hankel eigenvalue, prescribe nonnegativity at the first
+$m-1$ nodes, allowing uniformly bounded offsets $r_{j,c}$ in
+$\Delta$. The optimal terminal threshold is
+\begin{equation}
+ T_{m,c}^{\mathrm{opt},\varepsilon}
+ =\frac{c}{\pi^2}-\frac{t_m}{\beta_1}c^{1/3}+O(1),
+\end{equation}
+even if $f(0)=0$ is imposed (\ref{thm:hb-thresholds}).
+The limiting extremal $G_N$ and the normalized Laplace transform
+$\mathscr L_y$ on the Airy growth class are
+\begin{equation}\label{eq:intro-GN}
+ G_N(u)=\frac{N(u)^2}{\prod_{j=1}^m(t_j-u)},\qquad
+ \mathscr L_y(F)=e^{-y^3/12}\int_{\mathbb R}F(u)e^{yu}\,du .
+\end{equation}
+We write $G_{\Ai}$ for the one-level profile.
+For feasible eigenfunctions with thresholds within $o(c^{1/3})$
+of this optimum, the rescaled signed densities
+$\Psi_{f,c}/M[f]$ of Section~\ref{sec:fourier-mellin} converge
+locally uniformly and in $L^1(\mathbb R)$ to the profile
+$G_N/\|G_N\|_1$ (\ref{thm:radial-rigidity}).
+
+For Cohn--Elkies we prescribe $h\le0$ at the same shells.
+Write $R_{2c}^{\rm CE}$ for the infimal terminal radius, defined
+for real $c$ as the square root of twice the Hankel threshold
+with these constraints. Its squared radius divided by two agrees
+with the Hankel eigenfunction threshold up to $O(1)$ precisely when
+$\mathscr L_y(-G_N)\ge0$ for every $y>0$
+(\ref{thm:ce-canonical-iff}). Tangencies are allowed, with at most
+$m-1$ positive zeros counted with multiplicity. The condition fails
+for every even $m$ and can hold or fail at every odd $m>1$
+(\ref{thm:ce-odd-family}, \ref{thm:ce-laplace-zeros}). Failure forces
+a strict Airy-order gap, even for offsets $o(c^{1/3})$.
+In integer dimensions the bounded-remainder criterion applies to
+both continuous integrable and Schwartz pairs.
+For Cohn--Elkies pairs approaching the canonical cutoff at Airy
+order, the profiles of $h$ and $\widehat h$, both normalized by
+$M[h]$, converge to $-G_N/\|G_N\|_1$ and zero, respectively,
+locally uniformly and in $L^1$ (\ref{thm:ce-shell-gap}).
+Fourier positivity survives in the limit through Mellin reflection,
+which imposes the Laplace inequality on the physical profile.
+
+More generally, suppose the shell sets in Airy coordinates converge
+in Hausdorff distance to a compact set $S$ for which the limiting
+Airy linear program is feasible. Feasibility is automatic for finite
+$S$.
+A weak witness at cutoff $v$ is a nonzero member $H$ of the Airy
+growth class (Section~\ref{sec:fourier-mellin}) with $H\le0$ on
+$(-\infty,v]\cup S$ and $\mathscr L_y(H)\ge0$ for $y\ge0$.
+The weak cutoff $u_{\rm LP}(S)$ is the largest such $v$;
+the strict-site cutoff $u_{\rm sh}(S)$ is the supremum when
+$H<0$ is additionally required on $S$.
+The lower and upper limits of the normalized squared-radius
+coefficient $c^{-1/3}((R_{2c}^{\rm CE})^2/2-c/\pi^2)$ lie in
+$[-u_{\rm LP}/\beta_1,-u_{\rm sh}/\beta_1]$
+(\suppref{thm:ce-airy-transfer}).
+For Hermite--Biehler configurations the cutoffs coincide whenever
+$m\le5$ or $u_{\rm LP}\ge t_{m+2}$ (\ref{thm:ce-canonical-iff}).
+For arbitrary feasible compact shell sets, the supplement recovers
+the dual spatial measure from an optimizer and the multipliers at
+the active Laplace constraints. At a canonical endpoint this measure
+is uniquely given by the ordinary Hermite--Biehler quadrature.
+The supplement also treats mass rigidity at weak endpoints and the
+two-level and Neumann thresholds (\suppsection{sec:shells-supp}).
+
+\paragraph{Discontinuous response to an added shell.}
+Start at a canonical Hermite--Biehler threshold and insert one
+shell whose Airy coordinate tends to $t_m$. In the continuous
+integrable class, the weak optimum is unchanged if the shell is
+at or outside the actual finite-$c$ threshold. Any inward
+displacement, however small, moves the leading cutoff to $t_{m+1}$.
+A strict sign at the terminal contact has the same effect.
+This holds for both eigenvalues and for Cohn--Elkies when the
+canonical Laplace condition holds (\ref{thm:terminal-shell-jump}).
+The increase in $\Delta$ is
+$(t_m-t_{m+1})c^{1/3}/\beta_1+o(c^{1/3})$.
+In particular a single shell just inside the unconstrained
+Cohn--Elkies radius moves the cutoff from $a_1$ to $a_2$ at Airy
+order. The associated packing bound grows by a factor exponential
+in $c^{1/3}$.
+
+\paragraph{Unconstrained thresholds.}
+In the absence of prescribed shells, the canonical Cohn--Elkies
+criterion follows directly from the Airy extremal. The function
+$-G_{\Ai}$ has zero integral and the sign of $u-a_1$ away from its
+zeros. Subtracting the constant $e^{ya_1}$ from the Laplace weight
+makes the integrand nonnegative and positive off the zeros for
+$y>0$. The one-level lifts therefore give a bounded remainder in
+all three problems, independently of the finer expansion.
+
+The first three corrections beyond Airy order are the constant
+term and two terms that decay with dimension. Let
+$I_0=0.2430339\ldots$ be the integral \eqref{eq:ct-I0} and put
+\begin{equation}\label{eq:intro-kappa}
+ c_0^{-}=\frac{-3\log2+I_0}{\pi^2}=-0.186066\ldots,\qquad
+ c_0^{+}=c_0^{-}-\frac1\pi=-0.504376\ldots
+\end{equation}
+\ref{thm:ct-upper} compares $T_c^\varepsilon$ and, with
+$\varepsilon=-1$, $T_c^{\rm CE}$ to
+\begin{equation}\label{eq:intro-five-term}
+ \Delta_5^\varepsilon(c)=\frac{c}{\pi^2}+Ac^{1/3}+c_0^{\varepsilon}
+ +\frac{9\pi^2A^2}{25}c^{-1/3}
+ +A\Bigl(\pi^2c_0^{\varepsilon}+\frac{12}{\pi^2}\theta_3^\varepsilon\Bigr)c^{-2/3},
+\end{equation}
+where $\theta_3^\varepsilon$ is explicit in \eqref{eq:ct-theta3}.
+The lower error is $O(c^{-1})$ and the upper error $O(c^{-3/4})$;
+the implied constants and the range of $c$ are not effective.
+In particular $T_c^{+1}-T_c^{-1}=-\frac1\pi+\pi Ac^{-2/3}+O(c^{-3/4})$,
+and $0\le r_{\rm CE}(d)-\Asign_-(d)=O(d^{-5/4})$.
+The Cohn--Elkies density bound is
+\begin{equation}\label{eq:intro-density}
+ \operatorname{vol}B_{r_{\rm CE}(d)/2}
+ =\frac{e^{I_0}}{8\sqrt{\pi d}}\Bigl(\frac{e}{2\pi}\Bigr)^{d/2}
+ \exp\Bigl(\pi^2Ac^{1/3}-\frac{7\pi^4A^2}{50}c^{-1/3}
+ +12A\theta_3^-c^{-2/3}+O(c^{-3/4})\Bigr)
+\end{equation}
+(\ref{cor:ce-density}). This is an asymptotic statement about the
+bound, not a lower bound on the actual packing density.
+The constant-order splitting has a further consequence: adding one shell
+at $c/\pi^2+Ac^{1/3}+r$, with $c_0^{+}<r<c_0^{-}$, leaves the
+weak positive-eigenvalue optimum unchanged but shifts both other optima
+to the second Airy zero at leading Airy order
+(\ref{thm:terminal-shell-jump}).
+Both Hankel thresholds are attained with $f(0)=0$, and $T_c^+<T_c^-$
+for every real $c>1/2$ (\ref{gt:7.9a}, \ref{gt:7.9b}).
+In integer dimensions this extends the strict ordering of the Fourier
+sign-uncertainty radii \cite[Chapter~1, Appendix~A]{OpenAI2026}.
+Continuous-integrable Cohn--Elkies Hankel pairs also attain their optimum
+throughout this real-parameter range (\ref{prop:ce-finite-attainment}).
+
+\paragraph{Proof ideas.}
+In Mellin coordinates the Fourier eigenvalue equation becomes
+reflection across a strip. The strip majorant and the Gamma factor
+in Mellin inversion give a cubic turning point at $\Delta=c/\pi^2$.
+Balancing a shift in $\Delta$ against the cubic term yields the
+$c^{1/3}$ window. Compactness in this window reduces the sign problem
+to real entire functions of Airy growth.
+
+The limiting problem has an exact positive quadrature on the
+zeros of $N$ (Airy, Clark or Hermite--Biehler nodes). If the ray
+and site constraints cover the nodes and the integral is
+nonpositive, positive quadrature forces every node value to
+vanish, and at nodes inside the ray the sign forces double zeros.
+The growth bound then leaves only a scalar multiple of $G_N$ at
+the optimal cutoff. Levin and Lubinsky
+\cite{LevinLubinsky2009} established the Airy reproducing-kernel
+space, its sampling series and product quadrature. We show that
+every integrable function of the specified Airy growth belongs
+to the product space, using the de Branges viewpoint on sign
+uncertainty \cite{deBranges1968,CIR2024}; de Branges spaces entered
+radial extremal problems in Euclidean space through the work of
+Holt and Vaaler \cite{HoltVaaler1996}.
+
+To obtain a bounded remainder we retain the error in finite-contour
+quadrature. The strip Poisson kernel relates the contour envelope
+to mass in the exterior band, while quadrature controls that mass
+in terms of the envelope. Together the estimates bound the envelope
+uniformly. The nonzero slope at the last node then converts the
+quadrature error into a bound on the displacement of the threshold.
+For the upper bounds, we smooth an Airy extremal and lift it by
+Mellin inversion with the required reflection. For Cohn--Elkies
+we add to the lift a positive source, a superposition of
+left-translated Airy squares spread over a moving scale. It
+supplies a Fourier contribution of the same order as the
+reflected stationary wave, allowing a uniform sign on the whole
+half-line.
+
+For the five-term lower bound, an exact Mellin-strip identity
+gives a test kernel whose boundary phase determines the correction
+to the first Airy node. In the upper construction the numerator
+of the multiplier vanishes at the first node in the exact
+turning-point (Langer) coordinate, while a nonnegative Airy-square
+contribution and a positive floor remain at the later nodes.
+\paragraph{Organization.}
+Section~\ref{sec:fourier-mellin} sets up the Mellin coordinates and
+the Airy window, and Section~\ref{sec:airy-model} solves the limiting
+Airy extremal problem. Section~\ref{ft:sec} states the lower-bound
+and rigidity arguments in a form that applies to other kernels with
+the same cubic turning-point estimates; the companion article
+\cite{ModularCompanion} uses this framework for modular crossing
+problems with additional constraints. Section~\ref{sec:thresholds}
+proves the threshold theorems for the Hankel problems, and
+Section~\ref{sec:ce-main} treats the Cohn--Elkies radius and
+prescribed shells. The appendices contain the Airy quadrature
+(Appendix~\ref{app:airy}), the Mellin and Langer estimates
+(Appendices~\ref{mat:sec}--\ref{app:langer}), the two-edge bootstrap
+(Appendix~\ref{teb:sec}), the Mellin lifts (Appendix~\ref{sec:u1c}), the
+positive Fourier source and the transfer estimates behind the
+Cohn--Elkies lift (Appendices~\ref{ceo:sec}--\ref{cegt:sec}), further
+Cohn--Elkies profile information (Appendix~\ref{sec:ce-projection-mass}),
+and the dual-measure window pairing and weight recovery used in
+Section~\ref{ft:sec} (Appendix~\ref{ft:dual}).
+Several proofs are given in the supplement \cite{SoftEdgeSupplement}:
+the uniform symbol and lift estimates used by the upper
+constructions, the Cohn--Elkies lift at Hermite--Biehler levels
+(used for the Cohn--Elkies upper bound in \ref{thm:unconditioned-airy}), most
+proofs for the prescribed-shell Airy program of
+Section~\ref{sec:ce-main}, and the proof of the five-term expansion
+(\ref{thm:ct-upper}). Results from the supplement are cited with
+the prefix S.
+
+\input{fourier_mellin}
+\input{airy_extremal}
+\input{fold_tip_universality}
+\input{fold_tip_two_edge}
+\input{general_theorems}
+\input{ce_radius}
+\input{ce_shells}
+
+\section{Open problems}\label{sec:open}
+\paragraph{Exact lifting and prescribed signs.}
+The asymptotic equality of the unconditioned Cohn--Elkies and
+negative-eigenfunction bound values does not decide the
+finite-dimensional lifting conjecture \cite{CE2003}.
+If the two thresholds coincide, every continuous-integrable
+Cohn--Elkies minimizer must have a common physical and Fourier
+zero at the terminal radius (\ref{prop:ce-finite-attainment}).
+Does the equality of threshold values hold in all dimensions, and
+can the optimal negative eigenfunctions be lifted?
+
+For Hermite--Biehler configurations with $m\ge6$ and
+$u_{\rm LP}<t_{m+2}$, equality of the weak and strict cutoffs
+remains open (\ref{thm:ce-canonical-iff}). At noncanonical optima
+where equality holds, the present lifts give an $o(c^{1/3})$ error.
+Can one obtain a bounded remainder? Even when the weak cutoff is
+canonical, prescribing additional node contacts can lower the strict
+cutoff (\suppref{prop:ce-canonical-site-gap}). The physical coefficient
+can then depend on the positions of the moving sites at finer scales.
+\ref{thm:terminal-shell-jump} resolves the transition for one terminal
+site. How do several moving node contacts interact?
+
+\paragraph{Fine remainders and effectivity.}
+The three thresholds are determined through order $c^{-2/3}$
+(\ref{thm:ct-upper}), with lower error $O(c^{-1})$ and upper
+error $O(c^{-3/4})$. Is $T_c^\varepsilon$ equal to the five-term
+expression up to $O(c^{-1})$? In our construction the exponent $\frac34$ balances the origin-value cost
+$O(\tau_1^3)$ of the localized compensator with the two physical-margin
+costs $O(c^{-2}\tau_1^{-5}+c^{-1}\tau_1^{-1})$ at $\tau_1=c^{-1/4}$.
+A smaller scale requires improving both margin estimates, not just
+cancelling the leading stationary-phase term. An alternative is a
+different construction, such as a position-space comb with an
+expanding hole.
+
+Discretized linear programs in a Laguerre basis give numerical estimates
+of $T_c^\varepsilon$. The finite basis and the normalisation narrow the feasible set
+and raise the threshold, while checking signs on a finite grid
+relaxes it; no certificate is computed, so these are not rigorous
+upper or lower bounds. At $c=12,24,48$,
+after grid refinement, the difference between the estimate and $\Delta_5^\varepsilon(c)$, multiplied by $c$, is
+$0.255,0.297,0.340$ for the negative sign and $-1.65,-1.81,-1.91$
+for the positive sign. The negative-sign values increase by about
+$0.04$ per doubling of $c$. The positive-sign values are compatible with an
+$O(c^{-1})$ remainder; the negative-sign values are compatible with
+$O(c^{-1})$ and equally with $O(c^{-1}\log c)$. This is numerical
+evidence only.
+A separate quantitative problem is to give explicit dimension thresholds
+and remainder constants for the Airy-sharp constructions, including
+explicit values of $c_{\min}$ and $C$ in \ref{thm:ct-upper}.
+
+\section*{Use of AI}
+All results, documents and scripts were generated by AI agents (Claude Opus and Sonnet 5.5, OpenAI's GPT 6.1 sol and Gemini 4 Argon/Carbon)
+with human supervision and many cross-checks, including exact symbolic and high-precision numerical regression checks of the stated formulas.
+I thank DeepMind and Anthropic for access to their scientist programs.
+
+\section*{Acknowledgements}
+I acknowledge support by UKRI grants ST/T000473/1 and ST/B001164/1.
+
+\appendix
+\input{airy_quadrature_appendix}
+\input{mellin_airy_toolkit}
+\input{fourier_mellin_proofs}
+\input{langer_transport}
+\input{../../common/two_edge_bootstrap}
+\input{u1c_o1_upper}
+\input{ce_o1_route}
+\input{ce_physical_log_far}
+\input{ce_o1_global_transfer}
+\input{ce_projection_mass}
+\input{fold_dual_measures}
+
+\bibliographystyle{unsrt}
+\bibliography{../../common/cft_references}
+\end{document}

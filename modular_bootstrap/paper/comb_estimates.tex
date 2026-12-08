@@ -1,0 +1,371 @@
+\providecommand{\ktip}{k_{\mathrm{tip}}}\providecommand{\sech}{\operatorname{sech}}
+\section{Comb estimates for the index-$f$ reference comb}\label{cmb:sec}
+
+This section proves the properties of the index-$f$ reference Blaschke comb that the upper bounds and spectral-rigidity transfers use: its edge phase, a lower bound on the band with an explicit hole (including an elementary $j=1$ overshoot), upper bounds on the band and on the lobe, membership of the functional in $\overline{\mathcal A}$, and an analytic Region-II saddle-ratio bound. The arguments use only the explicit zero law $\rho_U$, the harmonic majorant of \ref{vlo:Gap} and elementary properties of $\tanh$. We prove the comb estimates for every first-site index $f\ge1$, as needed in the one- and two-level transfers. The $f=1$, $\eta_0=\tfrac14$ comb is the reference comb of the designs of Section~\ref{ut:design}. 
+
+\textbf{Setup.} Let $c'=c-1$, $\lambda:=(\ktip c')^{-2/3}$, $\xi_*=\pi^{-1}\operatorname{arcsinh}1$, $L(x)=2\pi x/3$, and
+\[
+ \rho_U(y)=\tfrac4{3\pi}\operatorname{arccosh}(\sinh\pi y)\ (y\ge\xi_*),\qquad N(y)=\tfrac12\int_{\xi_*}^y\rho_U .
+\]
+For real $a\ge\tfrac14$ let $\chi_a$ solve $c'N(\chi_a)=a-\tfrac14$, and put $\Phi_a:=(a-\tfrac14)^{2/3}$, $r_a:=\chi_a-\xi_*$ and $\ell_k:=\chi_{k+1}-\chi_k$. Fix an integer $f\ge1$ and a detuning fraction $\eta_0\in(0,\tfrac14]$ (\ref{cmb:K0}--\ref{cmb:K4}, \ref{cmb:K6}, \ref{cmb:K7} also allow $\eta_0=0$), and set $n_1:=f-\tfrac14$ (absent charge $2n_1=2f-\tfrac12$). With $T_\zeta(b):=\tanh\frac{\pi(b-\zeta)}2\tanh\frac{\pi(b+\zeta)}2$, the \emph{index-$f$ reference comb} is
+\[
+ B^{(f)}(b):=T_{\chi_f}(b)\prod_{k\ge f+1}T_{\chi_k+i\varepsilon_k}(b)\,T_{\chi_k-i\varepsilon_k}(b),\qquad \varepsilon_k:=\eta_0\ell_k ,
+\]
+and $h_0^{(f)}:=\sech^2(\pi b/2)B^{(f)}$, $g^{(f)}:=\tfrac12(h_0^{(f)}-\hat h_0^{(f)})$, with $\hat{\ }$ the order-zero Hankel transform of the bootstrap. When $f=1$ and $\eta_0=\tfrac14$ we also write $B:=B^{(1)}$, $h_0:=h_0^{(1)}$, $g:=g^{(1)}$ (the reference comb of the designs of Section~\ref{ut:design}). For real $x\ge0$ write
+\[
+ f_x(y):=\log|T_y(x)|,\quad \varphi(a):=f_x(\chi_a),\quad q_k(x):=|T_{\chi_k+i\varepsilon_k}(x)T_{\chi_k-i\varepsilon_k}(x)|,
+\]
+\[
+ c'P^{(f)}(x):=-c'\int_{\xi_*}^{\chi_f}\rho_U f_x\,dy=-2\int_{1/4}^{f}\varphi\,da,\qquad J_{\mathrm{end}}^{(f)}(x):=\varphi(f)-2\int_f^{f+1/2}\varphi\,da ,
+\]
+dropping the superscript $(f)$ when $f=1$. If $\chi_n\le x<\chi_{n+1}$ we say that $x$ lies in cell $n$ and put $u:=(x-\chi_n)/\ell_n\in[0,1)$. For $j\ge1$ the hole functions are
+\[
+ H^-_{n,j}(x):=\sum_{k=n-j+1}^{n+j}\log q_k(x)-2\int_{n-j+1/2}^{n+j+1/2}\varphi\,da,\qquad
+ h^-_j(u;\eta_0):=\sum_{i=-j+1}^{j}\log\bigl((u-i)^2+\eta_0^2\bigr)-2\int_{-j+1/2}^{j+1/2}\log|u-t|\,dt ;
+\]
+at $\eta_0=\tfrac14$, $h^-_j(u;\tfrac14)=h_j(u-\tfrac12)$ in the notation of \ref{rem:analyticII}. Constants $C,c$ are absolute (in particular independent of $f$ and $\eta_0$) unless a dependence is shown, and ``$c$ large'' means $c\ge c_0$ with $c_0$ absolute unless a dependence is stated. At $\eta_0=0$ the comb vanishes at its sites $\chi_k$; inequalities between logarithms of $|B^{(f)}|$ or $q_k$ are read in $[-\infty,\infty)$ with $\log0:=-\infty$, or equivalently in the multiplicative form (for example $|B^{(f)}(x)|e^{c'L(x)}\le\exp(\cdots)$).
+
+\begin{result}[zero law and sites]{Lemma}\label{cmb:K0}
+(a) On $(\xi_*,\infty)$, $\rho_U$ is increasing and concave, $\rho_U'\ge\frac43$, and $9\ktip^2r\le\rho_U(\xi_*+r)^2\le9\ktip^2r+\frac{16}9r^2$. Hence $\rho_U(\xi_*+r)\ge\max(3\ktip r^{1/2},\frac43r)$ and $0<(\log\rho_U)'(\xi_*+r)\le1/r$.
+
+(b) $\chi'_a=2/(c'\rho_U(\chi_a))$ and $\chi''_a=-\chi_a'^2(\log\rho_U)'(\chi_a)<0$. So $\ell_k$ decreases in $k$, $\chi'_a\le r_a/(a-\frac14)$ and $|(\log\chi')'(a)|\le1/(a-\frac14)$; integrating the last bound, $\chi'_a/\chi'_b\le(b-\frac14)/(a-\frac14)$ for $\frac14<a\le b$.
+
+(c) $\ktip r^{3/2}\le N(\xi_*+r)\le\ktip r^{3/2}(1+C_1r)$ with $C_1=3\pi/(20\sqrt2)$. Hence
+\[
+ \lambda\Phi_a\Bigl(1-\frac{2C_1}{3}\lambda\Phi_a\Bigr)\le r_a\le\lambda\Phi_a\qquad(a\ge\tfrac14),
+\]
+and when $r_a\le1$ we have $r_a\ge(1+C_1)^{-2/3}\lambda\Phi_a$ and $\chi'_a\le\frac23(1+C_1)^{1/3}\lambda(a-\frac14)^{-1/3}$. For $c$ large, $\ell_k\le\ell_1\le\chi'_1\le C\lambda$.
+\end{result}
+\begin{proof}
+(a) With $s=\sinh\pi y>1$, $\rho_U'=\frac43\cosh\pi y/(s^2-1)^{1/2}=\frac43((s^2+1)/(s^2-1))^{1/2}$, which is $\ge\frac43$ and decreases as $s$ increases. The bounds on $\Phi:=\rho_U(\xi_*+r)^2$ follow from $\Phi(0)=0$, $\Phi'(0)=9\ktip^2$ and $0\le\Phi''\le\frac{32}9$ (proof of \ref{rem:analytictip}). Since $\rho_U$ is concave with $\rho_U(\xi_*)=0$, $\rho_U(\xi_*+r)=\int_0^r\rho_U'\ge r\rho_U'(\xi_*+r)$, which is the bound on $(\log\rho_U)'$.
+
+(b) Differentiate $c'N(\chi_a)=a-\frac14$ with $N'=\rho_U/2$. As $a\mapsto\chi_a$ is concave with $\chi_{1/4}=\xi_*$, $r_a=\int_{1/4}^a\chi'\ge(a-\frac14)\chi'_a$. Then $|(\log\chi')'|=\chi'_a(\log\rho_U)'(\chi_a)\le\chi'_a/r_a$ by (a).
+
+(c) Integrating $\rho_U\ge3\ktip r^{1/2}$ gives the lower bound on $N$. For the upper bound, $\rho_U\le3\ktip r^{1/2}(1+\frac{8}{81\ktip^2}r)$ by (a) and $\sqrt{1+t}\le1+\frac t2$; integrate, and use $16/(81\ktip^2)=\pi/(2\sqrt2)$. With $c'\ktip\lambda^{3/2}=1$, $r_a^{3/2}\le(\lambda\Phi_a)^{3/2}\le r_a^{3/2}(1+C_1r_a)$ gives $r_a\le\lambda\Phi_a$, and hence $r_a\ge\lambda\Phi_a(1+C_1\lambda\Phi_a)^{-2/3}\ge\lambda\Phi_a(1-\frac{2C_1}{3}\lambda\Phi_a)$ by convexity of $(1+u)^{-2/3}$ on $u\ge0$. When $r_a\le1$ the same inequality gives $r_a\ge(1+C_1)^{-2/3}\lambda\Phi_a$, and then $\chi'_a=2/(c'\rho_U(\chi_a))\le2/(3\ktip c'r_a^{1/2})=\frac23\lambda^{3/2}r_a^{-1/2}\le\frac23(1+C_1)^{1/3}\lambda(a-\frac14)^{-1/3}$. Finally $\ell_k\le\ell_1\le\chi'_1\le C\lambda$ once $r_1\le1$.
+\end{proof}
+
+\begin{result}[the factors]{Lemma}\label{cmb:K1}
+Let $\zeta=\chi+i\varepsilon$ with $\chi\ge0$ and $0\le\varepsilon\le\frac18$.
+
+(a) For real $\chi\ge0$, $|T_\chi(b)|\le1$ on $|\operatorname{Im}b|\le\frac12$, and the pair $P:=T_\zeta T_{\bar\zeta}$ satisfies $|P(b)|\le1$ there (a single $T_\zeta$ with $\varepsilon>0$ need not). On $|\operatorname{Im}b|=\frac12$, $|T_\chi|=1$ and $|T_{\chi+i\varepsilon}T_{\chi-i\varepsilon}|=1$. Also $T_\zeta(i/2)=-1$. Consequently, for $c$ large (so that $\varepsilon_k=\eta_0\ell_k\le\frac14\ell_1\le\frac18$ by \ref{cmb:K0}(c)), every $f\ge1$ and $\eta_0\in[0,\frac14]$, $B^{(f)}$ (as well as any comb obtained from $B^{(f)}$ by modifying finitely many sites/widths or multiplying by finitely many real factors $T_\chi$ with $\chi\ge0$, keeping $\operatorname{Re}\zeta\ge0$ and $|\operatorname{Im}\zeta|\le\frac18$) converges locally uniformly off its zeros on $|\operatorname{Im}b|<\frac78$, satisfies $|B|\le1$ on $|\operatorname{Im}b|\le\frac12$ and $|B|=1$ on $\operatorname{Im}b=\pm\frac12$, and $B^{(f)}(i/2)=-1$.
+
+(b) For real $x\ge0$ with $d:=|x-\chi|>0$, writing $z_\pm:=\pi(x\pm\chi)/2$ and $S:=\sin(\pi\varepsilon/2)$,
+\[
+ q:=|T_{\chi+i\varepsilon}(x)T_{\chi-i\varepsilon}(x)|=\prod_\pm\frac{\sinh^2z_\pm+S^2}{\cosh^2z_\pm-S^2}.
+\]
+So $q$ increases with $\varepsilon$ and $q\ge T_\chi(x)^2$. Moreover
+\[
+ 0\le\delta:=\log\frac q{T_\chi(x)^2}\le\frac{5\varepsilon^2}{d^2}.
+\]
+If $\chi\ge\xi_*$, then also $\delta\le\varepsilon^2/d^2+C\varepsilon^2e^{-\pi d}$, and if $d\ge d_0>0$, then $\delta\le C(d_0)\varepsilon^2e^{-\pi d}$.
+
+(c) Let $\mathfrak h(z):=\log\tanh(\pi z/2)$, so $\mathfrak h'(z)=\pi/\sinh\pi z\le z^{-1}$ and $\mathfrak h''=-\pi\mathfrak h'\coth\pi z\le-\mathfrak h'/z$ with $|\mathfrak h''(z)|\le Cz^{-2}$ for $z>0$, while $\mathfrak h'(z)\le4\pi e^{-\pi z}$ and $|\mathfrak h''(z)|\le Ce^{-\pi z}$ for $z\ge\frac12$. For real $x\ge0$ and $y\ge0$, $y\ne x$, we have $f_x(y)=\mathfrak h(|x-y|)+\mathfrak h(x+y)$. Hence $\partial_y^2f_x<0$ for $y\ne x$, $\partial_yf_x(0)=0$, and $\partial_yf_x<0$ with $|\partial_yf_x(y)|<1/(x-y)$ for $0<y<x$, and $\partial_yf_x>0$ for $y>x$, with $\partial_yf_x(y)\le1/(y-x)+\pi$ if moreover $y\ge\xi_*$.
+
+(d) On $\mathcal N:=\{|\operatorname{Im}b-\frac12|\le\frac14\}$ and for $\operatorname{Re}\zeta\ge0$, $|\operatorname{Im}\zeta|\le\frac18$, there is a branch $\varphi_\zeta(b)=\log(-T_\zeta(b))$, analytic in $(b,\zeta)$, with $\varphi_\zeta\to0$ as $\operatorname{Re}\zeta\to\infty$ and $\varphi_\zeta(i/2)=0$. With $x=\operatorname{Re}b$,
+\[
+ |\varphi_\zeta(b)|\le C\min\bigl(1,e^{-\pi(\operatorname{Re}\zeta-|x|)}\bigr),\qquad
+ |\partial_b^i\partial_\zeta^j\varphi_\zeta(b)|\le Ce^{-\pi|\operatorname{Re}\zeta-|x||}\quad(1\le i+j\le4).
+\]
+\end{result}
+\begin{proof}
+(a) The map $w\mapsto\tanh(\pi w/2)$ sends $|\operatorname{Im}w|\le\frac12$ into the closed unit disc, which gives $|T_\chi|\le1$ for real $\chi\ge0$. For the pair, $P$ is analytic on a neighbourhood of the closed strip (its poles lie at $|\operatorname{Im}b|\ge1-\varepsilon\ge\frac78$), $|P|=1$ on the two edges (computed next), and $P\to1$ as $|\operatorname{Re}b|\to\infty$ uniformly in $\operatorname{Im}b$; the maximum principle on long rectangles gives $|P|\le1$. On $\operatorname{Im}b=\frac12$, $|\tanh(z+i\theta)|^2=(\sinh^2z+\sin^2\theta)/(\cosh^2z-\sin^2\theta)$. The two factors of $T_{\chi\pm i\varepsilon}$ with argument $b-\chi$ have $\theta=\frac\pi4\mp\frac{\pi\varepsilon}2$, so $\sin^2\theta_++\sin^2\theta_-=1$, and with $Z:=\sinh^2z$ their product is $(Z+s)(Z+1-s)/((Z+1-s)(Z+s))=1$. The same holds for $b+\chi$, and for $\operatorname{Im}b=-\frac12$. With $t=\tanh(\pi\zeta/2)$ (finite since $|\operatorname{Im}\zeta|\le\frac18$), $T_\zeta(i/2)=\frac{(i-t)(i+t)}{(1-it)(1+it)}=-1$. Convergence: since $-T_\zeta=1-2\cosh\pi b/(\cosh\pi b+\cosh\pi\zeta)$, each pair factor is $1+O(e^{\pi|\operatorname{Re}b|}e^{-\pi\chi_k})$ locally uniformly away from its poles ($|\operatorname{Im}b|\ge1-\varepsilon_k\ge\frac78$, as $\varepsilon_k\le\frac18$ for $c$ large), and $\sum_ke^{-\pi\chi_k}<\infty$ because there are at most $c'N(y)$ sites below $y$.
+
+(b) The modulus formula is the identity above with $\theta=\pm\pi\varepsilon/2$, for each of the two arguments. Each quotient increases in $S^2$. For $\delta$, write $q/T_\chi^2=\prod_\pm(1+S^2/\sinh^2z_\pm)(1-S^2/\cosh^2z_\pm)^{-1}$ and use $S\le\pi\varepsilon/2\le\frac\pi{16}$, so $S^2\le\pi^2/256<0.04$ and $-\log(1-u)\le1.05\,u$ for $0\le u\le0.04$. Since $\sinh|z|\ge|z|$, $\cosh z\ge|z|$ for all real $z$, and $x+\chi\ge|x-\chi|=d$, we get $\delta\le(1+1.05)(2\varepsilon^2/d^2)<5\varepsilon^2/d^2$. When $\chi\ge\xi_*$, $x+\chi\ge\xi_*$ and $x+\chi\ge d$, so $S^2/\sinh^2z_+\le CS^2e^{-\pi(x+\chi)}\le CS^2e^{-\pi d}$ and $-\log(1-S^2/\cosh^2z_\pm)\le8S^2e^{-2|z_\pm|}$, giving $\delta\le\varepsilon^2/d^2+C\varepsilon^2e^{-\pi d}$. When $d\ge d_0>0$, also $\sinh^2z_-\ge c(d_0)e^{2|z_-|}=c(d_0)e^{\pi d}$, giving $\delta\le C(d_0)\varepsilon^2e^{-\pi d}$.
+
+(c) Direct differentiation: $\sinh\pi z\ge\pi z$ gives $\mathfrak h'(z)\le z^{-1}$, and $\pi z\coth\pi z\le1+\pi z$ gives $|\mathfrak h''(z)|=\pi\mathfrak h'\coth\pi z\le z^{-2}+\pi z^{-1}\le(1+\pi)z^{-2}$ for $0<z\le1$; for $z\ge\frac12$, $\sinh\pi z\ge\frac14e^{\pi z}$ and $\coth\pi z\le2$ give the exponential bounds, and these imply $|\mathfrak h''(z)|\le Cz^{-2}$ for $z\ge1$. For $0<y<x$, $\partial_yf_x=-\mathfrak h'(x-y)+\mathfrak h'(x+y)<0$ because $\mathfrak h'$ decreases and $x+y>x-y$ (at $y=0$ the two terms cancel, $f_x$ being even in $y$), and $|\partial_yf_x|=\mathfrak h'(x-y)-\mathfrak h'(x+y)<\mathfrak h'(x-y)<1/(x-y)$. For $y>x\ge0$, $\partial_yf_x=\mathfrak h'(y-x)+\mathfrak h'(y+x)\le1/(y-x)+\pi/\sinh(\pi\xi_*)=1/(y-x)+\pi$.
+
+(d) The zeros of $T_\zeta$ are at $b=\pm\zeta$ ($|\operatorname{Im}b|\le\frac18$), and its poles at $|\operatorname{Im}b|\ge\frac78$; neither meets $\mathcal N$. As $\operatorname{Re}\zeta\to\infty$, $T_\zeta=(\cosh\pi b-\cosh\pi\zeta)/(\cosh\pi b+\cosh\pi\zeta)\to-1$, which fixes the branch on the convex parameter domain $\mathcal N\times\{\operatorname{Re}\zeta\ge0,\,|\operatorname{Im}\zeta|\le\frac18\}$. Now $\partial_b\varphi_\zeta=\pi/\sinh\pi(b-\zeta)+\pi/\sinh\pi(b+\zeta)$, and $\partial_\zeta\varphi_\zeta$ is the same with the first sign reversed. Every higher derivative is a combination of derivatives of $\pi/\sinh\pi w$ at $w=b\mp\zeta$. Here $w=v+i\theta$ with $\theta\in[\frac18,\frac78]$, so $|\sinh\pi w|^2=\sinh^2\pi v+\sin^2\pi\theta\ge c\,e^{2\pi|v|}$ and $|\coth\pi w|\le C$. Each derivative is therefore $\le Ce^{-\pi|v|}$, and since $\operatorname{Re}\zeta\ge0$, $\min(|x-\operatorname{Re}\zeta|,|x+\operatorname{Re}\zeta|)=|\operatorname{Re}\zeta-|x||$. The bound on $\varphi_\zeta$ follows by integrating $\partial_\zeta\varphi$ in $\operatorname{Re}\zeta$ from $+\infty$. At $b=i/2$, $-T_\zeta=1$ and the branch is $0$ there by continuity from $\operatorname{Re}\zeta=\infty$.
+\end{proof}
+
+\begin{result}[Riesz representation]{Lemma}\label{cmb:K2}
+Let $U$ be the harmonic majorant of \ref{vlo:Gap}, extended continuously to the slits, where it equals $-L$. Then
+\[
+ \int_{\xi_*}^\infty\rho_U(y)\log|T_y(b)|\,dy=U(b)\qquad(|\operatorname{Im}b|\le\tfrac12).
+\]
+In particular, for every real $x\ge0$ and every integer $f\ge1$,
+\[
+ c'\int_{\xi_*}^\infty\rho_Uf_x\,dy=2\int_{1/4}^\infty\varphi\,da=c'U(x),\qquad 2\int_f^\infty\varphi\,da=c'U(x)+c'P^{(f)}(x);
+\]
+for $x\ge\xi_*$, $U(x)=-L(x)$ and $2\int_f^\infty\varphi\,da=-c'L(x)+c'P^{(f)}(x)$.
+\end{result}
+\begin{proof}
+Call the left side $u$.
+
+\emph{Convergence and continuity.} For $y\ge\xi_*$, $T_y$ has no zeros or poles in the open strip $0<\operatorname{Im}b<1$ (its zeros are $\pm y$ and its poles $\pm y+i$), so there is a holomorphic branch $\varphi_y(b)=\log(-T_y(b))$ there with $\varphi_y(i/2)=0$ (as $T_y(i/2)=-1$, \ref{cmb:K1}(a)); $\operatorname{Re}\varphi_y=\log|T_y|$. Put $\Phi_0(b):=\int_{\xi_*}^\infty\rho_U(y)\varphi_y(b)\,dy$, so that $u=\operatorname{Re}\Phi_0$. Since $|\cosh\pi b|\le\cosh\pi x$ ($x=\operatorname{Re}b$), for $y\ge|x|+1$ we have $|T_y+1|=2|\cosh\pi b|/|\cosh\pi b+\cosh\pi y|\le Ce^{-\pi(y-|x|)}$ on $0<\operatorname{Im}b<1$, and also $\le\frac12$ because $\cosh\pi y-\cosh\pi x\ge(\cosh\pi-1)\cosh\pi x$ for $y\ge|x|+1$. Hence on this convex strip $\varphi_y=\log(1+(-T_y-1))$ with the principal logarithm (the two branches agree at $b=i/2$, where both vanish) and $|\varphi_y(b)|\le2|T_y+1|\le Ce^{-\pi(y-|x|)}$. As $\rho_U(y)\le C(1+y)$, and $\varphi_y(b)$ is continuous in $(y,b)$ on the remaining bounded range $\xi_*\le y\le|x|+1$ for $b$ in a compact subset of the strip, the integral defining $\Phi_0$ converges absolutely and locally uniformly, and $\Phi_0$ is holomorphic on $0<\operatorname{Im}b<1$ (Fubini and Morera).
+
+For $u$ on the closed strip $|\operatorname{Im}b|\le\frac12$, $|\log|T_y(b)||\le Ce^{-\pi|y-|x||}$ when $|y-|x||\ge1$: for $y\ge|x|+1$ this is the bound above. If $y\le|x|-1$, then $|\cosh\pi b|\ge\sinh\pi|x|$ and $|T_y-1|=2\cosh\pi y/|\cosh\pi b+\cosh\pi y|\le Ce^{-\pi(|x|-y)}$. Together with $\rho_U(y)\le C(1+y)$ and the integrable logarithmic singularities at $y=|x|$, this shows that $u$ is continuous on the closed strip, with $|u(b)|\le C(1+|x|)$.
+
+\emph{The derivative on the imaginary axis.} Since $\Phi_0=\lim_{Y\to\infty}\int_{\xi_*}^Y$ locally uniformly, Weierstrass' theorem gives $\Phi_0'(b)=\lim_Y\int_{\xi_*}^Y\rho_U\,\partial_b\varphi_y(b)\,dy$, where $\partial_b\varphi_y(b)=\pi/\sinh\pi(b-y)+\pi/\sinh\pi(b+y)$. Take $b=iv$, $0<v<\frac12$, and put $\sigma:=\sin\pi v\in(0,1)$, $s:=\sinh\pi y$. As $\sinh\pi(iv-y)=-\overline{\sinh\pi(y+iv)}$ and $|\sinh\pi(y+iv)|^2=s^2+\sigma^2$,
+\[
+ \partial_b\varphi_y(iv)=2\pi i\operatorname{Im}\frac1{\sinh\pi(y+iv)}=-\frac{2\pi i\,\sigma\cosh\pi y}{s^2+\sigma^2}=-2i\,\frac{d}{dy}\arctan\frac s\sigma .
+\]
+Integrate by parts on $[\xi_*,Y]$ with $\rho_U(\xi_*)=0$ and the antiderivative $\arctan(s/\sigma)-\frac\pi2=-\arctan(\sigma/s)$, which is $O(e^{-\pi Y})$ at $Y$ while $\rho_U(Y)\le C(1+Y)$; with $\rho_U'\,dy=\frac4{3\pi}ds/\sqrt{s^2-1}$ (\ref{cmb:K0}(a)) this gives
+\[
+ \Phi_0'(iv)=-2i\int_{\xi_*}^\infty\rho_U'(y)\arctan\frac\sigma s\,dy=-\frac{8i}{3\pi}\,I(\sigma),\qquad I(\sigma):=\int_1^\infty\frac{\arctan(\sigma/s)}{\sqrt{s^2-1}}\,ds .
+\]
+Now $I(0)=0$ and, differentiating under the integral and substituting $\mathsf u=\sqrt{s^2-1}$, $I'(\sigma)=\int_1^\infty\frac{s\,ds}{(s^2+\sigma^2)\sqrt{s^2-1}}=\int_0^\infty\frac{d\mathsf u}{\mathsf u^2+1+\sigma^2}=\frac\pi{2\sqrt{1+\sigma^2}}$, so $I(\sigma)=\frac\pi2\operatorname{arcsinh}\sigma$. Since $p(iv)=\pi^{-1}\operatorname{arcsinh}(\sin\pi v)$ (with $p$ as in \ref{vlo:Gap}),
+\[
+ \Phi_0'(iv)=-\frac{4\pi i}3\,p(iv)\qquad(0<v<\tfrac12).
+\]
+
+\emph{Identification with $U$.} The formula $p(b)=\pi^{-1}\operatorname{arcsinh}(-i\sinh\pi b)$ defines a holomorphic function on the whole strip $\{0<\operatorname{Im}b<1\}$, since there $\operatorname{Re}(-i\sinh\pi b)=\cosh\pi x\sin\pi y>0$. Both $\Phi_0'$ and $-\frac{4\pi i}3p$ are holomorphic on this strip and agree on $i(0,\frac12)$, so
+\[
+ \Phi_0'(b)=-\frac{4\pi i}3\,p(b)\qquad(0<\operatorname{Im}b<1)
+\]
+(on $E_+$ this is the edge identity of \ref{esd:phase}). In particular they agree on $S:=\{0<\operatorname{Im}b<\frac12\}\subset D_*$. For $b\in S$ and $b_\epsilon:=i(\frac12-\epsilon)$ we get $\Phi_0(b)-\Phi_0(b_\epsilon)=-\frac{4\pi i}3\int_{b_\epsilon}^bp$; let $\epsilon\downarrow0$, using $\Phi_0(i/2)=0$ (each $\varphi_y(i/2)=0$) and that $\Phi_0$ is holomorphic near $i/2$. Taking real parts, $u(b)=\frac{4\pi}3\operatorname{Im}\int_{i/2}^bp$. By the definition of $U$ in \ref{vlo:Gap}, $U(b)-U(b_\epsilon)=\frac{4\pi}3\operatorname{Im}\int_{b_\epsilon}^bp$ and $U(b_\epsilon)\to U(i/2)=0$ by continuity of $U$ on the closed strip. Hence $u=U$ on $S$. Both are continuous on the closed strip (\ref{vlo:Gap} and above) and invariant under $b\mapsto\bar b$ ($T_y(\bar b)=\overline{T_y(b)}$), so $u=U$ on $|\operatorname{Im}b|\le\frac12$. The last statements follow from substituting $b=x\ge0$ and $y=\chi_a$, $da=\frac{c'}2\rho_U\,dy$, together with the definition of $P^{(f)}$ and $U=-L$ on the slits.
+\end{proof}
+
+\begin{result}[edge phase]{Lemma}\label{cmb:K3}
+For $c$ large, every integer $f\ge1$ and every $\eta_0\in[0,\frac14]$, on $\mathcal N$ put
+\[
+ \log B^{(f)}:=i\pi+\varphi_{\chi_f}+\sum_{k\ge f+1}\bigl[\varphi_{\chi_k+i\varepsilon_k}+\varphi_{\chi_k-i\varepsilon_k}\bigr],\qquad
+ \Phi_0(b):=\int_{\xi_*}^\infty\rho_U(y)\varphi_y(b)\,dy .
+\]
+Then $\log B^{(f)}=c'\Phi_0+\Phi_1^{(f)}$ with $n_1=f-\frac14$,
+\[
+ \Phi_1^{(f)}=i\pi-2n_1\bar\varphi^{(f)}+\Delta_{\mathrm{det}}^{(f)}+R_{\mathrm{EM}}^{(f)},\qquad
+ 2n_1\bar\varphi^{(f)}:=c'\int_{\xi_*}^{\chi_f}\rho_U\varphi_y\,dy,\qquad
+ \Delta_{\mathrm{det}}^{(f)}:=\sum_{k\ge f+1}\bigl[\varphi_{\chi_k+i\varepsilon_k}+\varphi_{\chi_k-i\varepsilon_k}-2\varphi_{\chi_k}\bigr],
+\]
+and $R_{\mathrm{EM}}^{(f)}$ given in the proof. Moreover $\operatorname{Re}\Phi_1^{(f)}=0$ on $E_+$, and for $i=0,1,2$,
+\[
+ \sup_{\mathcal N}\bigl(|\partial_b^i\Delta_{\mathrm{det}}^{(f)}|+|\partial_b^iR_{\mathrm{EM}}^{(f)}|\bigr)\le C\lambda,\qquad
+ \sup_{\mathcal N}|(\Phi_1^{(f)})^{(i)}|\le Cn_1,\qquad
+ \sup_{\mathcal N}|\partial_b^i(\bar\varphi^{(f)}-\varphi_{\xi_*})|\le Cn_1^{2/3}\lambda ,
+\]
+with $C$ absolute. $\Phi_0$ is the potential of \ref{esd:phase}.
+\end{result}
+\begin{proof}
+The series converges absolutely by \ref{cmb:K1}(d), and it is a logarithm of $B^{(f)}$ because $T_{\chi_f}=e^{i\pi+\varphi_{\chi_f}}$ and $T_\zeta T_{\bar\zeta}=e^{\varphi_\zeta+\varphi_{\bar\zeta}}$. Let $F(a):=2\varphi_{\chi_a}(b)$ for real $a\ge f$. Then $\log B^{(f)}=i\pi-\varphi_{\chi_f}+\sum_{k\ge f}F(k)+\Delta_{\mathrm{det}}^{(f)}$. $F$ is $C^2$, and $F$ and $F'$ tend to $0$ at infinity. The second-order Euler--Maclaurin formula gives
+\[
+ \sum_{k\ge f}F(k)=\int_f^\infty F\,da+\tfrac12F(f)+R_{\mathrm{EM}}^{(f)},\qquad R_{\mathrm{EM}}^{(f)}:=-\tfrac1{12}F'(f)+R_2^{(f)},\quad |R_2^{(f)}|\le\tfrac1{12}\int_f^\infty|F''|\,da .
+\]
+The substitution $y=\chi_a$, $da=\frac{c'}2\rho_U\,dy$ gives $\int_f^\infty F\,da=c'\int_{\chi_f}^\infty\rho_U\varphi_y\,dy=c'\Phi_0-2n_1\bar\varphi^{(f)}$, since $c'\int_{\xi_*}^{\chi_f}\rho_U=2c'N(\chi_f)=2n_1$. With $\frac12F(f)=\varphi_{\chi_f}$ this is the decomposition. The same identities hold for $\partial_b^i$, $i\le2$, applied termwise.
+
+\emph{Bounds.} $\bar\varphi^{(f)}$ is an average of $\varphi_y$, $y\in[\xi_*,\chi_f]$, so $|\partial_b^i\bar\varphi^{(f)}|\le C$ and $|\partial_b^i(\bar\varphi^{(f)}-\varphi_{\xi_*})|\le C(\chi_f-\xi_*)=Cr_f\le Cn_1^{2/3}\lambda$ by \ref{cmb:K1}(d) and \ref{cmb:K0}(c). Next, $F'(f)=2\partial_\zeta\varphi_{\chi_f}\chi'_f$, so $|\partial_b^iF'(f)|\le C\chi'_f\le C\chi'_1\le C\lambda$ (\ref{cmb:K0}(b),(c)). Also $F''=2[\partial_\zeta^2\varphi\,\chi'^2+\partial_\zeta\varphi\,\chi'']$ and $|\chi''|\le\chi'^2/r$ (\ref{cmb:K0}). With $\chi'\,da=dy$ and $\chi'=2/(c'\rho_U(y))$, since $r_f\ge r_1$,
+\[
+ \int_f^\infty|\partial_b^iF''|\,da\le\frac Cc'\int_{r_1}^\infty e^{-\pi|\xi_*+r-|x||}\frac{1+r^{-1}}{\rho_U(\xi_*+r)}\,dr .
+\]
+By \ref{cmb:K0}(a), $\rho_U\ge\max(3\ktip r^{1/2},\frac43r)$, so $(1+r^{-1})/\rho_U(\xi_*+r)\le\frac2{3\ktip}r^{-3/2}$ for $r\le1$ and $\le\frac32$ for $r\ge1$. Bounding the exponential by $1$ in the first term, the integral is at most $\frac4{3\ktip}r_1^{-1/2}+\frac32\int_{\mathbb R}e^{-\pi|y-|x||}dy=\frac4{3\ktip}r_1^{-1/2}+\frac3\pi$. So $\int_f^\infty|\partial_b^iF''|\,da\le Cc'^{-1}(1+r_1^{-1/2})\le C\lambda$, by $r_1\ge c\lambda$ and $c'^{-1}\lambda^{-1/2}=\ktip\lambda$. For the detuning, $\varphi_{\chi+i\varepsilon}+\varphi_{\chi-i\varepsilon}-2\varphi_\chi=-\int_0^\varepsilon(\varepsilon-s)[\partial_\zeta^2\varphi_{\chi+is}+\partial_\zeta^2\varphi_{\chi-is}]\,ds$, which with up to two $b$-derivatives is $\le C\varepsilon^2e^{-\pi|\chi-|x||}$ (here $\varepsilon_k\le\frac14\ell_1\le\frac18$ for $c$ large). Since $\varepsilon_k^2\le\ell_1\ell_k$ and $\sum_{k\ge f+1}\ell_ke^{-\pi|\chi_k-|x||}\le e^{\pi\ell_1}\int e^{-\pi|y-|x||}dy\le C$, we get $|\partial_b^i\Delta_{\mathrm{det}}^{(f)}|\le C\ell_1\le C\lambda$. So $|(\Phi_1^{(f)})^{(i)}|\le Cn_1$. Finally $\operatorname{Re}\log B^{(f)}=\log|B^{(f)}|=0$ on $E_+$ (\ref{cmb:K1}(a)), and $\operatorname{Re}\Phi_0=0$ there because each $\operatorname{Re}\varphi_y=\log|T_y|=0$ on $E_+$; so $\operatorname{Re}\Phi_1^{(f)}=0$ on $E_+$.
+\end{proof}
+
+\begin{result}[two-sided hole comparison on the band]{Lemma}\label{cmb:K4}
+Let $f\ge1$, $j\ge1$, $\eta_0\in[0,\frac14]$, and let $x$ lie in a cell $n\ge f+j$. Put $s:=x-\xi_*$ and $I_k:=[k-\frac12,k+\frac12]$. Then
+\[
+ \Lambda_{n,j}^{(f)}(x)+c'L(x)\ \ge\ c'P^{(f)}(x)+J_{\mathrm{end}}^{(f)}(x)+H^-_{n,j}(x)-2e_L^{(f)}(x),\qquad
+ e_L^{(f)}(x):=\tfrac1{24}\sum_{k=f+1}^{n-j}\sup_{I_k}(\varphi'')_+,
+\]
+where $\Lambda_{n,j}^{(f)}(x):=\varphi(f)+\sum_{k\ge f+1,\,k\notin[n-j+1,n+j]}2\varphi(k)+\sum_{k=n-j+1}^{n+j}\log q_k\le\log|B^{(f)}(x)|$ (\ref{cmb:K1}(b)); in particular the lower bound holds for $\log|B^{(f)}(x)|$. For $c$ large, $0\le e_L^{(f)}(x)\le C_L\lambda/s$ with $C_L$ absolute. Moreover, for $n\ge\max(f+j,2j+1)$ and $c$ large, the matching upper bound holds:
+\[
+ \log|B^{(f)}(x)|+c'L(x)\ \le\ c'P^{(f)}(x)+J_{\mathrm{end}}^{(f)}(x)+H^-_{n,j}(x)+C\bigl(j^{-1}+\ell_n+\lambda/s\bigr),
+\]
+with $C$ absolute (independent of $f,j,\eta_0$). Finally, $J_{\mathrm{end}}^{(f)}(x)\ge0$ for $x\ge\chi_{f+1/2}$, $J_{\mathrm{end}}^{(f)}(x)\le\frac12\ell_f/(x-\chi_{f+1/2})$ for $x>\chi_{f+1/2}$, and for $x>\chi_f$,
+\[
+ 2n_1|f_x(\xi_*)|\le c'P^{(f)}(x)\le 2n_1|f_x(\chi_f)|,\qquad e^{c'P^{(f)}(x)}\ge\Bigl(\frac{2}{\pi(x-\xi_*)}\Bigr)^{2n_1}.
+\]
+\end{result}
+\begin{proof}
+\emph{Continuum.} By \ref{cmb:K1}(a),(b), $\log|B^{(f)}(x)|=\varphi(f)+\sum_{k\ge f+1}\log q_k$. By \ref{cmb:K2}, $2\int_f^\infty\varphi=-c'L+c'P^{(f)}$; here $x\ge\chi_n>\chi_f>\xi_*$. Hence $\log|B^{(f)}|+c'L-c'P^{(f)}=\lim_{K\to\infty}D_K^{(f)}$, where
+\[
+ D_K^{(f)}:=\varphi(f)+\sum_{k=f+1}^K\log q_k-2\int_f^{K+1/2}\varphi .
+\]
+For $K\ge n+j$ (note $n-j+1\ge f+1$, so every site in the hole is a pair site),
+\[
+ D_K^{(f)}=J_{\mathrm{end}}^{(f)}+\sum_{k=f+1}^{n-j}\Bigl[\log q_k-2\int_{I_k}\varphi\Bigr]+H^-_{n,j}+\sum_{k=n+j+1}^K\Bigl[\log q_k-2\int_{I_k}\varphi\Bigr],
+\]
+and $\log q_k\ge2\varphi(k)$ by \ref{cmb:K1}(b). Outside the hole only this inequality is used, so every bound below also holds with $\log q_k$ replaced by $2\varphi(k)$ for $k\notin[n-j+1,n+j]$, that is, for $\Lambda_{n,j}^{(f)}$. On $I_k$ with $k\le n-j$ or $k\ge n+j+1$, the point $\chi_a$ stays off $x$, since $\chi_{n-j+1/2}<\chi_n\le x<\chi_{n+1}\le\chi_{n+j+1/2}$. So $\varphi$ is smooth there, and the midpoint rule with Peano kernel $\frac12(\frac12-|a-k|)^2\ge0$ gives $\varphi(k)-\int_{I_k}\varphi\ge-\frac1{24}\sup_{I_k}(\varphi'')_+$.
+
+\emph{Sign of $\varphi''$.} $\varphi''=\partial_y^2f_x\,\chi'^2+\partial_yf_x\,\chi''$ at $y=\chi_a$. If $y>x$, both terms are negative (\ref{cmb:K0}(b), \ref{cmb:K1}(c)), so the brackets with $k\ge n+j+1$ are $\ge0$. If $y<x$, put $d=x-y$ and $r=y-\xi_*$. Then $|\partial_yf_x|\le\mathfrak h'(d)$ and $\partial_y^2f_x\le\mathfrak h''(d)\le-\mathfrak h'(d)/d$. Using $\chi''=-\chi'^2(\log\rho_U)'$ and $(\log\rho_U)'\le1/r$,
+\[
+ \varphi''\le\mathfrak h'(d)\,\chi'^2\Bigl(\frac1r-\frac1d\Bigr).
+\]
+This is $\le0$ unless $d>r$, that is $d>s/2$; in that case $\varphi''\le\mathfrak h'(d)\chi'^2/r\le(2/s)\,G(a)$, where $G(a):=\chi_a'^2/r_a$ and $\mathfrak h'(d)\le1/d$. So $(\varphi'')_+\le(2/s)G$ wherever $\chi_a<x$.
+
+\emph{Summation.} $G$ decreases on $(\frac14,\infty)$, because $\chi'$ decreases and $r_a$ increases. Since $f+1\ge2$,
+\[
+ \sum_{k=f+1}^{n-j}\sup_{I_k}G\le\sum_{k\ge2}\sup_{I_k}G=\sum_{k\ge2}G(k-\tfrac12)\le G(\tfrac32)+\int_{3/2}^\infty G\,da .
+\]
+Here $\int_{3/2}^\infty G\,da=\int\chi'_a/r\,dy=\frac2{c'}\int_{r_{3/2}}^\infty\frac{dr}{r\rho_U(\xi_*+r)}\le\frac2{c'}\bigl[\frac2{3\ktip}r_{3/2}^{-1/2}+\frac34\bigr]\le C\lambda$, and $G(\frac32)=4/(c'^2\rho_U^2r)\le4/(9\ktip^2c'^2r_{3/2}^2)\le C\lambda$, both by \ref{cmb:K0}(c). Thus $2e_L^{(f)}\le\frac1{12}\cdot\frac2s\cdot C\lambda$. Since every bracket is bounded below and the limit exists, $D_K^{(f)}\ge J_{\mathrm{end}}^{(f)}+H^-_{n,j}-2e_L^{(f)}$ for all $K\ge n+j$, and the inequality follows.
+
+\emph{Upper bound.} Assume $n\ge\max(f+j,2j+1)$ (hence $n\ge3$ and $n-j\ge\max(f,2)$; the left range may be empty) and $K\ge n+j$. Partition the pair indices $k\in[f+1,K]$ into the three disjoint ranges: left ($f+1\le k\le n-j$), hole ($n-j+1\le k\le n+j$, absorbed verbatim into $H^-_{n,j}(x)$), and right ($n+j+1\le k\le K$). Substituting $\log q_k=2\varphi(k)+\delta_k$ ($\delta_k\ge0$) outside the hole into $D_K^{(f)}$ gives
+\[
+ D_K^{(f)}-J_{\mathrm{end}}^{(f)}-H^-_{n,j}
+ =\sum_{k=f+1}^{n-j}\delta_k+\sum_{k=n+j+1}^K\delta_k
+  +\sum_{k=f+1}^{n-j}2\Bigl(\varphi(k)-\int_{I_k}\varphi\Bigr)
+  +\sum_{k=n+j+1}^K 2\Bigl(\varphi(k)-\int_{I_k}\varphi\Bigr).
+\]
+We bound the four sums uniformly in $K$, using that $n\ge3$ implies $s=x-\xi_*\ge r_3\asymp\lambda\asymp\ell_1$ (\ref{cmb:K0}(c)) and $\chi'_n\le2\ell_n$ (\ref{cmb:K0}(b) gives $\chi'_n\le\frac{n+3/4}{n-1/4}\chi'_{n+1}\le2\chi'_{n+1}$, and $\ell_n\ge\chi'_{n+1}$ because $\chi'$ decreases).
+\begin{enumerate}
+\item \emph{Right midpoint sum ($n+j+1\le k\le K$, concave telescoping).} On each $I_k$ we have $\chi_a>x$, so $\varphi'>0$ and $\varphi''<0$ (as shown in \emph{Sign of $\varphi''$}). Concavity of $\varphi$ on $[k-\frac12,k+\frac12]$ gives $\varphi'(k+u)\ge\varphi'(k+\frac12)$ for $u\in[0,\frac12]$ and $\varphi'(k+u)\le\varphi'(k-\frac12)$ for $u\in[-\frac12,0]$; integrating from $0$ to $t$ yields $\varphi(k+t)-\varphi(k)\ge t\varphi'(k+\frac12)$ on $[0,\frac12]$ and $\varphi(k+t)-\varphi(k)\ge t\varphi'(k-\frac12)$ on $[-\frac12,0]$. Integrating $t$ over $[-\frac12,\frac12]$ gives
+\[
+ 0\le 2\varphi(k)-2\int_{I_k}\varphi(a)\,da
+ \le\tfrac14\bigl[\varphi'(k-\tfrac12)-\varphi'(k+\tfrac12)\bigr].
+\]
+Summing over $k=n+j+1,\dots,K$ telescopes to $\frac14[\varphi'(n+j+\frac12)-\varphi'(K+\frac12)]\le\frac14\varphi'(n+j+\frac12)$. Since $\chi'$ decreases, $\chi'_{n+j+1/2}\le\chi'_{n+1}\le\ell_n$ and $\chi_{n+j+1/2}-x>\chi_{n+j+1/2}-\chi_{n+1}=\int_{n+1}^{n+j+1/2}\chi'_a\,da\ge(j-\frac12)\chi'_{n+j+1/2}$. By \ref{cmb:K1}(c), $\varphi'(n+j+\frac12)\le\bigl((\chi_{n+j+1/2}-x)^{-1}+\pi\bigr)\chi'_{n+j+1/2}\le(j-\frac12)^{-1}+\pi\ell_n$, so the entire right midpoint sum is at most $\frac1{4(j-1/2)}+\frac\pi4\ell_n\le\frac1{2j}+\frac\pi4\ell_n$.
+
+\item \emph{Left midpoint sum ($f+1\le k\le n-j$).} By the midpoint Peano formula, $2(\varphi(k)-\int_{I_k}\varphi)\le\frac1{12}\sup_{I_k}(-\varphi'')_+$. On $I_k$, $\chi_a<x$, so $\partial_yf_x<0$ and $\chi''<0$ give $\partial_yf_x\chi''>0$, hence $-\varphi''\le(-\partial_y^2f_x)\chi'^2\le C(x-\chi_a)^{-2}\chi'^2$ by \ref{cmb:K1}(c). For $k\ge2$, \ref{cmb:K0}(b) gives $\sup_{I_k}\chi'_a=\chi'_{k-1/2}\le\frac{k+3/4}{k-3/4}\chi'_{k+1}\le\frac{11}5\ell_k$ (as $\ell_k\ge\chi'_{k+1}$) and $\chi'_{k-1/2}\le\frac{k+1/4}{k-3/4}\chi'_{k+1/2}\le\frac95\chi'_{k+1/2}$. Split $f+1\le k\le n-j$ at $r_{k+1/2}\ge s/2$ versus $r_{k+1/2}<s/2$:
+\begin{itemize}
+\item If $r_{k+1/2}\ge s/2$: concavity of $\rho_U$ with $\rho_U(\xi_*)=0$ gives $\rho_U(\xi_*+r_{k+1/2})\ge\frac12\rho_U(\xi_*+s)\ge\frac12\rho_U(\chi_n)$, hence $\chi'_{k+1/2}\le2\chi'_n$ and $\sup_{I_k}\chi'_a\le\frac95\chi'_{k+1/2}\le4\chi'_n$. Also $x-\chi_a\ge\chi_n-\chi_{k+1/2}=\int_{k+1/2}^n\chi'_t\,dt\ge(n-k-\frac12)\chi'_n$, so $\sup_{I_k}(-\varphi'')_+\le C/(n-k-\frac12)^2$. Summing over $k\le n-j$ yields $\le C\sum_{m\ge j}(m-\frac12)^{-2}\le C'/j$.
+\item If $r_{k+1/2}<s/2$: then $x-\chi_a\ge x-\chi_{k+1/2}>s/2$ on $I_k$, and $\sup_{I_k}(\chi'_a)^2\le4\ell_1\ell_k$ (as $\sup_{I_k}\chi'_a\le\chi'_{3/2}\le\frac75\chi'_2\le\frac75\ell_1$ and $\sup_{I_k}\chi'_a\le\frac{11}5\ell_k$). Letting $k_*$ be the largest such $k$, $\sum_{k\le k_*}\ell_k=\chi_{k_*+1}-\chi_{f+1}\le r_{k_*+1/2}+\ell_1\le s/2+\ell_1\le Cs$ (since $s\ge r_3\asymp\ell_1$), so this subrange sums to $\le(C/s^2)\ell_1\cdot Cs\le C'\lambda/s$.
+\end{itemize}
+
+\item \emph{Detuning sums ($f+1\le k\le n-j$ and $n+j+1\le k\le K$).} By \ref{cmb:K1}(b), $\delta_k\le\varepsilon_k^2/d_k^2+C\varepsilon_k^2e^{-\pi d_k}$ with $d_k:=|x-\chi_k|$ and $\varepsilon_k\le\frac14\ell_k$.
+\begin{itemize}
+\item \emph{Algebraic part, right ($k\ge n+j+1$):} since $\ell_m$ decreases, $d_k>\chi_k-\chi_{n+1}\ge(k-n-1)\ell_k$, so $\sum_{k\ge n+j+1}\varepsilon_k^2/d_k^2\le\frac1{16}\sum_{m\ge j}m^{-2}\le\frac1{8j}$.
+\item \emph{Algebraic part, left ($f+1\le k\le n-j$):} if $r_k\ge s/2$, concavity of $\rho_U$ gives $\ell_k\le\chi'_k\le2\chi'_n$ while $d_k\ge\chi_n-\chi_k\ge(n-k)\chi'_n$, so $\varepsilon_k^2/d_k^2\le\frac1{4(n-k)^2}$, summing to $\le\frac1{2j}$. If $r_k<s/2$, then $d_k>s/2$ and $\sum_{r_k<s/2}\varepsilon_k^2/d_k^2\le(4/s^2)\ell_1\sum_{r_k<s/2}\ell_k\le(4/s^2)\ell_1(s/2+\ell_1)\le C\lambda/s$.
+\item \emph{Exponential part ($k\notin[n-j+1,n+j]$):} split into $d_k\le s/2$ and $d_k>s/2$. Whenever $d_k\le s/2$, either $k\ge n+j+1$ (so $\ell_k\le\ell_n$) or $k\le n-j$ with $r_k=s-d_k\ge s/2$ (so $\ell_k\le2\chi'_n\le4\ell_n$); hence $\varepsilon_k^2\le C\ell_n\ell_k$, and comparing with an integral gives $\sum_{d_k\le s/2}\varepsilon_k^2e^{-\pi d_k}\le C\ell_n e^{\pi\ell_1}\int_{\xi_*}^\infty e^{-\pi|x-y|}\,dy\le C'\ell_n$. Whenever $d_k>s/2$, $\varepsilon_k^2\le\ell_1\ell_k$ and $\sum_{d_k>s/2}\ell_k e^{-\pi d_k}\le e^{\pi\ell_1}\int_{|x-y|>s/2-\ell_1}e^{-\pi|x-y|}\,dy\le Ce^{-\pi s/2}\le C'/s$ (using $\ell_1\le C_0s$ and $e^{-\pi s/2}\le 2/(\pi s)$), giving $\le C''\ell_1/s\le C'''\lambda/s$.
+\end{itemize}
+\end{enumerate}
+Summing the bounds in (1)--(3) and letting $K\to\infty$ proves the matching upper inequality.
+
+\emph{$J_{\mathrm{end}}^{(f)}$ and $P^{(f)}$.} For $x\ge\chi_{f+1/2}$, $\varphi$ decreases on $[f,f+\frac12]$ (\ref{cmb:K1}(c)), so $0\le J_{\mathrm{end}}^{(f)}=2\int_f^{f+1/2}[\varphi(f)-\varphi(a)]\,da$; moreover $|\partial_yf_x(y)|<1/(x-y)$ for $y<x$ gives $\varphi(f)-\varphi(a)\le(\chi_a-\chi_f)/(x-\chi_{f+1/2})\le(a-f)\chi'_f/(x-\chi_{f+1/2})$ by concavity of $\chi$, whence $J_{\mathrm{end}}^{(f)}(x)\le\frac14\chi'_f/(x-\chi_{f+1/2})$. Since \ref{cmb:K0}(b) gives $\ell_f\ge\chi'_f(f-\frac14)\log\frac{f+3/4}{f-1/4}\ge0.635\,\chi'_f$ for $f\ge1$, this is at most $\frac12\ell_f/(x-\chi_{f+1/2})$. For $x>\chi_f$, $|f_x|=-f_x$ increases on $[\xi_*,\chi_f]$, and $c'P^{(f)}=c'\int_{\xi_*}^{\chi_f}\rho_U|f_x|$ is $2n_1$ times an average of it. Since $\tanh z<z$ for $z>0$ and $\tanh<1$, $|f_x(\xi_*)|=-\log\tanh(\frac\pi2(x-\xi_*))-\log\tanh(\frac\pi2(x+\xi_*))>\log(2/(\pi(x-\xi_*)))$, giving the lower bound on $e^{c'P^{(f)}}$.
+\end{proof}
+
+\begin{result}[hole limit and band overshoot]{Lemma}\label{cmb:K5}
+Fix $j\ge1$ and $\eta_0\in(0,\frac14]$. There are $N_j$ and $C_{j,\eta_0}$ (independent of $f$) such that for $c$ large (depending on $j,\eta_0$) and every $x$ in a cell $n\ge N_j$,
+\[
+ \bigl|H^-_{n,j}(x)-h^-_j(u;\eta_0)\bigr|\le C_{j,\eta_0}\bigl(n^{-1}+\ell_n\bigr).
+\]
+Consequently, for every $f\ge1$, with $\mathrm{Lev}^{(f)}(x):=4\sech^2(\pi x/2)\,e^{-c'L+c'P^{(f)}+J_{\mathrm{end}}^{(f)}}$ and $\mu_j(\eta_0):=\min_{u\in[0,1]}\frac14e^{h^-_j(u;\eta_0)}$,
+\[
+ \frac{h_0^{(f)}(x)}{\mathrm{Lev}^{(f)}(x)}=\tfrac14|B^{(f)}|e^{c'L-c'P^{(f)}-J_{\mathrm{end}}^{(f)}}\ \ge\ \mu_j(\eta_0)\bigl[1-C_{j,\eta_0}(n^{-1}+\ell_n)\bigr]e^{-2e_L^{(f)}(x)}\qquad\bigl(n\ge\max(N_j,f+j)\bigr),
+\]
+where the equality holds because $B^{(f)}$ is real and non-negative on $x>\chi_f$ ($T_{\chi_f}(x)>0$ there and each pair factor equals $|T_\zeta(x)|^2$), so $h_0^{(f)}\ge0$ on every cell $n>f$; and $\mu_4(\frac14)>0.700$ by \ref{rem:analyticII}. Moreover, for $j=1$, $\mu_1(\eta_0)\ge\frac1{16}\eta_0^2$, and there exist $N_{\mathrm{ov}}(\eta_0)$ and an absolute $c_{\mathrm{ov}}>0$ such that for $c$ large (depending on $\eta_0$) and every $f\ge1$ and $x$ in a cell $n\ge\max(N_{\mathrm{ov}}(\eta_0),f+1)$,
+\[
+ |B^{(f)}(x)|e^{c'L(x)}\ge c_{\mathrm{ov}}\eta_0^2\Bigl(\frac{2}{\pi(x-\xi_*)}\Bigr)^{2n_1}.
+\]
+\end{result}
+\begin{proof}
+\emph{Geometry.} Let $N_j\ge4(2j+1)$. For $a,a'\in[n-j,n+j+1]$, \ref{cmb:K0}(b) gives $|\log\chi'_a-\log\chi'_{a'}|\le(2j+1)/(n-j-\frac14)\le\kappa:=2(2j+1)/n\le\frac12$. Hence $\chi'_a=\ell_n(1+O(\kappa))$ and $\ell_k=\ell_n(1+O(\kappa))$ on this range. The map $\psi(t):=(\chi_{n+t}-\chi_n)/\ell_n$ satisfies $\psi(0)=0$, $\psi'=1+O(\kappa)$ and $|\psi(t)-t|\le C\kappa|t|$ for $|t|\le j+1$. Also $x-\chi_{n+t}=\ell_n(u-\psi(t))$, and every point $\chi_a$ with $a\in[n-j,n+j+1]$ lies within $2(j+1)\ell_n\le C_j\lambda\le1$ of $x$.
+
+\emph{Removing $\tanh$.} Let $E(y):=\log\tanh(\pi(x+y)/2)$. For $|w|\le1$, $\log|\tanh(\pi w/2)/(\pi w/2)|=O(w^2)$, and $x+\chi\ge\xi_*$. \ref{cmb:K1}(b) then gives $\log q_k=\log[(\frac\pi2)^2((x-\chi_k)^2+\varepsilon_k^2)]+2E(\chi_k)+O(j^2\ell_n^2)$ and $\varphi(a)=\log(\frac\pi2|x-\chi_a|)+E(\chi_a)+O(j^2\ell_n^2)$. The constants $\log(\pi/2)$ cancel between the $2j$ pair terms and the integral of length $2j$. Since $|\partial_aE(\chi_a)|\le\pi\chi'_a\le C\ell_n$, the midpoint comparison of $2\sum E(\chi_k)$ with $2\int E(\chi_a)\,da$ costs $\le C_j\ell_n$. Hence $H^-_{n,j}=M+O(C_j\ell_n)$ with
+\[
+ M:=\sum_{k=n-j+1}^{n+j}\log\bigl((x-\chi_k)^2+\varepsilon_k^2\bigr)-2\int_{n-j+1/2}^{n+j+1/2}\log|x-\chi_a|\,da .
+\]
+
+\emph{Scaling.} Write $\varepsilon_k=\eta_0\ell_n\beta_k$ with $\beta_k=1+O(\kappa)$, and substitute $a=n+t$. The factors $\ell_n^2$ cancel ($2j\log\ell_n^2-2\cdot2j\log\ell_n=0$):
+\[
+ M=\sum_{i=-j+1}^{j}\log\bigl((u-\psi(i))^2+\eta_0^2\beta_{n+i}^2\bigr)-2\int_{-j+1/2}^{j+1/2}\log|u-\psi(t)|\,dt .
+\]
+On the relevant range the gradient of $(p,\beta)\mapsto\log((u-p)^2+\eta_0^2\beta^2)$ is $\le C_{j,\eta_0}$, so the sum differs from that of $h^-_j(\cdot;\eta_0)$ by $\le C_{j,\eta_0}\kappa$. In the integral substitute $v=\psi(t)$: the weight $1/\psi'=1+O(\kappa)$ costs $\le C\kappa\int_{-j-1}^{j+1}|\log|u-v||\,dv$, and the endpoints move by $\le C_j\kappa$ at distance $\ge\frac14$ from $u\in[0,1]$. So $|M-h^-_j(u;\eta_0)|\le C_{j,\eta_0}\kappa$. The floor follows from \ref{cmb:K4} and $e^{-t}\ge1-t$.
+
+\emph{Overshoot ($j=1$).} For $u\in[0,1]$, $\max(u^2,(1-u)^2)\ge\frac14$, so $(u^2+\eta_0^2)((u-1)^2+\eta_0^2)\ge\frac14\eta_0^2$. Moreover $I(u):=\int_{-1/2}^{3/2}\log|u-t|\,dt=(u+\frac12)\log(u+\frac12)+(\frac32-u)\log(\frac32-u)-2$ is convex and symmetric about $u=\frac12$, so $I(u)\le I(0)=\frac12\log\frac12+\frac32\log\frac32-2<0$ (using $\log\frac12<0$ and $\log\frac32\le\frac12$). Thus $\mu_1(\eta_0)=\min_u\frac14e^{h^-_1(u;\eta_0)}\ge\frac1{16}\eta_0^2$. Now choose $N_{\mathrm{ov}}(\eta_0)\ge N_1$ with $C_{1,\eta_0}/N_{\mathrm{ov}}\le\frac14$. For $c$ large ($C_{1,\eta_0}\ell_1\le\frac14$) and $n\ge\max(N_{\mathrm{ov}}(\eta_0),f+1)$, \ref{cmb:K4} gives $J_{\mathrm{end}}^{(f)}\ge0$, $e_L^{(f)}(x)\le C_L\lambda/r_2\le C'$ (since $n\ge2$ and $r_2\ge c\lambda$), and $e^{c'P^{(f)}}\ge(2/(\pi(x-\xi_*)))^{2n_1}$. Substituting into the $j=1$ floor gives $|B^{(f)}|e^{c'L}\ge4\mu_1(\eta_0)\cdot\frac12e^{-2C'}e^{c'P^{(f)}}\ge c_{\mathrm{ov}}\eta_0^2(2/(\pi(x-\xi_*)))^{2n_1}$.
+\end{proof}
+
+\begin{result}[upper bounds on the band and on the lobe]{Lemma}\label{cmb:K6}
+Let $f\ge1$ and $\eta_0\in[0,\frac14]$.
+
+(a) \emph{Band.} For $c$ large and every $x$ in a cell $n\ge f+2$,
+\[
+ \log|B^{(f)}(x)|+c'L(x)\le c'P^{(f)}(x)+C_+ ,
+\]
+with $C_+$ absolute. Consequently, for each $f\ge1$ and $r_0>0$, if $c\ge c(f,r_0)$ then $|B^{(f)}(x)|e^{c'L(x)}\le C(f,r_0)$ on $x\ge\xi_*+r_0$; and for each fixed large $c$, $\sup_{x\ge0}|B^{(f)}(x)|e^{c'L(x)}<\infty$.
+
+(b) \emph{Lobe.} For $c$ large and every real $x\in[0,\xi_*]$,
+\[
+ \log|B^{(f)}(x)|+c'L(x)\le c'P^{(f)}(x)+c'(U+L)(x)+C_- ,
+\]
+with $C_-$ absolute. Hence for $0\le x<\xi_*$,
+\[
+ |B^{(f)}(x)|e^{c'L(x)}\le Ce^{c'P^{(f)}(x)+c'(U+L)(x)}\le C|T_{\xi_*}(x)|^{-2n_1}e^{c'(U+L)(x)}.
+\]
+\end{result}
+\begin{proof}
+(a) Let $x$ lie in a cell $n\ge f+2$, so $n\ge3$ and $n\ge f+1$, and put $s:=x-\xi_*$. Then \ref{cmb:K4} applies with $j=1$ (its hypothesis is $n\ge\max(f+1,3)$) and gives
+\[
+ \log|B^{(f)}(x)|+c'L(x)\le c'P^{(f)}(x)+J_{\mathrm{end}}^{(f)}(x)+H^-_{n,1}(x)+C\bigl(1+\ell_n+\lambda/s\bigr).
+\]
+Here $\ell_n\le\ell_1\le C$ and $s\ge r_3\ge c\lambda$ (\ref{cmb:K0}(c)), so the last term is $\le C$. Two bounds remain.
+
+\emph{The end term.} As $x\ge\chi_{f+2}$, $x-\chi_{f+1/2}\ge\ell_{f+1}$, so \ref{cmb:K4} gives $J_{\mathrm{end}}^{(f)}(x)\le\frac12\ell_f/\ell_{f+1}$. Since $\ell_f\le\chi'_f$ and $\ell_{f+1}\ge\chi'_{f+2}$ ($\chi'$ decreases), \ref{cmb:K0}(b) gives $\ell_f/\ell_{f+1}\le\frac{f+7/4}{f-1/4}\le\frac{11}3$. Hence $J_{\mathrm{end}}^{(f)}(x)\le\frac{11}6$.
+
+\emph{The two cells at $x$.} Let $\ell:=\ell_n$, $u:=(x-\chi_n)/\ell\in[0,1)$ and $\psi(t):=(\chi_{n+t}-\chi_n)/\ell$. For $a,a'\in[n-\frac12,n+\frac32]$, \ref{cmb:K0}(b) gives $\chi'_a/\chi'_{a'}\le\frac{n+5/4}{n-3/4}\le\frac{17}9$, and $\ell$ is an average of $\chi'$ over $[n,n+1]$, so $\frac9{17}\ell\le\chi'_a\le\frac{17}9\ell$ there. Hence $\psi'\ge\frac9{17}$, and $|x-\chi_{n+t}|=\ell|u-\psi(t)|\le4\ell$ for $t\in[-\frac12,\frac32]$, while $\varepsilon_n,\varepsilon_{n+1}\le\frac14\ell$ ($\ell_k$ decreases). For $k\in\{n,n+1\}$ put $z_\pm=\pi(x\pm\chi_k)/2$ in the formula of \ref{cmb:K1}(b): the $z_+$ factor of $q_k$ is $\le1$, since $2S^2\le1$, and the $z_-$ factor is at most $2(\sinh^2z_-+S^2)\le C\ell^2$ for $c$ large, so $\log q_k\le2\log\ell+C$. On the other side $\varphi(a)=\mathfrak h(|x-\chi_a|)+\mathfrak h(x+\chi_a)\ge\log|x-\chi_a|-C$ for $a\in[n-\frac12,n+\frac32]$ (\ref{cmb:K1}(c); $\tanh w\ge\frac12w$ on $[0,\frac\pi2]$, $x+\chi_a\ge\xi_*$), and with $t_0\in[0,1)$ defined by $\psi(t_0)=u$ we have $|u-\psi(t)|\ge\frac9{17}|t-t_0|$, so
+\[
+ \int_{n-1/2}^{n+3/2}\varphi\,da\ge2\log\ell+\int_{-1/2}^{3/2}\log|u-\psi(t)|\,dt-C\ge2\log\ell-C'.
+\]
+The powers of $\log\ell$ cancel ($2\cdot2-2\cdot2=0$), so $H^-_{n,1}(x)\le C$. This proves the first display.
+
+\emph{Consequences.} On $x\ge\xi_*+r_0$ with $\chi_{f+2}\le\xi_*+r_0/2$ (true for $c\ge c(f,r_0)$), \ref{cmb:K4} gives $c'P^{(f)}\le2n_1|f_x(\chi_f)|\le C(f,r_0)$. For fixed $c$, $c'P^{(f)}$ is bounded on $x\ge\chi_{f+2}$, and $|B^{(f)}|\le1$ with $e^{c'L}$ bounded on $[0,\chi_{f+2}]$.
+
+(b) Let $x\in[0,\xi_*]$. By \ref{cmb:K2}, $2\int_f^\infty\varphi\,da=c'U(x)+c'P^{(f)}(x)$, so $\log|B^{(f)}(x)|-c'U(x)-c'P^{(f)}(x)=\lim_{K\to\infty}\bigl(S_K^{(f)}+\sum_{k=f+1}^K\delta_k\bigr)$, where $T_k:=\varphi(k)+\varphi(k+1)-2\int_k^{k+1}\varphi$ and
+\[
+ S_K^{(f)}:=\varphi(f)+2\sum_{k=f+1}^K\varphi(k)-2\int_f^{K+1/2}\varphi
+ =\sum_{k=f}^{K-1}T_k+\Bigl[\varphi(K)-2\int_K^{K+1/2}\varphi\Bigr].
+\]
+For $a\ge f$, $\chi_a\ge\chi_f>\xi_*\ge x\ge0$, so by \ref{cmb:K0}(b) and \ref{cmb:K1}(c), $\varphi'>0$ and $\varphi''=\partial_y^2f_x\,\chi'^2+\partial_yf_x\,\chi''<0$. Hence every trapezoid $T_k\le0$ (concavity of $\varphi$), and $\varphi(K)-2\int_K^{K+1/2}\varphi\le0$ (monotonicity; it tends to $0$). For the detuning, $d_k=\chi_k-x\ge r_k$ and $\varepsilon_k\le\frac14\chi'_k\le\frac14r_k/(k-\frac14)$ (\ref{cmb:K0}(b)), so \ref{cmb:K1}(b) gives $\sum_{k\ge f+1}\delta_k\le\sum_{k\ge2}\frac1{16(k-1/4)^2}+C\ell_1\sum_{k\ge2}\ell_ke^{-\pi r_k}\le C_-$, because $\ell_k\le\chi'_k$ and $a\mapsto\chi'_ae^{-\pi r_a}$ decreases, so $\sum_{k\ge2}\ell_ke^{-\pi r_k}\le\int_1^\infty\chi'_ae^{-\pi r_a}\,da\le\int_{\xi_*}^\infty e^{-\pi(y-\xi_*)}\,dy=\pi^{-1}$ and $\ell_1\le C$. Adding $c'L(x)$ proves the first display. For $0\le x<\xi_*$, $y\mapsto-f_x(y)$ is positive and decreasing on $[\xi_*,\chi_f]$ (\ref{cmb:K1}(c)), so $c'P^{(f)}(x)=c'\int_{\xi_*}^{\chi_f}\rho_U(-f_x)\,dy\le2n_1(-f_x(\xi_*))=2n_1\log(1/|T_{\xi_*}(x)|)$.
+\end{proof}
+
+\begin{result}[membership and the vacuum]{Lemma}\label{cmb:K7}
+Let $B$ be an inner Blaschke comb satisfying the following for a fixed large $c$:
+(i) $B$ is even, real on $\R$, analytic on $|\operatorname{Im}b|<\frac78$, with $|B|\le1$ on $|\operatorname{Im}b|\le\frac12$ and $|B|=1$ on $E_+$;
+(ii) on $\mathcal N=\{|\operatorname{Im}b-\frac12|\le\frac14\}$, $\log B=c'\Phi_0+\Phi_1$ with $\operatorname{Re}\Phi_1=0$ on $E_+$ and $\sup_{\mathcal N}|\Phi_1^{(i)}|\le M$ ($i=0,1,2$);
+(iii) $\sup_{x\ge0}|B(x)|e^{c'L(x)}<\infty$.
+Set $h_0:=\sech^2(\pi b/2)B$ (a function of $b$), $\tilde h_0(t):=h_0(\sqrt{3t/c'})$ (the same function of the physical variable $t=c'b^2/3$), and $g:=\tfrac12(\tilde h_0-\hat h_0)$. Then for $c\ge c_0(M)$, $|\tilde h_0(t)|+|\hat h_0(t)|\le C(c)e^{-c'L(x)-\pi x}$ ($t=c'x^2/3$), $g\in\overline{\mathcal A}$, and
+\[
+ g_{\mathrm{vac}}=\tfrac12h_{0,\mathrm{vac}}-\pi\int_0^\infty\tilde h_0V\,dt,\qquad |h_{0,\mathrm{vac}}|\le8,
+\]
+where $h_{0,\mathrm{vac}}:=h_0(b_a)-2h_0(b_{a-1})+h_0(b_{a-2})$, $b_\alpha:=i(3\alpha/c')^{1/2}$ and $a=c'/12$ (so $b_a=i/2$). The proof below verifies (i)--(iii) for $B^{(f)}$ ($f\ge1$, $\eta_0\in[0,\frac14]$); for the finite-design combs $B_D$ and the two-simple-zero combs $B_2$ they are verified in Section~\ref{ut:sec} (\ref{ut:Phi} and \ref{ut:T2}).
+\end{result}
+\begin{proof}
+\emph{Decay.} On the real axis $|h_0|\le4e^{-\pi x}|B|$, and (iii) gives the bound for $h_0$. For $\hat h_0$, (i)--(ii) verify the hypotheses of \ref{esd:hankel}, \ref{esd:global} and \ref{esd:lemma} for $h_0$, with $\mathcal E=\sech^2(\pi b/2)$ and edge phase $\Phi_0$ of \ref{esd:phase}: for SD$_H$ and SD$_G$ this uses (i) and $|B|=1$ on $E_+$ only; for SD$_V$ one also checks the amplitude $A_x=\sech^2(\pi b/2)e^{\Phi_1}b^{1/2}(1+\varepsilon_H(kb))$ and the edge reflection. On $\mathcal N$ ($|b|\ge\frac14$, $\operatorname{Im}kb\ge k/4$) $\sech^2(\pi b/2)$ and $b^{1/2}$ are zero-free with bounded logarithmic derivatives; $|\varepsilon_H(kb)|\le1/k\le\frac12$ for $x\ge\xi_*$ and $c$ large, and Cauchy estimates for $\varepsilon_H$ on the discs of radius $\frac12\operatorname{Im}kb$ bound the first two logarithmic derivatives of $1+\varepsilon_H(kb)$ by $C/k$. With (ii) this gives $|(\log A_x)'|\le M_1$, $|(\log A_x)''|\le M_1'$ on $\mathcal N$, with $M_1,M_1'$ depending only on $M$. The reflection symmetry holds because $h_0$ is even and real on $\R$ and $H_0^{(1)}(-\bar z)=-\overline{H_0^{(1)}(z)}$. On $x\ge x_I:=\xi_*+c'^{-3/5}$ we have $m_x^3\ge c\,c'^{-9/10}$ by \eqref{eq:esd:SD.5}, so $c'm_x^3\ge c\,c'^{1/10}$ exceeds the threshold of \ref{esd:lemma} (which depends only on $M_1,M_1',C_3,C_4$ for the fixed $\delta=\frac14$) once $c\ge c_0(M)$, and \eqref{eq:esd:SD.3}--\eqref{eq:esd:SD.4} give $|\hat h_0|\le2\mathcal A_x$, with $\mathcal A_xe^{c'L}\le C(c)|\sech^2(\pi b_x/2)|=C(c)\cdot2/\cosh\pi v_x\le C(c)e^{-\pi x}$. Here we used $e^{\operatorname{Re}\Phi_1(b_x)}=1$ on $E_+$, the fact that $v_x\ge x-\pi^{-1}\log3$ because $F(v)\le v+\pi^{-1}\log3$, and $|b_x|/(xF'(v_x))\le C(c)$ on $x\ge x_I$. On $\xi_*/2\le x\le x_I$, \ref{esd:global} gives $|\hat h_0|\le C\sqrt{c'}e^{-c'L}$; on $x\le\xi_*/2$, $|\hat h_0|\le2\pi\int|h_0|\le C(c)$. On these compact ranges $e^{-c'L-\pi x}$ is bounded below.
+
+\emph{Membership.} $\tilde h_0$ and $\hat h_0$ are real, continuous and integrable. Up to a dilation of $\sqrt t$, the order-zero Hankel transform of the bootstrap is the radial Fourier transform on $\R^2$, and it is an involution on continuous integrable functions with continuous integrable transform (radial Fourier inversion; e.g.\ $e^{-t}\mapsto2\pi e^{-4\pi^2t}\mapsto e^{-t}$), and $\hat g=\frac12(\hat h_0-\tilde h_0)=-g$. Also $V=K_a-2K_{a-1}+K_{a-2}\le2K_a$ and $K_a(t)=I_0(c'L(x))\le e^{c'L(x)}$, so $\int|g|V\,dt\le C(c)\int e^{-\pi x}\,dt<\infty$. The vacuum argument below, applied to $h_0$ and to $\hat h_0$ (each with a kernel bounded by $e^{c'L}$ against an integrand bounded by $Ce^{-\pi x}$), shows that $G=\frac12(h_0(b)-\hat h_0(c'b^2/3))$ is holomorphic on $|\operatorname{Im}b|<\frac12$ and continuous up to the edges. These are the conditions defining $\overline{\mathcal A}$.
+
+\emph{Vacuum.} For $|\operatorname{Im}b|\le\frac12$ put $\Lambda(b):=2\pi\int_0^\infty\hat h_0(t)J_0(4\pi b\sqrt{c't/3})\,dt$. Then $|J_0(w)|\le e^{|\operatorname{Im}w|}\le e^{c'L(x)}$ for $t=c'x^2/3$, and $\int|\hat h_0|e^{c'L}\,dt<\infty$. So $\Lambda$ is continuous on the closed strip and analytic inside. For real $b$, $\Lambda(b)=h_0(b)$ by Hankel inversion. Hence $\Lambda=h_0$ on the strip, by the identity theorem and continuity. At $b=b_\alpha$, $J_0(4\pi b_\alpha\sqrt{c't/3})=I_0(4\pi\sqrt{\alpha t})=K_\alpha(t)$, so $2\pi\int\hat h_0V\,dt=h_{0,\mathrm{vac}}$. With $g_{\mathrm{vac}}=-2\pi\int gV\,dt$ this is the identity. Finally, on $b=iy$, $0\le y\le\frac12$, $|\sech^2(\pi b/2)|=\cos^{-2}(\pi y/2)\le2$ and $|B|\le1$, so each of the three values has modulus $\le2$ (for $c'\ge24$, so that $a-2\ge0$), and $|h_{0,\mathrm{vac}}|\le2+2\cdot2+2=8$. For $B^{(f)}$, hypotheses (i)--(iii) are \ref{cmb:K1}(a), \ref{cmb:K3} and \ref{cmb:K6}(a).
+\end{proof}
+
+\begin{result}[analytic Region-II saddle-ratio bound for $n_1\ge\frac34$]{Lemma}\label{cmb:K8}
+For every $n_1\ge\frac34$ and every $x>\xi_*$, with $v_0=\pi^{-1}\operatorname{arccosh}(\sinh\pi x)$, $F'(v_0)=\sqrt{1-2\sech^2(\pi x)}$ and $T(x)=|T_{\xi_*}(x)|=\tanh(\frac\pi2(x-\xi_*))\tanh(\frac\pi2(x+\xi_*))$, the phase-free amplitude-to-level ratio
+\[
+ v\rho_\infty(x;n_1):=\tfrac12\Bigl(\frac{\sqrt{v_0^2+1/4}}{xF'(v_0)}\Bigr)^{1/2}\coth(\pi x/2)\,T(x)^{2n_1}
+\]
+satisfies the global analytic bound
+\begin{equation}\label{cmb:eK8simple}
+ \sup_{x>\xi_*}v\rho_\infty(x;n_1)
+ \le\sup_{x>\xi_*}v\rho_\infty(x;\tfrac34)
+ \le\frac12(11/8)^{1/4}<0.542<0.55 .
+\end{equation}
+Combined with $\mu_4(\frac14)>0.700$ (\ref{rem:analyticII}), this gives the Region-II margin $\mu_4(\frac14)-\sup_{x>\xi_*}v\rho_\infty(x;n_1)>0.700-0.542=0.158>0.13$ (with $\mu_4(\frac14)=0.70097\ldots$ and $\frac12(11/8)^{1/4}=0.5414\ldots$ the margin is about $0.1596$; the floor $0.700$ itself is exceeded by only about $10^{-3}$, and is certified by the exact rational comparison in the proof of \ref{rem:analyticII}).
+\end{result}
+\begin{proof}
+Set $a=\xi_*$, $C=\cosh(\pi x)$ and $T=T(x)$. By $\cosh(\pi a)=\sqrt2$,
+\[
+ T=\frac{C-\sqrt2}{C+\sqrt2},\qquad
+ F'(v_0)=\sqrt{1-\frac2{C^2}}
+        =\sqrt T\,\frac{C+\sqrt2}{C}\ge\sqrt T.
+\]
+Also $v_0<x$ (because $\cosh(\pi x)>\sinh(\pi x)$) and
+$T<\tanh(\pi x/2)$ (its first factor is smaller, its second factor
+is less than $1$). Hence $\coth(\pi x/2)T<1$.
+Since $0<T<1$ and $2n_1\ge3/2$, the definition implies
+\begin{align*}
+ v\rho_\infty(x;n_1)
+ &\le\tfrac12\left(1+\frac1{4x^2}\right)^{1/4}
+           \coth(\pi x/2)T^{5/4}\\
+ &\le\tfrac12\left[\left(1+\frac1{4x^2}\right)T\right]^{1/4}.
+\end{align*}
+The last factor is bounded with no interval subdivision. Indeed,
+$\operatorname{arsinh}1=\int_0^1(1+t^2)^{-1/2}\,dt
+>\int_0^1(1-t^2/2)\,dt=5/6>\pi^2/12$, using
+the elementary bound $\pi^2<10$. Therefore $a>\pi/12$, and
+\[
+ T\le\min\{1,\tfrac\pi2(x-a)\}
+    \le\min\{1,\tfrac32x^2\},
+ \qquad
+ \tfrac32x^2-\tfrac\pi2(x-a)
+ =\tfrac32(x-\tfrac\pi6)^2+\tfrac\pi2(a-\tfrac\pi{12})>0.
+\]
+For $s=x^2>0$,
+\[
+ \left(1+\frac1{4s}\right)\min\{1,\tfrac32s\}
+ \le\begin{cases}
+        \frac32s+\frac38\le\frac{11}{8},&s\le\frac23,\\
+        1+\frac1{4s}\le\frac{11}{8},&s\ge\frac23.
+     \end{cases}
+\]
+This proves \eqref{cmb:eK8simple}. 
+\end{proof}
+
+\begin{remarkx}[where these estimates are used]
+At general $f\ge1$ and $\eta_0\in(0,\frac14]$, \ref{cmb:K0}--\ref{cmb:K8} supply every reference-comb input of the designs of Section~\ref{ut:design}, \ref{ut:T2}, the Virasoro two-level result \ref{gt:2.4} and Property (P) of \ref{sr:Sigma}.
+\end{remarkx}

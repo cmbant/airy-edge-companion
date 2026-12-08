@@ -1,0 +1,13 @@
+[PASS] A: int g_1 = 1 (int=1.000013)
+[PASS] A: first moment finite (M_1 on [-400,20] = 2.3287)
+[PASS] B: mass c=1e+03 (ratio 0.77657, B_p=5.24412)
+[PASS] B: mass c=1e+05 (ratio 0.89607, B_p=5.24412)
+[PASS] B: mass c=1e+07 (ratio 0.95176, B_p=5.24412)
+[PASS] C: S_c(-x)(1+x)^{3/2} bounded (max 0.1661)
+[PASS] C: lower tail ratio >= b (min 1.0017 >= b=0.0483)
+[PASS] D: Gaussian form vs direct transform (max rel err 2.36e-11)
+[PASS] F: g~_1(ix)(1+x)^{9/2} bounded above and below (range [2.7417, 9.9222])
+[PASS] F: |g~_1(iz)|(1+Re z)^{9/2} bounded (max 9.6843)
+[PASS] E: product formula at sample z (max rel err 3.33e-04; truncated grids)
+[PASS] G: pre-edge ratio |W(w)|/W(x), Re w >= x/2 (max 36.7426)
+ALL PASS

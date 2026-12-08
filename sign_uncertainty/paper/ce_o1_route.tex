@@ -1,0 +1,200 @@
+\section{The positive Fourier source}\label{ceo:sec}
+
+The Cohn--Elkies lift of \suppref{thm:ce-hb-lift} needs a positive Fourier
+source of small mass whose negative tail still carries a coefficient of
+order one at the macroscopic scale where the reflected Mellin integral is
+stationary. Translating an Airy square to the left keeps it in the class
+$\mathcal G$, by the monotonicity of the Airy envelope under real
+translation (\ref{ap:E3}), and moves its mass onto the negative axis
+without any oscillating phase. The source is a positive superposition of
+such translates, with a weight that decays like $y^{-3/2}$ beyond a moving
+scale. This appendix constructs it, proves the estimates that the lift
+uses, and gives the exact kernel form of the main Mellin edge.
+
+Throughout, $g_1(u)=\Ai(u)^2/(u-a_1)^2$ is the fixed Airy square of
+\ref{lem:airy-seed-floor}, with $\int g_1=1$, and
+$\phi_1(t)=\Ai(t+a_1)/\Ai'(a_1)$ is the first Dirichlet eigenfunction on
+$t\ge0$: $\phi_1(0)=0$, $\phi_1'(0)=1$, $\phi_1>0$ on $(0,\infty)$, and
+$\phi_1$ decays faster than any exponential. For a seed $X$,
+$W_X(w)=M_{\psi,c}(w)\widetilde X(ic_sw)$.
+
+\begin{result}[Gaussian form of the Airy-square transform]{Lemma}\label{ceo:gauss}
+For $\operatorname{Re}y>0$ and real $t,s$,
+\begin{equation}
+\int_{\mathbb R}
+\operatorname{Ai}(u+t)\operatorname{Ai}(u+s)
+e^{yu}\,du
+=\frac1{\sqrt{4\pi y}}
+\exp\!\left(\frac{y^3}{12}
+-\frac y2(t+s)
+-\frac{(t-s)^2}{4y}\right),
+\label{ceo:O11n.7}
+\end{equation}
+with the principal square root, and
+\begin{equation}
+\widetilde g_1(iy)
+=\frac{k}{\sqrt{4\pi y}}
+\int_0^\infty\!\!\int_0^\infty
+\phi_1(t)\phi_1(s)
+e^{-y(t+s)/2-(t-s)^2/(4y)}
+\,dt\,ds .
+\label{ceo:gauss.1}
+\end{equation}
+Consequently there are constants $0<b_g\le C_g$ with
+\begin{equation}
+|\widetilde g_1(iz)|\le C_g(1+|z|)^{-9/2}\quad(\operatorname{Re}z\ge0),
+\qquad
+\widetilde g_1(ix)\ge b_g(1+x)^{-9/2}\quad(x\ge0).
+\label{ceo:gauss.2}
+\end{equation}
+\end{result}
+
+\begin{proof}
+First take $y>0$ real and put $\delta=(t-s)/2$. After recentering $u$ at $-(t+s)/2$, the left side of \eqref{ceo:O11n.7} is $e^{-y(t+s)/2}$ times the inner product of the real $L^2$ functions $e^{yu/2}\Ai(u+\delta)$ and $e^{yu/2}\Ai(u-\delta)$. The bilateral Laplace identity $\int_{\mathbb R}\Ai(u+\delta)e^{pu}\,du=e^{p^3/3-p\delta}$ for $\operatorname{Re}p>0$, followed by Plancherel with $p=y/2+i\omega$, gives the inner product as
+\[
+ \frac{e^{y^3/12}}{2\pi}\int_{\mathbb R}e^{-y\omega^2-2i\omega\delta}\,d\omega
+ =\frac{e^{y^3/12-\delta^2/y}}{\sqrt{4\pi y}} .
+\]
+This proves the identity for real $y>0$. Both sides are holomorphic for $\operatorname{Re}y>0$: for the integral this follows by local dominated convergence with the Airy decay at $+\infty$ and exponential damping at $-\infty$, and for the right side the square root is the principal one there. The identity theorem gives \eqref{ceo:O11n.7} throughout the half-plane.
+
+The Airy kernel identity $\int_0^\infty\Ai(u+t)\Ai(v+t)\,dt=(\Ai(u)\Ai'(v)-\Ai'(u)\Ai(v))/(u-v)$ at $v=a_1$ gives $\Ai(u)/(u-a_1)=\int_0^\infty\Ai(u+t)\phi_1(t)\,dt$, so $g_1(u)e^{yu}$ is a double integral over $(t,s)\in(0,\infty)^2$. The triple integral converges absolutely: $\Ai$ is bounded on $\mathbb R$ and $|\Ai(u+t)|\le Ce^{-\frac23u^{3/2}}$ for $u,t\ge0$, while $\phi_1$ decays rapidly and $e^{u\operatorname{Re}y}$ decays as $u\to-\infty$. Fubini, \eqref{ceo:O11n.7} and the factor $ke^{-y^3/12}$ of the twist give \eqref{ceo:gauss.1}.
+
+For $|z|\ge1$, $\operatorname{Re}z>0$, set $A_z(t,s)=\phi_1(t)\phi_1(s)e^{-(t-s)^2/(4z)}$. Its mixed derivatives through order two in each variable, including the boundary traces, have uniformly integrable majorants by the rapid decay of $\phi_1$ and its derivatives, $|z|^{-1}\le1$ and $\operatorname{Re}(1/z)\ge0$. Since $A_z$ vanishes on both axes, integrating twice in each variable against $e^{-z(t+s)/2}$ bounds the double integral in \eqref{ceo:gauss.1} by $C|z|^{-4}$ (the remaining integrals and corner term are uniformly bounded). The prefactor gives $C|z|^{-9/2}$. Extend to the imaginary axis by continuity; for $|z|\le1$ use \ref{gt:3.1}. For the lower bound at real $x\ge1$, the integrand of \eqref{ceo:gauss.1} is positive; restrict to $0\le t,s\le1/x$, where $e^{-x(t+s)/2}\ge e^{-1}$, $e^{-(t-s)^2/(4x)}\ge e^{-1/4}$ and $\phi_1(t)\ge bt$ (as $\phi_1(t)/t$ is continuous and positive on $[0,1]$). This gives $\widetilde g_1(ix)\ge bx^{-9/2}$. On $[0,1]$, $\widetilde g_1(ix)=ke^{-x^3/12}\int g_1e^{xu}du$ is continuous and positive.
+\end{proof}
+
+\begin{result}[the convolution source]{Lemma}\label{ceo:conv}
+Fix $p\in(\frac12,1)$, $\lambda,\gamma>0$, $0<\theta\le1$, and a smooth nondecreasing $\eta:\mathbb R\to[0,1]$ with $\eta=0$ on $(-\infty,1]$ and $\eta=1$ on $[2,\infty)$. Put $\varsigma=c^{-1/3}$, $h=\lambda\varsigma^2$, $\varrho(t)=(t/(1+t))^p$ for $t\ge0$, and
+\begin{equation}
+ w_h(y)=\eta(y)\,\frac{\varrho(hy)}{y^{3/2}},\qquad
+ w_c(y)=\gamma\varsigma e^{-y}+\theta w_h(y)\quad(y>0),\qquad
+ S_c(u)=\int_0^\infty w_c(y)\,g_1(u+y)\,dy .
+ \label{ceo:conv.1}
+\end{equation}
+Write $\mathcal Lw(z)=\int_0^\infty w(y)e^{-zy}\,dy$ for $\operatorname{Re}z\ge0$. The constants below depend on $p,\lambda,\gamma,\eta$ and, where indicated, on $\kappa,m,L_F$, but not on $c\ge2$ or $\theta$.
+\begin{enumerate}
+\item \emph{(Class, sign and mass.)} $S_c\in\mathcal G$, $S_c(u)>0$ for every real $u$,
+\begin{equation}
+ \int_{\mathbb R}S_c=\int_0^\infty w_c=\bigl(\gamma+\theta B_p\sqrt\lambda\bigr)\varsigma+O(\varsigma^{2p}),
+ \qquad B_p=\int_0^\infty\frac{t^{p-3/2}}{(1+t)^p}\,dt,
+ \label{ceo:conv.2}
+\end{equation}
+and on every fixed compact interval $U$, $S_c\ge b_U\varsigma$ with $b_U>0$.
+\item \emph{(Negative tail.)} For $x\ge0$, $S_c(-x)\le C(1+x)^{-3/2}$; for $x\ge4$, $S_c(-x)\ge b\,\theta\,\varrho(hx)\,x^{-3/2}$ with $b>0$.
+\item \emph{(Product formula.)} For $\operatorname{Re}z\ge0$, $\widetilde S_c(iz)=\widetilde g_1(iz)\,\mathcal Lw_c(z)$.
+\item \emph{(Fourier symbols.)} $W_{S_c}$ satisfies \eqref{cegt:eqGT1}, $W_{S_c}(0)=O(1)$ and $W_{S_c}(iv)-W_{S_c}(0)=O(|v|^{1/2})$ for $|v|\le1$, uniformly in $c\ge2$ and in the spline width $0\le\delta_0\le2$.
+\item \emph{(Reflected line.)} For $j=0,1,2$ and $\tau\in\mathbb R$,
+$|\partial_\tau^j\widetilde S_c(ic_s\varsigma^{-1}(1-i\tau))|\le C_j\varsigma^{13/2}(1+\tau^2)^{-11/4}$.
+\item \emph{(Pre-edge.)} $|W_{S_c}(w)|\le C\varsigma(1+|w|)^{-11/2}$ for $\operatorname{Re}w\ge0$. For real $x>0$, $W_{S_c}(x)>0$ and $|W_{S_c}(w)|\le CW_{S_c}(x)$ whenever $\operatorname{Re}w\ge x/2$; hence $|W_{S_c}(x+iy)-W_{S_c}(x)|\le C(|y|/x)W_{S_c}(x)$ for $|y|\le x/4$.
+\item \emph{(Far transfer.)} Fix $L_F>0$, $\kappa>0$ and $m\ge4$, and let the spline width be $\delta_0=\kappa\varsigma$. Uniformly for $L\ge L_F$ and $c\ge c_0(L_F)$, with $\xi=e^L/\pi^2$,
+\begin{equation}
+ c\,\xi\,I_{\rm main}[S_c](\xi)
+ =\frac{k\theta}{c_s}\,\frac{\varrho(\lambda L/c_s)}{(L/c_s)^{3/2}}
+ +O_{\kappa,m,L_F}\bigl(c^{-1/2}(1+L)^{-3/2}\bigr).
+ \label{ceo:conv.3}
+\end{equation}
+The leading term is at least $b_F(1+L)^{-3/2}$ for $L\ge L_F$, where $b_F=k\theta\sqrt{c_s}\,\varrho(\lambda L_F/c_s)$ does not depend on $\kappa$.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+We use three facts about $g_1$: $|g_1(z)|\le C(1+|z|)^{-5/2}e(z)$ on $\mathbb C$ (from $|\Ai(z)|^2\le C(1+|z|)^{-1/2}e(z)$ and the removable pole at $a_1$), so that $g_1(u)\le C(1+|u|)^{-5/2}$ on $\mathbb R$ and $M_1:=\int|u|g_1(u)\,du<\infty$; $g_1\ge0$ vanishes only at the zeros $a_n$, $n\ge2$; and $\int g_1=1$. On the weight, $w_h=0$ on $(0,1]$, $0\le w_h(y)\le y^{-3/2}$, and, uniformly in $h>0$,
+\begin{equation}
+ |\partial_y^rw_h(y)|\le C_ry^{-3/2-r}\qquad(y\ge1,\ r\ge0).
+ \label{ceo:conv.4}
+\end{equation}
+Indeed, with $u=t/(1+t)$ one has $t\partial_tu=u(1-u)$, so $(t\partial_t)^r\varrho=\varrho P_r(u)$ for polynomials $P_r$, which are bounded on $[0,1]$; hence $(y\partial_y)^r[\varrho(hy)]$ is bounded uniformly in $h$, and the derivatives of $\eta$ are bounded and supported in $[1,2]$. Finally $\|w_h\|_1\le\int_0^\infty y^{-3/2}\min(hy,1)^p\,dy=C_p\sqrt h$, so $\|w_c\|_1\le C\varsigma$.
+
+(1) By \ref{ap:E3}, $e(z+y)\le e(z)$ for $y\ge0$, so $|S_c(z)|\le C\|w_c\|_1e(z)$; the integral converges locally uniformly, so $S_c$ is real entire, and $\|S_c\|_1=\|w_c\|_1$. Thus $S_c\in\mathcal G$. Since $w_c>0$ on $(0,\infty)$ and $g_1>0$ off a discrete set, $S_c>0$ on $\mathbb R$. Moreover $S_c\ge\gamma\varsigma \check g_1$ with $\check g_1(u)=\int_0^\infty e^{-y}g_1(u+y)\,dy$ continuous and positive, which gives the compact floor. Fubini and $\int g_1=1$ give $\int S_c=\int w_c$. Substituting $t=hy$, $\int w_h=\sqrt h\int_0^\infty\eta(t/h)t^{p-3/2}(1+t)^{-p}dt$, and the region $t\le2h$, where $\eta(t/h)\ne1$, contributes at most $\sqrt h\int_0^{2h}t^{p-3/2}dt=O(h^p)$. With $\sqrt h=\sqrt\lambda\,\varsigma$ this is \eqref{ceo:conv.2}.
+
+(2) Write $S_c(-x)=\int_{-x}^\infty w_c(x+v)g_1(v)\,dv$. Since $w_c(y)\le C(1+y)^{-3/2}$, the part $v\ge-x/2$ is at most $C(1+x/2)^{-3/2}$, and on $-x\le v\le-x/2$ we have $g_1(v)\le C(1+x/2)^{-5/2}$ against $\|w_c\|_1\le C$. For the lower bound restrict to $|v|\le1$: for $x\ge4$, $x+v\ge3$, so $\eta(x+v)=1$, $(x+v)^{-3/2}\ge(4/5)^{3/2}x^{-3/2}$ and $\varrho(h(x+v))\ge\varrho(3hx/4)\ge(3/4)^p\varrho(hx)$. Hence $S_c(-x)\ge(3/4)^p(4/5)^{3/2}\theta\varrho(hx)x^{-3/2}\int_{-1}^1g_1$.
+
+(3) For $\operatorname{Re}z\ge0$, $\iint w_c(y)|g_1(v)|e^{\operatorname{Re}z\,(v-y)}\,dy\,dv\le\|w_c\|_1\int|g_1(v)|e^{v\operatorname{Re}z}dv<\infty$, so substituting $v=u+y$ in $ke^{-z^3/12}\int S_c(u)e^{zu}du$ gives the product.
+
+(4) By (3) at $z=ic_sv$, $W_{S_c}(iv)=W_{g_1}(iv)\,\widehat w_c(c_sv)$ with $\widehat w_c(q)=\mathcal Lw_c(iq)$. The fixed seed $g_1\in\mathcal R_{\Ai}$ satisfies \ref{cegt:GT1} (\ref{mat:T6}), so $W_{g_1}$ obeys \eqref{cegt:eqGT1}, is bounded, and is $\frac12$-H\"older at $0$, uniformly in $\delta_0\in[0,2]$. By Leibniz it suffices to show, uniformly in $h>0$ and for $k\le3$,
+\begin{equation}
+\begin{gathered}
+ |\widehat w_c|\le C,\qquad
+ |\partial_q^k\widehat w_c(q)|\le C|q|^{-k-1}\ \ (|q|\ge1),\\
+ |\partial_q^k\widehat w_c(q)|\le C|q|^{1/2-k}\ \ (0<|q|\le c_s,\ k\ge1),\qquad
+ |\widehat w_c(q)-\widehat w_c(0)|\le C|q|^{1/2}.
+\end{gathered}
+ \label{ceo:conv.5}
+\end{equation}
+Indeed, for $|v|\ge1$ the factor bounds $|v|^{-5/2-i}$ and $|v|^{-(k-i)}$ multiply to $|v|^{-5/2-k}$; for $|v|\le1$ the mixed terms give $|v|^{1/2-i}|v|^{1/2-(k-i)}\le|v|^{1/2-k}$; and the H\"older bound follows from those of the two factors. The term $\gamma\varsigma/(1+iq)$ of $\widehat w_c$ obeys \eqref{ceo:conv.5} by inspection. For $w_h$, work first with $\mathcal Lw_h(\delta+iq)$, $0<\delta\le1$, where $\partial_q^k\mathcal Lw_h(\delta+iq)=\int(-iy)^kw_h(y)e^{-(\delta+iq)y}dy$. For $|q|\ge1$, integrate by parts $k+1$ times against $e^{-(\delta+iq)y}$: there are no boundary terms since $y^kw_h$ vanishes on $(0,1]$, and \eqref{ceo:conv.4} bounds the result by $|q|^{-k-1}\int_1^\infty Cy^{-5/2}dy$. For $0<|q|\le c_s$ and $k\ge1$, split with a fixed cutoff $\chi(|q|y)$, $\chi=1$ on $[0,1]$ and $\chi=0$ on $[2,\infty)$: the inner part is at most $\int_1^{2/|q|}y^{k-3/2}dy\le C|q|^{1/2-k}$, and in the outer part $k+1$ integrations by parts (each derivative of $\chi(|q|y)$ costs $|q|\lesssim y^{-1}$ on its support) give $|q|^{-k-1}\int_{1/|q|}^\infty Cy^{-5/2}dy=C|q|^{1/2-k}$. The same integrations by parts give these bounds for every $k\ge1$, uniformly in $\delta$. The bound for $k+1$ is a Lipschitz bound in $\delta$ for $\partial_q^k\mathcal Lw_h(\delta+iq)$ on $|q|\ge r>0$, so for $k\le3$ these functions converge locally uniformly on $q\ne0$ as $\delta\downarrow0$ (for $k=0$ this is also dominated convergence); hence $\widehat w_h\in C^3(\R\setminus\{0\})$ with $\partial_q^k\widehat w_h=\lim_{\delta\downarrow0}\partial_q^k\mathcal Lw_h(\delta+iq)$ (the case $k=3$ uses the bound for $k=4$), and \eqref{ceo:conv.5} passes to the limit for $\widehat w_h$. Finally $|\widehat w_h(q)-\widehat w_h(0)|\le\int_1^\infty y^{-3/2}\min(|q|y,2)\,dy\le6|q|^{1/2}$ and $|\widehat w_h|\le\|w_h\|_1\le2$.
+
+(5)--(6) The derivative argument for \eqref{ceo:conv.4}, retaining the factor $\varrho(hy)$, gives $|w_h'(y)|\le C y^{-5/2}\varrho(hy)$ for $y\ge1$, hence $\|w_h'\|_1\le Ch^p=O(\varsigma)$ since $p>1/2$. Integration by parts, using $w_c(0+)=\gamma\varsigma$, gives $|\mathcal Lw_c(z)|\le C\varsigma/|z|$ for $\operatorname{Re}z\ge0$, $z\ne0$. Together with $\|w_c\|_1\le C\varsigma$, (3) and \eqref{ceo:gauss.2} this yields $|\widetilde S_c(iz)|\le C\varsigma(1+|z|)^{-11/2}$. On the disc of radius $c_s/(2\varsigma)$ about $z(\tau)=c_s\varsigma^{-1}(1-i\tau)$, $\operatorname{Re}z>0$ and $|z|\ge|z(\tau)|/2$; Cauchy's estimates, including the chain-rule factors $(c_s/\varsigma)^j$, give (5). Multiplication by the probability spline gives the first bound in (6). For real $x>0$ the twist, the spline and $S_c$ are positive, so $W_{S_c}(x)>0$. If $\operatorname{Re}w\ge x/2$, then by monotonicity in the real part, $|W_{S_c}(w)|\le M_{\psi,c}(x/2)\,C(1+x/2)^{-9/2}\,\mathcal Lw_c(c_sx/2)$. Here $M_{\psi,c}(x/2)\le2^mM_{\psi,c}(x)$, $(1+x/2)^{-9/2}\le C\widetilde g_1(ic_sx)$ by \eqref{ceo:gauss.2}, and
+\begin{equation}
+ \mathcal Lw_c(c_sx/2)\le\frac{2\gamma\varsigma}{1+c_sx}+\theta e^{-c_sx/2}\|w_h\|_1
+ \le C\frac{\gamma\varsigma}{1+c_sx}\le C\mathcal Lw_c(c_sx),
+\end{equation}
+using $\|w_h\|_1\le C\sqrt\lambda\,\varsigma$. Hence $|W_{S_c}(w)|\le CW_{S_c}(x)$. Cauchy's estimate on the disc $|w-x|\le x/2$ gives $|W_{S_c}'|\le4CW_{S_c}(x)/x$ on $|w-x|\le x/4$, which is the variation bound.
+
+(7) This part uses \ref{ceo:O11ae} below and the kernel estimates \ref{cepf:FG3} and \ref{cepf:PF3} of Appendix~\ref{cepf:sec}, whose proofs do not use the present lemma. By \eqref{ceo:O11ae.7} and \eqref{cepf:FG.3a}, $c\xi I_{\rm main}[S_c](\xi)=k\,(T_cF_\varsigma)(L)$ with $F_\varsigma(X)=\varsigma^{-3}S_c(-X/\varsigma^2)$. Substituting $y=Y/\varsigma^2$ in \eqref{ceo:conv.1} gives the exact convolution
+\begin{equation}
+ F_\varsigma=W_\varsigma*\rho_\varsigma,\qquad
+ W_\varsigma(Y)=\varsigma^{-3}w_c(Y/\varsigma^2)\mathbf 1_{Y>0},\qquad
+ \rho_\varsigma(Z)=\varsigma^{-2}g_1(-Z/\varsigma^2),
+\end{equation}
+with $\|\rho_\varsigma\|_1=1$, $\|W_\varsigma\|_1=\varsigma^{-1}\|w_c\|_1\le C$, and, as $h/\varsigma^2=\lambda$,
+\begin{equation}
+ W_\varsigma(Y)=\theta\,\eta(Y/\varsigma^2)\frac{\varrho(\lambda Y)}{Y^{3/2}}+\gamma\varsigma^{-2}e^{-Y/\varsigma^2}\qquad(Y>0).
+\end{equation}
+Fix a smooth $\chi_L(Y)=\bar\chi(c_sY/L)$ with $0\le\bar\chi\le1$, $\bar\chi=0$ on $(-\infty,\frac14]$ and $\bar\chi=1$ on $[\frac12,\infty)$, and split $W_\varsigma=g+h_1$ with $g=\chi_LW_\varsigma$.
+
+\emph{Smooth part.} For $c\ge c_0(L_F)$, $Y\ge L/(4c_s)$ implies $Y/\varsigma^2\ge2$, so $\eta=1$ on the support of $g$. There, by \eqref{ceo:conv.4} for $\varrho$ and since $\chi_L^{(r)}=O(L^{-r})$ is supported where $Y\asymp L$, $|g^{(r)}(Y)|\le C_rY^{-3/2-r}+C_{r,N}\varsigma^NY^{-N}$ for $r\le6$, whence $\|g^{(r)}\|_2\le C_rL^{-1-r}$ for $L\ge L_F$. The function $g*\rho_\varsigma$ lies in $L^1\cap H^1$, and $\widehat{g*\rho_\varsigma}(\omega)=\widehat g(\omega)m_\varsigma(\omega)$ with $m_\varsigma(\omega)=\int g_1(u)e^{i\varsigma^2u\omega}du$, so $|m_\varsigma|\le1$ and $|m_\varsigma(\omega)-1|\le M_1\varsigma^2|\omega|$. By \eqref{cepf:FG.3b} and Fourier inversion ($\widehat g\in L^1$ by \eqref{cepf:FG.3c}),
+\begin{equation}
+ T_c(g*\rho_\varsigma)(L)-\frac{g(L/c_s)}{c_s}
+ =\frac1{2\pi}\int\bigl(a_c(w/c)e^{icR(w/c)}m_\varsigma(c_sw)-1\bigr)\widehat g(c_sw)e^{iLw}\,dw .
+\end{equation}
+Since $|a_c|\le1$ (proof of \ref{cepf:FG3}), $a_c(0)=1$ with $a_c'$ bounded by \eqref{ceo:O11ae.3}, and $R(\tau)=O(\tau^5)$ near $0$, the bracket is at most $C_\kappa(|w|c^{-2/3}+|w|^5c^{-4})$ for $|w|\le c$; for $|w|\ge c$ it is at most $2\le2|w|/c$, so the same bound holds for all real $w$. By \eqref{cepf:FG.3c} applied to $g^{(j)}$, $\int|w|^j|\widehat g(c_sw)|\,dw\le C\|g^{(j)}\|_2^{1/2}\|g^{(j+1)}\|_2^{1/2}\le CL^{-3/2-j}$ for $j=1,5$. So the difference is $O_\kappa(c^{-2/3}L^{-5/2}+c^{-4}L^{-13/2})$. Also $g(L/c_s)=W_\varsigma(L/c_s)=\theta\varrho(\lambda L/c_s)(L/c_s)^{-3/2}+O(c^{-N}L^{-N})$.
+
+\emph{Omitted part.} $h_1=(1-\chi_L)W_\varsigma\ge0$ is supported in $0<Y\le L/(2c_s)$ with $\|h_1\|_1\le C$. On $X\le3L/(4c_s)$ (including $X<0$), $L-c_sX\ge L/4\ge L_F/4$, so \ref{cepf:PF3} gives $|\mathcal K_c(L-c_sX)|\le C_\kappa c^{-2}L^{-2}$, and this region contributes $O_\kappa(c^{-1}L^{-2})$ to $T_c(h_1*\rho_\varsigma)$. On $X>3L/(4c_s)$, every $Y$ in the support of $h_1$ has $X-Y\ge L/(4c_s)$, and $\rho_\varsigma(Z)\le C\varsigma^{-2}(Z/\varsigma^2)^{-5/2}=Cc^{-1}Z^{-5/2}$ for $Z>0$; so $h_1*\rho_\varsigma\le Cc^{-1}L^{-5/2}$ there, and with $c\|\mathcal K_c\|_1\le C_\kappa c^{1/2}$ \eqref{ceo:O11ae.5} this region contributes $O_\kappa(c^{-1/2}L^{-5/2})$.
+
+Adding the pieces and using $L\ge L_F$ gives \eqref{ceo:conv.3}. The floor follows since $\varrho$ is increasing and $(L/c_s)^{-3/2}\ge c_s^{3/2}(1+L)^{-3/2}$.
+\end{proof}
+
+\begin{result}[the exact Mellin main-edge kernel]{Lemma}\label{ceo:O11ae}
+Fix $m\ge4$ and a fixed smoothing parameter $\kappa>0$. Put $\varsigma=c^{-1/3}$, $\delta_0=\kappa\varsigma$, $\xi_L=e^L/\pi^2$, and let $G\in\mathcal G$ be any real seed satisfying \eqref{ceo:O11ak.1}. With $a_c$, $R$ of \eqref{ceo:O11ae.2} and the kernel $\mathcal K_c$ of \eqref{ceo:O11ae.4}: \eqref{ceo:O11ae.3} holds, $R'\ge0$ on $\mathbb R$, $\|\mathcal K_c\|_{L^1}\le Cc^{-1/2}$ \eqref{ceo:O11ae.5}, $\sup_{y\ge d}|\mathcal K_c(y)|\le C_dc^{-2}$ \eqref{ceo:O11ae.6}, and the exact Mellin main-edge integral of \ref{u1c:U3}, (\ref{e314}), is the kernel integral \eqref{ceo:O11ae.7}.
+\end{result}
+
+\begin{proof}
+On the imaginary Mellin edge define
+\begin{equation}
+ a_c(\tau):=(1-i\tau)^{-1/2}e^{B_c(i\tau)}M_{\psi,c}(i\tau/\varsigma),
+\quad
+ R(\tau):=\int_0^\tau\Bigl[\log\frac{\tanh(\pi t/2)}{\pi t/2}+\frac{\pi^2t^2}{12}\Bigr]dt.
+ \label{ceo:O11ae.2}
+\end{equation}
+The B-spline support is $\delta_0=\kappa\varsigma$, so $M_{\psi,c}(i\tau/\varsigma)=g_{\rm spl}(ic_s\kappa\tau/m)^m$ is independent of $c$. For fixed $\kappa,m$, the bound (\ref{e31}) of \ref{u1c:U3}'s section and the B-spline bounds give
+\begin{equation}
+ \sup_{c\ge2}\bigl(\|a_c\|_{H^2(\mathbb R)}+\|R'a_c\|_{L^2}\bigr)<\infty,
+ \qquad a_c(0)=1.
+ \label{ceo:O11ae.3}
+\end{equation}
+Moreover $R'(\tau)\ge0$ for \textbf{all real $\tau$} (\ref{mat:T4}(b) of the toolkit), because $\log(\tanh x/x)+x^2/3>0$ for $x>0$, and $R'(\tau)=O((1+|\tau|)^2)$.
+
+Define the scalar oscillatory kernel
+\begin{equation}
+ \mathcal K_c(y):=\int_{\mathbb R}a_c(\tau)e^{ic[y\tau+R(\tau)]}d\tau.
+ \label{ceo:O11ae.4}
+\end{equation}
+Write $g_c(\tau)=a_c(\tau)e^{icR(\tau)}$. By \eqref{ceo:O11ae.3}, $\|g_c\|_2\le C$ and $\|g_c'\|_2\le Cc$. The Fourier--Sobolev inequality $\|\widehat g\|_1\le C\|g\|_2^{1/2}\|g'\|_2^{1/2}$ (\ref{mat:T5}, eq.~\eqref{cepf:FG.3c}) yields
+\begin{equation}
+ \boxed{\|\mathcal K_c\|_{L^1(\mathbb R)}=c^{-1}\|\widehat g_c\|_1\le Cc^{-1/2}.}
+ \label{ceo:O11ae.5}
+\end{equation}
+For fixed $d>0$, $y+R'(\tau)\ge d$ when $y\ge d$. Two integrations by parts in \eqref{ceo:O11ae.4}, using \eqref{ceo:O11ae.3} and the fixed B-spline's higher derivatives, give
+\begin{equation}
+ \sup_{y\ge d}|\mathcal K_c(y)|\le C_dc^{-2}.
+ \label{ceo:O11ae.6}
+\end{equation}
+
+The twisted transform definition $\widetilde F(-\Omega)=ke^{i\Omega^3/12}\int F(u)e^{i\Omega u}du$, $c_s^3/12=\pi^2/36$, and the imaginary-edge identity $\PhiPh(\tau;L)=L\tau-\pi^2\tau^3/36+R(\tau)$ give, by Fubini (all absolute values are controlled by $\|G\|_{L^1}$ and the $L^1$ B-spline kernel),
+\begin{equation}
+ \boxed{\xi_LI_{\rm main}^{(c)}[G](\xi_L)
+ =\frac{k}{2\pi}\int_{\mathbb R}F_\varsigma(X)\,\mathcal K_c(L-c_sX)\,dX,}
+ \label{ceo:O11ae.7}
+\end{equation}
+where $F_\varsigma(X)=\varsigma^{-3}G(-X/\varsigma^2)$. Indeed $du=\varsigma^{-2}dX$, $G(-X/\varsigma^2)=\varsigma^3F_\varsigma(X)$ and the main prefactor $\varsigma^{-1}$ of \ref{u1c:U3} cancel.
+
+\end{proof}

@@ -1,0 +1,238 @@
+\section{Five terms at fixed chiral weight}\label{app:fixed-weight}\label{app:spinless-gap}
+
+Write $\tilde c=c-c_{\rm vac}$ for the effective charge (so $c'=c-1=\tilde c$ in the Virasoro case) and use the class and infimum in \eqref{eq:gap-infimum}; the scale $\beta$ in the supplementary estimates is $\kappa$ in
+\eqref{eq:airy-units}. This appendix states the five-term expansion once, in the setting \Hw\ of Appendix~\ref{n1:sec}, where the vacuum null
+factor $Q$ and the modular weight $w$ change only the outer-function data. Spinless Virasoro is the case $w=1$, $Q=(1-q)^2$
+(Corollary~\ref{thm:spinless-expansion}), and $\mathcal N=1$ Neveu--Schwarz is $w=1$, $Q=(1-q^{1/2})^2$. The slope, the Airy coefficient and the
+Langer coefficient are the Virasoro ones; $c_0^*$, $\gamma_0$ and $d_2^*$ depend on $(w,Q)$ through two jets $g_1(w,Q)$, $g_3(w,Q)$ of the logarithm of
+one outer function, given below in closed form. The boundary problem is the same for all $(w,Q)$ (its defect identity contains no $(w,Q)$,
+\suppref{ctu:common-functional}), so the proof reduces to the estimates of the supplement for general weight.
+
+\begin{theorem}[Fixed-weight expansion]\label{thm:fixed-weight-expansion}
+Suppose the reduced crossing equation has the form
+\eqref{eq:main-fixed-weight}, with $w\ge1$ an integer and all
+$\mu_\ell>0$ fixed. Let $\Delta_{\rm best}^{(w,Q)}$ be the
+strict test infimum in this problem, in dimension units.
+Then for all sufficiently large $\tilde c$,
+\begin{equation}
+ \begin{split}
+ \Delta_{\rm best}^{(w,Q)}
+   &=\frac{\tilde c}{\Lambda_V}+\Aopt\tilde c^{1/3}
+      +c_0^*(w,Q)+c_1^{\rm Langer}\tilde c^{-1/3}
+      +d_2^*(w,Q)\tilde c^{-2/3}+E_{w,Q}(\tilde c),\\
+ &-C_-(w,Q)\tilde c^{-1}\le E_{w,Q}(\tilde c)
+                         \le C_+(w,Q)\tilde c^{-1}\log\tilde c.
+ \end{split}
+\end{equation}
+The vacuum-dependent constants are given by \eqref{eq:main-fixed-jets}
+in terms of the odd outer-function jets \textup{(\suppref{ctu:jets})}
+\begin{equation}\label{eq:app-fixed-odd-jets}
+ g_1(w,Q)=2w-3-\frac2\pi+\sum_{\ell=1}^m\tau_1(\mu_\ell),\qquad
+ g_3(w,Q)=\frac73(2w-3)-\frac{10}{9\pi}+\sum_{\ell=1}^m\tau_3(\mu_\ell),
+\end{equation}
+where, with $q=\sqrt{1+t^2}$, $E=(\sqrt{1+q}-\sqrt q)^{4\mu}$, and
+$\ell_\mu(t)=2\mu E/[(1-E)q^{3/2}\sqrt{1+q}]$,
+\begin{equation}\label{eq:app-piece4-integrals}
+ \tau_1(\mu)=\frac8\pi\int_0^\infty\ell_\mu(t)\,dt,\qquad
+ \tau_3(\mu)=-\frac{24}{\pi}\int_0^\infty\ell_\mu(t)\,dt
+             -\frac{128}{3\pi}\int_0^\infty
+              \frac{\ell_\mu(t)-\ell_\mu(0)}{t^2}\,dt.
+\end{equation}
+The Virasoro values of
+$\Lambda_V$, $\Aopt$ and $c_1^{\rm Langer}$ apply to all these
+problems. In particular the theorem holds for the
+$\mathcal N=1$ NS character problem in \ref{n1:P1}
+($w=1$, $\mu_1=\mu_2=\frac12$, where $\tau_1(\frac12)=2-4\sqrt2\,\xi_*$
+and $\tau_3(\frac12)=\frac{14}{3}-\frac{16}{3\pi}-\frac{4\sqrt2}{3}\xi_*$).
+The upper estimate bounds admissible spectra of the reduced crossing
+equation.
+\end{theorem}
+
+\begin{corollary}[Spinless Virasoro expansion]\label{thm:spinless-expansion}
+For all sufficiently large $c'$ there are constants $C_-,C_+>0$,
+independent of $c'$, such that
+\begin{equation}\label{eq:app-spinless-expansion}
+ -C_-c'^{-1}
+ \le \Delta_{\rm best}(c)-
+ \left(\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}+c_0^*
+       +c_1^{\rm Langer}c'^{-1/3}+d_2^*c'^{-2/3}\right)
+ \le C_+c'^{-1}\log c'.
+\end{equation}
+Here the constants are given by \eqref{eq:slope},
+\eqref{eq:main-airy-coefficient} and \eqref{eq:main-sharp-constants}.
+In the $c$-centred expansion the replacements for the constant
+and the $c^{-2/3}$ coefficient are $c_0^*-\Lambda_V^{-1}$ and
+$d_2^*-\Aopt/3$, respectively. The upper bound applies to an
+admissible spectrum with the Virasoro vacuum and generic
+non-vacuum characters.
+\end{corollary}
+
+The estimates behind the theorem are in the supplement. This appendix reduces it to two statements about the phase
+coordinate, one for each inequality, and points to the supplement results that prove each. The reduction uses only $c_0^*$ and $\gamma_0$ and the
+Virasoro Langer chart, so it holds verbatim at every fixed $(w,Q)$ with $c_0^*(w,Q)$, $\gamma_0(w,Q)$ throughout the reduction below. The
+supplement proofs of the sharp bounds use analytic estimates only, with no computer-assisted step.
+
+\subsection{The outer function and the phase shift}\label{app:gp-phase}
+
+This subsection gives the details of the global matching of the
+test to its Fourier transform described in Section~\ref{sec:sharp-gap}.
+In the conformal coordinate
+\begin{equation}\label{eq:main-outer-chart}
+ z=\sqrt{\frac{\sqrt2-\cosh(\pi b)}{\sqrt2+\cosh(\pi b)}} ,
+\end{equation}
+the slit strip modulo $b\mapsto-b$ becomes the right half-disc
+$\Omega=\{|z|<1,\,\operatorname{Re}z>0\}$, with the tip at $z=0$
+and the vacuum point $b=i/2$ at $z=1$.
+The real band maps to the imaginary diameter, and the strip edges
+to the semicircle. In these variables a point $iy$ on the lower slit
+lip and its Fourier saddle on the upper strip edge are related by
+the simple involution
+\begin{equation}\label{eq:main-involution}
+ z_{\rm edge}=\sigma(iy)=e^{-i\psi},\qquad
+ \sigma(z)=\frac{1-z}{1+z},\qquad
+ \psi=2\arctan y,\qquad 0<y<1.
+\end{equation}
+The leading comb phase and Fourier phase at the saddle add to
+$2\pi c'N(x)$ exactly (\suppref{cts:phaselock}). Here $x$ is the
+real band coordinate $b=x$. The remaining amplitude contains the geometrical factors from the
+comb and Fourier saddle, the Cardy prefactor (including the
+real-band Jacobian), and the Virasoro vacuum factor
+$(1-e^{-4\pi x})^2$. These fix the boundary moduli of a normalised
+zero-free outer function $G_{\rm outer}$, with $G_{\rm outer}(0)=1$.
+The explicit moduli and saddle relation are given in
+\suppref{cts:involution}; their role is to absorb the nonuniversal
+amplitude into a single analytic function.
+
+The optimisation at this order balances two effects. Lifting
+the zeros to retain positivity costs vacuum weight, but matching
+the phase of the reflected wave can reduce that cost.
+For a holomorphic amplitude multiplier $\mathcal F$, the two
+contributions at a band point $iy$ are proportional to
+$\mathcal F(iy)$ and $K_{\rm edge}(y)\mathcal F(\sigma(iy))$,
+where $K_{\rm edge}$ is the complex saddle multiplier of
+\suppref{cts:involution}. The exact
+variational calculation separates the excess cost into a
+nonnegative phase mismatch and a nonnegative amplitude mismatch
+(\suppref{ctu:common-functional}, \suppref{cts:main}).
+Both vanish for the following choice of envelope (uniqueness of
+the minimiser is not needed):
+\begin{equation}\label{eq:main-outer-envelope}
+ \mathcal F_*(z)=\frac{1+z^2}{G_{\rm outer}(z)},\qquad
+ \frac{K_{\rm edge}(y)\mathcal F_*(\sigma(iy))}
+      {\mathcal F_*(iy)}
+       =\frac{4y^2}{(1+y^2)^2}.
+\end{equation}
+The ratio is positive and less than one throughout the band.
+Its phase shows that the contributions are in phase at every
+band point.
+In the variable $H=G_{\rm outer}\mathcal F$ the equality profile
+$H=1+z^2$ works for every fixed weight and positive vacuum
+product. The dependence on the characters resides in the
+coefficients of $\log G_{\rm outer}(z)$ near $z=0$.
+In particular the linear and cubic terms, $g_1z$ and $g_3z^3$,
+are obtained by a boundary integral:
+\begin{equation}\label{eq:main-outer-value}
+ c_0^*=\frac{\xi_*}{4\sqrt2}\, g_1,\qquad
+ g_1=3+\frac{6}{\pi}-16\sqrt2\,\xi_*,\qquad
+ g_3=7-\frac{18}{\pi}-\frac{16\sqrt2}{3}\xi_*,
+\end{equation}
+and the cubic boundary phase determines
+$\gamma_0=(3\pi/32)(g_3-7g_1/15)$, reproducing the expressions in
+\eqref{eq:main-sharp-constants}.
+
+The two coefficients shift the phase of the optimal first
+threshold to
+\begin{equation}\label{eq:main-phase-displacement}
+ \tau=\frac{|a_1|}{\kappa}c'^{-2/3}
+      +\frac{3c_0^*}{2\xi_*}c'^{-1}
+      -\frac{|a_1|}{\kappa}\gamma_0 c'^{-5/3}
+      +O(c'^{-2}\log c').
+\end{equation}
+The reduction below explains how the two phase shifts enter the
+expansion in dimension units.
+
+\subsection{Reduction to a threshold in the phase coordinate}
+
+Let $\tau=(N(x)/k_{\rm tip})^{2/3}$ be the phase coordinate of
+\eqref{eq:main-chart-expansion}, and let $\Delta(\tau)$ be the
+dimension at which the first site sits at phase $\tau$. Put
+$p=|a_1|/\kappa$ and
+\begin{equation}\label{eq:gp-tau-star}
+ q_*=\frac{3c_0^*}{2\xi_*},\qquad
+ \tau_* = p \tilde c^{-2/3}+q_* \tilde c^{-1}-p\gamma_0 \tilde c^{-5/3}.
+\end{equation}
+The coefficients $q_*$ and $\gamma_0$ are the outer-function
+data in \eqref{eq:main-phase-displacement}. Put
+$K_2=1/3-\pi\xi_*/(45\sqrt2)$. The chart
+\eqref{eq:main-chart-expansion}, proved in \suppref{cts:langer},
+gives
+\begin{equation}\label{eq:gp-chart-quadratic}
+ K_2 \tilde c\tau_*^2=K_2p^2 \tilde c^{-1/3}
+           +2K_2 p q_*\tilde c^{-2/3}+O(\tilde c^{-1}).
+\end{equation}
+The two displayed coefficients are $c_1^{\rm Langer}$ and
+$2c_0^*c_1^{\rm Langer}/\Aopt$. The linear part of the chart,
+$\frac{2\xi_*}{3}\tilde c\tau_*$, contributes $\Aopt \tilde c^{1/3}$,
+the constant $c_0^*$, and $-\Aopt\gamma_0\tilde c^{-2/3}$. Hence
+\begin{equation}\label{eq:gp-five-terms}
+ \Delta(\tau_*)=\frac{\tilde c}{\Lambda_V}+\Aopt \tilde c^{1/3}+c_0^*
+   +c_1^{\rm Langer}\tilde c^{-1/3}+d_2^*\tilde c^{-2/3}+O(\tilde c^{-1}).
+\end{equation}
+Since $d\Delta/d\tau\asymp\tilde c$ near the first node, the two phase errors
+$O(\tilde c^{-2})$ and $O(\tilde c^{-2}\log\tilde c)$ give the stated dimension errors.
+Write $t_1(g)=\inf\{T>0:g\ge0\text{ on }[T,\infty)\}$ for a finite terminal sign threshold.
+For a potential violator of the desired lower bound, the preliminary comparison
+\suppref{wone:genlower}(1) gives $t_1(g)\ge\bar\xi\tilde c+\Aopt\tilde c^{1/3}-O_{w,Q}(1)$.
+Together with the putative upper bound this places $t_1(g)$ in the exact Langer chart,
+with $\tilde u_1(g)=a_1+O_{w,Q}(\tilde c^{-1/3})$.
+It suffices to establish:
+\begin{itemize}
+\cftlabelitem{gp:L}{(L)} every weakly feasible nonzero test, that is, one with
+ $g_{\rm vac}\ge0$ and $g\ge0$ on $[t_1(g),\infty)$ with $t_1(g)$ finite,
+ satisfies $t_1(g)+\tilde c/12\ge\Delta(\tau_*-C_-\tilde c^{-2})$
+ (equivalently the phase bound within the chart; this bounds the weak,
+ hence the strict, infimum from below);
+\cftlabelitem{gp:U}{(U)} some admissible test with $g_{\rm vac}>0$ is nonnegative
+ beyond the phase $\tau_*+C_+\tilde c^{-2}\log \tilde c$.
+\end{itemize}
+Expanding the powers of $\tilde c=c-c_{\rm vac}$ gives the physical-$c$ version:
+replace $c_0^*$ by $c_0^*-c_{\rm vac}/\Lambda_V$ and $d_2^*$ by
+$d_2^*-c_{\rm vac}\Aopt/3$, leaving the other three coefficients unchanged
+at the stated precision. Finally, \ref{fw:FWC}
+applies to the tests constructed for \ref{gp:U} and proves the
+assertion for spectra.
+
+\subsection{Proof map}\label{app:gp-map}
+
+The supplement's dependency map (\suppsection{rm:sec}) gives the complete construction and estimate chain behind \ref{gp:U} and \ref{gp:L}, naming for each step the result of \suppsection{ctu:sec} or \suppsection{cts:sec} that proves it. In brief: \ref{gp:U} takes $g=\frac12(h_0-\mathcal H_wh_0)$ with $h_0=\mathcal E_\delta B_D$ built from the regularised outer minimiser $\mathcal F_\delta=m_\delta\mathcal F_*$ ($\delta=K_\delta\tilde c^{-1}\log\tilde c$) of \suppref{ctu:common-functional} and shifted Chester--Friedman--Ursell~\cite{CFU1957} pair sites (\suppref{cts:smooth-env}--\suppref{cts:transfer}); \ref{gp:L} localises weakly feasible violators of the shifted threshold without compactness (\suppref{wone:genlower}, \ref{teb:quant_c1_near}, \ref{teb:bootstrap}(6)), pairs against the outer function by Cauchy's theorem (\suppref{cts:cauchy-dual}), bounds band moments dyadically on good Airy circles (\suppref{cts:rosc-uncond}, \suppref{ctl:dyadic}, \suppref{ctl:pass2}), and applies Boas positivity~\cite{boas} (\suppref{cts:boas}, \suppref{ctl:freeze}) to contradict the nonzero slope of the Airy extremal (\suppref{cts:lower-main}, \suppref{cts:transfer}).
+
+\subsection{Proof of Theorem~\ref{thm:fixed-weight-expansion}}
+
+\begin{proof}
+The weight conditions of \ref{n1:L4} allow the bounded-remainder lower comparison \suppref{wone:genlower}. For the sharp comparison the Langer chart is unchanged and the
+Cardy amplitude changes the outer function only by the fixed-weight factor and the factors indexed by $\mu_\ell$ (\suppref{ctu:jets}); the conjugated boundary
+problem, a common minimiser and its regularisation are the same for every $(w,Q)$ (\suppref{ctu:common-functional}), so the dependence on $(w,Q)$ is carried
+by $g_1$ and $g_3$ alone. Explicitly, $(w,Q)$ enters the boundary functional $\mathcal J_{w,Q}$ of \suppref{ctu:common-functional} through its slit weight and edge kernel, and both are absorbed by the outer function $G=G_{\rm outer}^{(w,Q)}$ on the conformal domain $\Omega$ there, normalised by $G(0)=1$, whose modulus on the slit is
+\begin{equation}\label{eq:gp-outer-modulus}
+ |G(iy)|=\Bigl(\frac{x}{\xi_*}\Bigr)^{w-\frac12}\frac{Q(e^{-4\pi x})}{Q(e^{-4\pi\xi_*})}\,\frac{1}{(1-y^2)\sqrt{1+6y^2+y^4}},\qquad x=x(y)>\xi_*,
+\end{equation}
+with the corresponding factor $(|b_x|/\xi_*)^{w-1/2}Q(e^{-4\pi x})/Q(e^{-4\pi\xi_*})$ on the paired strip edge \eqref{ctu:moduli}. For a trial function $\mathcal F$ put $H=G\mathcal F$ and $B_H(y)=H(iy)+e^{i\psi}\frac{2y^2}{1+y^2}H(e^{-i\psi})$, $\psi=2\arctan y$. Cauchy's theorem gives the conjugated defect identity of \suppref{ctu:common-functional},
+\begin{equation}\label{eq:gp-common-defect}
+ \mathcal J_{w,Q}[\mathcal F]-\alpha_{\rm tip}\,g_1(w,Q)
+ =\alpha_{\rm C}\int_0^1\bigl[\max\bigl(|H(iy)|,|B_H(y)|\bigr)-\Re B_H(y)\bigr]\frac{dy}{y^2}\ \ge0,
+\end{equation}
+with $\alpha_{\rm tip}=\xi_*/(4\sqrt2)$ and $\alpha_{\rm C}=2\alpha_{\rm tip}/\pi$. Neither its right side nor the admissible class of $H$ depends on $(w,Q)$. The function $H=1+z^2$ is a common minimiser (no uniqueness is required): $H(iy)=1-y^2$ and $B_H(y)=(1-y^2)(1+4y^2/(1+y^2)^2)$, so the integrand vanishes. The weight dependence of this minimum is therefore only through the jet $g_1(w,Q)$ of $\log G$ at $z=0$ (with $g_3$ entering the separate higher phase correction), giving $c_0^*(w,Q)=\alpha_{\rm tip}g_1(w,Q)$. The Langer coefficient comes from the chart \eqref{eq:gp-chart-quadratic} alone and does not involve $G$, hence is universal. The estimates of the reference proof (\suppref{cts:transfer}) transfer step by step: the new power of the Bessel weight on the strip edge
+cancels against the amplitude of the outer function, the general-weight Mellin kernels keep the same dyadic band-tail and Boas freezing exponents, local $C^1$ stability
+covers near-threshold tests whatever the sign of $c_0^*(w,Q)$, and on the upper side the Hankel saddle factor cancels the same amplitude and the vacuum ratio enters the
+secant coefficient as a smooth even factor. The list of changes, the individual general-weight proof references and the uniformity in $\tilde c$ are in \suppref{ctu:main}. The sum rule \ref{fw:FWC} certifies
+the upper bound for the reduced spectrum.
+\end{proof}
+
+The analytic proof above, with the supplement estimates it cites, is
+self-contained. As an independent check, the two-sided expansion at
+fixed weight has also been formalised in Lean~4, as
+\texttt{ctu\_main\_gw\_uncond} in the module \texttt{UpperGWUncond} of the
+companion repository~\cite{airy-edge-companion}, whose formal variable $c$
+is the effective charge $\tilde c$; the supplement gives the dictionary
+between the formal and the written statements. The proof does not rely on
+the formalisation.

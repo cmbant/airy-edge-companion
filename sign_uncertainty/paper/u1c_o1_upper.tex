@@ -1,0 +1,449 @@
+\providecommand{\dsh}{d_{\mathrm s}}
+\newcommand{\Rl}{\operatorname{Re}}
+\newcommand{\Seff}{S_{\mathrm{eff}}}
+\newcommand{\cs}{c_s}
+\newcommand{\tw}{\tilde w}
+\newcommand{\wt}{\widetilde}
+\newcommand{\RAi}{\mathcal R_{\mathrm{Ai}}}
+\newcommand{\bl}{\bigl}\newcommand{\br}{\bigr}\newcommand{\Bl}{\Bigl}\newcommand{\Br}{\Bigr}
+\newcommand{\er}[1]{\eqref{e#1}}
+\emergencystretch=6em
+
+\section{Mellin lifts of rational Airy seeds}\label{sec:u1c}
+The upper bound in \ref{u1cl:multilevel} uses seeds with two properties.
+They approximate the canonical extremal on the Airy scale and
+have controlled algebraic tails after smoothing. We prove that their
+Mellin lifts are admissible and retain the required signs.
+The twisted transform in \ref{gt:3.1} and the kernel identities of
+Appendix~\ref{mat:sec} will be used throughout. The Airy asymptotics
+are those of \cite[§9.7]{DLMF}, and the oscillatory integral estimates
+are applications of van der Corput's lemma \cite[Chapter~VIII]{Stein1993}.
+
+\emph{Pairs.} For seeds $F,D\in\mathcal{R}_{\Ai}$ let $f[F,D]$ be the function with Mellin multiplier $e^{c\mathcal{H}(\zeta)}[W_F(\zeta/\varsigma)+W_D((1-\zeta)/\varsigma)]$, as in \eqref{e39}. The $\sigma$-lift ($\sigma=\pm 1$, \ref{gt:7.4}) of $F$ is $f[F,\sigma F]$; the lift of \ref{u1c:U3} is $f[F,-F]$. The Cohn--Elkies functions of Section~\ref{sec:ce-main} are pairs by linearity: with a positive seed $S$ and a moment-zero seed $Q$, $\hat h_c=f[S,S-2Q]$ and $-h_c=f[2Q-S,-S]$. By the endpoint inversion in \ref{ceo:O11ak}, \eqref{e314} holds for every pair:
+\begin{equation}\begin{split}
+c^{1/3}(f[F,D]\rho_0)(c\xi)&=I_{\mathrm{main}}[F](\xi)+I_{\mathrm{dual}}[D](\xi),\\
+I_{\mathrm{main}}[F]&:=(2\pi\xi)^{-1}\int_{\R}K_0(i\varsigma v,\xi)\,W_F(iv)\,dv,\\
+I_{\mathrm{dual}}[D]&:=(2\pi\xi)^{-1}\int_{\R}K_0(i\varsigma v,\xi)\,W_D(c^{1/3}-iv)\,dv,
+\end{split}\label{e1}\end{equation}
+with $K_0(i\tau,\xi)=(1-i\tau)^{-1/2}e^{B_c(i\tau)}e^{ic\PhiPh(\tau;L)}$.
+
+\emph{Bounded families and scope.} A family of seeds is \emph{bounded}
+if its coefficients in a fixed finite rational--Airy basis
+are bounded. The square-root expansion and symbol estimates of
+\ref{u1c:U1} and \ref{u1c:U2} are then uniform over the family. They are asserted for this
+rational--Airy class, not for arbitrary moving cardinal or
+coherent-square families.
+For general Airy seeds with an $O(|u|^{-3/2})$ negative tail,
+\ref{ceo:O11ak} gives continuity, integrability, the origin
+values and the fixed-$c$ decay of the lift. Reflection interchanges
+$f[F,D]$ and $f[D,F]$, so $D=\sigma F$ gives the eigenfunction
+$f[F,\sigma F]\in\mathcal A_c^\sigma$.
+The window and band estimates in \ref{u1c:U3}(2)--(3) use the
+rational--Airy hypotheses. Unless indicated, the constants in
+this section depend only on the spline order $m$, the bounds on
+the seed families and the constants in hypothesis (H), uniformly
+in $\delta_0\in(0,2]$, $\delta$, $K$ and $c$.
+
+\subsection{Rational-Airy seeds}
+
+The elementary seeds span a space $\RAi\subset\mathcal G$ of real linear combinations of two forms (finite-dimensional for each fixed choice of $(\theta,z_a,z_b)$; the constants below are linear in the coefficients in a fixed finite basis):
+\begin{equation}
+\begin{gathered}f_1(u):=\frac{\Ai(u)^2}{u-a_1},\qquad G_{\theta,z_a,z_b}(u):=\frac{\psi_\theta(u)^2}{(u-z_a)(u-z_b)}\\(\psi_\theta:=\cos\theta\,\Ai-\sin\theta\,\Ai',\ \psi_\theta(z_a)=\psi_\theta(z_b)=0),\end{gathered}\label{e21}
+\end{equation}
+where $z_a,z_b\in\R$ are real zeros of $\psi_\theta$ and may
+coincide. Write $g_1(u)=\Ai(u)^2/(u-a_1)^2=G_{0,a_1,a_1}(u)$
+and $g_1'(u)=\Ai'(u)^2/(u-a_1')^2=G_{\pi/2,a_1',a_1'}(u)$.
+Here $a_1'$ is the largest zero of $\Ai'$ and the prime in
+$g_1'$ identifies the seed built from $\Ai'$.
+Every $F_0\in\RAi$ is real entire, lies in $\mathcal G\cap L^2(\R)$,
+and has the following representation away from the removable
+poles of its rational factors.
+\begin{equation}
+F_0(u)=R_{00}(u)\Ai(u)^2+R_{01}(u)\Ai(u)\Ai'(u)+R_{11}(u)\Ai'(u)^2,\label{e22}
+\end{equation}
+where $R_{00},R_{01},R_{11}$ are real rational functions whose poles lie inside $[-R_*,R_*]$ ($R_*\ge 4$) and satisfy as $u=-x\to\infty$ ($|x|\ge R_0:=R_*+2$, for all $\arg x$):
+\begin{equation}
+R_{00}(-x)=\beta_{00}\,x^{-1}+O(|x|^{-2}),\qquad R_{01}(-x)=O(|x|^{-2}),\qquad R_{11}(-x)=\beta_{11}\,x^{-2}+O(|x|^{-3}),\label{e23}
+\end{equation}
+with real leading coefficients $\beta_{00},\beta_{11}\in\R$; we put $\beta_\infty(F_0):=\beta_{00}+\beta_{11}$. Specifically, $\beta_\infty(-f_1)=1$, $\beta_\infty(g_1)=0$, $\beta_\infty(g_1')=1$, and $\beta_\infty(G_{\theta,z_a,z_b})=\sin^2\theta$. More generally, let $\RAi^{\mathrm{gen}}$ denote the space of all real entire functions $F_0$ admitting a representation \er{22}--\er{23}. Every $F_0\in\RAi^{\mathrm{gen}}$ lies in $\mathcal G\cap L^1(\R)$ (by DLMF 9.7.5--9.7.6 and 9.2.12, $|F_0(z)|\le C(1+|z|)^{-3/2}|e(z)|$ outside $|z|\le R_0$, and $F_0(-x)=O(x^{-3/2})$ as $x\to+\infty$); the square-root, lift and smoothing estimates and \ref{u1co:O6} all hold verbatim for every bounded family in $\RAi^{\mathrm{gen}}$ (see the remark at the end of \ref{u1c:U2}).
+
+\subsubsection*{The square-root term of $\wt F_0(i\tw)$ at $\tw=0$}
+
+\begin{result}[leading tail and square-root expansion of $\wt F_0(i\tw)$ on the closed right half-plane]{Lemma}\label{u1c:U1}
+Let $F_0\in\RAi^{\mathrm{gen}}$, put $\gamma_*:=\frac{k}{\sqrt\pi}\beta_\infty(F_0)=\frac{2^{2/3}}{\sqrt\pi}(\beta_{00}+\beta_{11})$, and let
+\begin{equation}
+F_{\mathrm{lead}}(u):=\frac{\beta_\infty(F_0)}{2\pi}\,\mathbf 1_{u<0}\,\frac{1-e^{u}}{(-u)^{3/2}}\in L^1(\R).\label{u1c:Flead}
+\end{equation}
+With principal square roots on $\C\setminus(-\infty,0)$:
+\begin{enumerate}
+\item for $\Rl\tw\ge 0$, $k\int_\R F_{\mathrm{lead}}(u)e^{\tw u}\,du=\gamma_*\bl[(1+\tw)^{1/2}-\tw^{1/2}\br]$;
+\item for $\Rl\tw\ge 0$ and $|\tw|\le 3$, $\tw\mapsto\wt F_0(i\tw)=k e^{-\tw^3/12}\int_\R F_0(u)e^{\tw u}\,du$ satisfies
+\begin{equation}
+\wt F_0(i\tw)=\wt F_0(0)-\gamma_*\,\tw^{1/2}+\mathcal R_0(\tw),\qquad|\mathcal R_0(\tw)|\le C_0|\tw|,\label{e24}
+\end{equation}
+with $\wt F_0(0)=k\int_\R F_0(u)\,du$.
+\end{enumerate}
+The constant $C_0$ is bounded by a constant times the size of the coefficients of $F_0$ in a fixed finite-dimensional subspace of $\RAi^{\mathrm{gen}}$ (for example a basis of $\RAi$) and on $R_*$, so it is uniform over bounded families in such a subspace.
+\end{result}
+
+\subsubsection*{High-frequency $|\omega|^{-5/2-r}$ symbol decay on $\R$ and in $\Rl w\ge 0$}
+
+\begin{result}[High-frequency $|\omega|^{-5/2-r}$ decay and dual-line bounds]{Lemma}\label{u1c:U2}
+Let $F_0\in\RAi$ (or, more generally, $F_0\in\RAi^{\mathrm{gen}}$).
+\begin{enumerate}
+\item \textbf{(Boundary decay on $\R$.)} $\wt F_0$ is $C^\infty$ on $\R\setminus\{0\}$, and for every integer $r\ge 0$ there exists $C_r(F_0)>0$ such that
+\begin{equation}
+|\partial_\omega^r\wt F_0(\omega)|\le C_r(F_0)\,|\omega|^{-5/2-r}\qquad(\forall|\omega|\ge \cs).\label{e27}
+\end{equation}
+\item \textbf{(Right half-plane and smoothed multiplier bounds.)} For every integer $m\ge 1$ and $\delta_0\in(0,4]$, let $\psi_m:=(\delta_0^{-1}m\mathbf 1_{[0,\delta_0/m]})^{*m}$ be the $m$-fold B-spline probability density on $[0,\delta_0]$, and define on $\Rl w\ge 0$:
+\begin{equation}
+M_\psi(w):=\int_0^{\delta_0}e^{-\cs wt}\psi_m(t)\,dt=\Biggl(\frac{1-e^{-\cs\delta_0 w/m}}{\cs\delta_0 w/m}\Biggr)^m,\qquad W(w):=M_\psi(w)\,\wt F_0(i\cs w).\label{e28}
+\end{equation}
+Then $|\wt F_0(i\cs w)|\le C_*(F_0)|1+w|^{-5/2}$ for all $\Rl w\ge 0$. Moreover, for $r\in\{0,1,2\}$ there exist constants $C_{m,r}(F_0)>0$, independent of $\delta_0\in(0,4]$ and $c\ge 2$, such that
+\begin{equation}
+|\partial_v^r W(iv)|\le C_{m,r}(F_0)\,|v|^{-5/2-r}(1+\delta_0|v|)^{-(m-r)}\qquad(\forall|v|\ge 1),\label{e29}
+\end{equation}
+\begin{equation}
+|\partial_v^r W(c^{1/3}-iv)|\le C_{m,r}(F_0)\,(c^{2/3}+v^2)^{-5/4}\Bl(1+\delta_0\sqrt{c^{2/3}+v^2}\Br)^{-(m-r)}\qquad(\forall v\in\R,\ c\ge 2).\label{e210}
+\end{equation}
+\end{enumerate}
+\end{result}
+
+The proofs of \ref{u1c:U1} and \ref{u1c:U2} are given in \cite{SoftEdgeSupplement}, \suppsection{sec:proof-rational-lift}. For $\RAi^{\mathrm{gen}}$, \ref{mat:T6} and \ref{cegt:GT1s} supply \er{27}, and Phragm\'en--Lindel\"of with \ref{gt:3.1} then gives \er{29}--\er{210}; consequently \ref{u1c:U3}, \ref{u1co:O1}--\ref{u1co:O5} and \ref{u1co:O6} hold verbatim for bounded families in $\RAi^{\mathrm{gen}}$.
+
+\subsection{Exact Mellin lifting}
+
+\subsubsection*{Mellin-strip kernel and elementary phase inequalities}
+
+Let $c\ge 2$ be real, $\varsigma:=c^{-1/3}$, and suppose $\wt M_{f_c}(z)$ is holomorphic on $0<\Rl z<c$ and continuous on $0\le\Rl z\le c$. Set $\zeta:=1-z/c=\sigma+i\tau$ ($0\le\sigma\le 1$, $\tau\in\R$) and $\wt W_c(\zeta):=e^{-c\mathcal H(\zeta)}\wt M_{f_c}(c(1-\zeta))$. The following facts are proved in Appendix~\ref{mat:sec} and recalled here without proof.
+\begin{itemize}
+\item \textbf{Binet remainder} (\ref{mat:T1}, \eqref{e31}). With $B_{\mathrm{Bin}}$ Binet's function and $B_c(\zeta):=B_{\mathrm{Bin}}(c(1-\zeta))-B_{\mathrm{Bin}}(c)$ ($\Rl\zeta<1$): $|B_{\mathrm{Bin}}(w)|\le\frac1{12\Rl w}$ for $\Rl w>0$, and $|B_c|\le\frac1{6c}$, $|\partial_\zeta^rB_c|\le\frac{r!}{12c}$ ($r\ge1$) for all $\Rl\zeta\le0$.
+\item \textbf{Exact kernel} (\ref{mat:T2}, \eqref{e32}--\eqref{e33}). With the actual Mellin transform on the line $\operatorname{Re}z=c(1-\sigma)$, $0\le\sigma<1$, assuming weighted integrability and continuity at the evaluation point, whenever $K_0(\sigma+i\cdot,\xi)\wt W_c(\sigma+i\cdot)\in L^1(\R)$: $(f_c\rho_0)(c\xi)=\frac{1}{2\pi\xi}\int_\R K_0(\sigma+i\tau,\xi)\,\wt W_c(\sigma+i\tau)\,d\tau$, with $K_0(\zeta,\xi):=(1-\zeta)^{-1/2}e^{B_c(\zeta)}\exp(c\,\PhiMel(\zeta;\xi))$, $\PhiMel(\zeta;\xi):=\wt S_0(\zeta)+\zeta\log(\pi^2\xi)$ and $\wt S_0(\zeta):=\int_0^\zeta\log\bigl(\frac{\tan(\pi t/2)}{\pi t/2}\bigr)\,dt$.
+\item \textbf{Four elementary properties of $\wt S_0$ and $\PhiMel$} used in \ref{u1c:U3} (\ref{mat:T4}(b)--(d) and \ref{mat:T3}(2)). (i) $\wt S_0(i\tau)\in i\R$, so $|K_0(i\tau,\xi)|\le e^{1/(6c)}(1+\tau^2)^{-1/4}$; $\wt S_0(\zeta)=\frac{\pi^2}{36}\zeta^3+\wt R_5(\zeta)$ with $|\wt R_5(i\tau)|\le\frac{\pi^4}{240}|\tau|^5<2|\tau|^5$ and $|e^{c\wt R_5(i\tau)}-1|\le 2c|\tau|^5$ \eqref{e34}; and $|(1-ix)^{-1/2}-(1+\frac12 ix)|\le\frac38x^2$ for real $x$. (ii) $\sup_{c\ge 2,\ |w|\le 2/\sqrt3}|c\,\wt S_0(\varsigma w)|<1.1$ \eqref{e35}. (iii) For $\xi>1/\pi^2$, $L:=\log(\pi^2\xi)$ and $\PhiPh(\tau):=-i\PhiMel(i\tau;\xi)=\tau L+\int_0^\tau\log\frac{\tanh(\pi u/2)}{\pi u/2}\,du$ one has $\PhiPh'(\tau)\ge\frac12L$ for $|\tau|\le\tau_*(\xi)$, with $\tau_*=\sqrt L/\pi$ ($L\le1$) and $e^{(L-1)/2}/\pi$ ($L>1$) (\eqref{e36}--\eqref{e37}). (iv) $|\PhiPh''(\tau)|\le\min(\frac{\pi^2}{6}|\tau|,\frac1{|\tau|})$ and $|\PhiPh'''(\tau)|\le\frac{\pi^2}{3}$ for all $\tau\ne0$.
+\end{itemize}
+
+\subsubsection*{Exact lifting of rational-Airy seeds (\ref{u1c:U3})}
+
+Admissibility, continuity at zero, Hankel reflection, and the logarithmic right tail for general two-edge B-spline lifts are proved in \ref{ceo:O11ak} (Appendix~\ref{mat:admiss-sec}). We specialize to rational-Airy seeds to obtain the window asymptotic and the positive tail floor.
+
+\begin{result}[Mellin-strip lifting of rational-Airy seeds]{Lemma}\label{u1c:U3}\label{lem:rational-lift}
+Let $F_0\in\RAi$ satisfy $\beta_\infty(F_0)>0$, $\int_\R F_0(u)\,du<0$, and suppose there exist $u_0\in\R$ and $0<c_{\mathrm{fl}}\le C_{\mathrm{fl}}$ such that
+\begin{equation}
+c_{\mathrm{fl}}(1+|u|)^{-3/2}\le F_0(u)\le C_{\mathrm{fl}}(1+|u|)^{-3/2}\qquad(\forall u\le u_0).\label{e38}
+\end{equation}
+Fix an integer $m\ge 4$ and $\delta_0\in(0,4]$, define $M_\psi(w)$ and $W(w)$ on $\Rl w\ge 0$ by \er{28}, and define on $0\le\Rl z\le c$ ($\zeta=1-z/c$, $\varsigma=c^{-1/3}$):
+\begin{equation}
+\wt M_{f_c}(z):=e^{c\mathcal H(\zeta)}\Bl[W\Bl(\frac\zeta\varsigma\Br)-W\Bl(\frac{1-\zeta}{\varsigma}\Br)\Br]=e^{c\mathcal H(1-z/c)}\Bl[W(c^{-2/3}(c-z))-W(c^{-2/3}z)\Br].\label{e39}
+\end{equation}
+For real $c\ge 2$ and $\Delta>0$, set $f_c(\Delta):=\frac{1}{2\pi i}\int_{\Rl z=x_0}(2\pi)^{-z}\Gamma(z)\wt M_{f_c}(z)\Delta^{-z}\,dz$ ($x_0\in(0,c)$). Then:
+\begin{enumerate}
+\item \textbf{(Membership $f_c\in\mathcal A_c$ for all $c\ge 2$.)} This part uses only $F_0\in\RAi$: none of $\beta_\infty(F_0)>0$, $\int F_0<0$ and \eqref{e38} enters, and $\int F_0=0$ is allowed. $f_c$ is the lift $L^-_c[F_0]=f_c[F_0,-F_0]$ of \ref{ceo:O11ak} (the multiplier \eqref{e39} is \eqref{ceo:O11ak.2} with $X=F_0$, $\sigma=-1$). Indeed $F_0$ is real and lies in $\mathcal G$, and it satisfies the hypothesis \eqref{ceo:O11ak.1}: by \eqref{e22}--\eqref{e23} and DLMF 9.7.9--9.7.10, $|\Ai(-x)|\le Cx^{-1/4}$ and $|\Ai'(-x)|\le Cx^{1/4}$ for $x\ge 1$, so for $x\ge R_0$
+\begin{equation}|F_0(-x)|\le C(x^{-1}x^{-1/2}+x^{-2}x^{-1/4}x^{1/4}+x^{-2}x^{1/2})\le C'x^{-3/2},\end{equation}
+while $F_0$ is bounded on $[-R_0,-1]$. Hence \ref{ceo:O11ak} gives: $f_c$ is independent of $x_0\in(0,c)$, extends continuously to $[0,\infty)$ with
+\begin{equation}
+f_c(0)=-W(0)+W(c^{1/3})=-k\int_\R F_0(u)\,du+O(c^{-(2m+5)/6}\delta_0^{-m}),\label{e310}
+\end{equation}
+satisfies $M[f_c]=\int_0^\infty|f_c(s)|\rho_0(s)\,ds<\infty$ (with the decay $|(f_c\rho_0)(c\xi)|\le C_c\xi^{-1}(\log\pi^2\xi)^{-3/2}$, \eqref{ceo:O11ak.4}), has Mellin transform $\wt M_{f_c}(z)$ on $0<\Rl z\le c$, and obeys $\hat f_c(\Delta)=-f_c(\Delta)$ for all $\Delta\ge 0$; hence $f_c\in\mathcal A_c$. The first equality in \eqref{e310} is \eqref{ceo:O11ak.3} ($W(0)=\wt F_0(0)=k\int F_0$ since $M_\psi(0)=1$), and the $O(\cdot)$ is \eqref{e210} at $v=0$ for $W(c^{1/3})$. The actual Mellin transform on $\operatorname{Re}z=c$ and \ref{u1c:U2}(2) allow the absolutely convergent endpoint inversion (\ref{mat:T2}(2)), giving the two-edge representation
+\begin{equation}
+c^{1/3}(f_c\rho_0)(c\xi)=\frac{c^{1/3}}{2\pi\xi}\int_\R K_0(i\tau,\xi)\Bl[W\Bl(\frac{i\tau}{\varsigma}\Br)-W\Bl(c^{1/3}-\frac{i\tau}{\varsigma}\Br)\Br]\,d\tau.\label{e314}
+\end{equation}
+The same holds verbatim for the $\sigma$-lift $f_c[F_0,\sigma F_0]=L^\sigma_c[F_0]$ of \ref{gt:7.4} and for every pair $f_c[F,D]$ with $F,D\in\RAi$ (by \eqref{ceo:O11ak.15}).
+\item \textbf{($\tau$-smoothed window limit and intermediate-band estimate.)} The function $F_\psi(u):=\int_0^{\delta_0}F_0(u+t)\psi_m(t)\,dt$ lies in $\mathcal G$ with $\wt F_\psi(\omega)=W(-i\omega/\cs)$, satisfies $\frac12 c_{\mathrm{fl}}(1+\delta_0)^{-3/2}(1+|u|)^{-3/2}\le F_\psi(u)\le C_{\mathrm{fl}}(1+\delta_0)^{3/2}(1+|u|)^{-3/2}$ for all $u\le u_0-\delta_0$, and as $c\to\infty$ (fixed $F_0,\delta_0$):
+\begin{equation}
+c^{1/3}(f_c\rho_0)\Bl(\frac{c}{\pi^2}+c^{1/3}s\Br)\longrightarrow k\beta_1F_\psi(-\beta_1 s)\qquad\text{locally uniformly in }s\in\R.\label{e311}
+\end{equation}
+Moreover, setting $\Seff(\xi):=\frac{c^{2/3}}{\pi^2}\log(\pi^2\xi)$ for $\xi>\frac{1}{\pi^2}$ and $s_{\min}:=\max\bl(0,\frac{-u_0+\delta_0}{\beta_1}\br)$, there exists $C_{\mathrm{win}}(F_0,m)>0$ (independent of $\delta_0\in(0,4]$ and $c\ge 2$) such that for all $\xi$ with $\Seff(\xi)\ge s_{\min}$:
+\begin{equation}\begin{gathered}
+\Bl|c^{1/3}(f_c\rho_0)(c\xi)-\frac{k\beta_1}{\pi^2\xi}F_\psi(-\beta_1 \Seff(\xi))\Br|\\\le\frac{C_{\mathrm{win}}(F_0,m)}{\xi}\Bl[c^{-1/3}\delta_0^{-1}(1+\Seff(\xi))^{-3/2}+c^{-2/3}\delta_0^{-7/2}+c^{-1}+\delta_0^{-m}c^{-(2m+3)/6}\Br].\end{gathered}\label{e312}
+\end{equation}
+\item \textbf{(Global band tail.)} Put $\gamma_0:=\cs^{1/2}\gamma_*=\frac{2^{2/3}}{\sqrt\pi}\cs^{1/2}\beta_\infty(F_0)>0$. There exist constants $C_1(F_0,m)\ge 16\cdot 4^{4m/(2m-3)}$ and $C_2(F_0,m)\ge 2000\cdot 4^{6m/(2m-3)}$ (independent of $\delta_0\in(0,4]$) such that for $S_1:=C_1(F_0,m)\delta_0^{-4m/(2m-3)}\ge 16$ and all $c\ge C_2(F_0,m)\delta_0^{-6m/(2m-3)}\ge 2000$, at every $\xi$ with $\Seff(\xi)\ge S_1$ one has
+\begin{equation}
+c^{1/3}(f_c\rho_0)(c\xi)=\frac{\gamma_0}{2\sqrt\pi\,\xi}(\pi^2\Seff(\xi))^{-3/2}(1+\mathcal E_{\mathrm{tail}}(\xi,c))>0,\qquad|\mathcal E_{\mathrm{tail}}(\xi,c)|\le\frac12.\label{e313}
+\end{equation}
+Furthermore, for every fixed $c\ge 2$ and fixed $(F_0,\delta_0)$, \er{313} holds with $\mathcal E_{\mathrm{tail}}(\xi,c)\to 0$ as $\xi\to\infty$.
+\end{enumerate}
+\end{result}
+
+The proofs of parts (2) and (3) of \ref{u1c:U3} are given in \cite{SoftEdgeSupplement}, \suppsection{sec:proof-rational-lift}.
+
+\subsection{Airy integrals and a positive floor}
+\begin{result}[Airy integrals and a positive floor]{Lemma}
+\label{u1c:U4a}\label{lem:airy-seed-floor}
+For the elementary seeds $f_1,g_1,g_1'$,
+\begin{enumerate}
+\item $\int_{\mathbb R}f_1=0$, $\int_{\mathbb R}g_1=1$ and
+$\int_{\mathbb R}g_1'=|a_1'|$.
+\item For every $b>0$, $S_b=g_1+g_1'-b f_1$ satisfies
+$S_b(u)\ge C_b(1+|u|)^{-3/2}$ for $u\le a_1$, with $C_b>0$,
+and $\beta_\infty(S_b)=1+b$. Also $g_1+g_1'>0$ on $\mathbb R$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+The Airy quadrature gives the integral of $f_1$. The Airy kernel
+satisfies $\int_{\mathbb R}K(u,x)^2\,du=K(x,x)$, with
+$K(u,a_1)=\Ai'(a_1)\Ai(u)/(u-a_1)$ and
+$K(u,a_1')=-\Ai(a_1')\Ai'(u)/(u-a_1')$.
+Since $K(x,x)=\Ai'(x)^2-x\Ai(x)^2$, this gives the other two integrals.
+The two squares $g_1,g_1'$ have no common zero. Also $-f_1\ge0$
+on $(-\infty,a_1]$. At $u=-x\to-\infty$ the leading terms of
+$-b f_1+g_1'$ are $x^{-3/2}/\pi$ times $b\sin^2\vartheta+\cos^2\vartheta$,
+where $\vartheta=2x^{3/2}/3+\pi/4$, by the Airy asymptotics.
+This gives the tail bound and the coefficient $\beta_\infty$.
+Compactness gives the positive floor on the remaining bounded interval.
+\end{proof}
+
+\subsection{Smoothing and the near-node floor}
+
+\textbf{Hypothesis (H)} on a seed $F$ with parameter $\delta\in(0,\tfrac 12]$ and threshold $u_0=u_0(\delta)\in[z_{\mathrm{lo}},z_{\mathrm{cut}}]$ ($z_{\mathrm{cut}}<0$): there are $\delta$-independent constants $c_{\mathrm{lin}},c_{\mathrm{osc}}>0$, $C_r\ge 0$, $y_1\ge 25$ and a phase constant $\vartheta_c$ with
+\begin{equation}
+F(-y)\ge c_{\mathrm{lin}}\,\delta(1+y)^{-3/2}\ \ (y\ge|u_0|),\qquad F(-y)\ge c_{\mathrm{osc}}\,y^{-3/2}(\cos\vartheta(y)+r(y))^2\ \ (y\ge y_1),
+\end{equation}
+where $\vartheta(y):=(2/3)y^{3/2}+\vartheta_c$ and $|r(y)|\le C_r y^{-1/2}$.
+
+\begin{result}[B-spline averaging of an oscillating floor]{Lemma}\label{u1co:O0}
+Fix an integer $m\ge 1$, $\delta_0\in(0,2]$ and $\psi_m(t)=\delta_0^{-1}\psi_{m,1}(t/\delta_0)$, $\psi_{m,1}:=(m\mathbf 1_{[0,1/m]})^{*m}$, which is symmetric about $\tfrac12$, unimodal and positive on $(0,1)$ (and continuous for $m\ge2$); put $b_m:=\psi_{m,1}(\tfrac14)=\min_{[1/4,3/4]}\psi_{m,1}>0$. Let $x\ge 3$ and $F\ge 0$ on $[-x,-x+\delta_0]$, and suppose that on $J:=[x-\tfrac34\delta_0,\,x-\tfrac14\delta_0]$
+\begin{equation}F(-y)\ge c_{\mathrm{osc}}\,y^{-3/2}\bigl(\cos\vartheta(y)+r(y)\bigr)^2,\qquad\vartheta(y)=\tfrac23y^{3/2}+\vartheta_c,\qquad \rho:=\sup_J|r|^2\le\tfrac{1}{64\sqrt2}\min\bigl(\tfrac18\delta_0^2x,\,1\bigr).\end{equation}
+Then, with $F_\psi(u)=\int_0^{\delta_0}F(u+t)\psi_m(t)\,dt$,
+\begin{equation}F_\psi(-x)\ge\frac{b_mc_{\mathrm{osc}}}{1024\sqrt2}\,x^{-3/2}\min(1,\delta_0^2x).\end{equation}
+\end{result}
+
+\begin{proof}
+Since $F\ge 0$, only $t\in[\delta_0/4,3\delta_0/4]$ is kept; there $y=x-t\in J$ and $y\ge x/2$ (as $x\ge 3$, $\delta_0\le 2$), so $y^{-3/2}\ge x^{-3/2}$ and $\psi_m\ge b_m/\delta_0$. Pulling these lower bounds on the weight out against the nonnegative factor $(\cos\vartheta+r)^2$ and then using $(A+B)^2\ge A^2/2-B^2$, $F_\psi(-x)\ge(b_mc_{\mathrm{osc}}/\delta_0)x^{-3/2}\bigl[\tfrac12\int_J\cos^2\vartheta\,dy-\int_Jr^2\,dy\bigr]$. Since $d\vartheta=y^{1/2}dy$ and $y\le x$, $\int_J\cos^2\vartheta\,dy\ge x^{-1/2}\int\cos^2\theta\,d\theta$ over an interval of length $\ell=\int_Jy^{1/2}dy\ge(\delta_0/2)(x/2)^{1/2}$. By $\int_{\vartheta_a}^{\vartheta_a+\ell}\cos^2\theta\,d\theta\ge\frac{\ell}{16}\min(\ell^2,1)$ (\suppref{cel:L7}), $\tfrac12\int_J\cos^2\vartheta\,dy\ge(\delta_0/(64\sqrt2))\min(\delta_0^2x/8,1)$, while $\int_Jr^2\le\tfrac12\delta_0\rho$, which by the hypothesis on $\rho$ is at most half of this. Hence $F_\psi(-x)\ge(b_mc_{\mathrm{osc}}/\delta_0)x^{-3/2}\cdot\frac{\delta_0}{128\sqrt2}\min(\delta_0^2x/8,1)$.
+\end{proof}
+
+\begin{result}[floor with smoothing gain]{Lemma}\label{u1co:O1}
+If $F$ satisfies (H) and $\delta_0=\beta_1\delta/2$, there are $c_1,c_2>0$ such that for all $\delta\in(0,\tfrac 12]$ and $x\ge|u_0|+\delta_0$,
+\begin{equation}F_\psi(-x)\ge(1+x)^{-3/2}\bigl[c_1\delta+c_2\min(1,\delta_0^2x)\bigr].\label{e2}\end{equation}
+\end{result}
+
+\begin{proof}
+For $t\in[0,\delta_0]$, $y:=x-t\ge|u_0|$ and $y\le x$, so the first half of (H) gives $F_\psi(-x)\ge c_{\mathrm{lin}}\delta(1+x)^{-3/2}$. Put $X_*:=\max(2y_1+4,\,256\sqrt 2\,C_r^2,\,32\cdot 2^{1/4}C_r)$ and $b_m$ as in \ref{u1co:O0}.
+\begin{itemize}
+\item If $x\ge X_*/\delta_0$, then $x\ge X_*/2\ge y_1+2$ (as $\delta_0\le 2$), so $x\ge 3$ and $J\subset[x-\tfrac32,x]\subset[\max(x/2,y_1),\infty)$, and $F\ge 0$ on $[-x,-x+\delta_0]$ since $x-\delta_0\ge|u_0|$. On $J$, $|r|^2\le C_r^2/y\le 2C_r^2/x$, so (as $\delta_0\le 2$) $\rho\le 2C_r^2/x\le\min(2C_r^2X_*^{-2}\delta_0^2x,\,4C_r^2/X_*)\le(64\sqrt 2)^{-1}\min(\delta_0^2x/8,1)$ by the choice of $X_*$. \ref{u1co:O0} gives $F_\psi(-x)\ge(b_mc_{\mathrm{osc}}/(1024\sqrt 2))\,x^{-3/2}\min(\delta_0^2x,1)\ge(b_mc_{\mathrm{osc}}/(1024\sqrt 2))(1+x)^{-3/2}\min(\delta_0^2x,1)$.
+\item If $x<X_*/\delta_0$, then $\min(1,\delta_0^2x)\le X_*\delta_0=\beta_1X_*\delta/2$, and the linear floor alone gives \eqref{e2} with $c_1:=c_{\mathrm{lin}}/2$ and any $c_2\le c_{\mathrm{lin}}/(\beta_1X_*)$; together with the preceding case,
+\begin{equation}c_2:=\min\bigl(c_{\mathrm{lin}}/(\beta_1X_*),\,b_mc_{\mathrm{osc}}/(2048\sqrt 2)\bigr).\end{equation}
+\end{itemize}
+Averaging the two lower bounds for $x\ge X_*/\delta_0$ gives \eqref{e2}.
+\end{proof}
+
+\subsection{Symbol bounds and the far band}
+
+In the estimates below write $L=\log(\pi^2\xi)$ and $S=\Seff(\xi)=L/(\pi^2\varsigma^2)$, allowing negative $S$ in fixed Airy windows.
+
+\begin{result}[symbol bounds]{Lemma}\label{u1co:O2}
+Let $F\in\mathcal{R}_{\Ai}$, $\delta_0\in(0,2]$, $c\ge 2$ and $0\le r\le m$ be an integer. Then \eqref{e29} holds at this $r$: $|\partial_v^rW_F(iv)|\le C|v|^{-5/2-r}(1+\delta_0|v|)^{-(m-r)}$ for $|v|\ge 1$. And for all $\tau\in\R$,
+\begin{equation}
+\bigl|\partial_\tau^r\bigl[\tilde F(ic_sc^{1/3}(1-i\tau))\bigr]\bigr|\le 2^{r+5/2}\,r!\,C_*(F)\,c^{-5/6}(1+\tau^2)^{-5/4}.
+\end{equation}
+\end{result}
+
+\begin{proof}
+Step 4 of the proof of \ref{u1c:U2} derives \eqref{e29} from \eqref{e27} and $|g_{\mathrm{spl}}^{(l)}(z)|\le C_l(1+|z|)^{-1}$, both valid at every order, so it gives every $r\le m$. For the second bound, let $w_0:=c^{1/3}(1-i\tau)$. On the disc $D(w_0,\tfrac 12c^{1/3})\subset\{\operatorname{Re}w\ge\tfrac 12c^{1/3}\}$ we have $|1+w|\ge|w_0|-\tfrac 12c^{1/3}\ge\tfrac 12|w_0|$, so $|\tilde F(ic_sw)|\le 2^{5/2}C_*c^{-5/6}(1+\tau^2)^{-5/4}$ there. Cauchy's estimate at $w_0$ with radius $\tfrac 12c^{1/3}$, and $|dw_0/d\tau|=c^{1/3}$, give the claim.
+\end{proof}
+
+\emph{Phase facts.} Put $\tilde x:=\pi\tau_0(L)/2$, so $\ell(\tilde x)=L$. The following are \ref{mat:T4}(e) of the toolkit (recalled without proof; the function $g(x):=x\ell'(x)=1-2x/\sinh 2x$ of the notation above is written $\gamma$ there).
+\begin{itemize}
+\item (P1) $\tau_0(L)>\frac{2\sqrt 3}{\pi}L^{1/2}$ for all $L>0$, and $\tau_0(L)>\frac 2\pi\tanh(\sqrt 3)\,e^L>0.59\,e^L$ for $L>1$.
+\item (P2) $\PhiPh'(\tau;L)\ge g(\tilde x/2)\log 2$ for $|\tau|\le\tau_0/2$, and $-\PhiPh'(\tau;L)\ge g(\tilde x)\log(3/2)$ for $|\tau|\ge 3\tau_0/2$, where $g$ is increasing and $g(x)\ge\min(x^2/3,\,0.149)$; so both bounds are $\ge\nu(L):=\log(3/2)\min(L/4,\,0.149)$. Also $-\PhiPh'(\tau;L)\ge c_3\min(\tau^2,1)$ for $|\tau|\ge 3\tau_0/2$, with $c_3>0$ absolute.
+\item (P3) $|\PhiPh''(\tau)|=\pi(1/y-1/\sinh y)\ge\pi^2|\tau|/(6+\pi^2\tau^2)$ with $y=\pi|\tau|$; so on $3\tau_0/8\le|\tau|\le 2\tau_0$, $|\PhiPh''|\ge\mu(\tau_0):=\frac 3{16}\cdot\frac{\pi^2(3\tau_0/8)}{6+\pi^2(3\tau_0/8)^2}\asymp\tau_0/(1+\tau_0^2)$.
+\item (P4) $|\PhiPh''(\tau)|\le\min(\pi^2|\tau|/6,\,1/|\tau|)$ and $|\PhiPh'''|\le\pi^2/3$; $\PhiPh'(\tau;L)\ge L-\log(1+\pi|\tau|/2)$; on $[0,\tau_0/2]$, $\int|\PhiPh''|\le L$.
+\end{itemize}
+
+\emph{Cutoffs.} Fix an even $\chi\in C_c^\infty((-1,1))$ with $0\le\chi\le 1$ and $\chi=1$ on $[-\tfrac 34,\tfrac 34]$. For a scale $\tilde\tau>0$ put $\chi_{\mathrm{in}}(\tau):=\chi(2\tau/\tilde\tau)$, $\chi_{\mathrm{out}}(\tau):=1-\chi(\tau/(2\tilde\tau))$ and $\chi_{\mathrm{mid}}:=1-\chi_{\mathrm{in}}-\chi_{\mathrm{out}}$. Their supports lie in $|\tau|\le\tilde\tau/2$, $|\tau|\ge 3\tilde\tau/2$ and $3\tilde\tau/8\le|\tau|\le 2\tilde\tau$ respectively. Every product of these cutoffs with $\chi_U(\tau/\tau_*)$ (the cutoff of the proof of \ref{u1c:U3}(3)) or with $1-\chi_U(\tau/\tau_*)$ has $r$-th derivative $\le C|\tau|^{-r}$ on its support.
+
+\begin{result}[dual term and high band]{Lemma}\label{u1co:O3}
+Let $F,D$ range over bounded families, with $\beta_\infty(F)\ge\beta_{\min}>0$, and write $\mathcal A_F(\xi):=\frac{\gamma_0(F)}{2\sqrt\pi\,\xi}(\pi^2\Seff(\xi))^{-3/2}$ ($\gamma_0(F)=\cs^{1/2}\frac{2^{2/3}}{\sqrt\pi}\beta_\infty(F)$).
+
+(1) For $|\partial_\tau^r a|\le A(1+\tau^2)^{-3/2}$, $0\le r\le 2$, $c\ge 1$, and $L>0$ with $cL^{3/2}\ge 1$,
+\begin{equation}\label{u1co:dual-phase}
+ \left|\int_\R a(\tau)e^{ic\PhiPh(\tau;L)}d\tau\right|
+ \le CA c^{-1/2}\min(L^{-1/4},L^{-3/2}).
+\end{equation}
+Consequently, for $\delta_0\in(0,2]$, $c\ge 2$, and $\xi$ with $S\ge 1$,
+\begin{equation}|I_{\mathrm{dual}}[D](\xi)|\le C\xi^{-1}(1+\delta_0c^{1/3})^{-m}c^{-1}\min(L^{-1/4},L^{-3/2}).\label{e3}\end{equation}
+
+(2) Let $\delta_0=\beta_1K\varsigma/2$ with $K\ge 1$, $M_1\ge 1$ and $c\ge\max(2000,8K^3)$ (so $\delta=K\varsigma\le\tfrac 12$ and $\delta_0\le\beta_1/4<2$). Then for $S\ge\max(100,M_1K^{-2}c^{2/3})$,
+\begin{equation}|I_{\mathrm{main}}[F](\xi)-\mathcal{A}_F(\xi)|\le C_{\mathrm{HB}}\bigl[M_1^{-m/2}+K^{-m}+S^{-1/2}\bigr]\mathcal{A}_F(\xi).\label{e4}\end{equation}
+Moreover, for any fixed $K>0$ and $L_0>0$, if $L\ge L_0$ and $c\ge c_0(K,L_0)$, then $|I_{\mathrm{main}}[F](\xi)|\le C_{L_0}(1+K^{-m})\xi^{-1}c^{-1}$, with $C_{L_0}$ depending on $L_0$ and the family.
+\end{result}
+
+\subsection{The intermediate band}
+
+\begin{result}[cubic normal form of the edge phase]{Lemma}\label{u1co:O4}
+For $L\in(0,0.002]$ write $\PhiPhL(\tau):=\PhiPh(\tau;L)$, which is holomorphic and odd on $|\tau|<1$. Define $\tilde\alpha=\tilde\alpha(L)$ by $(4\sqrt 3/(3\pi))\tilde\alpha^{3/2}=\PhiPh(\tau_0(L);L)$, and put $\kappa_0:=\tilde\alpha/L$, $\PhiMod(\theta):=\tilde\alpha\theta-\pi^2\theta^3/36$ and $\theta_0:=(2\sqrt 3/\pi)\tilde\alpha^{1/2}$, so that $\PhiMod$ has its critical points at $\pm\theta_0$ and $\PhiMod(\theta_0)=\PhiPhL(\tau_0)$.
+
+(1) $1<\kappa_0\le 1+L/4$.
+
+(2) There is a unique holomorphic $\tau(\cdot)=\tau(\cdot;L):D(0,0.22)\to D(0,0.45)$ with $\PhiPhL(\tau(\theta))=\PhiMod(\theta)$ and $\tau(0)=0$. It is odd, real and strictly increasing on the real axis, with $\tau'(0)=\kappa_0$ and $\tau(\pm\theta_0)=\pm\tau_0$. $H(\theta):=\theta^{-3}(\tau(\theta)-\kappa_0\theta)$ satisfies $|H|\le\frac14$ on $D(0,0.22)$ and $|\partial^jH|\le\frac14\,j!\,25^j$ on $|\theta|\le 0.18$.
+
+(3) On the real axis, $0.95<\tau(\theta)/\theta<1.05$ for $0.08\le|\theta|\le 0.2$, and $0.59<\tau(\theta)/\theta<1.42$ for $0<|\theta|\le 0.08$. In particular $\tau(0.18)<0.19$ and $\tau(0.135)>0.128>2\tau_0(L)$, and $-\PhiPh'(\tau;L)\ge 0.011$ for $|\tau|\ge 0.128$.
+\end{result}
+
+\begin{result}[window translation and middle band]{Lemma}\label{u1co:O5}
+Let $F,D$ range over bounded families and $\delta_0\in(0,2]$.
+
+(1) For $S_{\mathrm{w}}\ge 1$, $c\ge 200$ and $|S|\le S_{\mathrm{w}}$,
+\begin{equation}\Bigl|I_{\mathrm{main}}[F](\xi)+I_{\mathrm{dual}}[D](\xi)-\frac{k\beta_1}{\pi^2\xi}F_\psi\Bigl(-\beta_1S-\frac{\varsigma}{2c_s}\Bigr)\Bigr|\le C(S_{\mathrm{w}})\,\xi^{-1}\bigl[c^{-2/3}+(1+\delta_0c^{1/3})^{-m}c^{-1/2}\bigr].\label{e5}\end{equation}
+
+(2) For $100\le S\le 0.002c^{2/3}/\pi^2$ (so $0<L\le 0.002$; this range is non-empty only for $c\ge 3.46\cdot 10^8$ ), with $\tilde v:=\kappa_0(L)\beta_1S$,
+\begin{equation}\Bigl|I_{\mathrm{main}}[F](\xi)-\frac{k\beta_1}{\pi^2\xi}F_\psi\Bigl(-\tilde v-\frac{\varsigma}{2c_s}\Bigr)\Bigr|\le C_{\mathrm{mid}}\,\xi^{-1}\bigl[S^{-3/2}\varsigma^2S+c^{-5/2}\bigr].\label{e6}\end{equation}
+\end{result}
+
+The translation by $-\varsigma/(2c_s)$ is the factor $(1-i\tau)^{-1/2}$ of $K_0$: $(1-\varsigma w)^{-1/2}=e^{\varsigma w/2}(1+O(\varsigma^2|w|^2))$. It is of the order of the margin $c_1\delta$ of \eqref{e2}, so it is kept exactly.
+The proofs of \ref{u1co:O3}, \ref{u1co:O4}, and \ref{u1co:O5} are given in \cite{SoftEdgeSupplement}, \suppsection{sec:proof-band-estimates}.
+
+\begin{result}[positivity at $\delta=Kc^{-1/3}$]{Proposition}\label{u1co:O6}
+Fix $m\ge 4$. Let $\{(F_p,D_p)\}_{p\in\mathcal{P}}$ be bounded families of pairs, each $p$ with a width $\delta(p)\in(0,\tfrac 12]$, such that $\beta_\infty(F_p)\ge\beta_{\min}>0$ and $F_p$ satisfies (H) with $p$-independent constants and $u_0(p)\in[z_{\mathrm{lo}},z_{\mathrm{cut}}]$. The conclusion also holds if only $F_p$ is a bounded rational--Airy
+family and $D_p$ is admissible with the reflected estimates
+\eqref{e3} and $|I_{\mathrm{dual}}[D_p]|\lesssim \xi^{-1}c^{-1/2}$
+on each fixed Airy window, uniformly in $K\ge1$.
+The main term in \eqref{e5} uses $D=0$ in that case.
+Put $s_{\min}(p):=(|u_0(p)|+\delta_0)/\beta_1$. There are $K_*$ and, for every $K\ge K_*$, $c_*(K)$ such that for real $c\ge c_*(K)$ and every $p$ with $\delta(p)=Kc^{-1/3}$,
+\begin{equation}c^{1/3}(f[F_p,D_p]\rho_0)(c\xi)>0\qquad\text{whenever } S_{\mathrm{eff}}(\xi)\ge s_{\min}(p).\label{e9}\end{equation}
+The thresholds have the form $c_*(K)=\max(c_{**},8K^3)$ with $c_{**}$ independent of $K\ge K_*$.
+\end{result}
+
+\begin{proof}
+Quantifiers in the order $M_1\to S_{\mathrm{w}}\to K_*\to c_*(K)$.
+\begin{itemize}
+\item \emph{Choices.} Take $M_1$ with $C_{\mathrm{HB}}M_1^{-m/2}\le 1/8$ and $S_{\mathrm{w}}:=\max(100,\,|z_{\mathrm{lo}}|/\beta_1+2,\,64C_{\mathrm{HB}}^2)$. Choose $K_*\ge\max(1,\pi(500M_1)^{1/2})$ so large that $C_{\mathrm{HB}}K_*^{-m}\le 1/8$ and that the two middle-band ratios below are $\le 1/4$. Then choose $c_{**}\ge 2000$ so large that the $c$-dependent terms below are small at $K=K_*$; each of the displayed bounds on them decreases in $K$ (the exact suprema in $c$ need not be monotone, which the argument does not use), so $c_*(K):=\max(c_{**},8K^3)$ works for every $K\ge K_*$ ($8K^3$ gives $\delta(p)=Kc^{-1/3}\le\tfrac 12$ and dominates $(K/S_{\mathrm{w}})^3$ and $K^3/M_1$). Put $\delta_0=\beta_1K\varsigma/2$.
+\item \emph{High band, $S\ge\max(S_{\mathrm{w}},\,M_1K^{-2}c^{2/3})$.} \eqref{e4} gives $I_{\mathrm{main}}\ge\tfrac 58\mathcal{A}_F$, using $C_{\mathrm{HB}}S^{-1/2}\le 1/8$. The phase hypothesis of \eqref{e3} follows from $cL^{3/2}=(\pi^2 S)^{3/2}\ge1$. Comparing \eqref{e3} with $\mathcal{A}_F\ge c(\beta_{\min})\,\xi^{-1}c^{-1}L^{-3/2}$ (proof of \ref{u1co:O3}(2)) gives $|I_{\mathrm{dual}}|\le CK^{-m}\min(L^{5/4},1)\mathcal{A}_F\le\mathcal{A}_F/8$ for $K\ge K_*$. So the sum is $\ge\mathcal{A}_F/2>0$.
+\item \emph{Middle band, $S_{\mathrm{w}}\le S\le M_1K^{-2}c^{2/3}$.} Here $L\le\pi^2M_1K^{-2}\le 0.002$. Let $x:=\tilde v+\varsigma/(2c_s)\in[\beta_1S,\,1.01\beta_1S+1]\subset[|u_0|+\delta_0,\infty)$. By \eqref{e2}, with $\delta_0^2x\ge(\beta_1^3/4)K^2\varsigma^2S\ge K^2\varsigma^2S$, the reference satisfies $R\ge c_4\xi^{-1}S^{-3/2}[K\varsigma+\min(1,K^2y)]$, where $y:=\varsigma^2S\le M_1K^{-2}$.
+\begin{itemize}
+\item Error of \eqref{e6} relative to $R$: $y/[K\varsigma+\min(1,K^2y)]+c^{-5/2}S^{3/2}/(K\varsigma)\le C(K^{-2}+M_1K^{-2})+CM_1^{3/2}K^{-4}c^{-7/6}$.
+\item Dual \eqref{e3} relative to $R$: by \eqref{e3}, $|I_{\mathrm{dual}}|\le C\xi^{-1}K^{-m}c^{-1}L^{-1/4}=C\xi^{-1}K^{-m}S^{-3/2}y^{5/4}$. Its ratio to $R$ is $\le CK^{-m}y^{5/4}/\min(1,K^2y)\le CK^{-m}\max(K^{-5/2},(M_1K^{-2})^{5/4})$.
+\end{itemize}
+Here too $S\ge1$ gives $cL^{3/2}\ge1$ as required in \eqref{e3}. For $K\ge K_*$ and $c\ge c_*(K)$ both ratios are $\le 1/4$, so $c^{1/3}f\rho_0\ge R/2>0$.
+\item \emph{Window, $s_{\min}(p)\le S\le S_{\mathrm{w}}$.} With $x_0:=\beta_1S+\varsigma/(2c_s)\ge|u_0|+\delta_0$, \eqref{e2} gives $F_\psi(-x_0)\ge c_1K\varsigma(2+\beta_1S_{\mathrm{w}})^{-3/2}$. This beats the window error $O(c^{-2/3}+c^{-1/2})$ from \eqref{e5} and the assumed reflected bound for $c\ge c_*(K)$.
+\end{itemize}
+The three bands cover $S\ge s_{\min}(p)$.
+\end{proof}
+
+\subsection{Uniform threshold estimates}
+
+\begin{result}[A Hankel seed with prescribed integral]{Lemma}
+\label{lem:hb-seed-mass}
+For fixed Hermite--Biehler data and $v$ in a fixed bounded subset
+of $[0,\infty)$, there is a bounded rational--Airy family $F_\delta$
+with $\int F_\delta=-v\delta$. Uniformly as $\delta\downarrow0$ it
+equals $G_N+O(\delta)$ in a fixed finite span, satisfies \textup{(H)}
+at $u_0=t_{m_0}-O(\delta)$, and has $\beta_\infty$ bounded below.
+Also $F_\delta(u)\ge\delta/2$ on $|u-t_j|\le\beta_1\delta$ for
+$j<m_0$. The sign and symbol bounds persist after adding
+$r_\delta g_1$ with $r_\delta=o(\delta)$, and the integral then
+changes by $r_\delta$.
+The same assertions hold with $G_N$ replaced by
+\[
+ G_J(u)=\frac{N(u)^2}{\prod_{j\in J}(t_j-u)},\qquad |J|=m_0,
+ \qquad t_*=\min_{j\in J}t_j,
+\]
+the terminal node $t_{m_0}$ replaced by $t_*$, and the prescribed sites
+replaced by any fixed finite set $S$ of nodes other than $t_*$.
+\end{result}
+\begin{proof}
+Use the general notation $G_J,t_*,S$ (the original case is
+$J=\{1,\ldots,m_0\}$ and $S=\{t_1,\ldots,t_{m_0-1}\}$).
+Define the terminal cardinal $H_J(u)=G_J(u)/(t_*-u)$.
+Both functions are entire and in $\RAi^{\mathrm{gen}}$ by the
+rational asymptotics checked below. Also $t_*\le t_{m_0}\le a_1$.
+The positive quadrature of \ref{gt:1.0pp} gives
+\[
+ \int_{\mathbb R}G_J=0,\qquad
+ I_J:=\int_{\mathbb R}H_J=\frac{D(t_*)}{\prod_{j\in J:\ t_j\ne t_*}(t_j-t_*)}>0 .
+\]
+Indeed $G_J$ vanishes at every node and $H_J$ is zero at all but the terminal
+node. Choose $b>0$ small enough that $S_b$ from \ref{lem:airy-seed-floor}
+is positive at each prescribed site in $S$. This is possible
+because $g_1+g_1'$ is strictly positive there. For $S=\emptyset$ take $b=1$.
+
+On fixed neighborhoods of the prescribed sites, write $s>0$ for a common
+lower bound for $S_b$ and $A_G$ for a common upper bound for $|G_J'|$.
+Choose $\gamma_2>0$ with $\gamma_2s>\beta_1 A_G+1$ if there are
+prescribed sites, and take $\gamma_2=1$ otherwise. Put
+\[
+ \gamma_1=\frac{\gamma_2\int_{\mathbb R} S_b+v}{I_J},\qquad
+ F_\delta=G_J-\gamma_1\delta H_J+\gamma_2\delta S_b+r_\delta g_1,\qquad
+ u_0=t_*-2\gamma_1\delta .
+\]
+The integral of $F_\delta$ is $-v\delta+r_\delta$.
+For $u\le u_0$, the first two terms together are at least $G_J(u)/2$.
+Since $S_b\ge g_1$ on $u\le a_1$, the $o(\delta)g_1$ correction
+leaves at least half the positive floor from $\gamma_2\delta S_b$.
+
+For the oscillatory part, the leading term of $N(-y)$ is its $P\Ai$
+term if $p>q$, and its $Q\Ai'$ term if $p\le q$. After factoring the
+leading power of $y$ the other term is $O(y^{-1/2})$. Dividing the
+square by $\prod_{j\in J}(t_j+y)=y^{m_0}(1+O(y^{-1}))$ gives the
+oscillatory part of \textup{(H)} with amplitude a positive multiple of
+the square of the leading coefficient. Expanding the square also puts $G_J$ in $\RAi^{\mathrm{gen}}$.
+The mixed coefficient is $O(x^{-2})$ in both cases, and dividing
+by the extra terminal factor gives $H_J\in\RAi^{\mathrm{gen}}$.
+The elementary seed $S_b$ belongs to $\RAi$. In the notation of
+\eqref{e23}, $\beta_\infty(G_J)$ is the square of the leading
+coefficient of $P$ or $Q$, respectively, and
+$\beta_\infty(H_J)=0$. Hence $\beta_\infty(F_\delta)$ is uniformly
+bounded below and the family is bounded in its fixed rational--Airy span.
+
+For $|u-t_j|\le\beta_1\delta$ with $t_j\in S$, the first term is
+bounded below by $-\beta_1 A_G\delta$. The cardinal term is
+$O(\delta^2)$ since $H_J(t_j)=0$, and the correction $r_\delta g_1$ is $o(\delta)$ because $g_1$ is bounded near $t_j$ (whether or not $t_j\le a_1$).
+The choice of $\gamma_2$ makes the sum at least $\delta/2$.
+\end{proof}
+
+\begin{result}[all-level $+O(1)$ upper remainder for Hermite--Biehler configurations]{Theorem}\label{u1co:O9p}\label{thm:hb-construction}\label{thm:one-level-lift}\label{thm:two-level-lift}
+Let $P,Q$ be real polynomials, not both zero, such that $Q+iP$ is a Hermite--Biehler polynomial (either a nonzero constant or all its roots lie in the open lower half-plane $\mathbb C_-$). Put $N:=P\Ai+Q\Ai'$, $D:=P(P+Q')-Q(P'+uQ)$, $p:=\deg P$, $q:=\deg Q$ (with $\deg 0:=-\infty$), and $m_0:=\max(2p+1,2q+2)\ge 1$. Let $t_1>t_2>\cdots$ be the real, simple zeros of $N$ (\ref{gt:1.0pp}); then $t_{m_0}\le a_1<0$. (Thus $m_0$ is the level $m$ of \ref{thm:hb-thresholds}; in this appendix $m$ denotes the order of the B-spline smoothing, and $\sigma$ the Fourier eigenvalue $\varepsilon$.) Fix $R_{\mathrm{off}}\ge 0$, an integer spline order $m\ge 4$, and a sign $\sigma\in\{\pm 1\}$. Then there are effective-in-principle constants $K_{m_0}=K_{m_0}(P,Q,R_{\mathrm{off}},m)>0$ (at most linear in $R_{\mathrm{off}}$) and $c_{m_0}=c_{m_0}(P,Q,R_{\mathrm{off}},m)\ge 2$ such that for every real $c\ge c_{m_0}$ there is an explicit $f_c\in\mathcal A_c^\sigma$ satisfying:
+\begin{enumerate}
+\item $\sigma f_c(0)<0$. For either sign an exact-origin witness is obtained by the origin correction in \ref{gt:7.9b};
+\item if $m_0\ge 2$, $f_c>0$ on $[c/\pi^2-(t_j/\beta_1)c^{1/3}-R_{\mathrm{off}},\,c/\pi^2-(t_j/\beta_1)c^{1/3}+R_{\mathrm{off}}]$ for every $1\le j\le m_0-1$;
+\item $f_c>0$ on $[c/\pi^2+(|t_{m_0}|/\beta_1)c^{1/3}+K_{m_0},\,\infty)$.
+\end{enumerate}
+In particular, for every choice of prescribed levels $T_{j,c}=c/\pi^2-(t_j/\beta_1)c^{1/3}+r_{j,c}$ with $|r_{j,c}|\le R_{\mathrm{off}}$ ($1\le j\le m_0-1$), the optimal $m_0$-level threshold satisfies
+\begin{equation}
+T_{m_0}^{\mathrm{opt},\sigma}(c;T_{1,c},\dots,T_{m_0-1,c})\ \le\ \frac{c}{\pi^2}+\frac{|t_{m_0}|}{\beta_1}c^{1/3}+K_{m_0}.
+\end{equation}
+More generally, take $J,t_*,S$ as in \ref{lem:hb-seed-mass}.
+For any prescribed shells with coordinates
+$T_{j,c}=c/\pi^2-(t_j/\beta_1)c^{1/3}+r_{j,c}$, $t_j\in S$,
+and $R_c=\max_{t_j\in S}|r_{j,c}|=o(c^{1/3})$
+(with $R_c=0$ if $S=\emptyset$), there is a witness of either
+eigenvalue with $f_c(0)=0$ and strict signs at all these sites
+and on the terminal ray starting at
+\[
+ \frac{c}{\pi^2}-\frac{t_*}{\beta_1}c^{1/3}+O(1+R_c).
+\]
+\end{result}
+
+\begin{proof}
+Use \ref{lem:hb-seed-mass} with $v=1$, $r_\delta=0$ and lift
+$f_c=f[F_\delta,\sigma F_\delta]$ at $\delta=Kc^{-1/3}$.
+Choose $K$ large enough for \ref{u1co:O6}.
+For large $c$ its sufficient condition
+$S_{\mathrm{eff}}\ge(|u_0|+\delta_0)/\beta_1$ holds on the required
+half-line with $K_{m_0}=O(K)$.
+The origin formula and \ref{u1c:U2} give
+$\sigma f_c(0)=-k\delta+O(K^{-m}c^{-5/6})<0$.
+
+Enlarge $S_{\mathrm{w}}$ in \ref{u1co:O6} (chosen before $K_*$) to at least $\max_j|t_j|/\beta_1+2$, so that every prescribed site lies in the fixed Airy window on which \eqref{e5} holds.
+At a prescribed site the center in \eqref{e5} is
+$t_j+O((1+R_{\mathrm{off}})c^{-1/3})$.
+Increasing $K$ by at most a constant times $1+R_{\mathrm{off}}$
+puts it within $\delta_0=\beta_1\delta/2$ of $t_j$.
+Every spline sample is then in the interval where
+\ref{lem:hb-seed-mass} gives the floor $\delta/2$.
+The error in \eqref{e5} is $o(\delta)$, proving the signs.
+For the exact-origin witness apply \ref{gt:7.9b}, preserving the signs at every constrained point.
+
+For the more general assertion use the same proof with $G_J,t_*,S$
+from \ref{lem:hb-seed-mass} and $K=K(c)=K_{\mathrm{lift}}(1+R_c)$ for a
+sufficiently large fixed $K_{\mathrm{lift}}$. Here $\delta=Kc^{-1/3}\to0$,
+and the uniform condition $c\ge\max(c_{**},8K^3)$ of
+\ref{u1co:O6} holds eventually. The site-centre error
+$O((1+R_c)c^{-1/3})$ is at most $\delta_0$ and the window
+error in \eqref{e5} is $O(c^{-1/2}+c^{-2/3})=o(\delta)$.
+Finally $S_{\mathrm{eff}}=(|u_0|+\delta_0)/\beta_1$
+corresponds to $\Delta=(c/\pi^2)\exp(\pi^2 c^{-2/3}(|u_0|+\delta_0)/\beta_1)$,
+which equals $c/\pi^2-(t_*/\beta_1)c^{1/3}+O(K)$ since
+$u_0=t_*-O(\delta)$ and $\delta\to0$.
+The origin correction is unchanged.
+\end{proof}
+

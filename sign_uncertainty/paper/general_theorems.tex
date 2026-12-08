@@ -1,0 +1,363 @@
+\emergencystretch=3em
+\section{The Hankel thresholds and radii}\label{sec:thresholds}
+
+The leading threshold and its Airy correction have different
+sources: the cubic turning point of the Mellin phase fixes the
+leading location $c/\pi^2$, while the Airy sign problem selects the
+terminal node $t_m$. We first apply the fold-tip theorem of
+Section~\ref{ft:sec} to transfer that node and its extremal profile
+to the Hankel problem, giving the Airy-order lower bound and the
+limiting profile. The two-edge argument and the matching Mellin
+lifts then give bounded remainders at fixed levels. We also
+establish attainment and strict sign ordering for finite real $c$,
+independently of the asymptotic estimates. Finally, without
+prescribed levels, we refine the expansion through order $c^{-2/3}$.
+
+\begin{result}[Threshold and profile at fixed Airy levels]{Theorem}
+\label{gt:7.5}\label{thm:radial-rigidity}
+Fix Hermite--Biehler data $N,t_j,m$ as in \eqref{eq:hb-extremal-intro}.
+For either Fourier eigenvalue, let $f_c\in\mathcal A_c^\varepsilon$
+be feasible at a threshold $T$ (which may depend on $c$)
+and nonnegative at sites
+\begin{equation}
+ T_{j,c}=\frac{c}{\pi^2}-\frac{t_j}{\beta_1}c^{1/3}
+             +o(c^{1/3}),\qquad j<m .
+\end{equation}
+Then $\liminf_{c\to\infty}c^{-1/3}(T-c/\pi^2)\ge-t_m/\beta_1$.
+If the rescaled threshold converges to $-t_m/\beta_1$, then
+$\Psi_{f_c,c}/M[f_c]$ converges locally uniformly and in $L^1(\mathbb R)$
+to $G_N/\|G_N\|_1$, and $f_c(0)/M[f_c]\to0$.
+\end{result}
+\begin{proof}
+We invoke \ref{ft:FT} (\ref{ft:C5d}) with effective parameter
+$\tilde c=c$, weight $\rho_c=\rho_0$, $\xi_*=1/\pi^2$, and
+$\beta=\beta_1=(\pi^2\sqrt3)^{2/3}$. For feasible $f\in\mathcal A_c^\varepsilon$ normalized by
+$M[f]=1$, \ref{ft:H1} holds with
+$\eta_{\mathrm{vac}}\equiv0$ since
+$\int\Psi_f=\varepsilon f(0)/M[f]\le0$. For \ref{ft:H2}, take the
+Langer chart $u_c(\xi)=\widetilde u(\xi)$ of \ref{gt:7.7b} with
+$r_0=10^{-4}$ and $\Wwin_c^2=\beta_1 r_0c^{2/3}/2$; by \ref{gt:7.7c} and
+\ref{gt:7.7p}(a)--(b) the rescaled chart density decomposes as
+$\widetilde\Psi+r_f$ with $|\widetilde\Psi(u)|\le C_0e(u)
+(\operatorname{Re}\sqrt u)^{-1/2}$ ($\upsilon_c=0$, $N_0=0$,
+$q=1/2$) and $\|r_f\|_\infty\le Cc^{1/3}e^{-2\cdot10^{-3}c}$,
+which is exponentially small after reducing the exponent. Also
+\ref{lem:radial-compactness} gives the far-lobe bound
+$\int_{u_c(x/c)>\Wwin_c^2}|\Psi_f|\,dx\le Ce^{-\kappa c}$ (as in the
+proof of \ref{gt:7.7p}(c)). In particular the rates of
+\ref{ft:H2plus} hold for both eigenvalues. This verification also
+applies to the negative projection of every Cohn--Elkies pair
+by Section~\ref{sec:fourier-mellin}.
+
+Conclusion~\ref{ft:C5d} of \ref{ft:FT} therefore gives
+$\liminf_{c\to\infty}c^{-1/3}(T-c/\pi^2)\ge-t_m/\beta_1$, and at
+equality it gives $\widetilde\Psi\to G_N/\|G_N\|_1$ locally uniformly
+on $\mathbb C$ and $\varepsilon f_c(0)/M[f_c]=\int\Psi_{f_c}\to0$.
+On each compact real interval, \ref{gt:7.7b}(iv) yields
+$u_c(1/\pi^2-(u/\beta_1)c^{-2/3})=u+O(c^{-2/3})$ and
+$c|\xi_c'(u)|=(c^{1/3}/\beta_1)(1+O(c^{-2/3}))$ uniformly
+on compact real intervals. Thus the change from the nonlinear
+chart density to the linear-window density has a Jacobian ratio
+tending to one. With $\|r_{f_c}\|_\infty\to0$ the linear-window profile
+$\Psi_{f_c,c}/M[f_c]$ converges locally uniformly on $\mathbb R$ to
+$G_N/\|G_N\|_1$. Since $\|\Psi_{f_c,c}/M[f_c]\|_1=1=\|G_N/\|G_N\|_1\|_1$,
+Scheff\'e's lemma gives $L^1(\mathbb R)$ convergence.
+\end{proof}
+
+\subsection{Bounded remainders at fixed levels}
+
+Compactness alone gives a one-sided Airy-order lower bound.
+For bounded site offsets the local finite-disc argument improves
+this to a logarithmic lower remainder. To obtain a bounded lower
+remainder, the strip Poisson representation supplies the two-edge
+feedback of \ref{fto1:thm}; a matching construction supplies
+the upper estimate in the original $\Delta$ coordinate.
+\input{u1c_o1_lower}
+
+\subsection{Finite-\texorpdfstring{$c$}{c} sign ordering and the active origin constraint}
+
+The finite-parameter arguments require no strip estimates: they apply
+for real $c>1/2$, where the bounded Hankel kernel decays at infinity
+in its product variable. The tail-integral intertwiner and strict
+ordering for integer dimensions were established in
+\cite[Chapter~1, Appendix~A, Proposition~A.1]{OpenAI2026}.
+We give the real-$c$ version and include the attainment, active
+origin condition and additional-site assertions needed below.
+
+\begin{result}[Fixed-parameter Hankel compactness]{Lemma}\label{lem:finite-hankel-compactness}
+Fix $c>1/2$. If $f_j,g_j$ are continuous mutual Hankel transforms with $M[f_j]+M[g_j]$ bounded, a subsequence of the pairs converges locally uniformly on $(0,\infty)$ to a continuous integrable Hankel pair (extended to zero by the transform).
+\end{result}
+\begin{proof}
+Both functions are uniformly bounded by the mass of the other. The fixed-order Bessel estimate
+$K^{(c)}(\Delta,s)=O_c((\Delta s)^{1/4-c/2})$ as $\Delta s\to\infty$ implies that the part of either transform integral over $s>R$ is uniformly small as $R\to\infty$ for $\Delta$ in a compact subset of $(0,\infty)$. On $s\le R$, uniform continuity of the kernel gives equicontinuity, so a diagonal Arzel\`a--Ascoli subsequence converges on $(0,\infty)$. Fatou bounds both limiting masses; the same splitting of the integrals and dominated convergence on $[0,R]$ pass both transform relations to the limit. The transforms of the limiting functions are continuous also at zero by $|K^{(c)}|\le1$ and dominated convergence. They supply the required extensions.
+\end{proof}
+
+\begin{result}[the Hardy--Mellin intertwiner from $-1$ to $+1$ eigenfunctions]{Proposition}\label{gt:7.9a}
+Let $c>1/2$ and $f\in\gA_c^{-1}$. Then:
+\begin{enumerate}
+\item[(1)] $\int_0^\oo|f(s)|s^{c/2-1}ds<\oo$ and $\int_0^\oo f(s)s^{c/2-1}ds=0$.
+\item[(2)] The function
+\begin{equation}(\mathcal I_cf)(\Delta):=\Delta^{-c/2}\int_\Delta^\oo f(s)s^{c/2-1}ds=-\Delta^{-c/2}\int_0^\Delta f(s)s^{c/2-1}ds\qquad(\Delta>0)\end{equation}
+extends continuously to $[0,\oo)$, with $(\mathcal I_cf)(0)=-\tf2cf(0)$, $M[\mathcal I_cf]\le\tf2cM[f]$ and $\widehat{\mathcal I_cf}=\mathcal I_cf$; and $\mathcal I_cf\ne0$ if $f\ne0$. So $\mathcal I_c$ is an injective map $\gA_c^{-1}\to\gA_c^{+1}$.
+\item[(3)] If $f$ is $(-1)$-feasible at $T$ ($f(0)\ge0$, $f\ge0$ on $[T,\oo)$), then $\mathcal I_cf$ is $(+1)$-feasible at $T$. Both thresholds are attained, and $0<T_c^{+1}<T_c^{-1}<\infty$ for every real $c>1/2$.
+Attainment also holds with additional nonnegative sign constraints on any fixed set of positive sites, whenever the feasible class is nonempty. For bounded sites bounded away from zero, this class is nonempty for both signs, even with $f(0)=0$ and strict positivity at the sites. Hence $\Asign_+(d)<\Asign_-(d)$ for every integer $d\ge2$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+The midpoint integral is absolutely convergent because
+$|f|\le M[f]$ and $M[f]<\infty$.
+Reflection \eqref{eq:hankel-mellin-pair} at $z=c/2$ gives
+$\Mt_f(c/2)=-\Mt_f(c/2)$, hence the vanishing in (1).
+
+By (1) and the substitution $s=\Delta e^{2t}$, with $U_tf(\Delta):=e^{ct}f(e^{2t}\Delta)$,
+\begin{equation}\label{i1}
+ \mathcal I_cf(\Delta)=2\int_0^\infty U_tf(\Delta)\,dt
+ =-2\int_{-\infty}^0 U_tf(\Delta)\,dt\qquad(\Delta>0).
+\end{equation}
+The second integral extends continuously to zero with value $-2f(0)/c$ by dominated convergence. Differentiation of the defining primitive proves injectivity. Homogeneity of $\rho_0$ and the product dependence of $K^{(c)}$ give
+\begin{equation}\label{i2}
+ M[U_tf]=e^{-ct}M[f],\qquad \widehat{U_tf}=U_{-t}\widehat f .
+\end{equation}
+The first identity gives $M[\mathcal I_cf]\le 2M[f]/c$ and permits Fubini in the first integral of \eqref{i1}. Thus $\widehat{\mathcal I_cf}=-2\int_0^\infty U_{-t}f\,dt=\mathcal I_cf$ on $(0,\infty)$, hence also at zero by continuity. This proves (2).
+
+(3) $\mathcal I_cf\in\gA_c^{+1}\setminus0$, $(\mathcal I_cf)(0)=-\tf2cf(0)\le0$, and $(\mathcal I_cf)(\Delta)\ge0$ for $\Delta\ge T$ because the integrand is $\ge0$. This proves the weak inequality of the two unconditioned
+thresholds. We now establish attainment and strictness.
+
+For finiteness, including the case of bounded prescribed sites
+bounded away from zero, use the Gaussians
+$g_b(\Delta)=e^{-2\pi b\Delta}$ from the proof of \ref{gt:7.4}.
+Their transforms give the reciprocal-scale eigenfunctions
+\begin{equation}
+ V_b^\varepsilon=
+ \frac{b^{-c}g_{1/b}+\varepsilon g_b}{1+\varepsilon b^{-c}},
+ \qquad b>1 .
+\end{equation}
+The Gaussian transform gives $\widehat V_b^\varepsilon=\varepsilon V_b^\varepsilon$
+and $V_b^\varepsilon(0)=\varepsilon$. For a nonempty bounded site set
+$S$ bounded away from zero, choose $b$ large enough that $V_b^\varepsilon>0$
+on $\overline S$: for the negative sign the unique crossing is
+$c\log b/(2\pi(b-b^{-1}))\to0$, and the positive sign is everywhere positive.
+Since $V_B^\varepsilon\to0$ uniformly on $\overline S$ as $B\to\infty$,
+\[
+ f=V_b^\varepsilon-2V_B^\varepsilon+V_{2B}^\varepsilon
+\]
+has zero origin value and is strictly positive on $\overline S$
+for sufficiently large $B>b$. Its slowest-decaying exponential
+$g_{1/(2B)}$ has a positive coefficient, giving a strictly positive
+terminal ray. With no sites, the two-term difference
+$V_B^{-1}-V_b^{-1}$ for $B>b>1$ already suffices for the negative
+sign, and the intertwiner supplies a positive-eigenvalue competitor.
+
+For either sign, take a minimizing sequence $f_j$ normalized by $M[f_j]=1$, with feasible thresholds $T_j\to T_c^\varepsilon$, $T_j\le B$. The negative mass is at least $1/2$, supported in $[0,T_j]$, and $|f_j|\le1$. Thus $\int_0^{T_j}\rho_0\ge1/2$, giving $T_c^\varepsilon\ge(\Gamma(c+1)/2)^{1/c}/(2\pi)>0$. Apply \ref{lem:finite-hankel-compactness} to $(f_j,\varepsilon f_j)$. The convergence is in weighted $L^1$ on compact intervals,
+including at zero by $|f_j|\le1$ and local integrability of
+$\rho_0$. The negative parts are tight in this measure since
+their support is in $[0,B]$. Hence \ref{lem:qual-compact} gives a nonzero limit with nonpositive signed mass (equivalently $\varepsilon f(0)\le0$); its terminal sign passes by continuity. This proves attainment, also with additional prescribed nonnegative signs on any fixed set of positive sites whenever the feasible class is nonempty.
+
+Apply $\mathcal I_c$ to a negative-eigenvalue minimizer at $T=T_c^{-1}$. Its tail integral is strictly positive for every $\Delta\ge T$: a zero would force $f$ to vanish on the whole remaining ray, whereas a compactly supported Hankel eigenfunction must be zero (its transform is entire in $\Delta$ by the normalized Bessel power series). By continuity $\mathcal I_cf$ is positive on $[T-\delta,T]$ for some $\delta>0$, while its origin sign is unchanged. Thus $T_c^{+1}\le T-\delta<T_c^{-1}$. The integer-dimensional claim follows from the identification in \ref{gt:7.9b}.
+\end{proof}
+
+\begin{result}[Exact origin and compactness of minimizers]{Proposition}
+\label{gt:7.9b}
+For either eigenvalue and every real $c>1/2$, the relaxed Hankel threshold equals the infimum with $f(0)=0$. The same holds with additional nonnegative sign constraints on any fixed set of sites bounded away from zero, provided the feasible class is nonempty. In each case every minimizer satisfies $f(0)=f(T)=0$ at its optimal terminal threshold $T$, and every minimizing sequence normalized by $M[f]=1$ has a subsequence converging in weighted $L^1$ and uniformly on $[0,\infty)$ to a normalized minimizer. In particular $\Asign_\varepsilon(d)^2/2=T_{d/2}^\varepsilon$ for every integer $d\ge2$, where $\Asign_\varepsilon(d)$ is the Fourier sign-uncertainty radius defined in the Introduction.
+\end{result}
+\begin{proof}
+The negative eigenfunction
+$u_b=(1-b^{-c})V_b^{-1}=b^{-c}g_{1/b}-g_b$ of \ref{gt:7.9a}
+has $u_b(0)=b^{-c}-1<0$ and its crossing tends to zero as $b\to\infty$. For a negative-sign feasible $f$, choose $b$ so the crossing is below the terminal threshold and all prescribed sites, and set $f_0=f+f(0)u_b/(1-b^{-c})$. This is feasible, vanishes at zero and dominates $f$ at all constrained points. For the positive eigenvalue use $f_0=f-f(0)e^{-2\pi\Delta}$. The correction is nonnegative at every constrained point, and strictly positive on the terminal ray if the origin inequality is strict; if $f(0)=0$ then $f_0=f$. The corrected function is nonzero: if a correction is needed,
+it is strictly positive on the terminal ray, where $f\ge0$;
+otherwise $f_0=f$. Thus the exact-origin and relaxed infima agree.
+For a minimizer, a strict origin inequality would give $f_0(T)>0$ at its positive terminal threshold $T$ and hence, by continuity, feasibility at a strictly smaller threshold, a contradiction.
+The same continuity argument applied to the minimizer itself gives
+$f(T)=0$: strict positivity there would allow a smaller terminal ray
+without changing any prescribed-site condition.
+
+The fixed first Laguerre mode $u_0(\Delta)=(4\pi\Delta/c-1)e^{-2\pi\Delta}$
+also corrects the negative sign, by $f_0=f+f(0)u_0$, when all
+constrained points are at or above $c/(4\pi)$. The reciprocal-scale
+Gaussians remove that restriction, since their crossing can be put
+below any positive lower bound on the sites.
+
+In the compactness proof of \ref{gt:7.9a}, the limiting minimizer now has zero signed mass, so the equality case of \ref{lem:qual-compact} gives $M[f]=1$ and weighted $L^1$ convergence. The eigenrelation and the kernel bound upgrade this to uniform convergence, including at zero. For the identification in integer dimensions, $\Asign_\varepsilon(d)$ is the infimum
+of the last sign radius over nonzero real $f\in L^1(\mathbb R^d)$ with
+$\widehat f=\varepsilon f$, $f(0)\le0$ for $\varepsilon=+1$ and $f(0)=0$
+for $\varepsilon=-1$ (the eigenfunction formulations of \cite{BCK2010,CG2019}).
+Such functions are continuous by Fourier inversion. Averaging over $O(d)$
+preserves the eigenrelation, the origin value and the terminal sign. The
+average cannot vanish identically: nonnegativity beyond the radius
+would then force $f$ to vanish outside the ball, as would $\widehat f$,
+contrary to the compact-support uncertainty principle. Thus
+$T_{d/2}^\varepsilon\le\Asign_\varepsilon(d)^2/2$.
+Conversely an exact-origin Hankel minimizer is an admissible radial
+Fourier eigenfunction by \eqref{eq:hankel}, so equality holds.
+\end{proof}
+
+\subsection{The common unconditioned Airy correction}
+
+At one level, the first Airy zero sets the threshold for both
+Hankel eigenvalues. The Cohn--Elkies lift attains the same
+coefficient because the corresponding Airy extremal, with the
+physical sign reversed, has positive Laplace transform.
+
+\begin{result}[Unconditioned Airy-order radii]{Corollary}\label{thm:unconditioned-airy}
+For real $c\to\infty$, with $A=|a_1|/\beta_1$,
+\[
+ T_c^+,\ T_c^-,\ T_c^{\rm CE}=\frac{c}{\pi^2}+Ac^{1/3}+O(1),
+ \qquad 0\le T_c^{\rm CE}-T_c^-=O(1).
+\]
+For integer $d=2c\ge2$ the squared Fourier sign-uncertainty
+and Schwartz Cohn--Elkies radii divided by two are the corresponding
+Hankel thresholds. In particular, for any of these three radii $r(d)$,
+\[
+ \frac{r(d)}{\sqrt d}=\frac1\pi+|a_1|(6\pi)^{-1/3}d^{-2/3}
+                         +O(d^{-1}).
+\]
+The Cohn--Elkies ball-volume bound $V_{\rm CE}(d)=\operatorname{vol}B_{r_{\rm CE}(d)/2}$ consequently satisfies
+\[
+ \log V_{\rm CE}(d)
+ =c\log\frac{e}{2\pi}+\pi^2Ac^{1/3}-\tfrac12\log c+O(1).
+\]
+\end{result}
+\begin{proof}
+The Hankel estimates are the one-level case of
+\ref{thm:hb-thresholds}. The negative projection in
+Section~\ref{sec:fourier-mellin} gives $T_c^{\rm CE}\ge T_c^-$.
+For the upper bound take $N=\Ai$ in \suppref{thm:ce-hb-lift}, whose
+Fourier-side estimates (the positive Fourier source and the Mellin and
+Fourier transfer bounds) are Appendices~\ref{ceo:sec}--\ref{cegt:sec}:
+the canonical physical profile $\Ai(u)^2/(u-a_1)$ has zero
+integral and changes sign from negative to positive at $a_1$,
+so subtracting $e^{ya_1}$ in its Laplace integral proves strict
+positivity for $y>0$. Thus the one-level lift supplies the
+matching bounded remainder, independently of the fine expansion.
+The integer-dimensional identifications are \ref{gt:7.9b} and
+\ref{lem:ce-schwartz} with no shells (radial averaging preserves
+the Cohn--Elkies signs and equal positive origin values).
+Taking square roots gives the radius formula; finiteness for the
+finitely many small dimensions follows from \ref{gt:7.9a} and
+\ref{thm:ce-gaussian}. For the volume, use
+$V_{\rm CE}(d)=(\pi T_c^{\rm CE}/2)^c/\Gamma(c+1)$ and Stirling,
+with $\pi^2T_c^{\rm CE}/c=1+\pi^2Ac^{-2/3}+O(c^{-1})$.
+This estimates the LP upper bound, not the maximal packing density.
+\end{proof}
+
+\subsection{The five-term expansion}\label{sec:ct-lower}
+
+The preceding Airy-order results, including the prescribed-shell
+theory below, do not require the fine expansion. With no prescribed
+shells, we now distinguish the two Hankel thresholds at constant
+order and follow the thresholds and radii through five terms (order
+$c^{-2/3}$), with an $O(c^{-1})$ lower remainder and an $O(c^{-3/4})$
+upper remainder. The long analytic proofs are in the supplement
+\cite{SoftEdgeSupplement}. Put
+$m(t)=\log\bigl((\pi t/2)/\tanh(\pi t/2)\bigr)$, so that
+$m'(t)=1/t-\pi/\sinh(\pi t)$, let $A=|a_1|/\beta_1$ as in
+\eqref{eq:intro-constants}, and define
+\begin{equation}\label{eq:ct-I0}
+ I_0:=\int_0^\infty\log\Bigl(\frac{6(\sinh y-y)}{y^3}\Bigr)\frac{\cosh y}{\sinh^2y}\,dy=0.2430339252\ldots,
+\end{equation}
+\begin{equation}\label{eq:ct-kappa}
+ c_0^{-}:=\frac{-3\log2+I_0}{\pi^2}=-0.1860669933\ldots,\qquad
+ c_0^{+}:=c_0^{-}-\frac1\pi=-0.5043768795\ldots,
+\end{equation}
+\begin{equation}\label{eq:ct-c1}
+ c_1^{\mathrm{Langer}}:=\frac{9\pi^2}{25}A^2=0.4410799661\ldots,
+\end{equation}
+\begin{equation}\label{eq:ct-theta3}
+ \theta_3^-:=\frac{\zeta(3)}2+\frac\pi6\int_0^\infty\Bigl(\frac{d^2}{dt^2}\log\frac{m'(t)}{t}+\frac{7\pi^2}{30}\Bigr)\frac{\cosh\pi t}{\sinh^2\pi t}\,dt,\qquad
+ \theta_3^+:=\theta_3^-+\frac{\pi^3}{6},
+\end{equation}
+\begin{equation}\label{eq:ct-d2}
+ d_2^{*,\varepsilon}:=A\Bigl(\pi^2c_0^{\varepsilon}+\frac{12}{\pi^2}\,\theta_3^\varepsilon\Bigr),
+ \qquad d_2^{*,-}=-0.2638901699\ldots,\quad d_2^{*,+}=0.8430073539\ldots,
+\end{equation}
+and the five-term expansion
+\begin{equation}\label{eq:ct-delta5}
+ \Delta_5^\varepsilon(c):=\frac{c}{\pi^2}+A\,c^{1/3}+c_0^{\varepsilon}+c_1^{\mathrm{Langer}}\,c^{-1/3}+d_2^{*,\varepsilon}\,c^{-2/3}.
+\end{equation}
+Both integrals converge. At the origin,
+$\log(6(\sinh y-y)/y^3)=y^2/20+O(y^4)$ and
+$\log(m'(t)/t)=\log(\pi^2/6)-7\pi^2t^2/60+O(t^4)$,
+so the factors multiplying the inverse-square singularities
+vanish to second order. At infinity the hyperbolic weights
+decay exponentially.
+
+\begin{result}[Five-term expansion of the Hankel thresholds and radii]{Theorem}\label{thm:ct-upper}\label{thm:intro-radii}\label{thm:ct-lower}\label{gt:7.9}\label{cor:fourier-radii}\label{gt:7.12}\label{thm:ce-radius}
+Let $r_{\mathrm{CE}}(d)$ be the infimum of admissible radii for Schwartz Cohn--Elkies functions on $\mathbb R^d$. This infimum coincides with the infimum over continuous Cohn--Elkies pairs with $h,\widehat h\in L^1(\mathbb R^d)$. There are constants $c_{\min},C>0$, which are not effective, such that:
+\begin{enumerate}
+\item[(i)] \emph{(Real $c$.)} For $\varepsilon=\pm1$ and all real $c\ge c_{\min}$,
+\begin{equation}\label{eq:ct-lower}
+ \Delta_5^\varepsilon(c)-C\,c^{-1}\ \le\ T_c^\varepsilon\ \le\ \Delta_5^\varepsilon(c)+C\,c^{-3/4}.
+\end{equation}
+The same two-sided estimate \eqref{eq:ct-lower} with $\varepsilon=-1$
+holds for $T_c^{\rm CE}$. In particular
+$0\le T_c^{\rm CE}-T_c^-=O(c^{-3/4})$,
+$T_c^\varepsilon=\Delta_5^\varepsilon(c)+O(c^{-3/4})$, and
+\begin{equation}\label{eq:ct-split}
+ T_c^{+1}-T_c^{-1}=-\frac1\pi+\pi A\,c^{-2/3}+O(c^{-3/4}).
+\end{equation}
+\item[(ii)] \emph{(Integer dimensions.)} For every integer $d\ge 2c_{\min}$ with $c=d/2$, the two-sided bound \eqref{eq:ct-lower} holds for $\tfrac12\Asign_\varepsilon(d)^2$ ($\varepsilon=\pm1$) and, with $\varepsilon=-1$, for $\tfrac12r_{\mathrm{CE}}(d)^2$:
+\begin{equation}\label{eq:ct-two-sided-d}
+ \tfrac12\Asign_\varepsilon(d)^2=\Delta_5^\varepsilon(c)+O(d^{-3/4}),\qquad
+ \tfrac12r_{\mathrm{CE}}(d)^2=\Delta_5^-(c)+O(d^{-3/4}),
+\end{equation}
+whence $0\le r_{\mathrm{CE}}(d)^2-\Asign_-(d)^2=O(d^{-3/4})$ and $0\le r_{\mathrm{CE}}(d)-\Asign_-(d)=O(d^{-5/4})$.
+\item[(iii)] \emph{(All dimensions at Airy order.)} For every integer $d\ge2$, even or odd,
+\begin{equation}
+ \tfrac12\Asign_\pm(d)^2,\ \tfrac12r_{\mathrm{CE}}(d)^2=\frac{d}{2\pi^2}+A\Bigl(\frac d2\Bigr)^{1/3}+O(1),
+ \qquad
+ \frac{\Asign_\pm(d)}{\sqrt d},\ \frac{r_{\mathrm{CE}}(d)}{\sqrt d}=\frac{1}{\pi}+|a_1|(6\pi)^{-1/3}d^{-2/3}+O(d^{-1}).
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+The negative projection in Section~\ref{sec:fourier-mellin} gives
+$T_c^-\le T_c^{\rm CE}$ for every real $c>1/2$.
+For integer $d=2c$, the eigenfunction radii are identified with the
+real-$c$ thresholds by \ref{gt:7.9b}. Radial averaging preserves the
+Cohn--Elkies signs and origin values, and \ref{lem:ce-schwartz}
+(empty strict constraint set) identifies the Schwartz and
+continuous-integrable infima. Hence $T_c^{\rm CE}=\frac12r_{\rm CE}(d)^2$.
+
+The lower bound for real $c$ is proved in \suppsection{sec:ct-proofs}, and
+the two matching upper bounds in \suppsection{fct:sec1}
+(\suppref{fct:main-hankel} and~\suppref{fct:main-ce}).
+Together with $T_c^-\le T_c^{\rm CE}$ and the radius identifications,
+these prove (i)--(ii): both squared radii
+for the negative sign have the same five terms, and division of their
+difference by $r_{\rm CE}(d)+\Asign_-(d)\asymp d^{1/2}$ gives the
+stated $O(d^{-5/4})$ radius difference. Subtraction gives
+\eqref{eq:ct-split} using $\theta_3^+-\theta_3^-=\pi^3/6$ and
+$c_0^{+}-c_0^{-}=-1/\pi$. Part (iii) is the independent bounded-remainder result
+\ref{thm:unconditioned-airy}.
+\end{proof}
+
+For the lower bound (\suppsection{sec:ct-proofs}), an outer
+function on the Mellin strip supplies a dual kernel and an exact
+identity for feasible eigenfunctions. Its boundary phase is
+\begin{equation}
+ \theta_\varepsilon(\tau)
+ =\pi^2c_0^\varepsilon\tau+\theta_3^\varepsilon\tau^3+O(\tau^5).
+\end{equation}
+The linear phase shifts the first Airy node. Converting back
+from the Langer coordinate gives the $c^{-1/3}$ term, and the
+cubic phase contributes at order $c^{-2/3}$. Away from the Airy
+window the error is controlled by a positivity inequality for the
+oscillating band kernel $1-2\sin\bigl(c\,\PhiPh(\tau_0)-\theta_\varepsilon(\tau_0)\bigr)$,
+where $\PhiPh$ is the imaginary-edge phase and $\tau_0$ its
+stationary point (\suppref{ct:boas}). Inserting the strip Blaschke factor
+$\tan(\pi/4-\pi\zeta/2)$ changes the eigenvalue from $-1$ to $+1$.
+It shifts the linear phase coefficient by $-\pi$ and the cubic
+one by $\pi^3/6$.
+
+For the upper bound (\suppsection{fct:sec1}), the Mellin
+multiplier is chosen so that the numerator vanishes at the
+predicted first node in the Langer coordinate. An exact integral
+cancellation balances the far oscillatory contribution against
+the positive floor. The $O(c^{-3/4})$ remainder comes from
+balancing the cost at the origin against the sign margins in
+physical space. For Cohn--Elkies the strip pairing splits as
+$H_*(\zeta)=H_{\mathrm{CE}}(\zeta)-H_{\mathrm{CE}}(1-\zeta)$, and the
+two Fourier projections are built from the two halves. Whether the
+upper remainder $O(c^{-3/4})$ can be improved to $O(c^{-1})$ is open
+(Section~\ref{sec:open}).

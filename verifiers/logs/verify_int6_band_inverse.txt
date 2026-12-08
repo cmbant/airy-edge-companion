@@ -1,0 +1,4 @@
+PASS averaged interpolation: exact moments through m-1, m=1..8; extrapolation bound; negative control
+PASS cosine-product coefficient majorant: exact integer regressions
+PASS independent numerical periodisation/unfolding: 45 cases, c=1,2,3, J0=-1,0,1, J=-2..2, chiral source endpoints and scalar origin
+ALL_CHECKS_PASSED

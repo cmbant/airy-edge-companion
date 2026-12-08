@@ -1,0 +1,2 @@
+PASS: analytic derivative endpoint comparisons for j=1,4
+PASS: mu_4 > 0.700 from the degree-seven Taylor lower bound

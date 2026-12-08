@@ -1,0 +1,13 @@
+PASS (1) Edge constants | L=0.5875823913, 2pi/(3beta)=1.325016127, L/sqrt2=0.4154834934, C1=0.7412880759, C2=0.5651096022, C3=0.4869082937, exp(pi c0*/xi*)=0.44988959, sigma_J/sqrt(c')=0.06845334
+PASS (1b) D_1(c) from (int:Dn-sharp) at c=40,80,128,1000 | c=40: 5.927e+13, c=80: 1.379e+25, c=128: 2.207e+38, c=1000: 2.523e+267
+PASS (2a) Symbolic identity (a^2-y^2)(a^2+x^2)=a^2 R^2 | residual=0
+PASS (2b) Bessel derivative identity (d/du)^m J_0(2 sqrt(u)) (m=1..6)
+PASS (4a) INT-1 global exterior inequalities with logarithmic moment orders | worst logs interior=-342.7, direct=-523.3
+PASS (4b) Weighted Taylor maximum and truncated-power bound
+PASS (4d) constant of (int:rho-lower) at x_0 = 32^{-1/2} is >= 1/4; (1/2) xi_bar c' = 6 xi_bar a >= a/8 | const=0.281024, 6*xi_bar=0.157417
+PASS (4c) g'(t) >= 3.6 (t <= a) and >= 1.6/sqrt(t) (t > a), a >= 2, t >= 1 (grid) | min ratio 1.572
+PASS (5) INT-A: real-weight concentration and inverse bounds | w=0.5, B=0.005: min eig 1.000e+00 > 5.000e-01; w=0.5, B=0.05: min eig 9.889e-01 > 6.412e-03; w=0.5, B=0.2: min eig 6.839e-01 > 2.130e-07; w=0.5, B=0.5: min eig 2.052e-02 > 9.627e-15; w=0.75, B=0.005: min eig 1.000e+00 > 5.000e-01; w=0.75, B=0.05: min eig 9.947e-01 > 1.443e-02; w=0.75, B=0.2: min eig 7.736e-01 > 4.792e-07; w=0.75, B=0.5: min eig 3.752e-02 > 2.166e-14; w=1.0, B=0.005: min eig 1.000e+00 > 5.000e-01; w=1.0, B=0.05: min eig 9.974e-01 > 2.565e-02; w=1.0, B=0.2: min eig 8.414e-01 > 8.520e-07; w=1.0, B=0.5: min eig 6.369e-02 > 3.851e-14; w=1.25, B=0.005: min eig 1.000e+00 > 5.000e-01; w=1.25, B=0.05: min eig 9.988e-01 > 4.007e-02; w=1.25, B=0.2: min eig 8.907e-01 > 1.331e-06; w=1.25, B=0.5: min eig 1.010e-01 > 6.017e-14; w=2.0, B=0.005: min eig 1.000e+00 > 5.000e-01; w=2.0, B=0.05: min eig 9.999e-01 > 1.026e-01; w=2.0, B=0.2: min eig 9.665e-01 > 3.408e-06; w=2.0, B=0.5: min eig 2.825e-01 > 1.540e-13
+PASS (6a) INT-R: moment annihilation, integral-equation residual on [0,B], A_B bound, Taylor estimate | moment err=1.66e-102, residual=1.8e-83, min eig A_B=2.835e-21 (claimed >= 4.21e-60), M=40
+PASS (6b) INT-R: exterior density r_B(t) satisfies (int:rB-bound) with the computed ||A_B^{-1}|| | t=3.0: |r_B|=5.15e-28; t=4.0: |r_B|=1.38e-23; t=6.0: |r_B|=8.08e-18; t=10.0: |r_B|=2.13e-12; ||A^-1||=3.53e+20
+PASS (6c) Weber identity int_0^inf e^{-2 pi beta t} 2 pi J_0(4 pi sqrt(ts)) dt = e^{-2 pi s/beta}/beta
+ALL CHECKS PASS

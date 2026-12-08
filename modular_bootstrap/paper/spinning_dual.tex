@@ -1,0 +1,360 @@
+\providecommand{\SP}[1]{\noteref{}{#1}}
+\providecommand{\DS}[1]{\noteref{}{#1}}
+\emergencystretch=3em
+
+\section{Duality for spin-resolving crossing}\label{sd:sec}
+
+ The odd tensor moment \ref{sd:LP}(i) supplies existence; the radial majorant of \DS{\ref{ds:M}} supplies compactness. The Cayley expansion \ref{spinnotes:S1}(a) also gives exact pairing in the certified class $\mathcal B$ (\ref{sd:P}); the tensor Mehler certification \ref{spinnotes:S1}(d) is established in Subsection~1.1 of this appendix (\ref{sd:W}). The results concern positive crossing measures, not CFT spectra with integer degeneracies.
+
+\subsection*{1. Strong duality on closed Liouville cones}
+
+Put $q(\beta)=e^{\pi a\beta}(1-e^{-2\pi\beta})$, $v(\beta_L,\beta_R)=q(\beta_L)q(\beta_R)$, and
+\[
+ X_{\boldsymbol\beta}(t_L,t_R)=e^{-2\pi(\beta_Lt_L+\beta_Rt_R)}-(\beta_L\beta_R)^{-1/2}e^{-2\pi(t_L/\beta_L+t_R/\beta_R)}.
+\]
+Its vacuum value is $X_{\boldsymbol\beta,\mathrm{vac}}=v(\boldsymbol\beta)-(\beta_L\beta_R)^{-1/2}v(\boldsymbol\beta^{-1})$. A crossing measure satisfies
+\[
+ \int X_{\boldsymbol\beta}\,d\nu=-X_{\boldsymbol\beta,\mathrm{vac}}\quad(\beta_L,\beta_R>0),\qquad
+ \int e^{-2\pi\beta(t_L+t_R)}d\nu<\infty\quad(\beta>0).\label{sd:eSD1}
+\]
+It is enough to take measures symmetric under $t_L\leftrightarrow t_R$.
+
+Let $B\ge0$ and let $\Omega$ be a closed swap-invariant subset of $E_B:=[-B,\infty)^2$: the closed quadrant ($B=0$), its integer-spin subset $\{t_L-t_R\in\mathbb Z\}$, or a twisted lattice cone $\Omega^{\mathbb Z}_{-\eta}=\{t_L,t_R\ge-\eta a,\ t_L-t_R\in\mathbb Z\}$ ($B=\eta a$). Write $t=t_L+t_R$ and $\Omega(T)=\Omega\cap\{t\ge T\}$. Let $\overline{\mathcal A}^J_{\rm spin}:=\{\Phi\in\overline{\mathcal A}_{\rm spin}:J[\Phi]<\infty\}$ be the subclass of the functionals of \ref{spinnotes:S1}(b) with $J[\Phi]=\iint|\Phi|\cosh(2\pi\sqrt a\,r_L)\cosh(2\pi\sqrt a\,r_R)<\infty$ (a proper subspace, \ref{sd:J}). The \emph{certified class} $\mathcal B$ is the span of the swap-symmetric finite odd two-variable Laguerre sums (combinations of $L^{(-1/2)}_m(4\pi t_L)L^{(-1/2)}_n(4\pi t_R)e^{-2\pi t}$ with $m+n$ odd, \ref{spinnotes:S1}(a)) and the radial lifts $h(t_L+t_R)$ of all majorants $h$ of \DS{\ref{ds:M}} (all cutoffs $0<\beta_0\le1/2$). Finite Laguerre sums decay like Gaussians and the lifts lie in $\overline{\mathcal A}^J_{\rm spin}$ (\ref{sd:M}), so $\mathcal B\subset\overline{\mathcal A}^J_{\rm spin}\subset\overline{\mathcal A}_{\rm spin}$.
+
+Write $T_\Omega^{\mathcal C}$ for the strict primal infimum over a class $\mathcal C$,
+\[
+ T_\Omega^{\mathcal C}:=\inf\{T>0:\exists\,\Phi\in\mathcal C,\ \Phi\ge0\text{ on }\Omega(T),\ \Phi_{\rm vac}>0\},
+\]
+and $T_\Omega:=T_\Omega^{\overline{\mathcal A}_{\rm spin}}$, $T_\Omega^J:=T_\Omega^{\overline{\mathcal A}^J_{\rm spin}}$. On supports where the full tests are defined, the inclusions give
+$T_\Omega\le T_\Omega^J\le T_\Omega^{\mathcal B}$. On arbitrary $E_B$
+the certified tests are defined throughout $\Omega(T)$ for $T>0$ by
+their explicit formulas. Also $T_\Omega^{\mathcal B}<\infty$: the radial lift of Hellerman's $P=2$ functional is a finite odd Laguerre sum (Chu--Vandermonde, \ref{spinnotes:S1}) in $\mathcal B$ and is positive on $\{t\ge T_H\}\supset\Omega(T_H)$ for a $T_H<\infty$ depending only on $c$ (Appendix~\ref{ds:sec}). The class $\mathcal B$ is separate because Mehler regularisation need not preserve positivity on lattice curves; on the continuous quadrant \ref{sd:V} and \ref{sd:W} (Subsection~1.1) give weak duality for the \textbf{entire} $M_2$-class $\overline{\mathcal A}_{\rm spin}$ without $J[\Phi]<\infty$.
+
+\paragraph{Tests and majorant.} Put $\mathfrak X_{\boldsymbol\beta}:=\tfrac12\bigl(X_{(\beta_L,\beta_R)}+X_{(\beta_R,\beta_L)}\bigr)$ (swap-symmetrised thermal test) and $a_{\boldsymbol\beta}:=-X_{\boldsymbol\beta,\mathrm{vac}}$; the vacuum value is swap-symmetric, so $\mathfrak X_{\boldsymbol\beta,\mathrm{vac}}=X_{\boldsymbol\beta,\mathrm{vac}}$. For a swap-symmetric $\nu$, $\int X_{\boldsymbol\beta}\,d\nu=\int\mathfrak X_{\boldsymbol\beta}\,d\nu$.
+Fix $0<T_0<\infty$ and a cutoff $\beta_0\in(0,\frac12]$ with $t_0(\beta_0)\le T_0$, and let $w_*$, $h$ and $C_0=-h_{\rm vac}>0$ be the weight, majorant and constant of \DS{\ref{ds:M}} for spinless Virasoro ($w=1$, $S=2$, so $a\ge S$ means $c\ge25$). Since $X_{(\beta,\beta)}(t_L,t_R)=\Xi_\beta(t_L+t_R)$, $h$ lifts to $\Phi_h(t_L,t_R)=h(t_L+t_R)=2\int_0^{\beta_0}X_{(\beta,\beta)}\vartheta(d\beta)$.
+
+\begin{result}[majorant and thermal tests in the spin-resolving class]{Lemma}\label{sd:M}
+Let $c\ge25$.
+
+(a) $\Phi_h\in\overline{\mathcal A}^J_{\rm spin}\cap\mathcal B$, $(\Phi_h)_{\rm vac}=-C_0$, and $\Phi_h\ge w_*(t_L+t_R)>0$ on $\{t\ge T_0\}$.
+
+(b) $\mathfrak X_{\boldsymbol\beta}\in\overline{\mathcal A}^J_{\rm spin}$ and $(\mathfrak X_{\boldsymbol\beta})_{\rm vac}=X_{\boldsymbol\beta,\mathrm{vac}}$ for all $\boldsymbol\beta\in(0,\infty)^2$.
+
+(c) Let $m>0$. Then $e^{-2\pi mt}/w_*(t)$ is bounded on $[-2B,\infty)$ and tends to $0$ as $t\to\infty$, and $|X_{\boldsymbol\beta}|\le C_{\boldsymbol\beta,B}\,e^{-2\pi m_{\boldsymbol\beta}t}$ on $E_B$ with $m_{\boldsymbol\beta}=\min(\beta_L,\beta_R,\beta_L^{-1},\beta_R^{-1})$. Hence $F_{\boldsymbol\beta}:=\mathfrak X_{\boldsymbol\beta}/w_*(t_L+t_R)$ is continuous on $E_B$ and vanishes at infinity.
+\end{result}
+\begin{proof}
+(a) In the Cartesian coordinates of Subsection~1.1, the bound $|h(t)|\le Ce^{-4\pi\sqrt{2at}}$ follows by AM--GM in the defining integral of \DS{\ref{ds:M}}, with Gaussian decay for its second term. The weight in $J$ grows at most as $\exp(2\sqrt{\pi a}\,|x|)$, so the lift is integrable with that weight; it is $D_4$-invariant, continuous, and Fourier-odd because $\Xi_\beta$ is. It has the same vacuum value as $h$ (by the radial identity in \ref{spinnotes:S1}(b)), and $h\ge w_*$ on $[T_0,\infty)$ is \DS{\ref{ds:M}(b)}. The lift is in $\mathcal B$ by definition.
+
+(b) In the coordinates $x_{L,R}$ of Subsection~1.1, $X_{\boldsymbol\beta}=G_{\boldsymbol\beta}-(\beta_L\beta_R)^{-1/2}G_{\boldsymbol\beta^{-1}}$ with the Gaussians $G_{\boldsymbol\beta}=e^{-(\beta_Lx_L^2+\beta_Rx_R^2)/2}$, and $\mathfrak F\otimes\mathfrak F$ maps $G_{\boldsymbol\beta}\mapsto(\beta_L\beta_R)^{-1/2}G_{\boldsymbol\beta^{-1}}$. So $\widehat{X}_{\boldsymbol\beta}=-X_{\boldsymbol\beta}$, and the same holds for the swap. Both Gaussians are integrable against $\mathcal V\otimes\mathcal V$ and $\cosh(\kappa_ax_L)\cosh(\kappa_ax_R)$, which grow like $e^{\kappa_a(|x_L|+|x_R|)}$, so $M_2$ and $J$ are finite. The Gaussian identity of the proof of \ref{sd:W} gives $\langle G_{\boldsymbol\beta}\rangle_\rho=(\beta_L\beta_R)^{-1/2}v(\boldsymbol\beta^{-1})$, hence $\langle X_{\boldsymbol\beta}\rangle_\rho=-X_{\boldsymbol\beta,\mathrm{vac}}$.
+
+(c) Restricting $\vartheta$ to $[\beta_1,2\beta_1]$ with $2\beta_1\le\beta_0$ gives $w_*(t)\ge\beta_1e^{-4\pi\beta_1t-4\pi a(1/\beta_1-2)}$ for $t\ge0$; take $4\pi\beta_1<2\pi m$. On $[-2B,0]$, $w_*$ is continuous and positive. On $E_B$ we have $\beta_Lt_L+\beta_Rt_R\ge\beta_-t-(\beta_+-\beta_-)B$ with $\beta_\pm$ the larger and smaller of $\beta_L,\beta_R$ (the coordinate with the larger coefficient is $\ge-B$), so $e^{-2\pi(\beta_Lt_L+\beta_Rt_R)}\le e^{2\pi(\beta_+-\beta_-)B}e^{-2\pi\beta_-t}$; the same applies to $\boldsymbol\beta^{-1}$. As $t\ge-2B$ on $E_B$, this gives the stated bound. Finally $t\to\infty$ as $(t_L,t_R)\to\infty$ in $E_B$, since $t\ge|t_L|+|t_R|-4B$.
+\end{proof}
+
+The following Cayley expansion gives exact finite-order pairing in the certified class (\ref{sd:P}). With $\varpi_i=(\beta_i-1)/(\beta_i+1)\in(-1,1)$ and $\psi_m(x)=L_m^{(-1/2)}(x)e^{-x/2}$, the generating function $\sum_m\psi_m(x)z^m=(1-z)^{-1/2}e^{-\frac x2\frac{1+z}{1-z}}$ gives $e^{-\beta x/2}=(1-\varpi)^{1/2}\sum_m\varpi^m\psi_m(x)$ and, with $\varpi\mapsto-\varpi$, $\beta^{-1/2}e^{-x/(2\beta)}=(1-\varpi)^{1/2}\sum_m(-\varpi)^m\psi_m(x)$. Therefore
+\begin{equation}
+ X_{\boldsymbol\beta}=2\prod_{i=L,R}(1-\varpi_i)^{1/2}\sum_{m+n\ \mathrm{odd}}\varpi_L^m\varpi_R^n\,\psi_m(4\pi t_L)\psi_n(4\pi t_R),\label{sd:eLag}
+\end{equation}
+and for $\max|\varpi_i|<\theta<1$ and $s_\theta:=\frac{1-\theta}{1+\theta}$, Cauchy's estimate on $|z|=\theta$ (where $\mathrm{Re}\frac{1+z}{1-z}\in[s_\theta,s_\theta^{-1}]$) gives
+\begin{equation}
+ |\psi_m(x)|\le A_\theta\,\theta^{-m}e^{-s_\theta x/2}\qquad(x\ge-4\pi B),\qquad A_\theta=(1-\theta)^{-1/2}e^{2\pi B/s_\theta}.\label{sd:eCauchy}
+\end{equation}
+Thus $|\psi_m(4\pi t_L)\psi_n(4\pi t_R)|\le A_\theta^2\theta^{-m-n}e^{-2\pi s_\theta t}$ on $E_B$.
+
+\begin{result}[weak duality for the certified class]{Lemma}\label{sd:P}
+Let $c\ge25$, $\tau>0$, and let $\nu$ be a positive measure on $\Omega(\tau)$ satisfying \eqref{sd:eSD1}. Then $\int\Phi\,d\nu=-\Phi_{\rm vac}$ for every $\Phi\in\mathcal B$ and every $\mathfrak X_{\boldsymbol\beta}$, and the joint Laplace transform $\int e^{-2\pi(\beta_Lt_L+\beta_Rt_R)}d\nu$ is finite for all $\beta_L,\beta_R>0$. Hence no member of $\mathcal B$ is feasible at any $T''\le\tau$, and $T_\Omega^{\mathcal B}\ge\tau$.
+\end{result}
+\begin{proof}
+Write $Z(\beta)=\int e^{-2\pi\beta t}d\nu$, finite for $\beta>0$ by \eqref{sd:eSD1}, and nonincreasing because $t\ge\tau>0$ on $\operatorname{supp}\nu$. On $E_B$, $e^{-2\pi(\beta_Lt_L+\beta_Rt_R)}\le e^{2\pi(\beta_+-\beta_-)B}e^{-2\pi\beta_-t}$ (proof of \ref{sd:M}(c)), which gives the joint Laplace bound. The tests $\mathfrak X_{\boldsymbol\beta}$ pair correctly by \eqref{sd:eSD1}.
+
+\emph{Laguerre sums.} By \eqref{sd:eCauchy} and dominated convergence ($e^{-2\pi s_\theta t}$ is $\nu$-integrable), \eqref{sd:eLag} may be integrated termwise against $\nu$ for $\max|\varpi_i|<\theta$; the same holds for the vacuum functional $\Phi\mapsto\Phi_{\rm vac}=-\langle\Phi\rangle_\rho$, because $\mathcal V\otimes\mathcal V$ is integrable against $e^{-s_\theta(x_L^2+x_R^2)/2}$. Since $\int X_{\boldsymbol\beta}\,d\nu=-X_{\boldsymbol\beta,\mathrm{vac}}$, the power series $\sum_{m+n\,\mathrm{odd}}\varpi_L^m\varpi_R^n\bigl[\int\psi_m\psi_n\,d\nu+(\psi_m\psi_n)_{\rm vac}\bigr]$ vanishes for all real $\varpi_L,\varpi_R\in(-\theta,\theta)$, so every coefficient vanishes: $\int\psi_m(4\pi t_L)\psi_n(4\pi t_R)\,d\nu=-(\psi_m\psi_n)_{\rm vac}$ for $m+n$ odd. This is the pairing of every finite odd Laguerre sum.
+
+\emph{Majorants.} For $\beta\le\beta_0\le\frac12$, $\int|X_{(\beta,\beta)}|\,d\nu\le Z(\beta)+\beta^{-1}Z(\beta^{-1})$, and \eqref{sd:eSD1} at $\boldsymbol\beta=(\beta,\beta)$ gives $Z(\beta)=\beta^{-1}Z(\beta^{-1})+\beta^{-1}q(\beta^{-1})^2-q(\beta)^2\le\beta^{-1}Z(1)+\beta^{-1}e^{2\pi a/\beta}$ (using $Z(\beta^{-1})\le Z(1)$). So $\int|X_{(\beta,\beta)}|\,d\nu\le2\beta^{-1}Z(1)+\beta^{-1}e^{2\pi a/\beta}$, which is integrable against $\vartheta(d\beta)\le Ce^{-4\pi a/\beta}d\beta$. By Fubini, $\int\Phi_h\,d\nu=2\int\vartheta(d\beta)\int X_{(\beta,\beta)}d\nu=-2\int X_{(\beta,\beta),\mathrm{vac}}\,\vartheta(d\beta)=-(\Phi_h)_{\rm vac}$ (\ref{sd:M}(a)). The last statement follows from $\int\Phi\,d\nu\ge0$ for $\Phi\ge0$ on $\Omega(\tau)\supset\operatorname{supp}\nu$.
+\end{proof}
+
+\begin{result}[strong duality and attainment]{Theorem}\label{sd:SD}
+Let $c\ge25$ (that is, $a\ge2$), $B\ge0$, and $\Omega\subset[-B,\infty)^2$ closed and swap-invariant, with $T:=T_\Omega^{\mathcal B}>0$. Then
+\[
+ T=\max\{\tau>0:\text{a positive measure satisfying \eqref{sd:eSD1} lives on }\Omega(\tau)\}=:\tau_{\max}.\label{sd:eSD2}
+\]
+The maximum is attained by a swap-invariant measure, and $T\le T_V$ for the spinless Virasoro gap parameter $T_V$. The threshold $c\ge25$ and the cone $\Omega$ enter only through $a\ge2$ and $\Omega\subset E_B$; $B$ is arbitrary. Consequently:
+\begin{itemize}
+\item \emph{Closed integer-spin supports.}
+If $\Omega$ lies in the integer-spin lattice, the maximizing measure
+gives full modular crossing. On supports where the full tests can
+be evaluated, the same measure attains $T_\Omega^{\mathcal B}\ge T_\Omega$.
+Exact equality of the two infima on lattices remains open.
+\item \emph{Quadrant, full class.} For $\Omega=[0,\infty)^2$, at every $c\ge25$ (with positivity automatic): $T_\Omega=T_\Omega^J=T_\Omega^{\mathcal B}=\tau_{\max}$.
+\end{itemize}
+The same assertions hold with $\Omega(\tau)$ replaced throughout by
+$X_\tau=F\cup\Omega(\tau)$, for any compact swap-invariant
+$F\subset\Omega\cap\{t>0\}$ (possibly empty). Here the infima are defined
+by nonnegativity on $X_\tau$, and the scalar comparison is
+$T\le T_V(c-1;F_{\rm rad})$, where $F_{\rm rad}=\{t_L+t_R:(t_L,t_R)\in F\}$
+and $c-1=12a$ is the scalar charge.
+In the quadrant case positivity is automatic also with prescribed sites.
+\end{result}
+
+Quadrant positivity at fixed charge follows directly from \ref{spinnotes:S24}(1). Normalize a weakly feasible test by $M_2[\Phi]=1$. Then its negative mass is at least $1/2$, is supported in $r_L^2+r_R^2\le2T$, and is at most $C_a\int_{r_L^2+r_R^2\le2T} V_1(r_L)V_1(r_R)\,dr_Ldr_R$ by the fixed-charge supremum bound in that proof. This tends to zero as $T\downarrow0$. Thus $T_\Omega>0$ for every $c\ge25$, without the large-charge lower bound, and prescribed sites only increase the infimum. Tests with $J[\Phi]=\infty$ (\ref{sd:J}) cannot improve the $J$-finite infimum in the quadrant.
+
+\begin{proof}
+We prove the assertions with $X_\tau=F\cup\Omega(\tau)$, taking
+$F=\varnothing$ for \eqref{sd:eSD2}. The certified infimum $T$ is finite:
+for nonempty $F$, lift a strictly feasible scalar finite Laguerre test
+for $F_{\rm rad}\cup[\tau,\infty)$ at some finite $\tau$ (the compact-set
+case of \ref{ds:LP}, using \suppref{dsl:lag-add}); for $F=\varnothing$
+one may use the Hellerman test above.
+Choose $T_j\uparrow T$ with $T_j<T$ and $0<T_0\le T_j$, where $T_0<\min_{F}t$
+if $F\ne\varnothing$. No finite odd Laguerre test is strictly feasible
+on $X_{T_j}$, since that span lies in $\mathcal B$. The independently
+proved \ref{sd:LP}(i) gives swap-invariant crossing measures $\nu_j$
+on $X_{T_j}$. By the common moment compactness argument
+(Section~\ref{dsl:moment-common} of the supplement), a subsequence converges
+vaguely to a swap-invariant crossing measure on $X_T$. Exact pairing with
+the majorant at $T_0$ by \ref{sd:P} gives $\int\Phi_h\,d\nu=C_0$ for the
+limit as for every $\nu_j$. Alternatively, this same convergence follows
+from the weighted compactness in \ref{ds:farkas}, since the thermal-test
+ratios to $\Phi_h$ vanish at infinity by \ref{sd:M}.
+Exact pairing \ref{sd:P} rules out a crossing measure on $X_\tau$
+for $\tau>T$, since a strictly feasible test on $X_{\tau'}$ for some
+$\tau'<\tau$ is nonnegative on $X_\tau$. In the quadrant the same
+argument with the one-sided pairing \ref{sd:W} gives the full-class
+equality by the inclusions of test classes.
+
+For the spinless comparison, push a crossing measure on $X_\tau$ forward
+by $(t_L,t_R)\mapsto t_L+t_R$. The Laplace condition gives local finiteness
+and the requisite scalar Laplace bounds. At $\beta_L=\beta_R=\beta$ the
+test is $\Xi_\beta(t_L+t_R)$ with $w=1$, and the diagonal vacuum is
+$q(\beta)^2=e^{2\pi a\beta}(1-e^{-2\pi\beta})^2$. The marginal is thus a
+scalar crossing measure on $F_{\rm rad}\cup[\tau,\infty)$, and \ref{ds:E}(b)
+gives $\tau\le T_V(c-1;F_{\rm rad})$ (in particular $\tau\le T_V$ for
+$F=\varnothing$). Apply this to the maximizing measure.
+On lattice supports the integer spin gives $T$-invariance, and the joint
+Laplace estimate in \ref{sd:P} allows the thermal equations to be
+continued to the modular $S$-equation as in \ref{spinnotes:S1}(a).
+\end{proof}
+
+For every class $\mathcal C$ with $\mathcal B\subset\mathcal C\subset\overline{\mathcal A}_{\rm spin}$,
+inclusion gives $T_\Omega^{\mathcal C}\le T_\Omega^{\mathcal B}=\tau_{\max}$,
+with equality whenever weak duality holds for $\mathcal C$.
+
+For an arbitrary integer-feasible test the negative set between lattice
+curves may be unbounded, so the compact-negative-part pairing of \ref{sd:W}
+does not establish full-class lattice weak duality. The certified result
+covers all $E_B$, including the closed unitarity cone $B=a/2$.
+For $0<B<a/2$ the full tests can be evaluated on $E_B$, giving
+$T_\Omega\le T_\Omega^{\mathcal B}$ by inclusion, not equality.
+
+\subsubsection*{1.1 Weak duality for the continuous class: the tensor Mehler argument}
+
+\emph{Coordinates.} Put $x_{L,R}=\sqrt{2\pi}\,r_{L,R}$. Then $t_{L,R}=x_{L,R}^2/4\pi$, $e^{-2\pi\beta t}=e^{-\beta x^2/2}$, and the
+two-dimensional Fourier transform $\hat\Phi$ of \ref{spinnotes:S1}(b) is $\mathfrak F\otimes\mathfrak F$ with the unitary
+$\mathfrak Fh(\xi)=(2\pi)^{-1/2}\int h(x)e^{-ix\xi}dx$. Put $\kappa_b=\sqrt{2\pi b}$ and
+$\mathcal V(x)=\cosh\kappa_ax-\cosh\kappa_{a-2}x\ (=V_1(r))$, $\ge0$. A measure $\nu$ on the quadrant is read on
+$\sigma=(\sqrt{4\pi t_L},\sqrt{4\pi t_R})=(|x_L|,|x_R|)$, so $|\sigma|^2=4\pi t$; even functions $f(x)$ are paired with $\nu$ by
+$f(\sigma)$. Let $\rho$ be the Cardy product measure, $\langle f\rangle_\rho=(2\pi)^{-1}\iint_{\mathbb R^2}f(x)\mathcal V(x_L)\mathcal V(x_R)dx$, so that
+$\Phi_{\rm vac}=-\langle\Phi\rangle_\rho$ for $\Phi\in\overline{\mathcal A}_{\rm spin}$. Throughout $\Phi$ is real and $D_4$-invariant, hence
+even in each variable.
+
+\begin{result}[weak duality, full continuous class $\overline{\mathcal A}_{\rm spin}$]{Proposition}\label{sd:W}
+Let $c\ge25$ and let $\nu$ be a positive measure on the quadrant satisfying
+\eqref{sd:eSD1}. For every $\Phi\in\overline{\mathcal A}_{\rm spin}$ nonnegative
+on $\{t_L+t_R\ge T\}$ for some finite $T>0$, one has
+\[
+ \int|\Phi|\,d\nu<\infty,\qquad \int\Phi\,d\nu\le-\Phi_{\rm vac}.
+\]
+In particular, if $\Phi\ge0$ on $\operatorname{supp}\nu$, then
+$\Phi_{\rm vac}\le0$; if also $\Phi_{\rm vac}\ge0$, then $\Phi_{\rm vac}=0$
+and $\operatorname{supp}\nu\subset\{\Phi=0\}$.
+Thus a test with $\Phi_{\rm vac}>0$ feasible at $T$ excludes every
+positive crossing measure with gap at least $T$.
+\end{result}
+
+\begin{proof}
+The Gaussian identity
+\begin{equation}
+ (2\pi)^{-1/2}\int_\R e^{-\beta x^2/2}\mathcal V(x)\,dx
+ =\beta^{-1/2}q(\beta^{-1})
+\end{equation}
+identifies \eqref{sd:eSD1} with \eqref{fw:thermal} for two
+one-dimensional blocks. The test is bounded and in $L^2(dx)$ since
+$\Phi\in L^1(dx)$ and $\hat\Phi=-\Phi$. Its negative part is supported
+in the compact gap disc. \ref{sd:V} gives the vacuum-side limit
+required by \ref{fw:abel}(2), which gives the integrability
+and inequality. Nonnegativity on the support gives the opposite bound
+$0\le\int\Phi\,d\nu$; equality forces $\Phi$ to vanish there by continuity.
+\end{proof}
+
+\begin{result}[Mehler continuity on $\overline{\mathcal A}_{\rm spin}$]{Lemma}\label{sd:V}
+Let $c\ge25$. The fixed-charge bounds $\|\Phi\|_\infty\le C_a M_2[\Phi]$ and exponential $L^1$ decay follow from \ref{spinnotes:S24}(1), including at $a=2$. There is $C_a<\infty$ such that for every $D_4$-invariant $h\in L^\infty(\mathbb R^2)$, every $\Phi\in\overline{\mathcal A}_{\rm spin}$ and every $r\in[\tfrac12,1)$,
+\begin{equation}\label{sd:eV}
+ \Bigl|\iint(A_r\Phi)\,h\,\mathcal V\!\otimes\!\mathcal V\Bigr|\le C_a\|h\|_\infty M_2[\Phi],\qquad
+ \lim_{r\uparrow1}\iint(A_r\Phi)\,h\,\mathcal V\!\otimes\!\mathcal V=\iint\Phi\,h\,\mathcal V\!\otimes\!\mathcal V .
+\end{equation}
+For $h=1$ this is $\lim_{r\uparrow1}\langle A_r\Phi\rangle_\rho=\langle\Phi\rangle_\rho$ with $|\langle A_r\Phi\rangle_\rho|\le C_aM_2[\Phi]$, the form used in \ref{sd:W}; for general $h$ it is weak Mehler continuity, the input of the density \ref{spinnotes:L0a}.
+\end{result}
+
+\begin{proof}
+Assume $\|h\|_\infty\le1$ and put $W(u,v):=h(u,v)\mathcal V(u)\mathcal V(v)$. On functions even in each coordinate, the kernel \eqref{fw:mehler} separates into two one-dimensional Mehler kernels. Put $\tau_r:=\frac{1-r}{2(1+r)}\in(0,\frac16]$, $\sigma_r:=\sqrt{2\tau_r}=\sqrt{\frac{1-r}{1+r}}$ and $\lambda_r:=\frac{2\sqrt r}{1+r}\in(0,1)$, so that $K_r(x,u)=\sqrt{\frac{2}{1+r}}\,e^{-\tau_r x^2}(2\pi\sigma_r^2)^{-1/2}e^{-(u-\lambda_r x)^2/(2\sigma_r^2)}$ (symmetric in $x,u$). \emph{Kernel estimates.} Completing the square gives, for every $\kappa\ge0$, $\int_{\mathbb R}K_r(x,y)\cosh(\kappa y)\,dy=\sqrt{\frac2{1+r}}\,e^{-\tau_rx^2+\tau_r\kappa^2}\cosh(\lambda_r\kappa x)$. Subtracting $\kappa=\kappa_{a-2}$ from $\kappa=\kappa_a$ decomposes $U_r(x):=\int_{\mathbb R}K_r(x,u)\mathcal V(u)\,du=I_r+II_r$, with
+\[I_r(x)=\sqrt{\tfrac2{1+r}}\,e^{-\tau_rx^2+\tau_r\kappa_a^2}\mathcal V(\lambda_rx),\quad II_r(x)=c_re^{-\tau_rx^2}\cosh(\lambda_r\kappa_{a-2}x),\quad c_r:=U_r(0)=\sqrt{\tfrac2{1+r}}\bigl(e^{\tau_r\kappa_a^2}-e^{\tau_r\kappa_{a-2}^2}\bigr).\]
+Then $0<c_r\le C_a\tau_r$; $\mathcal V(x)\ge2\pi x^2$ for all $x$; $\cosh(\kappa_ax)\le\beta_a\mathcal V(x)$ for $|x|\ge1$ with $\beta_a:=(1-\cosh\kappa_{a-2}/\cosh\kappa_a)^{-1}$; since $\lambda_r<1$ and $\mathcal V$ increases on $[0,\infty)$, $0\le I_r\le C_a\mathcal V$ on $\mathbb R$ and $I_r\to\mathcal V$ pointwise; $0\le II_r\le c_r\beta_a\mathcal V$ on $|x|\ge1$; and $U_r(x)\le C_ae^{-\tau_rx^2}\mathcal V(x)$ on $|x|\ge1$.
+
+\emph{Subtracting a Fourier-even term.} Although $A_r(\mathcal V\otimes\mathcal V)$ is positive along the axes where $\mathcal V\otimes\mathcal V$ vanishes, any Fourier-even $N\in L^2(\mathbb R^2)$ has zero pairing with $\Phi$ ($\Phi\in L^1\cap L^\infty\subset L^2$, $\hat\Phi=-\Phi$, so $\langle\Phi,N\rangle=\langle\hat\Phi,\hat N\rangle=-\langle\Phi,N\rangle$). Fix $M=8$. With $\beta_r(v):=\int K_r(0,u)h(u,v)\mathcal V(u)\,du$ and $\alpha_r(y):=(A_rW)(0,y)=\int K_r(y,v)\beta_r(v)\mathcal V(v)\,dv$ (for $h=1$, $\beta_r\equiv c_r$ and $\alpha_r=c_rU_r$) put $F_{r,L}(x,y):=e^{-x^2/2}\cos(Mxy)\alpha_r(y)$ and $F_r(x,y):=F_{r,L}(x,y)+F_{r,L}(y,x)$. Since $|\beta_r|\le c_r$ and $|\alpha_r(y)|\le c_rU_r(y)\le C_ac_re^{-\tau_ry^2+\kappa_a|y|}$, $F_r\in L^1\cap L^2$ is $D_4$-invariant, so $F_r+\widehat F_r$ is Fourier-even and orthogonal to $\Phi$. With $D_r:=A_rW-F_r$ and Fubini ($\iint(A_r\Phi)W=\iint\Phi A_rW$ for fixed $r<1$),
+\[\iint(A_r\Phi)W=\iint\Phi D_r-\iint\Phi\widehat F_r .\]
+\emph{Position-space domination and convergence of $D_r$.} Uniformly for $r\in[\frac12,1)$: on $|x|,|y|\ge 1$, $|A_rW|\le U_r(x)U_r(y)\le C_a\mathcal V(x)\mathcal V(y)$ and $|F_{r,L}(x,y)|\le c_r e^{-x^2/2}U_r(y)\le C_a\mathcal V(x)\mathcal V(y)$; on $|x|,|y|\le 1$, $|A_rW|+|F_r|\le C_a$ (hence $\le C_a\Theta$); on $|x|\le 1<|y|$ (and symmetrically $|y|\le 1<|x|$), $|F_{r,L}(y,x)|\le c_r e^{-y^2/2}U_r(x)\le C_a$, while for $|(A_rW)(x,y)-F_{r,L}(x,y)|$, if $\sqrt{\tau_r}\le|x|\le 1$ then $c_r=O_a(\tau_r)=O_a(\mathcal V(x))$ bounds both terms by $C_a\mathcal V(x)\mathcal V(y)$, and if $|x|<\sqrt{\tau_r}$ then $|\partial_x^2 K_r(x,u)|\le\frac{C}{\tau_r}(1+s^2)K_r(x,u)$ ($s=(u-\lambda_r x)/\sigma_r$, $|u|\le\sqrt{\tau_r}(1+\sqrt2|s|)$, $\mathcal V(u)\le C_a u^2 e^{\kappa_a|u|}$) gives $|\partial_x^2(A_rW)(x,y)|\le C_a U_r(y)$; by evenness at $x=0$, $|(A_rW)(x,y)-\alpha_r(y)|\le C_a x^2 U_r(y)$, and $|1-e^{-x^2/2}\cos(Mxy)|\le\frac12 x^2(1+M^2y^2)$ bounds $|\alpha_r(y)-F_{r,L}(x,y)|\le C_a x^2(1+M^2y^2)\tau_r e^{-\tau_r y^2}\mathcal V(y)$, both $O_a(\mathcal V(x)\mathcal V(y))$. Hence $|D_r|\le C_a\Theta$ with $\Theta(x,y):=\mathcal V(x)\mathcal V(y)+e^{-\max(|x|,|y|)^2/2}$ (on the strip $|x|\le1<|y|$ the terms not bounded by $\mathcal V\otimes\mathcal V$ are Gaussian in $y$), and $\iint|\Phi|\Theta\le C_aM_2[\Phi]$ because $\|\Phi\|_\infty\le C_aM_2[\Phi]$. Moreover $F_r\to 0$ pointwise, and at every Lebesgue point $z_0$ of $W$, $(1-\lambda_r)\le\tau_r=\frac12\sigma_r^2$ gives $|w-\lambda_r z_0|^2\ge\frac12|w-z_0|^2-\frac14\sigma_r^4|z_0|^2$ inside $|w-z_0|\le R_0$ ($R_0>2|z_0|+2$; Gaussian kills $e^{\kappa_a(|w_1|+|w_2|)}$ outside), so $(A_rW)(z_0)\to W(z_0)$ a.e., and dominated convergence (majorant $C_a|\Phi|\Theta$) gives $\iint\Phi D_r\to\iint\Phi W$, and $|\iint\Phi D_r|\le C_aM_2[\Phi]$ uniformly in $r\in[\tfrac12,1)$.
+
+\emph{Fourier-space term $\iint\Phi\widehat F_r\to 0$.} Taking the $x$-Fourier transform $\mathfrak F_x[e^{-x^2/2}e^{\pm iMxy}](\xi)=e^{-(\xi\mp My)^2/2}$ first gives $|\widehat F_{r,L}(\xi,\eta)|\le\frac{c_r}{2\sqrt{2\pi}}\sum_\pm\int_{\mathbb R}\mathcal V(v)\sqrt{\frac{2}{1+r}}e^{-\tau_r v^2}(1+M^2\sigma_r^2)^{-1/2}\exp(-\frac{(\xi\mp M\lambda_r v)^2}{2(1+M^2\sigma_r^2)})\,dv$. For $r\in[\frac12,1)$ and $M=8$, $M\lambda_r>6$ and $1+M^2\sigma_r^2<23$; setting $w=M\lambda_r v$ with $\mathcal V(v)\le e^{\kappa_a|v|}\le e^{\frac16\kappa_a(|\xi|+|w\mp\xi|)}$ gives $|\widehat F_{r,L}(\xi,\eta)|\le C_a c_r e^{\frac16\kappa_a|\xi|}$. By \ref{spinnotes:S24}(1) at $\theta=\frac18$, $\iint|\Phi(\xi,\eta)|e^{\frac14\kappa_a(|\xi|+|\eta|)}\,d\xi\,d\eta\le C_a M_2[\Phi]$, so $\iint|\Phi||\widehat F_r|\le C_a c_r M_2[\Phi]\to 0$, proving \eqref{sd:eV}.
+\end{proof}
+
+\begin{result}[attainment of the continuous-spin test infimum; singular optimizers]{Proposition}\label{sd:A}
+Let $c\ge25$ and $\Omega=[0,\infty)^2$ (so $T_\Omega>0$ by \ref{sd:SD}).
+Let $F\subset\Omega\cap\{t>0\}$ be compact and swap-invariant, possibly empty,
+and put $X_\tau=F\cup\Omega(\tau)$. Write $T_F$ for the strict full-class infimum on $X_\tau$.
+Then $T_F$ equals the certified-class infimum and the attained maximal
+crossing-measure threshold on $X_\tau$ (with $T_\varnothing=T_\Omega$).
+There is a real-analytic $\Phi_*\in\overline{\mathcal A}_{\rm spin}$ with
+$M_2[\Phi_*]=1$, $\Phi_*\ge0$ on $X_{T_F}$ and $(\Phi_*)_{\rm vac}=0$.
+Every $M_2$-normalized strictly feasible minimizing sequence has a subsequence
+converging locally holomorphically on the bistrip of \ref{spinnotes:S24}(1)
+and in $M_2$ to such an extremal.
+Every positive measure satisfying \eqref{sd:eSD1} on $X_{T_F}$ is carried by the zero set
+of this same $\Phi_*$, hence is singular with respect to planar Lebesgue
+measure; its support has Hausdorff dimension at most one. Its support meets $t=T_F$, and at support points with $t>T_F$ and
+$t_L,t_R>0$, the gradient of $\Phi_*$ vanishes; at support points on the
+terminal segment $t=T_F$ away from its endpoints, the tangential derivative
+of $\Phi_*$ vanishes. Atomicity remains open
+because the zero set can contain curves.
+Additional swap-invariant compact sites in $\Omega\cap\{\Phi_*>0,\ t>0\}$
+are inactive: they do not change $T_F$, and every optimizer for the
+enlarged support gives them zero mass.
+\end{result}
+\begin{proof}
+The infimum satisfies $T_F\ge T_\Omega>0$, so \ref{sd:SD} gives the
+equality of the infima and attainment on $X_{T_F}$.
+
+Let $\Phi_j\in\overline{\mathcal A}_{\rm spin}$ be any strictly feasible minimizing
+sequence: $\Phi_j\ge0$ on $X_{T_j}$ with $T_j\to T_F$, $(\Phi_j)_{\rm vac}>0$ and
+$M_2[\Phi_j]=1$; discarding finitely many terms, $T_j\le T_F+1$.
+In the coordinates $x$ of Subsection~1.1 all negative parts lie in the
+fixed disc $|x|^2\le4\pi(T_F+1)$.
+
+\emph{Compactness.} By \ref{spinnotes:S24}(1), $I_\theta[\Phi_j]\le C(a,\theta)$ for every $\theta<\tfrac12$, so $\|\partial^\alpha\Phi_j\|_\infty\le C_k$ and, since $\hat\Phi_j=-\Phi_j$, the $\Phi_j$ extend holomorphically to a fixed bistrip with uniform bounds. By Montel a subsequence converges locally uniformly (also in the complex bistrip) to a real-analytic $D_4$-invariant $\Phi_*$. The uniform exponential weight $I_\theta$ makes the tails uniformly small, so $\Phi_j\to\Phi_*$ in $L^1(\mathbb R^2)$, hence $\hat\Phi_*=-\Phi_*$ and $\Phi_*\in L^1$. The limit is nonnegative on $F$ and on $\Omega(T_F)$ by continuity.
+
+By \suppref{dsl:compact-mass}, applied with $d\lambda=V_1(r_L)V_1(r_R)\,dr_Ldr_R$,
+the compact negative supports and the sign of $(\Phi_j)_{\rm vac}$
+give $\Phi_*\ne0$, $M_2[\Phi_*]\le1$ and $(\Phi_*)_{\rm vac}\ge0$.
+
+\emph{Complementary slackness.} For any attaining crossing measure $\nu$,
+\ref{sd:W} yields
+\[
+ 0\le\int\Phi_*\,d\nu\le-(\Phi_*)_{\rm vac}\le0.
+\]
+Hence $(\Phi_*)_{\rm vac}=0$ and $\operatorname{supp}\nu\subset\{\Phi_*=0\}$;
+by \suppref{dsl:compact-mass}, $M_2[\Phi_*]=1$ and $M_2[\Phi_j-\Phi_*]\to0$.
+At any zero of the nonzero real-analytic $\Phi_*$, let $k\ge1$ be the first order of a nonvanishing derivative. A derivative of order $k-1$ then vanishes there and has nonzero gradient, so the point belongs to the regular zero locus of that derivative. The implicit-function theorem and second countability cover these regular loci, over the countably many derivatives, by countably many analytic curve charts. The map $x\mapsto t$ is locally Lipschitz (and the axes themselves are curves). Thus the zero set in the $(t_L,t_R)$ quadrant has Hausdorff dimension at most one; in particular $\nu$ is singular. If the support missed $t=T_F$, properness of $t$ and closedness of the support
+would put it in $F\cup\Omega(T_F+\varepsilon)$ for some $\varepsilon>0$,
+contrary to maximality. In the interior of the band $\Phi_*$ has a local
+minimum of zero at every support point, so its gradient vanishes.
+On the relative interior of the terminal segment the same argument applies
+to the restriction of $\Phi_*$ to that segment.
+For extra sites on which $\Phi_*>0$, the same pairing forbids mass there
+at or above $T_F$, exactly as in \ref{ds:primal}(d). The old optimizer is
+still allowed, so the threshold is unchanged.
+\end{proof}
+
+\ref{sd:A} does not transfer to the lattice class: sign on lattice points alone does not confine the negative part of a test to a compact set, and weak duality on the full lattice class is not available.
+
+\begin{remarkx}[$\overline{\mathcal A}^J_{\rm spin}\subsetneq\overline{\mathcal A}_{\rm spin}$ is a proper subspace]{Remark}\label{sd:J}
+For every $a\ge2$ ($c\ge25$; at $a=2$, $\mathcal V(x)=\cosh\kappa_2x-1$), $\sup_{\Phi\in\overline{\mathcal A}_{\rm spin}\setminus\{0\}}J[\Phi]/M_2[\Phi]=\infty$, and there is an explicit $\Phi\in\overline{\mathcal A}_{\rm spin}$ with $J[\Phi]=\infty$. Indeed, put $G_R(x):=e^{-(x-R)^2/2}+e^{-(x+R)^2/2}$ and $g_\varepsilon(x):=e^{-x^2/(2\varepsilon^2)}$, take $R_k:=k$, $\varepsilon_k:=2\sqrt{\kappa_a}\,k^{-1/2}$, $\alpha_k:=k^{-2}\varepsilon_k^{-3}e^{-\kappa_ak}=(8\kappa_a^{3/2})^{-1}k^{-1/2}e^{-\kappa_ak}$ ($k\ge1$), and set
+\[\Phi_0(x_L,x_R):=\sum_{k=1}^\infty\alpha_k\bigl[G_{R_k}(x_L)g_{\varepsilon_k}(x_R)+g_{\varepsilon_k}(x_L)G_{R_k}(x_R)\bigr],\qquad\Phi:=\Phi_0-(\mathfrak F\otimes\mathfrak F)\Phi_0.\]
+The series for $\Phi_0$ and $\hat\Phi_0:=(\mathfrak F\otimes\mathfrak F)\Phi_0$ converge uniformly and in $L^1(\mathbb R^2)$, so $\Phi\in C(\mathbb R^2)\cap L^1(\mathbb R^2)$ is $D_4$-invariant with $\hat\Phi=-\Phi$. Since $\int g_{\varepsilon_k}\mathcal V\,dx\le C_a\varepsilon_k^3$ (from $\mathcal V(x)\le\frac12\kappa_a^2x^2e^{\kappa_a|x|}$) and $\int G_{R_k}\mathcal V\,dx\le4\sqrt{2\pi}e^{\kappa_a^2/2+\kappa_ak}$, we have $M_2[\Phi_0]\le C_a'\sum_k k^{-2}<\infty$. On the Fourier side, $(\mathfrak FG_R)(\xi)=2\cos(R\xi)e^{-\xi^2/2}$ and $(\mathfrak Fg_\varepsilon)(\xi)=\varepsilon e^{-\varepsilon^2\xi^2/2}$ give $\int|\widehat{G_{R_k}}|\cosh(\kappa_a\xi)\,d\xi\le2\sqrt{2\pi}e^{\kappa_a^2/2}$ and $\int\widehat{g_{\varepsilon_k}}\cosh(\kappa_a\xi)\,d\xi=\sqrt{2\pi}e^{\kappa_ak/8}$, so $M_2[\hat\Phi_0]\le J[\hat\Phi_0]\le C_a''\sum_k k^{-1/2}e^{-7\kappa_ak/8}<\infty$, placing $\Phi\in\overline{\mathcal A}_{\rm spin}$. By contrast $\Phi_0\ge0$ termwise, $\int G_{R_k}\cosh(\kappa_ax)\,dx\ge\frac12\sqrt{2\pi}e^{\kappa_ak}$ and $\int g_{\varepsilon_k}\cosh(\kappa_ax)\,dx\ge\sqrt{2\pi}\varepsilon_k$, so Tonelli gives $2\pi J[\Phi_0]\ge\pi\sum_k\alpha_k\varepsilon_ke^{\kappa_ak}=(\pi/4\kappa_a)\sum_k k^{-1}=\infty$, whence $J[\Phi]=\infty$ (and individual summands obey $J/M_2\gtrsim k\to\infty$).
+\end{remarkx}
+
+\subsubsection*{1.2 The infinite-order limit and dimension marginals}
+
+The scalar argument of \DS{\ref{ds:LP}} extends to the spin-resolving problem on the closed cones above. Let $\mathcal Q_N$ be the span of the swap-symmetrisations of $L_m^{(-1/2)}(4\pi t_L)L_n^{(-1/2)}(4\pi t_R)$ with $m+n$ odd and $\le N$, so that $e^{-2\pi t}\mathcal Q_N=\operatorname{span}\{\psi_m(4\pi t_L)\psi_n(4\pi t_R)+(L\leftrightarrow R):m+n\ \mathrm{odd}\le N\}\subset\mathcal B$. Put $\mu_C:=e^{-2\pi t}\rho$ with $\rho$ the Cardy product measure of Subsection~1.1 and $\mathscr L(q):=\int q\,d\mu_C$, so that $(e^{-2\pi t}q)_{\rm vac}=-\mathscr L(q)$, and for a closed swap-invariant $\Omega\subset E_B$
+\[
+ T_\Omega^{[N]}:=\inf\{T>0:\exists\,q\in\mathcal Q_N,\ q\ge0\text{ on }\Omega(T),\ \mathscr L(q)<0\},\qquad T_\Omega^{[\infty]}:=\inf_NT^{[N]}_\Omega .
+\]
+By the Cayley-variable argument in the proof of \ref{isl:finite}(b), the derivatives of order at most $P$ at $\beta_L=\beta_R=1$ of the crossing equation, and the swap-symmetrised functionals they produce, span $e^{-2\pi t}\mathcal Q_P$ (the Taylor coefficients of odd total order $\le P$ in $\varpi$ are unitriangular in the $\psi_m\psi_n$, $m+n$ odd $\le P$, by \eqref{sd:eLag}, and those of even order lie in the span of the $\psi_m\psi_n$ with $m+n$ odd and strictly smaller). So $T^{[\infty]}_\Omega$ is the infimum over the order of the finite-order spinning programmes.
+
+\begin{result}[infinite-order limit for spin]{Theorem}\label{sd:LP}
+ Let $c\ge25$, $B\ge0$, and let $X\subset E_B$ be closed and swap-invariant with $t=t_L+t_R\ge T_0>0$ on $X$. A positive odd-polynomial majorant in $t=t_L+t_R$ exists by \suppref{dsl:positive-ray} and the Laguerre addition formula; for $T_0>1/(4\pi)$ one may use $4\pi t-1$.
+
+(i) The following are equivalent: (a) no $\Phi\in e^{-2\pi t}\mathcal Q_N$, for any $N$, is nonnegative on $X$ with $\Phi_{\rm vac}>0$; (b) a positive swap-invariant measure on $X$ satisfies \eqref{sd:eSD1}. The implication (b)$\Rightarrow$(a) holds for every closed $X\subset E_B\cap\{t\ge\tau\}$, $\tau>0$.
+
+(ii) Let $\Omega\subset E_B$ be closed and swap-invariant with $T^{\mathcal B}_\Omega>0$ (so that \ref{sd:SD} applies). Then
+\[
+ T^{[\infty]}_\Omega=T^{\mathcal B}_\Omega=\tau_{\max}.
+\]
+The same identity holds for the compact prescribed supports $X_\tau$
+of \ref{sd:SD}, when the infima are defined on $X_\tau$ and the certified
+infimum is positive.
+\end{result}
+\begin{proof}[Sketch]
+The shared polynomial moment-compactness \suppref{dsl:poly-compact} applies directly: the push-forward of $\rho$ under $t=t_L+t_R$ is the scalar Cardy measure ($w=1$), the scalar $P_k(t_L+t_R)$, $k$ odd, lie in $\mathcal Q_k$ by the Laguerre addition formula (\suppref{dsl:lag-add}), and \suppref{ds:cont} on the diagonal continues crossing to all $\boldsymbol\beta>0$. Part (ii) follows from (i), \ref{sd:P} and \ref{sd:SD}. Full proof: Sections~\ref{dsl:moment-common} and \ref{dsl:SDproof} of the supplement.
+\end{proof}
+
+So at fixed charge the finite-order spinning programmes converge to the positive-measure optimum on every closed cone of \ref{sd:SD} (the integer-spin cones, the quadrant and the twisted cones), also with compact prescribed supports, whenever $T_\Omega^{\mathcal B}>0$, as holds for large $c$ by \ref{s4:S4} and~\ref{isl:main}. No rate is claimed, each $T^{[N]}_\Omega$ is only an upper bound, and for lattice supports the statement is about the certified class $\mathcal B$.
+
+\begin{result}[resolving spin does not change the Airy distribution of dimensions]{Corollary}\label{sd:R}
+
+Let $c_j\to\infty$ and let $\nu_j$ be positive measures on closed subsets of $E_{B_j}$ satisfying \eqref{sd:eSD1}, with total-energy support in $[\tau_j,\infty)$. If $\tau_j\ge T_*(c_j')-o(c_j'^{1/3})$, their dimension marginals $\nu_j^{\rm rad}=(t_L+t_R)_*\nu_j$ are scalar crossing measures ($w=1$, $Q=(1-q)^2$), and, with $u,J$ as in Appendix~\ref{sr:sec},
+\[
+ u_*\!\left(\frac{d\nu_j^{\rm rad}}{\rho_C(t)J(t)}\right)
+ \ \xrightarrow{\ \rm vague\ }\ \sum_{k\ge1}\frac{\delta_{a_k}}{\operatorname{Ai}'(a_k)^2}.
+\]
+In particular every conclusion of \ref{sr:cor} holds for these marginals. With $\eta_j=T_V(c'_j)-\tau_j\ge0$, the concentration bounds of \suppref{dsl:hb-mass} apply: the normalised first-cluster mean absolute displacement from $T_V$ is $O(\eta_j)$, and each later fixed cluster has mean squared displacement from the corresponding common real thermal node $t_{k,c'_j}^*$ of $O(c_j'^{1/3}\eta_j)$. Thus at the continuous-spin optimum the first displacement is $O(\log c'_j)$ and the later root mean square displacements are $O(c_j'^{1/6}\sqrt{\log c'_j})$. These are statements about dimensions; the full spin law is treated in \ref{sd:spinmoment} below.
+
+The premise holds for any sequence of measures near the certified optimum on closed swap-invariant $\Omega_j\subset E_{B_j}$ containing the Liouville quadrant or the integer-spin Liouville cone $\Omega_0^{\mathbb Z}$: namely if $\liminf_j(\tau_j-T_{\Omega_j}^{\mathcal B})/c_j'^{1/3}\ge0$, as for the optimisers of \ref{sd:SD}. Only this inequality is used, and $\nu_j$ need not be carried by $\Omega_j$: monotonicity in the cone gives $T^{\mathcal B}_{\Omega_j}\ge T^{\mathcal B}_{\Omega}$ for the quadrant or cone $\Omega\subset\Omega_j$, and $T^{\mathcal B}_{\Omega}\ge T_*(c_j')-o(c_j'^{1/3})$ by \ref{s4:S4} or \ref{isl:main}. Neither spin quantisation nor a cone inclusion is needed once the scalar gap premise is known.
+\end{result}
+\begin{proof}
+At $\beta_L=\beta_R$ the test $X_{\boldsymbol\beta}$ is $\Xi_\beta(t_L+t_R)$. The diagonal vacuum is the scalar Virasoro vacuum, and the Laplace condition gives a locally finite marginal with all positive-temperature Laplace transforms. Thus \eqref{sd:eSD1} implies scalar crossing, and the gap hypothesis is precisely that of \ref{sr:Sigma}. For the named cones, inclusion of the smaller cone and $\mathcal B\subset\overline{\mathcal A}_{\rm spin}$ imply $T_{\Omega_j}^{\mathcal B}\ge T_*(c'_j)-o(c_j'^{1/3})$ by \ref{isl:main} or \ref{s4:S4}, respectively. Near-optimality then gives the required scalar premise.
+
+For the concentration clauses, the marginal is a scalar crossing measure supported in $[\tau_j,\infty)=[T_V(c'_j)-\eta_j,\infty)$, so $\eta_j\ge0$ by maximality of $T_V$, and $\eta_j=o(c_j'^{1/3})$ by the gap premise and the $O(1)$ scalar law; thus \suppref{dsl:hb-mass} applies in the canonical case ($m_0=1$, $B_n=T_V$, nodes $a_k$). On the first window $W$ it bounds $\int_W(t-T_V)_+\,d\mu_j\le C_r\eta_j$, while $(t-T_V)_-\le\eta_j$ on the support, so $\int_W|t-T_V|\,d\mu_j\le(C_r+\mu_j(W))\eta_j$. The normalised cluster mass $\mu_j(W)$ tends to $\operatorname{Ai}'(a_1)^{-2}>0$ by the vague limit (the window endpoints avoid the nodes), so dividing by it gives the mean absolute displacement $O(\eta_j)$; the later clusters follow in the same way from the second-moment bound. At the continuous-spin optimum \ref{s4:S4} gives $\tau_j\ge T_*(c'_j)-C_-\log c'_j$, and the scalar upper bound gives $T_V(c'_j)\le T_*(c'_j)+O(1)$, so $\eta_j=O(\log c'_j)$; for a sequence that is only near-optimal at Airy order the rates are those in $\eta_j$.
+\end{proof}
+
+The same diagonal argument applies to prescribed HB dimension sites: if a dimension marginal has the scalar constrained support and near-optimal terminal threshold of \ref{pmix:rigidity}(c), its normalised limit is the corresponding HB quadrature measure. This is an implication about the marginal, not an assertion that the scalar HB boundary is attainable with spin constraints.
+
+The dimension marginal alone does not determine the conditional spin law.
+The transverse hierarchy gives its Gaussian limit at every fixed cluster
+(\ref{sd:spinmoment}). Attainment of the scalar Clark curve with spin
+constraints remains open.
+
+\subsection*{2. Transverse crossing}
+
+In logarithmic temperatures the hierarchy is diagonal in modular
+weight. For equal chiral weights $w/2$ (Virasoro: $w=1$), put
+$\mathcal Z(b,\theta)=\widehat Z(be^\theta,be^{-\theta})$, including
+the signed vacuum, and $q=2\pi b$. Crossing reads
+$\mathcal Z(b,\theta)=b^{-w}\mathcal Z(1/b,-\theta)$, so
+\begin{equation}\label{sd:log-transverse}
+ G_k(b):=(-q)^{-k}\partial_\theta^k\mathcal Z(b,0),\qquad
+ G_k(b)=(-1)^k b^{-(w+2k)}G_k(1/b).
+\end{equation}
+The leading term of $G_k$ is the Laplace transform of the $k$th
+spin moment, and its lower terms are Volterra integrals of lower
+spin moments. This triangular structure is the basis of
+\ref{sd:spinmoment}.
+
+For the explicit second-order Virasoro constraint in Cartesian
+temperatures, let $F(b,s)=\widehat Z(b+s,b-s)$ include the signed vacuum descendants,
+and write $F_0(b)=F(b,0)$ and $Y(b)=\partial_s^2F(b,0)$.
+Since $\mathcal Z(b,\theta)=F(b\cosh\theta,b\sinh\theta)$, one has
+$(2\pi)^2G_2=Y+F'_0/b$. Inserting this into
+\eqref{sd:log-transverse} and differentiating
+$F_0(b)=b^{-1}F_0(1/b)$ gives, without assuming left-right symmetry,
+\[
+ Y(b)=b^{-5}Y(1/b)+b^{-3}F_0(1/b)+2b^{-4}F_0'(1/b).\label{sd:eSD3}
+\]
+At $b=1$ this is the scalar first-derivative equation; its derivative is
+\[
+ 2Y'(1)+5Y(1)+2F_0''(1)-\tfrac32 F_0(1)=0.\label{sd:eSD4}
+\]
+Equivalently the full signed spectral measure, with $j=t_L-t_R$, satisfies
+\[
+ \int e^{-2\pi t}\bigl[4\pi^2(5-4\pi t)j^2+8\pi^2t^2-\tfrac32\bigr]d\mu(t,j)=0.\label{sd:eSD5}
+\]
+Equation \eqref{sd:eSD4} follows by differentiating \eqref{sd:eSD3} and
+using $F_0'(1)=-F_0(1)/2$. Laplace differentiation gives \eqref{sd:eSD5}.
+A spin completion must satisfy this constraint in addition to the radial
+crossing and total-mass aliasing equations.

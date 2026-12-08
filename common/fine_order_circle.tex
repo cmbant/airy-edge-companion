@@ -1,0 +1,71 @@
+\begin{result}[Two signed moments and a good Airy circle]{Lemma}\label{fs:circle}
+Let $A\asymp n^{1/3}$, let $F$ be holomorphic on a neighbourhood of $|u|\le A^2$ and real on the real axis, and fix an integer $m\ge2$. Set
+\[
+ G(w)=(1-w^2/A^2)^m w F(-w^2)e^{4iw^3/3}
+ \quad (|w|\le A,\ \Impart w\ge0).
+\]
+Writing $\mathcal C_A$ for the upper semicircle, suppose
+\begin{equation}\label{fs:circle-hyp}
+ \int_{\mathcal C_A}|G|\,|dw|\le C/A,\qquad
+ \int_{-A}^A t^2|G(t)|\,dt\le CA.
+\end{equation}
+In particular, \eqref{fs:circle-hyp} follows with $m=12$ from the ordinary two-edge envelope on $|u|=A^2$: assume $\int_0^{A^2}v|F(-v)|\,dv\le CA$, and for $u=A^2e^{i(\pi-2\varphi)}$, $0<\varphi\le\pi/2$,
+\[
+ \frac{|F(u)|}{e(u)}\le C A^{-3}(\sin\varphi)^{-3/2}
+ \quad(\sin\varphi\ge D_0 n^{-1/12}),
+\]
+with fixed $D_0>0$, and on the remaining wedge either $\frac{|F|}{e}\le C(A\sin\varphi)^{-1/2}$ (type I) or $\frac{|F|}{e}\le C A^{-2}(\sin\varphi)^{-1}e^{\upsilon_n A\sin\varphi}$ (type II), where $0\le\upsilon_n\le Cn^{-1/3}\log n$.
+
+Fix $r_*\asymp A$ with $3r_*\le A/2$. Suppose $I_n$ is a real-symmetric holomorphic chart on a neighbourhood of $|u|\le4r_*^2$ with
+$I_n(u)-u=O(n^{-1/3})$, $I_n'(u)=1+O(n^{-1})$ there. Then, for large $n$, there is a good Airy radius $R\in[r_*^2,4r_*^2]$ (in the sense of \mainref{ap:E2}) with
+\begin{equation}\label{fs:circle-concl}
+ \oint_{|u|=R}\frac{|F(u)|}{e(u)}\,|du|
+ +\oint_{|u|=R}\frac{|F(I_n(u))I_n'(u)|}{e(u)}\,|du|=O(n^{-1/3}),
+ \qquad e(u)=\exp(-\tfrac43\operatorname{Re} u^{3/2}).
+\end{equation}
+The power is principal. The constants are uniform when the hypotheses are uniform.
+\end{result}
+\begin{proof}
+For the sufficient conditions, unfold $u=-w^2$ and use reality on the reflected half. On the covered arc $w=Ae^{i\theta}$, $|G(w)|\le C_m A^{-2}(\sin\theta)^{m-3/2}$, so its integral is $O(A^{-1})$. On the uncovered arc put $d=D_0n^{-1/12}$. The two a-priori bounds give integrals $O_m(A^{3/2}d^{m+1/2})$ and $O_m(d^m)$ respectively, since $\upsilon_n A d=O(n^{-1/12}\log n)$. Both are $O(A^{-1})$ for $m=12$. On the diameter the squared moment is $\int_0^{A^2}v(1-v/A^2)^m |F(-v)|\,dv\le CA$. This proves \eqref{fs:circle-hyp} without sharpening the angular cutoff.
+
+The functions $w^jG(w)$ are holomorphic on the half-disc and continuous on its closure. Cauchy's theorem and the first bound of \eqref{fs:circle-hyp} give
+\[
+ \left|\int_{-A}^A t^jG(t)\,dt\right|\le CA^{j-1}\qquad(j=0,1).
+\]
+Put $T_0=r_*/4$ and $\mathcal N_+=\{r_*/2\le |z|\le3r_*,\ \Impart z>0\}$.
+On the far diameter $|t|>T_0$, $\int |t|^j|G(t)|\,dt\le CA T_0^{j-2}=O(A^{j-1})$ by the second bound in \eqref{fs:circle-hyp}. Thus the same signed bounds hold on $[-T_0,T_0]$. For $z\in\mathcal N_+$ expand the near-diameter Cauchy kernel exactly as
+\[
+ \frac1{t-z}=-\frac1z-\frac t{z^2}+\frac{t^2}{z^2(t-z)}.
+\]
+Since $|t-z|\ge r_*/4$, the two signed moments and the absolute second moment give an $O(A^{-2})$ contribution to $G(z)$. The outer arc has distance at least $A/2$ and mass $O(A^{-1})$, so gives the same bound. For the far diameter use
+$\int_{\mathcal N_+}|t-z|^{-1}\,dA(z)\le 6\pi r_*$ uniformly in $t$ (the radially decreasing kernel is maximised, at fixed area, by a disc centred at $t$). Its mass is $O(A^{-1})$. Cauchy's formula therefore implies $\int_{\mathcal N_+}|G|\,dA=O(1)$.
+
+Write $\mathsf G_0(w)=wF(-w^2)e^{4iw^3/3}$. The taper in $G$ is bounded away from zero on $\mathcal N_+$.
+For $w$ in the upper half-plane, $u=-w^2$ unfolds both half-circles and $\left|e^{4iw^3/3}\right|=e(u)^{-1}$, $|du|=2|w|\,|dw|$. The chart preserves the two half-planes because
+$\Impart I_n(x+iy)=\int_0^y\Rl I_n'(x+it)\,dt$, with $\Rl I_n'>0$.
+On $\mathcal A_+=\{r_*\le|w|\le2r_*,\ \Impart w>0\}$ the map
+$w\mapsto\widetilde w=\sqrt{-I_n(-w^2)}$ with root in the upper half-plane is injective: $I_n$ is injective by integrating its derivative along segments in the disc. Here $\widetilde w=w(1+O(n^{-1}))$ and $\widetilde w'=w I_n'(-w^2)/\widetilde w=1+O(n^{-1})$. Its image lies in $\mathcal N_+$. The principal powers on the respective half-planes satisfy $|I_n(u)^{3/2}-u^{3/2}|\le C\sqrt{|u|}\,n^{-1/3}=O(1)$ on the annulus (integrate along the segment joining the two points, which stays in the same half-plane and away from zero). Hence $e(I_n(u))\asymp e(u)$ there. The shifted unfolding integrand is bounded by $C|\mathsf G_0(\widetilde w)|$.
+Writing $\eta(R)$ for the left side of \eqref{fs:circle-concl}, integrate at $R=r^2$ and change area variables to get
+\[
+ \int_{r_*}^{2r_*}\eta(r^2)\,dr
+ \le C\int_{\mathcal A_+}(|\mathsf G_0(w)|+|\mathsf G_0(\widetilde w)|)\,dA(w)
+ \le C'\int_{\mathcal N_+}|G|\,dA=O(1).
+\]
+Finally the set $|\sin(2r^3/3+\pi/4)|\ge1/\sqrt2$ in $[r_*,2r_*]$ has length at least $r_*/3$ for large $n$: the good fraction in each full period is $1/2$ in phase coordinates, the phase derivative $2r^2$ changes by a relative $O(r_*^{-3})$ per period, and the two incomplete periods have total length $O(r_*^{-2})$. Every $R=r^2$ from this set is good by \mainref{ap:E2}. Averaging over it gives \eqref{fs:circle-concl}.
+\end{proof}
+
+\begin{result}[Signed oscillatory Airy defect on a good circle]{Lemma}\label{fs:osc-defect}
+Let $R$ be a good Airy radius, sufficiently large, $e(u)=\exp(-\frac43\Rl u^{3/2})$ the Airy envelope, and $f$ real-symmetric and holomorphic on a neighbourhood of $|u|\le R$. Put $\eta_f=\oint_{|u|=R}|f|/e\,|du|$, $E(u)=4u^{3/2}/3$ (upper branch), $S(v)=\sin(4v^{3/2}/3)$, and $D(u)=-\pi(\Ai\Bi)'(u)+\mathbf1_{u<0}S(-u)$. If $W$ is real-symmetric and holomorphic on the same disc, with $|W(Re^{i(\pi-2\varphi)})|\le C\sin^2\varphi$, then
+\[
+ \begin{aligned}
+ P_R(Wf)-I_R(Wf)&=-2\int_0^R W(-v)f(-v)S(v)\,dv+O(R^{-3/2}\eta_f),\\
+ \left|\int_{-R}^R fD\right|&\le C R^{-3/2}\eta_f,\qquad
+ \left|\int_{-R}^R f\Ai\Bi\right|\le C R^{-1/2}\eta_f .
+ \end{aligned}
+\]
+\end{result}
+\begin{proof}
+On the upper semicircle set $h_+=\Ai+i\Bi$. By the connection formula $h_+(u)=2e^{i\pi/3}\Ai(ue^{-2\pi i/3})$ (DLMF~9.2.11~\cite{DLMF}), the rotated argument has phase in $[-2\pi/3,\pi/3]$ and its principal $3/2$ power equals $-u^{3/2}$. The uniform Airy and derivative expansions (DLMF~9.7.5--9.7.6) therefore give $h_+^2=-\pi^{-1}u^{-1/2}e^E(1+O(R^{-3/2}))$ and $(h_+^2)'=-2\pi^{-1}e^E(1+O(R^{-3/2}))$. The imaginary parts on the diameter of $h_+^2$ and $-\pi(h_+^2)'/2-e^E$ are $2\Ai\Bi$ and $D$. The two functions are holomorphic in the open upper half-disc and continuous on its closure. Their arc bounds are respectively $CR^{-1/2}/e(u)$ and $CR^{-3/2}/e(u)$, so Cauchy's theorem gives the last two estimates.
+
+For the first, \mainref{ap:thmD} gives $P_R(Wf)-I_R(Wf)=-\Impart A_+$ with $A_+=\int_{\rm upper} Wf R_+\,du$ and $R_+=-ih_+/\Ai$. Write $u=Re^{i(\pi-2\varphi)}$. For $\Rl u\ge -R/2$, the ordinary Airy expansion for $\Ai(u)$ and the rotated one for $h_+$ give $R_+=2e^E(1+O(R^{-3/2}))$. If $\Rl u<-R/2$ and $\varphi\ge R^{-3/4}$, then $\Rl E=-\frac43R^{3/2}\sin(3\varphi)\le-cR^{3/4}$. Use $\Ai(u)=-\omega^2\Ai(\omega^2u)-\omega\Ai(\omega u)$, $\omega=e^{2\pi i/3}$, with the principal arguments of $\omega^2u,\omega u$ respectively in $[0,\pi/3]$ and $[-2\pi/3,-\pi/3]$. The two rotated expansions have leading exponentials $e^{E/2}$ and $e^{-E/2}$, and the latter term in the connection formula has leading coefficient $(2\sqrt\pi)^{-1}u^{-1/4}$. The former is relatively $O(e^{-cR^{3/4}})$. Thus the same approximation to $R_+$ holds there. On the remaining cap the good-circle bound gives $|R_+|\le C|e^E|$ and $|W|\le CR^{-3/2}$. Hence $A_+=\int_{\rm upper}2Wf e^E\,du+O(R^{-3/2}\eta_f)$. Deform to the diameter (with reversed orientation); $\Impart e^{E(-v)}=-S(v)$ and $e^E$ is real on the positive axis. This proves the formula.
+\end{proof}

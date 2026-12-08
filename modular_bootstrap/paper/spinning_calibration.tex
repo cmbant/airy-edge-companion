@@ -1,0 +1,87 @@
+\providecommand{\SP}[1]{\noteref{}{#1}}\providecommand{\SFour}[1]{\noteref{}{#1}}
+\emergencystretch=3em
+\section{Calibration of the spinning transverse projection}\label{scal:sec}
+
+This section proves the calibration step of the spinning bootstrap, which is used in Appendix~\ref{s4:sec} of the article to control the vacuum defect of the transverse projection, and the bounded inverse used with it; the vacuum error of the calibrated projection is \SFour{\ref{s4:2.3}} (recalled in Section~\ref{scal:sec2} below), and non-vanishing, the complex Langer bound and the finite-charge transfer of the calibrated scalar are \SFour{\ref{s4:4.3}, \ref{s4:5.1} and \ref{s4:6.1}}. Recalled: \SP{\ref{spinnotes:S21}--\ref{spinnotes:S24}} (weighted control, the slice/telescoping localization and the Cardy weight formula). Put $n=c'$, $k=2\pi/3$, $s_*=\xi_*^2$, $\sigma=1/20$.
+
+\subsection{Explicit calibration}\label{scal:sec1}
+
+For $x>0$ define
+\[
+ F(x)=1-e^{-4\pi x},\quad \phi(x)=\tanh^2(x/2)/F(x),\quad
+ \alpha_1=-\frac{2\xi_*}{1+\xi_*^2}+\frac4{\sinh\xi_*}-\frac{8\pi}{e^{4\pi\xi_*}-1}.
+\]
+Let $h_b(d)$ be the kernel of \SP{\ref{spinnotes:S23}}, and set
+\[
+ h_b^{\rm cal}(d)=h_b(d)\,e^{-\alpha_1(b^2-s_*)/(2\xi_*)-(b^2-s_*)^2},\qquad
+ G_{\rm cal}(b)=4F(\xi_*)^2\int_{\mathbb R}h_b^{\rm cal}(d)\,\mathcal G(b+d,b-d)\,dd. \label{scal:eC1}
+\]
+The fixed prefactor in \eqref{scal:eC1} is essential: the probability-normalized projection of \SP{\ref{spinnotes:S23}} does not reproduce the vacuum weight at the edge. It changes none of the strip, positivity or integrability properties of \SP{\ref{spinnotes:S23}}, except their absolute constants.
+
+For $I_{\rm cal}=\int a e^{nk|\xi|}G_{\rm cal}(\xi)\,d\xi$, symmetrize the adjoint weight under $\xi\leftrightarrow d$, which is a $D_4$ symmetry. Writing the result as a density with respect to $dx_L\,dx_R=2\,d\xi\,dd$, its ratio to $w_c(x_L)w_c(x_R)$ is $R_c(\xi,d)$. The prefactor $4$ in \eqref{scal:eC1} is the product of this Jacobian factor $2$ and a factor $2$ from the symmetrization under $\xi\leftrightarrow d$; with $F(\xi_*)^2$ it normalises $R_c(\xi_*,0)\to1$ \eqref{scal:eC3}. It suffices to work in $\xi\ge|d|$, with $x_L=\xi+d$, $x_R=\xi-d$.
+
+\begin{result}{Proposition}\label{scal:C1}
+Uniformly for $c\ge40$,
+\[
+ 0\le R_c(\xi,d)\le e^{-\frac12(\xi^2-s_*)^2-d^2/\sigma^2}+C/n\le1+C/n. \label{scal:eC2}
+\]
+Near $(\xi_*,0)$,
+\[
+ R_c(\xi,d)=1+O\bigl((\xi-\xi_*)^2+d^2+n^{-1}\bigr). \label{scal:eC3}
+\]
+All constants are absolute; the $D_4$ copies give the corresponding statements on the other chambers.
+\end{result}
+\begin{proof}
+The exact Cardy factor is
+\[
+ w_c(x)=\sqrt a\,e^{nk|x|/2}F_c(|x|),\qquad
+ F_c(x)=(1-e^{-\pi n(1+\gamma_a)x/3})(1-e^{-\pi n(1-\gamma_a)x/3}).
+\]
+Write $\phi_c(x)=\tanh^2(x/2)/F_c(x)$, continuously extended at zero. Since $\pi n(1-\gamma_a)/3=8\pi/(1+\gamma_a)=4\pi(1+O(n^{-1}))$,
+\[
+ (1-C/n)\phi(x)\le\phi_c(x)\le\phi(x)+C/n,\qquad0\le\phi(x)\le\min(1,Cx). \label{scal:eC4}
+\]
+Upper: $F_c(x)\ge(1-e^{-bnx})F(x)$ for an absolute $b>0$, and $\phi(x)/(e^{bnx}-1)\le C/n$. Lower: $(1-e^{-\lambda x})/(1-e^{-4\pi x})\le\lambda/(4\pi)$, $\lambda\ge4\pi$.
+
+The limiting unsymmetrized ratio is
+\[
+ R_\infty(\xi,d)=\frac{1+s_*}{1+\xi^2}\,
+ \frac{\phi(\xi+d)\phi(\xi-d)}{\phi(\xi_*)^2}\,
+ e^{-d^2/\sigma^2-\alpha_1(\xi^2-s_*)/(2\xi_*)-(\xi^2-s_*)^2}. \label{scal:eC5}
+\]
+Its transverse maximum is at $d=0$, because
+\[
+ (\log\phi)''(x)=-\frac{2\cosh x}{\sinh^2x}+\frac{4\pi^2}{\sinh^2(2\pi x)}<0,
+\]
+by $\sinh(2\pi x)\ge2\pi\sinh x$. The same inequality shows $(\log\phi)'=2/\sinh x-4\pi/(e^{4\pi x}-1)>0$. Put $A(s)=\log\frac{1+s_*}{1+s}+2\log\frac{\phi(\sqrt s)}{\phi(\xi_*)}$. Then $A(s_*)=0$, $A'(s_*)=\alpha_1/(2\xi_*)$, and
+\[
+ A''(s)=\frac1{(1+s)^2}+\frac{(\log\phi)''(\sqrt s)}{2s}-\frac{(\log\phi)'(\sqrt s)}{2s^{3/2}}\le1.
+\]
+Taylor's inequality gives $\log R_\infty(\xi,d)\le-\tfrac12(\xi^2-s_*)^2-d^2/\sigma^2$. At the edge the gradient of $\log R_\infty$ vanishes, giving quadratic contact.
+
+For the exact first term replace both $\phi$'s by $\phi_c$; \eqref{scal:eC4} changes the global upper bound by $O(n^{-1})$. The second, symmetrized term has the factor $e^{-nk(\xi-|d|)}\phi_c(\xi-|d|)$, its other factors being uniformly bounded (its Gaussian is $e^{-\xi^2/\sigma^2}$, its quartic calibration is bounded in $d$). By \eqref{scal:eC4} it is at most $Ce^{-nkq}(q+n^{-1})\le C/n$, $q=\xi-|d|\ge0$, and is exponentially small near the edge. This proves \eqref{scal:eC2}--\eqref{scal:eC3}, including the finite-$c$ axis limit.
+\end{proof}
+
+\subsection{The vacuum error}\label{scal:sec2}
+
+The vacuum error of the calibrated projection is \SFour{\ref{s4:2.3}}, proved there from \ref{scal:C1} and the tip localisation \SFour{\ref{s4:2.1}} (recalled): under the standing hypothesis \eqref{s4:eH} of Appendix~\ref{s4:sec} of the article (Section~\ref{s4:sec0.4}),
+\[
+I_{\rm cal}\le-\Phi_{\rm vac}-c_\sigma V_++C n^{-2/3}(\log n)^{2/3}M_2[\Phi],
+\]
+with $V_+\ge0$ the positive-mass angular variance \eqref{s4:eP.1} (degree-one homogeneous in $\Phi$, so the inequality holds for every $M_2$). No sign of $\Phi_{\rm vac}$ is used in this inequality; under the slack vacuum bound $\Phi_{\rm vac}\ge-n^{-1}M_2[\Phi]$ of \eqref{s4:eH} it gives $I_{\rm cal}\le(C+1)n^{-2/3}(\log n)^{2/3}M_2[\Phi]$ (\SFour{\ref{s4:2.3}}). The inequality is \textbf{one-sided}; non-vanishing of the calibrated scalar is \SFour{\ref{s4:4.3}}. \SP{\ref{spinnotes:S22}, \ref{spinnotes:S22b}} and \SFour{\ref{s4:3.3}--\ref{s4:3.4}} (a full-strip difference-kernel estimate, fixed-Airy-window tightness of the negative Jordan mass, local-to-global vanishing) use \ref{scal:C1} and \eqref{scal:eC3} unchanged.
+
+\subsection{A bounded inverse away from the axes}\label{scal:sec3}
+
+\begin{result}{Lemma}\label{scal:C3}
+Put $K_r=\{x_L,x_R\ge r\}$, $r>0$, and $\lambda=\gamma_a^{-1}$. The weighted outward telescoping of \SP{\ref{spinnotes:S22}} has a constant independent of $c$ on this set:
+\[
+ \int_{K_r}|\mathcal G|w_cw_c\le(1-e^{-4\pi r})^{-2}\|\Delta_a\mathcal G\|_{L^1(w_c\otimes w_c)}. \label{scal:eC7}
+\]
+The part with $m+\ell\ge N$ is at most $C_r(N+1)e^{-4\pi rN}\|\Delta_a\mathcal G\|_{L^1(w_c\otimes w_c)}$.
+\end{result}
+\begin{proof}
+After each change of variables, monotonicity of $w_c(x)e^{-\pi nx/3}$ gives the ratio
+\[\exp[-(\pi n/3)r(\lambda^m+\lambda^\ell-2)]\le e^{-4\pi r(m+\ell)},\]
+since $n(\lambda-1)\ge12$. The Jacobian is at most one. Sum the geometric series and use the finite telescoping identity and Fatou, as in the proof of \SFour{\ref{s4:2.1}}.
+\end{proof}
+

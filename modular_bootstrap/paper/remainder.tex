@@ -1,0 +1,279 @@
+\providecommand{\ktip}{k_{\mathrm{tip}}}\providecommand{\Wref}{W_{\mathrm{ref}}}\providecommand{\Vref}{V_{\mathrm{ref}}}
+\providecommand{\Mwt}{M_{\mathrm{wt}}}\providecommand{\FKc}{\mathrm{FK}_c}\providecommand{\lref}{\ell^{\mathrm{ref}}}
+\providecommand{\cfac}{\frac{\cosh(\pi/2)}{2\pi\sqrt\kappa_{\mathrm{comb}}}\ktip^{-1/3}}\providecommand{\sech}{\operatorname{sech}}\providecommand{\eps}{\varepsilon}\providecommand{\Rl}{\operatorname{Re}}\providecommand{\wt}{\widetilde}
+\emergencystretch=3em
+\providecommand{\bl}{\bigl}\providecommand{\br}{\bigr}\providecommand{\Bl}{\Bigl}\providecommand{\Br}{\Bigr}
+\providecommand{\lc}{\lambda_c}\providecommand{\vac}{\mathrm{vac}}\providecommand{\rf}{\mathrm{ref}}\providecommand{\cK}{\mathcal K}\providecommand{\Pg}{\tilde\Psi_g}\providecommand{\cth}{c'^{-1/3}}\providecommand{\ctt}{c'^{-2/3}}
+
+\section{The Langer chart, the hole floor and lower-bound stability}\label{rem:sec}
+
+This section supplies the Langer coordinate and the comb-to-Airy identity (Section~\ref{rem:s1}), two analytic tip and hole-floor lemmas for the reference comb (Section~\ref{rem:s2}), and the stability of the Airy equality case together with the Langer-disc envelope (Section~\ref{rem:s3}). \ref{rem:thmL} recalls the holomorphic envelope of the rescaled density on the full Langer disc (the case $w=1$ of \ref{ft:PP}), and \ref{rem:corL} the resulting effective slope and violation size for weakly feasible tests (\ref{ft:PP}(1)--(3) and \ref{teb:quant_c1} at $\alpha=0$); both are proved in \ref{ft:PP}. The sharp spinless upper bound is \ref{cts:transfer}.
+
+\subsection{Langer coordinate and the comb-to-Airy identity}\label{rem:s1}
+
+\begin{result}[comb-to-Airy normalisation constant]{Proposition}\label{rem:P1.1}
+$C_*=4\pi\sqrt\kappa_{\mathrm{comb}}=4\pi(3\pi/2)^{1/3}=21.0680128515$, $\kappa_{\mathrm{comb}}=(3\pi/2)^{2/3}$ ($\log C_*=3.0477559116$).
+\end{result}
+This is the normalization determined in \ref{ut:ID}, by matching the Airy asymptotics on the positive real axis. The constant $\kappa_{\mathrm{comb}}=(3\pi/2)^{2/3}$ is the comb-transfer normalization (with the scale $\lambda_c=(k_{\mathrm{tip}}c')^{-2/3}$); it is not the Airy scale $(3K_{\mathrm{tip}}/4)^{2/3}$, which the main text calls $\kappa$ and the appendices $\beta$.
+
+\begin{remarkx}[Cardy weight]{Lemma}\label{rem:cardy}
+The real-axis positivity and uniform Cardy asymptotic used below are the spinless Bessel estimates in \ref{vlo:Bessel}(a),(c). Their two consequences used in \ref{ut:W} and~\ref{ut:T}: put $t=c'x^2/3$, $L(x)=2\pi x/3$, $\lambda=\lc$, $x=\xi_*+\lambda\sigma$, so that $dt=\tfrac23c'x\,dx=\tfrac23c'x\lambda\,d\sigma$ and, by \ref{vlo:Bessel}(c), $V(t)e^{-c'L(x)}\,dt=\bigl[(1-e^{-4\pi x})^2+O_{x_0}(c'^{-1})\bigr]\,c'^{1/2}x^{1/2}(\sqrt3\,\pi)^{-1}\,dx$ for $x\ge x_0$. Hence, for fixed $r_0>0$ and $c$ large, $V>0$ and $V(t)e^{-c'L(x)}\sech^2(\pi x/2)\,dt=\tfrac{c'^{1/2}\lambda}{\sqrt3\,\pi}\sqrt x\,(1-e^{-4\pi x})^2\sech^2(\pi x/2)\bigl(1+O(c'^{-1})\bigr)\,d\sigma\le C(r_0)\,FV_c\,d\sigma$ uniformly on $\xi_*/2\le x\le\xi_*+r_0$ ($FV_c$ of \ref{ut:s5} of the upper transfer, with $\mathfrak q=1$); and, for fixed $x_0>0$ and $c$ large, $V(t)e^{-c'L(x)}\,dt\le c'^{1/2}x^{1/2}\,dx$ on $x\ge x_0$ (the bracket lies in $[0,2]$ and $2/(\sqrt3\,\pi)<1$).
+\end{remarkx}
+
+\begin{result}[Langer coordinate and admissible comb designs]{Proposition}\label{rem:P1.2}
+(1) Let $r=x-\xi_*$, $u(r)=\sinh(\pi(\xi_*+r))-1$, $H(r)=(4/(3\pi))(u/r)^{1/2}\int_0^1 2\,dt/(2+ut^2)^{1/2}$, $J(r)=\int_0^1 2t^2H(rt^2)\,dt$ and $\tau(\xi_*+r):=r(J(r)/(2\ktip))^{2/3}$.
+Then $\tau$ is real-analytic on $(0,\infty)$, $\tau(\xi_*)=0$, $\tau'(\xi_*)=1$, $\tau'>0$, and $N(x)=\ktip\tau(x)^{3/2}$ ($x\ge\xi_*$), $-(U+L)(x)=2\pi \ktip|\tau(x)|^{3/2}$ ($0<x\le\xi_*$).
+
+(2) Fix $r_0>0$ and put $X:=[\xi_*/2,\xi_*+r_0]$, $\lambda=\lc$, $\sigma=\tau(x)/\lambda$. Let $\chi^{\rf}_k:=\tau^{-1}(\lambda\Phi_k)\equiv\chi_k$ (since $c'N(\chi_k)=k-\tfrac14=c'\ktip(\lambda\Phi_k)^{3/2}$), $\lref_k:=\chi_{k+1}-\chi_k$. A \emph{design} consists of sites $\sigma_k>0$ ($k\ge 1$) with $c_\sigma k^{-1/3}\le\sigma_{k+1}-\sigma_k\le C_\sigma k^{-1/3}$ and $|\sigma_k-\Phi_k|\le C_{\mathrm{sh}}k^{-4/3}$ (for instance the sites of the fixed designs $D(N,\eta_*,d)$ of Section~\ref{ut:design} of the upper transfer, which satisfy this by \ref{ut:Z}) and heights $0\le\eta_k\le\tfrac14$. Let $B_D$ have a simple zero at $\chi'_1:=\tau^{-1}(\lambda\sigma_1)$ and pairs $\chi'_k\pm i\eps'_k$, $\chi'_k:=\tau^{-1}(\lambda\sigma_k)$, $\eps'_k:=\eta_k\lref_k$ ($k\ge 2$), and let $W_D$ be the Airy product of \noteref{}{Section~\ref{ut:s5}} with sites $u_k=-\kappa_{\mathrm{comb}}\sigma_k$ and heights $\kappa_{\mathrm{comb}}\eta_k(\Phi_{k+1}-\Phi_k)$. Then, uniformly in $x\in X$ and in the design (constants depending on $r_0,c_\sigma,C_\sigma,C_{\mathrm{sh}}$ only),
+\[
+\log|B_D(x)|+c'L(x)=-\tfrac32\log\lambda-\tfrac32\cK_*(x)+\log\bl(C_*\kappa_{\mathrm{comb}}|W_D(-\kappa_{\mathrm{comb}}\tau(x)/\lambda)|\br)+O(\ctt),
+\]
+\[
+\cK_*(x):=\log\Bl[\frac{\tanh(\pi|x-\xi_*|/2)\tanh(\pi(x+\xi_*)/2)}{|\tau(x)|}\Br].
+\]
+The logarithmic identity is asserted away from the real zeros of $B_D$.
+Its exponentiated form, with the same uniform relative error
+$\exp(O(\ctt))$, extends to those zeros by continuity; this convention
+also applies to the identity for $h_0$ below.
+
+Since $h_0=\sech^2(\pi b/2)B_D$, $\lambda^{-3/2}=\ktip c'$ and $(2\sqrt2/(\pi\lambda))^{3/2}e^{-\frac32K_s}=\lambda^{-3/2}e^{-\frac32\cK_*}$ ($K_s:=\cK_*+\log(2\sqrt2/\pi)$), this reads
+\[
+|h_0(t(x))|e^{c'L(x)}\cosh^2(\pi x/2)=\Bl(\frac{2\sqrt2}{\pi\lambda}\Br)^{3/2}e^{-\frac32K_s(x)}C_*\kappa_{\mathrm{comb}}|W_D(-\kappa_{\mathrm{comb}}\tau(x)/\lambda)|\cdot\exp\bl(O(\ctt)\br).
+\]
+\end{result}
+\begin{proof}
+(1) $\int_0^1 2\,dt/(2+ut^2)^{1/2}$ equals $\operatorname{arccosh}(1+u)/\sqrt u$ ($u>0$) and $\arccos(1+u)/\sqrt{-u}$ ($-2<u<0$), so $H$ is real-analytic and positive. $H(0)=3\ktip$, so $J(0)=2\ktip$. The substitution $y=\xi_*+rt^2$ turns $N(x)=\tfrac12\int_{\xi_*}^x\rho_U$ ($\rho_U$ as in \ref{cmb:K0}) and $-(U+L)$ (the deficit formula of \ref{vlo:Gap}) into $\tfrac12 r^{3/2}J(r)$ and $\pi|r|^{3/2}J(r)$. Finally $\tau'>0$: $\tau'(\xi_*)=1$; on $x>\xi_*$, $\tfrac32\ktip\tau^{1/2}\tau'=N'=\tfrac12\rho_U>0$; on $0<x<\xi_*$, $\tau<0$ and $3\pi\ktip|\tau|^{1/2}\tau'=(U+L)'>0$ (\ref{vlo:Gap}).
+
+(2) \emph{Inputs.} Write $f_x(y):=\log|T_y(x)|=\log|\tanh(\pi(x-y)/2)|+\log\tanh(\pi(x+y)/2)$ ($x,y>0$), $\rho_U(y)=(4/(3\pi))\operatorname{arccosh}(\sinh\pi y)$ for $y\ge\xi_*$, the site map $a\mapsto\chi_a$ ($a\ge\tfrac14$) by $c'N(\chi_a)=a-\tfrac14$, so that $\tau(\chi_a)=\lambda(a-\tfrac14)^{2/3}$, $\chi_a'=2/(c'\rho_U(\chi_a))$, $\chi_a''=-\chi_a'^2(\log\rho_U)'(\chi_a)<0$ (so $\ell_k$ decreases in $k$), and $\varphi(a):=f_x(\chi_a)$.
+
+\begin{itemize}
+\item[(F1)] \emph{Langer coordinate.} $\tau$ is real-analytic on $(0,\infty)$ with $\tau'>0$ (part (1)); on compact subsets of $(0,\infty)$, $c\le\tau'\le C$ and $|\tau''|\le C$. Let $Y_1>\xi_*+r_0+1$ be such that $\tau(Y_1)\ge 2\tau(\xi_*+r_0)$. For $y\ge\xi_*+0.63$ the explicit formula gives $\rho_U\asymp 1+y$ and $0<\rho_U'\le C$, hence $N\asymp y^2$, $\tau=(N/\ktip)^{2/3}\asymp y^{4/3}$, $\tau'/\tau\asymp 1/y$, $|\tau''|\le C\tau/y^2$, $(\log\rho_U)'\le C/(1+y)$; in particular $\tau'\ge c_\tau>0$ on $[\xi_*/2,\infty)$ (on $(\xi_*,\infty)$ even $\tau'^3\ge 2/3$: $\tau'=\tau\rho_U/(3N)$, $N\le r\rho_U/2$ and $\rho_U^2\ge 9\ktip^2 r$; $\tau'$ is unbounded, $\asymp y^{1/3}$, so $\tau'\le C$ holds on compacts only). For $0<r:=y-\xi_*\le 0.63$, \ref{rem:analytictip} gives $\rho_U\ge 3\ktip r^{1/2}$ and $N\ge\ktip r^{3/2}$ (by $\Phi''\ge0$), $N\le C\ktip r^{3/2}$ (by the second estimate of \eqref{eq:rem:A-tip.1}), and $(\log\rho_U)'\le 1/(2r)+\pi/(4\sqrt2)$. With $c'\ktip\lambda^{3/2}=1$ this yields, for $c\ge c_0$: $\chi_a-\xi_*\le\lambda(a-\tfrac14)^{2/3}$ and, for $a\ge 1$, $\chi_a'\le C\lambda a^{-1/3}$ and $\chi_a'^2(1+(\log\rho_U)'(\chi_a))\le C\lambda a^{-4/3}$ while $\chi_a-\xi_*\le 0.63$; for $y\ge\xi_*+0.63$, $\chi_a'\le C/(c'(1+y))$. In particular $\ell_k\le\ell_1\le C\lambda$.
+\item[(F2)] \emph{The smooth part of the site weight.} $f_x(y)=\log|\tau(x)-\tau(y)|+\cK(x,y)$, $\cK(x,y):=\log Q(x,y)+\log\tanh(\pi(x+y)/2)$, $Q:=\tanh(\pi(x-y)/2)/(\tau(x)-\tau(y))$ (removable on the diagonal, $Q(x,x)=\pi/(2\tau'(x))$). $Q$ is real-analytic and positive on $(0,\infty)^2$ (numerator and denominator have the same sign and $\tau(x)-\tau(y)=(x-y)\int_0^1\tau'$), so $\cK$ is real-analytic, and $\cK(x,\xi_*)=\cK_*(x)$. For $x\in X$, $y\ge\xi_*$: $|\partial_y^j\cK(x,y)|\le C(1+y)^{-j}$, $j=1,2$. Proof: on $y\le Y_1$ by compactness; for $y\ge Y_1$, $\partial_y^j\log\tanh(\pi(y\pm x)/2)=O(e^{-\pi y})$ and $-\partial_y\log(\tau(y)-\tau(x))=-\tau'(y)/(\tau(y)-\tau(x))$, with $\tau(y)-\tau(x)\ge\tau(y)/2$, so (F1) bounds it and its $y$-derivative by $C/(1+y)$ and $C/(1+y)^2$.
+\item[(F3)] \emph{Exact comb.} By \ref{cmb:K1}(a),(b), $\log|B_D(x)|=f_x(\chi'_1)+\sum_{k\ge 2}\log q'_k$, $q'_k=|T_{\chi'_k+i\eps'_k}(x)T_{\chi'_k-i\eps'_k}(x)|=\prod_\pm(\sinh^2z_\pm+S_k^2)/(\cosh^2z_\pm-S_k^2)$, $z_-:=\pi(\chi'_k-x)/2$, $z_+:=\pi(\chi'_k+x)/2$, $S_k:=\sin(\pi\eps'_k/2)$. By \ref{cmb:K2}, $c'U(x)=c'\int\rho_Uf_x\,dy=2\int_{1/4}^\infty\varphi(a)\,da$, and $c'(U+L)=-2\pi|\sigma|_-^{3/2}$, $|\sigma|_-:=\max(-\sigma,0)$, by part (1) and $U=-L$ on $x\ge\xi_*$. Hence, for $x\in X$,
+\[
+\log|B_D(x)|+c'L(x)=\lim_{K\to\infty}\Bl\{f_x(\chi'_1)+\sum_{k=2}^K\log q'_k-2\int_{1/4}^{K+1/2}\varphi(a)\,da\Br\}-2\pi|\sigma|_-^{3/2}.
+\]
+\end{itemize}
+
+\emph{Step 1 (splitting).} Write $f_x(\chi)=\log|\tau(x)-\tau(\chi)|+\cK(x,\chi)$ and $\log q'_k=\log\bl((\tau(x)-\tau(\chi'_k))^2+\lambda^2\hat\eps_k^2\br)+2\cK(x,\chi'_k)+\Xi_k$, $\hat\eps_k:=\eta_k(\Phi_{k+1}-\Phi_k)$, which defines $\Xi_k$. In $\sigma$-units the logarithmic parts give $-\tfrac32\log\lambda$ (the net multiplicity $1+2(K-1)-2(K+\tfrac14)=-\tfrac32$) plus, exactly, the quantity whose limit in $K$, after adding $-2\pi|\sigma|_-^{3/2}$, is $\log\wt W_D(\sigma)$ of \noteref{}{\ref{ut:W}} (with $FQ_{A_K}(\sigma)=-2\int_{1/4}^{K+1/2}\log|\sigma-\Phi(a)|\,da$, $A_K^{3/2}=K+\tfrac14$). By \noteref{}{\ref{ut:ID}} (whose Step 4 and \ref{ut:G} apply to every design with $|\sigma_k-\Phi_k|\le Ck^{-4/3}$ and heights $\le\tfrac14$ of the gap), $\wt W_D(\sigma)=C_*\kappa_{\mathrm{comb}}|W_D(-\kappa_{\mathrm{comb}}\sigma)|$ for every real $\sigma$. Therefore the claim follows from the two bounds
+\begin{itemize}
+\item[(S)] $|\mathrm{Sm}_K(x)+\tfrac32\cK_*(x)|\le C\ctt$ uniformly in $K$, $\mathrm{Sm}_K:=\cK(x,\chi'_1)+2\sum_{k=2}^K\cK(x,\chi'_k)-2\int_{1/4}^{K+1/2}\cK(x,\chi_a)\,da$, and $\mathrm{Sm}_K$ converges as $K\to\infty$;
+\item[(\,$\Xi$\,)] $\sum_{k\ge 2}|\Xi_k|\le C\ctt$.
+\end{itemize}
+
+\emph{Step 2 (S).} Replacing $\chi'_k$ by $\chi_k$ changes $\mathrm{Sm}_K$ by at most $2\sup|\partial_y\cK|\sum_k|\chi'_k-\chi_k|\le C(\lambda/c_\tau)\sum_kC_{\mathrm{sh}}k^{-4/3}=O(\lambda)$ (F1, F2). For the reference sites,
+\[
+\mathrm{Sm}_K=\Bl[\cK(x,\chi_1)-2\int_{1/4}^{3/2}\cK(x,\chi_a)\,da\Br]+2\sum_{k=2}^K\Bl[\cK(x,\chi_k)-\int_{k-1/2}^{k+1/2}\cK(x,\chi_a)\,da\Br].
+\]
+On $[\tfrac14,\tfrac32]$, $0\le\chi_a-\xi_*\le 1.2\lambda$, so the first bracket is $-\tfrac32\cK(x,\xi_*)+O(\sup|\partial_y\cK|\lambda)$ (the weight $1-2\cdot(5/4)=-\tfrac32$). By the midpoint rule each term of the sum is at most $(1/24)\sup_{[k-1/2,k+1/2]}|\partial_a^2\cK(x,\chi_a)|$, and $\partial_a^2\cK(x,\chi_a)=\chi_a'^2[\cK_{yy}-(\log\rho_U)'\cK_y]$. By (F1), (F2) this is $\le C\lambda a^{-4/3}$ while $\chi_a-\xi_*\le 0.63$, whose sum over $k$ is $O(\lambda)$; for the cells beyond, it is $\le C(c'(1+y))^{-2}(1+y)^{-2}$, and since $da=\tfrac12c'\rho_U\,dy\le Cc'(1+y)\,dy$ and $y$ varies by $\le C\lambda$ over a cell, the sum is $\le Cc'^{-2}\int(1+y)^{-3}c'\,dy=O(c'^{-1})$. This gives (S).
+
+\emph{Step 3 ($\Xi$).} Exactly, with $B_k:=S_k^2/\sinh^2z_-$, $A_k:=\lambda^2\hat\eps_k^2/(\tau(x)-\tau(\chi'_k))^2$,
+\[
+\Xi_k=\bl[\log(1+B_k)-\log(1+A_k)\br]-\log\bl(1-S_k^2/\cosh^2z_-\br)+\log\bl(1+S_k^2/\sinh^2z_+\br)-\log\bl(1-S_k^2/\cosh^2z_+\br).
+\]
+(At $x=\chi'_k$, $A_k$ and $B_k$ are infinite, $z_-=0$; $\Xi_k$ is understood by continuity: $\log(1+B_k)-\log(1+A_k)\to\log(B_k/A_k)=O(\ell_k)$ there, by the first two facts of (iii) below, where $T_k=1$.)
+\begin{itemize}
+\item[(i)] The last three terms are bounded by $CS_k^2e^{-\pi|\chi'_k-x|}$, since $S_k^2\le\tfrac14$, $z_+\ge 0.6$ on $X$, and $S_k\le C\eps'_k\le C\ell_k$; as $\sum_k\ell_ke^{-\pi|\chi_k-x|}\le e^{\pi\ell_1}\int e^{-\pi|y-x|}\,dy\le C$ and $\ell_k\le\ell_1\le C\lambda$ (displacement $\le C\lambda$), their total is $O(\lambda)$.
+\item[(ii)] \emph{Distant pairs}, $|\chi'_k-x|\ge\delta_0$ ($\delta_0>0$ small and fixed). Here $B_k\le CS_k^2e^{-\pi|\chi'_k-x|}$ (as $\sinh^2z_-\ge c(\delta_0)e^{2|z_-|}$), total $O(\lambda)$ as in (i). Also $A_k=\hat\eps_k^2/(\sigma-\sigma_k)^2$ with $\hat\eps_k\le Ck^{-1/3}$, $|\sigma-\sigma_k|\ge c_\tau\delta_0/\lambda$ always, and $|\sigma-\sigma_k|\ge\sigma_k/2\asymp k^{2/3}$ once $\lambda\sigma_k\ge 2\tau(\xi_*+r_0)$, i.e. $k\ge K_1\asymp c'$. So $\sum A_k\le C\lambda^2\sum_{k<K_1}k^{-2/3}+C\sum_{k\ge K_1}k^{-2}\le C(\lambda^2c'^{1/3}+1/c')=O(c'^{-1})$. Since $|\log(1+B)-\log(1+A)|\le A+B$, the distant pairs contribute $O(\lambda)$.
+\item[(iii)] \emph{Near pairs}, $|\chi'_k-x|<\delta_0$ (all of them lie in a compact range of (F1)). Put $T_k:=A_k/(1+A_k)=\hat\eps_k^2/((\sigma-\sigma_k)^2+\hat\eps_k^2)$. Three facts: $\eps'_k\tau'(\chi'_k)=\lambda\hat\eps_k(1+\vartheta_k)$ with $|\vartheta_k|\le C\ell_k$ ($\tau'(\chi'_k)$ against its average over $[\chi_k,\chi_{k+1}]$, whose reciprocal is $\lref_k/(\lambda(\Phi_{k+1}-\Phi_k))$; F1); $S_k^2=(\pi\eps'_k/2)^2(1+O(\eps_k'^2))$; and $\sinh^2z_-=(\pi(\chi'_k-x)/2)^2(1+O((x-\chi'_k)^2))$, $\tau(x)-\tau(\chi'_k)=(x-\chi'_k)(\tau'(\chi'_k)+O(|x-\chi'_k|))$. Hence $B_k/A_k=1+O(|x-\chi'_k|+\ell_k)$, and since $|\log(1+Ar)-\log(1+A)|\le 2|r-1|A/(1+A)$ for $|r-1|\le\tfrac12$,
+\[
+|\log(1+B_k)-\log(1+A_k)|\le CT_k(|x-\chi'_k|+\ell_k).
+\]
+Now $|x-\chi'_k|\le c_\tau^{-1}\lambda|\sigma-\sigma_k|$ ($\tau'\ge c_\tau$ on $[\xi_*/2,\infty)$, which contains $x$ and $\chi'_k$), $\ell_k\le\ell_1\le C\lambda$, $\hat\eps_k\le C_0k^{-1/3}$, and $0\le T_k\le\min(1,\hat\eps_k^2/(\sigma-\sigma_k)^2)$. If $\sigma\le\sigma_1$, then $\sigma_k-\sigma\ge\sigma_k-\sigma_1\ge ck^{2/3}$ for all $k\ge 2$, so $T_k\le Ck^{-2}$ and $T_k|\sigma-\sigma_k|\le\hat\eps_k^2/|\sigma-\sigma_k|\le Ck^{-4/3}$, both summable over $k\ge 2$. If $\sigma>\sigma_1$, let $k_*\ge 1$ minimise $|\sigma-\sigma_k|$; for every $k\ne k_*$, $|\sigma-\sigma_k|\ge\tfrac12|\sigma_k-\sigma_{k_*}|\ge c_1|k-k_*|\max(k,k_*)^{-1/3}$ by the separation of the design. Splitting $k\ge 2$ into four ranges:
+\begin{itemize}
+\item[(1)] $k=k_*$ (if $k_*\ge 2$): $T_{k_*}\le 1$ and $T_{k_*}|\sigma-\sigma_{k_*}|\le\tfrac12\hat\eps_{k_*}\le\tfrac12C_0k_*^{-1/3}\le C_0$ (AM--GM);
+\item[(2)] $2\le k<k_*/2$: $|\sigma-\sigma_k|\ge\tfrac14c_1k_*^{2/3}$, so $\sum_{2\le k<k_*/2}T_k\le Ck_*^{-4/3}\sum_{k<k_*/2}k^{-2/3}\le C'k_*^{-1}\le C'$ and $\sum_{2\le k<k_*/2}T_k|\sigma-\sigma_k|\le Ck_*^{-2/3}\sum_{k<k_*/2}k^{-2/3}\le C'k_*^{-1/3}\le C'$;
+\item[(3)] $k_*/2\le k\le 2k_*$ ($k\ne k_*$): with $j:=|k-k_*|\in\{1,\dots,k_*\}$, $\hat\eps_k^2\le 4C_0^2k_*^{-2/3}$ and $|\sigma-\sigma_k|\ge c_2jk_*^{-1/3}$, giving $T_k\le Cj^{-2}$ and $T_k|\sigma-\sigma_k|\le\hat\eps_k^2/|\sigma-\sigma_k|\le C/(jk_*^{1/3})$; summing over $1\le j\le k_*$ gives $\sum T_k\le C'$ and $\sum T_k|\sigma-\sigma_k|\le 2Ck_*^{-1/3}(1+\log k_*)\le 6C$ (since $\sup_{t\ge 1}t^{-1/3}(1+\log t)<2$);
+\item[(4)] $k>2k_*$: $|k-k_*|>k/2$ and $\max(k,k_*)=k$ give $|\sigma-\sigma_k|\ge\tfrac14c_1k^{2/3}$, hence $T_k\le Ck^{-2}$ and $T_k|\sigma-\sigma_k|\le Ck^{-4/3}$, whose sums over $k>2k_*$ are bounded by $C'k_*^{-1}\le C'$ and $C'k_*^{-1/3}\le C'$.
+\end{itemize}
+Combining (1)--(4) gives $\sum_{k\ge 2}T_k(|\sigma-\sigma_k|+1)\le C$ uniformly in $\sigma$, so the near pairs contribute $O(\lambda)=O(\ctt)$.
+\end{itemize}
+
+\emph{Step 4.} By Steps 1--3 the claimed identity holds with error $O(\lambda)=O(\ctt)$.
+\end{proof}
+
+\subsection{Tip and hole-floor lemmas}\label{rem:s2}
+
+Two analytic lemmas for the reference comb near the tip: qualitative tip and quantile bounds, and the eight-neighbour hole floor used in Region II of every comb transfer (\ref{ut:II}, \ref{ut:T2}).
+
+\begin{result}[qualitative tip and midpoint bounds]{Lemma}\label{rem:analytictip}
+Write
+$\rho_U(\xi_*+r)=\frac4{3\pi}
+ \operatorname{arccosh}(\sinh(\pi(\xi_*+r)))$,
+$N(\xi_*+r)=\frac12\int_0^r\rho_U(\xi_*+s)\,ds$,
+and $\lambda=(k_{\mathrm{tip}}c')^{-2/3}$.
+The zero law gives
+\[
+ \rho_U(\xi_*+r)=3k_{\mathrm{tip}}r^{1/2}(1+O(r)),\qquad
+ N(\xi_*+r)=k_{\mathrm{tip}}r^{3/2}(1+O(r)),
+ \label{eq:rem:A-tip.1}
+\]
+uniformly for $0\le r\le r_0$ for each fixed $r_0>0$;
+\[
+ \frac1{2r}\le(\log\rho_U)'(\xi_*+r)
+ \le\frac1{2r}+\frac{\pi}{4\sqrt2}\quad(r>0).
+ \label{eq:rem:A-tip.2}
+\]
+The quantiles $c'N(\chi_a)=a-\tfrac14$ satisfy
+$\chi_a-\xi_*\asymp\lambda(a-\tfrac14)^{2/3}$,
+$\chi_a'\asymp\lambda(a-\tfrac14)^{-1/3}$ and
+$|\chi_a''|\le C\lambda(a-\tfrac14)^{-4/3}$
+on every fixed tip neighbourhood (with constants
+depending on that neighbourhood), and for
+$\lambda(a-\tfrac14)^{2/3}=o(1)$,
+\[
+ \chi_a-\xi_*=\lambda(a-\tfrac14)^{2/3}
+ (1+O(\lambda(a-\tfrac14)^{2/3})).
+ \label{eq:rem:A-tip.3}
+\]
+The far-left midpoint remainder of the finite-cell comparison satisfies
+$e_L(x)\le C_L\lambda/(x-\xi_*)$ (\ref{cmb:K4}), so
+$e_L=o(1)$ uniformly on $x-\xi_*\ge c'^{-3/5}$ and $e_L$ is bounded on
+all cells $n\ge3$.
+\end{result}
+\begin{proof}
+Put $u_1=\operatorname{arcsinh}1$ and $\delta=\pi r$.
+The identity
+$\sinh(u_1+\delta)=\cosh\delta+\sqrt2\sinh\delta
+ =1+\sqrt2\,\delta+O(\delta^2)$
+and the convergent local expansion
+$\operatorname{arccosh}(1+s)=\sqrt{2s}(1+O(s))$
+prove \eqref{eq:rem:A-tip.1}, with its uniformity following by
+continuity of the analytic regularised quotients on
+a fixed compact $r$-interval. Monotone inversion
+gives the quantile estimates \eqref{eq:rem:A-tip.3}.
+The derivative identities follow from
+$\chi_a'=2/(c'\rho_U(\chi_a))$ and
+$\chi_a''=-\chi_a'^2(\log\rho_U)'(\chi_a)$.
+
+For \eqref{eq:rem:A-tip.2}, differentiate
+$\Phi(r):=\rho_U(\xi_*+r)^2$ twice and put
+$A=\operatorname{arccosh}(\sinh(\pi(\xi_*+r)))$:
+\[
+ \Phi''(r)=\frac{32}{9}
+ \frac{(1+\cosh^2 A)\sinh A-2A\cosh A}{\sinh^3 A}.
+\]
+The quotient lies in $[0,1]$: its upper bound is
+$\tanh A\le A$, and the numerator's nonnegativity
+follows because $(1+\cosh^2 A)\tanh A-2A$
+vanishes at $A=0$ and has derivative
+$2\sinh^2 A-\tanh^2 A\ge0$.
+Thus $0\le\Phi''\le32/9$,
+$\Phi(0)=0$, $\Phi'(0)=9k_{\mathrm{tip}}^2$,
+and $\Phi(r)\ge9k_{\mathrm{tip}}^2r$.
+Using $r\Phi'-\Phi=\int_0^rs\Phi''(s)\,ds$ gives
+\[
+ 0\le(\log\rho_U)'-\frac1{2r}
+ =\frac{r\Phi'-\Phi}{2r\Phi}
+ \le\frac8{81k_{\mathrm{tip}}^2}
+ =\frac{\pi}{4\sqrt2}.
+\]
+(\ref{cmb:K0}(a) gives the sharper global bound $(\log\rho_U)'(\xi_*+r)\le1/r$, from the concavity of $\rho_U$.)
+The statement on $e_L$ is \ref{cmb:K4}, and $\lambda c'^{3/5}=O(c'^{-1/15})\to0$; on cells $n\ge3$, $x-\xi_*\ge r_3\gtrsim\lambda$.
+\end{proof}
+
+\begin{result}[eight-neighbour hole floor]{Lemma}\label{rem:analyticII}
+Put $\eta=\tfrac14$ and
+\[
+ h_j(v):=\sum_{k=0}^{j-1}
+ \log\!\left(\bigl((v-k-\tfrac12)^2+\eta^2\bigr)
+             \bigl((v+k+\tfrac12)^2+\eta^2\bigr)\right)
+ -2\int_{-j}^j\log|v-w|\,dw,\qquad |v|\le\tfrac12 .
+\]
+Then for $j=1,4$ the minimum of $h_j$ is attained at
+$v=\pm\tfrac12$, and in particular the eight-neighbour floor $\mu_4$ of
+\ref{cmb:K5} satisfies
+\[
+ \mu_4=\tfrac14e^{h_4(1/2)}
+ =\frac{e^{16}}4\,
+ \frac{\prod_{i=-3}^{4}(i^2+1/16)}
+ {(9/2)^9(7/2)^7}>0.700 .
+ \label{eq:rem:A-II.1}
+\]
+\end{result}
+\begin{proof}
+By symmetry it suffices to take $v\ge0$. Set $t=v^2$, $a_k=k+\tfrac12$, $w_k=t+\tfrac1{16}-a_k^2$, and $r_k=w_k/(w_k^2+a_k^2/4)$. Since $\log((j+v)/(j-v))\ge2v/j$,
+\begin{equation}
+ h_j'(v)=4v\sum_{k<j}r_k-2\log\frac{j+v}{j-v}
+ \le 4v\Bigl(\sum_{k<j}r_k-\frac1j\Bigr).
+\end{equation}
+All $r_k\le0$ for $t\le3/16$. For $3/16\le t\le1/4$, $0\le w_0\le1/16$, and $r_0'(t)\ge3840/289>13$. For $k\ge1$, $|w_k|\ge31/16$, and differentiation gives $|r_k'(t)|\le 1/w_k^2<1$. Hence either sum is increasing on this last interval. At $t=1/4$, $r_0=16/17<1$, while
+\begin{equation}
+ -\sum_{k=1}^3 r_k=\frac{496}{1105}+\frac{1520}{9425}+\frac{3056}{37265}
+ >\frac{4488+1612+820}{10^4}>\frac{16}{17}-\frac14 .
+\end{equation}
+Thus $h'_j(v)<0$ for $0<v\le1/2$. Integrating the logarithm gives the endpoint formula. For its strict bound use $e>\sum_{m=0}^7 1/m!=685/252$ and the rational comparison
+\begin{equation}
+ 10\cdot6597717010625\cdot685^{16}>7\cdot83638991394577317888\cdot252^{16},
+\end{equation}
+checked in exact integer arithmetic (the ratio of the two sides is $1.0012\ldots$). The margin is small: $\mu_4=0.70097\ldots$, so $\mu_4-0.700\approx1.0\times10^{-3}$.
+\end{proof}
+
+\subsection{Stability of the equality case and the Langer-disc envelope}\label{rem:s3}
+
+\subsubsection{Stability of the equality case of the Airy threshold theorem}
+\begin{result}[stability of the Airy equality case]{Theorem}\label{rem:thmBstab}
+$I(\delta):=\inf\{\int f/\|f\|_1:\ f\in\mathcal G\setminus 0,\ f\ge 0\text{ on }(-\infty,a_1+\delta]\}>0$ for $\delta>0$, and $I(\delta)/\delta\to 1/(2L_*)=1.2180230048$, where $L_*=\int_{a_1}^\infty \Ai^2/(u-a_1)=0.4105012779$.
+\end{result}
+\begin{proof}
+This is the Airy case of the terminal-node stability theorem of the article (\ref{se:terminal-stability}). Take $(P,Q)=(1,0)$, $m=1$, $D=1$ and $\|G_N\|_1=2L_*$. The general proof uses the Airy envelope and equality case to control normalized near-minimizers.
+\end{proof}
+
+\subsubsection{The Langer-disc envelope}
+
+\begin{result}[Langer-disc envelope]{Lemma}\label{rem:thmL}
+
+There are $c_0>0$, $c_1$ and $C_0,C_1$ such that the following holds for $c\ge c_1$ and every $g\in\overline{\mathcal A}\setminus\{0\}$. The exact Langer chart $\tilde u(b)$ (real and strictly decreasing in $b$ on $\R$, with $c'(U+\Rl L)(b)=-(4/3)\Rl\tilde u^{3/2}$) is biholomorphic onto a domain containing $|\tilde u|\le \Wwin_c^2$, $\Wwin_c:=\sqrt{c_0}\,c'^{1/3}$. The rescaled density $\Pg(\tilde u):=-g\,V\,dt/(M[g]\,d\tilde u)$ is holomorphic on $|\tilde u|\le \Wwin_c^2$, has the sign of $g$ on $\R$ and $L^1$ mass $\le 1$, and on the disc minus the slit $\{\tilde u\le 0\}$
+\begin{equation}
+|\Pg(\tilde u)|\le C_0\,e(\tilde u)\exp(\upsilon_c\Rl\sqrt{\tilde u})/(|\tilde u|^{1/2}\Rl\sqrt{\tilde u}),\qquad\upsilon_c=C_1\cth\log c'.\label{rem:e2.1}
+\end{equation}
+\end{result}
+\begin{proof}
+\ref{vlo:Bessel} verifies \ref{ft:PP:P0}--\ref{ft:PP:P3} at $w=1$, $\tilde c=c'$; Step~\ref{ft:PP:s2} of the proof of \ref{ft:PP} gives the chart, the holomorphy of $\Pg$ and \eqref{rem:e2.1}, and its parts~(2) and~(3) the sign and the mass.
+\end{proof}
+
+\begin{result}[effective slope and violation size]{Corollary}\label{rem:corL}
+There are $c_1$, $C_0$, $C_1$, $C_2$, $C_-$ (compactness-free via \ref{teb:quant_c1}; effective once the inputs of \ref{rem:thmL} are) such that for every $c\ge c_1$ and every weakly feasible $g\in\overline{\mathcal A}$, with $\Pg$ the rescaled density on the Langer disc $|\tilde u|\le \Wwin_c^2$ of \ref{rem:thmL}:
+\begin{enumerate}
+\item[(a)] (envelope) \eqref{rem:e2.1} holds on the disc minus the slit $\{\tilde u\le0\}$, with $\upsilon_c=C_1c'^{-1/3}\log c'$;
+\item[(b)] (slope) if $g$ is violating ($\tilde x:=\tilde u_1-a_1>0$), then $\tilde x\le\tfrac12$ and $\Pg(a_1+\tilde x/2)\ge\Ai'(a_1)^2\tilde x/(8L_*)$;
+\item[(c)] ($C^1$ bound) if $g$ is violating, $\sup_{[a_1-1,a_1+1]}|\Pg'|\le C_2$; more precisely $\Pg\to f_*/(2L_*)$, where $f_*(u):=\Ai(u)^2/(a_1-u)$, in $C^1([a_1-1,a_1+1])$ uniformly over violating $g$ as $c\to\infty$, with an effective threshold for every tolerance $\varepsilon>0$;
+\item[(d)] (violation size) if $g$ is violating, $\tilde x\le C_-c'^{-1/3}\log c'$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) is \ref{rem:thmL}. \ref{ft:PP}(1)--(3) at $w=1$ (with \ref{vlo:Bessel} for \ref{vlo:W1}--\ref{vlo:W4}) verifies \ref{teb:Q1} (type~\textup{(II)}) and \ref{teb:Q2} of \ref{teb:quant_c1} at $\alpha=0$ with $r_\infty=0$ and $\eta_{\mathrm{tr}}=O(e^{-\kappa c'})$, and \ref{teb:quant_c1}(1)--(2) is (b)--(d), with $\kappa_*=\Ai'(a_1)^2/(8L_*)$.
+\end{proof}
+
+\subsubsection{Why disc-local methods stop at $\log c$}
+
+\begin{result}[Airy translates satisfy the local conditions]{Theorem}\label{rem:thmOloc}
+Let $f_*(u)=\Ai(u)^2/(a_1-u)$ be the extremal of the equality case of \ref{lam:thmB}, and $f_\delta(u):=f_*(u-\delta)/(2L_*)=\Ai(u-\delta)^2/(2L_*(a_1+\delta-u))$ with $\delta=\gamma\log A/(2A)$, $\gamma\in(0,1]$, $A\ge10$. On $|u|\le A^2$, $f_\delta$ has all the local properties that \ref{rem:corL} (that is, \ref{teb:quant_c1}) uses:
+\begin{itemize}
+\item the sign pattern, with threshold $a_1+\delta$, and the slope $\Ai'(a_1)^2/(2L_*)$;
+\item $\|f_\delta\|_1=1$, $\int f_\delta=0$, $\int_{-A^2}^{A^2}f_\delta<0$;
+\item the envelope \eqref{rem:e2.1} with $\upsilon_c=0$, i.e.\ $\sup|u|^{1/2}\Rl\sqrt u\,|f_\delta|/e<\infty$ uniformly in $A$ and $\gamma$.
+\end{itemize}
+\end{result}
+\begin{proof}
+The sign pattern, slope, $\|f_\delta\|_1=1$ and $\int f_\delta=0$ are those of $f_*/(2L_*)$, translated by $\delta$ (\ref{lam:thmB}).
+
+\emph{Window integral.} $\int_{-A^2}^{A^2}f_\delta=-T_b+T_l$ with $T_b:=\int_{u<-A^2}f_\delta\ge0$ (band, $u-\delta<a_1$) and $T_l:=\int_{u>A^2}|f_\delta|$. Put $g(x):=\Ai(-x)$, so $g''=-xg$, and $E(x):=g'(x)^2+xg(x)^2$. Then $E'=g^2\ge0$, $2xg^2=E-(gg')'$, $xg^2\le E$ (so $(\log E)'\le 1/x$ and $E(x)\le E(1)x$ for $x\ge1$) and $|gg'|\le E/(2\sqrt x)$. With $X:=A^2+\delta$ and $1/(x-|a_1|)\ge1/x$, integration by parts gives
+\begin{align}
+ 2L_*T_b
+ &\ge \int_X^\infty\frac{g^2}{x}\,dx
+ \ge (1-X^{-3/2})\int_X^\infty\frac{E(x)}{2x^2}\,dx-\frac{E(X)}{4X^{5/2}}\\
+ &\ge (1-\tfrac32 X^{-3/2})\int_X^\infty\frac{E(x)}{2x^2}\,dx
+ \ge \frac{E(0)}{4X}.
+\end{align}
+The second line uses $E(x)\ge E(X)$ for $x\ge X$. The endpoint term at infinity vanishes since $E(x)\le E(1)x$. The Airy value at zero gives $E(0)=(3^{1/3}\Gamma(1/3))^{-2}>1/64$ because splitting the gamma integral at $1$ gives $\Gamma(1/3)<4$. On the lobe put $Y=A^2-\delta\ge99$. The positive-axis Airy bound (DLMF 9.7.15~\cite{DLMF}) gives $2L_*T_l\le e^{-(4/3)Y^{3/2}}/(8\pi Y^2)<1/(256X)$ since $X\le Y+1$. Thus the window integral is strictly negative.
+
+\emph{Envelope.} On $|u|\le 4$, $|u|^{1/2}\Rl\sqrt u\,|f_\delta|/e=O(1)$ directly. On $4\le|u|\le A^2$ put $r=|u|^{1/2}\in[2,A]$, $s=\Rl\sqrt u\in(0,r]$. Then $|f_*(u-\delta)|\le Cr^{-3}e(u-\delta)\le Cr^{-3}e(u)e^{2\delta s}$ (the second step because $\Rl\sqrt{u-\tau}\le\Rl\sqrt u$ for $\tau\ge0$, (E3) of Section~\ref{app:airy}), so $|u|^{1/2}\Rl\sqrt u\,|f_\delta|/e\le C(s/r^2)e^{2\delta s}\le Cr^{-1}e^{2\delta r}\le C\max(\tfrac12e^{4\delta},A^{\gamma-1})\le C'$ by convexity of $r^{-1}e^{2\delta r}$.
+\end{proof}
+
+This is a limitation of a method, not a lower bound on the remainder: the translates $f_\delta$ are not finite-$c$ tests, and they do not lie in $\mathcal G$ (their envelope ratio grows like $e^{2\delta\Rl\sqrt u}$ beyond $|u|\le A^2$), so there is no conflict with \ref{lam:thmB}. What it shows is that an argument using only these disc-local properties (envelope, sign, mass, slope) cannot improve on a shift $\delta\asymp\log \Wwin_c/\Wwin_c$, i.e.\ a $\log c$ remainder. The input that removes the logarithm is the strip Poisson representation of the Hankel multiplier in \ref{vlo:J} and \ref{wone:genlower}.
+
+\subsubsection{Oscillatory refinement}
+\label{rem:Rosc}
+The shifted, tapered contour identity and the uniform edge pairing used for the sharp lower remainder are proved in \ref{cts:rosc-uncond}. The resulting expansion is \ref{cts:transfer}.
+

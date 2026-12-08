@@ -1,0 +1,35 @@
+PASS (1) int F du = 1.0000005  (Theorem Q: F(a_n)/Ai'(a_n)^2 = delta_{n1}, so 1) 
+PASS (1) int F (a_1-u) du = -1.27e-06  (only n = 1 contributes, with factor a_1 - a_1 = 0) 
+PASS (1) f=2: int W_f = -0.571480 = -sum_{n<f}|Pi_n| = -0.571480   (|Pi_n| = 0.57148) 
+PASS (1) f=3: int W_f = -0.330590 = -sum_{n<f}|Pi_n| = -0.330590   (|Pi_n| = 0.10262, 0.22797) 
+PASS (1) f=4: int W_f = -0.104208 = -sum_{n<f}|Pi_n| = -0.104208   (|Pi_n| = 0.00725, 0.05896, 0.03800) 
+PASS (2) f=1, d=0.10, eta=0.10, K=40: sum_n Pi_n = -0.067125 vs int W du = -0.067126 
+PASS (2) f=2, d=0, eta=0.10, site 3 displaced by 0.25, K=40: sum Pi = -0.481030 vs int = -0.481030 
+PASS (2) W > 0 on u < u_f and W < 0 on u > u_f, f=1,d=0.1 (min over band 9.50e-05, max over lobe -8.30e-06) 
+PASS (2) W > 0 on u < u_f and W < 0 on u > u_f, f=2,d=0 (min over band 7.29e-06, max over lobe -2.03e-07) 
+     lower-bound mechanism: x_n >= 1 - E_0^{(f)}/|Pi_n|, omitted-site design f (n < f), first kept site at a_f, K = 40, 160
+       K= 40 eta=0.10 f=2: E_0 = 0.0016, |Pi_n| (n<f) = 0.5736 -> x_n >= 0.997
+       K= 40 eta=0.10 f=3: E_0 = 0.0001, |Pi_n| (n<f) = 0.1028, 0.2289 -> x_n >= 0.999, 1.000
+       K= 40 eta=0.05 f=2: E_0 = 0.0004, |Pi_n| (n<f) = 0.5720 -> x_n >= 0.999
+       K= 40 eta=0.05 f=3: E_0 = 0.0000, |Pi_n| (n<f) = 0.1027, 0.2282 -> x_n >= 1.000, 1.000
+       K= 40 eta=0.02 f=2: E_0 = 0.0001, |Pi_n| (n<f) = 0.5716 -> x_n >= 1.000
+       K= 40 eta=0.02 f=3: E_0 = 0.0000, |Pi_n| (n<f) = 0.1026, 0.2280 -> x_n >= 1.000, 1.000
+       K=160 eta=0.10 f=2: E_0 = 0.0016, |Pi_n| (n<f) = 0.5737 -> x_n >= 0.997
+       K=160 eta=0.10 f=3: E_0 = 0.0001, |Pi_n| (n<f) = 0.1028, 0.2290 -> x_n >= 0.999, 1.000
+       K=160 eta=0.05 f=2: E_0 = 0.0004, |Pi_n| (n<f) = 0.5720 -> x_n >= 0.999
+       K=160 eta=0.05 f=3: E_0 = 0.0000, |Pi_n| (n<f) = 0.1027, 0.2282 -> x_n >= 1.000, 1.000
+       K=160 eta=0.02 f=2: E_0 = 0.0001, |Pi_n| (n<f) = 0.5716 -> x_n >= 1.000
+       K=160 eta=0.02 f=3: E_0 = 0.0000, |Pi_n| (n<f) = 0.1026, 0.2280 -> x_n >= 1.000, 1.000
+PASS (3) all Pi_n < 0 for n < f, = 0 at n = f (d = 0), > 0 for n > f 
+PASS (3) E_0 -> 0 with eta (K = 160): E_0(eta=0.1)/E_0(eta=0.02) = 25.4 (~ eta^2 ratio 25 up to the n^{-4/3} tail) 
+       left-displaced design f=1, u_f = a_1 + 0.3, eta = 0.02, K = 160: Pi_1 = kappa R_1 with R_1 = 1.0004; E_0 = 0.0017
+PASS (3) Pi_1 = kappa R_1 > 0 and all Pi_n > 0: every atom is paired positively 
+PASS (3) regression: x_2 = 0.8 gives sum (x-1)Pi = 0.0456 > 0 (it equals 0.2|Pi_2| = 0.0456), while the allowed slack from x_n >= 0, n > f, is E_0 = 0.0000 
+PASS (3) regression: x_1 = 1.1 gives 0.0300 = 0.1 kappa R_1 > E_0 = 0.0017 (slack of the upper bound) 
+PASS (3) regression: moving the atom a_1 by 0.3 to the left: int W dmu' - int W du = 0.2820 > 0 (violates (I)); design E_0 = 0.0015 
+       (shift 0.01 of the atom: violation 0.01001 against E_0 = 0.0015: a shift is detected as soon as it exceeds E_0/R_1 of the design; the proof sends the design to the ideal)
+PASS (3) shift 0.01 is detected by this design (violation > E_0), shift 0.001 is not 
+     R_n (n = 2..9): 0.9744, 0.9900, 0.9947, 0.9967, 0.9977, 0.9984, 0.9988, 0.9990
+PASS (4) R_2 = 0.9744 (the paper quotes 0.98 for d_n/(rho_C (t_{n+1}-t_{n-1})/2) at n = 2), R_n -> 1 (R_30 = 0.9999) 
+PASS (4) mean density 1: sum_{|a_n|<U} 1/Ai'(a_n)^2 - U = -1.1614 at U = 281.0, -1.1902 at U = 584.6 (slowly varying) 
+ALL CHECKS PASS

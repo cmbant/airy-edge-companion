@@ -1,0 +1,13 @@
+  [ok] (1) e^H = |exp(-(2/3)(-beta zeta)^(3/2))|^2 (max log diff 2.3e-13)
+  [ok] (2) sup |f|(1+|u|)^(3/2)/e(u) on a complex grid is moderate (max 1.7692)
+  [ok] (3a) product formula (0.148829830444 vs 0.148829830444)
+  [ok] (3b) Ai(u)^2 as a superposition of translates, u = 0.4 (0.064893667 vs 0.064893667)
+  [ok] (3b) Ai(u)^2 as a superposition of translates, u = -1.0 (0.286825460 vs 0.286825460)
+  [ok] (3b) Ai(u)^2 as a superposition of translates, u = -3.0 (0.143500269 vs 0.143500269)
+  mu(-1.5) = +1.227e-05 (L=150), -2.034e-05 (L=300)
+  mu(-0.5) = -6.523e-05 (L=150), +7.734e-05 (L=300)
+  mu(+0.5) = +2.354e-01 (L=150), +2.352e-01 (L=300)
+  mu(+1.0) = +3.322e-01 (L=150), +3.320e-01 (L=300)
+  [ok] (4) mu(tau) = 0 for tau < 0 to 5e-4 
+  [ok] (4) mu(tau) = O(1) for tau > 0 
+ALL CHECKS PASS

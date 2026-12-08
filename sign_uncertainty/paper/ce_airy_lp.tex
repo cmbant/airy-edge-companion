@@ -1,0 +1,492 @@
+
+\subsection{The sharp shell coefficient and constrained square bounds}
+\label{sec:ce-airy-lp}
+
+For a finite list $s=(s_1,\ldots,s_k)$, the following constrained squares
+give computable bounds for the Airy linear program (\mainref{eq:ce-witness}).
+Put $k_n(u)=\Ai(u)/(u-a_n)$ and $q_c=\sum_nc_nk_n$. For $M\ge k+1$ let
+\begin{equation}
+ \Lambda_M(s)=\max_{\substack{c\in\mathbb R^M\setminus\{0\}\\ q_c(s_j)=0\ (1\le j\le k)}}
+ \frac{\sum_{n=1}^M a_nc_n^2}{\sum_{n=1}^Mc_n^2}.
+\end{equation}
+Then $\Lambda_M(s)$ is nondecreasing in $M$, and $\Lambda_M(s)\le u_{\rm sh}(s)\le u_{\rm LP}(s)\le a_1$
+(\ref{lem:airy-square-bound} and \mainref{prop:ce-one-profile}), so both thresholds are finite
+and the weak one is attained. The $k_n$ are orthonormal in $L^2(\mathbb R)$
+and $\sum_nk_n(z)k_n(w)=K(z,w):=\bigl(\Ai(z)\Ai'(w)-\Ai'(z)\Ai(w)\bigr)/(z-w)$ is the Airy kernel
+(\ref{lem:al-kernel}).
+
+\begin{result}[The attained square bound]{Theorem}
+\label{thm:airy-square-attained}
+Let $s_1,\dots,s_k$ be distinct real sites.
+\begin{enumerate}
+\item The limit $\lambda(s):=\lim_M\Lambda_M(s)=\sup_M\Lambda_M(s)$ is a maximum:
+\[
+ \lambda(s)=\max\Bigl\{\sum_na_nc_n^2:\ c\in\ell^2,\ \sum_nc_n^2=1,\ \sum_n|a_n|c_n^2<\infty,\ q_c(s_j)=0\ (j\le k)\Bigr\}.
+\]
+The function $\lambda$ is locally Lipschitz on the set of distinct site vectors, and
+$0\le\lambda(s)-\Lambda_M(s)\le C/M$ uniformly on each compact subset of that set for $M\ge k+1$.
+Moreover $\lambda(s)\ge\Lambda_{k+1}(s)\ge a_{k+1}$, with
+$\Lambda_{k+1}(s)=a_{k+1}$ exactly when $\{s_1,\ldots,s_k\}=\{a_1,\ldots,a_k\}$;
+then $\lambda(s)=a_{k+1}$ as well. More generally, for every $M\ge k+1$, $\Lambda_M(s)=\lambda(s)$ if and only if every site is a Dirichlet node $a_n$.
+\item For a maximizer $c$ there are real $\mu_1,\dots,\mu_k$ with $(a_n-\lambda)c_n=\sum_j\mu_jk_n(s_j)$ for all $n$;
+hence $c_n=O(|a_n|^{-2})$, $C:=\sum_nc_n$ converges absolutely, and the entire function $q=q_c$ satisfies
+\begin{equation}\label{eq:airy-square-rep}
+ (z-\lambda)\,q(z)=C\,\Ai(z)+\sum_{j=1}^k\mu_j\,K(z,s_j).
+\end{equation}
+\item The same optimum is obtained over all real entire $q\not\equiv0$ with $q^2,uq^2\in\mathcal G$ and $q(s_j)=0$:
+\[
+ \lambda(s)=\max_q\frac{\int_\R u q(u)^2\,du}{\int_\R q(u)^2\,du}.
+\]
+In particular the optimizing cardinal series is an extremizer in this full square class. For a maximizing cardinal series $q$, $H_\lambda=(u-\lambda)q^2\in\mathcal G$ vanishes at every $s_j$, has $\int H_\lambda=0$ and $L_{H_\lambda}(y)>0$ for all $y>0$.
+It is a weak witness at $\lambda(s)$, and $\lambda(s)\le u_{\rm sh}(s)\le u_{\rm LP}(s)$.
+\end{enumerate}
+The statements extend to repeated sites if a point of multiplicity $r$
+imposes $q^{(\ell)}(s)=0$ for $0\le\ell<r$. In (1), $k$ counts multiplicities,
+$\lambda$ is locally Lipschitz on all of $\mathbb R^k$, and the
+$O(M^{-1})$ bound is uniform on its compact subsets.
+The two exactness criteria still require simple sites at the indicated
+Dirichlet nodes. In (2) the multipliers and kernel sum run over the
+derivative constraints, using $\partial_s^\ell k_n(s)$ and
+$\partial_s^\ell K(z,s)$ in place of the evaluation rows and kernels.
+The bounds by $u_{\rm sh},u_{\rm LP}$ in (3) use the underlying set of sites.
+\end{result}
+
+The proof is in Section~\ref{sec:airy-lp-proofs}.
+For a trial cutoff $v$, one can omit all square constraints at sites
+at or below $v$, where the ray sign already applies. The same square
+construction (\ref{lem:airy-square-bound}) gives the strengthened bound
+\[
+ u_{\rm sh}(S)\ge\sup\{v:v<\lambda(S\cap(v,\infty))\}
+\]
+for finite $S$, with $\lambda(\emptyset)=a_1$.
+
+Thus every finite Dirichlet Rayleigh bound $\Lambda_M$ is dominated by one explicit rational--Airy square, and
+the bound is attained in the limit. The secular equations, including at the Dirichlet nodes, are given in
+\ref{prop:airy-secular}. For Hermite--Biehler configurations with at least two levels,
+the inequality $\lambda\le u_{\rm sh}$ is strict
+(\mainref{thm:ce-canonical-iff}(1)). For a single non-Dirichlet site $t$, $\lambda(t)=v_*(t)$ and
+\eqref{eq:airy-square-rep} is given by the tangent-line formula of
+Section~\ref{sec:ce-two-level}, including its confluent limit.
+At a Dirichlet site the corresponding coordinate is simply omitted.
+
+\begin{result}[The sharp Airy coefficient at prescribed shells]{Theorem}
+\label{thm:ce-airy-transfer}
+Let $S$ and $S_c$ be nonempty compact subsets of $\mathbb R$ with $S_c\to S$ in
+Hausdorff distance (or $S_c=S=\emptyset$). Suppose the weak problem for $S$ is feasible (equivalently a strict-site
+witness exists, by \ref{thm:al-endpoint-dual}); this is automatic for
+finite sets (\ref{lem:airy-square-bound}). For real $c=d/2$, let $R_d^{\rm CE}$ be the infimal
+radius parameter of Cohn--Elkies Hankel pairs subject to
+$h_c\le0$ on the shell set
+\begin{equation}
+ E_c=\{c/\pi^2-(s/\beta_1)c^{1/3}:s\in S_c\},\qquad c=d/2.
+\end{equation}
+Write $\rho_d=((R_d^{\rm CE})^2/2-d/(2\pi^2))(d/2)^{-1/3}$.
+\begin{enumerate}
+\item \emph{(Two-sided bound.)}
+\begin{equation}\label{eq:intro-sharp}
+ -\frac{u_{\rm LP}(S)}{\beta_1}\le\liminf_{d\to\infty}\rho_d
+ \le\limsup_{d\to\infty}\rho_d\le-\frac{u_{\rm sh}(S)}{\beta_1}.
+\end{equation}
+For each $v<u_{\rm sh}(S)$ and all sufficiently large real $d=2c$ there are
+pairs strictly negative on $E_c$ and on $[c/\pi^2-(v/\beta_1)c^{1/3},\infty)$.
+\item \emph{(Exact coefficient.)} If $u_{\rm sh}(S)=u_{\rm LP}(S)$, then
+\begin{equation}\label{eq:ce-sharp-airy}
+ \lim_{d\to\infty}\rho_d=-\frac{u_{\rm LP}(S)}{\beta_1}.
+\end{equation}
+For the top $m-1$ sites of strict Hermite--Biehler data this holds in the cases of
+\mainref{thm:ce-canonical-iff}(2), in particular for every configuration with at most five levels.
+\item \emph{(Stability.)} If nonempty compact sets $S_n\to S$ in Hausdorff distance, then
+\begin{equation}\label{eq:ce-stability}
+ u_{\rm sh}(S)\le\liminf_nu_{\rm sh}(S_n)
+ \le\limsup_nu_{\rm LP}(S_n)\le u_{\rm LP}(S).
+\end{equation}
+This inequality holds even without the strict-witness assumption. The strict
+threshold is lower and the weak threshold upper semicontinuous; both are continuous
+at points of equality.
+\item \emph{(Uniformity.)} Let $K$ be a compact family of nonempty compact sets
+in the Hausdorff metric, each with a strict witness and
+$u:=u_{\rm sh}=u_{\rm LP}$. Let $\rho_d(S)$ now denote the coefficient for
+shell sets $S_{c,S}$ with $\sup_{S\in K}d_{\rm H}(S_{c,S},S)\to0$,
+where $d_{\rm H}$ is the Hausdorff distance (in particular $S_{c,S}=S$ is allowed).
+Then $u$ is continuous on $K$ and $\sup_{S\in K}|\rho_d(S)+u(S)/\beta_1|\to0$.
+\end{enumerate}
+\end{result}
+
+The theorem includes finite moving sites $s_{j,c}\to s_j$ and arbitrary offsets
+$o(c^{1/3})$, absorbed into $S_c$. For example, the two-level coefficient is
+continuous in the first shell $t_1>a_1$, and convergence is uniform on compact
+sets of first shells, without a rate. The proof is in Section~\ref{sec:airy-lp-proofs}:
+strict-site witnesses are approximated by zero-mass rational--Airy seeds and lifted.
+
+\begin{remark}[Robust thresholds and compact sets of shells]\label{rem:ce-compact-shells}
+For a nonempty compact set $S\subset\mathbb R$ put
+$S_\delta=\{u:\operatorname{dist}(u,S)\le\delta\}$ and
+$S_\delta^+=S+[0,\delta]$. Then
+\[
+ u_{\rm sh}(S)=\lim_{\delta\downarrow0}u_{\rm LP}(S_\delta)
+              =\lim_{\delta\downarrow0}u_{\rm LP}(S_\delta^+).
+\]
+Both limits are suprema over $\delta>0$.
+Indeed a strict witness for $S$ is weak on some $S_\delta$ by compactness,
+and $S_\delta^+\subset S_\delta$.
+Conversely, for a weak witness $H$ on $S_\delta^+$ at $v$ and $0<\eta<\delta$,
+consider the forward average
+\[
+ H_\eta(u)=\eta^{-1}\int_0^\eta H(u+t)\,dt .
+\]
+This is real entire and belongs to $\mathcal G$: the function
+$t\mapsto\operatorname{Re}(z+t)^{3/2}$ is nondecreasing for $t\ge0$
+(its derivative is $\frac32\operatorname{Re}(z+t)^{1/2}\ge0$ off the cut,
+and it is continuous across the cut). Thus $e(z+t)\le e(z)$ and
+$|H_\eta(z)|\le C(1+\eta)^n(1+|z|)^ne(z)$, while
+$\|H_\eta\|_1\le\|H\|_1$. By Fubini,
+\[
+ \mathscr L_y(H_\eta)=\frac{1-e^{-\eta y}}{\eta y}\mathscr L_y(H)\ge0
+\]
+with the limiting factor $1$ at $y=0$.
+Since $H$ is nonzero and entire, it cannot vanish on any interval.
+Consequently $H_\eta<0$ on $(-\infty,v-\eta]$ and on $S$:
+the averaging interval lies in the nonpositive ray or in $S_\delta^+$,
+respectively. In particular $H_\eta$ is a strict witness at $v-\eta$;
+let $\eta\downarrow0$ to obtain $u_{\rm sh}(S)\ge u_{\rm LP}(S_\delta^+)$.
+Thus an attained weak optimizer at $b$ proves $u_{\rm sh}=b$ if it
+is nonpositive on $S+[0,\delta]$ for some $\delta>0$. For a finite
+site set it suffices that each site has a nonpositive right germ;
+a weak--strict gap forces a site zero with positive right germ in
+every weak optimizer.
+A single forward translate also gives
+$u_\bullet(S+t)\le u_\bullet(S)+t$ for $t\ge0$ and either threshold:
+a witness $H$ for $S+t$ at $v$ gives $H(\cdot+t)$ for $S$ at $v-t$.
+
+If $H_*$ is a weak optimizer for $S$ and $K$ is compact with
+$H_*<0$ on $K$, adding $K$ leaves $u_{\rm LP}$ unchanged.
+If moreover $u_{\rm sh}(S)=u_{\rm LP}(S)=b$, both cutoffs are
+unchanged: for any $v<b$, add a sufficiently small positive
+multiple of a strict-site witness at $v$ to $H_*$.
+The sum keeps the strict sign on $K$ by compactness and is
+strict on $S$. Let $v\uparrow b$.
+
+There is an exact physical version when $u_{\rm sh}(S)=u_{\rm LP}(S)=b$ is finite and \emph{every} weak optimizer
+at the cutoff $b$ is strictly negative on $K$.
+Under the compact-shell convergence hypotheses of
+\ref{thm:ce-airy-transfer}, adding any physical sites with
+linear-window coordinates in $K$ leaves the finite-$c$
+Cohn--Elkies optimum unchanged for all sufficiently large $c$.
+Indeed, the original optima are attained by
+\mainref{prop:ce-finite-attainment}, and their coefficients converge
+to $-b/\beta_1$. If strict negativity failed at points with coordinates $s_c\in K$
+along a sequence of original minimizers, normalize by $M[h_c]=1$.
+By \mainref{thm:ce-physical-profile} and compactness of $K$, a subsequence
+has $s_c\to s\in K$ and a locally uniform profile limit $H$,
+a weak optimizer at $b$. The profile has the physical sign
+because its weight and Jacobian are positive, so $H(s)\ge0$,
+a contradiction. Every original minimizer is therefore feasible
+with the extra signs, and monotonicity gives equality of the
+infima. The strict signs also hold for $o(c^{1/3})$ near-minimizers.
+
+The symmetric-neighbourhood formula says equivalently that
+$u_{\rm sh}$ is the lower semicontinuous envelope of $u_{\rm LP}$ in the Hausdorff topology: among nonempty compact sets at Hausdorff distance at most $\delta$ from $S$, the smallest weak threshold is $u_{\rm LP}(S_\delta)$, since every such set is contained in $S_\delta$ and $S_\delta$ itself is allowed.
+If $u_{\rm sh}(S)>-\infty$, this has an exact physical counterpart. Set
+$F(\delta)=u_{\rm LP}(S_\delta)$, a nonincreasing function, finite for all
+sufficiently small $\delta>0$.
+Since $S_\delta=S+[-\delta,\delta]$, one has
+$(S_\delta)_\eta=S_{\delta+\eta}$. The identity above gives
+$u_{\rm sh}(S_\delta)=F(\delta+)$, the right limit.
+Also $F(\delta-)=F(\delta)$ for $\delta>0$ by Hausdorff continuity of
+$S_\delta$ and upper semicontinuity in \ref{thm:ce-airy-transfer}(3).
+In particular the two thresholds agree except at the (at most countably
+many) jumps of $F$. At every continuity point where $F$ is finite,
+the physical coefficient for fixed shells $S_c=S_\delta$ has the limit
+$-F(\delta)/\beta_1$ by \ref{thm:ce-airy-transfer}(2).
+In fact $u_{\rm LP}=u_{\rm sh}$ is a dense $G_\delta$ condition on the
+open subset of the Hausdorff hyperspace of nonempty compact sets
+admitting strict witnesses: density follows by these thickenings,
+and the nonnegative, finite difference $u_{\rm LP}-u_{\rm sh}$
+is upper semicontinuous by \eqref{eq:ce-stability}, so its zero set
+is the intersection of the open sets on which it is less than $1/n$.
+This genericity concerns the full compact-set topology, not site sets
+of fixed cardinality.
+
+Writing $\rho_d(S_\delta)$ for the fixed-shell coefficient, we obtain
+\begin{equation}\label{eq:ce-robust-coefficient}
+\begin{aligned}
+ \lim_{\delta\downarrow0}\liminf_{d\to\infty}\rho_d(S_\delta)
+ &=\lim_{\delta\downarrow0}\limsup_{d\to\infty}\rho_d(S_\delta)\\
+ &=-u_{\rm sh}(S)/\beta_1.
+\end{aligned}
+\end{equation}
+Indeed $F(\delta)$ and $F(\delta+)$ both tend to $u_{\rm sh}(S)$
+as $\delta\downarrow0$, so \eqref{eq:intro-sharp} squeezes both limits.
+Choosing continuity points $\delta_j\downarrow0$ and using
+$\delta_d=\delta_j$ on dimension blocks starting sufficiently far out
+also gives $\rho_d(S_{\delta_d})\to-u_{\rm sh}(S)/\beta_1$.
+The fixed-thickness limits, sandwich and diagonal conclusion hold for the
+strict continuous-integrable infimum and, in integer dimensions, both
+Schwartz infima, by \mainref{cor:ce-schwartz-shells} (one can choose the same
+blocks for all four).
+No assertion of convergence is made for arbitrary $\delta_d\downarrow0$.
+
+Adding a nonempty compact set $C$ with $\max C\le u_{\rm LP}(S)$ leaves a finite
+weak threshold unchanged, by attainment (\mainref{prop:ce-one-profile}).
+Likewise $\max C<u_{\rm sh}(S)$ leaves the strict threshold unchanged:
+take a strict witness at $v>\max C$, average its forward translates as
+above with $\eta<v-\max C$, and use the strict negativity of the average
+on $(-\infty,v-\eta]$ and the preserved strict signs on $S$ for small $\eta$.
+Let $v$ approach the strict threshold and $\eta$ tend to zero.
+
+If $S_n$ are increasing finite subsets of $S$ with dense union, then
+$u_{\rm LP}(S_n)\downarrow u_{\rm LP}(S)$: monotonicity gives the lower bound
+on each $u_{\rm LP}(S_n)$, and the closure statement of
+\mainref{prop:ce-one-profile} gives the reverse inequality for their limit,
+since $\operatorname{dist}(s,S_n)\to0$ for every $s\in S$.
+
+\end{remark}
+
+\begin{result}[Contact duality and the strict shell cutoff]{Theorem}
+\label{thm:al-endpoint-dual}
+Let $S\subset\mathbb R$ be compact (possibly empty) with finite weak
+cutoff $b=u_{\rm LP}(S)$, and put $a=u_{\rm sh}(S)$ and
+$S_v=(-\infty,v]\cup S$. A positive rule on $S_b$ is an identity
+\begin{equation}\label{eq:al-endpoint-dual}
+ \int H\,d\mu=\int_{\mathbb R}H+\sum_{y\in\mathcal Y}\lambda_y L_H(y)
+ \qquad(H\in\mathcal G),
+\end{equation}
+where $\mu$ is a positive locally finite measure supported on $S_b$,
+$\lambda_y>0$, and $\mathcal Y\subset(0,\infty)$ is locally finite
+and bounded away from zero (possibly empty). With
+$w(u)=1+\sum_y\lambda_y e^{yu}$ we require
+$\int |H|\,d\mu+\int w|H|\le C\|H\|_1$.
+\begin{enumerate}
+\item Such rules exist. For every rule and every weak optimizer $H_*$ at $b$,
+\begin{equation}\label{eq:al-common-contacts}
+ \int H_*=0,\qquad L_{H_*}(y)=0\ (y\in\mathcal Y),\qquad
+ \operatorname{supp}\mu\subset\{u:H_*(u)=0\}.
+\end{equation}
+The support is discrete, infinite and unbounded below. All its nodes
+strictly below $b$ are even-order zeros of $H_*$; if some optimizer
+is eventually of one sign on the positive axis, $\mathcal Y$ is finite.
+Whether $\mathcal Y$ can be infinite is not decided here.
+\item The strict cutoff is finite and is given by
+\begin{equation}\label{eq:al-strict-dual}
+ a=\min_{\text{positive rules on }S_b}
+                 \max(\operatorname{supp}\mu\setminus S).
+\end{equation}
+In particular a minimizing rule is supported on $S_a$. Its shell
+atoms strictly above $a$ form a finite set $F\subset S$ of common
+zeros of all weak optimizers, with $u_{\rm sh}(F)=a$.
+\end{enumerate}
+For the first $m-1$ sites of strict Hermite--Biehler data, if $b<t_m$
+then every rule has a nonempty positive-height set.
+\end{result}
+
+\begin{result}[Recovery of the contact measure]{Corollary}
+\label{cor:al-contact-recovery}
+Under \ref{thm:al-endpoint-dual}, fix a weak optimizer $H$ at $b$ and a rule
+with weight $w=1+\sum_y\lambda_y e^{yu}$. At any real zero $z$ of
+$H$ of order $k$,
+\[
+ \int \frac{w(u)H(u)}{(u-z)^j}\,du=0\quad(1\le j<k),\qquad
+ \mu\{z\}=\frac{k!}{H^{(k)}(z)}
+           \int\frac{w(u)H(u)}{(u-z)^k}\,du .
+\]
+Thus the height multipliers alone determine the contact measure,
+including its support. Moreover, putting $I_z=\int H(u)/(u-z)\,du$,
+\begin{equation}\label{eq:al-deflated-contact}
+ w(z)I_z=\mu\{z\}H'(z)
+    -\sum_y\lambda_y e^{zy}\int_0^y e^{-zt}L_H(t)\,dt .
+\end{equation}
+If there is any positive height, $I_z<0$ at each multiple or
+uncharged real zero, or at a zero with $H'(z)\le0$.
+\end{result}
+\begin{proof}
+Removable division by $(u-z)^j$ for $j\le k$ preserves
+$\mathcal G$ and the zeros at all other contact nodes.
+Testing the rule gives the first two formulas, which determine the
+discrete measure. For $Q_z=H/(u-z)$ we have
+$(\partial_y-z)L_{Q_z}=L_H$ and $L_{Q_z}(0)=I_z$.
+Integration and testing the rule at $Q_z$ give
+\eqref{eq:al-deflated-contact}; the sum converges by the full-class
+absolute bound and $w(z)<\infty$. Since $H$ is a nonzero witness,
+$L_H$ is nonnegative and not identically zero on $(0,\infty)$
+(by uniqueness of the Laplace transform), so each inner integral
+is strictly positive.
+\end{proof}
+
+The proof in Section~\ref{sec:airy-lp-duality} also gives finite-height
+exclusion certificates above the weak cutoff. The minimum
+\eqref{eq:al-strict-dual} decides when the two cutoffs differ and how
+the strict one responds to added sites.
+
+\begin{result}[Weak--strict gaps and added sites]{Corollary}
+\label{cor:al-strict-cutoff}\label{thm:al-strict-obstruction}
+In the setting of \ref{thm:al-endpoint-dual}:
+\begin{enumerate}
+\item \emph{(Gap.)} If $a<b$, every rule supported on $S_a$ charges $a$ and $S$,
+$a\notin S$, and no strict-site witness exists at $a$. Every weak
+optimizer has an even-order zero at $a$ with negative leading
+coefficient and an odd-order zero at $b$ with positive leading
+coefficient. For the first $m-1$ sites of strict Hermite--Biehler
+data, every rule on $S_v$ with $a\le v<b$ then charges some
+prescribed site above $a_1$.
+\item \emph{(Equality.)} If $a=b$, then $b\notin S$ and every rule on $S_b$
+charges $b$; these two conditions also suffice for equality.
+Equivalently, for $v<b$ a rule supported on $S_v$ exists if and only if
+$v\ge a$, in which case it charges $S$.
+\item \emph{(Strict witnesses at the cutoff.)} A strict-site witness at $a$
+exists exactly when $\Ai(u)^2/(u-a_1)<0$ on $S$ (with the removable
+value at $a_1$); then $a=b=a_1$.
+\item \emph{(Added sites.)} If a compact set $C\subset(-\infty,b]$ is added
+to $S$, neither the weak optimizer set nor the family of rules on $S_b$
+changes, and \eqref{eq:al-strict-dual} applies with $S$ replaced by
+$S\cup C$. Only the common optimizer zeros in $C$ matter for the strict
+cutoff. In particular $u_{\rm sh}(S\cup\{b\})<b$. More generally,
+adding the current strict terminal point $a$ always lowers the strict
+cutoff, and the new Airy cutoff is another common zero of the original
+weak optimizers.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Parts (1)--(3) are proved with \ref{thm:al-endpoint-dual} in
+Section~\ref{sec:airy-lp-duality}. For (4), $(S\cup C)_b=S_b$, so the
+weak problem at $b$, its optimizers and the rules on $S_b$ are those of $S$,
+and \eqref{eq:al-strict-dual} applies to $S\cup C$. A minimizing rule
+for $S$ has largest unprescribed node $a$, so after prescribing $a$ its
+largest remaining unprescribed node is strictly smaller by discreteness.
+The new cutoff is a node of a rule on $S_b$, hence a common zero of the
+weak optimizers by \eqref{eq:al-common-contacts}.
+\end{proof}
+
+\begin{result}[Mass rigidity at a weak endpoint]{Corollary}
+\label{cor:al-mass-rigidity}\label{cor:ce-general-mass-rigidity}
+Let $S$ be as in \ref{thm:al-endpoint-dual}. Normalized weak witnesses
+$H_n$ for sets $S_n$ at cutoffs tending to $b$, with $\|H_n\|_1=1$
+and $\operatorname{dist}(s,S_n)\to0$ for all $s\in S$, have
+$\int H_n\to0$ and are relatively compact in $L^1$ and locally
+uniformly on $\mathbb C$. Every limit is a normalized weak optimizer.
+In particular the set of normalized optimizers is compact.
+
+Under the hypotheses of \mainref{thm:ce-physical-profile} with $v=b$,
+the physical profiles normalized by $M[h_c]=1$ are relatively compact
+in $L^1$ and locally uniformly on the real Airy window, with normalized
+weak optimizers as limits. The Fourier profiles converge to zero in
+both senses. The same conclusions hold with $M[\widehat h_c-h_c]=1$.
+In particular, without normalization,
+$M[\widehat h_c]/M[h_c]\to0$ and
+$M[\widehat h_c]/M[\widehat h_c-h_c]\to0$.
+No optimizer uniqueness or regular boundary seed is needed.
+\end{result}
+\begin{proof}
+The compactness proof of \mainref{prop:ce-one-profile} extracts a nonzero
+weak optimizer from any subsequence. By \ref{thm:al-endpoint-dual} its
+signed mass is zero, so the equality case of \mainref{lem:qual-compact}
+gives norm one and $L^1$ convergence. This proves the first assertion
+by the subsequence criterion. For the physical statement apply
+\mainref{thm:ce-physical-profile} and its zero-mass clause in the same way.
+Then $M[\widehat h_c]\to0$ in the physical normalization, and
+$M[\widehat h_c-h_c]\to1$ by the triangle inequality.
+\end{proof}
+This applies to physical near-minimizers when $a=b$ by
+\ref{thm:ce-airy-transfer}; if $a<b$, reaching the weak endpoint is a
+separate condition.
+
+\begin{result}[Canonical cutoffs under additional sites]{Proposition}
+\label{prop:ce-canonical-site-gap}\label{rem:ce-dirichlet-gap}
+Fix Hermite--Biehler data and write $H_N^*=-G_N$.
+Let $S$ be compact and contain the first $m-1$ nodes
+$t_1,\ldots,t_{m-1}$ (possibly $S=\emptyset$ if $m=1$).
+Then $u_{\rm LP}(S)\le t_m$, with equality if and only if
+\[
+ \mathscr L_y(H_N^*)\ge0\quad(y>0),\qquad H_N^*|_S\le0 .
+\]
+When equality holds, let $p=\min\{n:t_n\notin S\}$, so $p\ge m$.
+Then
+\begin{equation}\label{eq:ce-node-gap}
+ u_{\rm LP}(S)=t_m,\qquad u_{\rm sh}(S)=t_p .
+\end{equation}
+Thus within the canonical weak locus the strict cutoff depends only
+on which quadrature nodes are prescribed, not on the other sites. The ordinary
+Hermite--Biehler quadrature is the unique positive endpoint rule,
+even when the canonical Laplace transform has positive-height zeros.
+\end{result}
+\begin{proof}
+The original $m-1$ sites give the weak upper bound $t_m$;
+rigidity and attainment at that cutoff force the witness to be
+a positive multiple of $H_N^*$ (\mainref{prop:ce-one-profile}).
+Conversely, the displayed conditions make $H_N^*$ a witness at $t_m$.
+In fact the ordinary Hermite--Biehler quadrature is the unique
+endpoint rule. To see this, choose any node $t_n$ with $n>m$.
+The deflation $H_N^*/(u-t_n)$ vanishes at every HB node, hence
+has integral zero by quadrature. Since $t_n$ is a double zero,
+\ref{cor:al-contact-recovery} excludes every positive-height rule.
+The recovery formula then gives uniqueness for $w=1$;
+the ordinary HB rule has its support in $S_{t_m}$ and satisfies
+the required absolute bound by \mainref{gt:1.0pp}.
+The minimum in \eqref{eq:al-strict-dual} is therefore precisely
+the largest unprescribed HB node, $t_p$.
+\end{proof}
+
+At a nonempty compact set on this canonical weak locus,
+both cutoffs are continuous in the full Hausdorff hyperspace
+if and only if $t_m\notin S$. If that node is absent then
+$p=m$ and \eqref{eq:ce-stability} gives continuity. Otherwise
+the neighbourhood formula in \ref{rem:ce-compact-shells}
+gives the downward jump of $u_{\rm LP}$ from $t_m$ to $t_p$
+under thickening. Replacing the part of $S$ in
+$(t_m-\eta,t_m+\eta)$ by the single point $t_m-\eta$, for
+small $\eta>0$, preserves the canonical weak signs and all
+original nodes, but omits $t_m$. These sets converge to $S$
+and have strict cutoff $t_m$, so $u_{\rm sh}$ is discontinuous
+there as well.
+
+In the Dirichlet case $N=\Ai$ we have $t_j=a_j$ and $m=1$.
+For a finite Dirichlet node set $D_0$, the strict lower bound also
+follows directly from the square problem: deleting the coordinates
+indexed by $D_0$ gives $\lambda(D_0)=a_p$,
+and \ref{thm:airy-square-attained} gives $u_{\rm sh}(D_0)\ge a_p$.
+If $S=D_0\cup C$ with $C$ compact below $a_p$, this also gives
+the strict cutoff of $S$ by \ref{rem:ce-compact-shells}.
+Explicitly, for $v<a_p$ above all points of $C$, the strictification in
+\ref{lem:airy-square-bound} uses $(u-v)k_p^2-\epsilon J_0$,
+with $J_0$ as in \ref{lem:al-reference-positive} and $\epsilon>0$ small.
+Taking $S=\{t_1,\ldots,t_{p-1}\}$ gives arbitrarily large gaps between
+the two Airy thresholds at any canonical configuration, with robust
+physical coefficient $-t_p/\beta_1$ by \eqref{eq:ce-robust-coefficient}.
+Here the enlarged site set is not assumed to be the initial node
+set of a strict Hermite--Biehler rule of higher level.
+In the Dirichlet case, in contrast, for any such canonical set $S$, the fixed physical shells $E_c(S)=\{c/\pi^2-(s/\beta_1)c^{1/3}:s\in S\}$
+are all strictly outside the unconstrained optimum for large
+$c$: every $s\in S$ satisfies $s\le a_1$, and the five-term refinement \mainref{thm:ct-upper} gives
+$T_c^{\rm CE}=c/\pi^2-(a_1/\beta_1)c^{1/3}+c_0^{-}+o(1)$ with $c_0^{-}<0$. Thus the weak physical infimum is
+exactly the unconstrained one by attainment. For the strict infimum,
+dilate an unconstrained minimizer to $h(a^2\Delta)$, with $a<1$
+arbitrarily close to $1$, so that its terminal threshold
+$T_c^{\rm CE}/a^2$ still lies below all sites. This makes the transform
+value at zero larger than the physical value. Restore equality by
+adding a positive multiple of the compressed quadratic Gaussian
+$h_c(b^2\Delta)$ of \mainref{thm:ce-gaussian}, with $b>1$ chosen so its
+crossing is below $T_c^{\rm CE}/a^2$. Its positive origin difference
+$1-b^{-2c}$ permits the correction and it is strictly negative on
+the whole exterior ray. Letting $a\uparrow1$ shows equality also
+for the strict infimum, hence for both Schwartz infima in integer
+dimensions by \mainref{cor:ce-schwartz-shells}(1).
+The robust and fixed-shell Airy coefficients can therefore differ
+by arbitrarily many Dirichlet spacings.
+
+\begin{remark}[A non-Hermite--Biehler gap below all the sites]\label{rem:ce-nonhb-gap}
+In the Dirichlet examples above, some sites are at or below the weak cutoff.
+A separate weighted Airy-quadrature construction (not used or proved in this
+article or its supplement) gives a gap even when $u_{\rm LP}(s)<\min_j s_j$
+and positive-mass strict shell buffers, in the sense of
+\ref{lem:airy-shell-buffer}, exist at every cutoff below $\min_j s_j$.
+For the three sites $s\approx(-0.8751033,-3.5686890,-5.1544814)$, defined
+as the three largest zeros of the Fredholm function for weight
+$1+10e^{5u/2}$, the numerically computed values, which are not proved here, are
+$u_{\rm sh}(s)\le-6.4937073$, $|u_{\rm LP}(s)+6.128|\le0.000575$
+and $u_{\rm LP}(s)-u_{\rm sh}(s)\ge0.36513$.
+The example concerns the two Airy thresholds, not a gap between physical
+Cohn--Elkies limits. It indicates (on the strength of these unproved computations) that these weaker hypotheses cannot replace the
+Hermite--Biehler conditions in \mainref{thm:ce-canonical-iff}(2).
+Whether a gap can occur for the top $m-1$ zeros of strict Hermite--Biehler
+data outside the cases of that theorem remains open.
+
+\end{remark}

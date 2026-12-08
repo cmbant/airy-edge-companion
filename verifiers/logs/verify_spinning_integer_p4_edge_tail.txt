@@ -1,0 +1,4 @@
+PASS u>=100: 20 scaled coefficient cells, 800 saddle form checks, no angle search
+PASS [4,6]: 100 coefficient intervals, 7236 processed radial rectangles
+PASS [1/.41^2,100]: 159 coefficient intervals, 13125 processed radial rectangles
+PASS P4 noncompact edge: D_e(u>=4) < .059 uniformly in Delta, no Delta tiers

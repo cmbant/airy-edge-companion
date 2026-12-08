@@ -1,0 +1,86 @@
+
+
+\paragraph{Notation.}
+We work with $g\in\overline{\mathcal A}$, $M[g]=1$, $g_{\vac}\ge0$, $|\tilde u_1(g)-a_1|\le K_1c'^{-1/3}$ with a fixed $K_1$ (as follows for a shifted-threshold violator from the preliminary $O(1)$ bound \ref{vlo:J} and the expansion of $\phi_c(a_1)$), the good global radius
+$R_J\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ of \ref{vlo:J} ($\Wwin_c^2=c_0c'^{2/3}$), $\tilde v:=-\tilde u$, and
+$dm:=gV\,dt$. For $r\in(0,R_J]$ the scale-$r$ band moments are
+\begin{equation}\label{ctl:B}
+ B_1(r):=\frac1r\int_{t_1(g)}^{t(-r)}\tilde v\,dm,
+ \qquad
+ B_2(r):=\int_{t(-r)}^\infty dm .
+\end{equation}
+A \emph{good radius} is a good Airy radius in the sense of \ref{gt:1.0p}; every unit interval at sufficiently large radii contains one.
+
+\begin{result}[top-scale two-edge band moments and covered-arc bound]{Proposition}\label{ctl:dyadic}
+There are constants $C_{\mathrm{dyad}},L_{\sharp\sharp}>0$ and $c_0'$ such that for every such $g$ and
+every $c'\ge c_0'$ (constants may depend on $K_1$):
+\begin{enumerate}
+\item At the good radius $R_J$, with $\varphi_0:=2c'^{-1/12}$ and $\mathcal D:=\{\tilde u':\Impart\tilde u'\ge0,\ R_J-1\le|\tilde u'|\le R_J+1,\ \sin\varphi'\ge\varphi_0\}$, where $\tilde u'=|\tilde u'|e^{i(\pi-2\varphi')}$,
+ \begin{equation}\label{ctl:cov}
+  |\widetilde\Psi_V(\tilde u')|\le L_{\sharp\sharp}\,|e(\tilde u')|\,(\Rl\sqrt{\tilde u'})^{-1/2}|\tilde u'|^{-5/4}(\sin\varphi')^{-1}
+  \qquad(\tilde u'\in\mathcal D),
+ \end{equation}
+ and the band moments at $R_J$ satisfy
+ \begin{equation}\label{ctl:dyad}
+  B_1(R_J)+B_2(R_J)\le C_{\mathrm{dyad}}\,R_J^{-1/2}\le Cc'^{-1/3}.
+ \end{equation}
+\item \emph{(Comparison at smaller radii.)} For every $r\in(0,R_J]$ with $r\ge-\tilde u_1(g)$,
+ \begin{equation}\label{ctl:comp}
+  B_1(r)\le\frac{R_J}{r}B_1(R_J),\qquad B_2(r)\le B_2(R_J)+\frac{R_J}{r}B_1(R_J).
+ \end{equation}
+ In particular $B_1(r)+B_2(r)\le C\,(R_J/r)\,c'^{-1/3}$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+\emph{Part (1).} Use the near-threshold version \ref{teb:bootstrap}(6), with $c=c'$, $b=b_V$, $C_D=2$ and $r_\infty=0$. The type-(II) envelope, holomorphy, positive band and far-lobe bounds of \ref{wone:Q}, exact transport \eqref{vlo:etransport}, and $\int dm=-g_{\vac}/(2\pi)\le0$ verify (B1) at the chosen $R_J$. The uniform derivative bound follows from \ref{teb:quant_c1_near}, whose sign and mass hypotheses follow from \ref{wone:Q}. Since $\tilde u_1(g)\in[-|a_1|-1,0)$ for large $c'$, \ref{vlo:YV} with $A_{\mathrm{thr}}=|a_1|+1$ and \ref{vlo:Z} give feedback (B3) with $\Lambda=C_Y(c'^{1/3}(B_1+B_2)+1)$ and $C_{\mathrm{fb}}=C_BC_Y$ (enlarge $C_Y\ge1$); their stationary-point and contour bounds do not require $\tilde u_1>a_1$. Thus \ref{teb:bootstrap}(1)--(2) give \eqref{ctl:dyad} and \eqref{ctl:cov} on the ordinary covered arc.
+
+\emph{Part (2).} Let $r\in(0,R_J]$ with $r\ge-\tilde u_1(g)$. Then $\tilde v\ge0$ on $[t_1(g),t(-r)]$ (as $\tilde u_1(g)<0$ for large $c'$), $dm\ge0$ on $[t_1(g),\infty)$, and $\tilde v\ge r$ on $[t(-r),\infty)$. Hence $rB_1(r)=\int_{t_1(g)}^{t(-r)}\tilde v\,dm$ is nondecreasing in $r$, which gives the first bound in \eqref{ctl:comp}, and $B_2(r)-B_2(R_J)=\int_{t(-r)}^{t(-R_J)}dm\le r^{-1}\int_{t(-r)}^{t(-R_J)}\tilde v\,dm\le r^{-1}R_JB_1(R_J)$. The last assertion follows from \eqref{ctl:dyad}.
+\end{proof}
+
+\begin{remarkx}[absolute half-moment of the Airy extremal]{Remark}\label{ctl:sharp}
+For the limiting extremal $G_0(u)=\Ai(u)^2/(2L_*(a_1-u))$, the non-oscillatory part of $G_0(-v)$ is $\sim\frac{1}{4\pi L_*}v^{-3/2}$, so
+$\int_0^R v^{1/2}G_0(-v)\,dv\sim\frac{1}{4\pi L_*}\log R$. The absolute half-moment of the limiting profile therefore grows logarithmically, which is why the lower bound pairs the CFU remainder by the signed estimates of \ref{cts:rosc-uncond} and \ref{ctl:freeze} and never estimates $\int_0^{R_J}(1+v)^{1/2}|\widetilde\Psi_V(-v)|\,dv$.
+\end{remarkx}
+
+\begin{result}[good circle at the power-law scale]{Lemma}\label{ctl:pass2}
+Under the hypotheses of \ref{cts:rosc-uncond}, there is a good radius $R\in[c_1^2c'^{2/3},4c_1^2c'^{2/3}]$ with
+\begin{equation}\label{ctl:good-circle}
+ \eta(R)\le C\,c'^{-1/3}.
+\end{equation}
+This uses only the top-scale arc and mass bounds of \ref{ctl:dyadic} and the type-(II) envelope of \ref{wone:Q}.
+\end{result}
+\begin{proof}
+Put $A=\sqrt{R_J}$ and $F=\widetilde\Psi_V$. The first absolute band moment $\int_0^{R_J}v|F(-v)|\,dv=O(A)$ follows from \eqref{ctl:dyad} and the bounded absolute mass on the fixed interval up to the threshold. The ordinary covered-arc estimate \eqref{ctl:cov} and the type-(II) envelope of \ref{wone:Q} give the sufficient conditions in \ref*{P1S-fs:circle} of the companion supplement~\cite{SoftEdgeSupplement} with power $m=12$. The chart bounds \eqref{cts:phic-exp} and $r_*=c_1c'^{1/3}$ then give \eqref{ctl:good-circle}. No absolute half-moment is needed.
+\end{proof}
+
+\begin{result}[averaged Gaussian-window variation]{Lemma}\label{ctl:freeze}
+Under the hypotheses of \ref{cts:boas}, replacing the real coefficients $P,\tilde W_\varepsilon,\tilde\theta_\varepsilon$ by their values at the Gaussian-window centres changes the centre-averaged integral $\mathcal B_\varepsilon$ by $O(c'^{-4/3})$. This is a bound after averaging the windows, not a bound for each frozen window.
+\end{result}
+\begin{proof}
+Put $n=c'$, $z_{\min}=\zeta_{\min}\asymp n^{6/7}$ and write $P,W_1,\theta$ for the three real coefficient functions (so $W_1=\tilde W_\varepsilon$ is distinct from the Gaussian width $W=\sqrt{2\log n}$). On $\zeta\ge z_{\min}/2$ we have
+\begin{equation}\label{ctl:freeze-derivatives}
+ \frac{|P^{(j)}|}{P}\le C\zeta^{-j},\qquad
+ |W_1^{(j)}|+|\theta^{(j)}|\le C(\zeta^{-j}+n^{-j}),\qquad j=1,2.
+\end{equation}
+At the taper join the second derivative is interpreted piecewise and the first derivative is continuous. To check the first bound, write $r=x-\xi_*$. At the tip $N\asymp r^{3/2}$ and $\rho_U\asymp r^{1/2}$ with $|\partial_x^j\rho_U|\le C\rho_U r^{-j}$; away from the tip use $N\asymp(1+x)^2$, $\rho_U\asymp1+x$ and the corresponding relative derivative bounds $C(1+x)^{-j}$. These follow by differentiating $\rho_U=(4/3\pi)\operatorname{arccosh}(\sinh\pi x)$. Differentiating $dx/d\zeta=2/(n\rho_U)$ gives $|d^jx/d\zeta^j|\le Cr\zeta^{-j}$ near the tip and $C(1+x)\zeta^{-j}$ away from it. The smooth positive Cardy factor in $P$ has relative $x$ derivatives bounded by $Cr^{-j}$ near the tip and $C(1+x)^{-j}$ away. For the taper, $v'=(3\pi\zeta/2)^{2/3}$ and $v=-\hat u(-v')=v'+O(n^{-1/3})$ on its nonconstant part. Analytic chart bounds give $dv/dv'=1+O(n^{-1})$ and $d^2v/dv'^2=O(n^{-5/3})$, so $|d^jv/d\zeta^j|\le Cv\zeta^{-j}$ there. The polynomial $w_R=2(v/R)^{12}-(v/R)^{24}$ has $|w_R^{(j)}|\le Cw_R/v^j$, and joins the constant one with continuous first derivative. These estimates give the first inequality in \eqref{ctl:freeze-derivatives}.
+
+For the second, use the saddle variable $s=F^{-1}(x)$: $s\asymp\sqrt r$ near the tip and $s\asymp x$ at infinity. The explicit $F$ gives $|d^js/d\zeta^j|\le C\zeta^{-j}$ near the tip and $Cn^{-j}$ away. The outer phase has uniformly bounded first and second $s$ derivatives by \eqref{cts:theta-deriv}. The regularizer in \ref{cts:cauchy-dual} is $(1+\varepsilon)\sigma(s)/(\sigma(s)+\varepsilon)$, where $\operatorname{Re}\sigma\asymp|\sigma|\asymp e^{-\pi s}$, $|\sigma^{(j)}|\le C|\sigma|$ and $|\sigma+\varepsilon|\gtrsim|\sigma|+\varepsilon$. Differentiating its logarithm twice gives uniformly bounded derivatives of its argument and, since its modulus is at most one, of its squared modulus. This proves the remaining bounds in \eqref{ctl:freeze-derivatives}, uniformly in $\varepsilon$.
+
+Put $L_*=8\log n$, $z_*=\zeta_* = z_{\min}+L_*+1$, and $\Gamma_W(q)=e^{-q^2/(2W^2)}/(\sqrt{2\pi}W)$. For fixed real $\zeta$ let
+\[
+ A_\zeta(z)=P(z)[1-2W_1(z)\sin(2\pi\zeta-\theta(z))].
+\]
+The fast phase $2\pi\zeta$ is held fixed in the centre derivative. For $|z-\zeta|\le L_*+1$ with contributing $z\ge z_*$, local comparability of $P$ from \eqref{ctl:freeze-derivatives} and the product rule give
+\[
+ |A_\zeta''(z)|\le CP(\zeta)(z_{\min}^{-2}+n^{-2})
+ \le CP(\zeta)n^{-12/7}.
+\]
+Taylor's formula with Lipschitz first derivative therefore applies even across the join. For $\zeta\ge z_*+L_*+1$, the set $\{z\ge z_*:|z-\zeta|\le L_0(z)\}$ contains the full symmetric interval $[\zeta-L_*,\zeta+L_*]$ and is contained in $[\zeta-L_*-1,\zeta+L_*+1]$. The first-order Taylor term integrates to zero on the symmetric interval. The end slivers and missing Gaussian mass cost $O(n^{-15}P(\zeta))$ since $L_*^2/(2W^2)=16\log n$, and the quadratic Taylor error is at most $CP(\zeta)n^{-12/7}W^2$. Thus
+\[
+ \left|\int_{z\ge z_*}\mathbf1_{|\zeta-z|\le L_0(z)}
+      \Gamma_W(\zeta-z) A_\zeta(z)\,dz-A_\zeta(\zeta)\right|
+ \le CP(\zeta)(n^{-12/7}\log n+n^{-15}).
+\]
+For a measurable width choice, enumerate the rationals in $[L_*,L_*+1]$ (or a countable dense set of offsets from $L_*$) and choose the first with both endpoint distances strictly greater than $1/8$. The two forbidden closed arcs have total length at most $1/2$ in a unit interval, so an open admissible interval always exists. All contributing real points lie beyond the sign threshold, and $\int_{\zeta_{\min}}^\infty Ph\le Cn^{-1/3}$ by \ref{cts:boas}. Hence the displayed error integrates against $h$ to $O(n^{-43/21}\log n)$, which is $O(n^{-4/3})$. On the remaining early layer $\zeta_{\min}\le\zeta\le z_*+L_*+1$ both coefficients are bounded by $CP(\zeta)$ after averaging. This layer has $v'\le2v_0$ and mass at most
+$C(2v_0/R)^{11}B_1(R)=O(n^{-29/21})$ by the taper and \eqref{cts:band-R}, just as in \ref{cts:boas}. The two errors prove the assertion. All exchanges of real integrals are justified by these absolute bounds and the finite positive mass $\int Ph$.
+\end{proof}

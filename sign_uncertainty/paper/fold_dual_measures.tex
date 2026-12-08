@@ -1,0 +1,118 @@
+\section{Dual measures: window pairing and weight recovery}\label{ft:dual}
+
+This appendix isolates the dual-measure recovery machinery (\ref{ft:H4b} and \ref{ft:C5c}), which concerns positive measures and the Airy class only; no specific instance enters here, and its applications lie in the modular bootstrap companion paper~\cite{ModularCompanion}. \ref{ft:WP} turns one-sided pairing inequalities into inequalities for the limit measure, and \ref{ft:WR} shows that one-sided inequalities for a small family of windows determine the quadrature weights by moving a zero to either side of a node or detaching a double zero.
+
+\medskip
+\noindent\textlabel{ft:H4b}{H4b}\textbf{H4b} (dual measures and one-sided windows).
+Fix polynomial Hermite--Biehler data $(P,Q)$ as in \eqref{eq:hb-profile}, with $N=P\Ai+Q\Ai'$, terminal index $m$ and
+zeros $t_1>t_2>\cdots$ (so $N=\Ai$, $m=1$, $t_n=a_n$ for $(P,Q)=(1,0)$). Let $G_N$ and the window family $\mathcal R_N$ be those of
+\ref{ft:WR} with $z_i=t_i$, and $S_N:=\{t_1,\dots,t_{m-1}\}\cup(-\infty,t_m]$.
+The \emph{rescaled dual measures at level $N$} are positive Radon measures $\mu_c$ on $\R$: the instance's extremal dual
+(crossing) measures for the problem with prescribed levels $t_1,\dots,t_{m-1}$ (the plain extremal dual measures for $m=1$),
+pushed forward to $u=u_c(x/\tilde c)$ with the instance's normalisation, the part outside the chart being discarded.
+\begin{itemize}
+\item[(a)] There is $B$ with $\operatorname{supp}\mu_c\subset(-\infty,B]$ for large $c$, and every finite limit of points of
+$\operatorname{supp}\mu_c$ as $c\to\infty$ lies in $S_N$.
+\item[(b)] A \emph{design} is a family of real continuous $U_c\in L^1(\R)$ with a limit $W\in L^1(\R)$ such that, for large $c$,
+\textup{(D1)} $\limsup_{c\to\infty}(\int U_c\,d\mu_c-\int U_c\,du)\le0$ (in particular an exact one-sided pairing suffices); \textup{(D2)} $U_c\ge0$ on $(-\infty,b]$ for a fixed $b$;
+\textup{(D3)} $U_c\to W$ locally uniformly; \textup{(D4)} $\limsup_c\int U_c\,du\le\int W\,du$.
+(For a test $g$ with a Cardy-type normalisation, $U_c$ is its rescaled density, \textup{(D1)} is the duality identity between
+$\mu_c$ and $g$ together with the sign of $g$ on the band outside the chart, \textup{(D2)} is the band positivity of $g$ up to
+its last sign change there, \textup{(D3)} the Airy window limit and \textup{(D4)} the vacuum bound.)
+There is a design whose limit $W$ is strictly positive on $S_N$, and for every $R\in\mathcal R_N$ a design with limit $RG_N$.
+\end{itemize}
+Part (a) is a hypothesis; it is not derived from \ref{ft:C2} or \ref{ft:C5d}, which concern competitors rather than dual measures.
+In the modular instances of the companion paper~\cite{ModularCompanion} the comb families supply detuned windows, with finitely many displaced or detuned pairs, which converge to
+$RG_N$ only after a further limit; a diagonal choice of approximants then gives genuine designs with limit $RG_N$ (in the Clark case using the Clark--Airy summation of \ref{gt:1.1}). This verification belongs to those instances and is not used in this paper.
+Only one-sided windows are needed: each $RG_N$ is nonnegative on the band to the left of its first sign change, and need not be
+signed at the prescribed levels.
+
+\begin{result}[window pairing]{Lemma}\label{ft:WP}
+Let $\mu_j$ be positive Radon measures on $\R$ with supports uniformly bounded above, such that whenever $j_k\to\infty$, $x_k\in\operatorname{supp}\mu_{j_k}$ and $x_k\to x\in\mathbb R$, one has $x\in S$, where $S$ is closed. For each of a family of designs let the real continuous functions $U_j\in L^1(\R)$ converge locally uniformly to
+$W\in L^1(\R)$, with $U_j\ge0$ on $(-\infty,b]$ for a fixed $b$ depending on the design and all large $j$, and
+\begin{equation}\label{ft:wp-pair}
+ \limsup_j\left(\int U_j\,d\mu_j-\int U_j\,du\right)\le0,
+ \qquad\limsup_j\int U_j\,du\le\int W\,du .
+\end{equation}
+If one such $W$ is strictly positive on $S$, the measures $\mu_j$ are locally bounded, and every vague limit $\mu$ is carried by $S$
+and satisfies, for every design,
+\begin{equation}\label{ft:wp-limit}
+ \int W\,d\mu\le\int W\,du .
+\end{equation}
+If equality holds in \eqref{ft:wp-limit} for a design, then along any subsequence converging vaguely to $\mu$ both pairings converge:
+\[
+ \int U_j\,d\mu_j\longrightarrow\int W\,d\mu
+ =\int W\,du,\qquad \int U_j\,du\longrightarrow\int W\,du.
+\]
+Moreover the positive pairing mass does not escape: $\limsup_j\int_{u<-R}U_j\,d\mu_j\to0$ as $R\to\infty$ (along that subsequence).
+\end{result}
+\begin{proof}
+For each design write $\int U_j\,d\mu_j\le\int U_j\,du+\epsilon_j$ with $\epsilon_j\ge0$ and $\epsilon_j\to0$, which is equivalent to the first inequality in \eqref{ft:wp-pair} for all sufficiently large $j$. The negative part of $U_j$ on the support of $\mu_j$ lies in a fixed compact interval, so all the integrals against $\mu_j$ are well defined and finite for sufficiently large $j$ by that inequality.
+
+\emph{Local boundedness.} Fix a design with $W>0$ on $S$, choose $B$ a common upper bound for
+the supports, and choose $L$ large enough that $-L\le b$ and
+$I=[-L,B]$ contains the part of the compact set of interest below $B$. For large $j$, $U_j$ is bounded below on $I\cap\operatorname{supp}\mu_j$ by a positive constant:
+otherwise points $x_j\in I\cap\operatorname{supp}\mu_j$ with $U_j(x_j)\to0$ (or negative) would have a limit point $x\in S\cap I$ with
+$W(x)\le0$. On $(-\infty,-L]$ the function $U_j$ is nonnegative, and $\mu_j$ has no mass above $B$. The two assumptions in
+\eqref{ft:wp-pair} therefore bound $\mu_j(I)$ uniformly. A subsequence converges vaguely, and its limit is carried by $S$.
+
+\emph{The limit inequality.} For a design and $R$ large take a continuous $0\le\chi_R\le1$ of compact support, increasing in $R$, with
+$\chi_R=1$ on $[-R+1,B]$ and $\chi_R=0$ on $(-\infty,-R]$ and above $B+1$, where $R$ is so large that $-R+1<b$. Since $U_j\ge0$ below $b$ and $\mu_j$ has no mass above $B$, the discarded
+part $\int(1-\chi_R)U_j\,d\mu_j$ is nonnegative, so by \eqref{ft:wp-pair}
+$\int\chi_RU_j\,d\mu_j\le\int U_j\,du+\epsilon_j$. Local uniform and vague convergence give $\int\chi_RW\,d\mu\le\limsup_j\int U_j\,du\le\int W\,du$.
+The negative part of $W$ on $S$ lies in a fixed compact set (as $W\ge0$ on $(-\infty,b]$), so monotone convergence as $R\to\infty$ gives
+\eqref{ft:wp-limit}. Along a subsequence with vague limit $\mu$ the same cutoff gives
+\begin{equation}
+ 0\le\limsup_j\int_{u<-R}U_j\,d\mu_j\le\limsup_j\Bigl(\int U_j\,du+\epsilon_j-\int\chi_RU_j\,d\mu_j\Bigr)\le\int W\,du-\int\chi_RW\,d\mu ,
+\end{equation}
+whose right side tends to $0$ as $R\to\infty$ when equality holds in \eqref{ft:wp-limit}. The same cutoff gives $\liminf_j\int U_j\,d\mu_j\ge\int\chi_RW\,d\mu$, since the discarded part is nonnegative. Letting $R\to\infty$ gives the matching lower bound; the upper bound and convergence of the Lebesgue pairing now follow from \eqref{ft:wp-pair}.
+\end{proof}
+
+\begin{result}[weight recovery]{Lemma}\label{ft:WR}
+Let $N$ be a real entire function whose real zeros are exactly $z_1>z_2>\cdots$ (finitely or infinitely many, all simple). Let
+$m\ge1$ with $z_m<0$ and put
+\begin{equation}
+ G(u):=\frac{(-1)^mN(u)^2}{\prod_{i=1}^m(u-z_i)},\qquad S:=\{z_1,\dots,z_{m-1}\}\cup(-\infty,z_m].
+\end{equation}
+Then $G$ has simple zeros at $z_i$ $(i\le m)$ and double zeros at $z_k$ $(k>m)$, and $G>0$ on $(-\infty,z_m)$ off the nodes, so
+$G'(z_m)<0$ and $H_k:=G/(u-z_k)^2$ has $H_k(z_k)>0$ for $k>m$. Let $\omega_j>0$ and let $\mathcal R$ consist of $R=1$ and of
+\begin{itemize}
+\item[(i)] $R=(u-p)/(u-z_i)$ for $1\le i\le m$ and $0<|p-z_i|<\delta$ ($\delta>0$ small; $p<0$ if $i=m$);
+\item[(ii)] $R=\dfrac{(u-b)^2}{(u-z_k)^2}\,\dfrac{u-q}{u-z_m}$ for $k>m$, $b<0$ with $b\ne z_k$, and $q<0$ with $q\ne z_m$, $q\ne z_k$ and
+$q<z_{m-1}$ if $m\ge2$ ($q$ may lie on either side of $z_k$).
+\end{itemize}
+Suppose $RG\in L^1(\mathbb R)$ and $\int RG\,du=\sum_j\omega_j(RG)(z_j)$ for $R\in\mathcal R$, and let $\mu$ be a positive Radon measure carried by $S$ with
+$\int RG\,d\mu\le\int RG\,du$ for $R\in\mathcal R$. Then $\mu=\sum_j\omega_j\delta_{z_j}$.
+
+\emph{Hermite--Biehler levels.} Let $N=P\Ai+Q\Ai'$ be as in \eqref{eq:hb-profile} with terminal index $m$ and zeros $t_j=z_j$. Then
+$G=G_N$ of \eqref{eq:hb-profile}, $RG\in\mathcal G$ for every $R\in\mathcal R$, and the quadrature hypothesis holds with
+$\omega_j=1/w_j^*$.
+\end{result}
+\begin{proof}
+For $R=1$ the right side is $\sum_j\omega_jG(z_j)=0$, and $G\ge0$ on $S$ vanishes only at the nodes, so
+$\mu=\sum_jx_j\omega_j\delta_{z_j}$ with $x_j\in[0,\infty)$. (Every $R\in\mathcal R$ tends to $1$ at infinity, so $RG>0$ near $-\infty$ and the
+integrals are defined.)
+
+\emph{Simple nodes.} Fix $i\le m$ and $R$ of type (i). Then $RG$ vanishes at every node except $z_i$, where it equals $(z_i-p)G'(z_i)$.
+The inequality reads $(x_i-1)\,\omega_i\,(z_i-p)\,G'(z_i)\le0$, with $G'(z_i)\ne0$ and $z_i-p$ of either sign. So $x_i=1$ for $i\le m$.
+
+\emph{Paired nodes.} Fix $k>m$ and $R$ of type (ii). Then $RG$ vanishes at every node except $z_m$ and $z_k$. Since $x_m=1$, the sample at
+$z_m$ cancels from both sides, and the inequality becomes
+\begin{equation}
+ (x_k-1)\,\omega_k\,H_k(z_k)\,(z_k-b)^2\,\frac{z_k-q}{z_k-z_m}\le0 .
+\end{equation}
+Here $H_k(z_k)>0$, $(z_k-b)^2>0$, $z_k-z_m<0$, and $z_k-q$ has either sign according as $q<z_k$ or $q>z_k$. So $x_k=1$.
+
+Only $R=1$ and two detunings of opposite sign at each node are used, so a countable subfamily suffices.
+
+\emph{Hermite--Biehler levels.} $G_N\in\mathcal G$ by \eqref{eq:hb-profile}. For $R\in\mathcal R$ the poles of $R$ are at nodes of $G$ of at least their
+order, so $RG$ is real entire. $R$ is bounded outside small discs about its poles and tends to $1$ at infinity; on each such disc the
+maximum principle bounds $RG$ by its values on the boundary circle, and $e$ is bounded above and below there. Hence $|RG|\le C(1+|u|)^{N_1}e$ on
+$\C$, and $RG\in L^1(\R)$, so $RG\in\mathcal G$. The quadrature is \ref{gt:1.0pp}(3).
+\end{proof}
+
+\emph{Proof of \ref{ft:C5c}.} Apply \ref{ft:WP} to any sequence $c_j\to\infty$ with the designs of \ref{ft:H4b}(b): the design with $W>0$
+on $S_N$ gives local boundedness and, by vague compactness, subsequential limits $\mu$ carried by $S_N$ (with \ref{ft:H4b}(a)); each design
+with limit $RG_N$, $R\in\mathcal R_N$, gives $\int RG_N\,d\mu\le\int RG_N\,du$. By the Hermite--Biehler clause of \ref{ft:WR}, $\int RG_N\,du=\sum_jw_j^{*-1}(RG_N)(t_j)$
+for $R\in\mathcal R_N$, so \ref{ft:WR} gives $\mu=\sum_jw_j^{*-1}\delta_{t_j}$. Every subsequential limit is this measure, so the whole family
+converges vaguely. $\qed$

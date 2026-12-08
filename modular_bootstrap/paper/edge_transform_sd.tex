@@ -1,0 +1,384 @@
+\section{A uniform two-saddle estimate for the edge transform}\label{esd:sec}
+
+This section proves the steepest-descent estimate for the edge transform of a comb that is needed for positivity in Region~II, away from the tip (Section~\ref{ut:s3}), and that enters the fixed designs of Section~\ref{ut:sec} through the amplitude and phase of its saddle. The proof does not use the quantitative remainder lemma of Ref.~\cite[Appendix~D]{hexagon-spinless}.
+It is an \emph{analytic} result, conditional only on the phase and amplitude
+properties stated below, which come from the Blaschke product and the leading
+electrostatic zero law; it does not itself establish them for an arbitrary
+$c$-dependent comb.
+
+\begin{result}[Hankel function bounds]{Lemma}
+\label{esd:asym}
+For $\operatorname{Im}z>0$ write $H_0^{(1)}(z)=(2/\pi z)^{1/2}e^{i(z-\pi/4)}(1+\varepsilon_H(z))$. Then
+\[
+ |\varepsilon_H(z)|\le\frac1{4|z|},\qquad
+ |H_0^{(1)}(z)|\le\sqrt{\frac2{\pi|z|}}\;e^{-\operatorname{Im}z}\qquad(\operatorname{Im}z>0).
+ \label{eq:esd:SD.A}
+\]
+\end{result}
+\begin{proof}
+For $\operatorname{Re}w>0$,
+\[
+ K_0(w)=e^{-w}(2w)^{-1/2}\int_0^\infty e^{-t}t^{-1/2}\Bigl(1+\frac t{2w}\Bigr)^{-1/2}dt .
+\]
+For $w>0$ this is the standard Laplace-type integral for $K_0$ (Ref.~\cite[\S10.32]{DLMF}). Both sides are holomorphic in $\operatorname{Re}w>0$ (the integrand is dominated by $e^{-t}t^{-1/2}$, since $\operatorname{Re}(t/2w)\ge0$), so the identity holds there. For $\operatorname{Re}q\ge0$ put $\sigma=(1+q)^{1/2}$; then $\operatorname{Re}\sigma>0$ and $|\sigma|\ge1$, so $|(1+q)^{-1/2}|\le1$ and
+$|(1+q)^{-1/2}-1|=|q|/|\sigma(1+\sigma)|\le|q|$. With $\int_0^\infty e^{-t}t^{-1/2}dt=\sqrt\pi$ and $\int_0^\infty e^{-t}t^{1/2}dt=\sqrt\pi/2$ this gives
+$K_0(w)=e^{-w}(\pi/2w)^{1/2}(1+\varepsilon)$ with $|\varepsilon|\le1/(4|w|)$, and $|K_0(w)|\le e^{-\operatorname{Re}w}(\pi/2|w|)^{1/2}$. Now put $w=-iz$ in $H_0^{(1)}(z)=(2/\pi i)K_0(-iz)$ (Ref.~\cite[10.27.8]{DLMF}), so that $\operatorname{Re}w=\operatorname{Im}z$ and $(-iz)^{-1/2}=e^{i\pi/4}z^{-1/2}$.
+\end{proof}
+
+\begin{result}[upper-edge Hankel representation]{Lemma}
+\label{esd:hankel}
+Let $h$ be even on $\mathbb R$, holomorphic in the open strip $0<\operatorname{Im}b<\tfrac12$ and continuous on the closed strip $0\le\operatorname{Im}b\le\tfrac12$ (so $h|_{\mathbb R}$ is its boundary value), with
+$|h(v+iy)|\le Ce^{-a|v|}$ on the closed strip, for some $a>0$.
+Define the Hankel transform in the physical variable $s=c'b^2/3$ by
+\[
+ \widehat h(t)=2\pi\int_0^\infty
+ h\!\left(\sqrt{3s/c'}\right)
+ J_0(4\pi\sqrt{st})\,ds.
+\]
+Then for $k=4\pi c'x/3>0$, $t=c'x^2/3$, with $E_+=\mathbb R+i/2$ oriented from left to right ($b=v+i/2$, $db=dv$),
+\[
+ \widehat h(t)=\frac{2\pi c'}3\int_{E_+}
+ h(b)H_0^{(1)}(kb)b\,db . \label{eq:esd:SD.H}
+\]
+\end{result}
+\begin{proof}
+With $s=c'b^2/3$, the left side is
+$(4\pi c'/3)\int_0^\infty h(r)J_0(kr)r\,dr$.
+By \ref{esd:asym}, $|bH_0^{(1)}(kb)|\le(2/\pi k)^{1/2}|b|^{1/2}$ on $\operatorname{Im}b>0$, so the integrand $h(b)H_0^{(1)}(kb)b$ is holomorphic in the open strip, continuous on $0<\operatorname{Im}b\le\tfrac12$ and $O(|b|^{1/2}e^{-a|\operatorname{Re}b|})$ there.
+Cauchy's theorem on the rectangle $[-R,R]\times[\eta,\tfrac12]$ with $R\to\infty$ therefore gives
+$\int_{\mathbb R+i\eta}=\int_{E_+}$ for every $\eta\in(0,\tfrac12)$.
+Let $\eta\downarrow0$: for each real $r\ne0$ the integrand converges to $h(r)H_0^{(1)}(kr+i0)r$, by continuity of $h$ and of $H_0^{(1)}$ on the closed upper half-plane minus the origin, and it is dominated by $C'(1+|r|)^{1/2}e^{-a|r|}$. So
+\[
+ \int_{E_+}h(b)H_0^{(1)}(kb)b\,db=\int_{\mathbb R}h(r)H_0^{(1)}(kr+i0)\,r\,dr .
+\]
+For $r<0$, $kr+i0=k|r|e^{i\pi}$ and $H_0^{(1)}(ze^{i\pi})=-H_0^{(2)}(z)$ (Ref.~\cite[10.11.5]{DLMF}). Using evenness of $h$ and $r\mapsto-r$ on the half-line $r<0$, and $H_0^{(1)}+H_0^{(2)}=2J_0$, the right side equals
+$\int_0^\infty h(r)[H_0^{(1)}(kr)+H_0^{(2)}(kr)]r\,dr=2\int_0^\infty h(r)J_0(kr)r\,dr$,
+which is \eqref{eq:esd:SD.H}.
+\end{proof}
+
+\begin{result}[global transform bound]{Lemma}
+\label{esd:global}
+Assume \ref{esd:hankel} and suppose on $E_+$ that
+\[
+ |h(v+i/2)|\le C_E\left|
+  \operatorname{sech}^2\frac{\pi(v+i/2)}2\right|.
+\]
+Then for every $c'>0$ and $x>0$, with $L(x)=2\pi x/3$,
+\[
+ e^{c'L(x)}|\widehat h(c'x^2/3)|
+ \le C_GC_E\sqrt{\frac{c'}x},
+ \qquad C_G:=\sqrt{\tfrac23}\int_{\mathbb R}
+ \left|\operatorname{sech}^2\frac{\pi(v+i/2)}2\right|
+ \sqrt{|v+i/2|}\,dv<\infty ,
+ \label{eq:esd:SD.G}
+\]
+and hence $\le C'C_E\sqrt{c'}$ for $x\ge\xi_*/2$, with $C'=(2/\xi_*)^{1/2}C_G$.
+The function $\operatorname{sech}^2(\pi b/2)$ itself satisfies the hypotheses of \ref{esd:hankel} and of this lemma with $C_E=1$.
+For $h_0=\operatorname{sech}^2(\pi b/2)B_D(b)$,
+where $B_D$ is an inner Blaschke comb and
+$|B_D|=1$ on $E_+$, one may take $C_E=1$.
+Thus the global upper transform estimate of
+Ref.~\cite[Lemma~7.10]{hexagon-spinless} is also elementary.
+\end{result}
+\begin{proof}
+For $b=v+i/2$ and $k=4\pi c'x/3$, \ref{esd:asym} gives
+$|bH_0^{(1)}(kb)|\le(2/\pi k)^{1/2}|b|^{1/2}e^{-k/2}$ on $E_+$, and $e^{-k/2}=e^{-c'L(x)}$.
+Applying \ref{esd:hankel},
+\[
+ e^{c'L(x)}|\widehat h|
+ \le\frac{2\pi c'}3\Bigl(\frac2{\pi k}\Bigr)^{1/2}C_E
+ \int_{\mathbb R}
+ \left|\operatorname{sech}^2\frac{\pi(v+i/2)}2\right|
+ \sqrt{|v+i/2|}\,dv .
+\]
+The integral is finite because $|\operatorname{sech}^2(\pi(v+i/2)/2)|=(\sinh^2(\pi v/2)+\tfrac12)^{-1}$ decays exponentially in $|v|$, and $\frac{2\pi c'}3(2/\pi k)^{1/2}=\sqrt{2c'/(3x)}$.
+\end{proof}
+
+\begin{result}[edge phase]{Lemma}
+\label{esd:phase}
+Let $\xi_*=\pi^{-1}\operatorname{arcsinh}1$,
+$\rho_U(y)=\frac4{3\pi}\operatorname{arccosh}(\sinh\pi y)$ for $y\ge\xi_*$, and
+$F(z)=\pi^{-1}\operatorname{arcsinh}(\cosh\pi z)$, which is holomorphic in $|\operatorname{Im}z|<\tfrac12$.
+For the leading continuous Blaschke potential
+\[
+ \Phi_0(b)=\int_{\xi_*}^\infty
+ \rho_U(y)\log\!\left[
+ -\tanh\frac{\pi(b-y)}2
+ \tanh\frac{\pi(b+y)}2\right]\,dy ,
+\]
+with the logarithm the branch that is holomorphic in $0<\operatorname{Im}b<1$ and vanishes at $b=i/2$, $\Phi_0$ is holomorphic in $0<\operatorname{Im}b<1$, and
+\[
+ \operatorname{Re}\Phi_0(v+i/2)=0,\qquad
+ \Phi_0'(b)=-\frac{4\pi i}{3}F(b-i/2)\quad(0<\operatorname{Im}b<1).
+ \label{eq:esd:SD.0}
+\]
+Moreover $\Phi_0^{(j)}$, $j\ge2$, are bounded on $|\operatorname{Im}b-\tfrac12|\le\tfrac14$.
+No numerical zero-law certificate or saddle lemma from Ref.~\cite{hexagon-spinless} is used.
+\end{result}
+\begin{proof}
+Write the integrand as $\rho_U(y)\varphi_y(b)$ with $\varphi_y=\log(-T_y)$ and $T_y(b)=\tanh\frac{\pi(b-y)}2\tanh\frac{\pi(b+y)}2$.
+By \ref{cmb:K2}, $\Phi_0$ is holomorphic in $0<\operatorname{Im}b<1$ and
+$\Phi_0'(b)=-\frac{4\pi i}3p(b)$ there, where $p(b)=\pi^{-1}\operatorname{arcsinh}(-i\sinh\pi b)$.
+Since $-i\sinh\pi(z+i/2)=\cosh\pi z$, $p(b)=F(b-i/2)$, which is the second identity.
+Next, $\operatorname{Re}\varphi_y=\log|T_y|=0$ on $E_+$ for every $y$ (\ref{cmb:K1}(a)), whence $\operatorname{Re}\Phi_0=0$ on $E_+$.
+Finally, on $|\operatorname{Im}z|\le\frac14$, $\operatorname{Re}(1+\cosh^2\pi z)\ge1$, so $F'(z)=\sinh\pi z/(1+\cosh^2\pi z)^{1/2}$ is holomorphic, with $F'\to\pm1$ and all higher derivatives of $F$ decaying exponentially as $|\operatorname{Re}z|\to\infty$; hence $F^{(i)}$, $i\ge1$, are bounded there and so are $\Phi_0^{(j)}=-\frac{4\pi i}3F^{(j-1)}(b-i/2)$, $j\ge2$.
+\end{proof}
+
+Let $n=c'$, $x>\xi_*:=\pi^{-1}\operatorname{arcsinh}1$,
+$k=4\pi nx/3$, and $E_+=\mathbb R+i/2$.
+With $\Phi_0$ the leading edge potential of \ref{esd:phase}, put
+$\phi_x(b):=\Phi_0(b)+i(4\pi/3)x(b-i/2)$, so that on $E_+$ and a fixed two-sided
+neighbourhood $\mathcal N_\delta:=\{|\operatorname{Im}b-\tfrac12|\le\delta\}$
+($\delta\in(0,1/4]$),
+\[
+ \operatorname{Re}\Phi_0|_{E_+}=0,\quad
+ \Phi_0'(v+i/2)=-\tfrac{4\pi i}{3}F(v),\quad
+ F(v)=\pi^{-1}\operatorname{arcsinh}(\cosh\pi v),\qquad
+ \sup_{\mathcal N_\delta}|\Phi_0^{(j)}|\le C_j\ (j=3,4).
+ \label{eq:esd:SD.2}
+\]
+
+\begin{result}[uniform two-saddle descent for general amplitudes]{Lemma}
+\label{esd:lemmap}
+
+Let $v_x>0$ be uniquely determined by $F(v_x)=x$, and put
+\[
+ \alpha_x=\frac{4\pi}{3}F'(v_x),\qquad
+ s_x=\frac{x-\xi_*}{v_x},\qquad
+ m_x=\min\{1,v_x,\alpha_x,s_x\},\qquad b_x=v_x+i/2 .
+\]
+Fix $\delta\in(0,1/4]$ and let $A=A(b)$ (which may depend on $n$ and $x$) satisfy:
+\begin{enumerate}
+\item[(i)] $A$ is holomorphic and zero-free on $\mathcal N_\delta$, and
+ $|(\log A)'|\le M$, $|(\log A)''|\le M'$ there;
+\item[(ii)] $\mathcal J_A:=\int_{E_+}A(b)e^{n\phi_x(b)}\,db$ converges absolutely, the vertical closing segments between
+ $E_+$ and the line $\operatorname{Im}b=\tfrac12-u_0$ ($0<u_0\le\delta$) tend to zero at both ends, and
+ $|A(b)e^{n\phi_x(b)}|$ is integrable on that line;
+\item[(iii)] (edge reflection) $\mathcal I_A(b):=e^{-i\pi/4}A(b)e^{n\phi_x(b)}$ satisfies
+ $\mathcal I_A(-\bar b)=\overline{\mathcal I_A(b)}$ on $E_+$.
+\end{enumerate}
+There are $N_0$ and $C$, depending only on $\delta,M,M',C_3,C_4$, such that
+for $nm_x^3\ge N_0$,
+\[
+ e^{-i\pi/4}\mathcal J_A=2|A(b_x)|\sqrt{\frac{2\pi}{n\alpha_x}}
+ \left[\cos\Bigl(n\operatorname{Im}\Phi_0(b_x)+kv_x-\frac\pi2+\arg A(b_x)\Bigr)
+ +O\Bigl(\frac1{nm_x^3}\Bigr)\right],
+\]
+where the bracket is real and $|O(\cdot)|\le C/(nm_x^3)$.
+\end{result}
+\begin{proof}
+Since $\phi_x'(v+i/2)=(4\pi i/3)(x-F(v))$, the only real-edge saddles are $\pm v_x$;
+at $b_x$, $\phi_x''(b_x)=-i\alpha_x$, and $\operatorname{Re}\phi_x=0$ on $E_+$.
+
+We first establish bounds uniform in $x$.
+Direct differentiation gives
+\[
+ F'(v)=\frac{\sinh\pi v}{\sqrt{1+\cosh^2\pi v}},
+ \qquad
+ F''(v)=\frac{2\pi\cosh\pi v}
+                  {(1+\cosh^2\pi v)^{3/2}}>0 .
+\]
+Thus $F'$ increases from zero to one,
+$F''(0)=\pi/\sqrt2$, and $F(v)\to\infty$.
+Integrating $F'$ shows
+\[
+ c\min\{1,v_x\}\le
+ \min\{v_x,\alpha_x,s_x,1\}
+ \le C\min\{1,v_x\},
+ \qquad
+ v_x\asymp(x-\xi_*)^{1/2}
+ \quad(x\downarrow\xi_*).
+ \label{eq:esd:SD.5}
+\]
+Here the lower bound for $s_x$ follows by integrating
+$F'$ on $[v_x/2,v_x]$ and using the monotonicity of $F'$.
+No numerical estimate is required.
+
+Choose a small fixed $d>0$ (depending only on
+$\delta,C_3,M$) and let
+$\ell=d\,m_x$, $u_0=\ell/\sqrt2$.
+Decrease $d$, if necessary, to ensure
+$\ell\le\min(v_x,\sqrt2\delta,\alpha_x/C_3,
+ 2\sqrt2\pi s_x/C_3,1/M)$
+(a quotient with denominator $0$ is read as $+\infty$, so $C_3=0$ or $M=0$ removes the corresponding bound).
+By convexity,
+\[
+ x-F(v)\ge s_x(v_x-v)\quad(0\le v\le v_x),\qquad
+ F(v)-x\ge F'(v_x)(v-v_x)\quad(v\ge v_x).
+ \label{eq:esd:SD.6}
+\]
+The Taylor formula normal to the edge is
+\[
+ \operatorname{Re}\phi_x(v+i(1/2+u))
+ =\frac{4\pi}{3}u(F(v)-x)+R(v,u),\qquad
+ |R(v,u)|\le C_3|u|^3/6.
+ \label{eq:esd:SD.7}
+\]
+Indeed the second normal derivative vanishes at $u=0$.
+
+Deform $E_+$ to the symmetric five-piece contour:
+two outer horizontal rays at height $1/2-u_0$
+for $|v|\ge v_x+u_0$; local lines
+$b=\pm v_x+i/2+r e^{\mp i\pi/4}$,
+$-\ell\le r\le\ell$ (orient the negative line
+consistently from left to right); and the horizontal
+middle segment at height $1/2+u_0$ for
+$|v|\le v_x-u_0$.  These segments meet because
+$u_0=\ell/\sqrt2$, lie in $\mathcal N_\delta$,
+and the side-closing integrals from $E_+$ to the lower rays vanish by (ii).
+The upper segment is finite: no upper horizontal tail or upper closure is used.
+By analyticity, the reflection symmetry (iii) extends
+to the deformed contour, so $e^{-i\pi/4}\mathcal J_A$ is twice the real part
+of its positive-$v$ half.
+
+By \eqref{eq:esd:SD.6}--\eqref{eq:esd:SD.7}, on the positive middle segment
+($0\le v\le v_x-u_0$) we have
+\[
+ \operatorname{Re}\phi_x
+ \le-\frac{4\pi}{3}u_0s_x(v_x-v)+C_3u_0^3/6,
+\]
+and on the positive outer segment ($v\ge v_x+u_0$),
+\[
+ \operatorname{Re}\phi_x
+ \le-\alpha_xu_0(v-v_x)+C_3u_0^3/6.
+\]
+By (i), along any horizontal or diagonal path from $b_x$ in $\mathcal N_\delta$,
+$|A(b)|\le |A(b_x)|e^{M|b-b_x|}$.
+On both horizontal segments $|b-b_x|\le|v-v_x|+2u_0\le|v-v_x|+1$, so
+$|A(b)|\le e^M|A(b_x)|e^{M|v-v_x|}$. Since $s_x,\alpha_x\ge m_x$, $u_0=dm_x/\sqrt2$ and $m_x\le1$,
+\[
+ n u_0\min(s_x,\alpha_x)\ \ge\ \tfrac{d}{\sqrt2}\,nm_x^2\ \ge\ \tfrac{d}{\sqrt2}\,nm_x^3\ \ge\ \tfrac{d}{\sqrt2}N_0 ,
+\]
+which is at least $2M$ once $N_0\ge2\sqrt2M/d$. Then the linear decay rates
+$\frac{4\pi}{3}nu_0s_x$ and $nu_0\alpha_x$ in $|v-v_x|$ exceed twice the growth rate $M$ of $A$, uniformly
+in $x$ (also when $v_x$ is unbounded), and integration gives,
+relative to $|A(b_x)|(n\alpha_x)^{-1/2}$,
+\[
+ |\mathcal J_{\rm middle}|+
+ |\mathcal J_{\rm outer}|
+ \le C e^{-c n m_x^3}.
+ \label{eq:esd:SD.8}
+\]
+Here polynomial factors in $(nm_x^3)^{\pm1/2}$ are absorbed into a
+smaller exponential because $nm_x^3\ge1$.
+
+On the positive local line
+$b=b_x+r e^{-i\pi/4}$, the Taylor expansion is
+\[
+ n[\phi_x(b)-\phi_x(b_x)]
+ =-\tfrac12n\alpha_xr^2
+   +\frac n6\phi_x'''(b_x)e^{-3i\pi/4}r^3
+   +O(nC_4r^4).
+\]
+The first term is real and negative.  Write
+$n[\phi_x(b)-\phi_x(b_x)]=-\tfrac12n\alpha_xr^2+\omega_3+\omega_4$,
+where $\omega_3:=\frac n6\phi_x'''(b_x)e^{-3i\pi/4}r^3$ is the cubic Taylor term and
+$\omega_4$ the remainder after it, and
+$A(b)/A(b_x)=e^{\lambda}$, $\lambda=\lambda_1+\lambda_2$, where
+$\lambda_1:=a_1e^{-i\pi/4}r$, $a_1:=(\log A)'(b_x)$.
+For $|r|\le\ell$, (i) and $\ell\le1/M$ give
+$|a_1|\le M$, $|\lambda|\le M|r|\le1$ and $|\lambda_2|\le M'r^2/2$.
+Since $\phi_x'(b_x)=0$ and $|\phi_x'''|\le C_3$, $|\phi_x^{(4)}|\le C_4$ on $\mathcal N_\delta$,
+\[
+ |\omega_3|\le\frac{nC_3|r|^3}6,\qquad
+ |\omega_3+\omega_4|\le\frac{nC_3|r|^3}6,\qquad
+ |\omega_4|\le\frac{nC_4r^4}{24},
+\]
+and $\ell\le\alpha_x/C_3$ gives
+\begin{equation}
+ \operatorname{Re}\omega_3+\max\{0,\operatorname{Re}\omega_4\}
+ =\max\{\operatorname{Re}\omega_3,\operatorname{Re}(\omega_3+\omega_4)\}
+ \le\tfrac16n\alpha_xr^2 .
+ \label{eq:esd:SD.9a}
+\end{equation}
+(This covers every $C_3,C_4\ge0$: no relation between the two constants is used.)
+We use $|e^w-1|\le e^{\max(0,\operatorname{Re}w)}|w|$ and
+$|e^w-1-w|\le\frac12|w|^2e^{\max(0,\operatorname{Re}w)}$.
+With $W:=\omega_3+\omega_4$ one has the exact identity
+\[
+ e^{W+\lambda}-1-\omega_3-\lambda_1
+ =(e^{\omega_3}-1-\omega_3)+e^{\omega_3}(e^{\omega_4}-1)
+  +(e^{\lambda}-1-\lambda_1)+(e^{W}-1)(e^{\lambda}-1),
+\]
+and the four terms are bounded, for $|r|\le\ell$, by \eqref{eq:esd:SD.9a}, $|\lambda|\le1$ and the bounds above, as
+$\frac1{72}n^2C_3^2r^6e^{n\alpha_xr^2/6}$,
+$\frac1{24}nC_4r^4e^{n\alpha_xr^2/6}$,
+$\frac e2(M^2+M')r^2$ and
+$\frac e6nMC_3r^4e^{n\alpha_xr^2/6}$ respectively
+(for the third: $|e^\lambda-1-\lambda_1|\le\frac12|\lambda|^2e+|\lambda_2|$).
+The terms $\omega_3$ and $\lambda_1$ are odd in $r$ and integrate to zero against $e^{-n\alpha_xr^2/2}$ over $|r|\le\ell$.
+Hence, with $\int_{\mathbb R}e^{-n\alpha_xr^2/3}r^{2j}\,dr\le C_j(n\alpha_x)^{-j-1/2}$,
+\[
+ \int_{-\ell}^{\ell}e^{-n\alpha_xr^2/2}\,e^{W+\lambda}\,dr
+ =\sqrt{\frac{2\pi}{n\alpha_x}}\Bigl[1+O\Bigl(e^{-n\alpha_x\ell^2/2}
+   +\frac{M^2+M'}{n\alpha_x}+\frac{C_4+MC_3}{n\alpha_x^2}+\frac{C_3^2}{n\alpha_x^3}\Bigr)\Bigr],
+\]
+where the first error term is the Gaussian tail $|r|>\ell$.
+Since $m_x\le1$, $m_x\le\alpha_x$ and $n\alpha_x\ell^2\ge d^2nm_x^3$, the relative error is bounded by
+\begin{equation}
+ C\left(\frac1{n\alpha_x}
+       +\frac1{n\alpha_x^2}
+       +\frac1{n\alpha_x^3}\right)
+ \le\frac C{nm_x^3}, \label{eq:esd:SD.9}
+\end{equation}
+with $C$ depending only on $\delta,M,M',C_3,C_4$.
+Since $\operatorname{Re}\phi_x(b_x)=0$ and
+$\operatorname{Im}\phi_x(b_x)=\operatorname{Im}\Phi_0(b_x)+(4\pi/3)xv_x$,
+multiplying by the prefactor $e^{-i\pi/4}$ and the local-line direction $e^{-i\pi/4}$
+produces the phase shift $-\pi/2$:
+\[
+ e^{-i\pi/4}\mathcal J_{\rm positive}
+ =|A(b_x)|\sqrt{\frac{2\pi}{n\alpha_x}}
+  \exp\Bigl(i\bigl[n\operatorname{Im}\Phi_0(b_x)+kv_x-\frac\pi2+\arg A(b_x)\bigr]\Bigr)
+  \left(1+O((nm_x^3)^{-1})\right).
+\]
+Taking twice the real part gives the asserted formula with a real additive error of size $O((nm_x^3)^{-1})$.
+\end{proof}
+
+\begin{result}[order-zero two-saddle descent]{Lemma}
+\label{esd:lemma}
+Suppose
+\[
+ \widehat h(nx^2/3)=\frac{2\pi n}{3}
+ \int_{E_+}h(b)H_0^{(1)}(kb)b\,db,\qquad
+ h(b)=\mathcal E(b)e^{n\Phi_0(b)+\Phi_1(b)} ,
+ \label{eq:esd:SD.1}
+\]
+where the integrand is analytic on $\mathcal N_\delta$, $|h(v+iy)|\le C_n e^{-a|v|}$ on $\tfrac12-\delta\le y\le\tfrac12$ ($a>0$), the reflection symmetry $\mathcal I(-\bar b)=\overline{\mathcal I(b)}$ holds on $E_+$ for $\mathcal I=hH_0^{(1)}(kb)b$, and the nonvanishing amplitude
+\[
+ A_x(b):=\mathcal E(b)e^{\Phi_1(b)}b^{1/2}\bigl(1+\varepsilon_H(kb)\bigr)
+\]
+(where $H_0^{(1)}(z)=(2/\pi z)^{1/2}e^{i(z-\pi/4)}(1+\varepsilon_H(z))$ and $|\varepsilon_H(z)|\le1/(4|z|)$ by \ref{esd:asym}) obeys $|(\log A_x)'|\le M$, $|(\log A_x)''|\le M'$ on $\mathcal N_\delta$. Then for $nm_x^3$ sufficiently large (depending only on $\delta,M,M',C_3,C_4$),
+\[
+ \widehat h(nx^2/3)
+ =\mathcal A_x\left[\cos\Theta_x+
+                 O\left(\frac1{nm_x^3}\right)\right],
+ \label{eq:esd:SD.3}
+\]
+where the $O$-constant is independent of $x,n$ and
+\[
+ \begin{split}
+ \mathcal A_x&=
+ 2e^{-2\pi nx/3}\,
+ |\mathcal E(b_x)|\,e^{\operatorname{Re}\Phi_1(b_x)}
+ |1+\varepsilon_H(kb_x)|
+ \left(\frac{|b_x|}{xF'(v_x)}\right)^{1/2},\\
+ \Theta_x&=n\operatorname{Im}\Phi_0(b_x)
+     +kv_x-\frac{\pi}{2}+\arg A_x(b_x).
+ \end{split}\label{eq:esd:SD.4}
+\]
+The bracket is real.  (For the combs to which the lemma is applied, $\operatorname{Re}\Phi_1=0$ on $E_+$, so $e^{\operatorname{Re}\Phi_1(b_x)}=1$.)  If the hypotheses hold for all $x\ge x_I(n)$
+with the same constants and
+$n(x_I-\xi_*)^{3/2}\to\infty$, the error in \eqref{eq:esd:SD.3} is
+$o(1)$ uniformly for $x\ge x_I$.  In particular, any
+$x_I=\xi_*+n^{-\theta}$ with $0<\theta<2/3$ works.
+\end{result}
+\begin{proof}
+Substitute the Hankel expansion into \eqref{eq:esd:SD.1}:
+$\widehat h(nx^2/3)=\frac{2\pi n}{3}(2/(\pi k))^{1/2}e^{-k/2}\cdot e^{-i\pi/4}\mathcal J_{A_x}$.
+The hypotheses verify (i)--(iii) of \ref{esd:lemmap} for $A=A_x$ (using $|h|\le C_ne^{-a|v|}$ on $\tfrac12-\delta\le y\le\tfrac12$ and the Hankel bound of \ref{esd:asym} on the lower band for the closing segments). Applying \ref{esd:lemmap} and simplifying $\frac{2\pi n}{3}\sqrt{2/(\pi k)}\sqrt{2\pi/(n\alpha_x)}e^{-k/2}=e^{-2\pi nx/3}(xF'(v_x))^{-1/2}$ with $k=4\pi nx/3$ and $\alpha_x=4\pi F'(v_x)/3$ gives \eqref{eq:esd:SD.3}--\eqref{eq:esd:SD.4}. Uniformity on $x\ge x_I$ follows from \eqref{eq:esd:SD.5}: $nm_x^3\gtrsim n\min\{1,(x-\xi_*)^{3/2}\}$.
+\end{proof}
+
+\begin{remarkx}[Scope of independence]
+To apply the estimate to a comb, the edge representation follows from \ref{esd:hankel} once strip analyticity, evenness and decay are checked for $h_0$; one must also identify the comb's zero law with the potential of \ref{esd:phase} (which supplies \eqref{eq:esd:SD.2}), and bound $\Phi_1',\Phi_1''$ in the two-sided edge strip. These Blaschke-product and Euler--Maclaurin statements are not consequences of stationary phase and are \emph{not} certified by this lemma.
+\end{remarkx}

@@ -1,0 +1,17 @@
+PASS: H_w=(-D)^(w-1)H_1 on Gaussian core, w=1...8
+PASS: (-D)^p H_0=(b/x)^p H_p through p=5
+amp p= 0: grid max=0.50365793 at x=2.5100; x=100 -> 0.50000312
+amp p= 1: grid max=0.51711282 at x=1.9100; x=100 -> 0.50000937
+amp p= 2: grid max=0.53842909 at x=1.5700; x=100 -> 0.50001563
+amp p= 3: grid max=0.57074003 at x=1.2900; x=100 -> 0.50002188
+amp p= 4: grid max=0.62314876 at x=0.9900; x=100 -> 0.50002813
+amp p= 8: grid max=2.01509972 at x=0.4075; x=100 -> 0.50005313
+amp p=16: grid max=81.22353413 at x=0.3315; x=100 -> 0.50010313
+PASS: corrected source amplitude (tanh PRODUCT)
+PASS: exact reflected Blaschke modulus and failure of one-factor shortcut
+H= 0.25 observed min= 1.0 asymptotic min= 1.0
+H= 0.5 observed min= 1.6 asymptotic min= 1.6
+H= 1.0 observed min= 4.0 asymptotic min= 4.0
+H= 2.0 observed min= 13.6 asymptotic min= 13.6
+H= 4.0 observed min= 52.0000001 asymptotic min= 52.0
+PASS: full T_zeta nearest-hole gain and asymptotic constant 16/5

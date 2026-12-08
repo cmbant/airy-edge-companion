@@ -1,0 +1,5 @@
+[3] Quadrature certificates (Lemmas C13-C14)
+  [3d] C13(1) variable-shift Cauchy & IBP err < 1e-25 across all 3 regimes; |RHS|*c' at c'=1e3, 1e4: 0.05134, 0.05135 (O(c'^-1)): PASS
+  [3e] Laplace-Airy max(dI,J32,T,dT)=(0.553,0.496,0.945,0.060); lobe (-tau)^(3/2) err < 1e-28; 4-term split O(r) ratio = 9.978: PASS
+
+PASS: certify_constant_term_c15_quadrature ([3d], [3e])

@@ -1,0 +1,4 @@
+PASS K.4 finite slit: 100 v-cells + 100 x-cells; zero angular/radial/Delta cells
+  near-tip cost < 9.658, middle-slit cost < 1.276, combined < 10.94
+  Re e_a > 0.0024 throughout the finite slit
+ALL PASS (exact rational)

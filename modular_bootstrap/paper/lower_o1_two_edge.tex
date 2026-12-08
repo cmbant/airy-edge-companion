@@ -1,0 +1,744 @@
+\section{Two-edge Mellin bootstrap for the fixed-weight lower $O(1)$}\label{vlo:sec}\label{app:fixed-weight-fold}
+
+This section transfers the $U(1)^c$ proof of \ref*{P1-thm:hankel-one-two} (called \textbf{[U]} below) and the shared two-edge bootstrap engine of Paper~I (recalled in Appendix~\ref{teb:sec} of the article) to every spinless fixed-weight bootstrap whose Cardy weight satisfies the axioms \ref{vlo:W1}--\ref{vlo:W4} of Section~\ref{vlo:secJ1}. The result is the sharp lower bound $T\ge\bar\xi c'+\Aopt c'^{1/3}-O(1)$ at one level and on the Clark two-level curve (\ref{wone:genlower}), and at every fixed Hermite--Biehler level (\ref{wone:ftlfw}). Spinless Virasoro (\ref{vlo:J}) is the instance $w=1$, $V=K_a-2K_{a-1}+K_{a-2}$; the $S$-invariant $\mathcal N=1$ NS trace (whose non-vacuum characters are generic when there are no currents beyond super-Virasoro, \ref{n1:P1}) and, with generic non-vacuum characters, $\mathcal W_N$ and $U(1)^k\times\mathrm{Vir}$ are further instances of $(H_w)$. The Langer chart and the a-priori envelope come from the slit-strip \ref{ft:PP}; the a-priori slope and violation size from \ref{teb:quant_c1}; the compact contour descent from the analytic \ref{vlo:J10escape}, with explicit cutoff $\delta_0=\frac1{72}$ and, for every radius $\delta\in(0,\delta_0]$, phase margin $\varepsilon=-H(\delta e^{i\pi/3})/2\ge\frac{\pi^2}{72}\delta^3$. The remaining uniform constants $C,c_2,K_{\mathrm{bs}},\rho_0,c_0$ are effective in principle but not numerically evaluated here.
+
+\subsection{Summary of the mechanism}
+
+[U] proves $L\le C(1+\log L)$ for the least envelope constant $L$ of a violator, in three steps: \textbf{(X)} a decoupled-shift \ref{ap:thmD} bounds band masses by $(1+\log L)c'^{-1/3}$; \textbf{(Y)} the antisymmetric strip Poisson identity turns band masses into interior Mellin values; \textbf{(Z)} the window lemma turns interior values back into an envelope. Here $m_g(z)=(2\pi)^zMg(z)/\Gamma(z)$ is entire and exactly antisymmetric under $z\mapsto w-z$ (\ref{vlo:S1}), and the vacuum enters only as the sign \ref{vlo:W4}. The strip parametrization $\omega(\zeta)$ of the strip (\ref{vlo:S3}) and the gauge $e^{-c'\Upsilon}$ give a bounded antisymmetric $\widetilde W_V$ (\ref{vlo:S4}). Neither depends on $(w,V)$; the weight enters only through bounded edge amplitudes. The edge derivatives and van der Corput's lemma~\cite{Stein1993} then control the Poisson integral in (Y). In (Z), the contour of \ref{vlo:Zp} leaves through the left edge near the band, where \ref{vlo:S3} gives exact contact with the crude exponent. It follows the minimizing line of that exponent and rejoins the strip at a fixed height. \ref{vlo:F} gives uniform descent near the saddle. \ref{vlo:Dp} bounds the difference between the truncated Mellin integral and the exact density throughout an inner disc.
+
+\noindent\textbf{Logical proof chain.}
+The argument adapts the \emph{method} of [U], not [U]'s conclusion:
+(X) uses the shared \ref{teb:bootstrap}(1),
+\ref{vlo:R1}, \ref{vlo:Gap}, \ref{ft:PP} and \ref{vlo:S6};
+(Y) uses \ref{vlo:R2}, \ref{vlo:R3}, \ref{vlo:R4}, \ref{vlo:W1}--\ref{vlo:W3}, \ref{vlo:S1}--\ref{vlo:S6}, \ref{vlo:J40}--\ref{vlo:J42}, and the shared strip band reduction \ref{teb:mellin}(1) (resting on \ref{teb:kernel} and \ref{teb:edge-osc});
+(Z) uses \ref{vlo:R4}, \ref{vlo:W3}, \ref{ft:PP}, \ref{vlo:S2}--\ref{vlo:S6}, \ref{vlo:E2}, and \ref{vlo:F}, \ref{vlo:Zp}, \ref{vlo:J7Q}, \ref{vlo:J10escape}, \ref{vlo:Dp}, \ref{vlo:Z}.
+Their feedback gives \ref{vlo:L} via \ref{teb:bootstrap}(2); the all-level node estimate (\ref{teb:bootstrap}(4)) and the inverse Langer chart
+then give \ref{wone:ftlfw}, whose cases $N=\Ai$ and $N=\psi_\alpha$ are \ref{wone:genlower}.
+Neither the vertical-contour window clause \ref{teb:mellin}(2) nor any numerical
+certificate is an additional logical input: that clause is replaced by the saddle-and-minimizing-line contour of \ref{vlo:Zp}, and the compact descent \ref{vlo:J10escape} is analytic with explicit $\delta_0=\frac1{72}$.
+The a-priori slope and violation size come from the quantitative
+\ref{teb:quant_c1} through \ref{wone:Q}, and use none of \ref{bl:T} or \ref{vlo:J}.
+
+\subsection{Setting, notation and recalled inputs}\label{vlo:secJ1}
+
+\textbf{Setting.} Fix a real weight $w\ge1$ and a large parameter $c'\to\infty$, put $a:=c'/12$ and $K_\alpha^{(w)}(t):=(t/\alpha)^{(w-1)/2}I_{w-1}(4\pi\sqrt{\alpha t})$ ($K_\alpha:=K_\alpha^{(1)}=I_0(4\pi\sqrt{\alpha t})$). Let $\overline{\mathcal A}_w$ be the class of continuous functions $g$ on $[0,\infty)$ with $\int_0^\infty|g(t)|t^{w-1}\,dt<\infty$, $M[g]:=\int_0^\infty|g(t)|V(t)\,dt<\infty$, and $\mathcal H_w g=-g$, where
+\[
+ (\mathcal H_w g)(t):=2\pi\int_0^\infty g(s)(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{st})\,ds.
+\]
+Suppose a family of positive weights $V=V_{c'}$ on $(0,\infty)$ satisfies, for $c'\ge c_0'$ with constants depending only on the instance (independent of $c'$):
+\begin{enumerate}
+\labeleditem{vlo:W1}{(W1)} \emph{Norm and strip bound:} for every $g\in\overline{\mathcal A}_w$, $\|g\|_\infty\le C_1 M[g]$, and $G(b):=g(c'b^2/3)$ extends holomorphically to $|\operatorname{Im}b|<\tfrac12$ and continuously to $|\operatorname{Im}b|\le\tfrac12$ with $\sup_{|\operatorname{Im}b|\le1/2}|G(b)|\le C_e c'^{p_e}M[g]$ ($p_e\ge0$).
+\labeleditem{vlo:W2}{(W2)} \emph{Comparison with $K_a^{(w)}$ and small-$t$ floor:} $V(t)\ge c_0 t^{p_0}$ on $(0,4/c']$ for some $p_0\ge0$, $K_a^{(w)}(t)\le C_K c'^{p_K}V(t)$ on $[4/c',\infty)$ for some $p_K\ge0$, $V(t)\ge c_{\mathrm{band}}K_a^{(w)}(t)$ on $[\bar\xi c',\infty)$, and $V(t)\le C_{\mathrm{up}}(1+c'^{p_u})K_a^{(w)}(t)$ on $(0,\bar\xi c']$.
+\labeleditem{vlo:W3}{(W3)} \emph{Uniform real and complex Cardy asymptote:} with $L(x)=2\pi x/3$ and $\mathrm{as}(z)=e^z/\sqrt{2\pi z}$,
+\[
+ V(c'x^2/3)=(2x)^{w-1}\mathrm{as}(c'L(x))\bigl[Q_*(x)+O(c'^{-1})\bigr]\qquad(x\ge\xi^*/2),
+\]
+uniformly as $x\to\infty$ with $Q_*(x)\in[q_-,q_+]\subset(0,\infty)$, and the same formula holds holomorphically on a fixed disc $|b-\xi^*|\le r_1$ ($0<r_1\le\xi^*/2$) with $Q_*(b)$ holomorphic and zero-free there.
+\labeleditem{vlo:W4}{(W4)} \emph{Vacuum sign:} every weakly feasible $g\in\overline{\mathcal A}_w$ satisfies $\int_0^\infty g(t)V(t)\,dt\le 0$.
+\end{enumerate}
+Log-convexity of $V(e^s)$ is \emph{not} assumed: \ref{vlo:W2} reduces sub-Cardy concavity to $K_a^{(w)}$, which is log-convex in $\log t$ for every $w\ge1$.
+
+\textbf{Notation.} $t=\Delta-a$ and $t=c'x^2/3$. Further $\xi^*=\operatorname{arcsinh}(1)/\pi$, $\bar\xi=\xi^{*2}/3$, $\Lambda_V=12\pi^2/(\pi^2+4\operatorname{arcsinh}^21)$ (so $c'/\Lambda_V=a+\bar\xi c'$), $\beta=(3K_{\mathrm{tip}}/4)^{2/3}$ with $K_{\mathrm{tip}}=(8/9)(2\sqrt2\pi)^{1/2}$, $c_*=2\xi^*/(3\beta)$, $\Aopt=c_*|a_1|$. A test $g\in\overline{\mathcal A}_w$ is \emph{weakly feasible} if $g\not\equiv0$, $\int gV\,dt\le0$ (the vacuum sign $g_{\mathrm{vac}}\ge0$) and $g\ge0$ on some $[T,\infty)$; $t_1(g)$ is the least such $T$. Let $T_V(c'):=\inf\{t_1(g):g\text{ weakly feasible}\}$ be the $t$-threshold, an infimum over the weakly feasible class: $T_*(c')=\bar\xi c'+\Aopt c'^{1/3}$ and $\Delta_{\mathrm{best}}=a+T_V$. Every feasible test (with $g_{\mathrm{vac}}>0$ in place of $\ge0$) is weakly feasible, so a lower bound for this weak infimum, such as \ref{vlo:J} and \ref{wone:genlower}, is a fortiori a lower bound for the strict infimum. A \emph{violator} is a weakly feasible test with $\tilde u_1>a_1$, where $\tilde u_1=\tilde u(t_1/c')$ in the Langer chart of \ref{ft:PP}.
+
+\textbf{Instances.} Spinless Virasoro is $w=1$, $c'=c-1$, $V=K_a-2K_{a-1}+K_{a-2}$, $\overline{\mathcal A}_1=\overline{\mathcal A}$ (the order-zero Hankel class, $\hat g=-g$), $g_{\mathrm{vac}}=-2\pi\int gV\,dt$; \ref{vlo:Bessel} verifies \ref{vlo:W1}--\ref{vlo:W4} with $p_e=p_K=p_0=2$, $p_u=0$, $Q_*(x)=(1-e^{-4\pi x})^2$. Replacing $c'$ by $c$ in the bound for $\Delta_{\mathrm{best}}$ changes the remainder by $O(1)$. Every fixed $(w,Q)$ under $(H_w)$ is verified by \ref{n1:L4} (with $p_0=m+w-1$, $p_K=m$, $p_e=m$, $p_u=0$, $c'=\tilde c$; $p_u=0$ because $V\le K_a$ by \ref{n1:L4}(b)).
+
+\textbf{Recalled inputs.} Four known facts are used without proof (the proofs are in the cited sources). Each is stated in words here and cited below by its tag R1--R4.
+\begin{description}
+\labeleditem{vlo:R1}{R1} The defect formula on good circles (\ref{ap:thmD}), with the Airy bounds (E1)--(E3) and good radii in every sufficiently large interval of length one (\ref{gt:1.0p}).
+\labeleditem{vlo:R2}{R2} van der Corput's lemma (Stein, \emph{Harmonic Analysis}, VIII.1.2).
+\labeleditem{vlo:R3}{R3} The Hankel transform of a Gaussian (Weber's exponential integral; for integer $w$ it is the Fourier transform of a Gaussian on $\mathbb R^{2w}$), $\mathcal H_w\bigl[e^{-2\pi\lambda\,\cdot}\bigr](s)=\lambda^{-w}e^{-2\pi s/\lambda}$ for $\lambda>0$ (\ref{vlo:S1}), the only special-function input of the Hankel reflection.
+\labeleditem{vlo:R4}{R4} Stirling/Binet for $\Gamma(w/2+c'\omega)$, uniform on $\operatorname{Re}\omega\ge0$, $|\omega|\ge\omega_{\min}$.
+\end{description}
+The fixed-gap concentration (\ref{vlo:Gap}), the Langer chart, a-priori envelope, transport and mass identities (\ref{ft:PP}) are proved below from \ref{vlo:W1}--\ref{vlo:W4} and the explicit slit-strip geometry; the uniform near-tip concentration theorem of Ref.~\cite{hexagon-spinless} is not required.
+
+\textbf{Airy input boundary.} The dependencies are directed: \ref{ap:thmD} (\ref{vlo:R1}) supplies the finite-disc contour identity used below; \ref{ap:thmQ}(4) and \ref{ap:thmB} enter only through \ref{teb:quant_c1}, via the equality-case stability used for the local slope. The finite-$c'$ density $\widetilde\Psi_V$ is only holomorphic on the Langer disc; we do \emph{not} apply the global entire-function quadrature (Q) to it. In particular, the $O(1)$ conclusions below are not assumed in D, Q or B.
+
+\begin{result}[the spinless Virasoro weight]{Lemma}\label{vlo:Bessel}
+Let $a=c'/12\ge2$, $K_\alpha(t)=I_0(4\pi\sqrt{\alpha t})$ and
+$V=K_a-2K_{a-1}+K_{a-2}$. Then:
+\begin{enumerate}
+\item[(a)] $V(t)=\sum_{k\ge2}v_kt^k$ with $v_k\ge0$ and $v_2=8\pi^4$; in particular $V$ is increasing, $V(t)\ge8\pi^4t^2$, and $0<V\le K_a$ on $(0,\infty)$.
+\item[(b)] For every integrable Hankel anti-eigenfunction $g$ in the test class,
+\[
+ \int_0^\infty|g(t)|\,dt\le\frac4{\pi^2}M[g],
+ \qquad \sup_{t\ge0}|g(t)|\le\frac8\pi M[g].
+\]
+\item[(c)] With $L(x)=2\pi x/3$ and $\mathrm{as}(z)=e^z/\sqrt{2\pi z}$, uniformly for real $x\ge x_0$ for any fixed $x_0>0$ as $c'\to\infty$,
+\[
+ V(c'x^2/3)=\mathrm{as}(c'L(x))
+       \left[(1-e^{-4\pi x})^2+O_{x_0}(c'^{-1})\right].
+\]
+For every fixed compact interval $I\subset(0,\infty)$ the same
+expansion, with $x$ replaced by $b$, holds holomorphically and
+uniformly on a sufficiently small fixed complex neighbourhood of
+$I$ (principal square root), with $O_I(c'^{-1})$ relative-bracket
+error. Cauchy's estimate gives the same $O_I(c'^{-1})$ bound
+for each fixed $b$-derivative of that bracket error on $I$.
+In particular this applies near both $\xi^*$ and
+$x_c=\xi^*/2$. Moreover, exactly,
+$t^{-1/2}e^{c'L(x)}/V(t)=2\pi x^{-1/2}\big/\bigl[(1-e^{-4\pi x})^2+O(c'^{-1})\bigr]$, so that
+$t^{-1/2}e^{c'L(x)}/V(t)\asymp x^{-1/2}$
+on $x\ge\xi^*/2$ (the bracket lies between two positive constants there).
+\item[(d)] For every test and all sufficiently large $c'$,
+\begin{equation}\label{vlo:eEdgePolynomial}
+ \int_0^\infty|g|K_a\,dt\le Cc'^2M[g],\qquad
+ \sup_{|\operatorname{Im}b|\le1/2}|G(b)|\le Cc'^2M[g],
+\end{equation}
+where $G(b)=g(c'b^2/3)$ is the Hankel continuation. Thus the strip-edge loss is at most $2\log c'+C$.
+\end{enumerate}
+In particular spinless Virasoro satisfies \ref{vlo:W1}--\ref{vlo:W4} at $w=1$.
+\end{result}
+\begin{proof}
+This is \ref{n1:L4} at $w=1$, $Q(q)=(1-q)^2$ ($m=2$, $\mu_1=\mu_2=1$, $S=2$): in (a) the lowest coefficient is $(4\pi^2)^2/2=8\pi^4$; (c) is \ref{n1:L4}(f); (d) is \ref{n1:L4}(a). For (b), $\hat g=-g$ and $|J_0|\le1$ give $\|g\|_\infty\le2\pi\|g\|_1$ ($\|g\|_1<\infty$ since $f(y)=g(\frac12|y|^2)\in L^1(\mathbb R^2)$). With $t_0=1/(4\pi)$, $\int_0^{t_0}|g|\le t_0\|g\|_\infty\le\|g\|_1/2$ while $V(t)\ge V(t_0)\ge\pi^2/2$ on $[t_0,\infty)$ by (a), so $\|g\|_1\le\|g\|_1/2+(2/\pi^2)M[g]$, proving (b). Hence \ref{vlo:W1}--\ref{vlo:W4} follow from (a)--(d), $V\le K_a$, \ref{n1:L4}(c), and the vacuum sign.
+\end{proof}
+
+\begin{result}[explicit Bessel constants]{Lemma}\label{vlo:BesselConst}
+For $|z|\ge20$, $|\arg z|\le0.37$ and $\nu\in\{0,1\}$,
+\[
+ \left|\sqrt{2\pi z}\,e^{-z}I_\nu(z)-1\right|\le\kappa_\nu/|z|,
+ \qquad \kappa_0=\tfrac14,\quad \kappa_1=1.
+\]
+\end{result}
+\begin{proof}
+Set $r=\operatorname{Re}z\ge0.931|z|\ge18.62$. For $\nu=0$, substituting $v=1-\cos\theta$ in $I_0(z)=\pi^{-1}\int_0^\pi e^{z\cos\theta}\,d\theta$ and subtracting $1=\sqrt{z/\pi}\int_0^\infty v^{-1/2}e^{-zv}\,dv$ yields
+\[
+ \sqrt{2\pi z}\,e^{-z}I_0(z)-1=\sqrt{z/\pi}\!\left(\int_0^1 v^{-1/2}\bigl((1-v/2)^{-1/2}-1\bigr)e^{-zv}\,dv-\int_1^\infty v^{-1/2}e^{-zv}\,dv+\sqrt2\int_1^2\frac{e^{-zv}\,dv}{\sqrt{v(2-v)}}\right).
+\]
+By convexity $(1-v/2)^{-1/2}-1\le(\sqrt2-1)v$ on $[0,1]$, so the first term is $\le(\sqrt2-1)/(2\cdot0.931^{3/2}|z|)<0.231/|z|$; the remaining two are $\le(r^{-1}+\pi/\sqrt2)\sqrt{|z|/\pi}\,e^{-r}<10^{-5}/|z|$. For $\nu=1$, $t=1-v$ in $I_1(z)=\frac z\pi\int_{-1}^1\sqrt{1-t^2}\,e^{zt}\,dt$ and $\int_0^\infty v^{1/2}e^{-zv}\,dv=\sqrt\pi/(2z^{3/2})$ give $\sqrt{2\pi z}\,e^{-z}I_1(z)-1=\frac{2z^{3/2}}{\sqrt\pi}\bigl[\int_0^2 v^{1/2}((1-v/2)^{1/2}-1)e^{-zv}\,dv-\int_2^\infty v^{1/2}e^{-zv}\,dv\bigr]$; using $1-(1-v/2)^{1/2}\le v/2$ and $v^{1/2}\le v$ ($v\ge2$) bounds the two terms by $3/(4\cdot0.931^{5/2}|z|)<0.897/|z|$ and $2|z|^{3/2}e^{-2r}(2/r+1/r^2)/\sqrt\pi<10^{-10}/|z|$.
+\end{proof}
+
+\begin{result}[analytic fixed-gap concentration]{Lemma}\label{vlo:Gap}
+Let $(w,V)$ satisfy \ref{vlo:W1} and \ref{vlo:W2}; the proof uses only the strip bound of \ref{vlo:W1} (holomorphic extension to $|\operatorname{Im}b|<\tfrac12$ with the bound $C_ec'^{p_e}M[g]$) and the two comparisons of $V$ with $K_a^{(w)}$ in \ref{vlo:W2} on $[\bar\xi c',\infty)$ and on $(0,\bar\xi c']$, which are (P0) and (P1) of \ref{ft:PP}. For every fixed $\delta\in(0,\xi^*)$ there are $c_\delta,C_\delta,\kappa_\delta>0$ such that
+\begin{equation}\label{vlo:eGap}
+ \int_0^{c'(\xi^*-\delta)^2/3}|g(t)|V(t)\,dt
+ \le C_\delta e^{-\kappa_\delta c'}M[g]\qquad(c'\ge c_\delta)
+\end{equation}
+for every $g\in\overline{\mathcal A}_w$, without a sign condition. No constants uniform as $\delta\downarrow0$ are asserted.
+\end{result}
+\begin{proof}
+\emph{Strip and slit mass.} By \ref{vlo:W1}, $G(b)=g(c'b^2/3)$ is holomorphic on $|\operatorname{Im}b|<\frac12$, continuous on its closure, with $\sup_{|\operatorname{Im}b|\le1/2}|G(b)|\le C_ec'^{p_e}M[g]$. (For the instances, \ref{n1:L4}(a): $G(b)=-2\pi\int g\,K^{(w)}_{-c'b^2/3}\,dt$ has an integrand entire in $b$ and dominated on the closed strip by $|g|K_a^{(w)}\in L^1$, so $G$ is holomorphic inside by Fubini and Morera and continuous up to the edges by dominated convergence. For spinless Virasoro, evaluating $G$ at $b=i\sqrt{3(a-j)/c'}$, $j=0,1,2$, and taking the second difference gives exactly $g_{\mathrm{vac}}=-2\pi\int_0^\infty gV\,dt$; $j=0$ has $|\operatorname{Im}b|=\frac12$, so continuity on the closed strip is used.) On $|x|\ge\xi^*$ ($t=c'x^2/3\ge\bar\xi c'$), \ref{vlo:W2} ($K_a^{(w)}\le c_{\mathrm{band}}^{-1}V$) and $dx\le 3\,dt/(2c'\xi^*)$ give
+\begin{equation}\label{vlo:eSlitMass}
+ \int_{|x|\ge\xi^*}|G(x)|K_a^{(w)}(c'x^2/3)\,dx
+ \le Cc'^{-1}M[g].
+\end{equation}
+
+\emph{Conformal map and entropy.} On $D_*:=\{|\operatorname{Im}b|<\frac12\}\setminus((-\infty,-\xi^*]\cup[\xi^*,\infty))$, the map $\mathcal B(z):=\frac1{2\pi}\log\frac{z-1}{z(z+1)}$ ($\mathcal B(i)=0$) maps $\mathbb H$ conformally onto $D_*$: $\mathcal B(z)=b$ is equivalent to $Ez^2+(E-1)z+1=0$ ($E=e^{2\pi b}$, discriminant $E^2-6E+1$), whose roots are real iff $E\in(-\infty,0)\cup(0,3-2\sqrt2]\cup[3+2\sqrt2,\infty)$ ($e^{2\pi\xi^*}=3+2\sqrt2$), so $\mathcal B(\mathbb H)\subset D_*$. Injectivity holds because $\mathcal B(z_1)=\mathcal B(z_2)$ with $z_1\ne z_2$ forces $z_2=(z_1+1)/(z_1-1)\in-\mathbb H$; surjectivity follows since for $b\in D_*$ the two roots are distinct and nonreal, and could not both lie in $\mathbb H$ (or both in $-\mathbb H$, by conjugation). Moreover $\mathcal B'(z)=-(z-1+\sqrt2)(z-1-\sqrt2)/(2\pi z(z^2-1))$, folding the slits at $z=1\pm\sqrt2$. Writing $\omega'_b(x)$ for the slit harmonic-measure density (both lips), on $Q_\delta=[-\xi^*+\delta,\xi^*-\delta]$ the preimage $z_b$ stays in a compact subset of $\mathbb H$; dividing the Cauchy kernel $\operatorname{Im}z_b/(\pi|\sigma-z_b|^2)$ by $|\mathcal B'(\sigma)|$ gives $O_\delta((|x|-\xi^*)^{-1/2})$ at the tips $1\pm\sqrt2$ and exponential decay in $|x|$ at the four ends $\sigma\to-1,0,1,\infty$, yielding
+\begin{equation}\label{vlo:eEntropy}
+ \sup_{b\in Q_\delta}\left[
+  \int_{|x|\ge\xi^*}\omega'_b(x)|\log\omega'_b(x)|\,dx
+  +\int_{\partial D_*}(1+|\operatorname{Re}w|)\,d\omega_b(w)\right]<\infty .
+\end{equation}
+
+\emph{Harmonic majorant and deficit.} Define $p(b):=\pi^{-1}\operatorname{arcsinh}(-i\sinh\pi b)$ (principal branch) and $U(b):=U_0+\frac{4\pi}{3}\operatorname{Im}\int_0^b p(w)\,dw$, $U_0:=-L(\xi^*)+\frac43\int_0^{\xi^*}\arcsin(\sinh\pi s)\,ds$. Since $-i\sinh\pi b\in\pm i[1,\infty)$ iff $b\in\mathbb R$ with $|b|\ge\xi^*$, $p$ is holomorphic on the star-shaped domain $D_*$ with $p(-b)=-p(b)$, $p(\bar b)=-\overline{p(b)}$, and $|\operatorname{Im}p|\le\frac12$. Thus $U$ is even, harmonic, and of at most linear growth in $|\operatorname{Re}b|$. On both lips of the right slit $\operatorname{Im}p=-\frac12$, so $\partial_x U=-2\pi/3$ and $U=-L$ by contact at $\xi^*$ (and on the left slit by evenness); on the upper edge $p(x+i/2)\in\mathbb R$, so $U$ is constant and equals $U(i/2)=0$ by the inverse-area identity $\int_0^{\xi^*}\arcsin(\sinh\pi x)\,dx+\int_0^{1/2}\operatorname{arcsinh}(\sin\pi y)\,dy=\frac{\pi\xi^*}{2}$ (and $0$ on the lower edge by symmetry). The Poisson integral $h(b):=-\int_{\mathrm{slits}}L(x)\,d\omega_b(x)$ has at most linear growth (exponential tails) and attains the same continuous boundary values away from the ends $-1,0,1,\infty$ (the pullback data is in $L^1(d\sigma/(1+\sigma^2))$), so $h=U$ by Phragm\'en--Lindel\"of on truncated strips (comparing with $\varepsilon\cosh(\lambda\operatorname{Re}b)\cos(\lambda\operatorname{Im}b)$, $0<\lambda<\pi$). Differentiating on $|x|\le\xi^*$ gives
+\begin{equation}\label{vlo:eGapDeficit}
+ U(x)+L(x)=-\frac43\int_{|x|}^{\xi^*}
+  \left[\frac\pi2-\arcsin(\sinh\pi s)\right]ds \le -\kappa(\delta) < 0 \qquad (x\in Q_\delta).
+\end{equation}
+
+\emph{Integration.} By \ref{vlo:PJ} (which uses only \ref{vlo:W1}, \eqref{vlo:eSlitMass}, $\mathcal B$, and $h=U$) and \eqref{vlo:eEntropy}, for nonzero $g$ and $x\in[0,\xi^*-\delta]$, $\log|G(x)|\le\log M[g]+c'U(x)+p_e\log c'+C^0_\delta$. By \ref{vlo:W2} and $I_{w-1}(z)\le I_0(z)\le e^z$, $V(c'x^2/3)\le Cc'^{p_u}e^{c'L(x)}$ on $[0,\xi^*]$, so \eqref{vlo:eGapDeficit} gives $|g|V\le C^0_\delta c'^{p_e+p_u}e^{-\kappa(\delta)c'}M[g]$ on $[0,c'(\xi^*-\delta)^2/3]$; integrating gives \eqref{vlo:eGap} with $\kappa_\delta=\frac12\kappa(\delta)$.
+\end{proof}
+
+\begin{result}[strip Poisson--Jensen bound without external input]{Lemma}\label{vlo:PJ}
+Let $(w,V)$ satisfy \ref{vlo:W1} and \ref{vlo:W2}, in the sense (and with the same restriction to the strip bound and the two comparisons with $K_a^{(w)}$) of \ref{vlo:Gap}, and let $b\in D_*$ be either real with $0\le b<\xi^*$, or complex with
+$|z_b-\sigma_*|\le 1/10$ (the upper-half-plane preimage for the conformal
+map in \ref{vlo:Gap}, $\sigma_*=1-\sqrt2$).
+Let $\omega'_b$ be the density of slit harmonic measure (both lips),
+$m_b=\int_{|x|\ge\xi^*}\omega'_b(x)\,dx$, and
+$S(b)=\int_{|x|\ge\xi^*}\omega'_b(x)\log^+\omega'_b(x)\,dx$.
+Then for all sufficiently large $c'$ and nonzero $g\in\overline{\mathcal A}_w$,
+\begin{equation}\label{vlo:ePJ}
+ \log|G(b)|\le c'U(b)+\log M[g]
+ -\frac12\log c'+\Bigl(p_e+\frac12\Bigr)(1-m_b)\log c'+S(b)+C ,
+\end{equation}
+with $C$ independent of $b,c'$ and $g$. For spinless Virasoro ($p_e=2$) the coefficient of $(1-m_b)\log c'$ is $\frac52$.
+\end{result}
+\begin{proof}
+Since $z_b$ stays in a compact subset of $\overline{\mathbb H}$ meeting $\mathbb R$ only near $\sigma_*$, $|U(b)|\le C$. By \ref{vlo:W1}, $\log|G|\le\log M+p_e\log c'+C$ on the horizontal edges. On the slits, Jensen with probability density $\omega'_b/m_b$ and weight $K_a^{(w)}(c'x^2/3)$, together with \eqref{vlo:eSlitMass}, $-m_b\log m_b\le 1/e$, and $\log K_a^{(w)}(c'x^2/3)\ge c'L(|x|)-\frac12\log c'-\frac12\log L(|x|)-C_w$ (from $(2|x|)^{w-1}\ge(2\xi^*)^{w-1}$ and $I_{w-1}(z)\ge c_w z^{-1/2}e^z$, DLMF 10.40.1~\cite{DLMF}), yields
+\[
+ \int_{\mathrm{slits}}\omega'_b\log|G|
+ \le m_b\log\!\left(\frac{1}{m_b}\int_{\mathrm{slits}}|G|K_a^{(w)}\,dx\right)-\int_{\mathrm{slits}}\omega'_b\log K_a^{(w)}\,dx+S(b)
+ \le m_b\log M-\frac{m_b}{2}\log c'-c'\int_{\mathrm{slits}}L(|x|)\omega'_b\,dx+S(b)+C,
+\]
+using $\frac12\int_{\mathrm{slits}}\omega'_b\log L\le\frac12\int_{\mathrm{slits}}L\omega'_b=-\frac12 U(b)\le C$ (by $h=U$ of \ref{vlo:Gap}). For nonzero $G$, the inner--outer factorisation of the bounded holomorphic function $G\circ\mathcal B$ on $\mathbb H$ gives $\log|G(b)|\le\int_{\partial D_*}\log|G|\,d\omega_b$ (trivial if $-\infty$). Adding the edge contribution $(1-m_b)(\log M+p_e\log c'+C)$ and $U(b)=-\int_{\mathrm{slits}}L\,d\omega_b$ yields \eqref{vlo:ePJ}, since $-\frac12 m_b+p_e(1-m_b)=-\frac12+(p_e+\frac12)(1-m_b)$.
+\end{proof}
+
+\subsection{The Langer chart and the a-priori envelope}\label{vlo:secP}
+
+The slit-strip estimates of \ref{vlo:Gap} and \ref{vlo:PJ} are turned here into the facts that start the bootstrap. \ref{ft:PP} shows that a weight satisfying \ref{vlo:W1}--\ref{vlo:W4} meets the local hypotheses of the fold-tip theorem of Paper~I~\cite{sign-uncertainty}, so that its conclusions apply to the instance, and it gives the transport, mass and lobe identities in the Langer variable on which step~(X) rests.
+
+\begin{result}[slit-strip weights satisfy the fold-tip hypotheses; transport, mass and lobe identities]{Proposition}\label{ft:PP}\label{wone:Q}
+Let $w\ge 1$ be a real weight, $a:=\tilde c/12$, $b_*:=\operatorname{arcsinh}(1)/\pi$, $\bar\xi:=b_*^2/3$, $L(b):=(2\pi/3)b$, and $K_a^{(w)}(t):=(t/a)^{(w-1)/2}I_{w-1}(4\pi\sqrt{at})$. Suppose an instance on energy $t>0$ ($\xi:=t/\tilde c=b^2/3$) has weight $V(t)$ (so $\rho_c(t):=V(t)$, $M[g]=\int_0^\infty|g|V\,dt$, $\Psi_g=gV/M[g]$ in the normalisation of \ref{P1-ft:FT}) and admissible test class $\mathcal W_c$ (for the weights of \ref{vlo:W1}--\ref{vlo:W4}, $\mathcal W_c=\overline{\mathcal A}_w$), and for $\tilde c\ge\tilde c_0$ the following hold:
+\begin{itemize}
+\labeleditem{ft:PP:P0}{(P0)} \emph{Strip continuation and edge bound:} for every $g\in\mathcal W_c\setminus\{0\}$, $G(b):=g(\tilde c b^2/3)$ extends holomorphically to the open strip $\mathcal S:=\{|\operatorname{Im}b|<\tfrac12\}$ and continuously to $\bar{\mathcal S}$, with $\sup_{b\in\bar{\mathcal S}}|G(b)|\le C_e\tilde c^{p_e}M[g]$ ($C_e>0$, $p_e\ge 0$);
+\labeleditem{ft:PP:P1}{(P1)} \emph{Positivity and comparison with $K_a^{(w)}$:} $V>0$ on $(0,\infty)$, $V(t)\ge c_{\mathrm{band}}K_a^{(w)}(t)$ for all $t\ge\bar\xi\tilde c$ ($c_{\mathrm{band}}>0$), and $V(t)\le C_{\mathrm{up}}(1+\tilde c^{p_u})K_a^{(w)}(t)$ on $(0,\bar\xi\tilde c]$ ($p_u\ge 0$);
+\labeleditem{ft:PP:P2}{(P2)} \emph{Complex-disc lobe asymptote:} on $|b-b_*|\le r_1$ ($0<r_1\le b_*/2$), $t\mapsto V(t)$ is holomorphic on $\{\tilde c b^2/3:|b-b_*|\le r_1\}$ and
+\[
+V(\tilde c b^2/3)=(2b)^{w-1}\cdot\frac{e^{\tilde c L(b)}}{\sqrt{2\pi\tilde c L(b)}}\,[Q_*(b)+\varepsilon_V(b)],\qquad \sup_{|b-b_*|\le r_1}|\varepsilon_V(b)|\to 0\ (\tilde c\to\infty),
+\]
+with $Q_*(b)$ holomorphic and zero-free on $|b-b_*|\le r_1$ (real and positive on $\R$);
+\labeleditem{ft:PP:P3}{(P3)} \emph{Vacuum sign:} every feasible $g\in\mathcal W_c\setminus\{0\}$ satisfies $\int_0^\infty g(t)V(t)\,dt\le\eta_{\mathrm{vac}}(\tilde c)M[g]$ with $\eta_{\mathrm{vac}}(\tilde c)=o(\tilde c^{-1/3}\log\tilde c)$.
+\end{itemize}
+Then the local hypotheses of the fold-tip theorem (\ref{P1-ft:FT} of Paper~I~\cite{sign-uncertainty}) hold: \ref{P1-ft:H1} (band positivity and vacuum sign), \ref{P1-ft:H2hol} (exact holomorphic Airy envelope, with $(N_0,q)=(0,2)$), \ref{P1-ft:H2plus} (the rates $\upsilon_c=C_1\tilde c^{-1/3}\log\tilde c$ and $\delta_{\mathrm{lobe}}=O(e^{-\kappa\tilde c})$), and \ref{P1-ft:H4a} (the rescaled weight is holomorphic and zero-free on compact sets). They hold with the universal Virasoro fold constants
+\[
+\begin{gathered}\xi_*^{FT}=\bar\xi=b_*^2/3,\qquad K_\xi=(2b_*/3)^{-3/2}K=32.7579383401,\\ \beta_{FT}=\frac{3}{2b_*}\Bigl(\frac{3K}{4}\Bigr)^{2/3},\qquad A=A_{\mathrm{opt}}=0.2766597045,\end{gathered}
+\]
+where $K:=(8/9)\sqrt{2\sqrt2\,\pi}$; hence its conclusions \ref{P1-ft:C1}, \ref{P1-ft:C2} (lower bound), \ref{P1-ft:C3}, \ref{P1-ft:C5d} (qualitative and $-C_-(\alpha)\log\tilde c$ rate) and \ref{P1-ft:C5a}--\ref{P1-ft:C5b} under \ref{P1-ft:H3} hold for the instance. The axioms \ref{vlo:W1}--\ref{vlo:W4} of Section~\ref{vlo:secJ1} imply \ref{ft:PP:P0}--\ref{ft:PP:P3} with $\eta_{\mathrm{vac}}=0$, and then \ref{wone:genlower} upgrades both the one-level bound C3 and the two-level bound C5(d) for $|r_{\tilde c}|\le R_{\mathrm{off}}$ to $-O(1)$.
+
+\emph{Transport, mass and lobe identities.} Let $(w,V)$ satisfy \ref{vlo:W1}--\ref{vlo:W4} with $\tilde c=c'$, and use the Langer variable $\tilde u=u_c(t/c')$ of Step~\ref{ft:PP:s2} of the proof below, its decreasing inverse $\Delta(\tilde u)=c'\xi_c(\tilde u)$, the disc $D_{c'}=\{|\tilde u|\le \Wwin_{c'}^2\}$ and the envelope constants $C_0,\upsilon_{c'}$ of that step. For a weakly feasible $g$ with $M[g]=1$ and threshold $T$ put
+\[
+ \widetilde\Psi_V(\tilde u):=-g(\Delta(\tilde u))V(\Delta(\tilde u))\Delta'(\tilde u),\qquad dm:=gV\,dt,\qquad \tilde u_T:=\tilde u(T/c'),\qquad \delta_{\mathrm{lobe}}:=\int_0^{\Delta(\Wwin_{c'}^2)}|g|V\,dt .
+\]
+Then, for $c'\ge c_Q$ (the envelope constants $C_0,C_1$ of (2) depend only on the chart cap of Step~\ref{ft:PP:s2}, not on the radius $\Wwin_{c'}=a_0c'^{1/3}$ of $D_{c'}$ for any $a_0$ below that cap, whereas $C,\kappa$ of (1), (3) and the threshold $c_Q$ may depend on $a_0$; see \ref{vlo:order}):
+\begin{enumerate}
+\item[(1)] $\delta_{\mathrm{lobe}}\le Ce^{-\kappa c'}$, and $T>\Delta(\Wwin_{c'}^2)$, i.e.\ $\tilde u_T<\Wwin_{c'}^2$.
+\item[(2)] $\widetilde\Psi_V$ is holomorphic on $D_{c'}$ and real on $\R$, has the sign of $g(\Delta(\tilde u))$ there, $|\widetilde\Psi_V|\,d\tilde u=|g|V\,dt$, and on $D_{c'}\setminus(-\infty,0]$ it obeys the type-\textup{(II)} envelope $|\widetilde\Psi_V|\le C_0|e(\tilde u)|e^{\upsilon_{c'}\operatorname{Re}\sqrt{\tilde u}}|\tilde u|^{-1/2}(\operatorname{Re}\sqrt{\tilde u})^{-1}$, $\upsilon_{c'}=C_1c'^{-1/3}\log c'$.
+\item[(3)] $\int_{-\Wwin_{c'}^2}^{\Wwin_{c'}^2}|\widetilde\Psi_V|\le1$, and $\int_{-R'}^{\Wwin_{c'}^2}\widetilde\Psi_V\,d\tilde u=\int_{\Delta(\Wwin_{c'}^2)}^{\Delta(-R')}dm\le\delta_{\mathrm{lobe}}$ for $0\le R'\le \Wwin_{c'}^2$ with $-R'<\tilde u_T$. If moreover the threshold lies inside the chart, $T<\Delta(-\Wwin_{c'}^2)$ (that is, $\tilde u_T>-\Wwin_{c'}^2$), then $\widetilde\Psi_V\ge0$ on $[-\Wwin_{c'}^2,\tilde u_T]$ and $\int_{\tilde u_T}^{\Wwin_{c'}^2}(\widetilde\Psi_V)_-\ge\frac12-\delta_{\mathrm{lobe}}$.
+\end{enumerate}
+The last bound of (3) needs $T<\Delta(-\Wwin_{c'}^2)$: otherwise the negative mass of $g$ on $[\Delta(\Wwin_{c'}^2),T)$ lies partly outside the chart disc and the interval $[\tilde u_T,\Wwin_{c'}^2]$ is not contained in it. Every violator, and every threshold of \ref{wone:ftlfw} not covered by its Step~0, satisfies $T<\Delta(-\Wwin_{c'}^2)$ for $c'$ large.
+Thus, for $T<\Delta(-\Wwin_{c'}^2)$, hypotheses \ref{teb:Q1} (type \textup{(II)}) and \ref{teb:Q2} of \ref{teb:quant_c1} hold with $r_\infty=0$ and $\eta_{\mathrm{tr}}=\delta_{\mathrm{lobe}}$, and hypothesis \ref{teb:B1} of \ref{teb:bootstrap} holds (type \textup{(II)}, $k_0=5$, $r_\infty=0$).
+\end{result}
+
+\begin{proof}
+\ref{ft:PP:P3} gives H1. Let $D:=\mathcal S\setminus\{x\in\R:|x|\ge b_*\}$ be the slit strip, $\omega_b$ harmonic measure on $\partial D$ from $b\in D$, $m_b:=\omega_b(\{|x|\ge b_*\})\in(0,1)$, $\omega_b'=d\omega_b/dx$ on $\{|x|\ge b_*\}$, and $U(b):=-\int_{|x|\ge b_*}L\,d\omega_b$ the harmonic majorant of \ref{vlo:Gap}. 
+\begin{enumerate}
+\item \emph{Slit-strip majorant.} \ref{vlo:Gap} (conformal map $\mathcal B:\mathbb H\to D$, compact-set entropy \eqref{vlo:eEntropy}, deficit \eqref{vlo:eGapDeficit}) and~\ref{vlo:PJ} need only \ref{ft:PP:P0} and \ref{ft:PP:P1}, as stated there. So \eqref{vlo:ePJ} holds: for every $b\in D$ either real in $[0,b_*)$ or in the tip neighbourhood $|z_b-\sigma_*|\le\tfrac1{10}$,
+\[
+\log|G(b)|\le\tilde c\,U(b)+\log M[g]+\bigl[-\tfrac12+(p_e+\tfrac12)(1-m_b)\bigr]\log\tilde c+S(b)+C_*,
+\]
+with $S(b)=\int_{|x|\ge b_*}\omega_b'\log^+\omega_b'\,dx$ and $C_*$ depending only on $(w,c_{\mathrm{band}},C_e,p_e)$.
+\item\label{ft:PP:s2} \emph{Chart and holomorphic envelope.} Let $\rho_2:=\min(\rho_1^{\mathrm{pot}},r_1,b_*/4)>0$, where $\rho_1^{\mathrm{pot}}$ is the weight-free radius of \ref{bl:T2} ($\Psi(b)-\Psi(b_*)=-K(b_*-b)^{3/2}A(b-b_*)$, $A(0)=1$). Choose $r_0\in(0,\bar\xi/2)$ small enough that for $|\xi-\bar\xi|\le r_0$ ($b(\xi):=\sqrt{3\xi}$) one has $|b(\xi)-b_*|\le\rho_2$, $|z_{b(\xi)}-\sigma_*|\le\rho_0$ (the radius of \ref{bl:T4}), and injectivity of $u_\infty(\xi):=(3K/4)^{2/3}(b_*-\sqrt{3\xi})A(\sqrt{3\xi}-b_*)^{2/3}$ on $D(\bar\xi,r_0)$. Then $u_c(\xi)=\tilde c^{2/3}u_\infty(\xi)$ satisfies $\tilde c(U(b)+\operatorname{Re}L(b))=-(4/3)\operatorname{Re}(u_c(\xi)^{3/2})=\log e(u_c(\xi))$ identically on $U_c:=u_c(D(\bar\xi,r_0))\supset D_c:=\{|u|\le \Wwin_c^2\}$ ($\Wwin_c=a_0\tilde c^{1/3}$). By \ref{ft:PP:P0} and \ref{ft:PP:P2}, $\tilde\Psi_g(u)=-g(\Delta(u))V(\Delta(u))\Delta'(u)/M[g]$, $\Delta(u):=\tilde c\xi_c(u)$, is holomorphic on $U_c$ ($r_g\equiv 0$: H2-hol), and $W_c(u)=-V(\Delta(u))\Delta'(u)$ is zero-free on compacts for large $\tilde c$ (since $Q_*\ne 0$ and $\varepsilon_V\to 0$: H4a).
+\emph{Tip estimate:} $y:=\operatorname{Im}z_b\asymp\tilde c^{-1/3}\operatorname{Re}\sqrt u$ and $|z_b-\sigma_*|\asymp\tilde c^{-1/3}|u|^{1/2}$ uniformly up to the slit $\{u\le0\}$. Indeed, unfolding both slits by $v=i\sqrt{b_*-b}$ (\ref{bl:T1}: $z_b=\sigma_*+\psi(v)$, $\psi$ real-analytic, $\psi'(0)>0$) and $\tilde w=i\sqrt u\in\mathbb H$ gives $v=\tilde c^{-1/3}\beta^{-1/2}\tilde w\,A(b-b_*)^{-1/3}$, a real-analytic odd diffeomorphism on $|\tilde w|\le c_1\tilde c^{1/3}$ mapping $\R$ to $\R$, so $\operatorname{Im}z_b/\operatorname{Im}\tilde w$ and $|z_b-\sigma_*|/|\tilde w|$ are real-analytic multiples of $\tilde c^{-1/3}$, positive up to $\R$.
+On $U_c\setminus(-\infty,0]$, $|dt/du|=|\Delta'(u)|\asymp\tilde c^{1/3}$, \ref{ft:PP:P2} gives $|V|\le C'\tilde c^{-1/2}e^{\tilde c\operatorname{Re}L(b)}$ (as $|(2b)^{w-1}|$ is $\tilde c$-free), and \ref{bl:T4} with the tip estimate gives $e^{S(b)}\le C''/(y|z_b-\sigma_*|)\le C'''\tilde c^{2/3}/(|u|^{1/2}\operatorname{Re}\sqrt u)$ and $(p_e+\tfrac12)(1-m_b)\log\tilde c\le C(p_e+\tfrac12)y\log\tilde c\le\upsilon_c\operatorname{Re}\sqrt u$ with $\upsilon_c=C_1\tilde c^{-1/3}\log\tilde c$. The powers of $\tilde c$ cancel identically ($\tilde c^{1/3-1/2}\cdot\tilde c^{-1/2}\cdot\tilde c^{2/3}=1$), giving $|\tilde\Psi_g(u)|\le C_0 e(u)\exp(\upsilon_c\operatorname{Re}\sqrt u)/(|u|^{1/2}\operatorname{Re}\sqrt u)\le C_0 e(u)\exp(\upsilon_c\operatorname{Re}\sqrt u)(\operatorname{Re}\sqrt u)^{-2}$ on all of $U_c\setminus(-\infty,0]$, hence on $D_c\setminus(-\infty,0]$ with $(N_0,q)=(0,2)$.
+\item\label{ft:PP:s3} \emph{Far lobe.} Put $\xi_0:=\bar\xi-\tfrac12 r_0>0$ and $x_0:=\sqrt{3\xi_0}\in(0,b_*)$. \ref{vlo:Gap} with $\delta=b_*-x_0$ gives $\int_0^{\tilde c\xi_0}|\Psi_g|\,dt=O(e^{-\kappa_0\tilde c})$. On $\xi\in(\xi_0,\bar\xi)$ with $u_c(\xi)>\Wwin_c^2$, $\xi$ lies inside $D(\bar\xi,r_0)$ (so $u_c(\xi)\in U_c\cap(\Wwin_c^2,\infty)$), where Step 2's real envelope $C_0u^{-1}e^{-(4/3)u^{3/2}+\upsilon_c\sqrt u}$ integrates over $u>\Wwin_c^2$ to $O(e^{-\kappa_1\tilde c})$. Thus $\delta_{\mathrm{lobe}}=O(e^{-\kappa\tilde c})$ and H2+ holds.
+\item \emph{Transport, mass and lobe identities.} Let $g$ be weakly feasible with $M[g]=1$. Step~\ref{ft:PP:s3} gives $\delta_{\mathrm{lobe}}=O(e^{-\kappa c'})$ for every normalised $g$ (it uses no sign information). Since $\int gV\le0$ \ref{vlo:W4} and $\int|g|V=1$, $\int g_-V\ge\frac12$. If $T\le\Delta(\Wwin_{c'}^2)$, then $g\ge0$ on $[\Delta(\Wwin_{c'}^2),\infty)$, so $g_-$ lives on $[0,\Delta(\Wwin_{c'}^2)]$ and $\int g_-V\le\delta_{\mathrm{lobe}}<\frac12$ for large $c'$, which is impossible. This is (1). By Step~2 (with $r_g\equiv0$), $\widetilde\Psi_V=\tilde\Psi_g$ is holomorphic on $D_{c'}$, real on $\R$, obeys the envelope, and has the sign of $g(\Delta(\tilde u))$ at real $\tilde u$ since $V>0$ and $\Delta'<0$. This is (2).
+First $\int_{-\Wwin_{c'}^2}^{\Wwin_{c'}^2}|\widetilde\Psi_V|\,d\tilde u=\int_{\Delta(\Wwin_{c'}^2)}^{\Delta(-\Wwin_{c'}^2)}|g|V\,dt\le1$. Next let $T<\Delta(-\Wwin_{c'}^2)$, so $-\Wwin_{c'}^2<\tilde u_T<\Wwin_{c'}^2$. On $[-\Wwin_{c'}^2,\tilde u_T]$ we have $\Delta(\tilde u)\ge T$, so $g\ge0$ and $\widetilde\Psi_V\ge0$. The negative part $g_-$ lives on $[0,T)$ and its mass on $[0,\Delta(\Wwin_{c'}^2)]$ is at most $\delta_{\mathrm{lobe}}$, so $\int_{\tilde u_T}^{\Wwin_{c'}^2}(\widetilde\Psi_V)_-\,d\tilde u=\int_{\Delta(\Wwin_{c'}^2)}^Tg_-V\,dt\ge\frac12-\delta_{\mathrm{lobe}}$. Finally, if $-R'<\tilde u_T$ then $\Delta(-R')>T$, so $g\ge0$ on $[\Delta(-R'),\infty)$ and
+\[
+ \int_{-R'}^{\Wwin_{c'}^2}\widetilde\Psi_V\,d\tilde u=\int_{\Delta(\Wwin_{c'}^2)}^{\Delta(-R')}gV\,dt\le\int_0^\infty gV\,dt+\delta_{\mathrm{lobe}}\le\delta_{\mathrm{lobe}}.
+\]
+The same change of variables gives $\widetilde\Psi_V\,d\tilde u=-dm$ (as oriented forms), $dm\ge0$ on $[T,\infty)$ and $\int dm\le0$, which with (2) is \ref{teb:B1}.
+\end{enumerate}
+\end{proof}
+
+\emph{Hypothesis \ref{ft:PP:P2} for the finite-difference weights.} For $V=\sum_rc_rK^{(w)}_{a-r}$ with a positive product $Q(q)=\sum_rc_rq^r$ (Virasoro, $\mathcal N=1$, fixed $(w,Q)$), \ref{n1:L4}(f) gives \ref{ft:PP:P2} with $Q_*(b)=Q(e^{-4\pi b})$ on $|b-b_*|\le r_1=0.1$ (\ref{vlo:Bessel}(c) for Virasoro, $Q_*=(1-e^{-4\pi b})^2$; $\mathcal N=1$, $Q_*=(1-e^{-2\pi b})^2$); explicit Bessel constants for $\nu\in\{0,1\}$ on $|\arg z|\le0.37$, which cover $r_1=0.1$, are given by \ref{vlo:BesselConst}.
+
+\subsection{Structure lemmas}\label{vlo:secJ2}
+
+The lemmas below are the structure behind steps~(Y) and~(Z). They concern the Mellin transform $m_g$ of a test function and the conformal geometry of its natural strip: the exact antisymmetry of $m_g$ (\ref{vlo:S1}), a crude kernel bound (\ref{vlo:S2}), the strip parametrization and its edge contact (\ref{vlo:S3}), the bounded antisymmetric multiplier (\ref{vlo:S4}), the exact saddle identity (\ref{vlo:S5}), and the comparability of the Mellin and Langer charts (\ref{vlo:S6}). The weight $(w,V)$ enters these lemmas only through the axioms of Section~\ref{vlo:secJ1}.
+
+Write $\omega=\mu+i\nu$, $z=w/2+c'\omega$, $m_g(z):=(2\pi)^zMg(z)/\Gamma(z)$, $Mg(z)=\int_0^\infty g\,t^{z-1}\,dt$. Normalise $M[g]=1$ where convenient.
+
+\begin{result}[entire, source-free antisymmetry]{S}\label{vlo:S1}\label{wone:transfer}
+(Uses \ref{vlo:W1}, \ref{vlo:W2}, \ref{vlo:R3}.) $m_g$ is entire and $m_g(w-z)=-m_g(z)$; in particular $m_g(\tfrac w2-c'\omega)=-m_g(\tfrac w2+c'\omega)$. The reflection is derived here from the Hankel anti-eigenvalue equation, with no separate reflection theorem assumed.
+\begin{proof}
+Take $c'\ge\max(24,c_0')$ ($a\ge2$, $[1,\infty)\subset[4/c',\infty)$). By \ref{vlo:W1} $|g|\le C_1M[g]$, and on $[1,\infty)$ \ref{vlo:W2} ($V\ge K_a^{(w)}/(C_Kc'^{p_K})$) and the $k$-th Taylor term of $K_a^{(w)}$ give $t^r\le C_r V(t)$ for every $r\in\mathbb R$, so $Mg(z)$ converges absolutely and locally uniformly on $\operatorname{Re}z>0$ and $m_g$ is holomorphic there.
+
+\emph{Reflection by Gaussian pairing.} For $\lambda>0$, $\Phi(\lambda):=\int_0^\infty g(t)t^{w-1}\psi_\lambda(t)\,dt$ ($\psi_\lambda(t)=e^{-2\pi\lambda t}$) converges absolutely since $\int|g|t^{w-1}dt<\infty$. The kernel $k(s,t)=(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{st})$ obeys $|k(s,t)|\le C_w s^{w-1}$ and $t^{w-1}k(s,t)=s^{w-1}k(t,s)$, so Fubini, \ref{vlo:R3}, and $\mathcal H_w g=-g$ give
+\begin{equation}\label{vlo:eGaussRefl}
+ \Phi(\lambda)=-\int_0^\infty(\mathcal H_w g)(t)t^{w-1}\psi_\lambda(t)\,dt=-\int_0^\infty g(s)s^{w-1}(\mathcal H_w\psi_\lambda)(s)\,ds=-\lambda^{-w}\Phi(1/\lambda)\qquad(\lambda>0).
+\end{equation}
+For $0<\operatorname{Re}z<w$, Fubini ($\int|g|t^{w-1-\operatorname{Re}z}dt<\infty$) yields $\int_0^\infty\Phi(\lambda)\lambda^{z-1}d\lambda=\Gamma(z)(2\pi)^{-z}Mg(w-z)$, while $\lambda\mapsto1/\lambda$ in \eqref{vlo:eGaussRefl} gives $-\Gamma(w-z)(2\pi)^{z-w}Mg(z)$. Multiplying by $(2\pi)^w/(\Gamma(z)\Gamma(w-z))$ gives $m_g(w-z)=-m_g(z)$ on $0<\operatorname{Re}z<w$, extending $m_g$ to an entire function obeying the reflection everywhere.
+\end{proof}
+\end{result}
+
+For $\omega=\mu+i\nu$ with $\mu>0$ define
+\[
+ B(\omega)=\mu\log\frac{6\mu^2}{\pi|\omega|}-\mu+\nu\arg\omega,
+ \qquad
+ J(\omega;b)=\omega\left(\log\frac{3\omega}{2\pi e}-2\log b\right).
+\]
+Use the principal logarithms and $L(b)=(2\pi/3)b$. With $h=c'\omega$ put
+\[
+ S_{c'}(\omega):=\frac{\Gamma(\frac{w}{2}+h)}{\sqrt{2\pi}\,h^{\frac{w-1}{2}+h}e^{-h}}
+ =\exp\!\Bigl(\bigl(\tfrac{w-1}{2}+h\bigr)\log\bigl(1+\tfrac{w}{2h}\bigr)-\tfrac{w}{2}+\mathcal R\bigl(\tfrac{w}{2}+h\bigr)\Bigr),
+\]
+where $\mathcal R$ is the Stirling remainder. On $\operatorname{Re}\omega\ge0$ with $c'|\omega|\ge48$, \ref{vlo:R4} (the Binet integral for $\mathcal R$, with $|\mathcal R(z)|\le1/(6|z|)$ on $\operatorname{Re}z\ge0$, and the elementary expansion of the first two terms of the exponent) gives
+\[
+ |\log S_{c'}(\omega)|\le\frac{C_w}{c'|\omega|},\qquad
+ |\partial_\omega\log S_{c'}(\omega)|\le\frac{C_w}{c'|\omega|^2},\qquad
+ |S_{c'}(\omega)^{\pm1}|\le C,
+\]
+with $C_w$ and $C$ depending only on $w$.  In particular, for $|\omega|$ bounded below and $c'$ large, $S_{c'}(\omega)=1+O_w((c'|\omega|)^{-1})$. If $t=c'b^2/3$, then
+\begin{equation}\label{vlo:stirling}
+ \Gamma(z)(2\pi t)^{-z}=\Bigl(\frac{3\omega}{2\pi b^2}\Bigr)^{\frac{w-1}{2}}t^{-1/2}e^{c'J(\omega;b)}S_{c'}(\omega),
+\end{equation}
+uniformly for $\mu\ge0$, $|\omega|$ bounded below and $b$ near $\xi^*$ or real positive. At $w=1$ the prefactor is $1$.
+
+\begin{result}[crude Legendre bound]{S}\label{vlo:S2}
+Fix $\mu_0>\pi\xi^*/6$. For $\mu\ge\mu_0$ and all sufficiently large $c'$,
+\begin{equation}\label{vlo:eS2}
+ |m_g(w/2+c'\omega)|\le C e^{c'B(\omega)}M[g].
+\end{equation}
+Moreover, with $x_c=\xi^*/2$, the kernel of $e^{-c'B(\omega)}m_g(w/2+c'\omega)$ against $gV\,dt$ is at most $Ce^{-\kappa c'}$ on $0<x\le x_c$, uniformly in $\mu\ge\mu_0$.
+\end{result}
+\begin{proof}
+Write $x_*=3\mu/\pi>x_c$ and $x=\sqrt{3t/c'}$. By \eqref{vlo:stirling}, the kernel of $e^{-c'B}m_g$ against $gV\,dt$ has modulus $|S_{c'}(\omega)|^{-1}|2\pi/(3\omega)|^{\frac{w-1}{2}}A_2(x)e^{-c'D(x_*,x)}$, where $A_2(x):=x^{w-1}t^{-1/2}e^{c'L(x)}/V(t)$ and $D(y,x):=\frac{2\pi}{3}(x-y-y\log(x/y))\ge0$. On $x\ge x_c$, \ref{vlo:W3} cancels $(2x)^{w-1}$ to give $A_2(x)\asymp x^{-1/2}\le C'$, bounding the kernel uniformly for $|\omega|\ge\mu_0$. On $4/c'\le t\le t(x_c)$, \ref{vlo:W2} gives $V^{-1}\le C_K c'^{p_K}/K_a^{(w)}$. Since $K_a^{(w)}(t)=(2\pi t)^{w-1}\sum_{k\ge0}(4\pi^2at)^k/(k!\,\Gamma(k+w))$ has nonnegative coefficients, $s\mapsto\log K_a^{(w)}(e^s)$ is convex, so $f(s):=(\operatorname{Re}z-1)s-\log K_a^{(w)}(e^s)$ is concave with $f(\log t(x_*))-f(\log t(x_c))=c'D(x_*,x_c)-\frac12\log(x_*/x_c)+O_w(1)>0$; concavity bounds $t^{\operatorname{Re}z-1}/K_a^{(w)}(t)$ by its value at $t(x_c)$, giving kernel $\le C'c'^{p_K}|\omega|^{-(w-1)/2}e^{-c'D(x_*,x_c)}\le C''e^{-\kappa c'}$. On $0<t\le4/c'$, \ref{vlo:W2} ($V\ge c_0t^{p_0}$) gives $t^{\operatorname{Re}z-1}/V(t)\le c_0^{-1}(4/c')^{\frac w2+c'\mu-1-p_0}$, whose ratio to $t(x_c)^{c'\mu}e^{-c'L(x_c)}$ is $\le C'c'^{p_0+1}(12e^{L(x_c)/\mu_0}/(c'^2x_c^2))^{c'\mu}\le C''e^{-\kappa c'}$. This proves \eqref{vlo:eS2} and the sub-Cardy bound.
+\end{proof}
+
+The complex gradient of $B$ is $(\partial_\mu-i\partial_\nu)B=\log(6\mu^2/(\pi\omega))$.
+
+\begin{result}[strip parametrization and edge contact]{S}\label{vlo:S3}
+For $0\le\operatorname{Re}\zeta\le1/2$, put
+\begin{equation}\label{vlo:ebq}
+ b(\zeta)=\pi^{-1}\operatorname{arcsinh}\sqrt{\cos\pi\zeta},\qquad
+ q(\zeta)=\pi^{-1}\arccos\bigl(\sqrt2\sin(\pi\zeta/2)\bigr).
+\end{equation}
+The branches are positive on $0<\zeta<1/2$. The product and the primitive
+\begin{equation}\label{vlo:eOm}
+ \omega(\zeta)=\frac{2\pi}{3}b(\zeta)q(\zeta),\qquad
+ \Upsilon(\zeta)=B(\mu^*)+\int_0^\zeta\log(b/q)\,d\omega,\qquad
+ \mu^*=\frac{\pi\xi^*}{3},
+\end{equation}
+extend holomorphically to the strip $0<\operatorname{Re}\zeta<1$ and continuously to its edges. They satisfy $\omega(1-\zeta)=-\omega(\zeta)$ and $\Upsilon(1-\zeta)=\Upsilon(\zeta)$. Both commute with conjugation.
+
+On the left edge $\zeta=i\tau$ ($\tau\in\R$), write $b=x_0(\tau)$ and $q=1/2-iy_0(\tau)$ (principal branches); $x_0$ is even and $y_0(\tau)=\pi^{-1}\operatorname{arcsinh}(\sqrt2\sinh(\pi\tau/2))$ is odd. Then
+\[
+ \sinh\pi x_0=\sqrt{\cosh\pi\tau},\qquad
+ \sinh\pi y_0=\sqrt2\sinh(\pi\tau/2),\qquad
+ \omega(i\tau)=\mu(\tau)-i\nu(\tau),\quad
+ \mu=\frac{\pi}{3}x_0,\quad \nu=\frac{2\pi}{3}x_0y_0.
+\]
+There $\operatorname{Re}\Upsilon(i\tau)=B(\omega(i\tau))$.
+\end{result}
+\begin{proof}
+Away from $\zeta=1/2$ the displayed branches are holomorphic locally on the closed left half-strip. In its interior, $\operatorname{Re}\cos\pi\zeta>0$, and the argument of $\arccos$ meets the real axis only for real $\zeta$, where it belongs to $(0,1)$. Both $b$ and $q$ have positive real part, so use $\log(b/q)=\log b-\log q$. Near the midpoint, with $s=\cos\pi\zeta$, the identities $\sinh^2(\pi b)=\sin^2(\pi q)=s$ give $b=\sqrt{s}\,A(s)$, $q=\sqrt{s}\,A(-s)$, where $A$ is analytic and $A(0)=1/\pi$. Thus the product and the log ratio are analytic across the midpoint, both odd under $\zeta\mapsto1-\zeta$ since $s$ changes sign. This gives the reflection extension of $\omega$ and of the log ratio. In the primitive, $\omega'$ is even under reflection and the integrand is odd, giving the stated symmetry of $\Upsilon$. Reality on the real interval gives conjugation symmetry.
+
+On the left edge the formulas follow by evaluating the sine and cosine in \eqref{vlo:ebq}. Since $6\mu^2/(\pi\omega)=x_0/q$, the gradient formula for $B$ gives $dB(\omega(i\tau))=\operatorname{Re}(\log(b/q)\,d\omega(i\tau))$. The normalization at $0$ yields contact on the whole edge.
+\end{proof}
+
+\begin{result}[bounded antisymmetric multiplier]{S}\label{vlo:S4}
+For all sufficiently large $c'$ and every test function $g$, $\widetilde W_V(\zeta):=e^{-c'\Upsilon(\zeta)}m_g(w/2+c'\omega(\zeta))$ is holomorphic in the strip and continuous on its closure. It satisfies $\widetilde W_V(1-\zeta)=-\widetilde W_V(\zeta)$ and $\sup|\widetilde W_V|\le CM[g]$, with $C$ independent of $c'$ and $g$.
+\end{result}
+\begin{proof}
+\ref{vlo:S1} and \ref{vlo:S3} give the symmetry. Choose $\mu_0$ once with $\pi\xi^*/6<\mu_0<\mu^*$. On the left edge $\mu\ge\mu^*$, so \ref{vlo:S2} and contact give the bound. Reflection gives the same bound on the right. In the left half-strip $\operatorname{Re}\omega\ge0$ by \ref{vlo:J7Q}, so $\operatorname{Re}z\ge w/2$. Put $n=\lceil\operatorname{Re}z\rceil$. The Taylor term of order $n$ of $K_a^{(w)}$ used in the proof of \ref{vlo:S1} gives, for $t\ge1$, $t^{\operatorname{Re}z-1}\le t^{n+w-1}\le C_{c'}\,n!\,\Gamma(n+w)(4\pi^2a)^{-n}V(t)$, while $\int_0^1|g|t^{\operatorname{Re}z-1}dt\le2C_1M[g]$ by \ref{vlo:W1}; hence $|Mg(z)|/M[g]\le\exp(O_{c'}((1+|z|)\log(2+|z|)))$ there. The gamma factor obeys the same growth bound. The strip asymptotics of Section~\ref{vlo:secJ7} give $|\omega|+|\Upsilon|=O(1+|\operatorname{Im}\zeta|^2)$. Consequently $\log^+(|\widetilde W_V|/M[g])=O_{c'}((1+|\operatorname{Im}\zeta|)^3)$ in the left half-strip, and in the right half-strip by symmetry. This is far below the growth $\exp(Ae^{\vartheta|\operatorname{Im}\zeta|})$, $\vartheta<\pi$, that the Phragm\'en--Lindel\"of principle admits in a strip of width one, and $\widetilde W_V$ is bounded by $CM[g]$ on both edges; so the edge bound holds throughout.
+\end{proof}
+
+\begin{result}[exact saddle identity]{S}\label{vlo:S5}
+Put $\Phi_V(\zeta;b):=\Upsilon(\zeta)+J(\omega(\zeta);b)+L(b)$ on the left half-strip where $\omega\ne0$, extended continuously at $\omega=0$. Then, for $\operatorname{Re}b>0$, $\partial_\zeta\Phi_V=2(\log b(\zeta)-\log b)\,\omega'(\zeta)$ (principal logarithms; $\operatorname{Re}b(\zeta)>0$ on the left half-strip). For $b$ near $\xi^*$, the root $\zeta_+(b)$ of $b(\zeta_+)=b$ on the branch of \ref{vlo:S6} satisfies $\Phi_V(\zeta_+;b)=\Psi(b)-\Psi(\xi^*)$, where $\Psi$ is as in \ref{bl:T2}. Hence $|e^{c'\Phi_V(\zeta_+;b)}|=|e(\tilde u)|$.
+\begin{proof}
+Since $\log\omega=\log(2\pi/3)+\log b(\zeta)+\log q(\zeta)$ in the open left half-strip, differentiation gives the factor $2(\log b(\zeta)-\log b)\,\omega'(\zeta)$. Thus at the saddle $\frac{d}{db}\Phi_V(\zeta_+(b);b)=\partial_b\Phi_V=(2\pi/3)(1-2q(\zeta_+))$. Since $\arcsin(\sinh\pi b)=\pi q(\zeta_+)$, this equals $\Psi'(b)$. At $b=\xi^*$ the saddle is $0$ and $B(\mu^*)+J(\mu^*;\xi^*)+L(\xi^*)=0$ by the identity in \ref{vlo:S2}. Continuation gives the identity up to the two real sides of the tip, with the principal Langer branch on the upper half-disc.
+\end{proof}
+\end{result}
+
+\begin{result}[Langer comparability]{S}\label{vlo:S6}
+$b(\zeta)-\xi^*=-(\pi/(4\sqrt2))\zeta^2(1+O(\zeta^2))$, with real even Taylor coefficients. Hence:
+\begin{itemize}
+\item $\zeta_+=\kappa_Vc'^{-1/3}\sqrt{\tilde u}\,q_V(\tilde u\,c'^{-2/3})$, with $q_V$ analytic, real coefficients, $q_V(0)=1$, and $\kappa_V=(4\sqrt2/(\pi\beta))^{1/2}$.
+\item With $\tilde u=a'^2e^{i(\pi-2\varphi)}$ and $\zeta_+=\sigma_++i\tau_+$: $|\zeta_+|=\rho=\kappa_Vc'^{-1/3}a'(1+O(c_0))$ (from $|q_V(z)-1|\le M_q|z|$ with $|z|=a'^2c'^{-2/3}\le c_0$, $c_0$ small) and $\sigma_+=\rho\sin\varphi\,(1+O(\rho^2))$ (relative error; uses $\operatorname{Im}q_V=0$ on $\R$ and $|\operatorname{Im}z|=2|z|\sin\varphi\cos\varphi$).
+\item On the band, $c'^{1/3}\tau_0=\kappa_V\sqrt{\tilde v}\,(1+O(c_0))$.
+\item $\operatorname{Im}b(\zeta_+)=-(\pi/(2\sqrt2))\sigma_+\tau_+(1+O(\rho^2))\le 0$.
+\end{itemize}
+\end{result}
+\begin{proof}
+Expanding $\cos\pi\zeta$ in \ref{vlo:S3} gives the displayed even expansion. Invert it as a power series in $\zeta^2$ and compose with $b=\xi^*-\tilde u c'^{-2/3}/\beta+O(\tilde u^2c'^{-4/3})$ from the chart of \ref{ft:PP} (\ref{bl:T2}). Taking the square root on the upper half-disc gives $q_V$ and the branch stated above. For the relative angle estimate, set $z=\tilde u c'^{-2/3}$. Real Taylor coefficients give $|\operatorname{Im}q_V(z)|\le C|\operatorname{Im}z|$. In the product with $\sqrt{\tilde u}$ this makes the real-part error $O(|z|\operatorname{Re}\sqrt{\tilde u})$ and the imaginary-part error $O(|z|\operatorname{Im}\sqrt{\tilde u})$. Thus the saddle is in the closed first quadrant, with the stated relative estimates up to both axes. On the band it is $i\tau_0$ and $b(i\tau_0)=x_0(\tau_0)$. The last formula follows from the even expansion since $|\operatorname{Im}(\zeta_+^{2j})|\le j\rho^{2j-2}|\operatorname{Im}\zeta_+^2|$.
+\end{proof}
+
+Below, $\varphi'\in[0,\pi/2]$ denotes the saddle angle, $\zeta_+=\rho e^{i(\pi/2-\varphi')}$. By \ref{vlo:S6}, $\sin\varphi'=\sin\varphi\,(1+O(\rho^2))$.
+
+\noindent\textbf{Annulus.} Take $R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ good, $\sqrt R\ge b_Vc'^{1/3}$, $b_V=\sqrt{c_0/2}$ (so $\Wwin_c^2=c_0c'^{2/3}$) and $\rho_R=\kappa_Vb_V$. The scale $c_0$ is capped as follows (the full order of the constants is in \ref{vlo:order}): $\sin\varphi'\ge\frac56\sin\varphi$ on $|\tilde u|\le \Wwin_c^2$ (by \ref{vlo:S6}), $\sqrt2\,\rho_R(1+Cc_0)\le\rho_0$ (\ref{vlo:Zp}), and $2\rho_R<0.035$ (by reducing $c_0$, allowed in \ref{ft:PP}; hence $\sigma_0\le\rho\le2\rho_R<0.035<0.04$ on the annulus, as required by \ref{teb:kernel}(b)).
+
+\begin{remarkx}[order of the constants]{Remark}\label{vlo:order}
+The constants of \ref{wone:genlower}, and so of \ref{vlo:J}, are fixed in four stages; no constant of a later stage enters an earlier one.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Instance and level data.} The constants of \ref{vlo:W1}--\ref{vlo:W4}; the chart radius $r_0$ and the fold constants of \ref{ft:PP}; the level data ($A_{\mathrm{thr}}=|a_1|$ for one level, $|t_{m_0}|+1$ in \ref{wone:ftlfw}); the contour constants $A_0$, $\delta\le\delta_0$ and $\rho_0$ of \ref{vlo:Zp} and \ref{vlo:J10escape}; the height $T_0$ of Section~\ref{vlo:secJ7}; and the reference margins $d_*$, $d_1$ and $d_0=d_*/2$ of \ref{vlo:Dp}.
+\item[\textup{(ii)}] \emph{The scale $c_0$,} equivalently $b_V=\sqrt{c_0/2}$, $\Wwin_c^2=c_0c'^{2/3}$ and $\rho_R=\kappa_Vb_V$, is chosen \emph{last among the scales}, as the minimum of these caps: the chart cap of \ref{ft:PP} ($D_c\subset U_c$); the three conditions of the Annulus paragraph (the second one is the condition $\rho\le\rho_0$ used in \ref{vlo:Zp}, \ref{vlo:Dp} and \ref{vlo:Z}, and the third is the one required by \ref{teb:kernel}(b) for \ref{vlo:YV}); the diameter cap \eqref{vlo:eDiamCap} of \ref{vlo:Dp}; and the window condition of \ref{vlo:Z}. Each cap depends only on stage~(i), and the corresponding statement holds for every $c_0$ below it with constants independent of $c_0$ (except those of stage~(iii), which are fixed after $c_0$), so the minimum is admissible.
+\item[\textup{(iii)}] \emph{Constants that depend on $c_0$,} fixed afterwards: the constants of Section~\ref{vlo:secJ4}, which depend on the annulus, $C_Y$ of \ref{vlo:YV}, $C_B$ of \ref{vlo:Z}, the constant $C$ of \ref{vlo:Dp}, $C_X$ of \ref{vlo:XV}, $C_{\mathrm{fb}}$, the lobe exponent $\kappa$ of \ref{wone:Q}(1) (it depends on $c_0$ through the tail $e^{-\frac43\Wwin_c^3}$ of the envelope and is used only through $c'^me^{-\kappa c'}\to0$), and the bound $L_\sharp$ of \ref{vlo:L}.
+\item[\textup{(iv)}] \emph{The threshold on $c'$} (the phrase ``$c'$ large'' in every statement) is chosen after all of these.
+\end{enumerate}
+\end{remarkx}
+
+\subsection{Shifted Airy--Poisson estimate}
+
+This subsection is step~(X) of the mechanism. It bounds the band masses $B_1,B_2$ of a violator by $(1+\log L)c'^{-1/3}$, where $L$ is the least envelope constant of the violator (\ref{vlo:XV}), by applying the shared bootstrap of \ref{teb:bootstrap} to the exact density of \ref{wone:Q}.
+
+Use the notation of \ref{teb:bootstrap} (at $c\mapsto c'$, $b\mapsto b_V$, $\alpha=0$, $C_D=2$, $r_\infty=0$) with $dm=gV\,dt/M$, decreasing inverse chart $t(\tilde u)=\Delta(\tilde u)$, and exact density $\widetilde\Psi_V$ of \ref{wone:Q}. In particular, $\tilde v=-\tilde u$, $B_1=R^{-1}\int_{T}^{t(-R)}\tilde v\,dm$, $B_2=\int_{t(-R)}^\infty dm$, $\tilde x=\tilde u_1-a_1$, and $K=c'^{1/3}\tilde x$. We consider thresholds in the chart here; \ref{wone:Q}(1) excludes thresholds below it, and thresholds above it satisfy the bounds below trivially.
+
+On the set $\mathcal D$ of $\tilde u'=|\tilde u'|e^{i(\pi-2\varphi)}\in\overline{\mathbb H}$ with $R-1\le|\tilde u'|\le R+1$ and $\sin\varphi\ge 2c'^{-1/12}$, define $(\mathrm{Env}_L)$ literally as in \eqref{teb:env}:
+\begin{equation}\label{vlo:env}
+ |\widetilde\Psi_V(\tilde u')|\le L|e(\tilde u')|\,|\tilde u'|^{-3/2}(\sin\varphi)^{-3/2}
+ =L|e(\tilde u')|\,(\operatorname{Re}\sqrt{\tilde u'})^{-1/2}|\tilde u'|^{-5/4}(\sin\varphi)^{-1}.
+\end{equation}
+The least $L\ge1$ satisfying \eqref{vlo:env} exists and is at most $Cc'^{1/3+C\sqrt{c_0}}$ by the envelope of \ref{wone:Q}(2). For any $0\le R'\le \Wwin_c^2$, the exact change of variable $v=\tilde u(t)$ gives
+\begin{equation}\label{vlo:etransport}
+ \int_{-R'}^{\Wwin_c^2}\widetilde\Psi_V(v)\,dv
+ =\int_0^{t(-R')}dm-\int_0^{t(\Wwin_c^2)}dm
+ =\int_0^\infty dm-\int_{t(-R')}^\infty dm-\int_0^{t(\Wwin_c^2)}dm,
+\end{equation}
+where the first term on the right is nonpositive by \ref{vlo:W4} and the last integral is $O(e^{-\kappa c'})$ by \ref{wone:Q}(1).
+
+\begin{result}{Proposition}\label{vlo:XV}
+For a violator and its least envelope constant $L$, $B_1+B_2\le C_X(1+\log L)c'^{-1/3}$.
+\end{result}
+\begin{proof}
+Immediate from \ref{teb:bootstrap}(1) ($\alpha=0$, type~(II) with $k_0=5$, $C_D=2$, $r_\infty=0$): \ref{wone:Q} and \eqref{vlo:etransport} verify \ref{teb:B1}, while \ref{teb:quant_c1}(2), whose hypotheses \ref{teb:Q1}, \ref{teb:Q2} are \ref{wone:Q}, verifies \ref{teb:B2}: $\tilde x\le C_{\log}c'^{-1/3}\log c'$, $|\widetilde\Psi_V'|\le C_1$ on $[a_1-1,a_1+1]$ and $\widetilde\Psi_V(a_1+\tilde x/2)\ge\kappa_*\tilde x$.
+\end{proof}
+
+\subsection{Band reduction}\label{vlo:secJ4}
+
+This subsection is step~(Y). The strip parametrization and the antisymmetric multiplier $\widetilde W_V$ of Section~\ref{vlo:secJ2} are fed into the shared strip band reduction \ref{teb:mellin}. The output, \ref{vlo:YV}, bounds $\widetilde W_V$ on an annulus around the origin of the Mellin strip by the band masses of step~(X). The three lemmas on the edge functions, the Poisson representation and the kernel factorization supply the hypotheses of the reduction.
+
+Let $\zeta_0=\sigma_0+i\eta_0=\rho e^{i\psi}$, $\rho_R/3\le\rho\le2\rho_R$, $\sigma_0>0$. The annulus is fixed independently of $c'$ (it depends on $c_0$, chosen as in \ref{vlo:order}), and the constants may depend on it.
+
+\begin{result}[edge functions]{Lemma}\label{vlo:J40}
+For $\tau\ge0$, $x_0\asymp1+\tau$, $x_0'\asymp\min(\tau,1)$, $\nu'\asymp1+\tau$ and $|\nu''|\le C$. In particular $\varpi:=\nu(\tau)$ increases from $0$ to $\infty$. For $m(\tau):=2\log(x_0(\tau)/\xi^*)$ (so $m(0)=0$, as $x_0(0)=\xi^*$) and $\tau>0$,
+\[
+ m(\tau)-m(\tau/2)\gtrsim\min(\tau^2,1),
+ \qquad \frac{dm}{d\varpi}\gtrsim\frac{\tau}{1+\tau^3}.
+\]
+\end{result}
+\begin{proof}
+Differentiating \ref{vlo:S3} with $C_\tau=\cosh\pi\tau$ gives
+$x_0'=\frac12(1-1/C_\tau)^{1/2}$ and $y_0'=\frac12(1+1/C_\tau)^{1/2}$ for $\tau\ge0$. Hence $x_0\asymp1+\tau$, $y_0\asymp\tau$, and $x_0'',y_0''$ are bounded and decay exponentially at infinity. Since $\nu=(2\pi/3)x_0y_0$, we have $\nu'=(2\pi/3)(x_0'y_0+x_0y_0')\asymp1+\tau$; one more derivative, using the decay of $x_0'',y_0''$, gives $|\nu''|\le C$. Integrating $m'=2x_0'/x_0$ on $[\tau/2,\tau]$ gives the first bound, and division by $\nu'$ gives the second.
+\end{proof}
+
+\begin{result}[representation and Poisson identity]{Lemma}\label{vlo:J41}
+Let $dm=gV\,dt/M[g]$ and $z=w/2+c'\omega(i\tau)$, and write $t=c'x^2/3$. Then
+\[
+ \widetilde W_V(i\tau)=M[g]\int K(\tau,x)\,dm,\qquad
+ K(\tau,x)=\frac{e^{-c'\Upsilon(i\tau)}(2\pi)^zt^{z-1}}{\Gamma(z)V(t)} ,
+\]
+and all statements below are for $M[g]=1$ (everything is linear in $g$).
+Put $H_V(\zeta)=c'^{5/6}(\zeta(1-\zeta))^{5/2}e^{-\zeta(1-\zeta)}\widetilde W_V(\zeta)$ (principal power; $\operatorname{Re}\zeta(1-\zeta)=\sigma(1-\sigma)+\tau^2>0$ off $\{0,1\}$) and $\mathcal A_V(\tau)=c'^{5/6}(i\tau(1-i\tau))^{5/2}e^{-\tau^2-i\tau}$. Then $H_V(i\tau)=\mathcal A_V(\tau)\widetilde W_V(i\tau)$ and
+\[
+ H_V(\zeta_0)=\int_\R Q(\tau) H_V(i\tau)\,d\tau,
+ \qquad Q(\tau)=p(\tau-\eta_0)-p_1(\tau+\eta_0),
+\]
+where $p,p_1$ are the strip kernels of \ref{teb:kernel}. Uniformly on the annulus, $\|Q\|_1\le1$ and $\sup |Q|+\operatorname{TV}(Q)\le C/\sigma_0$.
+\end{result}
+\begin{proof}
+The first formula is the Mellin integral, absolutely convergent by \ref{vlo:S2}. The prefactor is reflection invariant and $H_V$ is bounded and continuous up to the edges by \ref{vlo:S4}, with $H_V(1-\zeta)=-H_V(\zeta)$. The strip Poisson identity, $\|Q\|_1\le1$, and $\sup|Q|+\operatorname{TV}(Q)\le C/\sigma_0$ are \ref{teb:kernel}(a),(b) ($\varepsilon=-1$).
+\end{proof}
+
+\begin{result}[kernel factorization]{Lemma}\label{vlo:J42}
+For $x\ge\xi^*/2$,
+\[
+ K(\tau,x)=A_1(\tau)A_2(x)e^{c'(R_V(\tau;x)+i\Theta(\tau;x))},
+ \quad R_V=-D(x_0(\tau),x),
+ \quad \partial_\tau\Theta=2\nu'(\tau)\log(x_0(\tau)/x).
+\]
+Here $A_2(x)=x^{w-1}t^{-1/2}e^{c'L(x)}/V(t)$ is the factor of \ref{vlo:S2}, $|A_2|\le C$, and
+\[
+ A_1(\tau)=S_{c'}(\omega(i\tau))^{-1}\Bigl(\frac{2\pi}{3\omega(i\tau)}\Bigr)^{\frac{w-1}{2}},\qquad |A_1|\le C_w,\quad |A_1'(\tau)|\le C_w(1+|\tau|)^{-1}
+\]
+(at $w=1$, $|A_1'|\le C/c'$), so $|A_1|+|A_1'|\le C_w$, which is the bound on $a_0$ in \ref{teb:MS2} with $M=0$, and $\sup_J|A_1|+\mathrm{TV}_J(A_1)\le C_w$ on every dyadic block $J\subset[s,2s]$. Only $A_1$ and $A_2$ depend on $(w,V)$. For $0<x\le\xi^*/2$, $|K|\le Ce^{-\kappa c'}$ uniformly in $\tau$.
+\end{result}
+\begin{proof}
+By \eqref{vlo:stirling} the exponent is $-\Phi_V(i\tau;x)$, and the prefactor $(3\omega/(2\pi b^2))^{(w-1)/2}$ at $b=x$ combines with $x^{-(w-1)}$ from $A_2$ into the $\omega$-factor of $A_1$. The factorization holds for every $x>0$; $x\ge\xi^*/2$ is needed only for $|A_2|\le C$, the first item of the proof of \ref{vlo:S2}. Contact \ref{vlo:S3} and the identity of \ref{vlo:S2} give the real part of the exponent. \ref{vlo:S5} gives the imaginary derivative since $b(i\tau)=x_0$ and $\partial_\tau\omega=\mu'-i\nu'$. The bounds on $A_1$ use $|\omega(i\tau)|\asymp(1+|\tau|)^2$, $|\omega(i\tau)|\ge\mu^*>0$ and $|\partial_\tau\omega|\lesssim1+|\tau|$ from \ref{vlo:S3} and \ref{vlo:J40}, with the derivative bound for $S_{c'}$: $|\partial_\tau S_{c'}^{-1}|\le|\partial_\omega\log S_{c'}|\,|\partial_\tau\omega|\,|S_{c'}^{-1}|\le C_w/(c'(1+|\tau|)^3)$. The $\omega$-factor has derivative $-\frac{w-1}2\,\omega^{-1}\partial_\tau\omega\,\bigl(\frac{2\pi}{3\omega}\bigr)^{\frac{w-1}{2}}$, of size $\lesssim(1+|\tau|)^{-1}$ without decay in $c'$, and it vanishes at $w=1$. On $x\le\xi^*/2$ use the sub-Cardy kernel bound of \ref{vlo:S2} with $x_*=x_0\ge\xi^*$.
+\end{proof}
+
+\begin{result}[band bound]{Proposition}\label{vlo:YV}
+Fix $A_{\mathrm{thr}}>0$. For every $g\in\overline{\mathcal A}_w$ with $M[g]=1$, $g\ge0$ on $[T,\infty)$ and $-A_{\mathrm{thr}}\le\tilde u(T/c')\le0$ (as for every in-chart violator once \ref{teb:quant_c1}(2) has placed $\tilde u_T$ in $(u_*,0)$), and $c'$ sufficiently large, on
+\[
+ S=\{\zeta_0:\rho_R/3\le|\zeta_0|\le2\rho_R,\ \sigma_0\ge c'^{-1/12}|\zeta_0|\}
+\]
+one has
+\begin{equation}\label{vlo:eYW}
+ |\widetilde W_V(\zeta_0)|\le C_Yc'^{-5/6}\,
+                 \frac{c'^{1/3}(B_1+B_2)+c'^{-1/6}}{\cos\psi}.
+\end{equation}
+\end{result}
+\begin{proof}
+Apply the unified strip band reduction \ref{teb:mellin}(1) at $c\mapsto c'$ and $\varepsilon=-1$. \ref{vlo:S4} verifies the strip symmetry and growth hypothesis \ref{teb:MS1} of that proposition with $M=0$. \ref{vlo:J40}--\ref{vlo:J42} verify its edge kernel, damping and dispersion hypothesis \ref{teb:MS2} with $E_{\mathrm{sub}}=\{0<x\le\xi^*/2\}$, $a_0=A_1$, $a_2=A_2$, $R_0(\tau;x)=-D(x_0(\tau),x)\le0$, $\Phi=-\Theta$, coordinate $\varpi=\nu(\tau)$ (called $w$ in \textup{(MS2)}; here $w$ is the conformal weight; $0<1/\nu'(\tau)\lesssim(1+\tau)^{-1}$ and $|(1/\nu')'|=|\nu''|/(\nu')^2\lesssim(1+\tau)^{-2}$ is integrable on $(0,\infty)$), $\mu(x)=2\log(x/\xi^*)$, and $m(\tau)=2\log(x_0(\tau)/\xi^*)$: for each $x>0$, $\partial_y D(y,x)=\frac{2\pi}{3}\log(y/x)$ changes sign at most once as $y=x_0(\tau)$ increases, so $R_0(\cdot;x)$ is even and unimodal on $\tau>0$ ($\mathrm{TV}_{(0,\infty)}(e^{c'R_0})\le2$ uniformly in $c'$ and $x$), while \ref{vlo:J40} supplies both dispersion bounds on $m$. Finally, by \ref{vlo:S6} and $-A_{\mathrm{thr}}\le\tilde u(T/c')\le0$, $\tau_0(x)\le A_0c'^{-1/3}$ for all $t<T$ with $A_0=A_0(A_{\mathrm{thr}})$, and, as $\tilde u_T\le0$ makes $\tilde v=-\tilde u\ge0$ there, $\tau_0(x)^2\le C_\tau c'^{-2/3}\tilde v$ on $\{T\le t\le t(-R)\}$. The first inequality in \eqref{teb:wbound} is \eqref{vlo:eYW}, with $C_Y$ depending on $(w,V,A_{\mathrm{thr}})$. Only $g\ge0$ on $[T,\infty)$, $M[g]=1$ and the bound on $\tau_0$ for $t<T$ are used, not the sign of $g$ at any prescribed lower level.
+\end{proof}
+
+\subsection{Exponents for the truncated Mellin integral}
+
+This subsection and the next three carry out step~(Z). Here we record the exponent of the truncated Mellin integral on the Langer half-disc, in the crude and in the exact form that are used to choose the integration contour.
+
+Use $b=b(\tilde u)$ for the inverse Langer chart of \ref{ft:PP} and $t=c'b^2/3$. In the upper half-disc $\theta=\arg b\le0$ by \ref{vlo:S6}, and $\zeta_+=\rho e^{i(\pi/2-\varphi')}$ lies in the closed first quadrant. Put $F_+=\operatorname{Re}\Phi_V(\zeta_+;b)$. \ref{vlo:S5} gives
+\begin{equation}\label{vlo:esaddle}
+ c'F_+=-\tfrac43\operatorname{Re}\tilde u^{3/2},\qquad |F_+|\le C\rho^3 .
+\end{equation}
+
+\begin{result}[crude exponent and contact]{E}\label{vlo:E2}
+The bound \ref{vlo:S2} in the Mellin integrand gives the exponent
+\[
+ E_c(\omega;b)=B(\omega)+\operatorname{Re}J(\omega;b)+\operatorname{Re}L(b)
+             =D(3\mu/\pi,|b|)+2\theta\nu-\tfrac{2\pi}{3}(|b|-\operatorname{Re}b)
+ \qquad (\omega=\mu+i\nu).
+\]
+This is convex in $\mu$, with its minimum at $\mu_b=\pi|b|/3$ for fixed $\nu$. On that line it is affine in $\nu$ with slope $2\theta$. On the left strip edge, $\operatorname{Re}\Phi_V(i\tau;b)=E_c(\omega(i\tau);b)$.
+\end{result}
+The formula is the algebra of \ref{vlo:S2} with the extra term from $\arg b$, and the edge identity is \ref{vlo:S3}. In what follows $H$ denotes the real exponent relative to $F_+$, using $\operatorname{Re}\Phi_V$ on the strip and $E_c$ on the segments where \ref{vlo:S2} is used.
+
+\subsection{Exact factorization and saddle contour}\label{vlo:secJ6}
+
+We now construct the integration contour of step~(Z): a path through the saddle on which the real part of the exponent decreases at a controlled rate (\ref{vlo:Zp}). Its local part rests on an exact factorization of the exponent near the saddle (\ref{vlo:F}), its compact part on the explicit three-segment path of \ref{vlo:J10escape}, and its strip part on the next subsection.
+
+\begin{result}[exact factorization]{Lemma}\label{vlo:F}
+Near $(w,s)=(0,0)$,
+\begin{equation}\label{vlo:eF}
+ 2\log\frac{b(w)}{b(s)}\,\omega'(w)=\frac{\pi^2}{6}(w^2-s^2)(1+\eta(w,s)),
+ \qquad |\eta(w,s)|\le C(|w|+|s|).
+\end{equation}
+The function $\eta$ is holomorphic in both variables, including at $w=\pm s$.
+\end{result}
+\begin{proof}
+The analytic germ $\log b(w)=h(w^2)$ has $h'(0)=-\pi/(4\sqrt2\,\xi^*)$ by \ref{vlo:S6}. Its difference is $(w^2-s^2)\int_0^1 h'(s^2+r(w^2-s^2))\,dr$. Multiplying by $2\omega'(w)$ and using $\omega'(0)=-\sqrt2\pi\xi^*/3$ from \ref{vlo:S3} gives the factor and the stated bound.
+\end{proof}
+
+Write $s=\zeta_+$. Along $w=s+te^{i\gamma}$, \ref{vlo:S5} and \ref{vlo:F} give the exact leading terms
+\begin{equation}\label{vlo:eRay}
+ H(w)=\frac{\pi^2}{6}\left(
+      \rho t^2\cos(2\gamma+\arg s)+\tfrac13 t^3\cos(3\gamma)
+      +O\bigl(t^2(\rho+t)^2\bigr)\right).
+\end{equation}
+The remainder follows by integrating $C v(\rho+v)^2$ for $0\le v\le t$.
+
+\begin{result}[uniform contour through the saddle]{Lemma}\label{vlo:Zp}
+Fix a sufficiently large cutoff $T_0$ as in Section~\ref{vlo:secJ7}. For every $0<\rho\le\rho_0$ and $0\le\varphi'\le\pi/2$ there is a piecewise smooth contour $\Gamma$ from $\omega(1/2+iT_0)$ to $\omega(1/2-iT_0)$ in $\operatorname{Re}\omega\ge0$, of uniformly bounded length and with $|\omega|$ bounded below. Its strip pieces have bounded $|d\omega/d\zeta|$, and its remaining pieces have $\operatorname{Re}\omega$ bounded below by a fixed $\mu_0>\pi\xi^*/6$. For some $\kappa>0$:
+\begin{itemize}
+\item on the rays issuing from the saddle, $H\le-\kappa\rho|\zeta-\zeta_+|^2$;
+\item on the short arcs and the following radial pieces, $H\le-\kappa\rho^3$;
+\item on the segments using the crude bound, $H\le-\kappa\rho\sigma_+^2$;
+\item on the fixed-scale strip pieces, $H\le-\kappa$.
+\end{itemize}
+The fixed-scale compact descent is supplied analytically by \ref{vlo:J10escape} in Section~\ref{vlo:secJ10}.
+\end{result}
+\begin{proof}
+Construct both legs outwards from $s$: fix $A_0$ large, then $\delta$ small, then $\rho_0$ small so $(A_0+1)\rho_0<\delta$ and \ref{vlo:F} holds up to $\delta$.
+
+\emph{Upper leg, and lower leg for $\varphi'\ge\pi/4$.} Take the ray $\gamma=\pi/3$ (upper: $\cos(2\gamma+\arg s)\le-\frac12$, $\cos3\gamma=-1$) or $\gamma=-5\pi/12$ (lower with $0\le\arg s\le\pi/4$: $\cos(2\gamma+\arg s)\le-\sin(\pi/12)$, $\cos3\gamma=-1/\sqrt2$) to $t=A_0\rho$. Both rays have increasing real part and $H\le-\kappa\rho t^2$ for small $\rho_0$. From the endpoint, follow the circular arc of radius $r=|s+A_0\rho e^{i\gamma}|$ to angle $\pm\pi/3$: the leading primitive $(\pi^2/18)r^3\cos(3\arg w)$ is nonincreasing, while the remaining terms of \ref{vlo:F} contribute at most $C(\rho^2 r+r^4)=O((A_0^{-1}+A_0^2\rho)A_0^2\rho^3)$, under half the starting margin for $A_0$ large and $\rho_0$ small. Continue radially at angle $\pm\pi/3$ to radius $\delta$ (radial derivative $-(\pi^2/6)r^2+O(\rho^2+r^3)<0$), follow the three-segment path of \ref{vlo:J10escape} (reflected on the lower leg), and continue along the midline to $\pm iT_0$. On these compact paths $\operatorname{Re}\Phi^*<0$ by \ref{vlo:J10escape} and Section~\ref{vlo:secJ7}; since $\Phi_V(\zeta;b)-\Phi^*(\zeta)=L(b)-L(\xi^*)-2\omega(\zeta)\log(b/\xi^*)=O(\rho^2)$ and $F_+=O(\rho^3)$, compactness gives a uniform negative margin for small $\rho_0$.
+
+\emph{Lower leg for $0\le\varphi'\le\pi/4$.} Follow the ray $\gamma=5\pi/4$ to $\operatorname{Re}\zeta=0$ at $t_e=\sqrt2\sigma_+\le\rho$. Its quadratic and cubic cosines are $-\cos\varphi'\le-1/\sqrt2$ and $1/\sqrt2$, so the leading terms of \eqref{vlo:eRay} are $\le-\frac{2}{3\sqrt2}\rho t^2$, absorbing the $O(\rho^2t^2)$ remainder for small $\rho_0$ and giving $H\le-\kappa\rho t^2$ up to $\zeta_e$ (including $\sigma_+=0$). Changing to $\omega$-coordinates at $\zeta_e$ (by edge contact), move horizontally to $\mu_b+i\operatorname{Im}\omega(\zeta_e)$ (non-increasing $E_c$), then vertically to $\omega(\zeta_L)$ ($\zeta_L=x_L(b)-iT_0$ from Section~\ref{vlo:secJ7}, increasing $\operatorname{Im}\omega$ with slope $2\theta\le0$), keeping $H\le H(\zeta_e)\le-\kappa\rho\sigma_+^2$ and $\operatorname{Re}\omega$ close to $\mu^*>\mu_0$ (so \ref{vlo:S2} applies). Finish on $[\zeta_L,\frac12-iT_0]$, using the negative reference margin of Section~\ref{vlo:secJ7} and the $O(\rho^2)$ perturbation bound.
+
+All strip pieces stay in the closed left half-strip, so $\operatorname{Re}\omega\ge0$, and avoid $\omega=0$ with $|\omega|$ bounded below: the model-scale pieces are near $\omega(0)=\mu^*>0$, the fixed paths are compact and avoid $\zeta=\frac12$, and \ref{vlo:S3} gives $bq\ne0$ elsewhere on the closed left half-strip. Lengths and $|d\omega/d\zeta|$ are bounded by the piecewise construction and compactness.
+\end{proof}
+
+At a real band point the saddle is on the strip edge, with $F_+=0$. Passing through $\zeta=0$ on the edge would already give $E_c(\mu^*;b)=D(\xi^*,b)>0$ for $b>\xi^*$. The segment on the minimizing line instead keeps $E_c$ at its saddle value in this limiting case.
+
+\subsection{The half-strip, midline tails and junctions}\label{vlo:secJ7}
+
+The contour of \ref{vlo:Zp} runs through the saddle region and then along the half-strip $0\le\operatorname{Re}\zeta\le\frac12$ of the Mellin parameter. This subsection analyses the strip pieces: the behaviour of the chart and of the exponent as $\operatorname{Im}\zeta\to\infty$, the monotonicity of the chart on the upper half-strip (\ref{vlo:J7Q}), the decay along the midline, and the junctions with the saddle rays.
+
+Write $\zeta=x+i\tau$. On $0\le x\le1/2$, as $\tau\to+\infty$, put $B_\tau=\tau/2+(\log2)/(2\pi)$. Then
+\begin{equation}\label{vlo:large}
+ b(x+i\tau)=B_\tau-ix/2+O(e^{-\pi\tau}),\qquad
+ q(x+i\tau)=(1-x)/2-iB_\tau+O(e^{-\pi\tau}).
+\end{equation}
+The errors obey the same bounds after one derivative. Indeed,
+$\cos\pi\zeta=\frac12e^{\pi\tau-i\pi x}(1+O(e^{-2\pi\tau}))$ and
+$Z=\sqrt2\sin(\pi\zeta/2)=\frac{i}{\sqrt2}e^{\pi\tau/2-i\pi x/2}(1+O(e^{-\pi\tau}))$.
+Use $\operatorname{arcsinh}X=\log(2X)+O(X^{-2})$ and $\arccos Z=-i\log(2Z)+O(Z^{-2})$ in these sectors. The derivative bounds follow by analyticity on a fixed slightly wider strip at large positive height. At negative height use conjugation. Thus $|\omega|=O(1+\tau^2)$, $\omega'=O(1+|\tau|)$ and $\log(b/q)$ is bounded at infinity, so $|\Upsilon|=O(1+\tau^2)$.
+
+\paragraph{Midline geometry and decay.}
+For $\tau>0$ write $\pi b(1/2+i\tau)=X-iY$, with $X>0$ and $0<Y<\pi/4$. The latter follows from $\cosh(2X)\cos(2Y)=1$, with the branch fixed by continuity from $\tau=0$. The identity $\sin(\pi q)=\sqrt{\cos\pi\zeta}$ in the left half-strip follows from its square and the sign on $(0,1/2)$. On the upper midline it gives $q=-i\overline b$ there: this candidate has the same sine, agrees near $\tau=0$ by the local branches of \ref{vlo:S3}, and the sine derivative is nonzero for $\tau>0$. Thus $\omega=-i(2\pi/3)|b|^2$. The imaginary part of $\sinh^2(\pi b)=-i\sinh\pi\tau$ gives
+\[
+ 2\sinh\pi\tau=\sinh(2X)\sin(2Y)=\cosh(2X)-\frac1{\cosh(2X)}.
+\]
+Both $X$ and $Y$ therefore increase strictly, and $-\operatorname{Im}\omega$ increases from zero to infinity. By \ref{vlo:S5},
+\[
+ \frac d{d\tau}\operatorname{Re}\Phi^*(1/2+i\tau)
+  =-2\arg b(1/2+i\tau)\,\frac d{d\tau}\operatorname{Im}\omega(1/2+i\tau)<0 .
+\]
+By \eqref{vlo:large}, the derivative tends to $-\pi/3$. In particular it is bounded above by a negative constant beyond a fixed height. For real $b$ the derivative of $\operatorname{Re}\Phi_V(1/2+i\tau;b)$ is the same, since the $\omega$ term of the perturbation is purely imaginary.
+
+\begin{result}[quadrant monotonicity of the Mellin chart]{Lemma}\label{vlo:J7Q}
+On the upper closed left half-strip,
+\begin{equation}\label{vlo:eOmegaQuadrant}
+ \operatorname{Re}\omega'(x+iy)\le0,\qquad
+ \operatorname{Im}\omega'(x+iy)\le0
+ \quad(0\le x\le\tfrac12,\ y\ge0).
+\end{equation}
+In fact the stronger cone estimate holds:
+\begin{equation}\label{vlo:eOmegaCone}
+ 0\le-\operatorname{Im}\omega'(x+iy)
+   \le-\operatorname{Re}\omega'(x+iy).
+\end{equation}
+Consequently $\operatorname{Re}\omega\ge0$ throughout the
+closed left half-strip (by reflection, also for $y\le0$).
+\end{result}
+\begin{proof}
+The components of $\omega'$ are harmonic on $(0,\frac12)\times(0,Y)$ and continuous on its closure (by \ref{vlo:S3}, $\omega$ is analytic near $\zeta=\frac12$ and the left edge). On the bottom edge $\omega'(x)<0$ is real (both $b,q$ strictly decrease on $(0,\frac12)$); on the left edge $\omega'(iy)=-\nu'(y)-i\mu'(y)$ with $\mu',\nu'>0$ (\ref{vlo:S3}); on the midline $\omega'(\frac12+iy)=-(2\pi/3)\partial_y|b|^2<0$. Differentiating \eqref{vlo:large} gives $\omega'(x+iY)=-\frac{2\pi}{3}B_Y-\frac{\pi i}{3}(\frac12-x)+O((1+Y)e^{-\pi Y})$, with the same $x$-derivative bound on the remainder; since $\operatorname{Im}\omega'=0$ on $x=\frac12$, its imaginary part is $O((\frac12-x)(1+Y)e^{-\pi Y})$, so both components are $\le0$ on the top edge for large $Y$. The maximum principle as $Y\to\infty$ proves \eqref{vlo:eOmegaQuadrant}.
+
+For \eqref{vlo:eOmegaCone}, $-\operatorname{Re}\omega'+\operatorname{Im}\omega'$ is harmonic and $\ge0$ on the bottom, midline, and large-$Y$ top edges. On the left edge (\ref{vlo:S3}, \ref{vlo:J40}), $\mu'=\frac\pi3 x_0'$, $\nu'=\frac{2\pi}{3}(x_0'y_0+x_0y_0')$, and $x_0'/y_0'=\tanh(\pi\tau/2)\le\pi\tau/2\le\pi y_0$ (as $y_0'\ge\frac12$). Since $x_0\ge\xi^*>\pi/16$, $\nu'-\mu'=\frac\pi3 y_0'(2x_0-(1-2y_0)x_0'/y_0')$ is plainly $>0$ for $y_0\ge\frac12$, and $\ge\frac\pi3 y_0'(2\xi^*-\pi/8)>0$ for $y_0\le\frac12$. The minimum principle as $Y\to\infty$ proves \eqref{vlo:eOmegaCone}. Integrating horizontally from $\operatorname{Re}\omega(\frac12+iy)=0$ gives $\operatorname{Re}\omega\ge0$ (and for $y<0$ by conjugation).
+\end{proof}
+
+The Mellin integrand $\Gamma(z)(2\pi t)^{-z}m_g(z)$ is holomorphic for $\operatorname{Re}z>0$, justifying contour deformation.
+
+\paragraph{Joining the minimizing line to the midline.}
+By \eqref{vlo:large}, $\operatorname{Re}\omega(x-iT_0)=\frac{2\pi}{3}B_{T_0}(\frac12-x)+O(T_0e^{-\pi T_0})$ with $\partial_x\operatorname{Re}\omega=-\frac{2\pi}{3}B_{T_0}+O(T_0e^{-\pi T_0})$ uniformly on $[0,\frac12]$. Thus $\operatorname{Re}\omega(x-iT_0)=\mu_b$ has a unique root $x_L(b)$ for $\mu_b$ near $\mu^*$, with $\frac12-x_L(b)=O(T_0^{-1})$ and $\operatorname{Im}\omega(x_L(b)-iT_0)\asymp T_0^2>0$. Along $[x_L(b)-iT_0,\frac12-iT_0]$, $|\partial_x\Phi^*|=O(T_0\log T_0)$ (\ref{vlo:S5}, \eqref{vlo:large}) gives variation $O(\log T_0)$, while $\operatorname{Re}\Phi^*(\frac12-iT_0)\le-\kappa T_0$ by the midline derivative. Fixing $T_0>3$ large enough to absorb $O(\log T_0)$ gives the uniform negative margin used in \ref{vlo:Zp}.
+
+\subsection{Truncation and the improved envelope}
+
+This subsection completes step~(Z): \ref{vlo:Dp} bounds the truncation error of the Mellin integral on an inner disc, and \ref{vlo:Z} converts an interior multiplier bound into an improved envelope.
+
+\begin{result}[truncation error on an inner disc]{Lemma}\label{vlo:Dp}
+Set $U=\Wwin_c^2$ and let $P$ be the truncated Mellin density (with $z=w/2+c'\omega$ as in Section~\ref{vlo:secJ2}, for every weight $w\ge1$)
+\begin{equation}\label{vlo:eP}
+ P(\tilde u)=\frac{-dt/d\tilde u}{M}\,V(t)
+       \frac{c'}{2\pi i}\int_{\omega(1/2+iT_0)}^{\omega(1/2-iT_0)}
+                   \Gamma(z)(2\pi t)^{-z}m_g(z)\,d\omega ,
+\end{equation}
+with the integral along the imaginary axis. It is holomorphic on the Langer disc. For each fixed $0<r<1$ there are $C,\kappa_r>0$ such that
+\[
+ |P(\tilde u)-\widetilde\Psi_V(\tilde u)|\le Ce^{-\kappa_r c'}|e(\tilde u)|\qquad (|\tilde u|\le rU)
+\]
+for large $c'$, with the continuous real boundary value of $|e|$ on the cut.
+\end{result}
+\begin{proof}
+Holomorphy and reality on $\mathbb R$ are immediate from the finite contour. By \eqref{vlo:stirling} and \ref{vlo:W3} on $|b-\xi^*|\le r_1$ (cancelling $|2b|^{w-1}$ against $|b|^{-(w-1)}$), the prefactor after removing $e^{c'L(b)}$ is $c'|dt/d\tilde u|\,|V(t)t^{-1/2}e^{-c'L(b)}|\,|3\omega/(2\pi b^2)|^{\frac{w-1}{2}}\le Cc'^{1/3}|\omega|^{\frac{w-1}{2}}$, since $dt/d\tilde u=O(c'^{1/3})$ and $V(t)t^{-1/2}e^{-c'L(b)}=O(c'^{-1})$. On the deformed contour $\Gamma$ of \ref{vlo:Zp} (justified by Section~\ref{vlo:secJ7}), $0<c_\Gamma\le|\omega|\le C_\Gamma$, so $S_{c'}$ is uniformly bounded for $c'\ge 48/c_\Gamma$ and the integrand is bounded by $C e^{c'\operatorname{Re}\Phi_V}$ (strip pieces) or $Ce^{c'E_c}$ (other pieces); thus \ref{vlo:Zp} and \eqref{vlo:esaddle} give $|P|\le Cc'^{1/3}|e|$ on the upper half-disc (for $c_0$ giving $\rho\le\rho_0$, up to the tip by continuity).
+
+On the real diameter, $y\mapsto e^{wy/2}g(e^y)\in L^1(\mathbb R)$ (\ref{vlo:W1}--\ref{vlo:W2}, $w\ge1$) has Fourier transform $Mg(w/2+i\lambda)$. On the midline $\operatorname{Re}\omega(\frac12+i\tau)=0$, so $\operatorname{Re}\Phi_V(\frac12\pm i\tau;b)=\operatorname{Re}\Phi^*(\frac12+i\tau)+L(b)-L(\xi^*)$. With $d_*:=-\operatorname{Re}\Phi^*(\frac12+iT_0)>0$ and $\partial_\tau\operatorname{Re}\Phi^*\le-d_1<0$ on $\tau\ge T_0$ (Section~\ref{vlo:secJ7}), on the diameter we have $|b-\xi^*|\le C_b c_0$ (\ref{vlo:S6}) and $-F_+=\frac4{3c'}\operatorname{Re}\tilde u^{3/2}\in[0,\frac43 c_0^{3/2}]$ \eqref{vlo:esaddle}, hence $\operatorname{Re}\Phi_V(\frac12\pm i\tau;b)-F_+\le -d_*-d_1(\tau-T_0)+\frac{2\pi}{3}C_bc_0+\frac43c_0^{3/2}\le -d_0-d_1(\tau-T_0)$ with $d_0:=d_*/2$ once
+\begin{equation}\label{vlo:eDiamCap}
+ \tfrac{2\pi}3C_bc_0+\tfrac43c_0^{3/2}\le d_*/2 .
+\end{equation}
+With \ref{vlo:S4}, \eqref{vlo:stirling}, and $|\omega(\tfrac12+i\tau)|\gtrsim1+\tau^2$ and $|\omega|^{(w-1)/2}|d\omega/d\tau|\le C_w(1+\tau)^w$, the critical-line Mellin integral converges absolutely (hence equals $\widetilde\Psi_V$ by Fourier inversion) with tail $|P-\widetilde\Psi_V|\le Cc'^{1/3}e^{-d_0c'}|e|$ uniformly on the diameter.
+
+On the upper half-disc, $F(\tilde u):=(1+\tilde u/U)(P-\widetilde\Psi_V)(\tilde u)e^{4\tilde u^{3/2}/3}$ is holomorphic and continuous up to the diameter, where $|F|\le Cc'^{1/3}e^{-d_0c'}$. On the semicircle $|\tilde u|=U$, $|1+\tilde u/U|=2\operatorname{Re}\sqrt{\tilde u}/\sqrt U$, so \ref{wone:Q}(2) gives $|(1+\tilde u/U)\widetilde\Psi_V e^{4\tilde u^{3/2}/3}|\le (2C_0/U)e^{\upsilon_c\sqrt U}=O(c'^{C_1\sqrt{c_0}})$, and $|P|\le Cc'^{1/3}|e|$ gives $|F|\le Cc'^A$ ($A=\frac13+C_1\sqrt{c_0}$) on the outer arc. Under $z=\tilde u/U\mapsto(1+z)/(1-z)$ (mapping the half-disc to the first quadrant), the diameter has harmonic measure $\omega_{\mathrm{diam}}(z)=1-\frac2\pi\arctan\frac{2\operatorname{Im}z}{1-|z|^2}\ge 1-\frac4\pi\arctan r=:\vartheta_r>0$ on $|z|\le r<1$ (since $2\operatorname{Im}z/(1-|z|^2)\le 2r/(1-r^2)=\tan(2\arctan r)$). The two-constants theorem gives $|F|\le C_r c'^A e^{-d_0\vartheta_r c'}\le C'_r e^{-\kappa_r c'}$ ($\kappa_r:=d_0\vartheta_r/2$); dividing by $|1+\tilde u/U|\ge1-r$ and reflecting to the lower half-disc completes the proof.
+\end{proof}
+
+\begin{result}[interior multiplier bound implies the envelope]{Lemma}\label{vlo:Z}
+If $M[g]=1$ and $|\widetilde W_V(\zeta)|\le\Lambda c'^{-5/6}/\cos\psi_\zeta$ on $S$ for $\Lambda\ge1$, then $(\mathrm{Env}_{C_B\Lambda})$ holds.
+\end{result}
+\begin{proof}
+Take $\tilde u=|\tilde u|e^{i(\pi-2\varphi)}\in\mathcal D$ ($\sin\varphi\ge2c'^{-1/12}$) and use \ref{vlo:Zp} in \eqref{vlo:eP}. By our choice of $c_0$ and \ref{vlo:S6}, the saddle angle satisfies $\sin\varphi'\ge\frac56\sin\varphi\ge\frac53c'^{-1/12}$. On each saddle ray use the window $|\zeta-\zeta_+|\le\sigma_+/4$. This lies on the ray even on the band side, where $t_e=\sqrt2\sigma_+$. In the window $\operatorname{Re}\zeta\ge3\sigma_+/4$ and $|\zeta|\le5\rho/4$, so $\cos\psi_\zeta\ge(3/5)\sin\varphi'\ge c'^{-1/12}$. By \ref{vlo:S6} and $R-1\le|\tilde u|\le R+1$, the window lies in the required annulus when $c_0$ is below its window cap (\ref{vlo:order}) and $c'$ is large. The ray bound in \ref{vlo:Zp} gives the window contribution to $|P|/|e|$ at most
+\[
+ Cc'^{1/3}\frac{\Lambda c'^{-5/6}}{\sin\varphi'}(c'\rho)^{-1/2}
+     \le C\Lambda |\tilde u|^{-3/2}(\sin\varphi')^{-3/2}
+     \le C'\Lambda |\tilde u|^{-3/2}(\sin\varphi)^{-3/2}.
+\]
+Here $\rho\asymp\rho_R>0$ and $|\tilde u|\asymp c'^{2/3}$. In fact the window estimate has the stronger angular power $(\sin\varphi)^{-1}$; we retain $(\sin\varphi)^{-3/2}$ to match \eqref{vlo:env}. Outside the window all four bounds of \ref{vlo:Zp} give $H\le-\kappa'\rho\sigma_+^2$. Thus the remaining contribution to $|P|/|e|$ is $O(c'^{1/3}e^{-\kappa''c'^{5/6}})$ by \ref{vlo:S2}, \ref{vlo:S4} and $\sigma_+\ge\frac53\rho c'^{-1/12}$. Finally $\mathcal D\subset\{|\tilde u|\le3U/4\}$ for large $c'$. \ref{vlo:Dp} absorbs the truncation error in the same envelope.
+\end{proof}
+
+\subsection{Fixed point and the main theorem}
+
+Steps~(X), (Y) and~(Z) combine into a fixed-point bound for the envelope constant (\ref{vlo:L}). The remaining results turn it into lower bounds for the threshold: at every Hermite--Biehler level (\ref{wone:ftlfw}), at one level and on the Clark two-level curve for a general fixed-weight Cardy weight (\ref{wone:genlower}), and for spinless Virasoro (\ref{vlo:J}).
+
+\begin{result}[fixed point]{Proposition}\label{vlo:L}
+The least envelope constant of every violator satisfies $L\le C_*(1+\log L)$, hence $L\le L_\sharp$ for a fixed $L_\sharp$.
+\end{result}
+\begin{proof}
+Every in-chart violator has $a_1<\tilde u_T<0$ by \ref{teb:quant_c1}(2) at $\alpha=0$, whose hypotheses \ref{teb:Q1}, \ref{teb:Q2} are supplied by \ref{wone:Q}. So \ref{vlo:YV} (with $A_{\mathrm{thr}}=|a_1|$) and \ref{vlo:Z} verify \ref{teb:B3} of \ref{teb:bootstrap} with $C_{\mathrm{fb}}=C_BC_Y$ (for $C_Y,c'\ge1$), so \ref{teb:bootstrap}(2) with \ref{vlo:XV} gives $L\le C_*(1+\log L)$ and $L\le L_\sharp$.
+\end{proof}
+
+\begin{result}[all-level Hermite--Biehler lower bound for fixed-weight Cardy problems]{Theorem}\label{wone:ftlfw}
+Let $(w,V)$ satisfy \ref{vlo:W1}--\ref{vlo:W3} for a fixed real $w\ge1$, and let $\bar\xi$, $\beta_{\mathrm{FT}}$ be the fold constants of \ref{ft:PP}: the Langer chart is $\tilde u(\xi)=\beta_{\mathrm{FT}}c'^{2/3}(\bar\xi-\xi)(1+O(\bar\xi-\xi))$ on $|\xi-\bar\xi|\le r_0$, and $c_{\mathrm{FT}}:=1/\beta_{\mathrm{FT}}$ (also written $c_*$, so that $\Aopt=c_{\mathrm{FT}}|a_1|$). Let $P,Q$ be real polynomials, not both zero, with $Q+iP$ Hermite--Biehler, let $N=P\Ai+Q\Ai'$, $m_0=\max(2\deg P+1,2\deg Q+2)\ge1$, and let $t_1>t_2>\cdots$ be the real simple zeros of $N$, as in \ref{teb:quant_c1_hb} (so $t_{m_0}\le a_1<0$). Fix $R_{\mathrm{off}}\ge0$ and $C_{\mathrm{vac}}\ge0$. Then there are $C_*$ and $D_-$, depending only on the instance and on $(P,Q,R_{\mathrm{off}},C_{\mathrm{vac}})$, such that the following holds for every $c'\ge C_*$. Let $T_{j,C}=\bar\xi c'-c_{\mathrm{FT}}t_jc'^{1/3}+r_{j,C}$ with $|r_{j,C}|\le R_{\mathrm{off}}$ ($1\le j\le m_0-1$), and let $g\in\overline{\mathcal A}_w$ be nonzero with $\int_0^\infty gV\,dt\le C_{\mathrm{vac}}c'^{-1/3}M[g]$, with $g(T_{j,C})\ge0$ for $1\le j\le m_0-1$ and $g\ge0$ on $[T,\infty)$. Then
+\begin{equation}\label{wone:ftlfw1}
+ T\ \ge\ \bar\xi c'+c_{\mathrm{FT}}|t_{m_0}|\,c'^{1/3}-D_-(P,Q,R_{\mathrm{off}},C_{\mathrm{vac}}).
+\end{equation}
+The axioms \ref{vlo:W1}--\ref{vlo:W4} hold, and hence \eqref{wone:ftlfw1} holds, with the following sources. Spinless Virasoro ($w=1$, $Q=(1-q)^2$): \ref{vlo:Bessel}. $\mathcal N=1$ NS ($w=1$, $Q=(1-q^{1/2})^2$) and every fixed $(w,Q)$ under $(H_w)$ ($\mathcal W_N$, $U(1)^k\times\mathrm{Vir}$): \ref{n1:L4}, as recorded in the proof of \ref{n1:T5}. No other per-instance input is used: the envelope, exact transport and far-lobe decay are sign-independent consequences of \ref{vlo:W1}--\ref{vlo:W3} in \ref{ft:PP}. The mass inequalities are stated below with the vacuum error; zero error recovers weak feasibility (\ref{vlo:W4}).
+\end{result}
+\begin{proof}
+Normalise $M[g]=1$ and put $\eta=C_{\mathrm{vac}}c'^{-1/3}$. Then $\int g_-V\ge(1-\eta)/2$. Let $\tilde u$, $\Delta$, $D_C=D_{c'}$ ($\Wwin_C=\Wwin_{c'}$), $\widetilde\Psi:=\widetilde\Psi_V$, $dm$, $\tilde u_T$ and $\delta_{\mathrm{lobe}}$ be as in \ref{wone:Q}. Put $\tilde x:=\tilde u_T-t_{m_0}$. For bounded $K\ge0$ the inverse chart gives
+\begin{equation}\label{wone:ftlfwinv}
+ \Delta(t_{m_0}+Kc'^{-1/3})=\bar\xi c'+c_{\mathrm{FT}}|t_{m_0}|c'^{1/3}-c_{\mathrm{FT}}K+O\bigl(c'^{-1/3}(|t_{m_0}|+K)^2\bigr),
+\end{equation}
+because $\bar\xi-\xi=c_{\mathrm{FT}}\,\tilde u\,c'^{-2/3}(1+O(c'^{-2/3}))$ and $t_{m_0}<0$.
+
+\emph{Step 0 (reduction to in-chart violators).} If $T\ge\Delta(t_{m_0})$, \eqref{wone:ftlfw1} follows from \eqref{wone:ftlfwinv} at $K=0$ (this includes every $T$ at or above the upper end of the chart). Otherwise $T<\Delta(t_{m_0})$. The far-lobe estimate $\delta_{\mathrm{lobe}}\le Ce^{-\kappa c'}$ is independent of the vacuum sign (Step~\ref{ft:PP:s3} of \ref{ft:PP}). If $T\le\Delta(\Wwin_C^2)$, all negative mass lies in that lobe, contradicting $\int g_-V\ge(1-\eta)/2$ for large $c'$. Thus $\Delta(\Wwin_C^2)<T$. So $\tilde u_T\in(t_{m_0},\Wwin_C^2)$ and $\tilde x>0$: an in-chart violator. For $c'$ so large that $\Wwin_C^2>|t_{m_0}|$ we also have $\tilde u_T>-\Wwin_C^2$, i.e.\ $T<\Delta(-\Wwin_C^2)$, which permits the following truncated negative-mass bound. Put $K:=c'^{1/3}\tilde x>0$. It remains to prove $K\le K_{\mathrm{bs}}(P,Q,R_{\mathrm{off}},C_{\mathrm{vac}})$ and then to use \eqref{wone:ftlfwinv}.
+
+\emph{Step 1 (transport, mass, and prescribed nodes).} The holomorphy, envelope and exact transport of \ref{wone:Q}(2) follow from the sign-independent Steps~1--3 of \ref{ft:PP}. In particular $\widetilde\Psi\ge0$ on $[-\Wwin_C^2,\tilde u_T]$, $\int_{-\Wwin_C^2}^{\Wwin_C^2}|\widetilde\Psi|\le1$, and
+\[
+ \int_{\tilde u_T}^{\Wwin_C^2}(\widetilde\Psi)_-\ge\tfrac12(1-\eta)-\delta_{\mathrm{lobe}},\qquad
+ \int_{-R'}^{\Wwin_C^2}\widetilde\Psi\,d\tilde u
+ =\int_{\Delta(\Wwin_C^2)}^{\Delta(-R')}dm
+ \le\eta+\delta_{\mathrm{lobe}}
+\]
+for $0\le R'\le \Wwin_C^2$, $-R'<\tilde u_T$ in the second inequality, since the omitted high-energy integral is nonnegative. Thus \ref{teb:Q1} (type II) and the mass and sign clauses of \ref{teb:Q2N} hold with $r_\infty=0$ and $\eta_{\mathrm{tr}}=\eta+\delta_{\mathrm{lobe}}=o(1)$. The transport clauses of \ref{teb:B1} hold exactly as in \eqref{vlo:etransport}, with exponentially small lobe remainder and with $\int dm\le\eta_{\mathrm{vac}}=\eta$ as allowed by \ref{teb:bootstrap}(5). \emph{Prescribed nodes:} for $1\le j\le m_0-1$ put $\tilde u_{j,C}:=\tilde u(T_{j,C}/c')$. Since $\bar\xi-T_{j,C}/c'=c_{\mathrm{FT}}t_jc'^{-2/3}-r_{j,C}/c'$, the chart gives $\tilde u_{j,C}=t_j-\beta_{\mathrm{FT}}r_{j,C}c'^{-1/3}+O(c'^{-2/3})$, so $|\tilde u_{j,C}-t_j|\le D_1c'^{-1/3}$ with $D_1:=\beta_{\mathrm{FT}} R_{\mathrm{off}}+1$ for large $c'$. And $g(T_{j,C})\ge0$ gives $\widetilde\Psi(\tilde u_{j,C})\ge0$.
+
+\emph{Step 2 (stability for $N$).} \ref{teb:quant_c1_hb}(2) applies (compactness-free, with $D_1$ as above) and gives, for $c'\ge C_1'$: $\tilde x\le C_{\log}(c'^{-1/3}\log c'+\eta_{\mathrm{tr}})\le\eta_0\le\min(\delta_*,\frac12)$, hence $\tilde u_T\in[-|t_{m_0}|-1,0)$; $|\widetilde\Psi'|\le C_1$ on $\bigcup_{j\le m_0}[t_j-1,t_j+1]$; and, for every $\theta\in(0,1)$,
+\begin{equation}\label{wone:ftlfwtheta}
+ \widetilde\Psi(t_{m_0}+\theta\tilde x)\ \ge\ 2\kappa_*(1-\theta)\,\tilde x,\qquad\kappa_*=\frac{|G_N'(t_{m_0})|}{4\|G_N\|_1}>0 ,
+\end{equation}
+where here $G_N=N^2/\prod_{j\le m_0}(t_j-u)$ is the unnormalised extremal of \ref{lem:hb-uniqueness}; this $\kappa_*$ is the constant of \ref{teb:quant_c1_hb}(2), which is written there for the $L^1$-normalised extremal $G_N/\|G_N\|_1$.
+
+\emph{Step 3 (two-edge feedback \ref{teb:B3} at the level $m_0$).} Take $A_{\mathrm{thr}}:=|t_{m_0}|+1$. Since $-A_{\mathrm{thr}}\le t_{m_0}<\tilde u_T<0$ (Step 2), \ref{vlo:YV} applies to $g$ at the actual threshold $T$; the level enters only through $A_{\mathrm{thr}}$ (the cutoff radius of $\chi$ in its proof), not through the prescribed values $g(T_{j,C})$, and the truncation \ref{vlo:Dp} and the window \ref{vlo:Z} do not involve $T$. The conclusion is hypothesis \ref{teb:B3} of \ref{teb:bootstrap}: every violator satisfies $(\mathrm{Env}_{L'})$ on $\mathcal D$ with $L'=C_{\mathrm{fb}}(c'^{1/3}(B_1+B_2)+1)$, where $B_1,B_2$ are the band moments of $dm$ at the threshold $T$, and $C_{\mathrm{fb}}$ depends only on the instance and on $A_{\mathrm{thr}}$, hence on $(P,Q)$.
+
+\emph{Step 4 (shifted bootstrap via \ref{teb:bootstrap}(5)).} Let $R\in[\Wwin_C^2/2,\Wwin_C^2/2+1]$ be a good radius of $N$ (\ref{gt:1.0p}), $a=\sqrt R\ge bc'^{1/3}$, $H(u):=(1+u/R)^{k+1}\widetilde\Psi(u+\ell)$, and $P_{N,R}(H)=\sum_{|t_n|<R}H(t_n)/w_n^*$. By \ref{gt:1.0p} and \ref{lem:hb-quadrature}(1)--(2),
+\begin{equation}\label{wone:ftlfwquad}
+ |P_{N,R}(H)-I_R(H)|\le C_N(\mathrm{Arc}_{\mathrm{cov}}+\mathrm{Arc}_{\mathrm{unc}}),\qquad I_R(H)=\int_{-R}^RH ,
+\end{equation}
+with $\mathrm{Arc}_{\mathrm{unc}}\le C_{\mathrm{unc}}c'^{-3/8}$ for $k\ge k_0=5$ and
+\begin{equation}\label{wone:ftlfwline}
+ I_R(H)\le-0.63B_1^{(k)}-B_2'+\eta+\frac{C_a(k+1)}{R}+O(c'e^{-\kappa c'}),
+\end{equation}
+(the constant $C_a$ in \eqref{wone:ftlfwline} depends on $A_{\mathrm{thr}}$ of Step~3 through the lobe length $|\tilde u_T|\le A_{\mathrm{thr}}$, and is bounded for $A_{\mathrm{thr}}\le|a_2|+1$; the constant $0.63=1-e^{-1}$ does not depend on it)
+while for $W_{\mathrm{top}}:=\sum_{j<m_0}2/w_j^*$, $C_1^\sharp:=C_1\max(\{1\}\cup\{e^{t_j^+/4}:j<m_0\})$ (at the prescribed nodes the weight $(1+t_j/R)^{k+1}\le e^{t_j^+(k+1)/R}\le e^{t_j^+/4}$ for $k\le R/5$, $R\ge20$, exceeds $1$ when $t_j>0$), $\Lambda_N:=2C_1^\sharp(1/w_{m_0}^*+W_{\mathrm{top}})$, and $\theta:=\min(\frac12,\frac{\kappa_*}{8w_{m_0}^*C_1^\sharp(W_{\mathrm{top}}+1)})\in(0,\frac12]$, Steps~1--2 give \ref{teb:B2HB} of \ref{teb:bootstrap}(4):
+\begin{equation}\label{wone:ftlfwnodes}
+ P_{N,R}(H)\ge-\Lambda_N\ell\qquad\bigl(\ell\in[D_1c'^{-1/3},\min(\delta_*,\eta_0,1)]\bigr),
+\end{equation}
+\begin{equation}\label{wone:ftlfwtnodes}
+ P_{N,R}(H)\ \ge\ \frac{\kappa_*}{4w_{m_0}^*}\,\tilde x\qquad\bigl(\ell=\theta\tilde x\ge D_1c'^{-1/3}\bigr).
+\end{equation}
+The weighted node sum in the proof of \ref{teb:B2HB} is $O_N(R)$ by \ref{gt:1.0p}(3), with no extra hypothesis to verify. The chosen $\theta$ satisfies the node-weight restriction of \ref{teb:bootstrap}(5). Together with \ref{teb:B1} with vacuum error $\eta$ (Step~1) and \ref{teb:B3} (Step~3, $\Upsilon_c=1$), that clause yields $B_1+B_2\le C_X(1+\log L)c'^{-1/3}$, bounded $L$, and $K=c'^{1/3}\tilde x\le K_{\mathrm{bs}}(P,Q,R_{\mathrm{off}},C_{\mathrm{vac}})$.
+
+\emph{Step 5 (conclusion).} Since $T=\Delta(t_{m_0}+Kc'^{-1/3})$ with $0<K\le K_{\mathrm{bs}}$, \eqref{wone:ftlfwinv} gives \eqref{wone:ftlfw1} with $D_-:=c_{\mathrm{FT}}K_{\mathrm{bs}}+1$, provided the remainder in \eqref{wone:ftlfwinv}, which is $O(c'^{-1/3}(|t_{m_0}|+K_{\mathrm{bs}})^2)$ for $K\le K_{\mathrm{bs}}$, is at most $1$; this holds for $c'\ge C_*$ after enlarging $C_*$ once $K_{\mathrm{bs}}$ is fixed.
+\end{proof}
+
+\begin{remarkx}[scope]{Remark}\label{wone:ftlfwrem}
+\ref{wone:ftlfw} holds for an arbitrary fixed Hermite--Biehler pair $(P,Q)$ (any degrees, any $m_0$), with prescribed nonnegativity at $m_0-1$ points; the one-level Airy and Clark two-level problems are its cases $(1,0)$ and $(\cos\alpha,-\sin\alpha)$ (\ref{wone:genlower}). Step~4 invokes the vacuum-error extension of the all-level clause, \ref{teb:bootstrap}(5) and Step~2 uses \ref{teb:quant_c1_hb} in place of the compactness argument of \ref{P1-ft:FT}, so no compactness in $c'$ occurs; the shift $\ell=\theta\tilde x$ removes any monotonicity requirement on $\widetilde\Psi$ near $t_1,\dots,t_{m_0-1}$, as in \ref*{P1-thm:hb-thresholds}.
+\end{remarkx}
+
+\begin{result}[general fixed-weight two-edge lower $O(1)$ theorem]{Theorem}\label{wone:genlower}
+Let $(w,V)$ satisfy \ref{vlo:W1}--\ref{vlo:W3} for a fixed real $w\ge1$. Then:
+\begin{enumerate}
+\item[(1)] \emph{(One level, with polynomial vacuum slack.)} Fix $C_{\mathrm{vac}}\ge0$. There exist $c_1,D_-<\infty$, depending on the instance and on $C_{\mathrm{vac}}$ only, such that for all $c'\ge c_1$, every nonzero $g\in\overline{\mathcal A}_w$ and every $T$ with
+\begin{equation}\label{wone:slack}
+ g\ge0\text{ on }[T,\infty),\qquad \int_0^\infty g(t)V(t)\,dt\le C_{\mathrm{vac}}c'^{-1/3}M[g],
+\end{equation}
+satisfy
+\[
+ T\ge\bar\xi c'+\Aopt c'^{1/3}-D_-.
+\]
+In particular, zero slack recovers weak feasibility, and for every fixed $\kappa_1>0$ the former tolerance $e^{-\kappa_1c'}M[g]$ is covered for sufficiently large $c'$ (take $C_{\mathrm{vac}}=1$). The axiom \ref{vlo:W4} is not required in (1).
+\item[(2)] \emph{(Two levels, with polynomial vacuum slack.)} Fix $A_1<\Aopt$, $R_{\mathrm{off}}\ge0$ and $C_{\mathrm{vac}}\ge0$, and let $A_2^*(A_1)=c_*|z_2(\alpha(-A_1/c_*))|$ be the Clark--Airy two-level curve of \ref{gt:2.1}. There exist $c_2,D_2<\infty$ (depending on the instance, $A_1$, $R_{\mathrm{off}}$ and $C_{\mathrm{vac}}$) such that for all $c'\ge c_2$, every nonzero $g\in\overline{\mathcal A}_w$ with $\int_0^\infty gV\,dt\le C_{\mathrm{vac}}c'^{-1/3}M[g]$ and $g(t_1)\ge0$ at some $t_1=\bar\xi c'+A_1c'^{1/3}+r$ ($|r|\le R_{\mathrm{off}}$; $t_1$ and $r$ may depend on $g$) and $g\ge0$ on $[T_2,\infty)$ satisfies
+\[
+ T_2\ge\bar\xi c'+A_2^*(A_1)c'^{1/3}-D_2.
+\]
+For fixed $C_{\mathrm{vac}},R_{\mathrm{off}}$, the constants $c_2,D_2$ may be taken uniform for $A_1$ in any compact subset of $(-\infty,\Aopt)$.
+\end{enumerate}
+In particular, both (1) and (2) hold for spinless Virasoro (\ref{vlo:J}) and for every fixed $(w,Q)$ under $(H_w)$ (including $\mathcal N=1$ NS, $\mathcal W_N$ and $U(1)^k\times\mathrm{Vir}$), with the sources of the axioms listed in Section~\ref{vlo:secJ1}.
+\end{result}
+\begin{proof}
+\emph{(1).} Apply \ref{wone:ftlfw} with $(P,Q)=(1,0)$, $N=\Ai$, $m_0=1$, $t_1=a_1$ and $c_{\mathrm{FT}}|a_1|=\Aopt$. There are no prescribed nodes.
+
+\emph{(2).} Take the constant pair $(P,Q)=(\cos\alpha,-\sin\alpha)$ with $\alpha=\alpha(-A_1/c_*)\ne0$: $Q+iP$ is a nonzero constant, hence Hermite--Biehler, $N=\psi_\alpha$, $m_0=2$, $t_j=z_j(\alpha)$, and the prescribed level $T_{1,C}=\bar\xi c'-c_*z_1(\alpha)c'^{1/3}+r=t_1$ of the statement has offset $|r|\le R_{\mathrm{off}}$ (the constants of \ref{wone:ftlfw} depend on the offsets only through the bound $R_{\mathrm{off}}$, so each offset may vary with $g$); the conclusion \eqref{wone:ftlfw1} reads $T_2\ge\bar\xi c'+c_*|z_2(\alpha)|c'^{1/3}-D_-=\bar\xi c'+A_2^*(A_1)c'^{1/3}-D_-$. For uniformity, $A_1\mapsto\alpha(-A_1/c_*)$ maps a compact subset of $(-\infty,\Aopt)$ homeomorphically onto a compact $K\subset(\mathbb R/\pi\mathbb Z)\setminus\{0\}$ (the angle is defined modulo $\pi$, since $\psi_{\alpha+\pi}=-\psi_\alpha$; a compact set of first levels can cross the representative cut at $\pm\pi/2$), and for fixed $C_{\mathrm{vac}},R_{\mathrm{off}}$ the proof of \ref{wone:ftlfw} consists of explicit estimates with no compactness in $c'$; for this pair its constants depend on $\alpha$ only through the good circles of \ref{gt:1.0} (which is the case of \ref{gt:1.0p} at hand, stated uniformly for $\alpha\in K$), through $z_n(\alpha)$, the weights $w_n^*$, the slope $G_N'(z_2(\alpha))$ and the node gap $z_2-z_3$ (hence $\eta_0$, $\kappa_*$, $\theta$, $\Lambda_N$), all continuous and positive on $K$, through the factor $1+|\cot\alpha|$ in the DLMF~9.7 error terms, and through $C_{\mathrm{fb}}$ of Step~3, which depends on $\alpha$ only via $A_{\mathrm{thr}}=|z_2(\alpha)|+1\le|a_2|+1$ and can be taken at $A_{\mathrm{thr}}=|a_2|+1$ (\ref{vlo:YV} at a cutoff implies it at every smaller one).
+\end{proof}
+
+\begin{result}[sharp spinless lower bound, with vacuum slack]{Theorem}\label{vlo:J}\label{int:Jslack}
+Put $c'=c-1$ and fix $C_{\mathrm{vac}}\ge0$. For some $c_2,C$ (depending on $C_{\mathrm{vac}}$), every $c\ge c_2$, every nonzero spinless Virasoro test $g\in\overline{\mathcal A}$ and every $T$ satisfying
+\[
+ g\ge0\text{ on }[T,\infty),\qquad
+ \int_0^\infty gV\,dt\le C_{\mathrm{vac}}c'^{-1/3}M[g]
+\]
+obey $T\ge\bar\xi c'+\Aopt c'^{1/3}-C$. This includes the former exponential tolerance $e^{-\kappa_1c'}M[g]$ for every fixed $\kappa_1>0$ and sufficiently large $c'$. In particular the bound holds for $t_1(g)$ for every weakly feasible test, and hence for $T_V(c')$, giving $\Delta_{\mathrm{best}}(c)\ge c'/\Lambda_V+\Aopt c'^{1/3}-C$.
+\end{result}
+\begin{proof}
+The axioms for \ref{wone:genlower}(1) at $w=1$ follow from \ref{vlo:Bessel}. Take $T=t_1(g)$ for weakly feasible $g$, then the infimum, and add $a=c'/12$. The constants are fixed in the order of \ref{vlo:order}.
+\end{proof}
+
+\subsection{Analytic compact descent}\label{vlo:secJ10}
+
+This subsection proves \ref{vlo:J10escape}: an explicit three-segment path from a point at distance $\delta$ from the origin of the Mellin chart to the midline $\operatorname{Re}\zeta=\frac12$, on which the real part of the exponent stays below $-\frac{\pi^2}{36}\delta^3$. It is the compact-region input of \ref{vlo:Zp}.
+
+\begin{result}[explicit three-segment compact escape]{Lemma}\label{vlo:J10escape}
+For the fixed reference exponent $\Phi^*(w)=\Phi_V(w;\xi^*)$,
+put $H(w)=\operatorname{Re}\Phi^*(w)$ and $\delta_0:=\frac1{72}$.
+For $0<\delta\le\delta_0$, set
+$p:=\delta e^{i\pi/3}$ and $y_\delta:=\sqrt3\delta/2$.
+For every $T_0\ge\frac12$ (no largeness is needed here: the midline monotonicity of Section~\ref{vlo:secJ7} holds at all heights), the three straight
+segments
+\[
+ p\ \longrightarrow\ y_\delta(1+i)\
+ \longrightarrow\ \tfrac12(1+i)\
+ \longrightarrow\ \tfrac12+iT_0
+\]
+form a curve $\gamma_+$ in the closed upper left half-strip satisfying
+$H\le H(p)\le-\frac{\pi^2}{36}\delta^3$ throughout. In particular
+$H\le-\varepsilon$ for
+$\varepsilon:=-H(p)/2\ge\frac{\pi^2}{72}\delta^3>0$.
+Its reflection $\gamma_-=\overline{\gamma_+}$ lies in the closed \emph{lower} left half-strip and satisfies the same bound on $H$, since $H(\bar w)=H(w)$.
+Both curves have finite length and bounded $|\omega'|$, avoid
+$\omega=0$, and stay in $\operatorname{Re}\omega\ge0$.
+No interval or numerical certificate is required.
+\end{result}
+\begin{proof}
+Put $a:=\xi^*$, $w=x+iy$, and $\Omega:=\omega$.
+\emph{Local cubic estimate.} On $|z|\le\frac14$ ($|\pi z|<0.79$), $u:=1-\cos\pi z$ obeys $|u|\le\cosh(\pi/4)-1<\frac{0.79^2}{2}+\frac{0.79^4}{24(1-0.79^2/30)}<\frac13$, so $\operatorname{Re}(1-tu)>\frac23$ and $|2-tu|>\frac53$ ($t\in[0,1]$). Integrating $\frac{d}{dt}\operatorname{arcsinh}\sqrt{1-tu}=\frac{-u}{2\sqrt{1-tu}\sqrt{2-tu}}$ gives $|\pi b(z)-\operatorname{arcsinh}1|<\frac1{2\sqrt{10}}<0.16$; with $\frac56\le\operatorname{arcsinh}1\le1$, this yields $|\pi b(z)|>0.67$, $|\log(b(z)/a)|<\frac{0.16}{0.67}<\frac14$, and $|b(z)|<\frac38$. Likewise $\sinh(\pi/4)<\frac{\sqrt7}{3}$ and $\cosh(\pi/8)<\sqrt{7/6}$ give $|b'(z)|<\sqrt{7/40}<\frac12$ and $|q'(z)|<\sqrt{7/8}<1$ (using $|Z|^2\le 2\sinh^2(\pi/8)<\frac13$), whence $|q(z)-\frac12|<\frac14$, $|q(z)|<\frac34$, and $|\Omega'(z)|=\frac{2\pi}{3}|b'q+bq'|<\frac\pi2$. By \ref{vlo:F}, $g(z):=\frac{2\log(b(z)/a)\,\Omega'(z)}{(\pi^2/6)z^2}$ is holomorphic on $|z|\le\frac14$ with $g(0)=1$ and $|g(z)|<\frac{24}{\pi}<8$ on $|z|=\frac14$; the maximum modulus principle on $(g(z)-1)/z$ gives $|g(z)-1|\le36|z|$. For $0<\delta\le\delta_0=\frac1{72}$, $\operatorname{Re}g(te^{i\pi/3})\ge\frac12$ on $[0,\delta]$, so $H(\delta e^{i\pi/3})=-\frac{\pi^2}{6}\int_0^\delta t^2\operatorname{Re}g(te^{i\pi/3})\,dt\le-\frac{\pi^2}{36}\delta^3$.
+
+\emph{Monotone descent on the three segments.} On the wedge $0\le x\le\min(y,\frac12)$, $|\cos\pi w|^2=\cos^2\pi x+\sinh^2\pi y\ge1$ (since $\sinh\pi y\ge\pi y\ge\pi x\ge\sin\pi x$), so $|\sinh(\pi b)|^2\ge1$ gives $|b(w)|\ge a>0$ (hence $w\ne\frac12$). In the upper left half-strip $\operatorname{Re}b>0$ and $\operatorname{Im}b\le0$, so $\log(b(w)/a)=A-iB$ with $A,B\ge0$ on the wedge. Writing $-\Omega'(w)=C+iD$ with $C\ge D\ge0$ by \eqref{vlo:eOmegaCone}, \ref{vlo:S5} gives $\partial_x H=2\operatorname{Re}((A-iB)(-C-iD))=-2(AC+BD)\le0$ on the horizontal segment $y=y_\delta$ ($x\in[\delta/2,y_\delta]$) and $\frac{d}{dt}H(t+it)=2\operatorname{Re}((A-iB)(-C-iD)(1+i))=-2(A(C-D)+B(C+D))\le0$ on the diagonal segment $w=t(1+i)$ ($t\in[y_\delta,\frac12]$). On the midline segment $w=\frac12+i\tau$ ($\tau\in[\frac12,T_0]$), $\partial_\tau H<0$ by Section~\ref{vlo:secJ7}. Thus $H\le H(p)\le-\frac{\pi^2}{36}\delta^3$ throughout $\gamma_+$. Compactness, \ref{vlo:S3}, \ref{vlo:J7Q}, and conjugation give the remaining properties for $\gamma_\pm$.
+\end{proof}
+
+\subsection{Why disc-local data do not suffice}
+
+The Airy-model translates of \ref{rem:thmOloc} obey the local positivity, slope and a-priori envelope conditions with a violation of order $c'^{-1/3}\log c'$. Those data alone allow a growing envelope constant. The additional input in \ref{vlo:J} is the strip Poisson representation for the Hankel multiplier, which bounds that constant through the band masses.

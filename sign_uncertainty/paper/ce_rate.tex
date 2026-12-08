@@ -1,0 +1,234 @@
+\providecommand{\dsh}{d_{\mathrm s}}
+\providecommand{\celdS}{(\delta,\varepsilon_S)}
+\providecommand{\cesc}{c_s}
+\providecommand{\ceeS}{\varepsilon_S}
+\providecommand{\ceSeff}{S_{\mathrm{eff}}}
+\providecommand{\ceRe}{\operatorname{Re}}
+\providecommand{\cesp}{\sigma_+}
+\providecommand{\celes}{\varepsilon_*}
+\providecommand{\celIm}{\operatorname{Im}}
+\providecommand{\ceL}{\epsilon_L}
+\providecommand{\cew}{\widetilde}
+\providecommand{\cLD}{c_{\mathrm{low},D}^{(0)}}
+\providecommand{\CUD}{C_{\mathrm{up},D}^{(0)}}
+\providecommand{\ceg}{\tilde\gamma_D}
+\providecommand{\cvert}{\overline C_{\mathrm{vert}}}
+\emergencystretch=6em
+
+\section{Cohn--Elkies: Laplace and saddle-point estimates for the lobe region}\label{sec:ce}
+
+Before the Airy edge, a real saddle gives the sign of the lift.
+The estimates in this section give a uniform expansion around
+that saddle and a separate contour shift near the origin. The
+moving source is substituted in Section~\ref{cepe:sec}.
+
+\subsection*{Recalled inputs and notation}
+
+Use the Mellin coordinate of Section~\mainref{sec:fourier-mellin} and the following quantities.
+
+\begin{itemize}
+\item \textbf{Constants and Airy basis} (Appendix~\mainref{sec:u1c} notation, (\mainref{e21})--(\mainref{e23}), \mainref{lem:airy-seed-floor}(1)): $k:=2^{2/3}$, $\beta_1:=(\pi^2\sqrt3)^{2/3}$, $\cesc:=(\pi^2/3)^{1/3}$ (so $\cesc\beta_1=\pi^2$ and $\cesc^3/12=\pi^2/36$), $\varsigma:=c^{-1/3}$, $a_1<a_1'<0$ the largest real zeros of $\Ai$ and $\Ai'$, and
+\begin{equation}f_1(u):=\frac{\Ai(u)^2}{u-a_1},\qquad g_1(u):=\frac{\Ai(u)^2}{(u-a_1)^2},\qquad g_1'(u):=\frac{\Ai'(u)^2}{(u-a_1')^2}.\label{cel:1.1}\end{equation}
+The quotients in \eqref{cel:1.1} are understood by their removable values: since $\Ai''(u)=u\Ai(u)$, $f_1(a_1)=0$, $g_1(a_1)=\Ai'(a_1)^2>0$ and $g_1'(a_1')=(a_1'\Ai(a_1'))^2>0$.
+Recalled integrals (\mainref{ap:thmB}; \mainref{lem:airy-seed-floor}(1)):
+\begin{equation}\int_\R f_1(u)\,du=0,\qquad \int_\R g_1(u)\,du=1,\qquad \int_\R g_1'(u)\,du=|a_1'|.\label{cel:1.2}\end{equation}
+\item \textbf{Twisted Airy transform} (\mainref{gt:3.1}; \mainref{u1c:U1} and \mainref{u1c:U2}):
+For $F_0\in\mathcal R_{\mathrm{Ai}}\subset\mathcal G\cap L^1(\R)$, $\cew F_0(\omega):=k e^{-i\omega^3/12}\int_\R F_0(u)e^{-i\omega u}\,du$ extends to $H^\infty(\mathbb H)\cap C(\overline{\mathbb H})$ with $\|\cew F_0\|_{H^\infty(\mathbb H)}\le k\|F_0\|_{L^1(\R)}$ and $\cew F_0(0)=k\int_\R F_0$. Setting $\tilde w=-i\omega$ ($\ceRe\tilde w\ge 0$),
+\begin{equation}\cew F_0(i\tilde w)=k\,e^{-\tilde w^3/12}\int_\R F_0(u)e^{\tilde w u}\,du.\label{cel:1.3}\end{equation}
+On $\ceRe\tilde w\ge0$, $|\tilde w|\le3$, $\cew F_0(i\tilde w)=\cew F_0(0)-\gamma_*(F_0)\tilde w^{1/2}+\mathcal R_0(\tilde w)$ with $|\mathcal R_0(\tilde w)|\le C_0|\tilde w|$ and $\gamma_*(F_0)=\frac{k}{\sqrt\pi}\beta_\infty(F_0)$; this is (\mainref{e24}) (\mainref{u1c:U1}). For the order $m$ and width $\delta_0$ used in the lift, $M_\psi$ and $W_{F_0}:=M_\psi\,\cew F_0(i\cesc\,\cdot)$ are those of (\mainref{e28}), with $|\cew F_0(i\cesc w)|\le C_*(F_0)|1+w|^{-5/2}$ on $\ceRe w\ge 0$ and (\mainref{e29})--(\mainref{e210}) for $r\in\{0,1,2\}$ (\mainref{u1c:U2}).
+\item \textbf{Mellin multiplier of a pair} (\mainref{gt:7.4}; (\mainref{e31})--(\mainref{e33}), \mainref{u1c:U3}(1), \mainref{ceo:O11ak}):
+Let $W_S,W_D$ be holomorphic on $\ceRe w>0$ and continuous on $\ceRe w\ge 0$ (the smoothed Airy multipliers of a main seed $S$ and a dual seed $D$, as in Section~\ref{cepe:sec}), and let $\hat h_c\in C[0,\infty)\cap L^1(\rho_0)$ ($\rho_0(\Delta):=(2\pi)^c\Delta^{c-1}/\Gamma(c)$, $\varsigma:=c^{-1/3}$) be the radial function with Mellin multiplier ($\zeta:=1-z/c$)
+\begin{equation}\cew M_{\hat h_c}(z)=e^{c\mathcal H(\zeta)}\bigl[W_S(\frac{\zeta}{\varsigma})+W_D(\frac{1-\zeta}{\varsigma})\bigr]=e^{c\mathcal H(z/c)}\bigl[W_S(c^{1/3}-c^{-2/3}z)+W_D(c^{-2/3}z)\bigr],\label{cel:1.6}\end{equation}
+where $\mathcal H(\zeta):=\int_0^\zeta\log\bigl[\frac{(1-t)\tan(\pi t/2)}{t}\bigr]\,dt$ satisfies $\mathcal H(1-\zeta)=\mathcal H(\zeta)$ and $\ceRe\mathcal H(i\nu)=h_B(\nu):=\nu\arctan\nu-\frac12\log(1+\nu^2)$ (\mainref{gt:7.4}(2)). For every $\Delta>0$ and $x_0\in(0,c)$,
+\begin{equation}\hat h_c(\Delta)=\frac{1}{2\pi i}\int_{\ceRe z=x_0}(2\pi)^{-z}\Gamma(z)\,\cew M_{\hat h_c}(z)\,\Delta^{-z}\,dz,\qquad \hat h_c(0)=W_S(c^{1/3})+W_D(0),\label{cel:1.7}\end{equation}
+and for $\Delta=c\xi$ ($\xi>0$) and any $\sigma\in[0,1)$ ((\mainref{e32})--(\mainref{e33}), valid on $\sigma\in(0,1)$ since $|K_0(\sigma+i\tau,\xi)|=O_{c,\sigma}(|\tau|^{-1/2})$ and $|W_S|+|W_D|=O_c(|\tau|^{-5/2})$ give an $L^1(\R)$ integrand),
+\begin{equation}(\hat h_c\rho_0)(c\xi)=\frac{1}{2\pi\xi}\int_{-\infty}^{\infty}K_0(\sigma+i\tau,\xi)\bigl[W_S\bigl(\frac{\sigma+i\tau}{\varsigma}\bigr)+W_D\bigl(\frac{1-\sigma-i\tau}{\varsigma}\bigr)\bigr]\,d\tau,\label{cel:1.8}\end{equation}
+where
+\begin{equation}\begin{gathered}K_0(\zeta,\xi):=(1-\zeta)^{-1/2}e^{B_c(\zeta)}\exp(c\,\PhiMel(\zeta;\xi))\\ \PhiMel(\zeta;\xi):=\cew S_0(\zeta)+\zeta\log(\pi^2\xi)\\ \cew S_0(\zeta):=\int_0^\zeta g_{\mathrm{tan}}(t)\,dt,\end{gathered}\label{cel:1.9}\end{equation}
+with $g_{\mathrm{tan}}(t):=\log(\frac{\tan(\pi t/2)}{\pi t/2})$ (\eqref{cel:1.9} is \eqref{cel:1.7} rewritten with $\Gamma(z)=\Gamma(c(1-\zeta))$ by the kernel identity \mainref{mat:T2}(1), together with \eqref{cel:1.6}) and $B_c(\zeta):=B_{\mathrm{Bin}}(c(1-\zeta))-B_{\mathrm{Bin}}(c)$ satisfying $|B_{\mathrm{Bin}}(w)|\le\frac{1}{12\ceRe w}$ and $|B_{\mathrm{Bin}}'(w)|\le\frac{1}{12(\ceRe w)^2}$ for $\ceRe w>0$ (\mainref{mat:T1}).
+\end{itemize}
+
+\subsection*{Shift of the Mellin contour to the origin}
+
+\begin{result}[Origin Mellin shift and kernel bounds]{Lemma}\label{cel:L3a}
+Let $c\ge4$ and let $J_c$ be holomorphic on $0<\ceRe z<c$, continuous on $0\le\ceRe z\le\frac12$. Put
+\[
+ E_c(z):=\exp\bigl(c\mathcal H(z/c)-z\log\tfrac\pi2\bigr).
+\]
+For the two-edge multiplier of \eqref{cel:1.6}, the choice is
+$J_c(z)=W_S(c^{1/3}-c^{-2/3}z)+W_D(c^{-2/3}z)$; the result below also applies to a single strip multiplier $J_c(z)=\widetilde W(1-z/c)$.
+Let $\hat h_c\in C[0,\infty)$ be given by \eqref{cel:1.7} at $x_0=\frac12$ with Mellin multiplier $\cew M_{\hat h_c}(z)=e^{c\mathcal H(z/c)}J_c(z)$, and $\hat h_c(0)=J_c(0)$. (This holds for the multipliers of \eqref{cel:1.6}, by \eqref{cel:1.7}, and for the moving pairs of the lift of \ref{thm:ce-hb-lift}, by the Mellin representation of \mainref{ceo:O11ak}.) Then $(2\pi)^{-z}e^{c\mathcal H(z/c)}=4^{-z}E_c(z)$ (as $\frac{2\pi}{\pi/2}=4$), and
+\begin{equation}G_c(z):=(2\pi)^{-z}\Gamma(z)\,\cew M_{\hat h_c}(z)-\hat h_c(0)\,4^{-z}\Gamma(z)=4^{-z}\Gamma(z)\bigl[E_c(z)J_c(z)-J_c(0)\bigr].\label{cel:4.2}\end{equation}
+\begin{enumerate}
+\item \textbf{(Kernel bounds.)} Put $\psi_c(y):=\frac\pi2 y-c\,h_B(\frac yc)=y(\frac\pi2-\arctan\frac yc)+\frac c2\log(1+\frac{y^2}{c^2})$ $(y\ge0)$. Then
+\begin{equation}
+\begin{aligned}
+&\psi_c(0)=0,\quad\psi_c'(y)=\tfrac\pi2-\arctan\tfrac yc>0,\quad\psi_c(y)\ge\tfrac\pi4y\ (0\le y\le c),\\&e^{-\psi_c(y)}\le2^{-(c-4)/2}(y/c)^{-4}\ (y\ge c),\label{cel:4.6}
+\end{aligned}
+\end{equation}
+$|\Gamma(iy)|\le\frac1y$ on $(0,1]$, $|\Gamma(iy)|\le\sqrt{3\pi}\,y^{-1/2}e^{-\frac\pi2y}$ on $[1,\infty)$, $|E_c(iy)|=e^{c h_B(y/c)}$, hence $|\Gamma(iy)E_c(iy)|\le\sqrt{3\pi}\,y^{-1/2}e^{-\psi_c(y)}$ for $y\ge1$; and $|c\mathcal H(z/c)-z\log\frac\pi2|\le C_{\mathcal H}|z|^2/c$ for $|z|\le\frac c2$, with an absolute constant $C_{\mathcal H}$.
+\item \textbf{(Shift.)} Assume $J_c$ is bounded on $0\le\ceRe z\le\frac12$, real on $(0,\frac12)$, and $J_c(z)-J_c(0)=O_c(|z|^{1/2})$ as $z\to0$ in $\ceRe z\ge0$. More generally it suffices to have $|J_c(z)-J_c(0)|\le\omega_c(|z|)$ near zero with $\omega_c\ge0$ nondecreasing and $\int_0^1\omega_c(r)\,dr/r<\infty$ (which forces $\omega_c(r)\to0$, since $\omega_c(r)\log2\le\int_r^{2r}\omega_c(t)\,dt/t$). Then $G_c(iy)\in L^1(\R,dy)$, $G_c(-iy)=\overline{G_c(iy)}$, and for every $\Delta>0$
+\begin{equation}\hat h_c(\Delta)-\hat h_c(0)e^{-4\Delta}=\frac{1}{2\pi}\int_{-\infty}^\infty G_c(iy)\Delta^{-iy}\,dy,\qquad\sup_{\Delta\ge0}\bigl|\hat h_c(\Delta)-\hat h_c(0)e^{-4\Delta}\bigr|\le\frac1\pi\int_0^\infty|G_c(iy)|\,dy.\label{cel:4.5}\end{equation}
+\end{enumerate}
+\begin{proof}
+\textbf{(1)} Since $\mathcal H'(t)=\log\bigl[\frac{(1-t)\tan(\pi t/2)}{t}\bigr]=\log\frac\pi2-t+O(|t|^2)$ on $|t|\le\frac12$, $\mathcal H(\zeta)-\zeta\log\frac\pi2=O(|\zeta|^2)$, which is the last claim. Differentiating gives $\psi_c'$, and $\psi_c'\ge\frac\pi4$ on $0\le y\le c$ gives $\psi_c\ge\frac\pi4y$ there. For $y\ge c\ge4$, $\psi_c(y)\ge\frac c2\log(1+\frac{y^2}{c^2})$, so $e^{-\psi_c}\le(1+\frac{y^2}{c^2})^{-(c-4)/2}(1+\frac{y^2}{c^2})^{-2}\le2^{-(c-4)/2}(y/c)^{-4}$. Next $|\Gamma(iy)|^2=\frac{\pi}{y\sinh(\pi y)}$; $\sinh(\pi y)\ge\pi y$ gives the bound on $(0,1]$, and $\sinh(\pi y)\ge\frac13e^{\pi y}$ for $y\ge1$ gives the bound on $[1,\infty)$. Finally $\ceRe\mathcal H(i\nu)=h_B(\nu)$ \eqref{cel:1.6} gives $|E_c(iy)|=e^{ch_B(y/c)}$, and $\frac\pi2y-ch_B(\frac yc)=\psi_c(y)$.
+
+\textbf{(2)} By \eqref{cel:1.7} with $x_0=\frac12$ and the Mellin inversion $e^{-4\Delta}=\frac1{2\pi i}\int_{\ceRe z=1/2}4^{-z}\Gamma(z)\Delta^{-z}dz$, we have $\hat h_c(\Delta)-\hat h_c(0)e^{-4\Delta}=\frac1{2\pi i}\int_{\ceRe z=1/2}G_c(z)\Delta^{-z}dz$. Shift to $\ceRe z=0$ on $0\le\ceRe z\le\frac12$:
+\begin{itemize}
+\item \emph{Near $0$.} $|\Gamma(z)|\le\frac{C_\Gamma}{|z|}$ on $\ceRe z\ge0$, $0<|z|\le1$, and $E_c(z)-1=O_c(|z|)$, so $E_cJ_c-J_c(0)=E_c(J_c-J_c(0))+(E_c-1)J_c(0)=O_c(|z|^{1/2})$ and $|G_c(z)|=O_c(|z|^{-1/2})$: integrable on $i\R$, and a semicircular indent of radius $r\downarrow0$ at $0$ contributes $O_c(r^{1/2})\to0$. For the more general modulus, the corresponding bounds are $O_c(1+\omega_c(|z|)/|z|)$ and $O_c(r+\omega_c(r))$, giving the same conclusion.
+\item \emph{Boundary integrability.} By (1) and boundedness of $J_c$, $|G_c(iy)|\le C_J(|\Gamma(iy)||E_c(iy)|+|\Gamma(iy)|)+C|\Gamma(iy)|$ is integrable on $|y|\ge1$ (the term with $E_c$ is $\le\sqrt{3\pi}\,y^{-1/2}e^{-\psi_c(y)}$, integrable by \eqref{cel:4.6}).
+\item \emph{Horizontal segments.} Put $\Gamma_c(z):=4^{-z}\Gamma(z)E_c(z)=(2\pi)^{-z}\Gamma(z)e^{c\mathcal H(z/c)}$. The kernel form \eqref{cel:1.9} is not used here, since its Binet factor $e^{B_c}$ is evaluated at $\ceRe c(1-\zeta)=\ceRe z\to0$. Instead $\mathcal H(1-\zeta)=\mathcal H(\zeta)$ gives the reflection $\Gamma_c(z)=(2\pi)^{c-2z}\frac{\Gamma(z)}{\Gamma(c-z)}\Gamma_c(c-z)$. On $\ceRe(c-z)\in[c-\frac12,c]$, i.e.\ $\ceRe\zeta'\in[0,\frac1{2c}]$ for $\zeta'=1-(c-z)/c$, the proof of \mainref{ceo:O11ak} (its bound on $G$, with $\beta_1=\frac1{2c}$) gives $|\Gamma_c(c-z)|\le C_c|\celIm z|^{-1/2}$ for $|\celIm z|\ge1$. By Stirling's formula (\mainref{mat:T1}(a), applied to $\Gamma(z+1)=z\Gamma(z)$ and to $\Gamma(c-z)$, whose arguments have real part $\ge1$), $|\Gamma(x+iy)/\Gamma(c-x-iy)|\le C_c|y|^{2x-c}$ for $0\le x\le\frac12$, $|y|\ge1$. Hence $|\Gamma_c(z)|\le C_c|\celIm z|^{1/2-c}$ on $0\le\ceRe z\le\frac12$, $|\celIm z|\ge1$, and $4^{-z}\Gamma(z)$ is $O(e^{-\frac\pi4|\celIm z|})$ there. With $J_c$ bounded, the integrand tends to $0$ as $|\celIm z|\to\infty$ uniformly in $\ceRe z$, so the horizontal segments of the shift vanish.
+\end{itemize}
+Cauchy's theorem gives the identity. Since $J_c,E_c$ and $4^{-z}\Gamma(z)$ are real on $(0,\frac12)$, $G_c(-iy)=\overline{G_c(iy)}$, and $|\Delta^{-iy}|=1$ gives the bound for $\Delta>0$ by $\frac1{2\pi}\int_\R|G_c|=\frac1\pi\int_0^\infty|G_c|$. Since $\hat h_c\in C[0,\infty)$, $\hat h_c(\Delta)-\hat h_c(0)e^{-4\Delta}$ is continuous at $\Delta=0$ with value $0$, so the supremum over $\Delta>0$ equals that over $\Delta\ge0$.
+\end{proof}
+\end{result}
+
+\subsection*{Uniform saddle-line asymptotic across the lobe}
+
+\subsubsection*{Global phase inequalities for $g_{\mathrm{tan}}(\zeta)=\log\frac{\tan(\pi\zeta/2)}{\pi\zeta/2}$}
+
+\begin{result}[Elementary saddle and vertical-phase bounds]{Lemma}\label{cel:L4}
+\begin{enumerate}
+\item \textbf{(Monotonicity and two-sided derivative bounds.)} Recalled from \mainref{mat:T3}(1) (proved there): $g_{\mathrm{tan}}(\zeta)=\log\frac{\tan(\pi\zeta/2)}{\pi\zeta/2}$ is even and holomorphic on $|\zeta|<1$ with strictly positive Taylor coefficients ($c_2=\frac{\pi^2}{12}$), maps $(0,1)$ bijectively and strictly increasingly onto $(0,\infty)$, and satisfies for all $\sigma\in(0,1)$ $\frac34\frac{\sigma}{1-\sigma}<g_{\mathrm{tan}}'(\sigma)<\frac{2\sigma}{1-\sigma^2}<2\frac{\sigma}{1-\sigma}$ (eq.~(\mainref{cel:5.1})).
+\item \textbf{(Saddle endpoint scales.)} Let $\Delta_1\ge 1$, $U\ge 1$, $c\ge\max(20\Delta_1,60U^{3/2})$ (the bound $60U^{3/2}$ makes the range of $\Delta$ below nonempty and also gives $c\ge60$, which is used in \ref{cel:L5}), and $\Delta=c\xi$ with $\Delta_1\le\Delta\le\frac{c}{\pi^2}e^{-\pi^2Uc^{-2/3}}$. Let $\cesp=\cesp(\xi)\in(0,1)$ be the unique root of $g_{\mathrm{tan}}(\cesp)=-\log(\pi^2\xi)>0$. Then
+\begin{equation}\begin{gathered}x_+:=c^{1/3}\cesp\ge\frac{\sqrt3\,\pi}{2}\sqrt U>2.7\sqrt U\ \ (\cesp\le\tfrac12)\\ x_+>\tfrac12 c^{1/3}\ \ (\cesp>\tfrac12)\\ z_+:=c(1-\cesp)>\pi\Delta_1,\end{gathered}\label{cel:5.2}\end{equation}
+and the saddle smallness parameter $\ceL(\xi,c):=\frac{(c\,g_{\mathrm{tan}}'(\cesp))^{-1/2}}{\min(\cesp,1-\cesp)}$ satisfies
+\begin{equation}\begin{gathered}\ceL(\xi,c)>\frac{1}{\sqrt2}\,z_+^{-1/2}\quad(\forall\cesp\in(0,1))\\ \ceL(\xi,c)>\frac12\,x_+^{-3/2}\quad(\cesp\le\tfrac12)\\ \ceL(\xi,c)<\max(0.27\,U^{-3/4},\;\Delta_1^{-1/2}).\end{gathered}\label{cel:5.3}\end{equation}
+\item \textbf{(Local vertical curvature.)} For every $\sigma\in(0,1)$ and every real $t$ with $|t|\le\frac12(1-\sigma)$,
+\begin{equation}|g_{\mathrm{tan}}''(\sigma+it)|\le\frac{16}{(1-\sigma)^2}.\label{cel:5.4}\end{equation}
+\item \textbf{(Global vertical phase monotonicity and lower bound.)} Recalled from \mainref{mat:T3}(3) (proved there): for all $\sigma\in(0,1)$, $\tau\in\R$, $\xi>0$, $\ceRe\PhiMel(\sigma+i\tau;\xi)-\PhiMel(\sigma;\xi)=-\int_0^{|\tau|}\celIm g_{\mathrm{tan}}(\sigma+it)\,dt$, and for $t>0$, $\celIm g_{\mathrm{tan}}(\sigma+it)=\arctan\frac{\sinh(\pi t)}{\sin(\pi\sigma)}-\arctan\frac t\sigma\ge\frac15\min(g_{\mathrm{tan}}'(\sigma)t,1)$ for $0<t<\frac12$ and $\ge\frac3{20}\min(1,\frac\sigma t)$ for $t\ge\frac12$ (eq.~(\mainref{cel:5.5})); in particular $\celIm g_{\mathrm{tan}}(\sigma+it)\ge\frac17\min\bigl(g_{\mathrm{tan}}'(\sigma)t,\,1,\,\frac\sigma t\bigr)$.
+\end{enumerate}
+\begin{proof}
+
+\textbf{(2)} Since $\Delta\le\frac{c}{\pi^2}e^{-\pi^2Uc^{-2/3}}$, $g_{\mathrm{tan}}(\cesp)=-\log(\pi^2\xi)\ge\pi^2Uc^{-2/3}$. If $\cesp\le\frac12$, (\mainref{cel:5.1}) gives $g_{\mathrm{tan}}'(t)<\frac{2t}{1-t^2}\le\frac83 t$ on $(0,\cesp]$, so $\frac43\cesp^2>g_{\mathrm{tan}}(\cesp)\ge\pi^2Uc^{-2/3}$ and $x_+=c^{1/3}\cesp>\frac{\sqrt3\,\pi}{2}\sqrt U$; if $\cesp>\frac12$, $x_+>\frac12 c^{1/3}$. For $z_+$, note the reflection identity $\exp(g_{\mathrm{tan}}(\sigma)+g_{\mathrm{tan}}(1-\sigma))=\frac{\tan(\pi\sigma/2)}{\pi\sigma/2}\cdot\frac{\cot(\pi\sigma/2)}{\pi(1-\sigma)/2}=\frac{4}{\pi^2\sigma(1-\sigma)}$; substituting $\exp(g_{\mathrm{tan}}(\cesp))=\frac{c}{\pi^2\Delta}$ yields
+\begin{equation}\cesp\tan(\frac{\pi(1-\cesp)}{2})=\frac{2\pi\Delta}{c}.\label{cel:5.6}\end{equation}
+If $1-\cesp\ge\frac12$, $z_+=c(1-\cesp)\ge\frac12 c\ge 10\Delta_1>\pi\Delta_1$. If $1-\cesp<\frac12$, convexity of $\tan$ on $[0,\frac\pi4]$ gives $\tan\theta\le\frac4\pi\theta$, so \eqref{cel:5.6} and $\cesp<1$ give $\frac{2\pi\Delta_1}{c}\le\frac{2\pi\Delta}{c}<2(1-\cesp)$, hence $z_+>\pi\Delta_1$. Combining (\mainref{cel:5.1}) and \eqref{cel:5.2} gives \eqref{cel:5.3}: for $\cesp\le\frac12$, $\frac12 x_+^{-3/2}\le\frac{1}{\sqrt2}(1-\cesp)^{1/2}x_+^{-3/2}<\ceL<\frac{2}{\sqrt3}x_+^{-3/2}<0.27\,U^{-3/4}$; for $\cesp>\frac12$, $\frac{1}{\sqrt2}z_+^{-1/2}<\ceL<\sqrt{\frac83}z_+^{-1/2}<\sqrt{\frac{8}{3\pi}}\Delta_1^{-1/2}<\Delta_1^{-1/2}$.
+
+\textbf{(3)} If $\sigma\le\frac12$ and $|t|\le\frac12(1-\sigma)$, then $|\sigma+it|\le\sigma+\frac12(1-\sigma)\le\frac34$; since $c_{2k}>0$, $|g_{\mathrm{tan}}''(\sigma+it)|\le g_{\mathrm{tan}}''(\frac34)=-\frac{\pi^2\cos(3\pi/4)}{\sin^2(3\pi/4)}+\frac{16}{9}=\pi^2\sqrt2+\frac{16}{9}<16\le\frac{16}{(1-\sigma)^2}$. If $\sigma>\frac12$ and $|t|\le\frac12(1-\sigma)<\frac14$, then $|\sigma+it|>\frac12$, $|\cos(\pi(\sigma+it))|\le\cosh(\pi t)\le\cosh(\frac\pi4)$, and $|\sin(\pi(\sigma+it))|^2=\sin^2(\pi(1-\sigma))+\sinh^2(\pi t)\ge 4(1-\sigma)^2$ (concavity of $\sin$ on $[0,\frac\pi2]$), so $|g_{\mathrm{tan}}''(\sigma+it)|=\bigl|-\frac{\pi^2\cos(\pi(\sigma+it))}{\sin^2(\pi(\sigma+it))}+\frac{1}{(\sigma+it)^2}\bigr|\le\frac{\pi^2\cosh(\pi/4)}{4(1-\sigma)^2}+4<\frac{5}{(1-\sigma)^2}$.
+
+\end{proof}
+\end{result}
+
+\subsubsection*{Uniform saddle-point asymptotic on $\ceRe\zeta=\cesp(\xi)$}
+
+\begin{result}[Uniform lobe saddle asymptotic, abstract amplitudes]{Proposition}\label{cel:L5}
+Let $M,\Lambda\ge1$, $\Lambda_{\mathrm{add}}\ge0$, and $\epsilon_0(M):=\min\bigl(3\cdot10^{-3},(4M)^{-4/3}\bigr)$. Let $\Delta_1\ge 1$ and $U\ge 1$ satisfy $\max(0.27\,U^{-3/4},\Delta_1^{-1/2})\le\epsilon_0(M)$, let $c\ge\max(20\Delta_1,60U^{3/2})$ (so $c\ge60$), $\varsigma=c^{-1/3}$, and let $\Delta=c\xi$ with $\Delta_1\le\Delta\le\frac{c}{\pi^2}e^{-\pi^2Uc^{-2/3}}$. Put $\cesp=\cesp(\xi)$, $x_+:=\cesp/\varsigma$, $x_-:=(1-\cesp)/\varsigma$, $z_+:=c(1-\cesp)$. Let $W_S,W_D$ be holomorphic on $\ceRe w>0$ and real on $(0,\infty)$, such that
+\begin{equation}I(\xi,c):=\frac{1}{2\pi\xi}\int_{-\infty}^{\infty}K_0(\cesp+i\tau,\xi)\Bigl[W_S\bigl(\frac{\cesp+i\tau}{\varsigma}\bigr)+W_D\bigl(\frac{1-\cesp-i\tau}{\varsigma}\bigr)\Bigr]d\tau\end{equation}
+converges absolutely ($I(\xi,c)=(\hat h_c\rho_0)(c\xi)$ by \eqref{cel:1.8} when $(W_S,W_D)$ are the multipliers of \eqref{cel:1.6}). Assume, for $(X,x)\in\{(S,x_+),(D,x_-)\}$:
+\begin{itemize}
+\item[(A0)] $W_S(x_+)\ge0$, $W_D(x_-)\ge0$, and $W_0:=W_S(x_+)+W_D(x_-)>0$.
+\item[(A1)] \emph{(Cauchy variation.)} $|W_X(x+iy)-W_X(x)|\le4M\frac{|y|}{x}W_X(x)$ for $|y|\le\frac14x$.
+\item[(A2)] \emph{(Vertical bound.)} $|W_X(x+iy)|\le\Lambda\,W_X(x)+\Lambda_{\mathrm{add}}\mathbf 1_{\{X=D,\;|y|>x/2\}}\min(|y|^{1/2},1)$ for all $y\in\R$; if $\Lambda_{\mathrm{add}}>0$, also $\cesp>\frac12$.
+\end{itemize}
+Then $K_0(\cesp,\xi)>0$ and
+\begin{equation}\begin{aligned}[t]I(\xi,c)={}&\frac{1}{2\pi\xi}\,K_0(\cesp,\xi)\,W_0\sqrt{\frac{2\pi}{c\,g_{\mathrm{tan}}'(\cesp)}}\,(1+\mathcal E_{\mathrm{lobe}}(\xi,c)),\\|\mathcal E_{\mathrm{lobe}}|\le{}&C_{\mathrm{L2}}(M,\Lambda)\,\ceL(\xi,c)+C_*\Lambda_{\mathrm{add}}\frac{\varsigma}{W_0}\,e^{-3z_+/320},\end{aligned}\label{cel:5.7}\end{equation}
+where $C_{\mathrm{L2}}(M,\Lambda)$ depends only on $M,\Lambda$, $C_*$ is an absolute constant ($C_*=150$ works), and $I(\xi,c)$ is real. The second summand of $\mathcal E_{\mathrm{lobe}}$ is absent when $\Lambda_{\mathrm{add}}=0$.
+
+\emph{Total-multiplier form (absolute estimates).} In the same saddle range put $d=\min(\cesp,1-\cesp)$, $t=(c g_{\mathrm{tan}}'(\cesp))^{-1/2}$, and let the bracket in $I$ instead be an arbitrary total multiplier $V(\cesp+i\tau)$ with real symmetry and an absolutely convergent integral. For some amplitude budget $A>0$ suppose
+\[
+ |V(\cesp)|\le A,\qquad
+ |V(\cesp+i\tau)-V(\cesp)|\le4M A|\tau|/d
+ \quad (|\tau|\le d/4),
+\]
+and
+\[
+ |V(\cesp+i\tau)|\le\Lambda A+
+ \Lambda_{\mathrm{add}}\mathbf1_{\{|\tau|>(1-\cesp)/2\}}
+                   \min(c^{1/6}|\tau|^{1/2},1),
+\]
+with the same restriction on $\Lambda_{\mathrm{add}}$. Then
+\begin{equation}\label{cel:total-saddle}
+ \frac{2\pi\xi\, I}{K_0(\cesp,\xi)\sqrt{2\pi}\,t}
+ =V(\cesp)+O_{M,\Lambda}(A\ceL)
+      +O_*(\Lambda_{\mathrm{add}}c^{-1/3}e^{-3z_+/320}),
+\end{equation}
+where the last absolute implied constant is again $150$.
+If $V$ is holomorphic on a neighbourhood of the disc $|\zeta-\cesp|\le d/2$ and bounded there by $DA$ ($D\ge1$), the first error improves to $O_{M,\Lambda,D}(A\ceL^2)$:
+\begin{equation}\label{cel:total-saddle-2}
+ \frac{2\pi\xi\, I}{K_0(\cesp,\xi)\sqrt{2\pi}\,t}
+ =V(\cesp)+O_{M,\Lambda,D}(A\ceL^2)
+      +O_*(\Lambda_{\mathrm{add}}c^{-1/3}e^{-3z_+/320}).
+\end{equation}
+In this disk-bounded case the local variation bound follows from Cauchy's estimate by taking $M\ge D$. In particular $V(\cesp)$ may vanish.
+\end{result}
+
+\begin{proof}
+Write $\tau_{\mathrm{sd}}:=(c\,g_{\mathrm{tan}}'(\cesp))^{-1/2}$, $\ceL:=\ceL(\xi,c)$, $\epsilon_0:=\epsilon_0(M)$, $W_{\mathrm{tot}}(\tau):=V(\cesp+i\tau)$. We prove the total form first; the two-edge form is its specialization with $V(\zeta)=W_S(\zeta/\varsigma)+W_D((1-\zeta)/\varsigma)$ and $A=W_0$. By \eqref{cel:5.3}, $\ceL<\max(0.27U^{-3/4},\Delta_1^{-1/2})\le\epsilon_0\le 3\cdot 10^{-3}$. By hypothesis $|W_{\mathrm{tot}}(0)|\le A$, and $K_0(\cesp,\xi)=(1-\cesp)^{-1/2}e^{B_c(\cesp)}e^{c\PhiMel(\cesp;\xi)}>0$. Set $\tau_{\mathrm{core}}:=\ceL^{-1/4}\tau_{\mathrm{sd}}=\ceL^{3/4}\min(\cesp,1-\cesp)\le\frac18\min(\cesp,1-\cesp)$, and split \eqref{cel:1.8} into $|\tau|\le\tau_{\mathrm{core}}$ and $|\tau|>\tau_{\mathrm{core}}$.
+
+\textbf{Step 1 (Gaussian core $|\tau|\le\tau_{\mathrm{core}}$).} Set $s:=\tau/\tau_{\mathrm{sd}}\in[-\ceL^{-1/4},\ceL^{-1/4}]$, so $\frac{|\tau|}{\min(\cesp,1-\cesp)}=\ceL|s|\le\frac18$.
+\begin{itemize}
+\item \emph{Phase remainder:} Put $\mathsf r_{\mathrm{ph}}(\tau):=\PhiMel(\cesp+i\tau;\xi)-\PhiMel(\cesp;\xi)$. Then $\mathsf r_{\mathrm{ph}}(0)=\mathsf r_{\mathrm{ph}}'(0)=0$, $\mathsf r_{\mathrm{ph}}''(0)=-g_{\mathrm{tan}}'(\cesp)$, and $\mathsf r_{\mathrm{ph}}'''(\tau)=-i g_{\mathrm{tan}}''(\cesp+i\tau)$. By Taylor's theorem and \ref{cel:L4}(3), for $|\tau|\le\tau_{\mathrm{core}}\le\frac18(1-\cesp)$,
+\begin{equation}
+|c \mathsf r_{\mathrm{ph}}(\tau)+\tfrac12 s^2|\le\frac16 c\,\frac{16}{(1-\cesp)^2}\,\tau_{\mathrm{sd}}^3|s|^3=\frac83 c\,\frac{\tau_{\mathrm{sd}}^3}{(1-\cesp)^2}\,|s|^3.
+\end{equation}
+Using $\tau_{\mathrm{sd}}<\frac{2}{\sqrt3}(\frac{1-\cesp}{c\cesp})^{1/2}$ from (\mainref{cel:5.1}) and the lower bounds of \eqref{cel:5.3} ($\ceL>\frac12x_+^{-3/2}$ for $\cesp\le\frac12$, $\ceL>\frac1{\sqrt2}z_+^{-1/2}$ for $\cesp>\frac12$, where $\cesp^3\ge\frac18$), $\frac83 c\frac{\tau_{\mathrm{sd}}^3}{(1-\cesp)^2}<\frac{64}{9\sqrt3}(c\cesp^3(1-\cesp))^{-1/2}<17\,\ceL$ across all $\cesp\in(0,1)$ (the constants are $\frac{64}{9\sqrt3}\cdot2\sqrt2<12$ and $\frac{64}{9\sqrt3}\cdot4<17$). Since $\epsilon_0\le 3\cdot 10^{-3}$, $17\ceL^{3/4}\le\frac14$, we have $17\ceL|s|^3\le\frac14 s^2$ on $|s|\le\ceL^{-1/4}$, hence
+\begin{equation}\bigl|e^{c\mathsf r_{\mathrm{ph}}(\tau)}-e^{-\frac12 s^2}\bigr|\le 17\,\ceL|s|^3e^{-\frac14 s^2},\qquad|e^{c\mathsf r_{\mathrm{ph}}(\tau)}|\le e^{-\frac14 s^2}\qquad(\forall|s|\le\ceL^{-1/4}).\label{cel:5.8}\end{equation}
+\item \emph{Amplitude and prefactor variation:} On $|\tau|\le\tau_{\mathrm{core}}\le\frac18d$, the total variation bound gives $|W_{\mathrm{tot}}(\tau)-W_{\mathrm{tot}}(0)|\le4M\ceL|s|A$; $|(1-i\tau/(1-\cesp))^{-1/2}-1|\le\ceL|s|$; and $|B_{\mathrm{Bin}}'(w)|\le\frac{1}{12(\ceRe w)^2}$ at $w=c(1-\cesp-it)$ ($\ceRe w=z_+>\pi\Delta_1\ge\pi$ by \eqref{cel:5.2}) gives $|B_c(\cesp+i\tau)-B_c(\cesp)|\le\frac{c|\tau|}{12z_+^2}=\frac{1}{12z_+}\frac{|\tau|}{1-\cesp}\le\ceL|s|$. Since $\ceL\le\epsilon_0\le\min(3\cdot10^{-3},(4M)^{-4/3})$, i.e.\ $4M\ceL^{3/4}\le 1$, the non-exponential factor $(1-\cesp-i\tau)^{-1/2}e^{B_c(\cesp+i\tau)}W_{\mathrm{tot}}(\tau)$ differs from $(1-\cesp)^{-1/2}e^{B_c(\cesp)}W_{\mathrm{tot}}(0)$ by at most $(1-\cesp)^{-1/2}e^{B_c(\cesp)} C_{\mathrm{amp}}(M)A\ceL|s|$.
+\end{itemize}
+
+Combining this with \eqref{cel:5.8} and $\int_{|s|>\ceL^{-1/4}}e^{-s^2/2}\,ds\le 2e^{-\frac12\ceL^{-1/2}}\le C\ceL$, the core integral, normalized by $K_0(\cesp,\xi)\sqrt{2\pi}\tau_{\mathrm{sd}}/(2\pi\xi)$, equals $V(\cesp)+O_M(A\ceL)$ (it is real by the assumed symmetry).
+
+For the second-order form, on $|\zeta-\cesp|\le d/2$ one has $|g_{\mathrm{tan}}'(\zeta)|\le C g_{\mathrm{tan}}'(\cesp)$. For $\cesp\le1/2$ use $g_{\mathrm{tan}}'(0)=0$ and bounded $g_{\mathrm{tan}}''$ on $|\zeta|\le3/4$, together with (\mainref{cel:5.1}); for $\cesp>1/2$ use $g_{\mathrm{tan}}'(\zeta)=\pi/\sin(\pi\zeta)-1/\zeta$, $|\zeta|\ge1/4$ and $|\sin(\pi\zeta)|\gtrsim1-\cesp$ on that disc, again with (\mainref{cel:5.1}). Cauchy's estimates on discs of radius $d/4$ about the points $\cesp+it$, $|t|\le\tau_{\mathrm{core}}\le d/8$ (which stay in $|\zeta-\cesp|\le d/2$) give $|g_{\mathrm{tan}}^{(j)}(\cesp+it)|\le C_j g_{\mathrm{tan}}'(\cesp)d^{1-j}$ for $j=2,3$. Taylor's theorem thus gives, on the same Gaussian core,
+\[
+ c\mathsf r_{\rm ph}(\tau)=-s^2/2+i a_3s^3+O(\ceL^2s^4),
+ \quad a_3=-c g_{\mathrm{tan}}''(\cesp)\tau_{\mathrm{sd}}^3/6,\quad |a_3|\le C\ceL .
+\]
+Using the phase remainder bound preceding \eqref{cel:5.8} and the exponential Taylor remainder,
+\[
+ e^{c\mathsf r_{\rm ph}(\tau)}
+ =e^{-s^2/2}(1+i a_3s^3)
+   +O(\ceL^2(s^4+s^6)e^{-s^2/4}).
+\]
+Indeed the full phase remainder after the quadratic term is at most $s^2/4$ there, so the second-order exponential error has this integrable bound. The normalized product of the non-exponential factors,
+\[
+ F(\zeta)=\left(\frac{1-\cesp}{1-\zeta}\right)^{1/2}
+             e^{B_c(\zeta)-B_c(\cesp)} V(\zeta),
+\]
+is holomorphic and bounded by $C DA$ on $|\zeta-\cesp|\le d/2$: the algebraic factor is bounded and the Binet factors have bounded modulus there since $\ceRe(c(1-\zeta))\ge z_+/2$. Cauchy's estimate gives
+$F(\cesp+i\tau)=V(\cesp)+i\tau F'(\cesp)+O(DA\ceL^2s^2)$ and $|F'(\cesp)|\le C DA/d$. Integrating the product over the symmetric core, both linear corrections ($s$ and $s^3$) vanish against the even Gaussian. The mixed term and remainders are bounded by $CDA\ceL^2$ times integrable Gaussian moments, and the omitted Gaussian tail is $O_N(A\ceL^N)$ for every fixed $N$. This proves the second-order core estimate.
+
+\textbf{Step 2 (Outer tail $|\tau|>\tau_{\mathrm{core}}$).} For all $\tau\in\R$, the Binet comparison of \mainref{mat:T1}(b) gives $|e^{B_c(\cesp+i\tau)-B_c(\cesp)}|\le1$, $\bigl|\frac{(1-\cesp-i\tau)^{-1/2}}{(1-\cesp)^{-1/2}}\bigr|=(1+\frac{\tau^2}{(1-\cesp)^2})^{-1/4}$, and by the total vertical bound $|W_{\mathrm{tot}}(\tau)|\le\Lambda A+\Lambda_{\mathrm{add}}\,a(\tau)\mathbf 1_{\{|\tau|>\tau_1\}}$ with $a(\tau):=\min(c^{1/6}|\tau|^{1/2},1)$ and $\tau_1:=\frac12(1-\cesp)$ (for $y=\tau/\varsigma$: $|y|>x_-/2\iff|\tau|>\tau_1$, and $\min(|y|^{1/2},1)=a(\tau)$). With $\Upsilon_{\cesp}(\tau):=\int_0^\tau\celIm g_{\mathrm{tan}}(\cesp+it)\,dt$ ($\tau>0$), the ratio of the $|\tau|>\tau_{\mathrm{core}}$ integral to $A K_0(\cesp,\xi)\sqrt{2\pi}\tau_{\mathrm{sd}}/(2\pi\xi)$ is at most $\mathcal R_{\mathrm{out}}+\mathcal R_{\mathrm{add}}$, where
+\begin{equation}\mathcal R_{\mathrm{out}}:=\frac{2\Lambda}{\sqrt{2\pi}\,\tau_{\mathrm{sd}}}\int_{\tau_{\mathrm{core}}}^{\infty}(1+\frac{\tau^2}{(1-\cesp)^2})^{-1/4}e^{-c\Upsilon_{\cesp}(\tau)}\,d\tau.\label{cel:5.9}\end{equation}
+and $\mathcal R_{\mathrm{add}}$ is the same expression with $\Lambda$ replaced by $\Lambda_{\mathrm{add}}/A$, $\tau_{\mathrm{core}}$ by $\tau_1$ and the integrand multiplied by $a(\tau)$ (the factor $2$ counts $\pm\tau$). We bound \eqref{cel:5.9} in two cases according to $\cesp$:
+\begin{itemize}
+\item \emph{Case A ($\cesp\le\frac12$):} Here $\tau_{\mathrm{core}}=\ceL^{3/4}\cesp\le\frac{1}{16}<\frac12$, and (\mainref{cel:5.1}) gives $\frac34\cesp<g_{\mathrm{tan}}'(\cesp)<\frac83\cesp<\frac43$, so $g_{\mathrm{tan}}'(\cesp)t<1$ on $(0,\frac12]$.
+\begin{itemize}
+\item On $[\tau_{\mathrm{core}},\frac12]$, (\mainref{cel:5.5}) gives $\celIm g_{\mathrm{tan}}(\cesp+it)\ge\frac15 g_{\mathrm{tan}}'(\cesp)t$, hence $c\Upsilon_{\cesp}(\tau)\ge\frac{1}{10}c\,g_{\mathrm{tan}}'(\cesp)\tau^2=\frac{1}{10}(\tau/\tau_{\mathrm{sd}})^2$, contributing $\frac{1}{\tau_{\mathrm{sd}}}\int_{\tau_{\mathrm{core}}}^{1/2}e^{-c\Upsilon_{\cesp}(\tau)}\,d\tau\le\int_{\ceL^{-1/4}}^\infty e^{-s^2/10}\,ds\le C\ceL$.
+\item On $[\frac12,\infty)$, since $\cesp\le\frac12\le t$, (\mainref{cel:5.5}) gives $\celIm g_{\mathrm{tan}}(\cesp+it)\ge\frac{3}{20}\frac{\cesp}{t}$, while $c\Upsilon_{\cesp}(\frac12)\ge\frac{1}{40}c\,g_{\mathrm{tan}}'(\cesp)>\frac{3}{160}c\cesp$. Note that $c\cesp=\frac{x_+^3}{\cesp^2}\ge 4x_+^3>\ceL^{-2}>10^5$ (as $\ceL\le3\cdot10^{-3}$) by \eqref{cel:5.3} (so $\frac{3}{20}c\cesp>2$), while $\frac{1}{\tau_{\mathrm{sd}}}<(\frac83 c\cesp)^{1/2}$ and $(1+\frac{\tau^2}{(1-\cesp)^2})^{-1/4}\le\tau^{-1/2}$. Hence
+\begin{equation}
+\frac{1}{\tau_{\mathrm{sd}}}\int_{1/2}^\infty\tau^{-1/2}e^{-\frac{3}{160}c\cesp}(2\tau)^{-\frac{3}{20}c\cesp}\,d\tau\le C(c\cesp)^{1/2}e^{-\frac{3}{160}c\cesp}\le C'e^{-\frac{3}{320}\ceL^{-2}}\le C''\ceL.
+\end{equation}
+\end{itemize}
+\item \emph{Case B ($\cesp>\frac12$):} Set $\tau_1:=\frac12(1-\cesp)<\frac14<\frac12$, so $\tau_{\mathrm{core}}\le\frac18(1-\cesp)<\tau_1$. By (\mainref{cel:5.1}), $\frac{3}{8(1-\cesp)}<g_{\mathrm{tan}}'(\cesp)<\frac{2}{1-\cesp}$.
+\begin{itemize}
+\item On $[\tau_{\mathrm{core}},\tau_1]$, $g_{\mathrm{tan}}'(\cesp)t<1$ and (\mainref{cel:5.5}) gives $c\Upsilon_{\cesp}(\tau)\ge\frac{1}{10}(\tau/\tau_{\mathrm{sd}})^2$, contributing $\le\int_{\ceL^{-1/4}}^\infty e^{-s^2/10}\,ds\le C\ceL$.
+\item On $[\tau_1,\frac12]$, $g_{\mathrm{tan}}'(\cesp)t\ge g_{\mathrm{tan}}'(\cesp)\tau_1>\frac{3}{16}$, so (\mainref{cel:5.5}) gives $\celIm g_{\mathrm{tan}}(\cesp+it)\ge\frac{3}{80}$ and $c\Upsilon_{\cesp}(\tau)\ge\frac{3}{320}z_++\frac{3}{80}c(\tau-\tau_1)$. Using $\frac{1}{c\tau_{\mathrm{sd}}}<\sqrt{\frac{2}{z_+}}<1$ and $z_+>\frac12\ceL^{-2}$ from \eqref{cel:5.3}, we get $\frac{1}{\tau_{\mathrm{sd}}}\int_{\tau_1}^{1/2}e^{-c\Upsilon_{\cesp}(\tau)}\,d\tau\le\frac{80}{3c\tau_{\mathrm{sd}}}e^{-\frac{3}{320}z_+}\le Ce^{-\frac{3}{640}\ceL^{-2}}\le C'\ceL$.
+\item On $[\frac12,\infty)$, since $\frac12-\tau_1>\frac14$, $c\Upsilon_{\cesp}(\frac12)>\frac{3}{320}c$, while for $t\ge\frac12$ ($\cesp>\frac12$), (\mainref{cel:5.5}) gives $\celIm g_{\mathrm{tan}}(\cesp+it)\ge\frac{3}{40}\min(1,t^{-1})$, so $c\Upsilon_{\cesp}(\tau)\ge\frac{3}{320}c+\frac{3}{40}c\log_+\tau$. Moreover, $\frac{1}{\tau_{\mathrm{sd}}}(1+\frac{\tau^2}{(1-\cesp)^2})^{-1/4}\le\frac{(1-\cesp)^{1/2}}{\tau_{\mathrm{sd}}}\tau^{-1/2}<\sqrt{2c}\,\tau^{-1/2}$ (with $(1-\cesp)^{1/2}$ cancelling identically), and $\cesp>\frac12\implies c>2z_+>\ceL^{-2}$ while $\frac{3}{40}c\ge\frac92$ ($c\ge 60$). Hence $\int_{1/2}^\infty\tau^{-1/2}e^{-c\Upsilon_{\cesp}(\tau)}\,d\tau\le e^{-\frac{3}{320}c}\bigl[\int_{1/2}^1\tau^{-1/2}d\tau+\int_1^\infty\tau^{-1/2-\frac{3c}{40}}d\tau\bigr]\le e^{-\frac{3}{320}c}\bigl[(2-\sqrt2)+\tfrac14\bigr]<e^{-\frac{3}{320}c}$, and $[\frac12,\infty)$ contributes at most $\sqrt{2c}\,e^{-\frac{3}{320}c}\le Ce^{-\frac{3}{640}\ceL^{-2}}\le C'\ceL$.
+\end{itemize}
+\end{itemize}
+
+Hence $\mathcal R_{\mathrm{out}}\le C'(M,\Lambda)\ceL$. In fact the displayed Gaussian and exponential bounds give $\mathcal R_{\mathrm{out}}\le C_N(\Lambda)\ceL^N$ for every fixed $N$, uniformly in the saddle range.
+
+\textbf{Step 3 (additive far tail; $\Lambda_{\mathrm{add}}>0$, so $\cesp>\frac12$ and Case B applies).} In $\mathcal R_{\mathrm{add}}$ the algebraic factor is $\le1$. Since $g_{\mathrm{tan}}'(\cesp)<\frac2{1-\cesp}=\frac1{\tau_1}$, $\frac1{\tau_{\mathrm{sd}}}<c^{1/2}\tau_1^{-1/2}$. On $[\tau_1,\frac12]$, Case B gives $c\Upsilon_{\cesp}(\tau)\ge\frac{3}{320}z_++\frac3{80}c(\tau-\tau_1)$, and $a(\tau)\le c^{1/6}(\tau_1^{1/2}+(\tau-\tau_1)^{1/2})$. With $\tau_1^{-1/2}=(2c/z_+)^{1/2}$, $z_+>\pi$, and the elementary bound $\int_0^\infty v^{1/2}e^{-kv}\,dv\le k^{-3/2}$ (from $\sqrt v\le\frac{1+kv}{2\sqrt k}$),
+\begin{equation}
+\begin{aligned}
+&\frac1{\tau_{\mathrm{sd}}}\int_{\tau_1}^{1/2}a\,e^{-c\Upsilon_{\cesp}}d\tau\le e^{-\frac{3z_+}{320}}\Bigl[c^{1/2}\tau_1^{-1/2}c^{1/6}\tau_1^{1/2}\frac{80}{3c}+c^{1/2}\tau_1^{-1/2}c^{1/6}\bigl(\tfrac{80}{3c}\bigr)^{3/2}\Bigr]\\&\le(\tfrac{80}3+110)\,c^{-1/3}e^{-\frac{3z_+}{320}},
+\end{aligned}
+\end{equation}
+since $(\frac{80}3)^{3/2}(\frac2\pi)^{1/2}<110$. On $[\frac12,\infty)$, $a\le1$ and the last bullet of Case B bounds the same expression by $\sqrt{2c}\,e^{-3c/320}\le\sqrt2\,c^{5/6}e^{-3c/640}\cdot c^{-1/3}e^{-3z_+/320}\le47\,c^{-1/3}e^{-3z_+/320}$, using $c>2z_+$ and $\max_{c>0}\sqrt2\,c^{5/6}e^{-3c/640}<47$. Hence $\mathcal R_{\mathrm{add}}\le\frac{2}{\sqrt{2\pi}}\cdot184\,\Lambda_{\mathrm{add}}\frac{c^{-1/3}}{A}e^{-3z_+/320}\le C_*\Lambda_{\mathrm{add}}\frac{\varsigma}{A}e^{-3z_+/320}$ with $C_*=150$.
+
+Multiplying the normalized tail bounds by $A$ and adding the core proves \eqref{cel:total-saddle} and \eqref{cel:total-saddle-2}. For the two-edge form (A0)--(A2) imply the total hypotheses with $A=W_0$ by the triangle inequality, since $|\tau|/\cesp,|\tau|/(1-\cesp)\le|\tau|/d$ and the dual additive cutoff is $|\tau|>(1-\cesp)/2$. Dividing by $W_0>0$ gives \eqref{cel:5.7}.
+\end{proof}
+
+\emph{Scope of \ref{cel:L5}.} It is stated for abstract amplitudes: for a moving seed its conclusion holds as soon as (A0)--(A2) are verified with constants independent of $c$. The shared pre-edge criterion \ref{cepe:general} applies \ref{cel:L5} with $\Lambda_{\mathrm{add}}>0$ near $x_-\to0$.
+
+\begin{result}[elementary $\cos^2$ averaging]{Lemma}\label{cel:L7}
+For all $\vartheta_a\in\R$ and $L>0$,
+\begin{equation}
+\int_{\vartheta_a}^{\vartheta_a+L}\cos^2\vartheta\,d\vartheta\ge\frac{L}{16}\min(L^2,1).\label{ce322}
+\end{equation}
+\end{result}
+\begin{proof}
+Writing $\cos^2\vartheta=\frac{1+\cos(2\vartheta)}{2}$ gives $\int_{\vartheta_a}^{\vartheta_a+L}\cos^2\vartheta\,d\vartheta=\frac{L+\sin L\cos(2\vartheta_a+L)}{2}\ge\frac{L-|\sin L|}{2}$. For $0<L\le 2$, Taylor's theorem gives $0<\sin L\le L-\frac16 L^3+\frac1{120}L^5\le L-\frac18 L^3$ (since $\frac1{120}\cdot 4=\frac1{30}<\frac1{24}=\frac16-\frac18$), hence $\frac{L-\sin L}{2}\ge\frac{L^3}{16}\ge\frac{L}{16}\min(L^2,1)$. For $L>2$, $\frac{L-|\sin L|}{2}\ge\frac{L-1}{2}>\frac L4>\frac{L}{16}\min(L^2,1)$.
+\end{proof}
+

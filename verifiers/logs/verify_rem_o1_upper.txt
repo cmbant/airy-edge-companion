@@ -1,0 +1,39 @@
+=== 1. Near-Tip Vanishing of Region II Saddle Ratio vrho_infty(x; 3/4) (lem:7.8) ===
+Exact analytic tip constant C_tip = lim_{r->0+} vrho_infty(xi_*+r; 3/4) / r^(5/4) = 1.299321765704
+Numerical check at r = 1e-8: vrho / r^(5/4) = 1.299321737030
+Supremum of vrho_infty(x; 3/4) / (x - xi_*)^(5/4) on (xi_*, xi_* + 1.0]: 1.29932174
+Global supremum of vrho_infty(x; 3/4) on (xi_*, 8.0]: 0.50365799
+
+=== 2. [proof design] Airy-Parseval Cost E_0(D_*(c)) * (c')^(1/3) (CI=1.0, Cmid=1.0, r0=0.8) ===
+  c=  128 (N_Ai= 3, N_tr=  2.0, N_II=  14.4): E_0=0.331364, E_0*(c')^(1/3)=1.665610, R_1=1.06324
+  c=  256 (N_Ai= 3, N_tr=  2.0, N_II=  29.0): E_0=0.331364, E_0*(c')^(1/3)=2.101288, R_1=1.06324
+  c=  512 (N_Ai= 3, N_tr=  2.0, N_II=  58.1): E_0=0.331364, E_0*(c')^(1/3)=2.649186, R_1=1.06324
+  c= 1024 (N_Ai= 4, N_tr=  2.0, N_II= 116.3): E_0=0.331482, E_0*(c')^(1/3)=3.340037, R_1=1.06431
+  c= 2048 (N_Ai= 4, N_tr=  2.0, N_II= 232.7): E_0=0.286356, E_0*(c')^(1/3)=3.635901, R_1=1.04950
+  c= 4096 (N_Ai= 4, N_tr=  2.0, N_II= 465.5): E_0=0.218944, E_0*(c')^(1/3)=3.502818, R_1=1.03361
+  c=16384 (N_Ai= 6, N_tr=  2.0, N_II=1862.2): E_0=0.123069, E_0*(c')^(1/3)=3.125692, R_1=1.01585
+  c=65536 (N_Ai= 7, N_tr=  2.0, N_II=7449.3): E_0=0.069012, E_0*(c')^(1/3)=2.782359, R_1=1.00711
+
+=== 3. [proof design] Finite-c Vacuum + Band Positivity Check at Fixed M_0 = 1.2 ===
+  c= 128: M0_vac=+0.5050 | a+t*=  15.6144 (opt=  15.3600), rem(c)=+0.1952, g_vac=+25.21, min(g/h0m)=+0.1896@cell 0, all_pos=True [1.7s]
+  c= 256: M0_vac=+0.8884 | a+t*=  29.9642 (opt=  29.7248), rem(c)=+0.1578, g_vac=+16.26, min(g/h0m)=+0.1897@cell 0, all_pos=True [6.3s]
+  c= 512: M0_vac=+1.3697 | a+t*=  58.4423 (opt=  58.2124), rem(c)=+0.1295, g_vac=-14.49, min(g/h0m)=+0.1896@cell 0, all_pos=True [23.4s]
+  c=1024: M0_vac=+1.9743 | a+t*= 115.0955 (opt= 114.8719), rem(c)=+0.1079, g_vac=-89.65, min(g/h0m)=+0.1892@cell 0, all_pos=True [102.0s]
+
+=== 2. [smaller constants, a different design (numerical evidence only)] Airy-Parseval Cost E_0(D_*(c)) * (c')^(1/3) (CI=0.2, Cmid=0.3, r0=0.8) ===
+  c=  128 (N_Ai= 3, N_tr=  2.0, N_II=  14.4): E_0=0.160462, E_0*(c')^(1/3)=0.806564, R_1=1.00969
+  c=  256 (N_Ai= 3, N_tr=  2.0, N_II=  29.0): E_0=0.126225, E_0*(c')^(1/3)=0.800431, R_1=1.00492
+  c=  512 (N_Ai= 3, N_tr=  2.0, N_II=  58.1): E_0=0.098343, E_0*(c')^(1/3)=0.786230, R_1=1.00189
+  c= 1024 (N_Ai= 4, N_tr=  2.0, N_II= 116.3): E_0=0.077068, E_0*(c')^(1/3)=0.776539, R_1=1.00099
+  c= 2048 (N_Ai= 4, N_tr=  2.0, N_II= 232.7): E_0=0.060398, E_0*(c')^(1/3)=0.766878, R_1=0.99975
+  c= 4096 (N_Ai= 4, N_tr=  2.0, N_II= 465.5): E_0=0.047339, E_0*(c')^(1/3)=0.757366, R_1=0.99893
+  c=16384 (N_Ai= 6, N_tr=  2.0, N_II=1862.2): E_0=0.029156, E_0*(c')^(1/3)=0.740503, R_1=0.99901
+  c=65536 (N_Ai= 7, N_tr=  2.0, N_II=7449.3): E_0=0.018004, E_0*(c')^(1/3)=0.725867, R_1=0.99887
+
+=== 3. [smaller constants, a different design (numerical evidence only)] Finite-c Vacuum + Band Positivity Check at Fixed M_0 = 1.2 ===
+  c= 128: M0_vac=-0.1779 | a+t*=  15.6144 (opt=  15.3600), rem(c)=+0.1952, g_vac=+45.95, min(g/h0m)=+0.0925@cell 0, all_pos=True [2.0s]
+  c= 256: M0_vac=-0.1675 | a+t*=  29.9642 (opt=  29.7248), rem(c)=+0.1578, g_vac=+66.57, min(g/h0m)=+0.0890@cell 0, all_pos=True [5.3s]
+  c= 512: M0_vac=-0.1680 | a+t*=  58.4423 (opt=  58.2124), rem(c)=+0.1295, g_vac=+96.04, min(g/h0m)=+0.0871@cell 0, all_pos=True [23.1s]
+  c=1024: M0_vac=-0.1696 | a+t*= 115.0955 (opt= 114.8719), rem(c)=+0.1079, g_vac=+137.80, min(g/h0m)=+0.0860@cell 0, all_pos=True [96.1s]
+
+ALL CHECKS PASSED in 281.1s

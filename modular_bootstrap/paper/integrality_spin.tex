@@ -1,0 +1,222 @@
+\section{Continuous spin with integer degeneracies}\label{int:spin}
+
+This section removes integrality from the list of obstructions to the continuous-spin gap law of \ref{s4:S4}: on the Liouville cone, with the spin $t_L-t_R$ free to vary continuously and positive integer degeneracies, the optimal gap is within $O(\log c')$ of the real-measure optimum. The proof is the cell-by-cell atomisation of \ref{int:atom} in two dimensions, with three new ingredients. A reserve that is everywhere positive for the weight $W_{1/8}$ is extracted from the slack form \eqref{s4:eSlack} of \ref{s4:S4} (\ref{int:axis-trace}); the one-dimensional moment matching and Hankel--Sonine repair of \ref{int:cheb} and \ref{int:repair} become tensor-product versions (\ref{int:cheb2d}, \ref{int:cos2d-repair}); and a staircase of squares replaces the cells on the line.
+
+We use the notation of Appendix~\ref{s4:sec} and of Section~\ref{spinnotes:foundations}: $\Omega_{\mathrm L}(T)=\{(t_L,t_R):t_L,t_R\ge0,\ t_L+t_R\ge T\}$ is the Liouville cone, $r_L=\sqrt{2t_L}\ge0$ and $r_R=\sqrt{2t_R}\ge0$ are the even Cartesian coordinates (so $E=t_L+t_R=\frac12(r_L^2+r_R^2)$), $V_1(r)=\cosh(2\pi\sqrt a\,r)-\cosh(2\pi\sqrt{a-2}\,r)$ and $M_2[\Phi]=\iint_{\mathbb R^2}|\Phi(r_L,r_R)|V_1(r_L)V_1(r_R)\,dr_Ldr_R$, with $a=c'/12$, $c'=c-1$. The $2\mathrm d$ cosine involution is $(\mathcal H_{\mathrm{2D}}f)(r_L,r_R)=4\iint_{[0,\infty)^2}\cos(2\pi r_L s_L)\cos(2\pi r_R s_R)f(s_L,s_R)\,ds_Lds_R$, under which $\mathcal H_{\mathrm{2D}}e^{-\pi(\beta_L r_L^2+\beta_R r_R^2)}=(\beta_L\beta_R)^{-1/2}e^{-\pi(r_L^2/\beta_L+r_R^2/\beta_R)}$. An \emph{integer-degeneracy continuous-spin spectrum} on $\Omega_{\mathrm L}(T)$ is a locally finite atomic measure $\nu=\sum_{n\ge1}d_n\delta_{(t_{L,n},t_{R,n})}$ ($d_n\in\mathbb Z_{\ge1}$, $t_{L,n},t_{R,n}\ge0$, $t_{L,n}+t_{R,n}\ge T$) satisfying \eqref{sd:eSD1}. Put
+\[
+ \Delta_{\mathrm{best}}^{\mathrm{L},\mathbb Z}(c):=a+\sup\{\tau>0:\exists\text{ an integer-degeneracy continuous-spin spectrum on }\Omega_{\mathrm L}(\tau)\},
+\]
+and let $\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb R}(c)=a+\sup\{\tau>0:\exists\text{ a positive measure on }\Omega_{\mathrm L}(\tau)\text{ satisfying }\eqref{sd:eSD1}\}$ be the real-measure optimum, which equals the test infimum $\Delta_{\mathrm L}$ of \ref{s4:S4} by strong duality (\ref{sd:SD}). An integer-degeneracy spectrum is a positive measure satisfying \eqref{sd:eSD1}, so $\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb Z}\le\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb R}$.
+
+\begin{result}[everywhere-positive exponential weight bound on $\overline{\mathcal A}_{\mathrm{spin}}$]{Lemma}\label{int:axis-trace}
+
+Set
+\[
+ W_{1/8}(r_L,r_R):=\cosh\!\left(\frac{\pi}{2}\sqrt a\,r_L\right)\cosh\!\left(\frac{\pi}{2}\sqrt a\,r_R\right).
+\]
+For every $c\ge40$ ($a=(c-1)/12\ge\frac{13}{4}$) and every $\Phi\in\overline{\mathcal A}_{\mathrm{spin}}$,
+\begin{equation}\label{int:axis-trace-eq}
+ \iint_{[0,\infty)^2}|\Phi(r_L,r_R)|\,W_{1/8}(r_L,r_R)\,dr_Ldr_R\;\le\;50a^{-1/7}\,M_2[\Phi].
+\end{equation}
+\end{result}
+
+\begin{proof}
+Take $\theta=1/8$ and $p=2/7$ in \eqref{spinnotes:weighted-holder}--\eqref{spinnotes:holder-constant} of the proof of \ref{spinnotes:S24}. Then $\lambda=\pi/10$, $q=4/5$, and the integral in \eqref{spinnotes:weighted-holder} is at most $2^{7/5}a^{-1/10}(5+10/\pi)$. The quadrant integral is $I_{1/8}[\Phi]/4$ by evenness. Using $\|\Phi\|_\infty\le3.2M_2[\Phi]$ from \ref{spinnotes:S21} gives the claimed bound, since
+\[
+ \frac{3.2^{5/7}}4\bigl[2^{7/5}(5+10/\pi)\bigr]^{10/7}<50.
+\]
+\end{proof}
+
+\begin{result}[exact $2\mathrm d$ midpoint-cosine integer-weight moment matching]{Lemma}\label{int:cheb2d}
+
+Let $\mu$ be a positive Borel measure on $[-1,1]^2$ with integer total mass $N_{\mathrm{tot}}=\mu([-1,1]^2)\in\mathbb Z_{\ge1}$ and uniform density floor $\mu\ge W_0\,dx\,dy$. If $M\ge1$ is an integer and $N:=M+1$ satisfies
+\begin{equation}\label{int:W0-2d-filtered}
+ W_0\ge C_{\rm 2D}N^4\log^4(2N)
+\end{equation}
+for a universal constant $C_{\rm 2D}$, then there exists a finitely supported positive integer-weighted atomic measure $\sigma=\sum_r d_r\delta_{(x_r,y_r)}$ ($d_r\in\mathbb Z_{\ge1}$, $(x_r,y_r)\in[-1,1]^2$) matching all bivariate polynomial moments of $\mu$ through bi-degree $(M,M)$: $\iint P(x,y)\,d\sigma=\iint P(x,y)\,d\mu$ for every $P\in\mathbb R[x,y]$ with $\deg_x P\le M$ and $\deg_y P\le M$.
+\end{result}
+
+\begin{proof}
+In this proof $n$ denotes the grid size, not $c'$. Use the oversampled midpoint grid of size $n=2N$ in each coordinate and the kernels $L_i,Q_j$ of \eqref{int:filtered-signed} (with $N'=n$). Decompose $\mu=\mu_{\rm rem}+\frac{W_0}{2}\,dx\,dy+\frac{W_0}{2}\,dx\,dy$. Carath\'eodory's theorem represents the positive remainder by at most $N^2$ atoms matching all moments through bi-degree $(M,M)$; replace the two constant densities by separate labelled copies of the product Fej\'er-I grid (Grid~A and Grid~B), with weights $\frac{W_0}{2}\lambda_i\lambda_j$ as in \ref{int:cheb}. Since the one-dimensional Fej\'er-I weights satisfy $\lambda_i\ge2/n^2$ \eqref{int:lam-lb}, the two labelled product grids have weights $\frac{W_0}{2}\lambda_i\lambda_j\ge2W_0/n^4$ and are still exact through bi-degree $(M,M)$. Including the Carath\'eodory remainder there are at most $2n^2+N^2$ labelled atoms, with angular coordinates $(\alpha_\ell,\beta_\ell)$. We use a bounded rectangle-discrepancy rounding. For $L$ labelled points (here $L\le2n^2+N^2$), rank their labels separately in each coordinate, breaking ties in any fixed order. Pad the ranks to a power of two and consider all products of dyadic rank intervals. Each label lies in at most $K=(1+\lceil\log_2 L\rceil)^2$ such boxes. Round the fractional parts by the following finite procedure. Keep the sum on every box containing more than $K$ still-fractional labels fixed. There are strictly fewer such constraints than floating variables, by counting incidences, so move in a nonzero direction in their common null space until some fractional entry reaches $0$ or $1$. Repeat with the remaining variables. A box can change only once it contains at most $K$ floating labels, and its subsequent net error is at most $K$. Thus every dyadic box has discrepancy at most $K$, and every anchored rectangle (a product of rank prefixes, each a disjoint union of at most $1+\lceil\log_2 L\rceil$ dyadic intervals) has discrepancy at most $K^2$. Ties do not matter since a geometric prefix includes the entire tied block. The full box has integer mass defect of modulus at most $K$; correct this by adding that signed number of units at one fixed labelled grid point. The resulting signed defect $\zeta$ (original quadrature minus corrected integer measure) has mass zero and anchored rectangle discrepancy at most $D=K^2+K=O(\log^4(2n))$.
+
+For absolutely continuous $p,q$ on $[0,\pi]$, the representation $p(\alpha)=p(\pi)-\int_0^\pi p'(s)\mathbf1_{\alpha\le s}\,ds$, and its counterpart for $q$, give by Fubini
+\[
+ \left|\int p(\alpha)q(\beta)\,d\zeta\right|
+ \le D\bigl(|p(\pi)|+\|p'\|_1\bigr)\bigl(|q(\pi)|+\|q'\|_1\bigr).
+\]
+The kernels of \eqref{int:filtered-signed} satisfy $\|L_i\|_\infty+\|L_i'\|_1\le C/n$ because $L_i'=K_i$ and $\|K_i\|_1\le3\pi/n$, and $\|Q_j\|_\infty+\|Q_j'\|_1\le C$ by the bound on $\|\mathcal V_L'\|_1$ in the proof of \ref{int:cheb}. Therefore
+\[
+ U_i=\int L_i(\beta)\,d\zeta,\qquad U_{ij}=\int L_i(\alpha)Q_j(\beta)\,d\zeta,
+ \qquad \max_i|U_i|+\max_{i,j}|U_{ij}|\le CD/n.
+\]
+Taking $C_{\rm 2D}$ sufficiently large ensures that every labelled grid point retains at least $R=\lfloor W_0/n^4\rfloor\ge C_1D$ units after rounding and the mass correction, for any fixed required $C_1$ (the original weights are at least $2W_0/n^4$).
+
+In Stage~1 use the common $y$-shift from \eqref{int:filtered-fixed-point} with starting vector $b_i=U_i/(nR)$ on Grid~A. It corrects the $(0,k)$ moments ($1\le k\le M$) exactly, leaving the mixed moments with positive $x$-degree unchanged by the vanishing cosine sums. In Stage~2 use independent $x$-shifts on Grid~B, at fixed $y$-node $\theta_j$, with starting vector $b_i=U_{ij}/R$. Both choices satisfy the cube condition $\|b\|_\infty\le c/(2n)$ in \eqref{int:filtered-fixed-point}: the second is $O(D/(nR))$ and the first is smaller by an additional factor $1/n$. The signed-data reproduction identity for $L_i$ gives the increment $\int\cos(m\alpha)Q_j(\beta)\,d\zeta$ in row $j$ after moving $R$ units. Summing against $\cos(k\theta_j)$ and using the reproduction identity for $Q_j$ corrects every $(m,k)$ moment with $1\le m\le M$, $0\le k\le M$. The $(0,k)$ moments remain unchanged. This proves the assertion.
+\end{proof}
+
+\begin{result}[explicit two-dimensional moment-matching floor]{Lemma}\label{int:cheb2d-explicit}
+
+The conclusion of \ref{int:cheb2d} holds under the alternative floor
+\begin{equation}\label{int:W0-2d}
+ W_0\ge32N^{13/2}.
+\end{equation}
+\end{result}
+\begin{proof}
+Use the two labelled product grids and positive Carath\'eodory remainder of \ref{int:cheb2d}, now with $N$ nodes per coordinate rather than $2N$. Round all (at most $3N^2$) weights down, putting the integer remainder at $(0,0)$. The resulting Chebyshev defects $\Delta_{mk}$ obey $\Delta_{00}=0$ and $|\Delta_{mk}|\le6N^2$ because $|T_mT_k|\le1$. By \eqref{int:lam-lb}, each grid retains $R=\lfloor2W_0/N^4\rfloor$ integer units per site, with
+\[
+ R\ge64N^{5/2}-1\ge8\sqrt6\,\pi MN^{3/2}.
+\]
+Apply the same two-stage correction as in \ref{int:cheb2d}, using the Euclidean inverse of \ref{int:cheb-explicit}. In the first grid, shift the $y$-angles by the same vector for every $x$-node to correct $(0,k)$, with target $v_k=\Delta_{0k}/(NR)$. The norm bound
+\[
+ \|Bv\|_2\le\sqrt{2/N}\,6N^2(\pi/\sqrt6)/(NR)
+ =2\sqrt3\,\pi N^{1/2}/R\le1/(4M)
+\]
+uses $\sum_{k\ge1}k^{-2}=\pi^2/6$. The positive-$x$-degree moments are unchanged by the vanishing cosine sums. For each fixed $y$-node $\theta_j$ in the second grid, set
+\[
+ d_{mj}=\frac{\Delta_{m0}}{N}+\frac2N\sum_{k=1}^M\Delta_{mk}\cos(k\theta_j).
+\]
+Orthogonality gives $\sum_j d_{mj}\cos(k\theta_j)=\Delta_{mk}$ and $\sum_j|d_{mj}|^2\le72N^4$. Hence the target $v_m=d_{mj}/R$ in row $j$ satisfies
+\[
+ \|Bv\|_2\le\sqrt{2/N}\,6\sqrt2 N^2(\pi/\sqrt6)/R
+ =2\sqrt6\,\pi N^{3/2}/R\le1/(4M).
+\]
+The Euclidean inverse corrects all these row targets with $x$-shifts alone. Summation over the $y$-nodes gives exactly the remaining mixed moments, preserving the already matched $y$-moments and the total mass.
+\end{proof}
+
+\begin{result}[exact $2\mathrm d$ cosine--Sonine repair]{Lemma}\label{int:cos2d-repair}
+
+Fix $R>0$ and let $Q_R:=[0,R]^2\subset[0,\infty)^2$. On $L^2(Q_R,dr_Ldr_R)$, the self-adjoint compression $A_R^{\mathrm{2D}}:=I+P_{Q_R}\mathcal H_{\mathrm{2D}}P_{Q_R}$ is strictly positive definite with
+\begin{equation}\label{int:AR2d-inv}
+ \|(A_R^{\mathrm{2D}})^{-1}\|_{L^2(Q_R)\to L^2(Q_R)}
+ \;\le\;\max\bigl(2,\;256\pi^2 R^4 e^{8\pi R^2}\bigr).
+\end{equation}
+Let $\eta$ be a finite signed Borel measure supported in a subsquare $[a_L,a_L+2]\times[a_R,a_R+2]\subset Q_R$ annihilating all bivariate polynomials of bi-degree at most $(M,M)$, where $M\ge0$ is an integer. Put $f:=(A_R^{\mathrm{2D}})^{-1}(P_{Q_R}\mathcal H_{\mathrm{2D}}\eta)$ and $\mathcal D_R^{\mathrm{2D}}[\eta]:=(I+\mathcal H_{\mathrm{2D}})(\eta-f\mathbf 1_{Q_R}\,dr_Ldr_R)$. Then $\mathcal D_R^{\mathrm{2D}}[\eta]$ satisfies exact two-temperature crossing $\iint X_{\boldsymbol\beta}\,d\mathcal D_R^{\mathrm{2D}}[\eta]=0$ ($\forall\beta_L,\beta_R>0$), equals $\eta$ on $Q_R$, and on $[0,\infty)^2\setminus Q_R$ has continuous density $\varrho_R^{\mathrm{2D}}[\eta]$ obeying, with $m:=M+1$,
+\begin{equation}\label{int:r2d-bound}
+\begin{split}
+ |\varrho_R^{\mathrm{2D}}[\eta](r_L,r_R)|
+ &\le 12\|\eta\|_{\mathrm{TV}}\!\left[\min\!\left\{1,\left(\frac{2\pi e r_L}{m}\right)^{\!m}\right\}+\min\!\left\{1,\left(\frac{2\pi e r_R}{m}\right)^{\!m}\right\}\right]\\
+ &\quad+96 R^2\|(A_R^{\mathrm{2D}})^{-1}\|\,\|\eta\|_{\mathrm{TV}}\left(\frac{2\pi e R}{m}\right)^{\!m}.
+\end{split}
+\end{equation}
+\end{result}
+
+\begin{proof}
+Extending $u\in L^2(Q_R)$ evenly (with the $L^2$ normalization factor $1/2$) to $[-R,R]^2$ identifies $P_{Q_R}\mathcal H_{\mathrm{2D}}P_{Q_R}$ unitarily with the even-even restriction of $P_{[-R,R]^2}\mathcal F_2 P_{[-R,R]^2}=(P_{[-R,R]}\mathcal F_1 P_{[-R,R]})^{\otimes 2}$ (with $(\mathcal F_1 g)(r)=\int e^{-2\pi irs}g(s)\,ds$, so the $1\mathrm d$ Fourier radius in the $(2\pi)^{-1/2}e^{-ix\xi}$ convention of \ref{int:sonine} is $\widetilde R=\sqrt{2\pi}\,R$). By \ref{int:sonine}'s $1\mathrm d$ concentration bound with $\widetilde R^2=2\pi R^2$, $\|P_{Q_R}\mathcal H_{\mathrm{2D}}P_{Q_R}\|_{\mathrm{op}}\le 1-\varepsilon_{\widetilde R}$ with $\varepsilon_{\widetilde R}=\min(\frac12,(64\widetilde R^4)^{-1}e^{-4\widetilde R^2})=\min(\frac12,(256\pi^2 R^4)^{-1}e^{-8\pi R^2})$, giving \eqref{int:AR2d-inv} (the Fourier-route form of \eqref{int:AB-bound}, with $1024\pi^2B^2e^{16\pi B}$ at $B=R^2/2$). The projection argument of \ref{int:repair-identity} applies with $dm=dr_Ldr_R$ and $U=\mathcal H_{\mathrm{2D}}$. The cosine kernel is bounded by $4$, so $P_{Q_R}\mathcal H_{\mathrm{2D}}\eta\in L^2$ and $f$ is well defined. Both $\eta$ and $f\mathbf 1_{Q_R}\,dm$ have finite total variation, and their transforms are bounded continuous functions by dominated convergence. Thus the joint Laplace integrals and the kernel pairings with the crossing tests converge absolutely. Exact crossing follows from $\mathcal H_{\mathrm{2D}}e^{-\pi(\beta_L r_L^2+\beta_R r_R^2)}=(\beta_L\beta_R)^{-1/2}e^{-\pi(r_L^2/\beta_L+r_R^2/\beta_R)}$.
+
+For each coordinate $i=L,R$, set $d_i=\min(1,(2\pi e r_i/m)^m)$. There is a degree-$M$ polynomial $P_i$ with $\|\cos(2\pi r_i\,\cdot)-P_i\|_\infty\le d_i$ on its source interval: use the Taylor polynomial at the midpoint when $d_i<1$, and zero otherwise. The derivative bound $(2\pi r_i)^m$ and $m!\ge(m/e)^m$ justify the Taylor error. Writing $u_i(s)=\cos(2\pi r_i s)$, we have $|P_i|\le2$ and
+\[
+ |u_Lu_R-P_LP_R|\le |u_L-P_L||u_R|+|P_L||u_R-P_R|\le2(d_L+d_R).
+\]
+The product $P_LP_R$ is annihilated by $\eta$. Since the kernel is $4u_Lu_R$, the cosine transform is bounded by $8\|\eta\|_{\rm TV}(d_L+d_R)$ everywhere, and its $L^2(Q_R)$ norm by $16R\|\eta\|_{\rm TV}(2\pi eR/m)^m$. The kernel has $L^2(Q_R)$ norm at most $4R$, so the exterior estimate of \ref{int:repair-identity} gives \eqref{int:r2d-bound} (even with $8,64$ in place of $12,96$). This argument needs no restriction on $2\pi eR/m$.
+\end{proof}
+
+\begin{result}[continuous-spin integer-degeneracy attainment to $-O(\log c')$]{Theorem}\label{int:cont-spin}
+
+There exist constants $c_4,C_4<\infty$ (not effective: they are inherited from \ref{s4:S4}, whose proof argues by contradiction with normal families) such that for every $c\ge c_4$ ($c'=c-1$),
+\begin{equation}\label{int:cont-spin-eq}
+ \frac{c'}{\Lambda_V}+\Aopt c'^{1/3}-C_4\log c'
+ \;\le\;\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb Z}(c)
+ \;\le\;\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb R}(c)
+ \;\le\;\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}+c_0^*+O(c'^{-1/3}).
+\end{equation}
+In particular integrality of the degeneracies, with continuous spin, costs at most $O(\log c')$ in the optimal dimension gap, and nothing at orders $c'$ and $c'^{1/3}$; moreover, for every $c\ge c_4$, the supremum $\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb Z}(c)$ is attained (\ref{int:obstr}(b)). The lower bound also holds with the additional requirement of left--right swap invariance; equality of the unrestricted and swap-invariant finite-charge optima is not asserted.
+\end{result}
+
+\begin{proof}
+The upper chain is the inclusion of integer spectra in positive crossing measures together with the spinless comparison (\ref{sd:SD} and \ref{cts:transfer}). For the lower bound, let $c_1$ and $C_-$ be the constants of \ref{s4:S4}, put $C_4:=C_-+2$, and set $T_{\log}:=\bar\xi c'+\Aopt c'^{1/3}-(C_-+1)\log c'$, so that $T_{\log}<T_-(c)$ for $c\ge c_1$ and, by \eqref{s4:eSlack}, every nonzero $\Phi\in\overline{\mathcal A}_{\mathrm{spin}}$ with $\Phi\ge0$ on $\Omega_{\mathrm L}(T_{\log})$ satisfies $-\Phi_{\mathrm{vac}}>c'^{-1}M_2[\Phi]$. Take $c\ge\max(c_1,40)$ so large that $a:=c'/12\ge a_4$, where $a_4$ is a constant fixed by the finitely many ``large $a$'' conditions below, and $0.30\,a\le T_{\log}\le0.32\,a$ (since $12\bar\xi=\frac{4}{\pi^2}(\operatorname{arcsinh}1)^2\simeq0.314833$). We construct an exact integer-degeneracy crossing spectrum on $\Omega_{\mathrm L}(T_{\log}-\frac12)$; it lies in $\Omega_{\mathrm L}(T_{\log}-1)$.
+
+\emph{Step~1 (staircase support and everywhere-positive reserve).}
+Set $N_0:=\lceil 4\sqrt{2T_{\log}}\rceil\in\mathbb Z_{\ge1}$, $h_0:=1/N_0$, $R_*:=\lceil\sqrt{2T_{\log}}\rceil+1\in\mathbb Z_{\ge1}$, and $p_0:=\lfloor N_0\sqrt{T_{\log}}\rfloor-1\in\mathbb Z_{\ge1}$. Partition $[0,\infty)^2$ into the half-open fine squares $C_{p,q}^{(0)}:=[ph_0,(p+1)h_0)\times[qh_0,(q+1)h_0)$ ($p,q\in\mathbb Z_{\ge0}$), and define the index set
+\[
+ \mathcal I_0:=\bigl\{(p,q)\in\mathbb Z_{\ge0}^2:\ ((p+1)h_0)^2+((q+1)h_0)^2>2T_{\log}\bigr\},
+ \qquad
+ X:=\bigsqcup_{(p,q)\in\mathcal I_0} C_{p,q}^{(0)}.
+\]
+The set $\mathcal I_0$ is swap-symmetric and upward-closed ($(p,q)\in\mathcal I_0\implies(p+1,q),(p,q+1)\in\mathcal I_0$). By upward closure, $X$ is also the union of the closed squares $\overline{C_{p,q}^{(0)}}$ with $(p,q)\in\mathcal I_0$: the upper and right faces belong to neighbouring allowed squares. This union is locally finite, hence $X$ is closed. Moreover:
+\begin{itemize}
+\item $\Omega_{\mathrm L}(T_{\log})\subset X$: if $r_L^2+r_R^2\ge 2T_{\log}$ and $(r_L,r_R)\in C_{p,q}^{(0)}$, then $((p+1)h_0)^2+((q+1)h_0)^2>r_L^2+r_R^2\ge 2T_{\log}$;
+\item $X\subset\Omega_{\mathrm L}(T_{\log}-\frac12)$: for $(r_L,r_R)\in C_{p,q}^{(0)}$ with $(p,q)\in\mathcal I_0$, the Euclidean triangle inequality gives $\sqrt{r_L^2+r_R^2}\ge\sqrt{(ph_0)^2+(qh_0)^2}>\sqrt{2T_{\log}}-\sqrt2\,h_0$, so $r_L^2+r_R^2>2T_{\log}-4h_0\sqrt{T_{\log}}\ge 2T_{\log}-\frac{1}{\sqrt2}>2(T_{\log}-\frac12)$;
+\item writing $Q_r^-:=[0,r)^2$ and $Q_r:=[0,r]^2$, we have $Q_{p_0h_0}^-\cap X=\emptyset$ (since $p,q\le p_0-1\implies((p+1)h_0)^2+((q+1)h_0)^2\le 2(p_0h_0)^2<2T_{\log}$) and $[0,\infty)^2\setminus Q_{R_*}^-\subset X$ (since $\max(r_L,r_R)\ge R_*\implies r_L^2+r_R^2\ge R_*^2>2T_{\log}$).
+\end{itemize}
+
+Set $\delta(a):=a^{1/7}/(50c')=1/(600a^{6/7})$ and let $\sigma_0$ be the positive swap-symmetric measure $\mathbf 1_X(r_L,r_R)\,W_{1/8}(r_L,r_R)\,dr_Ldr_R$ (pushed forward to $(t_L,t_R)=(\frac12r_L^2,\frac12r_R^2)$). Because $W_{1/8}(r_L,r_R)\le\cosh(2\pi\sqrt a\,r_L)\cosh(2\pi\sqrt a\,r_R)$, $e^{-\pi b(r_L^2+r_R^2)}W_{1/8}$ is integrable for every $b>0$, and hence $\sigma_0$ has all positive diagonal Laplace bounds. For every nonzero $\Phi\in\overline{\mathcal A}_{\mathrm{spin}}$ with $\Phi\ge0$ on $X$, we have $\Phi\ge0$ on $\Omega_{\mathrm L}(T_{\log})\subset X$, so \eqref{s4:eSlack} and \ref{int:axis-trace} yield
+\[
+ -\Phi_{\vac}\;>\;c'^{-1}M_2[\Phi]\;\ge\;\delta(a)\iint_{[0,\infty)^2}|\Phi|\,W_{1/8}\,dr_Ldr_R\;\ge\;\delta(a)\iint_X\Phi\,d\sigma_0.
+\]
+Applying this to the radial majorant $\Phi_h$ at $T_0=1$ gives
+$C_0-\delta(a)\int\Phi_h\,d\sigma_0>0$; its integrability follows from
+$\int|\Phi_h|\,d\sigma_0\le J[\Phi_h]<\infty$ by \ref{sd:M}.
+The inequality also holds for every finite swap-symmetrised odd
+Laguerre test, with the non-strict inequality for the zero test. With weights $(1/2,1/2)$ and
+the Virasoro product source, \ref{dsl:reserve} therefore supplies a
+positive swap-symmetric crossing measure $\nu^{(0)}$ on $X$ satisfying
+\eqref{sd:eSD1} and dominating $\delta(a)\sigma_0$, i.e.\ the required
+uniform reserve $\nu^{(0)}\ge\delta(a)W_{1/8}(r_L,r_R)\,dr_Ldr_R$ on $X$.
+In particular its diagonal Laplace transforms are finite, and
+\ref{sd:P} gives $\int\Phi_h\,d\nu^{(0)}=C_0$ at $T_0=1$.
+
+\emph{Step~2 (2D counting bound, shell invariants, and exact $2h\times 2h$ square atomisation).}
+Pushing $\nu^{(0)}$ forward by $(t_L,t_R)\mapsto E=t_L+t_R$ yields a spinless Virasoro ($w=1$) crossing measure on $[T_{\log}-\frac12,\infty)$ (setting $\beta_L=\beta_R$ in \eqref{sd:eSD1}). Since $T_{\log}-\frac12\ge1$ and $Q_R=[0,R]^2\subset\{E=\frac12(r_L^2+r_R^2)\le R^2\}$, \eqref{int:counting} (with $w=1$, $B=R^2$) gives the two-dimensional counting bound
+\begin{equation}\label{int:2d-counting}
+ \nu^{(0)}(Q_R)\;\le\;\nu^{(0)}(\{E\le R^2\})\;\le\;2R\,e^{6\pi a+4\pi\sqrt a\,R}\qquad(R\ge1).
+\end{equation}
+
+Define the shell radii $r_k$, widths $h_k:=r_k-r_{k-1}$ and repair radii $\widetilde R_k:=\max(R_*+1,r_{k+1})$ by $K_0:=N_0R_*-p_0$,
+\[
+ r_k:=(p_0+k)h_0\quad(0\le k\le K_0,\ h_k=h_0),\qquad
+ r_k:=R_*+(k-K_0)\quad(k>K_0,\ h_k=1),
+\]
+and the half-open L-shaped shells $L_k:=Q_{r_k}^-\setminus Q_{r_{k-1}}^-$ ($k\ge1$). Take moment orders $M_k:=\lceil 300(a+\widetilde R_k^2)/\log(a+\widetilde R_k^2)\rceil$, using the default budget of \ref{int:shell-inv}. Note that $Q_{r_0}^-\cap X=\emptyset$, $[0,\infty)^2\setminus Q_{r_0}^-=\bigsqcup_{k\ge1}L_k$, $[0,\infty)^2\setminus Q_{\widetilde R_k}\subset X\setminus Q_{r_{k+1}}^-$ for every $k\ge1$ (since $\widetilde R_k\ge\max(R_*+1,r_{k+1})$), and for each $k\ge1$, $X\cap L_k$ is an exact finite disjoint union of half-open grid squares $C_{p,q}^{(k)}:=[ph_k,(p+1)h_k)\times[qh_k,(q+1)h_k)$ with $\max(p,q)=M^{(k)}:=r_{k-1}/h_k\in\mathbb Z_{\ge1}$ (for $k>K_0$, every such unit square lies in $[0,\infty)^2\setminus Q_{R_*}^-\subset X$).
+
+We apply \ref{int:shell-inv} on $X$ with relative open exhaustion $\Omega_k:=X\cap Q_{r_k}^-$ (so $S_k=X\cap L_k$, $E_k=X\setminus Q_{r_k}^-$, $\overline{\Omega_{k+1}}\setminus\Omega_{k-1}\subset X\cap(Q_{r_{k+1}}\setminus Q_{r_{k-1}}^-)$), crossing tests $K_{\boldsymbol\beta}=X_{\boldsymbol\beta}$ with targets $c_{\boldsymbol\beta}=-X_{\boldsymbol\beta,\vac}$, envelopes $e_{\boldsymbol\beta}(r_L,r_R)=e^{-\pi(\beta_Lr_L^2+\beta_Rr_R^2)}$ ($\beta_L,\beta_R>0$), and reserve measure $\rho_{\mathrm{res}}=W_{1/8}(r_L,r_R)\mathbf 1_X\,dr_Ldr_R$ at $\delta=\delta(a)$.
+
+\emph{Inductive step $k-1\to k$ ($k\ge1$).}
+Assume (i)--(iv) of \ref{int:shell-inv} at stage $k-1$. If $X\cap L_k=\emptyset$, the cell family is empty and the step holds trivially. Otherwise order the squares $C_{p,q}^{(k)}\subset X\cap L_k$ ($\max(p,q)=M:=M^{(k)}$) as: the vertical edge $(M,0),\dots,(M,M-1)$ (increasing $q$), the horizontal edge $(0,M),\dots,(M-1,M)$ (increasing $p$), and finally the corner $(M,M)$. Initialise a running measure $\tilde\lambda:=\lambda^{(k-1)}$. When processing $C_{p,q}^{(k)}$, form the exact $2h_k\times 2h_k$ closed square
+\[
+ \widetilde C_{p,q}^{(k)}:=[ph_k,(p+2)h_k]\times[qh_k,(q+2)h_k]
+ \;\subset\;X\cap\bigl(Q_{r_{k+1}}\setminus Q_{r_{k-1}}^-\bigr),
+\]
+which lies in $X$ because $X$ is upward-closed, and inside $Q_{r_{k+1}}$ because $r_k+h_k\le r_{k+1}$ (with equality for $k\ne K_0$, and $R_*+h_0<R_*+1=r_{K_0+1}$ at the fine-to-coarse transition $k=K_0$). Every point of $\widetilde C_{p,q}^{(k)}$ is a limit of its interior points in $\Omega_{k+1}$, so the cell is in the required relative closure. Notice that all three future subsquares $C_{p+1,q}^{(k)},C_{p,q+1}^{(k)},C_{p+1,q+1}^{(k)}$ come strictly after $C_{p,q}^{(k)}$ (either later in $L_k$ or in $L_{k+1}$), and $C_{p+1,q+1}^{(k)}$ \emph{always} lies in $L_{k+1}$ (since $\max(p+1,q+1)=M+1$). Define the piece extracted from $\tilde\lambda$ on $\widetilde C_{p,q}^{(k)}$ by
+\[
+ \mu_{p,q}:=\tilde\lambda\big|_{C_{p,q}^{(k)}}+\frac{1}{16}\delta(a)W_{1/8}\Bigl(\mathbf 1_{C_{p+1,q}^{(k)}}+\mathbf 1_{C_{p,q+1}^{(k)}}\Bigr)dr_Ldr_R
+           +\left(\frac{1}{16}+\alpha_{p,q}\right)\delta(a)W_{1/8}\mathbf 1_{C_{p+1,q+1}^{(k)}}\,dr_Ldr_R,
+\]
+with $\alpha_{p,q}\in[0,\frac{1}{16})$ chosen so that $\mu_{p,q}(\widetilde C_{p,q}^{(k)})\in\mathbb Z_{\ge1}$ (possible once $\frac{1}{16}\delta(a)\iint_{C_{p+1,q+1}^{(k)}}W_{1/8}\ge 1$, verified below), and update $\tilde\lambda\leftarrow\tilde\lambda-\mu_{p,q}$.
+
+We check the borrow counts. Any square $C_{p,q}^{(k)}\subset X\cap L_k$ is borrowed from by at most two earlier squares of $L_k$ (at most $(M,q-1)$ on the vertical edge, $(p-1,M)$ on the horizontal edge, and $(M,M-1),(M-1,M)$ at the corner), each taking $\frac{1}{16}\delta(a)W_{1/8}$; hence when $C_{p,q}^{(k)}$ is reached, $\tilde\lambda|_{C_{p,q}^{(k)}}\ge(\frac58-\frac{2}{16})\delta(a)W_{1/8}=\frac12\delta(a)W_{1/8}$, so $\mu_{p,q}\ge\frac{1}{16}\delta(a)W_{1/8}\,dr_Ldr_R$ throughout $\widetilde C_{p,q}^{(k)}$ and $\tilde\lambda$ stays nonnegative. Each half-open buffer subsquare in $L_{k+1}$ is used by at most two cells with $C_{p,q}^{(k)}\subset L_k$: one via $C_{p+1,q}^{(k)}$ or $C_{p,q+1}^{(k)}$ (borrowing $\frac{1}{16}$) and one via $C_{p+1,q+1}^{(k)}$ (borrowing $<\frac18$), for a total of strictly less than $\frac{3}{16}\delta(a)W_{1/8}$ (including on the strip $Q_{R_*+h_0}^-\setminus Q_{R_*}^-\subset L_{K_0+1}$ at the transition $k=K_0$, while the rest of $L_{K_0+1}$ loses zero). Thus after all cells of $X\cap L_k$ are processed, $\tilde\lambda=0$ on $Q_{r_k}^-$, $\tilde\lambda\ge(\frac78-\frac{3}{16})\delta(a)W_{1/8}>\frac58\delta(a)W_{1/8}$ on $X\cap L_{k+1}$, and $\tilde\lambda=\lambda^{(k-1)}$ on $X\setminus Q_{r_{k+1}}^-$.
+
+\emph{Reserve floor.} We show uniformly in the shells that the density on the rescaled square $[-1,1]^2$ is at least $32(M_k+1)^{13/2}$, the explicit floor of \ref{int:cheb2d-explicit}. Put $Y=\max(\sqrt a,r_{k-1})$. The definitions of the fine and coarse grids give $h_k\ge1/(5\sqrt a)$ and $\widetilde R_k\le3Y$ for large $a$ (use $0.30a\le T_{\log}\le0.32a$). Also $r_L+r_R\ge\max(\sqrt{2T_{\log}-1},r_{k-1})\ge Y/2$ throughout $\widetilde C_{p,q}^{(k)}$. Thus, after rescaling by the half-width $h_k$, the density floor is
+\[
+ W_0:=\frac{\delta(a)h_k^2}{16}\min_{\widetilde C_{p,q}^{(k)}}W_{1/8}
+ \ge \frac{1}{960000}\,a^{-13/7}\exp\!\left(\frac{\pi}{4}\sqrt a\,Y\right).
+\]
+The same lower bound applies to the available rounding mass $\frac1{16}\delta(a)\int_{C_{p+1,q+1}^{(k)}}W_{1/8}\,dr_Ldr_R$. Since $M_k+1\le300(a+\widetilde R_k^2)+2\le3002Y^2$ and $a\le Y^2$, the ratio $W_0/[32(M_k+1)^{13/2}]$ tends to infinity uniformly in $Y\ge\sqrt a$ as $a\to\infty$: its logarithm is bounded below by $\frac\pi4\sqrt a\,Y-O(1+\log Y)$. This proves the required floor (and the rounding-mass condition), without separate fine/coarse estimates.
+Applying \ref{int:cheb2d-explicit} on each $\widetilde C_{p,q}^{(k)}$ yields a finitely supported positive integer-weighted atomic measure $\sigma_{p,q}$ on $\widetilde C_{p,q}^{(k)}$ matching all bivariate moments of $\mu_{p,q}$ through bi-degree $(M_k,M_k)$.
+
+\emph{Exterior repair via \ref{int:cos2d-repair}.}
+Set $R:=\widetilde R_k=\max(R_*+1,r_{k+1})\ge 2$, $S:=a+R^2$, $H:=a+\sqrt a\,R$, $m_k:=M_k+1>300S/\log S$, and $\eta_{p,q}:=\sigma_{p,q}-\mu_{p,q}$. Each $\widetilde C_{p,q}^{(k)}$ has side $2h_k\le 2$ inside $Q_{r_{k+1}}\subset Q_R$, so it sits inside the $2\times 2$ subsquare $[a_L,a_L+2]\times[a_R,a_R+2]\subset Q_R$ with $a_L:=\min(ph_k,R-2)\ge0$, $a_R:=\min(qh_k,R-2)\ge0$. Put
+\[
+ \Sigma^{(k)}:=\Sigma^{(k-1)}+\sum_{(p,q)}\sigma_{p,q},\qquad
+ \lambda^{(k)}:=\tilde\lambda+\sum_{(p,q)}\varrho_R^{\mathrm{2D}}[\eta_{p,q}](r_L,r_R)\mathbf 1_{[0,\infty)^2\setminus Q_R}\,dr_Ldr_R,
+\]
+where the sums run over $C_{p,q}^{(k)}\subset X\cap L_k$. Since $[0,\infty)^2\setminus Q_R\subset X\setminus Q_{r_{k+1}}^-$, the repair density adds zero on $Q_{r_{k+1}}$ and never leaves $X$, and $\nu^{(k)}=\nu^{(k-1)}+\sum_{(p,q)}\mathcal D_R^{\mathrm{2D}}[\eta_{p,q}]$ satisfies exact two-temperature crossing \eqref{sd:eSD1} by \ref{int:cos2d-repair}. Because the $\mu_{p,q}$ are successively subtracted from $\lambda^{(k-1)}|_{Q_{r_{k+1}}}$ while keeping $\tilde\lambda\ge0$, we have $\sum_{(p,q)}\mu_{p,q}\le\lambda^{(k-1)}|_{Q_R}\le\frac98\nu^{(0)}|_{Q_R}$; as $\sigma_{p,q}(\widetilde C_{p,q}^{(k)})=\mu_{p,q}(\widetilde C_{p,q}^{(k)})$, \eqref{int:2d-counting} gives
+\[
+ \sum_{(p,q)}\|\eta_{p,q}\|_{\mathrm{TV}}\;\le\;2\sum_{(p,q)}\mu_{p,q}(\widetilde C_{p,q}^{(k)})\;\le\;\frac94\nu^{(0)}(Q_R)\;\le\;\mathcal N_k:=5R\,e^{6\pi a+4\pi\sqrt a\,R}.
+\]
+For large $a$, $\log\mathcal N_k\le27S$ and $\log(48\mathcal N_k)\le28H$. Since $k\le K_0+(r_k-R_*)_+\le3a+R$ and $\log(1/\delta(a))\le a$, the half-budget satisfies $2^{-k-4}\delta(a)\ge e^{-4H}$. Also $\frac{2\pi eR}{m_k}\le\frac{2\pi e\log S}{300\sqrt{S}}\le S^{-1/3}<1$ for sufficiently large $a$. By \eqref{int:r2d-bound} and the triangle inequality, on $[0,\infty)^2\setminus Q_R$ each of the two terms of $\bigl|\sum_{(p,q)}\varrho_R^{\mathrm{2D}}[\eta_{p,q}](r_L,r_R)\bigr|$ is bounded by $2^{-k-4}\delta(a)W_{1/8}(r_L,r_R)$:
+\begin{enumerate}
+\item \emph{Interior-inverse term.} Using $\|(A_R^{\mathrm{2D}})^{-1}\|\le 256\pi^2R^4e^{8\pi R^2}$, $(2\pi eR/m_k)^{m_k}\le S^{-m_k/3}\le e^{-100S}$, and $W_{1/8}\ge 1$ everywhere on $[0,\infty)^2$, the logarithm of $96R^2\|(A_R^{\mathrm{2D}})^{-1}\|\mathcal N_k(2\pi eR/m_k)^{m_k}$ is at most $(8\pi+27-100)S+O(1+\log R)\le-44S\le-4H$ (since $2H\le3S$), so this term is at most $2^{-k-4}\delta(a)W_{1/8}$.
+\item \emph{Direct transform term.} By \eqref{int:weighted-power} with $q=m_k$ and $\lambda=\pi\sqrt a/2$, the maximum of $e^{-\lambda r}(2\pi er/m_k)^{m_k}$ is $(4/\sqrt a)^{m_k}$. Since $W_{1/8}\ge\frac12e^{\lambda r_i}$ for either coordinate, the direct term divided by $W_{1/8}$ is at most $48\mathcal N_k(4/\sqrt a)^{m_k}$. By \eqref{int:log-shell}, $m_k\log a\ge150H$. For large $a$, $(4/\sqrt a)^{m_k}\le a^{-m_k/3}\le e^{-50H}$, so this term is at most $e^{-22H}\le2^{-k-4}\delta(a)$.
+\end{enumerate}
+Thus $\bigl|\sum_{(p,q)}\varrho_R^{\mathrm{2D}}[\eta_{p,q}]\bigr|\le 2^{-k-3}\delta(a)W_{1/8}$ on $[0,\infty)^2\setminus Q_R\subset E_{k+1}$, verifying hypothesis~(2) of \ref{int:shell-inv}. Finally, for any $\beta_L,\beta_R>0$ and any $(r_L,r_R),(r_L',r_R')\in\widetilde C_{p,q}^{(k)}$, we have $r_L'\le r_L+2$ and hence $(r_L')^2\le 2r_L^2+8$ (since $2r_L^2+8-(r_L+2)^2=(r_L-2)^2\ge0$, and likewise for $r_R'$), so
+\[
+ e^{-\pi(\beta_Lr_L^2+\beta_Rr_R^2)}\;\le\;e^{4\pi(\beta_L+\beta_R)}\,e^{-\frac{\pi}{2}(\beta_Lr_L'^2+\beta_Rr_R'^2)},
+\]
+verifying the uniform cell comparison in~\ref{int:shell-inv}(3) with $\boldsymbol\beta'=\boldsymbol\beta/2$. By \ref{int:shell-inv}, $\nu_{\mathbb Z}:=\lim_{k\to\infty}\Sigma^{(k)}$ is an exact integer-degeneracy continuous-spin crossing spectrum on $X\subset\Omega_{\mathrm L}(T_{\log}-\frac12)$, giving $\Delta_{\mathrm{best}}^{\mathrm{L},\mathbb Z}(c)\ge a+T_{\log}-\frac12\ge\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}-C_4\log c'$.
+
+For the swap-invariant version, perform the same construction starting from half the real reference spectrum and with half the crossing source and half the reserve coefficient. The counting upper bounds are unchanged or improved, and the reserve lower bounds, reduced by a factor of two, still exceed the polynomial moment-matching floors uniformly in the shells after increasing $a_4$. The relative borrowing and repair estimates are unchanged (or follow with an extra fixed factor of two in the repair margins). This produces an integer-degeneracy spectrum $\sigma$ with half the source. If $\iota(t_L,t_R)=(t_R,t_L)$, then $\sigma+\iota_*\sigma$ has the full crossing source, positive integer degeneracies, the same gap lower bound and swap invariance. In particular this does not rely on averaging two integer spectra, which could produce half-integer weights.
+\end{proof}
+
+\begin{remarkx}[what is and is not claimed]{Remark}
+The continuous-spin spectra of \ref{int:cont-spin} have exponentially large multiplicities and dimensions that are not quantised, as in \ref{int:main}; the spin $t_L-t_R$ is a free real parameter, so they are not partition functions of a modular-invariant theory with integer spins. The lattice statement \ref{int:int-spin}, with integer spin on the full modular lattice, has the weaker remainder $o(c'^{1/3})$ under the ISL enclosure inputs, with self-contained band inversion. Whether the $O(1)$ constant $c_0^*$ is shifted by spin, with or without integrality, is not decided here: this requires first improving the continuous-spin lower remainder of \ref{s4:S4} from $-O(\log c')$ to $O(1)$.
+\end{remarkx}

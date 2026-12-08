@@ -1,0 +1,3 @@
+PASS: seven exact penalty and angular derivative identities
+PASS: direct comparison losses <= 2569/3000, 9139/12000, both below 9/10
+ALL TIP COMPARISON CHECKS PASSED

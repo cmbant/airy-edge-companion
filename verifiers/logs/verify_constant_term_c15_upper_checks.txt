@@ -1,0 +1,11 @@
+[3] Upper-bound checks (Lemmas C10-C14)
+  [3a] Involution err = 4.906e-35; C10(2) capped vs uncapped & C10(3) factor-of-2: PASS
+  [3b] Prefactor & secant q_sub match max err = 2.633e-36; q(q+a) cross-term id=0, C_sub^up(xi_*)=11.63693 (dropping q_sub -> d ~ c'^(-1/3) log^(-3/2)): PASS
+  [3c] Airy midpoint moment tail*K^(1/3) at K=40,160,640: [-0.083526, -0.083657, -0.083689]; C13(2) 2*N_split jump ratio = 0.997129: PASS
+
+[4a] Bookkeeping check (text/table consistency): (exponent, log_power) table parsed from constant_term_slit_strip.tex
+  Parsed cutoffs: delta=K_d c'^(-1) log c', N_split=floor(c_0 c'), j_hole=floor(c'/log c')
+  Verified 6 lower terms (-> -C_- c'^(-1) log c') and 45 upper d-terms:
+    all upper d-terms <= O(c'^(-4/3) log c') (22 tight at c'^(-4/3) log c') -> +C_+ c'^(-1) log c': PASS
+
+PASS: verify_constant_term_c15_upper_checks ([3a], [3b], [3c], [4a])

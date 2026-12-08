@@ -1,0 +1,4 @@
+PASS global plain tip: d0 < 4.356 (160 scalar s-cells)
+  f'' < -111 on [0,.072] (40 x 160 scalar cells, analytic tail)
+  f(D) <= 4.356*D - 55.5*D^2 throughout [0,.072]
+ALL PASS (exact rational)

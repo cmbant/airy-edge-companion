@@ -1,0 +1,24 @@
+    Lemma Z: sup_k |a_k - u_k| k^{4/3} = 0.01786; DLMF 9.9.18 predicts the limit (5/48)(3 pi/2)^{-4/3} = 0.01318
+PASS (Z) |a_k - u_k| <= 0.02 k^{-4/3} (all k <= 6e4); gaps a_k - a_{k+1} in [1.7, 1.9] * k^{-1/3} (|delta| k^{4/3} <= 0.0179; gap k^{1/3} in [1.750, 1.874])
+
+  design (N, eta_*)      E_0        sup_n Pi_n n^{4/3}   sup_{n<=N} Pi_n n^{4/3}/eta_*^2   R_1     E_0/(eta_*^2 S_N + N^{-1/3})
+  (    0, 0.250)       0.33181   0.19802              0.0000                         1.05386  nan
+  (    1, 0.250)       0.33181   0.19802              0.0000                         1.05386  0.418
+  (   10, 0.100)       0.16621   0.10946              3.0102                         1.01240  0.360
+  (   30, 0.020)       0.09546   0.10198              2.9705                         1.00111  0.299
+  (  100, 0.020)       0.06387   0.09848              2.9689                         1.00061  0.296
+  (  300, 0.020)       0.04465   0.09698              2.9685                         1.00048  0.297
+  ( 1000, 0.020)       0.03042   0.09619              2.9683                         1.00044  0.302
+  ( 1000, 0.005)       0.02886   0.09619              2.9670                         1.00004  0.288
+  ( 3000, 0.005)       0.02003   0.09585              2.9669                         1.00003  0.289
+PASS (E1) Pi_n(0) n^{4/3} <= 0.2 for every n <= 6000 in every design (uniform in (N, eta_*): the dominated-convergence bound; the sup is at n = 2, from n >= 100 it is <= 0.10) 
+PASS (E2) Pi_n(0) <= 3.3 eta_*^2 n^{-4/3} for 2 <= n <= N (the displacement of the first N sites vanishes, only the detuning enters; sup at n = 2) 
+PASS (E3) E_0 <= 0.5 (eta_*^2 sum_{n<=N} n^{-4/3} + (N+1)^{-1/3}) over the designs with N >= 1 (max ratio 0.418)
+PASS (E4) R_1 in [0.98, 1.06] for all designs: R_1 >= 1/2 holds with a wide margin 
+PASS (E5) E_0 -> 0 along (N, eta_*) = (30, .02), (300, .02), (3000, .005): 0.0955 > 0.0446 > 0.0200 
+PASS (G) design (N=0, eta_*=0.25): sup |W|(1+|u|)^{3/2}/e(u) on the sampled circles/band = 0.997 at (5.0, np.float64(3.141592653589793)) (W in G_{-3/2}, Corollary D1 applies) 
+PASS (G) design (N=30, eta_*=0.02): sup |W|(1+|u|)^{3/2}/e(u) on the sampled circles/band = 0.615 at (np.float64(33.01149214545084), 'band') (W in G_{-3/2}, Corollary D1 applies) 
+PASS (G) design (N=300, eta_*=0.02): sup |W|(1+|u|)^{3/2}/e(u) on the sampled circles/band = 0.605 at (5.0, np.float64(3.141592653589793)) (W in G_{-3/2}, Corollary D1 applies) 
+PASS (G') design (N=0, eta_*=0.25): sup over circles |u| = r_n through the gaps of sum_k |z_k(u)| = 0.617 <= 2 (so |P| <= e^2 on good circles) 
+PASS (G') design (N=300, eta_*=0.02): sup over circles |u| = r_n through the gaps of sum_k |z_k(u)| = 0.617 <= 2 (so |P| <= e^2 on good circles) 
+ALL CHECKS PASS

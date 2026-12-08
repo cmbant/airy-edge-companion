@@ -1,0 +1,30 @@
+   u_1 = +0.0, u_2 = -3.0: V direct = +0.94707909, closed form = +0.94707917
+   u_1 = +1.5, u_2 = -3.5: V direct = -0.38342825, closed form = -0.38342817
+   u_1 = -1.0, u_2 = -4.0: V direct = -0.63757062, closed form = -0.63757056
+   u_1 = -2.0, u_2 = -4.2: V direct = -0.28200217, closed form = -0.28200212
+   u_1 = +3.0, u_2 = -3.0: V direct = +1.36451624, closed form = +1.36451634
+PASS (1) closed form V = [(a_1-u_1)(a_1-u_2)+(a_2-u_1)(a_2-u_2)]/(a_1-a_2)^2 vs direct quadrature, 5 pairs: max error 1.0e-07 
+   A_opt = 0.276660, c_* = 0.118326, c_*|a_2| = 0.483712, c_*(|a_1|+|a_2|)/2 = 0.380186
+   A_1       A_2^*(Clark)   A_2^D(Dirichlet two-simple)   difference
+   -5.0000   0.2945067     0.3821780               +0.0876713
+   -2.0000   0.3040414     0.3846888               +0.0806474
+   -0.5000   0.3244342     0.3923625               +0.0679283
+   +0.0000   0.3582924     0.4083765               +0.0500842
+   +0.1000   0.3783625     0.4184379               +0.0400754
+   +0.2000   0.4194501     0.4396671               +0.0202170
+   +0.2500   0.4577889     0.4625118               +0.0047229
+   +0.2700   0.4770647     0.4774549               +0.0003903
+   +0.2766   0.4836121     0.4836122               +0.0000001
+PASS (1) A_2^D > A_2^* strictly for A_1 < A_opt (difference > 0 at all nine points), -> 0 at A_1 -> A_opt 
+PASS (1) A_2^D(A_1) at A_1 = -50 is 0.3804 -> c_*(|a_1|+|a_2|)/2 = 0.3802, while A_2^*(-50) = 0.2767 -> A_opt = 0.2767 
+PASS (2) u_1 = +0.3 (alpha = -0.8496): Lambda = psi'(0)/psi(0) - Ai'(0)/Ai(0) + sum(1/z_k - 1/a_k) = +6.22e-10  (raw N=20000 sum: +2.43e-04) 
+PASS (2) u_1 = +1.0 (alpha = -0.7046): Lambda = psi'(0)/psi(0) - Ai'(0)/Ai(0) + sum(1/z_k - 1/a_k) = -5.58e-10  (raw N=20000 sum: +2.44e-04) 
+PASS (2) u_1 = -1.0 (alpha = -1.5518): Lambda = psi'(0)/psi(0) - Ai'(0)/Ai(0) + sum(1/z_k - 1/a_k) = +1.09e-09  (raw N=20000 sum: +2.41e-04) 
+PASS (2) u_1 = -2.0 (alpha = +0.3525): Lambda = psi'(0)/psi(0) - Ai'(0)/Ai(0) + sum(1/z_k - 1/a_k) = +2.83e-08  (raw N=20000 sum: +2.35e-04) 
+   K =    100: log r_K = -3.3360, spread over u in test set = 2.07e-01
+   K =   1000: log r_K = -4.9891, spread over u in test set = 4.13e-02
+   K =  10000: log r_K = -6.5678, spread over u in test set = 8.70e-03
+   K =  20000: log r_K = -7.0371, spread over u in test set = 5.46e-03
+PASS (3) spread of log(W_K/g_alpha) over u decreases with K (2.1e-01 -> 5.5e-03) 
+PASS (3) log r_K ~ slope * log K with slope = -0.684 (predicted -2/3 from delta_k/|a_k| = 1/(3k)) 
+ALL PASS

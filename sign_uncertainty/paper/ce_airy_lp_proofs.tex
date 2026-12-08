@@ -1,0 +1,1025 @@
+
+\section{The limiting Airy program and the sharp shell coefficient: proofs}\label{sec:airy-lp-proofs}
+
+This section proves \ref{thm:airy-square-attained}, \ref{thm:ce-airy-transfer} and \mainref{thm:ce-canonical-iff}
+(the statements are in Section~\ref{sec:ce-airy-lp} above
+and Section~\mainref{sec:ce-canonical-iff} of the article).
+We write $e(z)=\exp(-\tfrac43\operatorname{Re}z^{3/2})$,
+$L_H(y)=\int_{\mathbb R}H(u)e^{yu}\,du$ and
+$\mathscr L_y(H)=e^{-y^3/12}L_H(y)$, so that $\widetilde H(iy)=k\mathscr L_y(H)$ with $k=2^{2/3}$;
+by \mainref{gt:3.1}, $|\mathscr L_y(H)|\le\|H\|_1$ for $y\ge0$ and $H\in\mathcal G$.
+Let $a_1>a_2>\cdots$ be the Dirichlet Airy zeros, $A_n:=|a_n|\ge|a_1|>2$,
+$a_1'>a_2'>\cdots$ the zeros of $\Ai'$, and
+\[
+ f_n(u):=\frac{\Ai(u)^2}{u-a_n},\qquad
+ g_n(u):=\frac{\Ai(u)^2}{(u-a_n)^2},\qquad
+ g_1'(u):=\frac{\Ai'(u)^2}{(u-a_1')^2}.
+\]
+Here the prime on $g_1'$ designates the $\Ai'$ cardinal square,
+not differentiation of $g_1$.
+We use the weak and strict-site witnesses of (\mainref{eq:ce-witness}), with cutoffs
+$u_{\rm LP}(s)$ and $u_{\rm sh}(s)$ for the finite site set $s$.
+For the top $m-1$ sites of strict Hermite--Biehler data we omit $s$.
+
+\subsection{Elementary tools}
+
+\begin{result}[The cardinal seeds $f_n,g_n$]{Lemma}\label{lem:al-seeds}
+For every $n\ge1$, $f_n,g_n\in\mathcal R_{\mathrm{Ai}}^{\mathrm{gen}}$, $g_n\ge0$ on $\mathbb R$, and
+\[
+ \int_{\mathbb R}f_n=0,\quad\int_{\mathbb R}g_n=1,\quad
+ \beta_\infty(-f_n)=1,\quad\beta_\infty(g_n)=0,\quad
+ \beta_+(f_n)=1,\quad\beta_+(g_n)=0 .
+\]
+Also $\int g_1'=|a_1'|$, $\beta_\infty(g_1')=1$ and $\beta_+(g_1')=1$.
+\end{result}
+\begin{proof}
+At $a_n$ the double zero of $\Ai^2$ cancels the pole, so $f_n,g_n$ are entire; they have the form
+(\mainref{e22}) with $R_{00}=1/(u-a_n)$, respectively $(u-a_n)^{-2}$, and $R_{01}=R_{11}=0$, so they lie in
+$\mathcal R_{\mathrm{Ai}}^{\mathrm{gen}}$. For $-f_n$ one has $R_{00}(-x)=1/(x-A_n)=x^{-1}+O(x^{-2})$,
+so $\beta_{00}(-f_n)=1$, $\beta_{11}(-f_n)=0$ and $\beta_\infty(-f_n)=1$; for $g_n$,
+$R_{00}(-x)=O(x^{-2})$, so $\beta_\infty(g_n)=0$. On the positive axis
+$R_{00}=u^{-1}+O(u^{-2})$ for $f_n$ and $O(u^{-2})$ for $g_n$, which gives the values of
+$\beta_+$ by \eqref{eq:ce-beta-plus}. Airy quadrature (\mainref{ap:thmQ}(4)) gives
+$\int f_n=\sum_kf_n(a_k)/\Ai'(a_k)^2=0$, since $f_n(a_k)=0$ for every $k$, and
+$\int g_n=g_n(a_n)/\Ai'(a_n)^2=1$, since $g_n(a_k)=0$ for $k\ne n$ and $g_n(a_n)=\Ai'(a_n)^2$.
+The facts on $g_1'$ are \mainref{lem:airy-seed-floor}(1) and (\mainref{e23}).
+\end{proof}
+
+\begin{result}[Regularization in the Airy class]{Lemma}\label{lem:al-smooth}
+Fix a real even $\varphi\in C_c^\infty(-1,1)$ with $\varphi\ge0$ and $\int\varphi=1$. For $H\in\mathcal G$
+and $\epsilon\in(0,1]$ put
+\begin{equation}\label{eq:al-smooth}
+ m_\epsilon(z)=\int_{-1}^1\varphi(t)\cosh(\epsilon t\sqrt z)\,dt,\qquad
+ M_\epsilon=m_\epsilon^2,\qquad
+ H_\epsilon(z)=M_\epsilon(z)H(z+2\epsilon).
+\end{equation}
+Then $H_\epsilon\in\mathcal G\cap\mathcal S(\mathbb R)$, $H_\epsilon\to H$ locally uniformly and in
+$L^1(e^{Yu_+}du)$ for each fixed $Y\ge0$ as $\epsilon\downarrow0$, and for every $s>0$
+\begin{equation}\label{eq:al-shift-bound}
+ \sup_{0<\epsilon\le1}\|H_\epsilon\|_1<\infty,\qquad
+ |\mathscr L_y\bigl(H_\epsilon(\cdot+s)\bigr)|\le C_He^{-sy}\quad(y\ge0).
+\end{equation}
+\end{result}
+\begin{proof}
+The cosine series makes $m_\epsilon$ an entire function of $z$, real on $\mathbb R$. On $u=-x\le0$,
+$m_\epsilon(-x)=\int\varphi(t)\cos(\epsilon t\sqrt x)\,dt$ is the Fourier transform of $\varphi$ at
+$\epsilon\sqrt x$, so $0\le M_\epsilon\le1$ there and $M_\epsilon$ and all its derivatives decay faster
+than any power of $x$. On $\mathbb C$, $|M_\epsilon(z)|\le\exp(2\epsilon\operatorname{Re}\sqrt z)$.
+Since $\operatorname{Re}(z+s)^{3/2}$ is nondecreasing in $s\ge0$, with derivative
+$\frac32\operatorname{Re}(z+s)^{1/2}\ge\frac32\operatorname{Re}z^{1/2}$, we have
+$e(z+2\epsilon)/e(z)\le\exp(-4\epsilon\operatorname{Re}\sqrt z)$. Hence
+$|H_\epsilon(z)|\le C(1+|z|)^Ne(z)\exp(-2\epsilon\operatorname{Re}\sqrt z)$ which gives the required complex growth. On the real axis $H_\epsilon$ is a Schwartz function: on the negative axis
+$M_\epsilon$ and its derivatives decay faster than any power while the derivatives of $H$ have at most
+polynomial growth (Cauchy's estimate on discs of radius comparable to $(1+|x|)^{-1/2}$, on which $e(z)$ varies by a
+bounded factor); on the positive axis the Airy decay persists. In particular $H_\epsilon\in\mathcal G$. Local uniform convergence
+follows from $M_\epsilon\to1$ on compact sets. On $u\le0$, use
+$|M_\epsilon|\le1$, $L^1$ continuity of translation of $H$, and
+dominated convergence for $(M_\epsilon-1)H$. On $u\ge0$ the
+complex envelope above gives an integrable bound after multiplication
+by $e^{Yu}$, uniformly for $0<\epsilon\le1$. This proves the
+weighted $L^1$ convergence and the uniform mass bound. Finally
+$\mathscr L_y(H_\epsilon(\cdot+s))=e^{-sy}\mathscr L_y(H_\epsilon)$,
+and the Airy Paley--Wiener bound \mainref{gt:3.1} gives
+$|\mathscr L_y(H_\epsilon)|\le\|H_\epsilon\|_1$.
+This last bound is for the signed Laplace transform, not the
+absolute Laplace moment.
+\end{proof}
+
+\begin{result}[A positive-axis reference function]{Lemma}\label{lem:al-reference-positive}
+Put
+\begin{equation}\label{eq:al-reference-positive}
+ J_0(u)=g_1(u)+g_1'(u).
+\end{equation}
+Then $J_0\in\mathcal G$ is positive on $\mathbb R$, and
+\begin{equation}\label{eq:al-reference-positive-bounds}
+\begin{gathered}
+ J_0(u)\asymp(1+u)^{-3/2}e^{-\frac43u^{3/2}}\ \ (u\ge0),\qquad
+ \mathscr L_y(J_0)\asymp(1+y)^{-5/2}\ \ (y\ge0).
+\end{gathered}
+\end{equation}
+\end{result}
+\begin{proof}
+The functions $g_1,g_1'$ are nonnegative with no common real zero. The positive-axis leading
+term of $J_0$ is that of $g_1'$, namely $u^{-3/2}e^{-\frac43u^{3/2}}/(4\pi)$.
+The large-height estimate is \mainref{lem:airy-laplace-general}(2) with $p=3/2$, and positivity and continuity handle bounded $y$. We also record the completed-cube identity used below:
+\begin{equation}\label{eq:al-completed-cube}
+ yt^2-\tfrac43t^3-\tfrac{y^3}{12}=-\tfrac43\bigl(t-\tfrac y2\bigr)^2\bigl(t+\tfrac y4\bigr).
+\end{equation}
+\end{proof}
+
+\begin{result}[Positive-mass shell buffer]{Lemma}\label{lem:airy-shell-buffer}
+Let $(P,Q)$ be strict Hermite--Biehler data with top zeros $t_1>t_2>\cdots$ and let $v<t_m$. There is $B\in\mathcal G$
+with $B<0$ on $(-\infty,v]$ and at $t_1,\dots,t_{m-1}$, $L_B(0)>0$, and $L_B(y)>0$ for all sufficiently
+large $y$.
+More generally, choose any $m$ distinct node indices $J$, put
+$t_*=\min_{j\in J}t_j$, and take any fixed finite set $S$ of nodes
+other than $t_*$. The same assertion holds at every $v<t_*$ with
+$B<0$ on $S$.
+\end{result}
+\begin{proof}
+Write $G_J=N^2/\prod_{j\in J}(t_j-u)$ and $C_J=G_J/(t_*-u)$;
+the original case has $J=\{1,\ldots,m\}$ and $S=\{t_1,\ldots,t_{m-1}\}$.
+The generalized terminal-cardinal computation in
+\mainref{lem:hb-seed-mass} gives $G_J,C_J\in\mathcal G$,
+$\int G_J=0$ and $I_J:=\int C_J>0$.
+For $0<\eta<t_*-v$ and sufficiently small $\eta'>0$ the function
+$B_0=-G_J+\eta C_J-\eta'J_0$ has positive integral. The first two terms sum to
+$(u-t_*+\eta)C_J$, which is nonpositive for $u\le t_*-\eta$ since $C_J\ge0$ there.
+Both terms vanish at every node other than $t_*$. Thus $B_0<0$ on
+$(-\infty,t_*-\eta]$ and on $S$.
+Choose $s>0$ small so that $B_0(\cdot+s)$ keeps these signs at the sites and on $(-\infty,v]$.
+Positive translation preserves $\mathcal G$ and the integral. Since $t_*\le t_m\le a_1$,
+choose $v<d<a_1$ and put
+\[
+ B_1(u)=(u-d)g_1(u)=(u-d)\Bigl(\frac{\Ai(u)}{u-a_1}\Bigr)^2 .
+\]
+This entire function belongs to $\mathcal G$, has the sign of $u-d$, and by Airy quadrature has mass
+$a_1-d>0$. Thus $L_{B_1}(y)\ge e^{dy}L_{B_1}(0)>0$ for $y\ge0$, because $(u-d)(e^{yu}-e^{yd})\ge0$.
+Also $\mathscr L_y(B_1)\asymp y^{-5/2}$ for large $y$ by \mainref{lem:airy-laplace-general}(2), since $B_1(u)\sim u^{-3/2}e^{-4u^{3/2}/3}/(4\pi)$.
+By \mainref{gt:3.1}, $\mathscr L_y(B_0)$ is bounded on the positive axis, and translation multiplies it
+by $e^{-sy}$. Therefore $B=B_0(\cdot+s)+\epsilon B_1$, for a sufficiently small fixed $\epsilon>0$, has the
+asserted signs (the strict signs of $B_0(\cdot+s)$ dominate $\epsilon B_1$ on the finite set $S$,
+and $B_1\le0$ below $d$) and positive mass, and the strictly positive polynomial tail of
+$\mathscr L_y(B_1)$ dominates $e^{-sy}\mathscr L_y(B_0)$ for large $y$.
+\end{proof}
+
+\subsection{Strictification}
+
+\begin{result}[Active heights and deflation]{Lemma}\label{lem:airy-active-height}
+Let $(P,Q)$ be strict Hermite--Biehler data and $u_{\rm LP}=b$.
+\begin{enumerate}
+\item Let $H$ be a weak witness at $v<t_m$. If a buffer $B$ as in
+\ref{lem:airy-shell-buffer} at some $v_1\in(v,t_m)$ satisfies
+$L_B(y)>0$ at every positive zero of $L_H$, then there is a
+strict-site witness at $v'>v$; in particular $u_{\rm sh}>v$.
+This applies whenever $L_H(y)>0$ for all $y>0$, with any such buffer.
+\item If $b<t_m$, fix any buffer $B$ of \ref{lem:airy-shell-buffer} at a
+cutoff $v_1\in(b,t_m)$. There is a common height $y_*>0$ with
+$L_B(y_*)\le0$ and $L_H(y_*)=0$ for every optimizer $H$.
+The zeros are of even order.
+\item If $H$ is an optimizer and
+\begin{equation}\label{eq:airy-quotient-mass}
+ \int_{\mathbb R}\frac{H(u)}{u-b}\,du\ge0,
+\end{equation}
+then $u_{\rm sh}=b$.
+\item If $b<t_m$ and $H$ is an optimizer, then at every real zero $z>b$
+that is not a site, or is a site with $H'(z)\le0$, the quotient
+$Q_z=H/(u-z)$ has strictly negative integral.
+\end{enumerate}
+Parts (1)--(2) apply to arbitrary prescribed sets $S$ given a buffer
+$B\in\mathcal G$ with $B<0$ on $S$ and $(-\infty,v_1]$,
+$v_1>v$ in (1) or $v_1>b$ in (2), $L_B(0)>0$, and $L_B(y)>0$
+for all large $y$. For compact $S$, part (1) only needs $B<0$
+at the contacts $S\cap\{H=0\}$, instead of on all of $S$.
+In (2) the weak optimum $b$ must be finite and attained.
+\end{result}
+\begin{proof}
+(1) By the buffer properties, $L_B>0$ near $0$ and for $y\ge Y_B$
+for some $Y_B$. The transform $L_H$ is holomorphic on $\Re y>0$
+by left-tail damping and right Airy decay. Since $H\not\equiv0$,
+Fourier uniqueness on a vertical line shows $L_H\not\equiv0$.
+Thus its zeros on the intervening compact positive-height interval
+are finite. Take neighbourhoods of those zeros where $L_B>0$.
+On the compact complement $L_H$ has a strictly positive minimum,
+so sufficiently small $\eta>0$ gives $L_H+\eta L_B>0$ there too.
+So $H+\eta B$ has strictly positive mass and positive Laplace
+transform for all $y\ge0$. On $(-\infty,v]$ we have $H\le0$ and $B<0$;
+continuity at $v$ extends the negative ray to a cutoff $v'>v$.
+For the site signs the same argument works if $B<0$ on all of $S$.
+For compact $S$ it suffices that $B<0$ at the contacts: by continuity
+$B<0$ on a relative neighbourhood of the compact contact set, and $H$
+has a strictly negative maximum on its compact complement in $S$.
+Decreasing $\eta$ if necessary therefore gives strict signs on $S$.
+
+(2) Take the witness $H^\circ$ at $b$ of
+\mainref{prop:ce-one-profile}, whose positive Laplace zeros are
+exactly the common zeros of all optimizers. If $L_B>0$ at each
+of these heights, (1) contradicts the optimality of $b$.
+Thus there is a common positive height with $L_B\le0$.
+Nonnegativity and analyticity force an even order for every
+optimizer there. Only finitely many common zeros can lie in
+$\{y>0:L_B(y)\le0\}$, a compact subset of $(0,\infty)$.
+This argument gives common tangencies without the contact duality of
+\ref{thm:al-endpoint-dual}, which also gives zero mass
+and a positive quadrature.
+
+(3) Maximality of $b$ gives $H(b)=0$: otherwise $H<0$ near $b$ and the ray could be extended. The
+quotient $Q_b(u)=H(u)/(u-b)$ lies in $\mathcal G$, and by \eqref{eq:airy-quotient-mass} and
+\ref{lem:deflation-identity} ($L_H\ge0$, $H\not\equiv0$) $L_{Q_b}(y)>0$ for $y>0$, even if $L_{Q_b}(0)=0$.
+For $0<\tau<b-v$ the function $H+\tau Q_b=H\,(u-b+\tau)/(u-b)$ is
+nonpositive on $u\le v$ and at all prescribed sites (the multiplier at $t_j$, $j<m$, is $1+\tau/(t_j-b)>0$
+because $t_j>t_m\ge b$); its mass is nonnegative and its Laplace transform is strictly positive at every
+positive height. Apply (1) at any $v<b$ to get $u_{\rm sh}\ge v$, and let $v\uparrow b$.
+
+(4) If $\int Q_z\ge0$, the deflation identity gives $L_{Q_z}(y)>0$
+for every $y>0$. For sufficiently small $\sigma>0$ the multiplier
+$1+\sigma/(u-z)$ is positive on $(-\infty,b]$ and at all sites other than
+$z$. At a site $z$, the perturbed value is $\sigma H'(z)\le0$.
+Thus $H+\sigma Q_z$ is weakly feasible at $b$, has nonnegative mass
+and a strictly positive Laplace transform for $y>0$. By (1) it can
+be made strict at a cutoff above $b$, contradicting optimality.
+\end{proof}
+
+\begin{result}[Constrained Airy square witnesses]{Lemma}\label{lem:airy-square-bound}
+Let $s$ be a finite set of distinct real sites.
+A trial cutoff $v$ admits a strict-site witness whenever
+$v<\Lambda_M(s\cap(v,\infty))$ and $M\ge |s\cap(v,\infty)|+1$,
+with $\Lambda_M$ as in Section~\ref{sec:ce-airy-lp}.
+In particular $u_{\rm LP}(s)\ge u_{\rm sh}(s)\ge\Lambda_M(s)$
+for $M\ge |s|+1$. For the top $m-1$ sites of strict Hermite--Biehler
+data, $\Lambda_m>a_m$ if $m\ge2$, and $t_{m+1}<a_m<\Lambda_m$ if $m\in\{2,3\}$.
+\end{result}
+\begin{proof}
+For the trial cutoff $v$, list the sites above $v$ as
+$s_1,\ldots,s_k$; the sites at or below $v$ need no separate square
+constraints. The rational function
+$\prod_{j=1}^k(u-s_j)/\prod_{n=1}^{k+1}(u-a_n)$ has simple-pole
+partial fractions with coefficients summing to one, by comparison at infinity.
+Multiplied by $\Ai$, it vanishes at all $s_j$, including a coincident Airy node,
+where the pole cancels before multiplication. Its coefficient vector, padded by zeros to length
+$M$, is therefore in the constrained space. The cardinal functions are linearly independent
+by their values at the first $M$ Airy zeros. For $v<\Lambda_M(s\cap(v,\infty))$, perturb a maximizing
+vector within that space by a sufficiently small multiple of the displayed vector.
+This gives a vector $c$ whose Rayleigh quotient exceeds $v$ and whose entries sum to a nonzero number.
+Put $F_v=(u-v)q_c^2\in\mathcal G$. Since
+$q_c(a_n)=c_n\Ai'(a_n)$ for $n\le M$ and $q_c(a_n)=0$ for $n>M$, Airy quadrature gives exactly
+\begin{equation}
+ \int F_v=\sum_{n=1}^M(a_n-v)c_n^2>0 .
+\end{equation}
+We have $F_v\le0$ on $u\le v$ and $F_v(s_j)=0$ at each site above $v$.
+Thus $F_v$ is nonpositive at every site. The factor $u-v$ gives
+$L_{F_v}(y)\ge e^{yv}\int F_v>0$, since $(u-v)(e^{yu}-e^{yv})\ge0$.
+On the positive axis $F_v(u)\sim (\sum_n c_n)^2u^{-3/2}e^{-4u^{3/2}/3}/(4\pi)$.
+Thus for some $U>\max(0,v)$ and $b>0$ we have $F_v\ge bJ_0$ on $[U,\infty)$.
+The omitted integrals over $(-\infty,U]$ are bounded in absolute value by
+$O(e^{yU-y^3/12})$ after twisting, so
+$\liminf_{y\to\infty}\mathscr L_y(F_v)/\mathscr L_y(J_0)\ge b$
+by \eqref{eq:al-reference-positive-bounds}. On bounded height intervals this ratio is continuous and
+strictly positive, including at zero. Subtracting a sufficiently small positive multiple of $J_0$
+preserves positive Laplace transform and makes the sites strict while preserving the ray sign.
+This proves the trial-cutoff assertion. Since deleting constraints only
+increases $\Lambda_M$, every $v<\Lambda_M(s)$ is allowed, proving the
+stated bound for $M\ge |s|+1$.
+
+For Hermite--Biehler sites with $m\ge2$, equality $\Lambda_m=a_m$ in
+\ref{thm:airy-square-attained}(1) would make the first $m-1$ Dirichlet
+nodes roots of $N$ and therefore of $Q$. Strict Hermite--Biehler data with
+$m\ge2$ have $Q\ne0$ and $\deg Q<m-1$, so $\Lambda_m>a_m$.
+
+If $m=2,3$, then $Q$ is a nonzero constant and $P/Q$ is constant or strictly decreasing affine. The
+logarithmic derivative $\Ai'/\Ai$ is strictly decreasing between its poles (since
+$\Ai'^2-u\Ai^2>0$) and runs from $+\infty$ to $-\infty$ on each gap $(a_{k+1},a_k)$ and on $(a_1,\infty)$,
+while $-P/Q$ is constant or increasing. So $N=0$ has exactly one root in each of these intervals, and
+$t_{m+1}\in(a_{m+1},a_m)$.
+\end{proof}
+
+\subsection{The attained square bound}
+
+\begin{result}[The Airy cardinal system]{Lemma}\label{lem:al-kernel}
+The functions $k_n=\Ai/(u-a_n)$ are entire and square integrable on $\mathbb R$ (they are $O(u^{-5/4}e^{-\frac23u^{3/2}})$ at $+\infty$ and $O(|u|^{-5/4})$ at $-\infty$; their positive-axis decay rate excludes them from $\mathcal G$, but all products $k_mk_n$ lie in $\mathcal G$), and they are orthonormal in $L^2(\mathbb R)$, with $k_m(a_n)=\delta_{mn}\Ai'(a_n)$.
+For a real sequence $c\in\ell^2$ the series $q_c=\sum_nc_nk_n$ converges locally uniformly and defines an entire function with $q_c(a_n)=c_n\Ai'(a_n)$ and
+$\int q_c^2=\sum_nc_n^2$ (for complex $c$, $\int|q_c|^2=\sum_n|c_n|^2$). For all $z,w\in\mathbb C$,
+\begin{equation}\label{eq:al-kernel}
+ \sum_{n\ge1}k_n(z)k_n(w)=K(z,w):=\frac{\Ai(z)\Ai'(w)-\Ai'(z)\Ai(w)}{z-w},
+\end{equation}
+with absolute convergence, locally uniformly in $(z,w)$.
+\end{result}
+\begin{proof}
+By the Christoffel--Darboux identity \mainref{lam:Q2a},
+$k_n=K(\cdot,a_n)/\Ai'(a_n)$, the orthonormal basis of the Airy
+reproducing-kernel space $\mathrm{PW}$ in \mainref{lam:Q2}, up to signs.
+The stated node values and decay follow from simplicity of the zeros
+and the Airy asymptotics, and every $k_m k_n$ lies in $\mathcal G$.
+Parseval applied to the evaluation vectors gives
+\eqref{eq:al-kernel} (by reality the second variable is written without
+conjugation). On any compact set $|k_n(z)|\le C/|a_n|$ for large $n$,
+and $\sum_n a_n^{-2}<\infty$ since $|a_n|\asymp n^{2/3}$.
+Cauchy--Schwarz therefore gives absolute, locally uniform convergence
+of both series, and the $\ell^2$ isometry of the orthonormal series
+identifies the entire limit with its $L^2$ limit.
+\end{proof}
+
+\begin{proof}[Proof of \ref{thm:airy-square-attained}]
+Write $B_{jn}=k_n(s_j)$, $\mathcal D=\{c\in\ell^2:\sum_n|a_n|c_n^2<\infty\}$
+and $\mathsf Q(c)=\sum_na_nc_n^2$. The constraints are $Bc=0$.
+
+\emph{Row independence.}
+The rows are in $\ell^2$ since $k_n(s_j)=O(|a_n|^{-1})$.
+If a row combination vanishes, use the coordinates other than those of
+Dirichlet sites. The rational function
+$\sum_{j:\,\Ai(s_j)\ne0}\alpha_j\Ai(s_j)/(s_j-x)$ then vanishes at
+infinitely many $a_n$. Its distinct poles force all these $\alpha_j$ to
+be zero. A site $s_j=a_p$ contributes $\Ai'(a_p)e_p$ as its row, and
+these remaining rows are independent. Consequently some block $B_J$
+of the first $J\ge k+1$ columns has full row rank.
+
+\emph{Compression and multipliers.}
+The kernel of the first $k+1$ columns has a nonzero vector, so the
+supremum $\lambda_*$ of $\mathsf Q$ on unit vectors in $\mathcal D\cap\ker B$
+lies in $[a_{k+1},a_1]$. Equality $\Lambda_{k+1}=a_{k+1}$ requires the
+finite kernel to be precisely the line spanned by $e_{k+1}$.
+Then $k_{k+1}(s_j)=0$ for every $j$, so the sites are Dirichlet nodes
+other than $a_{k+1}$. Any site outside the first $k$ nodes gives a zero
+row in the first $k+1$ columns, contradicting the dimension of the kernel.
+Conversely the first $k$ nodes eliminate exactly the first $k$ coordinates,
+giving $\lambda_*=\Lambda_{k+1}=a_{k+1}$. For $k=0$ the constraint
+map and its right inverse are the zero maps, and every truncation is exact.
+
+A unit maximizing sequence has bounded $\sum_n|a_n|c_n^2$ and hence
+uniformly small $\ell^2$ tails, since $|a_n|\to\infty$. A subsequence
+converges strongly in $\ell^2$ to a unit vector $c\in\ker B$.
+Fatou's lemma for the weighted squares gives $c\in\mathcal D$ and
+$\mathsf Q(c)\ge\lambda_*$, so $c$ maximizes.
+For $E_v(c,w)=\sum_n(a_n-v)c_nw_n$, stationarity gives
+$E_{\lambda_*}(c,w)=0$ on $\mathcal D\cap\ker B$.
+A functional vanishing on this kernel factors through $B$.
+Evaluating $E_{\lambda_*}(c,\cdot)=\mu^{\mathsf T} B$ on $e_n$ gives
+$(a_n-\lambda_*)c_n=(B^{\mathsf T}\mu)_n$.
+The equations on the first $J$ coordinates bound $\mu$ in terms of
+the right inverse of $B_J$ and $\max_{n\le J}|a_n-\lambda_*|$.
+Thus $c_n=O(|a_n|^{-2})$ and $\sum_n|c_n|<\infty$.
+
+\emph{Truncation and continuity.}
+The coefficient bound $c_n=O(|a_n|^{-2})$ and $|a_n|\asymp n^{2/3}$ give
+\begin{equation}
+ \left\|\sum_{n>M}c_nBe_n\right\|=O(M^{-1}),\qquad
+ \sum_{n>M}|a_n|c_n^2=O(M^{-1}).
+\end{equation}
+For $M\ge J$, correct the truncation by $d$ supported on the first $J$
+coordinates, with $Bd=\sum_{n>M}c_nBe_n$ and $\|d\|=O(M^{-1})$ by the
+fixed right inverse. The corrected vector is $c+w$, where
+$w=d-\sum_{n>M}c_ne_n\in\mathcal D\cap\ker B$ and $\|c+w\|\to1$.
+Since $E_{\lambda_*}(c,c)=E_{\lambda_*}(c,w)=0$,
+the Rayleigh loss is exactly
+\[
+ \lambda_*-\frac{\mathsf Q(c+w)}{\|c+w\|^2}
+ =-\frac{E_{\lambda_*}(w,w)}{\|c+w\|^2}=O(M^{-1})
+\]
+by the weighted tail bound and the squared norm of $d$. Thus $\lambda_*=\lim_M\Lambda_M=\lambda$.
+
+Each $B_J$ is continuous in the sites, including at Dirichlet nodes by
+removability. On a compact set of distinct site vectors,
+finitely many full-rank neighborhoods give a common $J$ and uniformly
+bounded right inverses $B_J^{\mathsf T}(B_JB_J^{\mathsf T})^{-1}$.
+Hence the multiplier and tail bounds are uniform.
+Increasing the constant covers smaller $M$ using
+$a_{k+1}\le\Lambda_M\le\lambda\le a_1$.
+For local Lipschitz continuity, on a small neighborhood of any distinct
+site vector, $B(s)$ is Lipschitz in operator norm because
+$k_n'(s_j)=O(|a_n|^{-1})$ uniformly there for large $n$, with
+$\sum_n|a_n|^{-2}<\infty$ (the finitely many remaining functions are
+entire). Fix a full-rank block of size $J$ and its locally bounded right inverse. For a unit maximizer $c$ at $s$, correct to the kernel at a nearby $s'$ by adding $d$ supported in the first $J$ coordinates with $B(s')d=-B(s')c$. Then $\|d\|=O(|s-s'|)$, and both $\|c+d\|^2$ and $\mathsf Q(c+d)$ differ from their original values by $O(|s-s'|)$ because the correction is in fixed finite coordinates. Taking the Rayleigh quotient and reversing $s,s'$ gives the asserted local Lipschitz estimate.
+
+\emph{Exactness of finite sections.} If $\Lambda_M=\lambda$, a finite-support maximizer satisfies the infinite multiplier equations. For $n$ beyond its support and all Dirichlet sites, these equations give $\sum_{j:\Ai(s_j)\ne0}\mu_j\Ai(s_j)/(s_j-a_n)=0$. This rational function vanishes identically because it has infinitely many zeros; its distinct poles force the off-node multipliers to vanish. The constraints at the Dirichlet sites set the corresponding coefficients to zero, and on all other coordinates $(a_n-\lambda)c_n=0$. Thus the maximizer is a multiple of one cardinal $k_p$, whose real zeros are exactly the Dirichlet nodes other than $a_p$. Conversely if all sites are Dirichlet nodes, the constraints delete their coordinates, and the largest unused $a_p$ wins with $p\le k+1\le M$.
+
+\emph{Entire representation.} Since $(z-\lambda)k_n(z)=\Ai(z)+(a_n-\lambda)k_n(z)$, summing with $c_n$ (all series converge absolutely) and using \eqref{eq:al-kernel},
+\begin{align*}
+ (z-\lambda)q(z)&=C\,\Ai(z)+\sum_n(a_n-\lambda)c_nk_n(z)=C\,\Ai(z)+\sum_j\mu_j\sum_nk_n(s_j)k_n(z)\\
+ &=C\,\Ai(z)+\sum_j\mu_jK(z,s_j),
+\end{align*}
+which is \eqref{eq:airy-square-rep}. The left side is entire, and so is each $K(\cdot,s_j)$.
+
+\emph{Membership and signs.} By the Airy bounds $|\Ai(z)|+|\Ai'(z)|\le C(1+|z|)^{1/4}e(z)^{1/2}$ on $\mathbb C$. Hence the right side $F$ of \eqref{eq:airy-square-rep} is bounded by
+$C(1+|z|)^{1/4}e(z)^{1/2}$ outside the unit discs about the fixed points $s_j$ (dividing by $z-s_j$), and trivially on those discs, $F$ being entire; the same holds for $q=F/(z-\lambda)$. So
+$|H_\lambda|=|z-\lambda||q|^2\le C(1+|z|)^{3/2}e(z)$. On the real axis, $\Ai(-x)=O(x^{-1/4})$ and $K(-x,s)=O(x^{-3/4})$, so $F(-x)=O(x^{-1/4})$, $q(-x)=O(x^{-5/4})$ and $H_\lambda(-x)=O(x^{-3/2})$,
+while on the positive axis $H_\lambda$ is exponentially small. Hence $H_\lambda\in\mathcal G$, and the same bounds give $q^2,uq^2\in\mathcal G$. Since $q=q_c$, $H_\lambda(s_j)=(s_j-\lambda)(Bc)_j^2=0$, and $q\not\equiv0$ because $\int q^2=\|c\|^2=1$.
+
+By Airy quadrature and $q(a_n)=c_n\Ai'(a_n)$,
+$\int H_\lambda=\sum_n(a_n-\lambda)c_n^2=\mathsf Q(c)-\lambda=0$, the series converging absolutely. The factor $u-\lambda$ gives
+$L_{H_\lambda}(y)=\int(u-\lambda)(e^{yu}-e^{y\lambda})q^2\,du+e^{y\lambda}\int H_\lambda>0$ for $y>0$, and $\mathscr L_0(H_\lambda)=0$; also $H_\lambda\le0$ on $(-\infty,\lambda]$. So $H_\lambda$ is a weak witness at $\lambda$, $\lambda\le u_{\rm LP}$, and
+$\lambda=\sup\Lambda_M\le u_{\rm sh}$ by \ref{lem:airy-square-bound}.
+
+\emph{Full square class.}
+If $q$ is real entire and $q^2\in\mathcal G$,
+then $q\in\mathrm{PW}$ by \mainref{lam:Q2b}.
+Conversely any real $q\in\mathrm{PW}$ with
+$\int |u|q^2<\infty$ has $q^2,uq^2\in\mathcal G$ by the kernel bound.
+Thus the square problem is exactly the constrained moment form on
+$\mathrm{PW}$. In the orthonormal basis $k_n$ of
+\mainref{lam:Q2}, quadrature of $q^2,uq^2$ gives the norm and
+moment sums of part (1). The constraint is $Bc=0$ and the quotient
+is at most $\lambda$; the maximizing series above attains it.
+
+\emph{Repeated sites.} Use the $k$ Newton divided differences
+$[s_1,\ldots,s_j]q_c$ ($1\le j\le k$) as rows of $B$, with their
+confluent values at repetitions. By Hermite interpolation their
+vanishing is equivalent to the required derivative constraints.
+These rows are locally Lipschitz in the entire vector $s$, in
+$\ell^2$ norm: the integral formula for divided differences averages
+$k_n^{(j-1)}$ over the simplex of convex combinations of the sites
+(with total weight $1/(j-1)!$). Its derivative bound follows from
+$k_n^{(j)}=O(|a_n|^{-1})$ on compacts, by Cauchy's estimate.
+The rows are independent also at repetitions. In the equivalent
+derivative basis, a vanishing row combination away from the finitely
+many Dirichlet-site coordinates gives a rational function of $a_n$
+vanishing at infinitely many $a_n$. At a non-Dirichlet site $s$,
+the row $k_n^{(\ell)}(s)$ has a pole of order $\ell+1$ in $a_n$ with
+nonzero leading coefficient; at a Dirichlet site it has order $\ell$
+for $\ell\ge1$ since $\Ai'(s)\ne0$. Eliminating the poles in descending
+order leaves only the independent coordinate rows of the Dirichlet
+evaluations. Thus the full-rank block and right-inverse argument above
+applies locally even at collisions, and uniformly on compact subsets
+of $\mathbb R^k$. The compression, multiplier, truncation and Lipschitz
+proofs are unchanged. In the derivative basis the entire representation
+uses the corresponding derivatives of $K$, justified by local uniform
+convergence in \eqref{eq:al-kernel}; their real-axis and complex estimates
+are the same as those for $K(\cdot,s)$ (differentiate at the fixed sites).
+Local uniform convergence of the cardinal series also gives convergence
+of its derivatives on compact sets, so the full square-class proof
+applies to the derivative constraints. The bound by $u_{\rm sh}$ follows by
+dropping the extra derivative constraints and applying the simple-site
+bound. For finite-section exactness the rational-pole argument just
+given again forces a finite-support maximizer of the infinite problem
+to be a multiple of one cardinal. Likewise equality at $a_{k+1}$ in
+the first section requires the line spanned by $e_{k+1}$.
+A cardinal has only simple zeros at the other Dirichlet nodes, so
+neither equality can occur with repetitions; the simple-site criteria
+above remain necessary and sufficient.
+\end{proof}
+
+\begin{result}[Secular equations for the constrained Airy squares]{Proposition}
+\label{prop:airy-secular}
+Let $b_n=(k_n(s_j))_{j=1}^k$ be the $n$th column of $B$.
+The constrained eigenvalues are exactly the real $v$ satisfying one
+of the following singularity conditions. The largest is $\lambda$.
+\begin{enumerate}
+\item Off the Dirichlet nodes, $\det S(v)=0$, where
+\begin{equation}\label{eq:airy-secular-kernel}
+ S(v)=\sum_{n\ge1}\frac{b_nb_n^{\mathsf T}}{v-a_n},\qquad
+ S_{ij}(v)=\frac{\Ai(s_i)K(v,s_j)/\Ai(v)-K(s_i,s_j)}{s_i-v},
+\end{equation}
+with the formula extended by continuity at $v=s_i$.
+\item At $v=a_p$, the matrix
+\begin{equation}\label{eq:airy-secular-pole}
+ \begin{pmatrix}
+  S^{(p)}(a_p)&-b_p\\
+  -b_p^{\mathsf T}&0
+ \end{pmatrix},
+ \qquad S^{(p)}(a_p)=\sum_{n\ne p}\frac{b_nb_n^{\mathsf T}}{a_p-a_n},
+\end{equation}
+is singular.
+\end{enumerate}
+For $k=0$ there is no nonpole equation and every $a_p$ qualifies.
+For repeated sites use the derivative rows in $b_n$ as in
+\ref{thm:airy-square-attained}; the kernel formula is differentiated
+in its two independent site variables before substituting the sites.
+\end{result}
+\begin{proof}
+A constrained eigenvector is a nonzero $c\in\mathcal D\cap\ker B$
+with $E_v(c,w)=0$ for all $w\in\mathcal D\cap\ker B$. The same
+factorization through $B$ gives $(a_n-v)c_n=b_n^{\mathsf T}\mu$.
+Conversely that coordinate identity implies the form identity.
+Off the nodes, eliminating $c_n=b_n^{\mathsf T}\mu/(a_n-v)$ gives
+$S(v)\mu=0$. At $a_p$ it gives
+$S^{(p)}(a_p)\mu=b_pc_p$ and $b_p^{\mathsf T}\mu=0$, with $c_p$ free.
+In either case a nonzero vector in the matrix kernel yields a nonzero
+$c$ by row independence, and the reconstructed tail is
+$O(|a_n|^{-2})$, so $c\in\mathcal D$.
+Taking $w=c$ gives $v=\mathsf Q(c)/\|c\|^2\le\lambda$, and the
+maximizer realizes equality. Finally,
+$\Ai(s_i)/(v-a_n)-k_n(s_i)=(s_i-v)k_n(s_i)/(v-a_n)$,
+also at a Dirichlet site by continuity. Multiplying by $k_n(s_j)$
+and summing gives \eqref{eq:airy-secular-kernel} by \eqref{eq:al-kernel}.
+For derivative constraints the same elimination applies, and the
+locally normally convergent kernel series can be differentiated in
+each site variable.
+\end{proof}
+
+\subsection{Hermite--Biehler node squares and the node-sign criterion}
+Throughout this subsection $(P,Q)$ is strict Hermite--Biehler data with $m\ge2$ levels, $t_1>t_2>\cdots$ are the
+zeros of $N$, $D=P(P+Q')-Q(P'+uQ)$, and $b=u_{\rm LP}$. By the Hermite--Biehler quadrature \mainref{gt:1.0pp},
+$D(t_n)>0$ and
+\begin{equation}\label{eq:al-hb-quad}
+ \int_{\mathbb R}f=\sum_{n\ge1}\frac{D(t_n)}{N'(t_n)^2}\,f(t_n)\qquad(f\in\mathcal G),
+\end{equation}
+with absolute convergence.
+
+\begin{result}[Hermite--Biehler node-square spaces]{Lemma}\label{lem:airy-node-square}
+Let the auxiliary strict Hermite--Biehler data have level $m\ge2$,
+and let $S$ be any finite set of distinct real sites. For a finite
+index set $T$ of size $K\ge \nu+1$, $\nu=\lfloor m/2\rfloor$, take
+the polynomial space in \eqref{eq:hb-node-square-general}
+($\deg p\le K-\nu-1$, with $p(s)=0$ at every $s\in S$ except nodes
+outside $T$). If this space is nonzero, $\tau_T(S)$ is attained,
+$\tau_T(S)<\lambda(S)$, and $\tau_T(S)$ is nondecreasing under
+enlargement of $T$. For $T_M=\{1,\ldots,M\}$, the space is nonzero
+for all sufficiently large $M$ and, with constants depending on
+the fixed data and sites,
+\begin{equation}\label{eq:hb-node-truncation}
+ 0<\lambda(S)-\tau_{T_M}(S)\le C M^{-\alpha_m},
+ \qquad \alpha_m=
+ \begin{cases}1/3,&m\ \text{even},\\1,&m\ \text{odd}.\end{cases}
+\end{equation}
+In particular the bounds converge to $\lambda(S)$ along every
+increasing exhaustion of the nodes.
+At an optimizing $p$, the entire function
+$q_p=Np/\prod_{n\in T}(u-t_n)$ satisfies $q_p^2,uq_p^2\in\mathcal G$,
+and $(u-\tau_T(S))q_p^2$ is a weak witness at $\tau_T(S)$ with zero
+mass and positive Laplace transform for every $y>0$.
+For the sites $t_1,\ldots,t_{m-1}$ and $T_0=\{m,\ldots,m+\nu\}$ this
+gives the constant-polynomial bound $\lambda>\tau_N>t_{m+\nu}$.
+\end{result}
+\begin{proof}
+The poles of $q_p$ are removable. On the negative axis
+$N(-s)=O(s^{m/2-3/4})$ by \mainref{gt:1.0p} and Airy asymptotics,
+so $uq_p(u)^2=O(s^{m-2\nu-5/2})$, integrable for either parity.
+The global Airy bounds also give the required complex growth
+and positive-axis decay. The site conditions are exactly the
+vanishing of $q_p$ on $S$. At nodes outside $T$, $q_p(t_n)=0$;
+at $n\in T$ its value is
+$N'(t_n)p(t_n)/\prod_{k\in T\setminus\{n\}}(t_n-t_k)$.
+Thus \eqref{eq:al-hb-quad} gives the Rayleigh quotient
+\eqref{eq:hb-node-square-general}. Its denominator is positive
+for $p\ne0$ since $\deg p<K$; compactness in finite dimension
+gives the maximum. For $x=\tau_T(S)$,
+$\int(u-x)q_p^2=0$ and
+$\int(u-x)(e^{yu}-e^{yx})q_p^2\,du>0$ for $y>0$.
+Enlarging $T$ preserves $q_p$ on multiplying $p$ by the product
+of the new node factors, proving monotonicity.
+
+Part (3) of the full square bound \ref{thm:airy-square-attained}
+gives $\tau_T(S)\le\lambda(S)$. If equality held, the optimizing
+$q_p$ would be an extremizer in the full class. By the proof of
+\ref{thm:airy-square-attained}(3), every such extremizer is a
+cardinal series whose coefficient sequence is a maximizer, so
+$q_p$ satisfies the representation \eqref{eq:airy-square-rep}.
+After division by $z-\lambda$, its rational coefficients of $\Ai$
+and $\Ai'$ on that side have possible poles only at $\lambda$
+and the prescribed sites. The coefficients can be compared
+separately, since $\Ai'/\Ai$ has infinitely many poles and hence
+is not rational. In the expression $Np/\prod_{n\in T}(u-t_n)$,
+at least one of the two rational coefficients has a pole at each
+$t_n$ with $p(t_n)\ne0$ (as $P,Q$ have no common real zero). At least
+$K-\deg p\ge \nu+1\ge2$ such poles remain, none at a prescribed
+site and at most one at $\lambda$. This contradiction proves
+strictness. For $T=T_0$ the polynomial is constant and the quotient
+is a positive weighted mean strictly between $t_{m+\nu}$ and $t_m$.
+
+\emph{Convergence of the node spaces.}
+For $M\ge \nu+1+|S|$ the numerator degree bound leaves
+$M-\nu$ coefficients and at most $|S|$ homogeneous site conditions,
+so the finite space is nonzero. Let $q$ be a full square maximizer,
+normalized by $\int q^2=1$.
+The representation \eqref{eq:airy-square-rep} and the global
+Airy bounds give $q(z)=O(|z|^{-5/4}e(z)^{1/2})$ outside a fixed
+disc: the kernel terms are $O(|z|^{-3/4}e(z)^{1/2})$ before
+division by $z-\lambda$. On good circles of $N$ this gives
+$q/N=O(|z|^{-(m+1)/2})$. Put $d_n=q(t_n)/N'(t_n)$.
+For $x_n=|t_n|\to\infty$, \mainref{gt:1.0p}(3) and its proof give
+$x_n\asymp n^{2/3}$, $D(t_n)\asymp x_n^{m-1}$ and
+$|N'(t_n)|\asymp x_n^{m/2-1/4}$. If $m$ is even,
+$d_n=O(x_n^{-m/2-1})$.
+If $m$ is odd, $P$ is dominant and $Q/P=O(x_n^{-1})$ at the
+large negative nodes. The relation $N(t_n)=0$ improves
+$\Ai(t_n)$ to $O(x_n^{-3/4})$; the representation improves
+$q(t_n)$ to $O(x_n^{-7/4})$ and $d_n$ to $O(x_n^{-m/2-3/2})$.
+
+Cauchy's residue formula on the good circles, first for
+$(q/N)(w)/(w-z)$ and then for $w^j(q/N)(w)$, gives
+\begin{equation}\label{eq:hb-node-residues}
+ \frac{q(z)}{N(z)}=\sum_n\frac{d_n}{z-t_n},
+ \qquad \sum_n d_nt_n^j=0\quad(0\le j<\nu).
+\end{equation}
+Indeed the first contour integral is $O(R^{-(m+1)/2})$
+for fixed $z$ off the nodes, and the latter ones are
+$O(R^{j-(m-1)/2})=o(1)$. All these series are absolutely
+convergent by the residue estimates.
+The site conditions are $d_n=0$ at prescribed nodes, and
+$\sum_n d_n/(s-t_n)=0$ at the other sites $s$.
+
+Truncate to the first $M$ residues and correct in a fixed finite
+block of indices that are not prescribed nodes. Such a block
+can realize every error in the $\nu$ moment rows and the off-node
+site rows: otherwise a nonzero linear combination of
+$t^j$ ($j<\nu$) and $(s-t)^{-1}$ would vanish at infinitely many
+unused nodes, contradicting rational-function uniqueness. Hence these rows are linearly independent as functionals on the unused nodes, and some fixed finite set $B$ of unused nodes (contained in $\{1,\dots,M\}$ for $M$ large) gives a row-submatrix of full rank, which is the block used.
+The tails of all these rows are $O(M^{-\alpha_m})$:
+the slowest moment $j=\nu-1$ has summands $O(x_n^{-2})$
+for even $m$ and $O(x_n^{-3})$ for odd $m$.
+A fixed right inverse therefore gives corrected residues
+$d_n^{(M)}$ differing from the truncation by $O(M^{-\alpha_m})$
+on that block. Put
+$q_M=N\sum_{n\le M}d_n^{(M)}/(u-t_n)$.
+The moment cancellations are exactly the numerator degree
+bound $\deg p\le M-\nu-1$, by expansion at infinity.
+The corrected site conditions give $q_M(s)=0$ for $s\in S$;
+in particular $q_M^2,uq_M^2\in\mathcal G$ by the first part
+of the proof.
+
+Extend the corrected residues by zero past $M$. The estimates
+above yield
+\begin{equation}
+ \sum_n(1+|t_n|)D(t_n)|d_n^{(M)}-d_n|^2
+       =O(M^{-\alpha_m}),
+\end{equation}
+since the weighted tail is $O(\sum_{n>M}x_n^{-2})$ or
+$O(\sum_{n>M}x_n^{-3})$, respectively, and the block
+correction costs $O(M^{-2\alpha_m})$.
+Apply HB quadrature to $(q_M-q)^2$ and $u(q_M-q)^2$; these
+belong to $\mathcal G$ by the square-class hypotheses and
+Cauchy--Schwarz. The displayed bound gives
+$\|q_M-q\|_2^2=O(M^{-\alpha_m})$, so $q_M\ne0$ for large $M$.
+Stationarity of the Rayleigh quotient at $q$ on the constrained
+square class gives $\int(u-\lambda)q(q_M-q)=0$.
+Hence the Rayleigh loss of $q_M$ equals
+$\int(\lambda-u)(q_M-q)^2/\int q_M^2$, bounded by the same
+weighted residue sum times a constant. This proves
+\eqref{eq:hb-node-truncation}; monotonicity gives convergence
+for every increasing exhaustion.
+\end{proof}
+
+\begin{result}[Node-sign criterion]{Theorem}\label{thm:airy-node-sign}
+Let $b=u_{\rm LP}<t_m$ and let $H_*$ be an optimizer. Suppose there are no zeros $t'<t''<t'''$ of $N$ in
+$(b,t_m]$ with $H_*(t')>0$, $H_*(t'')<0$ and $H_*(t''')>0$. Then $u_{\rm sh}=u_{\rm LP}$. In particular
+$u_{\rm sh}=u_{\rm LP}$ whenever $t_{m+2}\le u_{\rm LP}<t_m$.
+More generally, put $\eta_n=D(t_n)H_*(t_n)/N'(t_n)^2$. It suffices that there exist a real zero $w\in[b,t_m)$ of $H_*$ with $H_*(t_n)\le0$ for $t_n<w$, $H_*'(w)\ge0$ if $w$ is a node, and
+\[
+ A(x):=\sum_{w<t_n\le x}\eta_n\ge0\qquad(x>w).
+\]
+For $w>b$ these conditions are never met by an optimizer (the proof shows they contradict \ref{lem:airy-active-height}(4)), so the criterion applies with $w=b$; in particular a weak--strict gap forces some negative cumulative sum above $b$.
+\end{result}
+\begin{proof}
+An optimizer exists by \mainref{prop:ce-one-profile}, the problem being feasible by \ref{lem:airy-node-square}.
+We use that $H_*(b)=0$, $H_*\le0$ on $(-\infty,b]$ and at the sites (proof of \ref{lem:airy-active-height}(3)).
+
+\emph{Cumulative-sum criterion.} Let $w$ satisfy the stated conditions. The quotient $Q_w=H_*/(u-w)$ lies in $\mathcal G$; its quadrature sum has nonnegative terms below $w$ and a nonnegative removable term at $w$ if this is a node. The finitely many terms above $w$ sum to
+\[
+ \sum_{t_n>w}\frac{\eta_n}{t_n-w}=\int_w^\infty \frac{A(x)}{(x-w)^2}\,dx\ge0
+\]
+by integrating each step function from its node to infinity. Hence $\int Q_w\ge0$. If $w=b$, \ref{lem:airy-active-height}(3) gives $u_{\rm sh}=b$; if $w>b$, the zero $w<t_m$ is not a prescribed site and \ref{lem:airy-active-height}(4) gives a contradiction.
+
+\emph{Single-block case.} If the nodes below $w$ have nonpositive values, those in $(w,d]$ have nonnegative values, and those above $d$ have nonpositive values, then $A(x)$ first increases and then decreases. Its terminal value is $\int H_*-\sum_{t_n<w}\eta_n\ge0$ by quadrature \eqref{eq:al-hb-quad}. With $H_*'(w)\ge0$ when $w$ is a node, the cumulative-sum criterion applies. Alternatively, for $d>w$ the sign pattern gives the direct termwise bound $\sum_{t_n>w}\eta_n/(t_n-w)\ge(d-w)^{-1}\sum_{t_n>w}\eta_n\ge0$; the terms at and below $w$ are again nonnegative.
+
+\emph{Choice of $w$.} By the facts recalled at the start, $H_*(t_n)\le0$ at every zero of $N$ outside
+$(b,t_m]$, and $H_*'(b)\ge0$. Let $\mathcal P$ be the set of zeros of $N$ in $(b,t_m]$ at which $H_*>0$. If
+$\mathcal P=\emptyset$, then $H_*(t_n)\le0$ for all $n$ and $\int H_*\ge0$ force $\eta_n=0$ for all $n$, and the
+quotient argument applies with $w=b$, $d=t_m$. Otherwise let $t_{\rm lo}\le t_{\rm hi}$ be the lowest and highest points of
+$\mathcal P$ and put $d=t_{\rm hi}$. By hypothesis $H_*\ge0$ at every zero of $N$ in $[t_{\rm lo},t_{\rm hi}]$, and
+$H_*\le0$ at every zero of $N$ above $d$. If $H_*\ge0$ at all zeros of $N$ in $(b,t_{\rm lo})$, take
+$w=b$ to get $u_{\rm sh}=b$. Otherwise let $t_{\rm neg}$ be the highest zero of $N$ in $(b,t_{\rm lo})$ with
+$H_*(t_{\rm neg})<0$ and $w=\inf\{u>t_{\rm neg}:H_*(u)>0\}\in(t_{\rm neg},t_{\rm lo})$. Then $H_*(w)=0$ and
+$H_*\le0$ on $[t_{\rm neg},w]$, so $H_*'(w)\ge0$; $H_*\le0$ at every zero of $N$ below $w$ (below $t_{\rm neg}$ by the
+minimality of $t_{\rm lo}$, on $[t_{\rm neg},w]$ by the choice of $w$); and $H_*\ge0$ at every zero of $N$ in
+$(w,d]$ (by the maximality of $t_{\rm neg}$ and the hypothesis).
+The quotient argument excludes this case because $w>b$.
+
+If $t_{m+2}\le u_{\rm LP}<t_m$, at most two zeros of $N$ ($t_m$ and possibly $t_{m+1}$) lie in $(b,t_m]$, so no such triple exists.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{thm:ce-canonical-iff}(1) and (2)]
+(1) The statement on $u_{\rm LP}\le t_m$ is \mainref{prop:ce-one-profile}. Let $m\ge2$. The inequalities $\Lambda_M\le\lambda\le u_{\rm sh}\le u_{\rm LP}$
+are \ref{thm:airy-square-attained} (the first is the definition of $\lambda$ as the supremum of $\Lambda_M$, which is nondecreasing),
+and $\Lambda_m>a_m$ is \ref{lem:airy-square-bound}. The fixed node-square bound
+$\lambda>\tau_N>t_{m+\nu}$ is \ref{lem:airy-node-square}. The Laplace zero and the deflation
+obstruction are \ref{lem:airy-active-height}(2) and (4).
+It remains to show $\lambda<u_{\rm sh}$. By \ref{thm:airy-square-attained}, $H_\lambda=(u-\lambda)q^2$ is a weak witness at $\lambda$,
+so $\lambda\le u_{\rm LP}\le t_m$. If $\lambda=t_m$, then $H_\lambda$ is a weak witness at the cutoff $t_m$, so
+$H_\lambda=-bG_N$ with $b>0$ by \mainref{lem:hb-uniqueness} (as in the proof of \mainref{prop:ce-one-profile}). But $q$ vanishes at every site
+$t_j$, $j<m$, and $t_j\ne\lambda=t_m$, so $H_\lambda$ has a zero of even order $\ge2$ at $t_j$, whereas $G_N=N^2/\prod_{k\le m}(t_k-u)$ has a simple zero there;
+since $m\ge2$ there is at least one site, a contradiction. So $\lambda<t_m$. Since $L_{H_\lambda}(y)>0$ for $y>0$,
+\ref{lem:airy-active-height}(1) gives a strict-site witness at a cutoff above $\lambda$, that is, $u_{\rm sh}>\lambda$.
+
+(2) Part (a) is \ref{lem:airy-active-height}(3), and (b) is \ref{thm:airy-node-sign}. If $b:=u_{\rm LP}\ge t_{m+2}$, then for $b<t_m$ we have $u_{\rm sh}=b$ by \ref{thm:airy-node-sign}, while for $b=t_m$, $m$ is odd by \mainref{thm:ce-shell-gap}, the unique optimizer is $-\mu G_N$ ($\mu>0$; \mainref{prop:ce-one-profile}) with $\mathscr L_y(-G_N)\ge0$, and its terminal quotient $H_N=-G_N/(u-t_m)$ has integral $I_N>0$ (\ref{lem:ce-terminal-deflation}), so \ref{lem:airy-active-height}(3) gives $u_{\rm sh}=t_m$. If $\lambda\ge t_{m+2}$, then (1) gives $u_{\rm LP}\ge u_{\rm sh}>\lambda\ge t_{m+2}$.
+For $m=1$ there are no sites, so the thresholds coincide. For $2\le m\le5$,
+$\nu\le2$ and $u_{\rm LP}\ge\lambda\ge\tau_N>t_{m+\nu}\ge t_{m+2}$.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{thm:ce-canonical-iff}(3)]
+(i)$\Rightarrow$(ii): by \mainref{thm:ce-shell-gap}, $m$ is odd (for even $m$, $\mathscr L_y(-G_N)<0$ for some $y$); the lower half of
+(\mainref{eq:ce-canonical-iff}) is \mainref{thm:ce-shell-reduction} and the upper half is \ref{thm:ce-hb-lift}.
+(i)$\Rightarrow$(iii): $u_{\rm LP}=t_m$ by \mainref{prop:ce-one-profile}, so $u_{\rm sh}=u_{\rm LP}$ by (2) and the limit is
+$-t_m/\beta_1$ by \ref{thm:ce-airy-transfer}(2). (ii)$\Rightarrow$(iv) and (iii)$\Rightarrow$(iv) are immediate (the $O(1)$ term is
+$o(d^{1/3})$; bounded offsets are $o(c^{1/3})$). (iv)$\Rightarrow$(i): if $\mathscr L_y(-G_N)<0$ for some $y>0$,
+\mainref{thm:ce-shell-gap} gives (\mainref{eq:strict-gap}), valid for any single sequence of offsets that is $o(c^{1/3})$, so the $\liminf$ is
+at least $-u_{\rm LP}/\beta_1>-t_m/\beta_1$.
+\end{proof}
+
+\begin{result}[Node-covering test and parity obstruction]{Lemma}
+\label{lem:airy-even-node-obstruction}
+Let $N=P\Ai+Q\Ai'$ arise from strict Hermite--Biehler data of level $m$.
+If $S$ contains all nodes strictly above $v$, put
+$r=\#\{n:t_n\ge v\}$ and $D_r(u)=\prod_{j=1}^r(u-t_j)$.
+The weak witnesses at $v$ are exactly the nonzero functions
+\begin{equation}\label{eq:airy-covered-cone}
+ H=\frac{N^2R}{D_r},\qquad
+ \deg R\le r-m,\quad (-1)^rR|_{(-\infty,v]}\le0,\quad
+ R(s)D_r(s)\le0\quad(s\in S,\ N(s)\ne0),
+\end{equation}
+with $R$ a real polynomial and $L_H(y)\ge0$ for all $y>0$.
+All have zero mass and vanish at every node. In particular
+no strict-site witness exists at such a cutoff if $S$ contains a node.
+
+More generally, suppose a nonzero $H\in\mathcal G$ is nonpositive on a left ray
+and at every node of $N$, with $L_H(y)\ge0$ for all $y>0$.
+Write the quotient from \mainref{lem:hb-uniqueness} as
+$H=N^2 R/\prod_{j\in J}(u-t_j)$ (the sign $(-1)^r$ absorbed into $R$), with $r=|J|$, $d_R=\deg R$
+and $M=r-m-d_R$. Then $M$ is nonnegative and even, $m$ is odd,
+and $L_H$ has at most $m+2d_R-1$ positive zeros counted with multiplicity.
+
+In particular no such $H$ exists at even levels. In the node-covering
+test, $u_{\rm LP}(S)<v$ if $r<m$ or $m$ is even; for $r=m$ the
+only possible weak witnesses are positive multiples of $-G_N$,
+subject to the extra signs and Laplace constraint. Covering the first
+$p-1$ nodes of an even-level rule gives $u_{\rm LP}(S)<t_p$.
+\end{result}
+\begin{proof}
+For the node-covering test every node value is nonpositive.
+Quadrature forces zero mass and zero values, and the nodes strictly
+below $v$ are local maxima. Thus the rigidity lemma
+\mainref{lem:hb-uniqueness}, with exceptional set $\{1,\ldots,r\}$,
+gives the quotient in \eqref{eq:airy-covered-cone}.
+Below $v$ its denominator has sign $(-1)^r$, so the ray sign
+is exactly the indicated polynomial sign (extend by continuity at
+nodes and the endpoint). At a site not a node, multiplication by
+$D_r(s)^2/N(s)^2>0$ gives the other polynomial inequality.
+Conversely all these quotients are in $\mathcal G$ with zero mass
+by the converse in the rigidity lemma; the signs and positive-height
+constraints suffice. For $r=m$ the polynomial is constant and the
+ray sign fixes the multiple of $-G_N$. If $r<m$, only the zero
+function is possible.
+
+For the parity and zero-count assertions, continuity at $0$ (by the integrable left tail and Airy right tail)
+gives $\int H\ge0$. Positive quadrature forces $H(t_n)=0$ for every
+$n$; strictly below the ray endpoint these are local maxima, so
+$H'(t_n)=0$. Only finitely many nodes remain exceptional.
+By \mainref{lem:hb-uniqueness} the displayed quotient holds with
+a nonzero real polynomial $R$ (absorbing the denominator sign) and
+$d_R\le r-m$, hence $M\ge0$.
+For large positive $u$ the sign of $H$ is that of the leading
+coefficient of $R$, since $N$ has no zeros there. If this sign were
+negative, then for sufficiently large $U$ one would have
+$L_H(y)\le e^{yU}(\|H\|_1-e^y\int_{U+1}^{U+2}|H|)<0$ for large $y$.
+Thus the right sign is positive and the left sign is negative, away
+from isolated zeros, forcing $r-d_R=m+M$ odd.
+
+On the negative axis the leading Airy asymptotics give, for $x\to\infty$,
+\[
+ -H(-x)=C x^{-M-3/2}
+ \bigl(T(\tfrac23 x^{3/2}+\tfrac\pi4)^2+O(x^{-1/2})\bigr),\qquad C>0,
+\]
+where $T=\sin$ if $\deg P>\deg Q$ and $T=\cos$ otherwise.
+In particular $\int_X^{2X}(-H(-x))\,dx\gtrsim X^{-M-1/2}$:
+the integral of $T^2$ on $[X,2X]$ is $X/2+O(X^{-1/2})$ by integration
+by parts in its doubled phase, and $x^{-M-3/2}\asymp X^{-M-3/2}$ there.
+For $0\le\ell\le M$, $u^\ell H\in\mathcal G$ by these tails and the
+Airy envelope, and it vanishes at all the quadrature nodes. Hence
+$\int u^\ell H=0$ for those $\ell$, with absolute moment integrability.
+There are at most $r+d_R$ sign changes (only the denominator factors
+and the real zeros of $R$ can change the sign), so
+\mainref{lem:airy-laplace-general}(1) bounds the positive zeros of $L_H$
+by $r+d_R-M-1=m+2d_R-1$.
+
+To prove the parity restriction, suppose $M$ is odd. Moment cancellation gives
+\[
+ L_H(y)=\int H(u)E(yu)\,du,\qquad
+ E(t)=e^t-\sum_{\ell=0}^{M}\frac{t^\ell}{\ell!}.
+\]
+As $M$ is odd, Taylor's remainder gives $E(t)\ge0$ on $\mathbb R$
+and $\min_{[-2,-1]} E>0$. The contribution of the left ray on which $H\le0$
+is nonpositive, and for small $y>0$ that ray contains $[-2/y,-1/y]$, which contributes at
+most $-c_1 y^{M+1/2}$ for small $y>0$. The remainder of the real
+line contributes $O(y^{M+1})$, using
+$|E(yu)|\le (y|u|)^{M+1}e^{yu_+}/(M+1)!$ and the Airy decay.
+This contradicts $L_H(y)\ge0$, so $M$ is even and $m+M$ odd forces
+$m$ odd.
+The strict upper bounds follow from attainment
+(\mainref{prop:ce-one-profile}) whenever the weak problem is
+feasible, and are automatic otherwise. At $v=t_p$ covering
+the first $p-1$ nodes is exactly the node-covering hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of \ref{rem:airy-even-deep-gap}]
+Note $\deg P_\eta=k-2$ and $\deg Q=k-1$.
+
+\emph{Strict Hermite--Biehler property.} The roots $c_1>\cdots>c_{k-1}$ of $Q$ are simple, so
+$P_\eta/Q=\sum_{j=1}^{k-1}\rho_j/(u-c_j)$ with $\rho_j=P_\eta(c_j)/Q'(c_j)$. By the strict interlacing, $P_\eta(c_j)$
+and $Q'(c_j)$ each have exactly $j-1$ negative factors, $c_j-d_i$ ($i<j$) respectively $c_j-c_i$ ($i<j$), and the
+others are positive, so $\rho_j>0$. For $\operatorname{Im}z>0$ then
+$\operatorname{Im}(P_\eta/Q)(z)=-\operatorname{Im}z\sum_j\rho_j|z-c_j|^{-2}<0$, whereas a root of $Q+iP_\eta$ would give
+$P_\eta/Q=i$. On $\mathbb R$ the polynomials $P_\eta,Q$ have no common root. So all roots of $Q+iP_\eta$ lie in
+$\mathbb C_-$, and the level is $m=\max(2\deg P_\eta+1,2\deg Q+2)=2k$.
+
+\emph{Zeros of $N_\eta$.} They are real and simple (\mainref{gt:1.0pp}). As $\eta\downarrow0$, $N_\eta\to Q\Ai'$
+locally uniformly on $\mathbb C$. For $\eta\le1$ and $u\ge R$, $R$ large, there is no zero, since
+$N_\eta/\Ai=P_\eta+Q\,\Ai'/\Ai$ and $\Ai'/\Ai\sim-\sqrt u$. The zeros of the limit, in decreasing order,
+are $a_1',\dots,a_{2k-1}',c_1,\dots,c_{k-1},a_{2k}',a_{2k+1}',\dots$, all real and simple. By Hurwitz's theorem
+$t_j(\eta)\to a_j'$ ($j\le2k-1$) and $t_{3k-1}(\eta)\to a_{2k}'$. In particular the $m-1=2k-1$ sites
+$t_j(\eta)$ tend to $a_1',\dots,a_{2k-1}'$, and $t_{m+k-1}=t_{3k-1}\to a_{2k}'$.
+
+\emph{Lower bound.} $u_{\rm sh}>\lambda\ge\tau_N>t_{m+k}$ by \mainref{thm:ce-canonical-iff}(1) and \ref{lem:airy-node-square} with $\nu=k$.
+
+\emph{Limit sites.} For $s^0=(a_1',\ldots,a_{2k-1}')$ the
+even-level obstruction \ref{lem:airy-even-node-obstruction}, applied
+to $N=\Ai'$ (level $2$) and $p=2k$, gives $u_{\rm LP}(s^0)<a_{2k}'$.
+
+\emph{Conclusion.} The problem for $s^0$ is feasible by \ref{lem:airy-square-bound}, so by
+\mainref{prop:ce-one-profile} its cutoff $b_0=u_{\rm LP}(s^0)$ is attained, and $b_0<a_{2k}'$ by the preceding obstruction.
+Let $\beta>b_0$ and suppose $u_{\rm LP}(\eta_j)\ge\beta$ along some $\eta_j\downarrow0$. The optimizers for the sites $t_i(\eta_j)\to a_i'$
+are weak witnesses at $\beta$, so by the closure statement of \mainref{prop:ce-one-profile} the limit sites $s^0$ admit a weak witness at $\beta$,
+contradicting $\beta>b_0$. Hence
+$\limsup_{\eta\downarrow0}u_{\rm LP}(\eta)\le b_0<a_{2k}'=\lim_{\eta\downarrow0}t_{m+k-1}(\eta)$.
+\end{proof}
+
+\subsection{Rational--Airy density of strict-site witnesses}
+
+\begin{result}[Hermite--Airy rational approximation]{Lemma}\label{lem:al-hermite-approx}
+Let $F\in\mathcal G\cap\mathcal S(\mathbb R)$ be real. Then for every $u\in\mathbb C$,
+\begin{equation}\label{eq:al-hermite}
+ F(u)=\sum_{n=1}^\infty\frac{1}{\Ai'(a_n)^2}
+      \bigl[F(a_n)\,g_n(u)+F'(a_n)\,f_n(u)\bigr],
+\end{equation}
+and $\sum_{n=1}^\infty F'(a_n)/\Ai'(a_n)^2=0$. Let $F_N\in\mathcal R_{\mathrm{Ai}}^{\mathrm{gen}}$ be the
+$N$-th partial sum of \eqref{eq:al-hermite}. As $N\to\infty$:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $F_N\to F$ uniformly on compact subsets of $\mathbb C$ and in $L^1(\mathbb R)$, with $\int F_N\to\int F$;
+\item $\sup_{u\le0}(1+|u|)^{3/2}|F(u)-F_N(u)|\to0$;
+\item $\sup_{y\ge0}(1+y)^{5/2}|\mathscr L_y(F)-\mathscr L_y(F_N)|\to0$;
+\item $\beta_\infty(F_N)=-\beta_+(F_N)=-\sum_{n=1}^NF'(a_n)/\Ai'(a_n)^2\to0$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Since $F\in\mathcal G\cap\mathcal S(\mathbb R)$, the function $z^2F(z)$ is real entire, lies in $L^1(\mathbb R)$ and
+has polynomial-times-$e(z)$ growth, so $z^2F\in\mathcal G$. By \mainref{ap:thmQ}(2),
+$|z^2F(z)|\le C(1+|z|)^{1/2}e(z)$, whence $|F(z)|\le C(1+|z|)^{-3/2}e(z)$ on $\mathbb C$.
+Cauchy's derivative estimate on discs of radius $r_z=\frac14(1+|z|)^{-1/2}$ (on which $e(z+\zeta)\asymp e(z)$,
+since $\operatorname{Re}w^{3/2}$ is continuous across $(-\infty,0]$, where it vanishes, and locally
+Lipschitz with constant $O((1+|w|)^{1/2})$) shows that $F'$ also has polynomial-times-$e(z)$ growth; since
+$F'\in\mathcal S(\mathbb R)\subset L^1(\mathbb R)$, $F'\in\mathcal G$, and Airy quadrature
+(\mainref{ap:thmQ}(4)) gives $\sum_nF'(a_n)/\Ai'(a_n)^2=\int F'=0$.
+
+Fix $u\in\mathbb C\setminus\{a_n\}$ and let $\varrho_j\to\infty$ be good circles for $\Ai$
+(\mainref{ap:E2}), so $|\Ai(\zeta)|^2\ge c\varrho_j^{-1/2}e(\zeta)$ on $|\zeta|=\varrho_j$. With
+$|F(\zeta)|\le C\varrho_j^{-3/2}e(\zeta)$,
+\[
+ \Bigl|\frac1{2\pi i}\oint_{|\zeta|=\varrho_j}\frac{F(\zeta)}{\Ai(\zeta)^2(\zeta-u)}\,d\zeta\Bigr|
+ \le C\varrho_j\cdot\frac{\varrho_j^{-3/2}}{\varrho_j^{-1/2}(\varrho_j-|u|)}=O(\varrho_j^{-1})\to0.
+\]
+The poles inside are the simple pole at $\zeta=u$ (residue $F(u)/\Ai(u)^2$) and the double poles at
+$a_n$. Since $\Ai''(a_n)=a_n\Ai(a_n)=0$, $\Ai(\zeta)^{-2}=\Ai'(a_n)^{-2}(\zeta-a_n)^{-2}+O(1)$ near $a_n$, so
+\[
+ \operatorname{Res}_{\zeta=a_n}\frac{F(\zeta)}{\Ai(\zeta)^2(\zeta-u)}
+ =-\frac{1}{\Ai'(a_n)^2}\Bigl(\frac{F'(a_n)}{u-a_n}+\frac{F(a_n)}{(u-a_n)^2}\Bigr).
+\]
+Letting $j\to\infty$ and multiplying by $\Ai(u)^2$ gives \eqref{eq:al-hermite} off the zeros; at $u=a_n$ both
+sides equal $F(a_n)$ by continuity.
+
+We estimate $f_n,g_n$ uniformly in $n$ (recall $|\Ai(-x)|\le C_0(1+x)^{-1/4}$ and
+$|\Ai'(-x)|\le C_0(1+x)^{1/4}$).
+\begin{itemize}
+\item \emph{Weighted negative axis ($u=-x\le0$).} On $|x-A_n|\le\frac12A_n$ the mean-value theorem gives
+$|\Ai(-x)/(-x-a_n)|\le C_1A_n^{1/4}$, whence $|f_n(-x)|\le C_2$ and $g_n(-x)\le C_1^2A_n^{1/2}$; times
+$(1+x)^{3/2}\asymp A_n^{3/2}$ these are at most $CA_n^{3/2}$ and $CA_n^2$. On $0\le x<\frac12A_n$ one has
+$|-x-a_n|\ge\frac12A_n$, and on $x>\frac32A_n$ one has $|-x-a_n|\ge\frac13x$; in both exterior zones
+$(1+x)^{3/2}|f_n(-x)|$ and $(1+x)^{3/2}g_n(-x)$ are bounded by an absolute constant. Thus
+$\sup_{u\le0}(1+|u|)^{3/2}|f_n(u)|\le CA_n^{3/2}$ and $\sup_{u\le0}(1+|u|)^{3/2}g_n(u)\le CA_n^2$.
+\item \emph{Twisted Laplace norm ($y\ge0$).} The same three zones give
+$\int_{-\infty}^0|f_n|\le CA_n$ and $\int_{-\infty}^0g_n\le\int g_n=1$, so the $(-\infty,0]$ contribution to
+$\mathscr L_y(f_n)$ (resp.\ $\mathscr L_y(g_n)$) is at most $CA_ne^{-y^3/12}\le C'A_n(1+y)^{-5/2}$
+(resp.\ $C'(1+y)^{-5/2}$). On $u\ge0$, $0\le g_n(u)\le f_n(u)=\Ai(u)^2/(u+A_n)\le\Ai(u)^2/(u+2)\le CJ_0(u)$ with
+$J_0$ from \eqref{eq:al-reference-positive}, so \eqref{eq:al-reference-positive-bounds} bounds the $[0,\infty)$ contribution by
+$C\mathscr L_y(J_0)\le C'(1+y)^{-5/2}$. Hence $|\mathscr L_y(f_n)|\le CA_n(1+y)^{-5/2}$,
+$|\mathscr L_y(g_n)|\le C(1+y)^{-5/2}$, $\|f_n\|_1\le CA_n$, $\|g_n\|_1=1$.
+\end{itemize}
+Because $F\in\mathcal S(\mathbb R)$ and $\Ai'(a_n)^2\asymp A_n^{1/2}$, for every integer $M\ge1$,
+$(|F(a_n)|+|F'(a_n)|)/\Ai'(a_n)^2\le C_MA_n^{-M}$. Since $A_n\asymp n^{2/3}$, taking $M=6$ gives
+$\sum_{n>N}(|F(a_n)|+|F'(a_n)|)A_n^2/\Ai'(a_n)^2\le C\sum_{n>N}A_n^{-4}\to0$. This proves (b), (c), and the
+$L^1$ convergence in (a), hence $\int F_N\to\int F$. On a compact $K\subset\mathbb C$, $\Ai^2/(u-a_n)$ and
+$\Ai^2/(u-a_n)^2$ are uniformly bounded for $n>N_0(K)$, which gives the uniform convergence on $K$.
+Finally, by \ref{lem:al-seeds}, $\beta_\infty(F_N)=-\beta_+(F_N)=-\sum_{n\le N}F'(a_n)/\Ai'(a_n)^2
+=\sum_{n>N}F'(a_n)/\Ai'(a_n)^2\to0$, which is (d).
+\end{proof}
+
+\begin{result}[Far Airy-cardinal mass-zeroing kernel]{Lemma}\label{lem:al-far-cardinal-laplace}
+For every $k\ge1$, $g_k\ge0$ on $\mathbb R$, $\int g_k=1$, $\beta_\infty(g_k)=\beta_+(g_k)=0$ and
+$0<\mathscr L_y(g_k)\le1$ for all $y\ge0$. Moreover, for every fixed $y_0>0$ there is $C(y_0)>0$ with
+\begin{equation}\label{eq:al-gk-tail}
+ \mathscr L_y(g_k)\le\frac{C(y_0)}{|a_k|}(1+y)^{-5/2}\qquad(y\ge y_0,\ k\ge1).
+\end{equation}
+\end{result}
+\begin{proof}
+All but the last two assertions are in \ref{lem:al-seeds}; $\mathscr L_y(g_k)>0$ since $g_k\ge0$ is not
+identically zero, and $\mathscr L_y(g_k)\le\|g_k\|_1=1$ by \mainref{gt:3.1}. For \eqref{eq:al-gk-tail} fix
+$y\ge y_0$, let $A_k=|a_k|>2$, and split the integral at $u=-A_k/2$ and $u=0$:
+\begin{itemize}
+\item on $(-\infty,-A_k/2]$, $e^{yu}\le e^{-y_0A_k/2}$ against $\int g_k=1$, giving at most
+$e^{-y_0A_k/2}e^{-y^3/12}\le C_1(y_0)A_k^{-1}(1+y)^{-5/2}$;
+\item on $[-A_k/2,0]$, $(u-a_k)^2\ge A_k^2/4$, $e^{yu}\le1$ and $\int_{-A_k/2}^0\Ai^2\le CA_k^{1/2}$, giving at
+most $CA_k^{-3/2}e^{-y^3/12}\le C_2A_k^{-1}(1+y)^{-5/2}$;
+\item on $[0,\infty)$, $(u+A_k)^2\ge A_k(u+2)$, so $g_k(u)\le A_k^{-1}\Ai(u)^2/(u+2)\le CA_k^{-1}J_0(u)$;
+by \eqref{eq:al-reference-positive-bounds} this part is at most $C_3A_k^{-1}(1+y)^{-5/2}$.
+\end{itemize}
+Summing proves \eqref{eq:al-gk-tail}.
+\end{proof}
+
+\begin{result}[Rational--Airy density of strict-site witnesses]{Theorem}\label{thm:al-rational-density}
+Let $H\in\mathcal G$ be a strict-site witness at a cutoff $v_0$ for a compact
+set $S$ of real sites, possibly empty. Then $v_0\le a_1$. For every $v<v_0$ there are a real
+$H_0\in\mathcal R_{\mathrm{Ai}}^{\mathrm{gen}}$ and a strict cutoff $d_0\in(v,v_0)$
+satisfying (a)--(c) of \ref{thm:ce-shifted-lift} with these sites.
+For the top $m-1$ sites of strict Hermite--Biehler data, $d_0<t_m$.
+In particular the supremum $u_{\rm strict}(S)$ of cutoffs admitting a lift seed
+equals $u_{\rm sh}(S)$.
+\end{result}
+\begin{proof}
+Apply the one-node bound \mainref{ap:thmB} to $-H$ to get $v_0\le a_1$.
+
+Fix $v<v_0\le a_1$ and $d_0\in(v,v_0)$ with $d_0\notin\{a_k'\}$ (so $v<d_0<a_1$). Put
+$B_1(u):=(u-d_0)g_1(u)=f_1+(a_1-d_0)g_1$. As in \ref{lem:airy-shell-buffer}, $B_1$ has the sign of $u-d_0$
+off its double Airy zeros, $\int B_1=a_1-d_0>0$ and $L_{B_1}(y)\ge e^{d_0y}(a_1-d_0)>0$ for $y\ge0$. On
+$u\to+\infty$, $B_1(u)\sim u^{-3/2}e^{-\frac43u^{3/2}}/(4\pi)$.
+Its integral over $(-\infty,1]$ is exponentially small after twisting as $y\to\infty$.
+The completed-cube estimate \eqref{eq:al-completed-cube} gives
+$\mathscr L_y(B_1)\asymp(1+y)^{-5/2}$ for large $y$.
+By \eqref{eq:al-reference-positive-bounds}, $\mathscr L_y(g_1')\le C(1+y)^{-5/2}$.
+The lower bound $L_{B_1}(y)\ge e^{d_0y}(a_1-d_0)$ (from $(u-d_0)(e^{yu}-e^{yd_0})\ge0$) on bounded heights and these two large-$y$ rates give
+$M:=\sup_{y\ge0}\mathscr L_y(g_1')/\mathscr L_y(B_1)\in(0,\infty)$. Put $\alpha:=\min(\frac12,\frac1{2M})$ and
+define the buffer
+\[
+ R(u):=B_1(u)-\alpha g_1'(u)=f_1(u)+(a_1-d_0)g_1(u)-\alpha g_1'(u)\in\mathcal R_{\mathrm{Ai}}.
+\]
+Then: (1) $R(u)<0$ for every $u\le d_0$, since $(u-d_0)g_1\le0$, $-\alpha g_1'\le0$, $g_1$ and $g_1'$ have no
+common real zero (\mainref{lem:airy-seed-floor}) and $g_1'(d_0)>0$;
+(2) with $\vartheta(x)=\frac23x^{3/2}+\frac\pi4$, as $x\to+\infty$,
+\[
+ -R(-x)=\pi^{-1}x^{-3/2}\bigl(\sin^2\vartheta(x)+\alpha\cos^2\vartheta(x)+O(x^{-1/2})\bigr),
+\]
+so $\beta_{00}(-R)=1$, $\beta_{11}(-R)=\alpha$, and by compactness on bounded intervals
+$-R(u)\ge c_\alpha(1+|u|)^{-3/2}$ for all $u\le d_0$ ($c_\alpha>0$);
+(3) $\beta_+(R)=1-\alpha\ge\frac12$ (\ref{lem:al-seeds});
+(4) $\mathscr L_y(R)=\mathscr L_y(B_1)-\alpha\mathscr L_y(g_1')\ge\frac12\mathscr L_y(B_1)\ge c_R(1+y)^{-5/2}>0$ for all $y\ge0$.
+
+\emph{Step 1: regularization and positive translation.}
+Choose $s>0$ so small that $d_0+s<v_0$ and $H(u+s)<0$ on $S$,
+then $\lambda>0$ so small that $H(u+s)+\lambda R(u)<0$ there.
+These choices use the compact strict margin on $S$; if $S$ is empty,
+the site conditions are vacuous. For $\epsilon\in(0,\min(1,\frac12(v_0-d_0-s)))$ let $H_\epsilon$ be as in
+\eqref{eq:al-smooth} and $F^{(\epsilon)}(u):=H_\epsilon(u+s)\in\mathcal G\cap\mathcal S(\mathbb R)$. By
+\eqref{eq:al-shift-bound}, $|\mathscr L_y(F^{(\epsilon)})|\le C_He^{-sy}$, uniformly in $\epsilon$. Choose
+$Y>0$, independent of $\epsilon$, with $C_He^{-sy}\le\frac12\lambda c_R(1+y)^{-5/2}$ for $y\ge Y$; then
+$\mathscr L_y(F^{(\epsilon)}+\lambda R)\ge\frac12\lambda c_R(1+y)^{-5/2}$ on $[Y,\infty)$ uniformly in
+$\epsilon$. On $[0,Y]$, $H_\epsilon\to H$ in $L^1(e^{Yu_+}du)$, so
+$\mathscr L_y(F^{(\epsilon)})\to e^{-sy}\mathscr L_y(H)\ge0$ uniformly while
+$\lambda\mathscr L_y(R)\ge\lambda c_R(1+Y)^{-5/2}$; likewise $F^{(\epsilon)}\to H(\cdot+s)$ uniformly on $S$. Fix $\epsilon$
+small and put $F:=F^{(\epsilon)}$. Then $F\le0$ on $(-\infty,d_0]$ (because $M_\epsilon\ge0$ and
+$d_0+s+2\epsilon<v_0$), $F+\lambda R<0$ on $S$, and
+$\mathscr L_y(F+\lambda R)\ge c_2(1+y)^{-5/2}>0$ for all $y\ge0$.
+
+\emph{Step 2: truncation to $\mathcal R_{\mathrm{Ai}}^{\mathrm{gen}}$.}
+Let $F_N$ be the Hermite--Airy partial sums of $F$ (\ref{lem:al-hermite-approx}) and $\widetilde H_N:=F_N+\lambda R$.
+By \ref{lem:al-hermite-approx}(a)--(d), for $N$ large:
+$\widetilde H_N(u)\le-\frac12\lambda c_\alpha(1+|u|)^{-3/2}<0$ for $u\le d_0$; $\widetilde H_N<0$ on $S$;
+$\beta_{00}(-\widetilde H_N)=\lambda-\beta_{00}(F_N)\ge\frac12\lambda$, $\beta_{11}(-\widetilde H_N)=\lambda\alpha>0$,
+$\beta_+(\widetilde H_N)=\lambda(1-\alpha)+\beta_+(F_N)\ge\frac12\lambda(1-\alpha)>0$; and
+$\mathscr L_y(\widetilde H_N)\ge\frac12c_2(1+y)^{-5/2}>0$ for all $y\ge0$. Fix such an $N$ and put
+$\tilde c_0:=\int\widetilde H_N=\mathscr L_0(\widetilde H_N)\ge\frac12c_2>0$.
+
+\emph{Step 3: zeroing the integral.}
+Put $\widehat H_k:=\widetilde H_N-\tilde c_0g_k\in\mathcal R_{\mathrm{Ai}}^{\mathrm{gen}}$. By
+\ref{lem:al-far-cardinal-laplace}, $\int\widehat H_k=0$, $\widehat H_k\le\widetilde H_N$ everywhere (so the ray floor
+and the strict signs on $S$ are preserved), and $\beta_{00},\beta_{11},\beta_+$ are those of
+$\widetilde H_N$. For the needed small-height lower bound it suffices to use the strict left floor of Step~2 directly. For sufficiently large $X$, $\widetilde H_N(-x)\le-a x^{-3/2}$ for $x\ge X$, with $a>0$. In the difference $L_{\widetilde H_N}(y)-\tilde c_0=\int\widetilde H_N(u)(e^{yu}-1)\,du$ this tail contributes nonnegatively, and its subinterval $1/y\le x\le2/y$ contributes at least $a(1-e^{-1})\int_{1/y}^{2/y}x^{-3/2}\,dx\asymp\sqrt y$ for $y\le1/X$. The remaining interval $u\ge-X$ contributes at worst $-Cy$ by the finite first exponential moment on the right. Twisting by $e^{-y^3/12}$ preserves a positive square-root margin. Fix $y_0\in(0,1]$ so that $\mathscr L_y(\widetilde H_N)\ge\tilde c_0+c_3\sqrt y$ on $[0,y_0]$. (The sharper expansion is also available from \mainref{u1c:U1}, but is not needed here.) Since $\mathscr L_y(g_k)\le1$,
+$\mathscr L_y(\widehat H_k)\ge c_3\sqrt y$ on $(0,y_0]$ for every $k$. On $[y_0,\infty)$,
+\eqref{eq:al-gk-tail} gives $\tilde c_0\mathscr L_y(g_k)\le\frac14c_2(1+y)^{-5/2}$ for $k$ large. Fixing such
+$k$, $\mathscr L_y(\widehat H_k)\ge c_4\min(\sqrt y,(1+y)^{-5/2})>0$ for $y>0$.
+
+Take $H_0=\widehat H_k$. Its zero mass, site signs, strict ray floor through $d_0$,
+positive $\beta_+$ and positive Laplace transform give the fixed-cutoff case of
+\ref{thm:ce-shifted-lift}. For the Hermite--Biehler sites, $d_0<v_0\le t_m$ by
+\mainref{prop:ce-one-profile}. Every lift seed is a strict-site witness at its cutoff,
+so $u_{\rm strict}(S)\le u_{\rm sh}(S)$. The construction for every $v<v_0$ gives the reverse inequality.
+\end{proof}
+
+\subsection{Proof of the sharp coefficient}
+
+\begin{proof}[Proof of \ref{thm:ce-airy-transfer}]
+(1) The lower bound is the last assertion of \mainref{thm:ce-physical-profile}.
+For the upper bound take $v<u_{\rm sh}(S)$ and a strict-site witness at $v_0>v$.
+By \ref{thm:al-rational-density} a rational seed is available at a strict cutoff
+$d_0>v$, and \ref{thm:ce-shifted-lift} gives pairs strictly negative on
+$E_c$ and on $\Delta\ge c/\pi^2-(d_0/\beta_1)c^{1/3}+K_{\mathrm{lift}}$. This ray contains
+$\Delta\ge c/\pi^2-(v/\beta_1)c^{1/3}$ for large $c$. Thus
+$\limsup\rho_d\le-v/\beta_1$; let $v\uparrow u_{\rm sh}(S)$.
+
+(2) The bounds of (1) coincide at equality, including the Hermite--Biehler
+cases of \mainref{thm:ce-canonical-iff}(2).
+
+(3) A strict witness on a compact $S$ is strictly negative on some
+neighbourhood of $S$, so remains a strict witness on $S_n$ for large $n$.
+Taking cutoffs up to $u_{\rm sh}(S)$ gives the first inequality; the
+middle one is immediate and the last is the closure in
+\mainref{prop:ce-one-profile}. This also proves the semicontinuity and
+continuity claims (with the extended-real convention).
+
+(4) By (3), $u$ is continuous on $K$. If uniform convergence failed, there
+would be $d_n\to\infty$ and $S_n\in K$ violating it by some fixed positive
+amount. Pass to $S_n\to S\in K$. The actual shell sets satisfy
+$d_{\rm H}(S_{c_n,S_n},S)\le d_{\rm H}(S_{c_n,S_n},S_n)+d_{\rm H}(S_n,S)\to0$,
+where $c_n=d_n/2$. The profile theorem and the lift in the proof of (1)
+apply along this subsequence, so $\rho_{d_n}(S_n)\to-u(S)/\beta_1$,
+while $u(S_n)\to u(S)$ by (3), a contradiction.
+\end{proof}
+
+\begin{remarkx}[an explicit odd-level instance]{Remark}\label{prop:odd-shell-certificate}
+Alongside the analytic odd-level family of \mainref{thm:ce-odd-family}, the concrete $m=3$ instance $P(u)=u$, $Q(u)=-1$ ($N(u)=u\Ai(u)-\Ai'(u)$) satisfies $2^{2/3}\mathscr L_{4/5}(-2G_N)<-0.085$. Indeed, $N>0$ on $[0,\infty)$ and $N'(u)=(1-u)\Ai(u)+u\Ai'(u)>0$ on $[a_1',0]$, giving a unique zero $t_1\in(-0.46,-0.45)$ in $[a_1',\infty)$, while 300-bit ball subdivision on $[-4.31,a_1']$ isolates $t_2\in(-2.68,-2.67)$ and $t_3\in(-4.31,-4.30)$ with no other zeros in $[-4.31,\infty)$. Comparison of $\Ai$ with $G_{\mathrm{Ai}}(u)=u^{-1/4}e^{-\frac23u^{3/2}}$ (whose Wronskian with $\Ai$ satisfies $W_{\mathrm{Ai}}'(u)=-\frac{5}{16}u^{-2}\Ai(u)G_{\mathrm{Ai}}(u)<0$ and vanishes at $+\infty$) yields $0<-2G_N(u)e^{0.8u}<2u^{-3/2}e^{-(\frac43\sqrt6-0.8)u}$ on $[6,\infty)$, while $-2G_N\le0$ on $(-\infty,t_3]$; directed 300-bit integration on the remaining compact intervals gives the enclosure.
+\end{remarkx}

@@ -1,0 +1,9 @@
+c' = 39, M = 5.88916229278e+13, g_vac = 3.70026433853e+14, int gV = -5.88915360224e+13
+  [ok] (1) g_vac = -2 pi int g V dt (diff 5.17e-26)
+  [ok] (2) eigen-identity at b = (0.3 + 0.2j) (|diff| 1.15e-38)
+  [ok] (2) eigen-identity at b = (0.05 + 0.45j) (|diff| 5.57e-28)
+  [ok] (2) eigen-identity at b = (0.9 - 0.3j) (|diff| 3.32e-38)
+  [ok] (3) int |Phi_c| = 1 over b > 0 (quadrature error at the zeros of g) (1.00000000005737)
+  [ok] (4) int Phi_c = -g_vac/(2 pi M) (-0.999998524318 vs -0.999998524318)
+  [ok] (5) Phi_c real with sign of g on the real axis 
+ALL CHECKS PASS

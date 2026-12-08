@@ -1,0 +1,41 @@
+PASS (1) Res psit_a/psi_a = -1/(pi K(z,z)) at 20 nodes, 5 angles: max rel err 5.76e-14 
+PASS (1) z_1(a) = 15.2104, -1.9580 > a_1; z_n in (a_n, a_{n-1}) for n = 2..10 
+   alpha=+0.400: (z_k - a_k)/(a_{k-1} - a_k), k = 5, 20, 100, 500, 2000: 0.2692  0.3448  0.4056  0.4439  0.4645
+   alpha=-0.500: (z_k - a_k)/(a_{k-1} - a_k), k = 5, 20, 100, 500, 2000: 0.6853  0.6221  0.5735  0.5435  0.5275
+   alpha=+1.571: (z_k - a_k)/(a_{k-1} - a_k), k = 5, 20, 100, 500, 2000: 0.4942  0.4987  0.4998  0.5000  0.5000
+PASS (1b) the fractions tend to 1/2 (|frac - 1/2| < 0.05 at k = 2000, and decreasing in k for alpha = 0.4, -0.5): the double zeros of g_a lie on the other Maslov lattice 
+PASS (2) closed form |R_+| e = 2|Psi_+|/|psi| (scaled Airy) equals the direct (psit - i psi)/psi at |u| = 3: 0.7171633265 vs 0.7171633265 
+   alpha=-0.700: (best, worst) sup|R_+|e over r in [j,j+1], j = 4,10,20,40,60: (6.26, 126)  (4.19, 66)  (3.39, 51)  (2.91, 210)  (2.72, 36)
+   alpha=-0.250: (best, worst) sup|R_+|e over r in [j,j+1], j = 4,10,20,40,60: (6.46, 546)  (19.46, 2160)  (25.09, 92)  (8.28, 24)  (6.02, 225)
+   alpha=+0.400: (best, worst) sup|R_+|e over r in [j,j+1], j = 4,10,20,40,60: (1.78, 3)  (1.92, 36)  (1.97, 69)  (1.99, 133)  (1.99, 468)
+   alpha=+1.100: (best, worst) sup|R_+|e over r in [j,j+1], j = 4,10,20,40,60: (1.89, 59)  (1.97, 402)  (1.99, 34)  (2.00, 33)  (2.00, 27)
+   alpha=+1.571: (best, worst) sup|R_+|e over r in [j,j+1], j = 4,10,20,40,60: (2.06, 70)  (2.02, 138)  (2.01, 386)  (2.00, 27)  (2.00, 137)
+PASS (2) good radii exist: best sup|R_{a,+}| e(u) <= 25.1 over all (alpha, j) (transient for small |alpha|: the asymptotic regime starts at |u| ~ cot^2 alpha, = 15 for alpha = -0.25), and <= 6.02 at j = 60 for all five angles (limit 2) 
+PASS (2) negative: some radii in the same intervals are bad (sup up to 2160), as for alpha = 0 
+PASS (3) Clark sums on Ai^2/(u-a_1), 5 angles, 30000 nodes, N^{-1/3} extrapolation: max |S_inf - int f| = 3.2e-06 (raw partial sum error at N=30000: 1.2e-02) 
+PASS (3) Clark sums on (Ai/(u-a_1))^2, 5 angles, 30000 nodes, N^{-1/3} extrapolation: max |S_inf - int f| = 1.5e-07 (raw partial sum error at N=30000: 1.5e-06) 
+PASS (3) Clark sums on Ai^2/((u-a_1)(u-a_2)), 5 angles, 30000 nodes, N^{-1/3} extrapolation: max |S_inf - int f| = 1.2e-07 (raw partial sum error at N=30000: 1.5e-06) 
+PASS (3) sum |f(z_n)|/K for f = Ai^2/(u-a_1), alpha = 1.1: N = 1000, 30000: 1.2548, 1.2806 (converges like N^{-1/3}) 
+PASS (4) beta = 1.5806563099, A_opt = 0.2766597045 
+   A_1 = -2.000000  u_1* = +16.90241  alpha = -0.23779  A_2^*(A_1) = 0.30404136  (A_2^* - A_opt = +0.027382)
+   A_1 = -0.500000  u_1* = +4.22560  alpha = -0.44237  A_2^*(A_1) = 0.32443418  (A_2^* - A_opt = +0.047774)
+   A_1 = +0.000000  u_1* = -0.00000  alpha = -0.94086  A_2^*(A_1) = 0.35829237  (A_2^* - A_opt = +0.081633)
+   A_1 = +0.120550  u_1* = -1.01879  alpha = -1.57080  A_2^*(A_1) = 0.38434733  (A_2^* - A_opt = +0.107688)
+   A_1 = +0.200000  u_1* = -1.69024  alpha = +0.72933  A_2^*(A_1) = 0.41945011  (A_2^* - A_opt = +0.142790)
+   A_1 = +0.270000  u_1* = -2.28182  alpha = +0.05636  A_2^*(A_1) = 0.47706466  (A_2^* - A_opt = +0.200405)
+   A_1 = +0.276659  u_1* = -2.33810  alpha = +0.00001  A_2^*(A_1) = 0.48371112  (A_2^* - A_opt = +0.207051)
+PASS (4) A_2^* strictly increasing on the grid, A_2^*(A_1) > A_opt 
+PASS (4) A_2^*(0) = 0.35829237, A_2^*(A_1 = (2xi/3beta)|a'_1|) = 0.38434735 (z_2 = a'_2 = -3.24820) 
+PASS (4) A_2^*(A_opt^-) -> (2xi/3beta)|a_2| = 0.4837121169, spacing 0.2070524125 
+   decoupling: A_1=-10: (A_2^*-A_opt) sqrt|A_1| = 0.0403  A_1=-100: (A_2^*-A_opt) sqrt|A_1| = 0.0407  A_1=-1000: (A_2^*-A_opt) sqrt|A_1| = 0.0407  A_1=-10000: (A_2^*-A_opt) sqrt|A_1| = 0.0407
+PASS (4) decoupling A_2^* - A_opt = O(|A_1|^{-1/2}): the products tend to a constant (0.0407, 0.0407) 
+PASS (5) u_1* = +3.0000 alpha = -0.5054 z_2 = -2.78791: int g_a = -3.3e-09 (to 1e-6), K(z_1,z_2) = 7.5e-20, sign pattern +,-,+ : True 
+PASS (5) u_1* = +0.0000 alpha = -0.9409 z_2 = -3.02800: int g_a = -5.6e-09 (to 1e-6), K(z_1,z_2) = -4.1e-17, sign pattern +,-,+ : True 
+PASS (5) u_1* = -1.0188 alpha = +1.5708 z_2 = -3.24820: int g_a = -5.0e-09 (to 1e-6), K(z_1,z_2) = -8.1e-17, sign pattern +,-,+ : True 
+PASS (5) u_1* = -2.0000 alpha = +0.3525 z_2 = -3.76935: int g_a = 1.0e-09 (to 1e-6), K(z_1,z_2) = -1.4e-16, sign pattern +,-,+ : True 
+   sqrt(z_1) * ||-z_1 g_a - Ai^2/(.-a_1)||_{L^1} for z_1 = 25, 100, 400, 1600: 1.7085  2.0326  2.3265  2.6173
+   slopes d(sqrt(z_1) err)/d ln z_1: 0.2337, 0.2120, 0.2098   (predicted limit 2/pi^2 = 0.2026: the cross term 2 z_1^{-1/2} Ai Ai'/(u-a_1) has mean |.| = (2/pi^2)/v on the band)
+PASS (5) L^1 decoupling error is z_1^{-1/2}(a + (2/pi^2) log z_1), not O(z_1^{-1/2}): slopes decrease towards 2/pi^2 (last slope 0.2098) 
+PASS (6) u_1* = +0.0000: zero crossing of the LP minimum, n = 4, 8, 12, 16: -3.3090, -3.2307, -3.1952, -3.1682; z_2 = -3.0280 (never above z_2, nondecreasing in n) 
+PASS (6) u_1* = -1.0188: zero crossing of the LP minimum, n = 4, 8, 12, 16: -3.4272, -3.3827, -3.3693, -3.3192; z_2 = -3.2482 (never above z_2, nondecreasing in n) 
+ALL CHECKS PASSED

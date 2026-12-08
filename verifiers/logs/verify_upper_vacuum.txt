@@ -1,0 +1,23 @@
+PASS (1) paper's design m=1: Q-sum = direct lobe+band (Q-sum -0.566628, direct -0.566629 = -0.619145 +0.052516; band/|lobe| = 0.0848; paper: scaled vacuum ratio 0.074-0.081 at finite c, <= 0.1021 for 100 cells)
+PASS (2) exact Airy sites, eps = 0: Pi_1 = -d, Pi_n = 0 (n >= 2) 
+PASS (3) Pi_n(d) = Pi_n(0)(1 - d/|a_n - a_1|) > 0 for n >= 2 
+    R_1 (eta = 1/4 all k>=2) = 1.053862
+
+  design (k = 2..N: eta_*, k > N: eta_0 = 1/4; first site simple at a_1 - d)        E_0      R_1      d*      A = A_opt(1+d*/|a_1|)
+  eta = 1/4 for all k >= 2 (paper's eta, no omitted site)          0.33174  1.05386  0.29436  0.31149
+  N=30,   eta_*=0.02                                               0.09550  0.98859  0.09644  0.28807
+  N=100,  eta_*=0.02                                               0.06386  0.98787  0.06460  0.28430
+  N=300,  eta_*=0.02                                               0.04462  0.98768  0.04515  0.28200
+  N=1000, eta_*=0.02                                               0.03039  0.98762  0.03076  0.28030
+  N=1000, eta_*=0.005                                              0.02883  0.98722  0.02920  0.28011
+  N=3000, eta_*=0.005                                              0.02001  0.98720  0.02027  0.27906
+  eta = 0 for all k (only the Airy-vs-WKB displacement of the sites) 0.00003  0.98717  0.00003  0.27666
+PASS (4a) E_0/R_1 is a valid upper bound for d* (V(d) <= -d R_1 + E_0) 
+PASS (4b) eta = 1/4 throughout: A = 0.3115 < 0.483 (paper's A_1) 
+PASS (4c) d* decreases along the family: A(N=3000, eta_*=0.005) = 0.2791, within 0.003 of A_opt 
+PASS (4d) eta = 0: the vacuum threshold d* = 2.76e-05 is only the displacement of the WKB sites from the Airy zeros (A - A_opt = 3.3e-06) 
+    Pi_n n^{4/3} at n = 100, 1000, 3000: 0.09938 0.09633 0.09590 (eta = 1/4; ~ C_eta, so sum_{n>N} Pi_n ~ 3 C_eta N^{-1/3})
+PASS (5) Pi_n n^{4/3} is nearly constant (0.09-0.10) for n >= 100 
+PASS (6) eta=0.25: sup |W/Ai^2| |u| on |u| = r_n (n = 20, 100, 400, between zeros) = 1.929 < 2.5 (Q1 needs O(1/r)) 
+PASS (6) eta=0.02: sup |W/Ai^2| |u| on |u| = r_n (n = 20, 100, 400, between zeros) = 1.115 < 2.5 (Q1 needs O(1/r)) 
+ALL CHECKS PASS

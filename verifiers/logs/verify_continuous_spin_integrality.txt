@@ -1,0 +1,11 @@
+PASS (1a-i) Symbolic V_1(r) factorisation identities
+PASS (1a-ii) INT-7A: weighted Holder constant < 50 and lower-weight factor >= 1/a | C=46.23700511, weight margin=2.138028136
+PASS (1b) SD-J shifted-Gaussian regression: J/M2 grows while quadrant I_{1/8}/(50 a^(-1/7) M2) << 1 | J/M2=[1.11, 1.45, 2.26], W18_ratio=['4.04e-39', '2.87e-65', '2.14e-119']
+PASS (2) Slack form of Theorem S4: elementary slack inequalities (n >= 39) & Langer slope l_V = 2 xi_*/(3 beta) | l_V=0.118326345163
+PASS (3) Staircase X, shell order, containment & borrow invariants (T=10,50,200) | T=10:K0=53,same<=0.1250,next<=0.1875,trans<=0.1875; T=50:K0=159,same<=0.1250,next<=0.1875,trans<=0.1875; T=200:K0=550,same<=0.1250,next<=0.1875,trans<=0.1875
+PASS (4a) Exact identity 2 r^2 + 8 - (r+2)^2 = (r-2)^2 >= 0
+PASS (4b) Step 2 constants: fold exponent, uniform inverse and direct Taylor ratios | gap_exp=1.24645048, inverse ratio margin=0.12566, shell ratio=1.33333
+PASS (4c) Step 2 reserve-floor and global repair margins positive on grid (a >= 300, T = 0.30 a and 0.32 a) | min log-margins: W0=270.9, int=104789.0, direct=29311.6
+PASS (4d) Uniform reserve floor (both phases, including remote shells) | min log-margin=118.7
+PASS (5) Lemma INT-7C 2D cosine moment-decay bound (M=12, two test measures) | (0.1,0.15): 9.26e-17 <= 5.44e-9; (0.3,0.05): 1.4e-10 <= 4.43e-5; (1.5,0.2): 0.109 <= 8.0; (0.1,1.5): 3.0e-16 <= 8.0; (1.5,2.0): 0.135 <= 16.0
+ALL_CHECKS_PASSED

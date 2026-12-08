@@ -1,0 +1,624 @@
+\section{Integer degeneracies in the thermal bootstrap}\label{int:ssec}
+\emergencystretch=3em
+
+The optimum of the thermal bootstrap is taken over positive \emph{real} measures (\ref{cts:transfer} and its fixed-weight form \ref{ctu:main}), whereas a CFT has non-negative integer degeneracies. The integrality results show that requiring integer degeneracies costs almost nothing in the optimal gap. We treat the thermal case here; the spin-resolving cases follow their respective analytic foundations in Sections~\ref{int:spin} and~\ref{int:lat}. At every fixed chiral weight $(w,Q)$ of setting $(H_w)$ (spinless Virasoro, $\mathcal N=1$ Neveu--Schwarz, $\mathcal W_N$, $U(1)^k\times\mathrm{Vir}$) and for every positive finite mixture of shifted product vacua in setting $(H_{w,\mathrm{mix}})$ of Section~\ref{pmix:sec}, there are exact crossing-symmetric spectra with positive integer degeneracies, at free real dimensions, whose gap lies within an \emph{exponentially small} amount of the real-measure optimum (\ref{int:main}). Hence for fixed $(w,Q)$ the integer-degeneracy optimum has the same five-term expansion as the real one and agrees with it to every power-law order in $\tilde c^{-1/3}$. With continuous spin on the Liouville cone and positive integer degeneracies, the optimal gap lies within $O(\log c)$ of the real-measure optimum, with no external hypothesis beyond the inputs of \ref{s4:S4} (\ref{int:cont-spin}). Separately, in the enclosure-conditional lattice section (\S\ref{int:lat}), on the full $PSL(2,\mathbb Z)$ spin lattice with integer spins as well as integer degeneracies, the cost is $o(c^{1/3})$ under the interval enclosures of \ref{isl:main} (\ref{int:int-spin}). The multiplicities of these spectra are exponentially large in $\tilde c$ and the dimensions are unquantised, so the results say nothing about OPE or higher-genus constraints, and they do not construct a CFT. At fixed charge, whenever a positive-gap integer spectrum exists, the supremal integer gap is attained in every one of these settings, so $\Delta_{\mathrm{best}}^{\mathbb Z}=\Delta_{\mathrm{best}}^{\mathbb R}$ holds if and only if some real optimiser is integer-weighted (\ref{int:obstr}).
+
+The argument has four steps. Cell by cell, a positive crossing measure carrying a uniform multiple of the Cardy density (a \emph{reserve}) is replaced by an integer-weighted atomic measure with the same polynomial moments on the cell; this uses an exact one-dimensional midpoint-cosine integer moment-matching lemma with cumulative rounding (\ref{int:cheb}). The moment defect is then repaired exactly by a linear correction supported to the right of the cell, whose density is super-exponentially small in the moment order (\ref{int:repair}, which rests on an explicit inverse bound for the Hankel--Sonine operator, \ref{int:sonine}); the reserve absorbs the correction (\ref{int:atom}). The reserve exists just below the optimum, and its guaranteed size is at least a constant times $\tilde c^{-1/3}\eta$, linear in the distance $\eta$ to the optimum, with an explicit Airy lower-bound coefficient: this follows by pairing a near-extremal test with an attaining crossing measure and using Airy quadrature rigidity (\ref{int:reserve}; and for arbitrary prescribed Hermite--Biehler levels, \ref{int:hb-reserve}). Finally, balancing the reserve against the exponentially large Cardy density gives the exponentially small gap (\ref{int:main}). A by-product is that the strict and weak infima of the test problem coincide at large charge (\ref{int:strict-weak}, \ref{int:hb-reserve}).
+
+\subsection{Setting}\label{int:set}
+
+We work in the fixed-weight setting $(H_w)$ of Appendix~\ref{n1:sec} and Appendix~\ref{ds:sec}: an integer weight $w\ge1$, a positive product $Q(q)=\prod_{l=1}^m(1-q^{\mu_l})$ ($m\ge0$, $\mu_l>0$), $S:=\sum_l\mu_l$, the large parameter $\tilde c\ge12S$ ($\tilde c>0$), $a=\tilde c/12$, $t=\Delta-a$, the Cardy weight $V=V_{w,Q}$ and Cardy density $\rho_C=2\pi V$ (\ref{n1:L4}), and $\Xi_\beta(t)=e^{-2\pi\beta t}-\beta^{-w}e^{-2\pi t/\beta}$. Spinless Virasoro is $w=1$, $Q=(1-q)^2$, $\tilde c=c'=c-1$ (so $c\ge25$). As in Appendix~\ref{ds:sec}, $\overline{\mathcal A}_w$ is the space of Hankel anti-eigenfunctions $\mathcal H_wg=-g$ with $M[g]=\int_0^\infty|g|V\,dt<\infty$, $g_{\mathrm{vac}}=-\int_0^\infty g\rho_C\,dt$, and $T_V=T_V(\tilde c)$ is the optimal gap of the test problem. We also use $\xi_*=\operatorname{arcsinh}(1)/\pi$, $\bar\xi=\xi_*^2/3$, $\Lambda_V^{-1}=\frac1{12}+\bar\xi$, $L(\xi_*)=\frac23\operatorname{arcsinh}(1)\simeq0.5875824$, the Airy constants $\beta$ and $a_1$, $\ell_V=2\xi_*/(3\beta)\simeq0.118326$, $\Aopt=\ell_V|a_1|$, and
+\[
+ \Gamma_*:=\frac{\pi\Aopt}{\xi_*}=\frac{2\pi|a_1|}{3\beta}\simeq3.0980300 .
+\]
+A positive Radon measure $\nu$ on $[\tau,\infty)$ is a crossing measure at gap $\tau$ if (Z1) and (Z2) of Appendix~\ref{ds:sec} hold. It is an \emph{integer-degeneracy spectrum at gap $\tau$} if in addition $\nu=\sum_{n\ge1}d_n\delta_{t_n}$ is locally finite with $d_n\in\mathbb Z_{\ge1}$ and $t_n\in[\tau,\infty)$ (real dimensions, no spin or weight quantisation). Put
+\begin{equation}\label{int:def-best}
+ \Delta_{\mathrm{best}}^{(w,Q),\mathbb R}(\tilde c):=a+\sup\{\tau>0:\exists\text{ crossing measure at gap }\tau\}=a+T_V(\tilde c),
+\end{equation}
+\begin{equation}\label{int:def-bestZ}
+ \Delta_{\mathrm{best}}^{(w,Q),\mathbb Z}(\tilde c):=a+\sup\{\tau>0:\exists\text{ integer-degeneracy spectrum at gap }\tau\}.
+\end{equation}
+The equality in \eqref{int:def-best} holds at every charge in the scope of \ref{ds:E}(b). An integer-degeneracy spectrum is a crossing measure, so $\Delta_{\mathrm{best}}^{(w,Q),\mathbb Z}\le\Delta_{\mathrm{best}}^{(w,Q),\mathbb R}$. For spinless Virasoro we omit the superscript $(w,Q)$ and write $c$ for the argument.
+
+The crossing problem is governed on $(0,\infty)$ by the self-adjoint Hankel involution $(\mathcal H_wf)(t)=2\pi\int_0^\infty(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{ts})f(s)\,ds$ on $L^2((0,\infty),t^{w-1}dt)$ (order zero for $w=1$), whose dual action on a measure is $(\mathcal H_w^*\mu)(t)=2\pi\int_0^\infty(t/s)^{(w-1)/2}J_{w-1}(4\pi\sqrt{ts})\,d\mu(s)$. For $B>0$ let $P_B=\mathbf 1_{[0,B]}$ and $A_{B,w}:=I+P_B\mathcal H_wP_B$ on $L^2((0,B),t^{w-1}dt)$ (the Hankel--Sonine compression). Weber's exponential integral (\ref{vlo:R3}) reads $\int_0^\infty e^{-2\pi\beta t}\,2\pi(t/s)^{(w-1)/2}J_{w-1}(4\pi\sqrt{ts})\,dt=\beta^{-w}e^{-2\pi s/\beta}$.
+
+For $T>0$ set
+\[
+ \mu(T):=\sup\left\{-\frac{\int_0^\infty g(t)V(t)\,dt}{M[g]}:\; g\in\overline{\mathcal A}_w\setminus\{0\},\; g\ge0\text{ on }[T,\infty)\right\},
+\]
+Thus $-\mu(T)$ is the infimum of the normalised Cardy pairing $\int_0^\infty gV\,dt/M[g]$ over these tests, not the vacuum pairing itself: $g_{\mathrm{vac}}=-2\pi\int_0^\infty gV\,dt$. In particular $-\mu(T)>0$ implies $g_{\mathrm{vac}}/M[g]\le 2\pi\mu(T)<0$ for every such test. Let $T_w(\tilde c):=\inf\{T>0:\exists\,g\in\overline{\mathcal A}_w\setminus\{0\},\ g\ge0\text{ on }[T,\infty),\ g_{\mathrm{vac}}\ge0\}$ be the \emph{weak} infimum (the feasible tests defining $T_V$ have $g_{\mathrm{vac}}>0$, so $T_w\le T_V$).
+
+\subsection{Three lemmas}\label{int:lem}
+
+\begin{result}[explicit inverse bound for the Hankel--Sonine operator]{Lemma}\label{int:sonine}\label{int:sonine-real}
+
+For every real $w\ge\tfrac12$ and $B>0$, the self-adjoint operator $A_{B,w}=I+P_B\mathcal H_wP_B$ on $L^2((0,B),t^{w-1}\,dt)$ is strictly positive definite and
+\[
+ \|A_{B,w}^{-1}\|\le \max\Bigl(4,\frac{128\pi^2B^2e^{16\pi B}}{w^2}\Bigr)\le\max\bigl(4,512\pi^2B^2e^{16\pi B}\bigr).
+\]
+One also has the bound
+\begin{equation}\label{int:AB-bound}
+ \|A_{B,w}^{-1}\|\le\max\Bigl(2,\frac{512\pi^2 B^2e^{16\pi B}}{w^2}\Bigr),
+\end{equation}
+which for $w\ge1$ is at most $\max(2,512\pi^2B^2e^{16\pi B})$.
+The real-weight assertion concerns the repair operator, not the scope of the fixed-weight bootstrap theorems.
+\end{result}
+
+\begin{proof}
+We first record the common complex-variable estimate. If $h$ is entire with $|h(z)|\le C e^{R|\operatorname{Im}z|}$ and $|h(x)|\le D$ for real $|x|\ge R$, then
+\[
+ |h(x)|\le De^{R\sqrt{R^2-x^2}}\le De^{R^2}\qquad(|x|\le R).
+\]
+Indeed, on the plane slit along $(-\infty,-R]\cup[R,\infty)$ let $\omega=\sqrt{R^2-z^2}=a+ib$ with $a>0$. Writing $z=x+iy$ gives $a^2-b^2=R^2-x^2+y^2$ and $ab=-xy$, hence
+\[
+ (a^2-y^2)(a^2+x^2)=a^2R^2 .
+\]
+Thus $a\ge|y|$, so $h(z)e^{-R\omega}$ is bounded holomorphic with boundary modulus at most $D$. Under the conformal map $\zeta=(\sqrt{R+z}-\sqrt{R-z})/(\sqrt{R+z}+\sqrt{R-z})$ to the unit disc, the only exceptional boundary points are $\pm i$ (infinity). Multiplication by $((1+\zeta^2)/2)^\eta$ for $\eta>0$ (using the holomorphic logarithm in the disc) makes the boundary limit zero there without increasing the boundary bound elsewhere. The maximum modulus principle followed by $\eta\downarrow0$ gives the estimate.
+
+\emph{Weighted compression.} In the variable $r=\sqrt{4\pi t}$ put $\nu=w-1\ge-1/2$ and $R=\sqrt{4\pi B}$. Conjugating the usual Hankel transform by multiplication by $r^{\nu+1/2}$ gives a self-adjoint unitary involution on $L^2((0,\infty),r^{2\nu+1}dr)$ for $\nu\ge-1/2$ (Hankel inversion and Plancherel, DLMF~10.22.76--77~\cite{DLMF}). In this normalization $\mathcal H_w$ is, for $f$ supported in $[0,R]$,
+\[
+ h(z)=H_\nu f(z):=\int_0^R (zs)^{-\nu}J_\nu(zs)f(s)s^{2\nu+1}\,ds .
+\]
+Normalize $\|f\|_2=1$. The Bessel cosine-integral representation (the cosine formula at $\nu=-1/2$) makes $h$ even entire with $|h(z)|\le C_{\nu,R} e^{R|\operatorname{Im}z|}$. By differentiation, $h'(r)=-rH_{\nu+1}f(r)$, so Plancherel gives
+\[
+ \int_0^\infty |h'|^2r^{2\nu+1}\,dr=\int_0^R|f(s)|^2s^{2\nu+3}\,ds\le R^2 .
+\]
+Put $\varepsilon=\int_R^\infty |h|^2r^{2w-1}dr$. As $2w-1\ge0$, the unweighted norms of $h,h'$ on $[R,\infty)$ are at most $R^{-(2w-1)/2}\sqrt\varepsilon$ and $R^{-(2w-1)/2}R$, respectively. The Sobolev estimate $|h(x)|^2\le2\|h\|_{L^2(R,\infty)}\|h'\|_{L^2(R,\infty)}$ for $x\ge R$ follows by integrating $(|h|^2)'$ to infinity. By evenness and the slit estimate, $|h(r)|^2\le2R^{2-2w}e^{2R^2}\sqrt\varepsilon$ on $[0,R]$. Integrating against $r^{2w-1}dr$ gives
+\[
+ 1-\varepsilon\le C_R\sqrt\varepsilon,\qquad C_R=\frac{R^2}{w}e^{2R^2}.
+\]
+Taking a supremum over unit $f$ (by continuity of the inequality in $1-\varepsilon$), the compression norm $s=\|P_B\mathcal H_w P_B\|$ satisfies $s^2\le C_R\sqrt{1-s^2}$, hence $s<1$. Thus $A_{B,w}\ge(1-s)I$ and its inverse norm is at most $(1-s)^{-1}$. If $s^2\ge1/2$, then $1-s\ge(1-s^2)/2\ge1/(8C_R^2)$; otherwise $(1-s)^{-1}<4$. Likewise if $s\ge1/2$, then $1-s\ge s^4/(2C_R^2)\ge1/(32C_R^2)$; otherwise $(1-s)^{-1}\le2$. With $R^2=4\pi B$, so that $8C_R^2=128\pi^2B^2e^{16\pi B}/w^2$ and $32C_R^2=512\pi^2B^2e^{16\pi B}/w^2$, these are the stated estimates; $w\ge\frac12$ gives $w^{-2}\le4$.
+
+\emph{Ordinary Fourier variant.} The same slit estimate gives the one-dimensional Fourier concentration bound used in \ref{int:cos2d-repair}. For a unit $L^2$ function supported on $[-R,R]$, its Fourier transform $h$ in the $(2\pi)^{-1/2}e^{-ix\xi}$ convention has exponential type $R$ and $\|h'\|_2\le R$. With $\varepsilon=\int_{|\xi|\ge R}|h|^2$, the two half-line Sobolev bounds give $|h|^2\le2R\sqrt\varepsilon$ on the slits. The slit estimate and integration over $[-R,R]$ give $1-\varepsilon\le4R^2e^{2R^2}\sqrt\varepsilon$. Hence the compression norm is at most $\sqrt{1-\varepsilon_R}$, where $\varepsilon_R=\min(1/2,(64R^4)^{-1}e^{-4R^2})$. For integer $w$, an alternative proof of \eqref{int:AB-bound} with $1024$ in place of $512/w^2$ is to lift radially to $\mathbb R^{2w}$ via $u(|x|^2/(4\pi))$: the ball of radius $R$ is contained in $[-R,R]^{2w}$ and the Fourier transform tensorizes, so the radial compression norm is at most $(1-\varepsilon_R)^w\le1-\varepsilon_R$.
+\end{proof}
+
+\begin{result}[exact $1\mathrm d$ midpoint-cosine integer-weight moment matching]{Lemma}\label{int:cheb}
+
+Let $\mu$ be a positive Borel measure on $[-1,1]$ with integer total mass $N_{\mathrm{tot}}=\mu([-1,1])\in\mathbb Z_{\ge1}$ and uniform density floor $\mu\ge W_0\,dx$. Let $M\ge1$ be an integer and put $N:=M+1$. If
+\begin{equation}\label{int:W0-filtered}
+ W_0\ge C_{\rm filt}N^2,\qquad C_{\rm filt}=640
+\end{equation}
+then there exists a finitely supported positive integer-weighted atomic measure $\sigma=\sum_i d_i\delta_{x_i}$ ($d_i\in\mathbb Z_{\ge1}$, $x_i\in[-1,1]$) with the same polynomial moments through degree~$M$:
+\[
+ \int_{-1}^1 P(x)\,d\sigma(x)=\int_{-1}^1 P(x)\,d\mu(x)
+ \qquad(\forall P\in\R[x],\ \deg P\le M).
+\]
+\end{result}
+
+\begin{proof}
+\emph{Grid and rounding.} For any integer $N'\ge M+1$, set $\theta_j=(j-\frac12)\pi/N'$ and $x_j=\cos\theta_j$ ($1\le j\le N'$). The geometric sum $\sum_j e^{ir\theta_j}=i(1-(-1)^r)/(2\sin(r\pi/(2N')))$ is purely imaginary for $1\le r\le 2N'-1$, so $\sum_j\cos(r\theta_j)=N'\delta_{r,0}$ for $0\le r\le2N'-1$. Product-to-sum gives
+\begin{equation}\label{int:mid-orth}
+ \sum_{j=1}^{N'}\cos(a\theta_j)\cos(b\theta_j)=
+ \begin{cases}N',&a=b=0,\\ N'/2,&1\le a=b\le N'-1,\\ 0,&a\ne b,\end{cases}
+ \qquad
+ \sum_{j=1}^{N'}\sin(m\theta_j)\sin(k\theta_j)=\frac{N'}2\delta_{m,k}
+\end{equation}
+for $0\le a,b\le N'-1$ and $1\le m,k\le N'-1$. With $K=\lfloor M/2\rfloor$, the Fej\'er-I quadrature weights
+\[
+ \lambda_j=\frac2{N'}\left(1-2\sum_{k=1}^K\frac{\cos(2k\theta_j)}{4k^2-1}\right)
+\]
+integrate the Chebyshev polynomials $T_m$ exactly through degree $M$: the sum $\sum_j\lambda_j\cos(m\theta_j)$ is $0$ for odd $m$ and $2/(1-m^2)$ for even $m$, as is $\int_{-1}^1 T_m(x)\,dx$. Since $2\sum_{k=1}^K(4k^2-1)^{-1}=1-1/(2K+1)$, we have
+\begin{equation}\label{int:lam-lb}
+ \lambda_j\ge\frac2{N'(2K+1)}\ge\frac2{(N')^2}.
+\end{equation}
+
+Decompose $\mu=\mu_{\rm rem}+W_0\,dx$. By Carath\'eodory's theorem the positive remainder $\mu_{\rm rem}$ can be represented by at most $M+1$ atoms with the same moments of degrees $0,\ldots,M$ (normalize its mass and use the convex hull of the nonconstant moments). Together with the $N'$ quadrature atoms $W_0\lambda_j\delta_{x_j}$ these form a list $\sum_{i=1}^L w_i\delta_{\cos\alpha_i}$ in nondecreasing angle order. Put $C_i=\sum_{r\le i}w_r$, $C_0=0$ and $\tilde w_i=\lfloor C_i\rfloor-\lfloor C_{i-1}\rfloor$. The total mass of $\sigma_0=\sum_i\tilde w_i\delta_{\cos\alpha_i}$ is $C_L=N_{\rm tot}$, and $\tilde w_i\ge\lfloor w_i\rfloor$ because $\tilde w_i-\lfloor w_i\rfloor=\{w_i\}+\{C_{i-1}\}-\{C_i\}>-1$ is an integer. In particular, the grid retains at least $R=\lfloor2W_0/(N')^2\rfloor$ units at each site. With $S_i=\sum_{r\le i}(w_r-\tilde w_r)=\{C_i\}$ and $F(\theta)=S_i$ on $[\alpha_i,\alpha_{i+1})$ (zero outside these intervals), we have $0\le F<1$, $S_0=S_L=0$, and summation by parts gives
+\begin{equation}\label{int:defect-ibp}
+ \Delta_m:=\int_{-1}^1 T_m\,d(\mu-\sigma_0)
+ =\sum_{i=1}^{L-1}S_i\bigl(\cos(m\alpha_i)-\cos(m\alpha_{i+1})\bigr)
+ =m\int_0^\pi F(\theta)\sin(m\theta)\,d\theta .
+\end{equation}
+\emph{Filtered right inverse.} Use $N'=2(M+1)$ in the preceding construction. For a positive integer $q$ write $\mathcal F_q(x)=q^{-1}(\sin(qx/2)/\sin(x/2))^2$ for the periodic Fej\'er kernel, with its continuous value at multiples of $2\pi$. Put $L=M+1$ and
+\[
+ \mathcal V_L=2\mathcal F_{2L}-\mathcal F_L,\qquad
+ K_j(\theta)=\frac{\mathcal V_L(\theta_j-\theta)-\mathcal V_L(\theta_j+\theta)}{2N'}.
+\]
+The Fourier multipliers of $\mathcal V_L$ are one through $|m|\le L$ and taper linearly to zero at $2L=N'$. Since the midpoint sine modes of degrees $1,\ldots,N'-1$ are orthogonal, the finite Fourier expansion gives
+\[
+ \sum_{j=1}^{N'}\sin(m\theta_j)K_j(\theta)=\sin(m\theta)
+ \quad(1\le m\le M),\qquad
+ \int_0^\pi |K_j(\theta)|\,d\theta\le \frac{3\pi}{N'}.
+\]
+The latter uses $\int_0^{2\pi}|\mathcal V_L|\le6\pi$. Here is an explicit bound for the nonlinear correction. Write $n=N'=2L$ and $T_q(x)=\sum_{k=0}^{q-1}e^{i(k-(q-1)/2)x}$, so $\mathcal F_q=T_q^2/q$ with $T_q$ real. Orthogonality on $[0,2\pi]$ gives
+\[
+ \|T_q\|_2^2=2\pi q,\quad \|T_q'\|_2^2=2\pi q(q^2-1)/12,\quad
+ \|T_q''\|_2\le(q/2)^2\|T_q\|_2.
+\]
+Cauchy--Schwarz therefore gives $\|\mathcal F_q'\|_1\le2\pi q/\sqrt3$ and $\|\mathcal F_q''\|_1\le4\pi q^2/3$, hence $\|\mathcal V_L'\|_1\le5\pi n/\sqrt3$ and $\|\mathcal V_L''\|_1\le3\pi n^2$. For each fixed $j$, the points $\theta_j\pm\theta_i$ together form a periodic grid of $2n$ points at spacing $\pi/n$. On each grid cell $I$ of this length, taken centred at the grid point (half-width $\pi/(2n)>1/n$), $\sup_I|H|\le(n/\pi)\int_I|H|+\int_I|H'|$. Applying this to $H=\mathcal V_L'$ (each shift of size $\le1/n$ stays in its cell) yields
+\[
+ \max_j\sum_i\sup_{|s|\le1/n}|K_j'(\theta_i+s)|
+ \le\frac{(n/\pi)\|\mathcal V_L'\|_1+\|\mathcal V_L''\|_1}{2n}
+ \le \frac{5/\sqrt3+3\pi}{2}\,n<7n .
+\]
+
+For any starting vector $b=(b_j)$ with $\|b\|_\infty\le c/(2N')$, solve for the angle shifts by the fixed-point map
+\begin{equation}\label{int:filtered-fixed-point}
+ h_j=b_j-\sum_i\int_0^{h_i}[K_j(\theta_i+s)-K_j(\theta_i)]\,ds .
+\end{equation}
+On the cube $\|h\|_\infty\le c/N'$ take $c=1/16$; the Lipschitz constant is at most $7c<1/2$. The cube is invariant, and all shifted angles remain in $(0,\pi)$. Multiplying the fixed-point equation by $\sin(m\theta_j)$ and summing in $j$ gives the exact identity
+\[
+ \sum_i[\cos(m(\theta_i+h_i))-\cos(m\theta_i)]
+ =-m\sum_j\sin(m\theta_j)b_j\qquad(1\le m\le M).
+\]
+In the cumulative-rounding application take $b_j=-R^{-1}\int_0^\pi K_j(\theta)F(\theta)\,d\theta$; then $\|b\|_\infty\le3\pi/(N'R)$ and the increment is $\Delta_m/R$ by \eqref{int:defect-ibp}. The bound $W_0\ge640N^2$ ensures $R=\lfloor 2W_0/(N')^2\rfloor\ge320>96\pi$, so the starting vector satisfies the cube condition. Moving $R$ integer units at each grid site therefore matches all moments exactly. \end{proof}
+
+\paragraph{General moment data.}
+If desired nonconstant moment increments are $\Delta_1,\ldots,\Delta_M$ and $R\ge1$ integer units are available at each site of the oversampled grid, take
+\begin{equation}\label{int:filtered-target}
+ b_i=-\frac2{N'R}\sum_{m=1}^M\frac{\Delta_m}{m}\sin(m\theta_i).
+\end{equation}
+By \eqref{int:mid-orth}, $-mR\sum_i\sin(m\theta_i)b_i=\Delta_m$. Thus the cube condition in \eqref{int:filtered-fixed-point} holds as soon as $R\ge C\sum_{m=1}^M|\Delta_m|/m$, with a universal constant $C$. Moving these $R$ units per grid site realizes the increments without changing the total mass.
+
+For arbitrary signed data in angle coordinates, write $\chi_m$ for the multipliers of $\mathcal V_L$ and define
+\begin{equation}\label{int:filtered-signed}
+ L_i(\alpha)=-\frac2{N'}\sum_{m=1}^{N'-1}\frac{\chi_m}{m}\sin(m\theta_i)\cos(m\alpha),
+ \qquad
+ Q_j(\beta)=\frac{\mathcal V_L(\theta_j-\beta)+\mathcal V_L(\theta_j+\beta)}{2N'}.
+\end{equation}
+Orthogonality gives $\sum_i\sin(m\theta_i)L_i(\alpha)=-\cos(m\alpha)/m$ for $1\le m\le M$, and $\sum_j Q_j(\beta)\cos(k\theta_j)=\cos(k\beta)$ for $0\le k\le M$. Since $L_i'=K_i$ and $\int_0^\pi L_i=0$, we have $\|L_i\|_\infty\le\|K_i\|_1\le3\pi/N'$. Also $\|Q_j\|_\infty\le5L/N'$ by $\|\mathcal V_L\|_\infty\le5L$. Thus, for a signed measure $\zeta$ on $[0,\pi]$, the starting vector $b_i=R^{-1}\int L_i\,d\zeta$, when small enough for \eqref{int:filtered-fixed-point}, corrects its nonconstant cosine moments by moving $R$ units at each grid node. The mass is unchanged. This signed-data form is used in \ref{int:cheb2d}.
+
+The smaller midpoint grid gives a useful complementary floor at low degree and a Euclidean inverse for the explicit tensor-product variant.
+
+\begin{result}[explicit Euclidean moment inverse and density floor]{Lemma}\label{int:cheb-explicit}
+
+On the midpoint grid of size $N=M+1$, put $\Phi_m(\theta)=\sum_j\cos(m\theta_j)$ ($1\le m\le M$) and let $\theta^{(0)}$ denote the grid angles. Write $D=\operatorname{diag}(1,\ldots,M)$, $S_{mj}=\sin(m\theta_j)$ and $B=-2S^tD^{-1}/N$. Every target $v\in\R^M$ with $\|Bv\|_2\le1/(4M)$ is realised by an angle shift $\|h\|_2\le1/(2M)$, i.e. $\Phi(\theta^{(0)}+h)-\Phi(\theta^{(0)})=v$, with all shifted angles in $(0,\pi)$. In particular the conclusion of \ref{int:cheb} holds under the alternative floor
+\begin{equation}\label{int:W0-thresh}
+ W_0\ge8N^{5/2}.
+\end{equation}
+\end{result}
+\begin{proof}
+By \eqref{int:mid-orth}, $SS^t=NI_M/2$ and $J:=D\Phi(\theta^{(0)})=-DS$ obeys $JB=I_M$, with $BJ$ the orthogonal projection onto $\operatorname{ran}B$. Also $\|Bv\|_2=\sqrt{2/N}\|D^{-1}v\|_2$. The fixed-Jacobian map
+\[
+ G_v(h)=h-B(\Phi(\theta^{(0)}+h)-\Phi(\theta^{(0)})-v)
+\]
+preserves $\operatorname{ran}B$. The $m$-th component of $(D\Phi(\theta^{(0)}+h)-J)u$ has modulus at most $m^2\|h\|_2\|u\|_2$, so
+\begin{equation}\label{int:euclid-jac}
+ \|B(D\Phi(\theta^{(0)}+h)-J)\|_{2\to2}
+ \le\sqrt{(2/N)\sum_{m=1}^M m^2}\,\|h\|_2\le M\|h\|_2.
+\end{equation}
+On the ball of radius $1/(2M)$ in $\operatorname{ran}B$ the derivative of $G_v$ has norm at most $1/2$; the ball lies inside the angular domain since $1/(2M)<\pi/(2N)$. As $G_v(0)=Bv$ has norm at most $1/(4M)$, the ball is invariant and Banach's theorem gives the required solution.
+
+Use now the grid and cumulative rounding of \ref{int:cheb} with $N'=N$. By \eqref{int:defect-ibp} and Bessel's inequality,
+\begin{equation}\label{int:bessel}
+ \sum_{m=1}^M|\Delta_m/m|^2\le(\pi/2)\int_0^\pi F^2\,d\theta\le\pi^2/2.
+\end{equation}
+Thus $\|B\Delta\|_2\le\pi/\sqrt N$. The grid retains $R=\lfloor2W_0/N^2\rfloor$ units per site, and \eqref{int:W0-thresh} implies $R\ge16\sqrt N-1\ge4\pi M/\sqrt N$. The inverse with $v=\Delta/R$ corrects all nonconstant moments by shifting these $R$ units at each site, preserving integer weights and total mass.
+\end{proof}
+
+\begin{result}[projection identity for the radial and tensor-cosine repairs]{Lemma}\label{int:repair-identity}
+Let $U$ be a real self-adjoint involutive integral transform on $L^2(dm)$ with symmetric kernel $k(t,s)$, and let $P$ be multiplication by the indicator of a band of finite $dm$-measure. Assume $\|PUP\|<1$. For a finite signed measure $\eta$ supported on the band, write $h_\eta$ for the density of $U^*\eta$ with respect to $dm$; assume $Ph_\eta\in L^2(dm)$ and absolute convergence of the kernel pairings below (so Fubini applies). Define
+\[
+ A=I+PUP,\qquad f=A^{-1}Ph_\eta,\qquad D\eta=(I+U^*)(\eta-f\,dm),
+\]
+where $A$ acts on the band subspace and $f$ is extended by zero. Then $D\eta$ equals $\eta$ on the band, pairs to zero against every crossing test $g$ for which the kernel identity $Ug=-g$ holds pointwise on the band and the pairings are absolutely convergent, and has density $h_\eta-Uf$ off the band, bounded there by
+\[
+ |h_\eta(t)-Uf(t)|\le |h_\eta(t)|+
+ \|k(t,\cdot)\|_{L^2(\mathrm{band},dm)}\,
+ \|A^{-1}\|\,\|Ph_\eta\|_2 .
+\]
+\end{result}
+\begin{proof}
+The inverse exists by the compression bound, and $f\,dm$ is a finite measure by Cauchy--Schwarz on the band. The extra density on the band is $Ph_\eta-Af=0$. The pairing with $g$ is the pairing of $(I+U)g$ with $\eta-f\,dm$, which is zero. Outside the band only the transform part contributes; the bound follows from Cauchy--Schwarz and $\|f\|_2\le\|A^{-1}\|\|Ph_\eta\|_2$.
+\end{proof}
+In each application below the work is to verify absolute Laplace convergence, the transform of the crossing tests and the smallness of $Ph_\eta$ from vanishing moments. The lattice repair in \ref{int:lat-repair} is a different construction.
+
+\begin{result}[exact linear crossing repair at weight $w$]{Lemma}\label{int:repair}
+
+Fix a real $w\ge1$ and $0<B_0<B$ (midpoint $s_0=(B+B_0)/2$, half-width $h=(B-B_0)/2$), and a finite signed Borel measure $\eta$ supported on $[B_0,B]$ with $\int_{B_0}^BP(s)\,d\eta(s)=0$ for every polynomial $P$ of degree at most $M\ge0$. Put $h_\eta(t):=t^{-(w-1)}(\mathcal H_w^*\eta)(t)$ on $(0,B]$, $f:=A_{B,w}^{-1}(P_Bh_\eta)\in L^2((0,B),t^{w-1}\,dt)$ and
+\[
+ \mathcal D_{B,w}[\eta]
+ :=(I+\mathcal H_w^*)\bigl(\eta-f(t)\,t^{w-1}\mathbf 1_{[0,B]}\,dt\bigr).
+\]
+Then:
+\begin{enumerate}
+\item $\mathcal D_{B,w}[\eta]$ has absolutely convergent Laplace transform for every $\beta>0$ and satisfies $\int_0^\infty\Xi_\beta\,d\bigl(\mathcal D_{B,w}[\eta]\bigr)=0$ for all $\beta>0$;
+\item on $[0,B]$, $\mathcal D_{B,w}[\eta]\big|_{[0,B]}=\eta$ identically;
+\item on $(B,\infty)$, $\mathcal D_{B,w}[\eta]=r_{B,w}[\eta](t)\,dt$ with a continuous density obeying, with $m:=M+1$,
+\begin{equation}\label{int:rB-bound}
+\begin{aligned}
+ |r_{B,w}[\eta](t)|
+ \le{}&2\pi\|\eta\|_{\mathrm{TV}}\left(\frac{t}{B_0}\right)^{\!(w-1)/2}
+     \Biggl[\min\!\left\{1,\;\left(\frac{2\pi e h\sqrt t}{m\sqrt{B_0}}\right)^{\!m}\right\}\\
+     &\qquad\qquad\qquad+2\pi B\,\|A_{B,w}^{-1}\|\left(\frac{2\pi e h\sqrt B}{m\sqrt{B_0}}\right)^{\!m}\Biggr]
+ \qquad(t>B).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Relative to $dm(s)=s^{w-1}ds$, the symmetric kernel of $\mathcal H_w$ is
+$k(t,s)=2\pi(ts)^{-(w-1)/2}J_{w-1}(4\pi\sqrt{ts})$. Hence
+\[
+ \|k(t,\cdot)\|_{L^2((0,B),dm)}\le2\pi t^{-(w-1)/2}\sqrt B
+\]
+by $|J_{w-1}(x)|\le1$ for real $x>0$, valid for all real $w\ge1$ (DLMF~10.14.1~\cite{DLMF}). Differentiating the power series $u^{-(w-1)/2}J_{w-1}(2\sqrt u)=\sum_{k\ge0}(-1)^ku^k/(k!\,\Gamma(k+w))$ termwise gives $(d/du)^m\bigl[u^{-(w-1)/2}J_{w-1}(2\sqrt u)\bigr]=(-1)^mu^{-(w-1+m)/2}J_{w-1+m}(2\sqrt u)$ for $u>0$. Setting $u=4\pi^2ts$ and using $|J_\nu|\le1$ ($\nu\ge0$),
+\[
+\begin{aligned}
+ \left|\frac{\partial^m}{\partial s^m}\bigl[s^{-(w-1)/2}J_{w-1}(4\pi\sqrt{ts})\bigr]\right|
+ &=\left(\frac{2\pi\sqrt t}{\sqrt s}\right)^{\!m}s^{-(w-1)/2}|J_{w-1+m}(4\pi\sqrt{ts})|\\
+ &\le B_0^{-(w-1)/2}\left(\frac{2\pi\sqrt t}{\sqrt{B_0}}\right)^{\!m}
+ \qquad(s\in[B_0,B]).
+\end{aligned}
+\]
+Because $\eta$ annihilates the degree-$M$ Taylor polynomial of $s\mapsto s^{-(w-1)/2}J_{w-1}(4\pi\sqrt{ts})$ about $s_0$ (where $|s-s_0|\le h$), Taylor's theorem and $m!\ge(m/e)^m$ give
+\begin{equation}\label{int:Hw-eta}
+ |(\mathcal H_w^*\eta)(t)|
+ \le 2\pi\|\eta\|_{\mathrm{TV}}\left(\frac{t}{B_0}\right)^{\!(w-1)/2}
+     \min\!\left\{1,\;\left(\frac{2\pi e h\sqrt t}{m\sqrt{B_0}}\right)^{\!m}\right\}
+ \qquad(\forall t>0),
+\end{equation}
+where the bound $1$ in the minimum is the case $m=0$ of the same estimate (it is the bound by $|J_{w-1}|\le1$). The factor $t^{w-1}$ cancels in the norm of $P_Bh_\eta$: $t^{-(w-1)}|(\mathcal H_w^*\eta)(t)|^2\le(2\pi\|\eta\|_{\mathrm{TV}})^2B_0^{-(w-1)}(2\pi e h\sqrt B/(m\sqrt{B_0}))^{2m}$ on $(0,B]$, since $(t/B_0)^{w-1}t^{-(w-1)}=B_0^{-(w-1)}$. Integrating over $(0,B)$,
+\[
+ \|P_Bh_\eta\|_{L^2((0,B),t^{w-1}dt)}
+ =\Bigl(\int_0^Bt^{-(w-1)}|(\mathcal H_w^*\eta)(t)|^2\,dt\Bigr)^{1/2}
+ \le2\pi\sqrt B\,B_0^{-(w-1)/2}\|\eta\|_{\mathrm{TV}}\left(\frac{2\pi e h\sqrt B}{m\sqrt{B_0}}\right)^{\!m}.
+\]
+In particular $P_Bh_\eta\in L^2(dm)$, so \ref{int:sonine} defines $f$. Both $\eta$ and $f\,dm$ have finite total variation, and the bound for $\mathcal H_w^*\eta$ in \eqref{int:Hw-eta} and the kernel norm above give absolute Laplace convergence of their transforms: the two densities grow at most as $C t^{(w-1)/2}$. The same bounds on the absolute kernel justify the transform pairings by Fubini. Weber's identity gives $\mathcal H_w\Xi_\beta=-\Xi_\beta$, so \ref{int:repair-identity} gives (1)--(2). For (3), multiply its exterior density bound by $t^{w-1}$ and use \eqref{int:Hw-eta}, the displayed kernel norm and the bound on $\|P_Bh_\eta\|_2$. This is precisely \eqref{int:rB-bound}. Continuity of the exterior density follows by dominated convergence on compact intervals of $t>B$.
+\end{proof}
+
+\subsection{Atomisation of a reserved crossing measure}\label{int:atsec}
+
+We use the same elementary weighted Taylor estimate in all three atomisations. For $1\le q\le m$, $c,\lambda>0$,
+\begin{equation}\label{int:weighted-power}
+ \sup_{x\ge0}e^{-\lambda x}(ce x/m)^q=(cq/(\lambda m))^q,\qquad
+ \min(1,z^m)\le z^q\quad(z\ge0).
+\end{equation}
+The first identity follows by maximising at $x=q/\lambda$; the second follows by splitting at $z=1$. For the logarithmic shell orders we also use, for $a\ge e^2$ and $R\ge0$,
+\begin{equation}\label{int:log-shell}
+ S:=a+R^2,\qquad H:=a+\sqrt a\,R,\qquad H\log S\le2S\log a .
+\end{equation}
+Indeed, with $x=R/\sqrt a$, $\log(1+x^2)\le2x\le x\log a$ and $(1+x)^2\le2(1+x^2)$. The shell induction is likewise common to the thermal (\ref{int:atom}), continuous-spin (\ref{int:cont-spin}), and conditional lattice (\ref{int:int-spin}) constructions.
+
+\begin{result}[shared shell-atomisation invariant]{Proposition}\label{int:shell-inv}
+
+Let $X\subset\mathbb R^d$ be closed, let $\Omega_0\subset\Omega_1\subset\cdots$ be an increasing sequence of sets open in $X$ (with closures $\overline{\Omega_k}$ in $X$) such that $X\cap\Omega_0=\varnothing$ and $\bigcup_{k\ge1}(X\cap\Omega_k)=X$, and define the disjoint shells $S_k:=X\cap(\Omega_k\setminus\Omega_{k-1})$ ($k\ge1$) and tails $E_k:=X\setminus\Omega_k$. Let $\{K_\alpha\}_{\alpha\in I}$ be continuous functions on $X$ with target values $c_\alpha\in\mathbb R$, let $\{e_\gamma\}_{\gamma\in\Gamma}$ be positive continuous functions on $X$ such that every $|K_\alpha|$ is bounded by a finite linear combination of the $e_\gamma$, and let $\rho_{\mathrm{res}}$ be a positive Radon measure on $X$ with $\int_Xe_\gamma\,d\rho_{\mathrm{res}}<\infty$ ($\forall\gamma$). Suppose $\nu^{(0)}$ is a positive Radon measure on $X$ with $\int_Xe_\gamma\,d\nu^{(0)}<\infty$ ($\forall\gamma$), $\int_XK_\alpha\,d\nu^{(0)}=c_\alpha$ ($\forall\alpha$), and $\nu^{(0)}\ge\delta\rho_{\mathrm{res}}$ on $X$ for some $\delta\in(0,1]$. Choose a nonnegative error budget $b_k$ with $\sum_{k\ge1}b_k\le1/8$ (by default $b_k=2^{-k-3}$), and set $\theta_k:=\sum_{j=1}^k b_j$, $\theta_0:=0$.
+
+Assume that whenever $\nu^{(k-1)}=\Sigma^{(k-1)}+\lambda^{(k-1)}$ ($k\ge1$) satisfies the stage-$(k-1)$ invariants:
+\begin{itemize}
+\item[(i)] $\Sigma^{(k-1)}$ is a finite sum of positive integer-weighted Dirac deltas on $X\cap\overline{\Omega_k}$ (with $\Sigma^{(0)}=0$);
+\item[(ii)] $\lambda^{(k-1)}$ is a positive Radon measure on $E_{k-1}$ with $\lambda^{(k-1)}\le\nu^{(0)}+\theta_{k-1}\delta\rho_{\mathrm{res}}\le\frac98\nu^{(0)}$;
+\item[(iii)] $\lambda^{(k-1)}\ge\frac58\delta\rho_{\mathrm{res}}$ on $S_k$ and $\lambda^{(k-1)}\ge(1-\theta_{k-1})\delta\rho_{\mathrm{res}}$ on $E_k$;
+\item[(iv)] $\int_XK_\alpha\,d\nu^{(k-1)}=c_\alpha$ for every $\alpha\in I$,
+\end{itemize}
+there exist a finite family of closed cells $U_{k,r}\subset X\cap(\overline{\Omega_{k+1}}\setminus\Omega_{k-1})$ ($r\in\mathcal R_k$), nonnegative extracted measures $\mu_{k,r}$ carried by $U_{k,r}\cap(S_k\cup S_{k+1})$ with $\sum_r\mu_{k,r}\le\lambda^{(k-1)}$ such that $\tilde\lambda_k:=\lambda^{(k-1)}-\sum_r\mu_{k,r}$ vanishes on $S_k$, obeys $\tilde\lambda_k\ge\frac58\delta\rho_{\mathrm{res}}$ on $S_{k+1}$, and agrees with $\lambda^{(k-1)}$ on $E_{k+1}$, together with finite positive integer-weighted atomic measures $\sigma_{k,r}$ on $U_{k,r}$ with $\sigma_{k,r}(U_{k,r})=\mu_{k,r}(U_{k,r})$ and signed crossing repairs $\mathcal D_{k,r}$ on $X$ such that:
+\begin{enumerate}
+\item $\int_Xe_\gamma\,d|\mathcal D_{k,r}|<\infty$ ($\forall\gamma$) and $\int_XK_\alpha\,d\mathcal D_{k,r}=0$ ($\forall\alpha$);
+\item $\mathcal D_{k,r}|_{X\cap\overline{\Omega_{k+1}}}=\sigma_{k,r}-\mu_{k,r}$ and $\mathcal R_k:=\sum_r\bigl(\mathcal D_{k,r}-(\sigma_{k,r}-\mu_{k,r})\bigr)$ is supported on $E_{k+1}$ with total-variation bound $|\mathcal R_k|\le b_k\delta\rho_{\mathrm{res}}$ there;
+\item \emph{(uniform cell comparison)} for each $\gamma\in\Gamma$ there exist $\gamma'\in\Gamma$ and $C_\gamma<\infty$ (independent of $k,r$) with $e_\gamma(x)\le C_\gamma e_{\gamma'}(y)$ for all $x,y\in U_{k,r}$.
+\end{enumerate}
+Then the recursion $\Sigma^{(k)}:=\Sigma^{(k-1)}+\sum_r\sigma_{k,r}$, $\lambda^{(k)}:=\tilde\lambda_k+\mathcal R_k$ preserves (i)--(iv) for all $k\ge0$, and the increasing limit $\nu_{\mathbb Z}:=\sum_{k\ge1}\sum_r\sigma_{k,r}$ is a locally finite positive integer-weighted atomic measure on $X$ obeying $\int_Xe_\gamma\,d\nu_{\mathbb Z}\le\frac94C_\gamma\int_Xe_{\gamma'}\,d\nu^{(0)}<\infty$ ($\forall\gamma$) and $\int_XK_\alpha\,d\nu_{\mathbb Z}=c_\alpha$ ($\forall\alpha$).
+\end{result}
+
+\begin{proof}
+At $k=0$, $\Sigma^{(0)}=0$ and $\lambda^{(0)}=\nu^{(0)}$ satisfy (i)--(iv) since $X\cap\Omega_0=\varnothing$ and $\theta_0=0$. At step $k-1\to k$, $\nu^{(k)}=\Sigma^{(k)}+\lambda^{(k)}=\nu^{(k-1)}+\sum_r\mathcal D_{k,r}$, so (1) gives (iv) and $\operatorname{supp}(\Sigma^{(k)}-\Sigma^{(k-1)})\subset X\cap(\overline{\Omega_{k+1}}\setminus\Omega_{k-1})$ gives (i). On $\Omega_k$, $\lambda^{(k)}=0$ by the extraction and exterior-support conditions. On $S_{k+1}$, $\lambda^{(k)}=\tilde\lambda_k$ satisfies $\frac58\delta\rho_{\mathrm{res}}\le\lambda^{(k)}\le\lambda^{(k-1)}\le\nu^{(0)}+\theta_k\delta\rho_{\mathrm{res}}$; on $E_{k+1}$, (2) and $\theta_k=\theta_{k-1}+b_k\le\frac18$ give $\lambda^{(k)}=\lambda^{(k-1)}+\mathcal R_k\le\nu^{(0)}+\theta_k\delta\rho_{\mathrm{res}}\le\frac98\nu^{(0)}$ and $\lambda^{(k)}\ge(1-\theta_{k-1}-b_k)\delta\rho_{\mathrm{res}}=(1-\theta_k)\delta\rho_{\mathrm{res}}$. Thus (i)--(iv) hold for all $k\ge0$.
+
+Because every $\sigma_{j,r}$ with $j\ge l+1$ is supported outside $\Omega_l$, $\Sigma^{(k)}$ is constant on $X\cap\Omega_l$ for $k\ge l+1$. Since $\{\Omega_l\}$ is an increasing open cover of $X$, every compact subset of $X$ lies in some $\Omega_l$, so $\nu_{\mathbb Z}=\lim_k\Sigma^{(k)}=\sum_{k,r}\sigma_{k,r}$ is locally finite atomic with positive integer weights on $X$. By (3) and mass preservation,
+\[
+ \int_Xe_\gamma\,d\sigma_{k,r}\le\Bigl(\sup_{U_{k,r}}e_\gamma\Bigr)\sigma_{k,r}(U_{k,r})
+ =\Bigl(\sup_{U_{k,r}}e_\gamma\Bigr)\mu_{k,r}(U_{k,r})
+ \le C_\gamma\int_{U_{k,r}}e_{\gamma'}\,d\mu_{k,r}.
+\]
+Since $\sum_r\mu_{k,r}\le\lambda^{(k-1)}|_{S_k\cup S_{k+1}}\le\frac98\nu^{(0)}|_{S_k\cup S_{k+1}}$ and each shell $S_j$ appears in $S_k\cup S_{k+1}$ for at most two indices $k$, summing over $r$ and $k$ yields $\int_Xe_\gamma\,d\nu_{\mathbb Z}\le\frac94C_\gamma\int_Xe_{\gamma'}\,d\nu^{(0)}<\infty$. Hence every $|K_\alpha|$ is $\nu_{\mathbb Z}$-integrable. Passing to $k\to\infty$ in $\int_XK_\alpha\,d\Sigma^{(k)}+\int_{E_k}K_\alpha\,d\lambda^{(k)}=c_\alpha$: dominated convergence gives $\int_XK_\alpha\,d\Sigma^{(k)}\to\int_XK_\alpha\,d\nu_{\mathbb Z}$, while (ii) gives $|\int_{E_k}K_\alpha\,d\lambda^{(k)}|\le\frac98\int_{E_k}|K_\alpha|\,d\nu^{(0)}\to0$ since $\bigcap_kE_k=\varnothing$.
+\end{proof}
+
+\begin{result}[cell-by-cell atomisation of a reserved crossing measure]{Theorem}\label{int:atom}
+
+Fix either $(w,Q)$ in setting $(H_w)$ (put $n':=\tilde c$, $a':=a=\tilde c/12$, $\rho:=\rho_C$) or a positive finite mixture in setting $(H_{w,\mathrm{mix}})$ of Section~\ref{pmix:sec} (rebased by \ref{pmix:rebase} to $\min_ir'_i=0$ with $n':=n-12r_{\min}$, $a':=a-r_{\min}$, $\rho:=\rho_{\mathrm{mix}}$), or a uniformly dominated source of \ref{pmix:dominated} (put $n'=n=12a$, $a'=a$, $\rho=2\pi V$). Write $\underline\rho(t):=\inf_{s\ge t}\rho(s)$; for products and positive mixtures this is just $\rho(t)$. Let $T\ge a'/8$ and $\delta\in(0,1]$, and put
+\[
+ B_k=T+k,\qquad L=\log(1/\delta),\qquad
+ H_k=a'+B_{k+1}+L+w,\qquad P_k=a'B_{k-1}\quad(k\ge1),
+\]
+with $B_0=T$. Let $W(M)>1$ be any sufficient density floor for exact degree-$M$ integer moment matching on $[-1,1]$ for positive measures of integer total mass; by \ref{int:cheb} one may take $W(M)=C_{\rm filt}(M+1)^2$.
+There are constants $K,n'_1<\infty$ depending only on the fixed source data such that for $n'\ge n'_1$ (so $P_k>1$) the following holds. Suppose there is a positive crossing measure $\nu^{(0)}$ at gap $T$ with the uniform Cardy reserve
+\[
+ \nu^{(0)}\ge\delta\,\rho\,\mathbf1_{[T,\infty)}\,dt,
+\]
+and integer moment orders $M_k\ge K H_k/\log P_k$ satisfying
+\begin{equation}\label{int:reserve-cond}
+ \frac\delta8\underline\rho(B_{k-1})\ge W(M_k)\qquad(k\ge1).
+\end{equation}
+Then there is an integer-degeneracy crossing spectrum $\nu_{\mathbb Z}=\sum_{n\ge1}d_n\delta_{t_n}$ at the same gap $T$.
+
+One may take $M_k=\lceil K H_k/\log P_k\rceil$. If $L\le C_La'$ for a fixed $C_L$, then $\log P_k\asymp\log H_k$ uniformly in $k$ and one may instead use $M_k=\lceil K' H_k/\log H_k\rceil$ with $K'$ sufficiently large. Larger orders are allowed provided the corresponding density floor is available.
+\end{result}
+
+\begin{proof}
+\emph{Preliminaries.} Write $D_{\mathrm{tot}}:=1$ in setting $(H_w)$, $D_{\mathrm{tot}}:=\sum_{i=1}^sd_i>0$ in setting $(H_{w,\mathrm{mix}})$, and $D_{\mathrm{tot}}:=\|\lambda\|_{\rm TV}$ for dominated sources. By \ref{n1:L4}(f), \ref{pmix:weight}(b) or \ref{pmix:dominated}(a) with $x_0=32^{-1/2}$ (so $t\ge a'/8\iff x=\sqrt{3t/n'}\ge x_0$) and $2\pi\,\mathrm{as}(4\pi\sqrt{a't})=(a't)^{-1/4}e^{4\pi\sqrt{a't}}/\sqrt2$, there are $c_{\mathrm{vac}}>0$ and $n'_*$ (depending only on the fixed vacuum data) such that for all $n'\ge n'_*$ and $t\ge a'/8$,
+\begin{equation}\label{int:rho-lower}
+ \rho(t)\;\ge\;c_{\mathrm{vac}}\left(\frac t{a'}\right)^{\!(w-1)/2}(a't)^{-1/4}\,e^{4\pi\sqrt{a't}}.
+\end{equation}
+For products and positive mixtures, $V/t^{w-1}$ has non-negative Taylor coefficients (\ref{n1:L4}(b), \ref{pmix:weight}(a)), so $\rho$ is increasing on $(0,\infty)$. For the more general sources no monotonicity of $\rho$ is required: the right side of \eqref{int:rho-lower} is increasing for $t\ge a'/8$ at large $a'$, since its logarithmic derivative is at least $2\pi\sqrt{a'/t}-1/(4t)>0$. Thus \eqref{int:rho-lower} holds also with $\underline\rho$ on the left. Take $n'_1\ge n'_*$ so large that $a'/8\ge\max(1,w)$.
+
+\emph{Counting bound.} Write $Z_0(\beta):=\int_T^\infty e^{-2\pi\beta t}\,d\nu^{(0)}(t)$ and $v(\beta)$ for the (rebased) vacuum source, so $0<v(\beta)\le D_{\mathrm{tot}}e^{2\pi a'\beta}$ for all $\beta>0$ and crossing (Z2) reads $Z_0(\beta)-\beta^{-w}Z_0(1/\beta)=\beta^{-w}v(1/\beta)-v(\beta)$. Since $t\ge T\ge\max(1,w)$ on $\operatorname{supp}\nu^{(0)}$, $Z_0(\frac12)\ge e^{\pi T}Z_0(1)$ and $Z_0(2)\le e^{-2\pi T}Z_0(1)$, so at $\beta=\frac12$
+\[
+ e^{\pi T}Z_0(1)\le Z_0(\tfrac12)=2^wZ_0(2)+2^wv(2)-v(\tfrac12)\le2^we^{-2\pi T}Z_0(1)+2^wD_{\mathrm{tot}}e^{4\pi a'}.
+\]
+For $T\ge\max(1,w)$, $e^{\pi T}-2^we^{-2\pi T}\ge2^w$, hence $Z_0(1)\le D_{\mathrm{tot}}e^{4\pi a'}$. For $R\ge1$ and $0<\beta\le1$, $e^{-2\pi\beta R}\nu^{(0)}([T,R])\le Z_0(\beta)\le\beta^{-w}(Z_0(1/\beta)+v(1/\beta))\le\beta^{-w}D_{\mathrm{tot}}(e^{4\pi a'}+e^{2\pi a'/\beta})$, and taking $\beta=\min(1,\sqrt{a'/R})$ yields
+\begin{equation}\label{int:counting}
+ \nu^{(0)}([T,R])\le2D_{\mathrm{tot}}R^{w/2}e^{6\pi a'+4\pi\sqrt{a'R}}\qquad(R\ge1).
+\end{equation}
+
+\emph{Verification of \ref{int:shell-inv}.} Take $X:=[T,\infty)$, $\Omega_k:=X\cap[0,B_k)$ (so $S_k=I_k:=[B_{k-1},B_k)$, $E_k=[B_k,\infty)$, $\overline{\Omega_{k+1}}\setminus\Omega_{k-1}=\widetilde I_k:=[B_{k-1},B_{k+1}]$), crossing tests $K_\beta=\Xi_\beta$ with targets $c_\beta=\int_0^\infty\Xi_\beta\rho\,dt$, envelopes $e_\beta(t)=e^{-2\pi\beta t}$ ($\beta>0$), and reserve measure $\rho_{\mathrm{res}}=\rho\mathbf 1_X\,dt$. At step $k\ge1$, given (i)--(iv) at stage $k-1$, $\lambda^{(k-1)}\ge\frac58\delta\rho\,dt$ on $I_k$ and $\lambda^{(k-1)}\ge\frac78\delta\rho\,dt$ on $I_{k+1}$. By definition of $\underline\rho$, the density-floor hypothesis \eqref{int:reserve-cond} gives $\frac\delta8\int_{I_{k+1}}\rho\,dt\ge\frac\delta8\underline\rho(B_{k-1})>1$. Hence we may choose $\alpha_k\in[0,\frac18)$ so that, with $\phi_k:=(\frac18+\alpha_k)\delta\rho\mathbf 1_{I_{k+1}}$, the extracted measure $\mu_k:=\lambda^{(k-1)}|_{I_k}+\phi_k\,dt$ on the single cell $U_k=\widetilde I_k$ (length~$2$) has exact integer total mass $\mu_k(\widetilde I_k)\in\mathbb Z_{\ge1}$, while $\tilde\lambda_k=\lambda^{(k-1)}-\mu_k$ vanishes on $I_k$, obeys $\tilde\lambda_k|_{I_{k+1}}=\lambda^{(k-1)}|_{I_{k+1}}-\phi_k\,dt\ge(\frac78-\frac14)\delta\rho\,dt=\frac58\delta\rho\,dt$, and equals $\lambda^{(k-1)}$ on $E_{k+1}$. Moreover $\mu_k\ge\frac\delta8\underline\rho(B_{k-1})\,dt$ throughout $\widetilde I_k$. Translating $\widetilde I_k$ to $[-1,1]$ by $t=B_k+x$ and using the moment-matching property of $W(M_k)$ at density floor $W_0=\frac\delta8\underline\rho(B_{k-1})$ gives a finite positive integer-weighted atomic measure $\sigma_k$ on $\widetilde I_k$ matching all polynomial moments of $\mu_k$ through degree $M_k$.
+
+Put $\eta_k:=\sigma_k-\mu_k$ and let $\mathcal D_k:=\mathcal D_{B_{k+1},w}[\eta_k]$ from \ref{int:repair} at $B=B_{k+1}$, $B_0=B_{k-1}$, $M=M_k$. Then \ref{int:repair}(1)--(2) verify hypotheses (1) and the interior part of (2) of \ref{int:shell-inv} (the repair operator depends only on $w$, not on the vacuum source), with exterior density $\mathcal R_k=r_{B_{k+1},w}[\eta_k](t)\mathbf 1_{(B_{k+1},\infty)}\,dt$. On $\widetilde I_k$, $|t-t'|\le2$ gives $e_\beta(t)\le e^{4\pi\beta}e_\beta(t')$, verifying hypothesis~(3).
+
+\emph{Bound on the exterior density.} Put $B:=B_{k+1}$ (so $B\ge3$, $B_{k-1}=B-2\ge1$, $B_{k-1}\ge a'/8$ and $k+4\le B+2$), $S':=a'+B+L+w$ and $m:=M_k+1$. We need $|r_{B,w}[\eta_k](t)|\le2^{-k-3}\delta\rho(t)$ for all $t>B$. Since $2^{-k-4}\delta\ge e^{-S'}$ ($a'\ge2$), it suffices that each of the two terms of \eqref{int:rB-bound} is at most $e^{-S'}\rho(t)$. By (ii) at stage $k-1$, $\mu_k\le\frac98\nu^{(0)}$ on $\widetilde I_k$; as $\sigma_k$ and $\mu_k$ have the same mass, \eqref{int:counting} gives
+\[
+ \|\eta_k\|_{\mathrm{TV}}\le2\mu_k(\widetilde I_k)\le\tfrac94\nu^{(0)}([T,B])\le \mathcal N_k:=5D_{\mathrm{tot}}B^{w/2}e^{6\pi a'+4\pi\sqrt{a'B}},\qquad\log \mathcal N_k\le27S'+C_{\mathrm{vac}},
+\]
+where $C_{\mathrm{vac}}$ is fixed (use $4\pi\sqrt{a'B}\le2\pi(a'+B)$ and $\frac w2\log B\le B+O_w(1)$). Put $P=a'B_{k-1}$, $x=\sqrt{a't}$ and $x_B=\sqrt{a'B}$. By \eqref{int:rho-lower} and $B_{k-1}\ge a'/8$, the common prefactor in \eqref{int:rB-bound} divided by $\rho(t)$ is at most $C \mathcal N_k x^{1/2}e^{-4\pi x}$. With $h=1$, \eqref{int:weighted-power} gives
+\[
+ e^{-2\pi x}(2\pi e x/(m\sqrt P))^m\le P^{-m/2}.
+\]
+This bounds the direct term, reserving $x^{1/2}e^{-2\pi x}=O(1)$, and at $x_B$ bounds the inverse term's Taylor factor by $e^{2\pi x_B}P^{-m/2}$. For that term use $x^{1/2}e^{-4\pi x}=O(1)$. Since $2\pi x_B\le\pi S'$ and $B\|A_{B,w}^{-1}\|\le e^{O(S')}$ by \ref{int:sonine}, each term divided by $\rho(t)$ is at most $C e^{C_1 S'}P^{-m/2}\le e^{-S'}$ for sufficiently large fixed $K$ (use $m\log P\ge KS'$). Thus (2) of \ref{int:shell-inv} holds uniformly, and that proposition gives the required spectrum. Finally $L=O(a')$ implies $H_k\asymp B_{k-1}$, $a'\ge1$, $a'\lesssim B_{k-1}$, hence $\log P_k\asymp\log H_k$; the same proof applies to the stated alternative order.
+\end{proof}
+
+\subsection{The reserve below the optimum}\label{int:resv}
+
+The reserve required by \ref{int:atom} comes from a lower bound on the vacuum pairing of near-extremal tests. A test that is nonnegative beyond $T$ and has vacuum pairing of the wrong sign by at most the size of the reserve is excluded by the bound; the separation \ref{ds:farkas} turns the absence of such tests into a positive crossing measure carrying that reserve. The Airy local model determines the sharp asymptotic reserve, linear in the distance $\eta$ below the attained optimum. The ray reserve coefficient is larger than the corresponding vacuum-pairing coefficient, because only the positive mass on the terminal ray enters reserve separation. Put
+\[
+ L_*:=\int_{a_1}^\infty\frac{\operatorname{Ai}(u)^2}{u-a_1}\,du\simeq0.410501277926,\qquad
+ \kappa_*^{\mathrm{res}}:=\frac1{2\ell_VL_*}=\frac{3\beta}{4\xi_*L_*}\simeq10.2937600506 .
+\]
+
+\paragraph{The exact reserve variational problem.}
+At fixed charge, on $X_T=F\cup[T,\infty)$ with a positive-gap crossing measure and compact $F\subset(0,\infty)$, the maximal ray reserve is
+\begin{equation}\label{int:reserve-var}
+ R(T;F)=\inf_{\substack{0\ne g\in\overline{\mathcal A}\\g\ge0\ {\rm on}\ X_T}}
+              \frac{\int_0^\infty gV}{\int_T^\infty gV}.
+\end{equation}
+This is \ref{ds:E}(c) on $X_T\subset[T_0,\infty)$, $T_0:=\min(\{T\}\cup F)>0$, with $\sigma=\rho\,\mathbf1_{[T,\infty)}dt$ and $\rho=2\pi V$. The majorant is integrable against $\sigma$ by its decay, the denominator is positive for nonzero tests by analyticity, and the maximum is attained.
+
+\begin{result}[sharp linear reserve growth below the optimum]{Theorem}\label{int:reserve}
+
+Fix either $(w,Q)$ in setting $(H_w)$ (put $T_{\mathrm{opt}}(\tilde c):=T_V(\tilde c)$, $\rho:=\rho_C$, $\mu:=\mu$) or a positive finite mixture in setting $(H_{w,\mathrm{mix}})$ of Section~\ref{pmix:sec} (put $T_{\mathrm{opt}}(\tilde c):=T_{\mathrm{mix}}(\tilde c)$, $\rho:=\rho_{\mathrm{mix}}$, $\mu:=\mu_{\mathrm{mix}}$, where $-\mu_{\mathrm{mix}}(T):=\inf\{\int_0^\infty gV_{\mathrm{mix}}\,dt/M_{\mathrm{mix}}[g]:\ g\in\overline{\mathcal A}_{w,\mathrm{mix}}\setminus\{0\},\ g|_{[T,\infty)}\ge0\}$, with $\tilde c=n$), or a uniformly dominated source of \ref{pmix:dominated} (with $T_{\mathrm{opt}}=T_V$, $\rho=2\pi V$ and $-\mu(T)=\inf_{g\ne0,\ g|_{[T,\infty)}\ge0}\int gV/M[g]$ as in Section~\ref{int:set}), and fix $\varepsilon\in(0,1)$. There is $\tilde c_0<\infty$ (depending only on the fixed vacuum data and $\varepsilon$) such that for every $\tilde c\ge\tilde c_0$ and every $\eta\in(0,1]$,
+\begin{equation}\label{int:res-bound}
+ -\mu\bigl(T_{\mathrm{opt}}(\tilde c)-\eta\bigr)\;\ge\;(1-\varepsilon)\,\kappa_*^{\mathrm{res}}\,\tilde c^{-1/3}\eta .
+\end{equation}
+Consequently there is a positive crossing measure $\nu^{(0)}$ at gap $T_{\mathrm{opt}}(\tilde c)-\eta$ with the uniform Cardy reserve
+\begin{equation}\label{int:res-meas}
+ \nu^{(0)}\;\ge\;2(1-\varepsilon)\,\kappa_*^{\mathrm{res}}\,\tilde c^{-1/3}\eta\;\rho\,\mathbf 1_{[T_{\mathrm{opt}}(\tilde c)-\eta,\infty)}\,dt .
+\end{equation}
+Both coefficients are asymptotically sharp, uniformly for $0<\eta\le1$: the maximal reserve is $(2\kappa_*^{\mathrm{res}}+o(1))\tilde c^{-1/3}\eta$ and $-\mu(T_{\mathrm{opt}}-\eta)=(\kappa_*^{\mathrm{res}}+o(1))\tilde c^{-1/3}\eta$.
+\end{result}
+
+\begin{proof}
+This is the canonical case $m_0=1$ ($N=\Ai$, $z_1=a_1$, $\omega_1=\Ai'(a_1)^{-2}$, $G_N(u)=\Ai(u)^2/(a_1-u)$, $\|G_N\|_1=2L_*$, $|G_N'(a_1)|=\Ai'(a_1)^2$, $\kappa_N^{\mathrm{res}}=1/(2\ell_VL_*)=\kappa_*^{\mathrm{res}}$) of \ref{int:hb-reserve} below.
+\end{proof}
+
+\begin{result}[sharp prescribed-level Hermite--Biehler reserve]{Theorem}\label{int:hb-reserve}
+
+Fix $(w,Q)$ in setting $(H_w)$, a positive finite mixture in setting $(H_{w,\mathrm{mix}})$, or a uniformly dominated source of \ref{pmix:dominated} (write $V,\rho=2\pi V,\overline{\mathcal A},M$ for the corresponding Cardy weight, density, test class and norm, and $n=\tilde c$). Fix a strict Hermite--Biehler pair $(P,Q_{\mathrm{HB}})$ as in \ref{gt:1.0pp}, with $N=P\Ai+Q_{\mathrm{HB}}\Ai'$, intrinsic index $m_0=\max(2\deg P+1,2\deg Q_{\mathrm{HB}}+2)\ge1$, ordered simple zeros $z_1>z_2>\cdots$, positive quadrature weights $\omega_k=D(z_k)/N'(z_k)^2$, extremal $G_N(u)=N(u)^2/\prod_{i=1}^{m_0}(z_i-u)\in\mathcal G$, and slope constant
+\begin{equation}\label{int:kappa-hb}
+ \kappa_N^{\mathrm{res}}:=\frac{\omega_{m_0}|G_N'(z_{m_0})|}{\ell_V\|G_N\|_1}
+ =\frac{D(z_{m_0})}{\ell_V\|G_N\|_1\prod_{j<m_0}(z_j-z_{m_0})}>0
+\end{equation}
+(agreeing with the Airy stability slope of \ref{se:terminal-stability} divided by $\ell_V$, and equal to $\kappa_*^{\mathrm{res}}$ at $m_0=1$). Prescribe $m_0-1$ sites $s_{j,n}=\bar\xi n-\ell_Vz_jn^{1/3}+r_{j,n}$ with offsets $r_{j,n}=o(n^{1/3})$ ($1\le j<m_0$; empty when $m_0=1$), and let $B_n$ be the optimal constrained threshold on $X_\tau:=\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[\tau,\infty)$ (\ref{ds:E}(b); $B_n$ is the unconstrained strict threshold when $m_0=1$). Put
+\[
+ p_N=\frac{1}{\|G_N\|_1}\int_{-\infty}^{z_{m_0}}G_N(u)\,du>0.
+\]
+Here $p_N=1/2$ for $m_0=1$, and $p_N<1/2$ for $m_0\ge2$ (the quadrature identity gives $\int G_N=0$, and there is a positive lobe above $z_{m_0}$). Fix $\varepsilon\in(0,1)$ and a positive function $H(n)=o(n^{1/3})$. Then for all sufficiently large $n$ and every $0<\eta\le H(n)$:
+\begin{enumerate}
+\item[(a)] Every nonzero $g\in\overline{\mathcal A}$ satisfying $g(s_{j,n})\ge0$ ($1\le j<m_0$) and $g\ge0$ on $[B_n-\eta,\infty)$ obeys
+\begin{equation}\label{int:hb-res-bound}
+ \frac{\int_0^\infty gV\,dt}{M[g]}\;\ge\;(1-\varepsilon)\,\kappa_N^{\mathrm{res}}\,n^{-1/3}\eta .
+\end{equation}
+\item[(b)] There exists a positive crossing measure $\nu^{(0)}$ supported on $X_{B_n-\eta}=\{s_{1,n},\dots,s_{m_0-1,n}\}\cup[B_n-\eta,\infty)$ with the uniform ray reserve
+\begin{equation}\label{int:hb-res-meas}
+ \nu^{(0)}\big|_{[B_n-\eta,\infty)}\;\ge\;(1-\varepsilon)\,\frac{\kappa_N^{\mathrm{res}}}{p_N}\,n^{-1/3}\eta\;\rho\,\mathbf 1_{[B_n-\eta,\infty)}\,dt .
+\end{equation}
+\item[(c)] The constrained strict and weak infima on $X_\tau$ coincide: $T_{\mathrm{weak}}(n;s_{1,n},\dots,s_{m_0-1,n})=B_n$.
+\end{enumerate}
+Moreover, writing $F_n=\{s_{1,n},\dots,s_{m_0-1,n}\}$, both bounds are sharp in the joint limit, uniformly for $0<\eta\le H(n)$:
+\begin{equation}\label{int:hb-res-sharp}
+ \begin{aligned}
+ \inf_{\substack{0\ne g\in\overline{\mathcal A}\\g\ge0\ {\rm on}\ X_{B_n-\eta}}}
+       \frac{\int_0^\infty gV}{M[g]}
+   &= (\kappa_N^{\mathrm{res}}+o(1))n^{-1/3}\eta,\\
+ R(B_n-\eta;F_n)&=\left(\frac{\kappa_N^{\mathrm{res}}}{p_N}+o(1)\right)n^{-1/3}\eta .
+ \end{aligned}
+\end{equation}
+The $o(1)$ terms require fixed source data and a fixed HB pair; no lower restriction on $\eta$ is imposed.
+\end{result}
+
+\begin{proof}
+Rebase mixtures by \ref{pmix:rebase} to $n'=n-12r_{\min}$, leaving $B_n$, the energy coordinate, and the weight unchanged; otherwise $n'=n$. For dominated sources the threshold and rigidity inputs below are supplied by \ref{pmix:dominated}. Since $n'/n\to1$, we may use the rebased charge, denoted again by $n$, throughout the proof.
+
+For (a), argue by contradiction along a sequence $n\to\infty$, $0<\eta\le H(n)$, with normalised tests $M[g]=1$ violating \eqref{int:hb-res-bound}. Put $I=\int gV$, $T=B_n-\eta$. Pairing with an attaining measure on $X_{B_n}\subset X_T$ gives $I\ge0$ by \ref{fw:crossing}(1), so the slack is $O(n^{-1/3}\eta)=o(1)$. The threshold asymptote \ref{pmix:rigidity}(c) (or \ref{ctu:O1}, \ref{pmix:o1} at $m_0=1$) gives $u_n(T),u_n(B_n)\to z_{m_0}$. Thus \ref{bl:norm}(b) implies local $C^1$ convergence of $f_n(u)=g(t(u))V(t(u))J_n(t(u))$ to $G_N(u)/\|G_N\|_1$, and convergence in $L^1$ on the real window extended by zero to the rest of the real line. Since $f_n(u_n(T))\ge0$ and $G_N'(z_{m_0})<0$, the mean-value theorem and $J_n=(1+o(1))\ell_V n^{1/3}$ give
+\[
+ f_n(u_n(B_n))\ge(1-o(1))\frac{|G_N'(z_{m_0})|}{\ell_V\|G_N\|_1}\,n^{-1/3}\eta.
+\]
+Every contribution of an attaining measure $\nu_*$ to the pairing with $g$ is nonnegative, since $X_{B_n}\subset X_T$. To identify its terminal atom, choose an exact normalised weak extremal $g_{*,n}$ at $B_n$ by \ref{ds:primal}. It has zero vacuum value and vanishes on the support of every attaining measure by complementary slackness, in particular at $B_n$ (the first support point of the terminal ray). Apply \ref{bl:norm}(b) to these exact extremals at $T_j=B_n$: their normalised densities in the Airy coordinate converge locally in $C^1$ to $G_N/\|G_N\|_1$. The terminal zero $z_{m_0}$ of this limit is simple, so on a sufficiently small fixed closed interval about it the densities have strictly negative derivative for all large $n$. This interval contains $u_n(B_n)$ and no other limiting node, so $u_n(B_n)$ is the only zero there of the exact density (the positive factors $V,J_n$ do not change its real zeros). Since $\nu_*$ is carried by $X_{B_n}$ and by the zeros of $g_{*,n}$, all its mass in that interval is at $B_n$, and vague rigidity (\ref{pmix:rigidity}(a),(c), or \ref{pmix:dominated} for dominated sources), with endpoints avoiding the limiting nodes, gives its normalised mass $\omega_{m_0}+o(1)$. Pair with this atom alone:
+\[
+ I\ \ge\ \frac1{2\pi}\int g\,d\nu_*
+ \ \ge\ f_n(u_n(B_n))\frac{\nu_*(\{B_n\})}{\rho(B_n)J_n(B_n)}
+ \ \ge\ (1-o(1))\kappa_N^{\mathrm{res}}n^{-1/3}\eta .
+\]
+This contradicts the violation and proves uniformity even for arbitrarily small $\eta$.
+
+For (b), let $P=\int_T^\infty gV>0$ for a nonzero test nonnegative on $X_T$ (strict positivity of this integral follows from analyticity). We claim that uniformly over such tests
+\[
+ \frac{I}{P}\ge (1-\varepsilon/2)\frac{\kappa_N^{\mathrm{res}}}{p_N}\,n^{-1/3}\eta
+\]
+for large $n$. Otherwise normalise $M[g]=1$ along a contrary sequence. Since $P\le1$, the slack is again $o(1)$. The preceding local convergence and terminal-atom argument give $I\ge(1-o(1))\kappa_N^{\mathrm{res}}n^{-1/3}\eta$; the $L^1$ convergence in \ref{bl:norm}(b), with $u_n(T)\to z_{m_0}$, gives $P\to p_N$. This contradicts the violation. By \eqref{int:reserve-var}, the maximal reserve is attained and is at least $(1-\varepsilon)(\kappa_N^{\mathrm{res}}/p_N)n^{-1/3}\eta$, which supplies the required measure.
+
+For (c), always $T_{\mathrm{weak}}\le B_n$. If $g\in\overline{\mathcal A}\setminus\{0\}$ is nonnegative on $X_\tau$ for some $\tau<B_n$, put $\eta:=\min(1,H(n),B_n-\tau)>0$; then $g\ge0$ on $X_{B_n-\eta}$, so (a) at $\varepsilon=\frac12$ gives $\int_0^\infty gV\,dt\ge\frac12\kappa_N^{\mathrm{res}}n^{-1/3}\eta\,M[g]>0$, i.e.\ $g_{\mathrm{vac}}<0$, whence $T_{\mathrm{weak}}\ge B_n$.
+
+\emph{Matching upper bounds.} Write $z=z_{m_0}$, $\omega=\omega_{m_0}$ and $s_N=|G_N'(z)|/(\ell_V\|G_N\|_1)$, so $\kappa_N^{\mathrm{res}}=\omega s_N$. The upper bounds pair the exact optimal primal test with an arbitrary reserve crossing measure; no repair test is built. Let $g_*$ be a weak extremal at $B_n$ (\ref{ds:primal} with $F=F_n$): $M[g_*]=1$, $\int g_*V\,dt=0$, $g_*\ge0$ on $X_{B_n}$, and $g_*(B_n)=0$ by complementary slackness in \ref{ds:primal}, since $B_n$ lies in the support of every attaining measure. Put $T=B_n-\eta$ and $f_*(u)=g_*(t(u))V(t(u))J_n(t(u))$. By \ref{pmix:rigidity}(c) $u_n(B_n)\to z$, and $u_n(T)\to z$ since $\eta=o(n^{1/3})$. Hence \ref{bl:norm}(b) gives $f_*\to G_N/\|G_N\|_1$ in $C^1$ locally and in $L^1(\R)$. Because $f_*(u_n(B_n))=0$, $G_N'(z)<0$, $du_n/dt=-1/J_n$ and $J_n=(1+o(1))\ell_Vn^{1/3}$, the mean-value theorem gives, uniformly for $0<\eta\le H(n)$,
+\begin{equation}\label{int:hb-shell}
+ f_*(u_n(t))\ge-(s_N+o(1))\,\eta\,n^{-1/3}\quad(T\le t\le B_n),\qquad
+ \int_{B_n}^\infty g_*V\,dt=p_N+o(1),
+\end{equation}
+the second by $L^1$ convergence.
+
+Let $\nu$ be a crossing measure on $X_T$ with ray reserve $R$, that is $\nu\ge R\rho\,dt$ on $[T,\infty)$. Since $g_*$ is nonnegative on a terminal interval and $g_{*,\mathrm{vac}}=0$, \ref{pmix:crossing}(a)(1) (\ref{fw:crossing}(1) for a product) gives $\int g_*\,d\nu\le0$. Split the integral over the prescribed sites, where $g_*\ge0$, the shell $[T,B_n)$, and $[B_n,\infty)$, where $g_*\ge0$ and $\nu\ge R\rho\,dt$. Write $\mu_\nu$ for the Cardy-normalised window measure of $\nu$ \eqref{pmix:win-meas}, so that $\int_{[T,B_n)}g_*\,d\nu=2\pi\int_{u_n([T,B_n))}f_*\,d\mu_\nu$. By \eqref{int:hb-shell},
+\[
+ 0\ \ge\ \frac1{2\pi}\int g_*\,d\nu\ \ge\ R\,(p_N+o(1))-(s_N+o(1))\,\eta\,n^{-1/3}\,\mu_\nu\bigl(u_n([T,B_n))\bigr).
+\]
+The negative shell is not bounded below by the reserve density; only the mass of $\mu_\nu$ on it enters. Along any sequence $n\to\infty$, $0<\eta\le H(n)$ and crossing measures $\nu$ on $X_T$, the gap $T\ge B_n-o(n^{1/3})$ satisfies the hypothesis of \ref{pmix:rigidity}(c), so $\mu_\nu\to\sum_k\omega_k\delta_{z_k}$ vaguely. The shells $u_n([T,B_n))$ lie in any given closed neighbourhood of $z$ for large $n$, and only $z_{m_0}$ is a node in a small such neighbourhood, so $\limsup\mu_\nu(u_n([T,B_n)))\le\omega$ by the upper bound of the portmanteau theorem. Hence $R\le(s_N\omega/p_N+o(1))\eta n^{-1/3}$ along every sequence, that is
+\[
+ R(B_n-\eta;F_n)\le\Bigl(\frac{\kappa_N^{\mathrm{res}}}{p_N}+o(1)\Bigr)n^{-1/3}\eta
+\]
+uniformly for $0<\eta\le H(n)$. This is the second line of \eqref{int:hb-res-sharp}, the lower bound being (b).
+
+For the test side, take $\eta_n\le H(n)$ and by \eqref{int:reserve-var} a test $g\ge0$ on $X_T$ with $M[g]=1$ and $I/P\le R+n^{-1}\eta_nn^{-1/3}$, where $I=\int gV$ and $P=\int_T^\infty gV\le1$. Pairing with an attaining measure on $X_{B_n}\subset X_T$ gives $I\ge0$ by \ref{pmix:crossing}(a)(1), and $I\le I/P\le R+o(1)=o(1)$ by the previous paragraph. Thus \ref{bl:norm}(b) applies, with $u_n(T)\to z$, and the $L^1$ convergence gives $P\to p_N$. Therefore
+\[
+ \frac{\int_0^\infty gV}{M[g]}=I\le\Bigl(\frac{\kappa_N^{\mathrm{res}}}{p_N}+o(1)\Bigr)(p_N+o(1))\,n^{-1/3}\eta_n=(\kappa_N^{\mathrm{res}}+o(1))\,n^{-1/3}\eta_n,
+\]
+which together with (a) is the first line of \eqref{int:hb-res-sharp}. The exact zero cost of $g_*$ makes both bounds uniform even for exponentially small $\eta$.
+\end{proof}
+
+\begin{remarkx}[the constant and scope]{Remark}
+The constant $\kappa_*^{\mathrm{res}}=1/(2\ell_VL_*)$ (and more generally $\kappa_N^{\mathrm{res}}$ in \eqref{int:kappa-hb}) is sharp in the Airy local model (\ref{se:terminal-stability}): for $x>0$ the entire function $f_x(u):=\operatorname{Ai}(u)^2(a_1+x-u)/(2L_*(a_1-u)^2)$ is nonnegative on $(-\infty,a_1+x]$, has $\|f_x\|_1=1+O(x)$ and satisfies $\int_{\mathbb R}f_x\,du=f_x(a_1)/\operatorname{Ai}'(a_1)^2=x/(2L_*)$ by \ref{ap:thmQ}. The sharp local constant refers to the normalised integral slope. The larger ray-reserve coefficient in \ref{int:hb-reserve}(b) comes from dividing by $p_N$. Equation~\eqref{int:hb-res-sharp} transfers this sharp slope to the actual crossing problem in the joint large-charge limit; it does not assert differentiability of the optimum at each fixed charge. Integerisation with exactly fixed prescribed sites is established below in \ref{int:hb-integer}, using a wider initial repair cell.
+\end{remarkx}
+
+\begin{result}[strict and weak infima coincide at large charge]{Corollary}\label{int:strict-weak}
+
+For every fixed $(w,Q)$ in setting $(H_w)$, $T_w(\tilde c)=T_V(\tilde c)$ for all sufficiently large $\tilde c$; likewise, for every fixed positive mixture in setting $(H_{w,\mathrm{mix}})$, $T_{\mathrm{weak,mix}}(n)=T_{\mathrm{mix}}(n)$ for all sufficiently large $n$. The same holds for uniformly dominated sources by \ref{int:hb-reserve}(c). For small charge the equality is not claimed.
+\end{result}
+
+\begin{proof}
+This is \ref{int:hb-reserve}(c) at $m_0=1$.
+\end{proof}
+
+\subsection{The integrality gap}\label{int:main-sec}
+
+\begin{result}[exponentially small integrality gap for fixed-weight thermal sources]{Theorem}\label{int:main}
+
+Fix either $(w,Q)$ in setting $(H_w)$ (including spinless Virasoro, spinless $\mathcal N=1$ Neveu--Schwarz, $\mathcal W_N$ and $U(1)^k\times\mathrm{Vir}$) or a positive finite mixture in setting $(H_{w,\mathrm{mix}})$ of Section~\ref{pmix:sec} (putting $\Delta_{\mathrm{best}}^{\mathbb R}(\tilde c):=a+T_{\mathrm{mix}}(\tilde c)$ and $\Delta_{\mathrm{best}}^{\mathbb Z}(\tilde c):=a+\sup\{\tau>0:\exists\text{ integer-degeneracy mixed crossing spectrum at gap }\tau\}$ with $\tilde c=n$, $a=n/12$), or a uniformly dominated source of \ref{pmix:dominated}, defining both optima in the same way for its crossing equation. There are constants $\tilde c_2$ and $C<\infty$ (depending only on the fixed vacuum data) such that for every $\tilde c\ge\tilde c_2$,
+\begin{equation}\label{int:main-eq}
+ 0\;\le\;\Delta_{\mathrm{best}}^{\mathbb R}(\tilde c)-\Delta_{\mathrm{best}}^{\mathbb Z}(\tilde c)
+ \;\le\;C\,\frac{\tilde c^{17/6}}{(\log\tilde c)^2}\exp\!\Bigl(-L(\xi_*)\,\tilde c-\Gamma_*\,\tilde c^{1/3}\Bigr)
+\end{equation}
+In particular, for fixed $(w,Q)$, $\Delta_{\mathrm{best}}^{(w,Q),\mathbb Z}(\tilde c)$ has the same five-term expansion as $\Delta_{\mathrm{best}}^{(w,Q),\mathbb R}(\tilde c)$ (\ref{ctu:main}; for spinless Virasoro \ref{cts:transfer}), with the same $c_0^*$, and the two agree to every power-law order in $\tilde c^{-1/3}$ (no five-term expansion is claimed for general mixtures or dominated sources, \ref{pmix:nonscope}). The integer-degeneracy spectra obtained, and the integer optimisers of \ref{int:obstr}, obey Airy spectral rigidity (\ref{sr:Sigma}, \ref{pmix:rigidity}(a)). For every fixed $k$, the total mass in a fixed isolating Airy window about $a_k$ is asymptotic to the mass of the common real-optimum atom at $t_{k,n}^*$ (\ref{dsl:one-level-clusters}, \ref{dsl:hb-mass}), with $n=\tilde c$. The same mass equivalent holds in $|t-t_{k,n}^*|\le e^{-\alpha n}$ for any fixed $0<\alpha<L(\xi_*)$ if $k=1$ and $0<\alpha<L(\xi_*)/2$ if $k>1$. In particular the first-cluster prefactor is that of \ref{dsl:near-opt-mass}, with the actual terminal offset for mixtures and dominated sources.
+\end{result}
+
+\begin{proof}
+Put $n'=\tilde c$ for a product or a uniformly dominated source, and $n'=\tilde c-12r_{\min}$ for a rebased mixture, $a'=n'/12$, and write $T_{\rm opt}$ for the corresponding real threshold. Take
+\[
+ \eta=C\,\frac{\tilde c^{17/6}}{(\log\tilde c)^2}
+           e^{-L(\xi_*)\tilde c-\Gamma_*\tilde c^{1/3}},
+ \qquad T=T_{\rm opt}-\eta.
+\]
+By \ref{int:reserve} there is a measure at gap $T$ with reserve $\delta=\frac12\kappa_*^{\rm res}\tilde c^{-1/3}\eta$ (we only need the weaker of the reserve bounds). Then $L=\log(1/\delta)=O(a')$ and $T\asymp a'$, so choose the quadratic density floor and the reduced moment order in \ref{int:atom}, for which $M_1+1=O(\tilde c/\log\tilde c)$. Only this floor, $640(M_1+1)^2$ of \ref{int:cheb}, is used below; the exponent $17/6$ in \eqref{int:main-eq} depends on that choice (the Euclidean floor $8N^{5/2}$ of \ref{int:cheb-explicit} would give a larger power of $\tilde c$).
+
+By \ref{ctu:O1}, \ref{pmix:o1} and \ref{pmix:rebase}, or \ref{pmix:dominated}, $T=\bar\xi n'+\Aopt(n')^{1/3}+O(1)$. Expanding the Cardy exponent gives
+\[
+ 4\pi\sqrt{a'T}=L(\xi_*)n'+\Gamma_*(n')^{1/3}+O(1)
+              =L(\xi_*)\tilde c+\Gamma_*\tilde c^{1/3}+O(1),
+\]
+since $n'-\tilde c=O(1)$. As $(T/a')^{(w-1)/2}\asymp1$ and $(a'T)^{-1/4}\asymp\tilde c^{-1/2}$, \eqref{int:rho-lower} yields
+\[
+ \underline\rho(T)\ge c_{\rm vac}'\,\tilde c^{-1/2}
+     e^{L(\xi_*)\tilde c+\Gamma_*\tilde c^{1/3}}.
+\]
+Thus $\delta\underline\rho(T)\ge c C\tilde c^2/(\log\tilde c)^2$, which meets the first-shell density floor for $C$ large.
+
+For all later shells use $S(t)=a'+t+2+L+w$ and the upper envelope $M(t)=C_K S(t)/\log S(t)\ge M_k+1$ at $t=B_{k-1}$. The logarithmic derivative of the lower envelope in \eqref{int:rho-lower} divided by $M(t)^2$ is bounded below by
+\[
+ 2\pi\sqrt{a'/t}-\frac1{4t}-\frac2{a'+t}>0
+ \qquad(t\ge T,\ a'\text{ large}).
+\]
+Here $w\ge1$ and $d(\log M)/dt\le1/S(t)$. The positivity follows, for example, from $2/(a'+t)\le1/\sqrt{a't}$ and $t\ge1$. Hence the first-shell estimate with the envelope $M(T)$ implies every subsequent floor condition, increasing $C$ by a fixed factor if necessary. The reduced moment order in \ref{int:atom} now gives an exact integer spectrum at gap $T$. This proves \eqref{int:main-eq}.
+
+For fixed $(w,Q)$, agreement of the five-term expansions (\ref{ctu:main}) is immediate since $\eta(\tilde c)=O(\tilde c^{-k})$ for every $k$. The rigidity and mass assertions follow from \ref{dsl:hb-mass}: the fixed-window exponential criterion holds, and with $h_n=e^{-\alpha n}$, $\eta/h_n\to0$ for $k=1$ or $n^{1/3}\eta/h_n^2\to0$ for $k>1$ in the stated ranges. The same estimates apply to the integer optimisers, whose deficits are no larger.
+\end{proof}
+
+\begin{remarkx}[scope]{Remark}
+\ref{int:main} concerns the thermal (imaginary-axis $S$) relaxation of crossing with integer multiplicities at fixed chiral weight, for positive finite mixtures or for uniformly dominated sources (the mixture coefficients $d_i>0$ need not be integers, because the construction rounds the spectral measure, not the vacuum source). The multiplicities it produces are exponentially large, the dimensions are free real numbers, and there is no spin quantisation and no full modular invariance; it does not produce CFT spectra. With continuous spin on the Liouville cone, the unconditional statement is \ref{int:cont-spin} (to $O(\log c')$); with integer spin on the full $PSL(2,\mathbb Z)$ lattice, the conditional statement is \ref{int:int-spin} (to $o(c'^{1/3})$, assuming the enclosures of \ref{isl:main}), and the exponentially small statement of \ref{int:main} is not claimed there. Thus, within the thermal relaxation (\ref{int:main}) and the continuous-spin Liouville-cone problem (\ref{int:cont-spin}), and on the full lattice under the ISL enclosure inputs (\ref{int:int-spin}), degeneracy integrality alone at unquantised real dimensions does not pull the optimal gap towards the BTZ threshold $c/12$.
+\end{remarkx}
+
+\begin{result}[integer degeneracies with prescribed Hermite--Biehler sites]{Theorem}\label{int:hb-integer}
+
+Use the fixed vacuum data, fixed HB pair, sites $F_n=\{s_{1,n},\dots,s_{m_0-1,n}\}$ and real terminal threshold $B_n$ of \ref{int:hb-reserve}. Let $B_n^{\mathbb Z}$ be the supremal terminal threshold of a locally finite crossing measure with positive integer atomic weights on $F_n\cup[\tau,\infty)$ (in particular, the locations of the prescribed sites may not be moved). For sufficiently large $n$ there is $C<\infty$ depending on the fixed data such that
+\[
+ 0\le B_n-B_n^{\mathbb Z}
+ \le \exp\bigl[-L(\xi_*)n+C n^{2/3}\bigr].
+\]
+All prescribed sites have positive integer mass for the near-attaining spectra constructed here (and in every integer optimiser at large $n$, by spectral rigidity). The integer optimum is attained by \ref{int:obstr}(a) on these constrained supports. The cluster mass equivalents and exponential concentration of \ref{int:main} hold at every fixed terminal or subsequent HB node, with $m_0$ in place of the first index $1$ and the same ranges of $\alpha$: the deficit bound again meets the hypotheses of \ref{dsl:hb-mass}. No spin quantisation or preassigned values of the integer weights are imposed.
+\end{result}
+\begin{proof}
+The canonical case follows from \ref{int:main}; suppose $m_0\ge2$. Work in the rebased parameter (absorbing the fixed shift of $n$ in $C$), and abbreviate $a=n/12$. Put
+\[
+ \eta=e^{-L(\xi_*)n+C n^{2/3}},\qquad T=B_n-\eta .
+\]
+For any fixed $C>0$ and large $n$, \ref{int:hb-reserve} supplies a crossing measure $\nu^0$ on $F_n\cup[T,\infty)$ with ray reserve $\delta\rho\,dt$, where $\delta=\tfrac12\kappa_N^{\rm res}n^{-1/3}\eta$ (any fixed fraction of the constant $\kappa_N^{\rm res}/p_N$ of \ref{int:hb-reserve}(b) would do, and $p_N<1$). All sites of $F_n$ lie strictly below $T$, at distances $O(n^{1/3})$ from it, and each has raw mass tending to infinity exponentially by \ref{dsl:hb-clusters}(a) and its prescribed-site conclusion. Thus each can be rounded down to a positive integer. The minimum allowed energy is at least $a/8$ for large $n$, since all of $F_n\cup[T,\infty)$ lies above $\bar\xi n(1-o(1))$ and $\bar\xi=\xi_*^2/3>1/96$. Applying the counting proof of \eqref{int:counting} with that minimum instead of the free-ray threshold bounds the mass up to any $B=O(n)$ by $e^{C_1 n}$, independently of the reserve constant. Also the Cardy lower envelope gives
+\[
+ \delta\underline\rho(T)\ \ge\ \exp\bigl[C n^{2/3}-O(n^{1/3}+\log n)\bigr],
+\]
+using $B_n=\bar\xi n-\ell_Vz_{m_0}n^{1/3}+o(n^{1/3})$.
+
+\emph{A wide initial cell.} Set $B=T+n+1$ and extract the restriction of $\nu^0$ to $F_n\cup[T,B-1)$, together with a fraction $\delta/8$ to $\delta/4$ of the density $\rho\,dt$ on $[B-1,B)$. This fraction can be chosen to make the extracted total mass an integer, since $\delta\underline\rho(T)/8>1$. The extracted ray part has density at least $\delta\underline\rho(T)/8$ on $[T,B]$ in the measure sense, and the residual is supported on $[B-1,\infty)$ with reserve at least $3\delta/4$.
+
+Affinely rescale the ray interval $[T,B]$ to $[-1,1]$. Its density floor in that coordinate is at least $(B-T)\delta\underline\rho(T)/16$. The prescribed sites now have coordinates $x_i=-1-O(n^{-2/3})$. For moment order $M=\lceil K n\rceil$ and every $j\le M$,
+\[
+ |T_j(x_i)|=\cosh(j\operatorname{arccosh}|x_i|)
+ \le \exp(C_2 K n^{2/3})
+\]
+using $\operatorname{arccosh}(1+y)\le\sqrt{2y}$ for $y\ge0$ and enlarging $C_2$ by a fixed factor. Here $T_j$ is a Chebyshev polynomial. Represent the ray part by the Fej\'er-I reserve grid plus a positive Carath\'eodory remainder, as in \ref{int:cheb}, on the oversampled grid of size $N'=2(M+1)$, exact through degree $M$, retaining the prescribed-site masses separately. Round all weights down, including those at the prescribed sites, and put the integer mass remainder at a grid point. There are $O(M+m_0)$ labelled weights, so every Chebyshev moment defect satisfies $|\Delta_j|\le C_3(M+m_0)e^{C_2K n^{2/3}}$; the constant moment is exact. The ray grid has at least $R=\lfloor 2W_0/(N')^2\rfloor$ integer units at each site, where $W_0=(B-T)\delta\underline\rho(T)/16$.
+
+Correct the defect by \eqref{int:filtered-target}: it suffices that $R\ge C'\sum_{j=1}^M|\Delta_j|/j$, which is bounded by a polynomial in $M$ times $e^{C_2Kn^{2/3}}$. Choose $C$ large enough after $K$; the displayed lower bound for $\delta\underline\rho(T)$ and the grid density ensure precisely this. Moving $R$ units per ray grid site, and no prescribed-site atoms, matches all moments of the full extraction. Call the resulting integer atomic measure $\sigma$ and the extracted real measure $\mu_{\rm ext}$. Their difference $\zeta=\sigma-\mu_{\rm ext}$ annihilates all energy polynomials of degree at most $M$ by the affine change of variable. Since the total masses are equal, $\|\zeta\|_{\rm TV}\le2\mu_{\rm ext}([0,B])\le e^{C_4n}$.
+
+\emph{Repair without introducing forbidden support.} Put $B_0=\min(F_n\cup\{T\})\asymp n$ and $h=(B-B_0)/2=O(n)$. Apply \ref{int:repair} on $[B_0,B]$. It is exact on $[0,B]$, so it creates no mass between the prescribed sites or below the ray other than the intended changes at the sites. We show that each term of \eqref{int:rB-bound} is at most $\delta\rho/16$ for all $t>B$. Set $x=\sqrt{at}$, $m=M+1$ and $q=\lceil n\rceil\le m$ (take $K\ge2$). After division by $\delta\rho$, the common prefactor is at most $e^{C_5 n}x^{1/2}e^{-4\pi x}$ by \eqref{int:rho-lower}, since $B_0\asymp n$ and $\delta^{-1}\le e^{(L(\xi_*)+1)n}$ for large $n$. For the direct term first use $\min(1,z^m)\le z^q$, then \eqref{int:weighted-power} with $c=2\pi h/\sqrt{aB_0}$ and $\lambda=2\pi$. The resulting ratio is at most
+\[
+ e^{C_5 n}\sup_{x\ge0}x^{1/2}e^{-2\pi x}
+ \left(\frac{qh}{m\sqrt{aB_0}}\right)^q
+ \le C_6 e^{C_5 n}(C_7/K)^q .
+\]
+For the inverse term, $B=O(n)$ and $B_0\asymp n$ give $2\pi eh\sqrt B/(m\sqrt{B_0})\le C_8/K$, and $B\|A_{B,w}^{-1}\|\le e^{O(n)}$ by \ref{int:sonine}. Its ratio to the reserve is therefore bounded by $e^{O(n)}(C_8/K)^m$. Both ratios tend to zero exponentially for fixed sufficiently large $K$, with all exponential costs fixed independently of $C$; choose $C$ afterwards for the moment-matching floor. Thus the total exterior density is at most $\delta\rho/8$ in modulus.
+
+\emph{Completion of the ray.} The repaired measure is $\sigma+\lambda$, where $\lambda$ is positive on $[B-1,\infty)$ with reserve at least $\delta\rho/2$. Apply the shell construction of \ref{int:atom} to $\lambda$, leaving $\sigma$ fixed. Use \ref{int:shell-inv} with initial measure $\lambda$, initial ray $[B-1,\infty)$, reserve $\delta/2$, and targets the original crossing moments minus those of $\sigma$. The extraction, moment matching and exterior repair in the proof of \ref{int:atom} are unchanged, since \ref{int:shell-inv} permits arbitrary targets and the repairs are homogeneous. The counting bound needed there follows from $\lambda\le\sigma+\lambda$, the latter an exact positive crossing measure with minimum support at least $a/8$. The ordinary unit shells may use the quadratic density floor and reduced moment order of \ref{int:atom}, with $L=\log(2/\delta)=O(a)$. Their first floor condition holds because $\delta\underline\rho(B-1)\ge\delta\underline\rho(T)$ is stretched-exponentially large, and the later conditions follow by the increasing Cardy-envelope comparison in the proof of \ref{int:main}. Thus the shell limit is an integer spectrum on the prescribed sites and the free ray. Its terminal threshold is at least $T$, giving the estimate. The prescribed weights were fixed in the first cell, with no later repairs changing them.
+\end{proof}
+
+\subsection{Attainment of integer optima and criterion for strictness}\label{int:obstr-sec}
+
+\begin{result}[vague closedness of integer counting measures]{Lemma}\label{int:int-closed}
+
+Let $Y\subset\mathbb R^d$ be closed, and let $\nu_k$ be locally finite positive integer-weighted atomic measures on $Y$ converging vaguely to a positive Radon measure $\nu$ on $Y$. Then $\nu$ is locally finite atomic with positive integer weights: $\nu=\sum_{x\in\operatorname{supp}\nu}\nu(\{x\})\delta_x$ with $\nu(\{x\})\in\mathbb Z_{\ge1}$ and $\operatorname{supp}\nu$ discrete and closed in $Y$.
+\end{result}
+\begin{proof}
+For any relatively compact open set $U\subset Y$ with $\nu(\partial U)=0$ and any $\varepsilon>0$, regularity of $\nu$ gives $\varphi_-,\varphi_+\in C_c(Y)$ with $0\le\varphi_-\le\mathbf 1_U\le\mathbf 1_{\overline U}\le\varphi_+\le1$ and $\int(\varphi_+-\varphi_-)\,d\nu<\varepsilon$; vague convergence gives $\nu(U)-\varepsilon\le\liminf_k\nu_k(U)\le\limsup_k\nu_k(U)\le\nu(U)+\varepsilon$, so $\nu_k(U)\to\nu(U)\in\mathbb Z_{\ge0}$. Fix $x\in Y$. Because the spheres $\{y\in Y:|y-x|=r\}$ are pairwise disjoint and $\nu(B(x,1))<\infty$, there exist $r_m\downarrow0$ with $\nu(\partial B(x,r_m))=0$, whence $\nu(\{x\})=\lim_{m\to\infty}\nu(B(x,r_m))\in\mathbb Z_{\ge0}$. If $x\in\operatorname{supp}\nu$, then $\nu(B(x,r_m))\ge1$ for all $m$, so $\nu(\{x\})\ge1$. Consequently every compact subset $K_0\subset Y$ contains at most $\lfloor\nu(K_0)\rfloor$ points of $\operatorname{supp}\nu$, so $\operatorname{supp}\nu$ is discrete and closed in $Y$ (hence countable) and $\nu=\sum_{x\in\operatorname{supp}\nu}\nu(\{x\})\delta_x$.
+\end{proof}
+
+\begin{result}[attainment of integer optima and criterion for equality]{Theorem}\label{int:obstr}
+
+\begin{enumerate}
+\item[(a)] \emph{(Thermal sources.)} Fix $(w,Q)$ in setting $(H_w)$ with $a>0$, $a\ge S$, or a positive finite mixture in setting $(H_{w,\mathrm{mix}})$ with rebased $a'=a-r_{\min}>0$, $a'\ge S'_{\max}$, or any source in the fixed-charge class $(H_{w,\lambda})$ of \ref{ds:source-floor}. Allow a compact set $F\subset(0,\infty)$ of additional sites, possibly empty, so that gaps are terminal thresholds on $F\cup[\tau,\infty)$, with the same dimension shift $a$ in the definitions of both optima. Whenever at least one integer-degeneracy crossing spectrum with positive terminal threshold exists (in particular for all sufficiently large charge for the free problem by \ref{int:main}, or the prescribed HB sites by \ref{int:hb-integer}), the supremal integer gap $\Delta_{\mathrm{best}}^{\mathbb Z}$ is \emph{attained} by an integer-degeneracy crossing spectrum. Consequently,
+\begin{equation}\label{int:ZeqR}
+ \Delta_{\mathrm{best}}^{\mathbb Z}=\Delta_{\mathrm{best}}^{\mathbb R}
+ \quad\Longleftrightarrow\quad
+ \text{some attaining real crossing measure is integer-weighted,}
+\end{equation}
+and equivalently $\Delta_{\mathrm{best}}^{\mathbb Z}<\Delta_{\mathrm{best}}^{\mathbb R}$ strictly if and only if every attaining real crossing measure (each being locally finite atomic by \ref{ds:primal}) has at least one atom of non-integer weight.
+\item[(b)] \emph{(Spin-resolving cones.)} Let $c\ge25$, $B\ge0$, and let $\Omega\subset E_B=[-B,\infty)^2$ be closed and swap-invariant (in particular the continuous-spin Liouville cone $\Omega_{\mathrm L}=[0,\infty)^2$, the integer-spin Liouville cone $\Omega_0^{\mathbb Z}$, or the unitarity cone $\Omega_{\mathrm u}$). Whenever at least one integer-degeneracy crossing spectrum on $\Omega$ satisfying \eqref{sd:eSD1} with positive gap exists (for $\Omega_{\mathrm L}$, all $c\ge c_4$ by \ref{int:cont-spin}; for $\Omega_0^{\mathbb Z}$ and $\Omega_{\mathrm u}$, all sufficiently large $c$ under the inputs of \ref{isl:main} by \ref{int:int-spin}), the supremal integer gap $\Delta_{\mathrm{best}}^{\mathbb Z}(\Omega)$ is \emph{attained} by an integer-degeneracy crossing spectrum on $\Omega$ (and likewise within the swap-symmetric subclass if swap symmetry is imposed). Hence $\Delta_{\mathrm{best}}^{\mathbb Z}(\Omega)=\Delta_{\mathrm{best}}^{\mathbb R}(\Omega)$ if and only if some attaining real crossing measure on $\Omega$ is a locally finite integer-weighted atomic measure.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(a) Write $T_{\mathbb Z}:=\Delta_{\mathrm{best}}^{\mathbb Z}-a$. By hypothesis $T_{\mathbb Z}>0$, and $T_{\mathbb Z}\le T_F<\infty$ by \ref{ds:E}(b). Choose integer-degeneracy crossing spectra $\nu_k$ on $F\cup[\tau_k,\infty)$ with $\tau_k\uparrow T_{\mathbb Z}$ and $\tau_k\ge T_0>0$, where $T_0<\min(T_{\mathbb Z},\min F)$ (with $\min\varnothing=\infty$). By the decreasing-support subsequence assertion of \ref{ds:E}(a), a subsequence converges vaguely to a crossing measure $\nu$ on $F\cup[T_{\mathbb Z},\infty)$, using the common lower bound $T_0$. By \ref{int:int-closed}, $\nu$ is locally finite atomic with positive integer weights, so $\nu$ attains $\Delta_{\mathrm{best}}^{\mathbb Z}$. Equivalence \eqref{int:ZeqR} is immediate: if $\Delta_{\mathrm{best}}^{\mathbb Z}=\Delta_{\mathrm{best}}^{\mathbb R}$, this $\nu$ is an integer-weighted real optimiser; conversely, any integer-weighted real optimiser yields $\Delta_{\mathrm{best}}^{\mathbb Z}\ge\Delta_{\mathrm{best}}^{\mathbb R}$.
+
+(b) Put $T_{\mathbb Z}:=\Delta_{\mathrm{best}}^{\mathbb Z}(\Omega)-a>0$.
+Every integer-degeneracy crossing spectrum $\nu_k$ on $\Omega(\tau_k)$
+satisfies \eqref{sd:eSD1}, so \ref{sd:P} bounds
+$T_{\mathbb Z}\le T_\Omega^{\mathcal B}<\infty$.
+Choose $\tau_k\uparrow T_{\mathbb Z}$ with $\tau_k\ge T_{\mathbb Z}/2>0$.
+On the closed set $\Omega(T_{\mathbb Z}/2)\subset E_B$ the common
+moment compactness of Section~\ref{dsl:moment-common} gives a vague
+subsequential limit $\nu$ on $\Omega(T_{\mathbb Z})$ with exact
+unsymmetrised crossing and all positive Laplace bounds. The weighted
+budget $\int\Phi_h\,d\nu=C_0$ (with majorant at $T_0=T_{\mathbb Z}/2$)
+also follows by \ref{sd:P}, as for the $\nu_k$.
+No swap averaging is needed (it could destroy integer weights); if
+the $\nu_k$ are swap-symmetric, their limit is too.
+By \ref{int:int-closed}, $\nu$ is locally finite atomic with positive
+integer weights, attaining $\Delta_{\mathrm{best}}^{\mathbb Z}(\Omega)$.
+Since $T_\Omega^{\mathcal B}\ge T_{\mathbb Z}>0$, \ref{sd:SD} ensures
+that $\Delta_{\mathrm{best}}^{\mathbb R}(\Omega)$ is attained, giving the
+final equivalence.
+\end{proof}
+
+\begin{remarkx}[what is and is not known]{Remark}
+By \ref{ds:primal}, every attaining real thermal crossing measure is locally finite atomic, so \ref{int:obstr}(a) makes the non-integer-atom criterion both necessary and sufficient for strict inequality $\Delta_{\mathrm{best}}^{\mathbb Z}<\Delta_{\mathrm{best}}^{\mathbb R}$. There is also a finite-coordinate criterion at fixed charge. Fix one weak extremal $g_*$ from \ref{ds:primal} at $B=T_F$; its locally finite zero set on $X_B=F\cup[B,\infty)$ carries every real optimiser. The set of real optimisers is vaguely compact by \ref{ds:E}(a). For each zero $z$, the map $\nu\mapsto\nu(\{z\})$ on this set is continuous, being integration against a compactly supported continuous bump equal to one at $z$ and vanishing at all other zeros. Thus the possible mass vectors at any finite set of zeros form a compact convex set, and the mandatory terminal mass has a strictly positive minimum. If integer spectra with positive threshold exist, strictness is equivalent to the existence of a finite set of zeros whose mass-vector set misses the nonnegative integer lattice. Indeed, if every finite projection meets that lattice, the corresponding closed integrality conditions on the compact optimiser set have the finite intersection property, yielding a single real optimiser integer at every zero, hence integer-weighted. The reverse implication is immediate from \ref{int:obstr}(a). No unconditional strictness follows, because uniqueness of the real optimiser and whether any real optimiser has integer weights remain open. On the spinning lattice $\Omega_0^{\mathbb Z}$ or $\Omega_{\mathrm u}$, part~(b) requires only \ref{sd:P} and \ref{sd:SD} (and \ref{int:int-spin} for existence of positive-gap integer spectra under the ISL enclosure inputs) and makes no claim of full-class lattice duality.
+\end{remarkx}
+

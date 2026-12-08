@@ -1,0 +1,13 @@
+Q=(1-q)^2            p=0: max err*c^2 over grid = 0.792 (c=200), 0.781 (c=800); min error ratio 200->800 = 15.8
+Q=(1-q)^2            p=1: max err*c^2 over grid = 0.746 (c=200), 0.730 (c=800); min error ratio 200->800 = 15.9
+Q=(1-q)^2            p=2: max err*c^2 over grid = 7.821 (c=200), 7.842 (c=800); min error ratio 200->800 = 16.0
+Q=(1-q)^2            p=3: max err*c^2 over grid = 34.962 (c=200), 35.352 (c=800); min error ratio 200->800 = 15.8
+Q=(1-q^1/2)^2        p=0: max err*c^2 over grid = 0.611 (c=200), 0.607 (c=800); min error ratio 200->800 = 16.0
+Q=(1-q^1/2)^2        p=1: max err*c^2 over grid = 4.201 (c=200), 4.156 (c=800); min error ratio 200->800 = 16.0
+Q=(1-q^1/2)^2        p=2: max err*c^2 over grid = 21.866 (c=200), 21.868 (c=800); min error ratio 200->800 = 16.0
+Q=(1-q^1/2)^2        p=3: max err*c^2 over grid = 67.422 (c=200), 68.278 (c=800); min error ratio 200->800 = 15.8
+Q=(1-q)^4(1-q^2)^2   p=0: max err*c^2 over grid = 1.722 (c=200), 1.699 (c=800); min error ratio 200->800 = 15.8
+Q=(1-q)^4(1-q^2)^2   p=1: max err*c^2 over grid = 1.663 (c=200), 1.625 (c=800); min error ratio 200->800 = 15.9
+Q=(1-q)^4(1-q^2)^2   p=2: max err*c^2 over grid = 9.362 (c=200), 9.379 (c=800); min error ratio 200->800 = 16.0
+Q=(1-q)^4(1-q^2)^2   p=3: max err*c^2 over grid = 42.779 (c=200), 43.161 (c=800); min error ratio 200->800 = 15.9
+PASS: 72 grid points; worst c^2 * relative error of the corrected two-term formula = 68.278 <= 100; old overall sign: relative error 2; old Hankel / a2 signs: error >= c/50 times the corrected one, first order in 1/c.

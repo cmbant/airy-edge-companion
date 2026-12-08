@@ -1,0 +1,2 @@
+Exact Taylor coefficients: PASS
+Scaled Cardy residual on the sampled shifts and rays: numerical regression PASS

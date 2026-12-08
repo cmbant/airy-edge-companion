@@ -1,0 +1,611 @@
+\emergencystretch=3em
+\section{Exact-slope boundary multipliers}
+\label{spinnotes:Ksec}
+
+This section constructs, at the critical slope $\kappa=\kappa_*$ of the Liouville cone, the multipliers of Section~\ref{isl:multipliers} that make the constant-spin bound of Section~\ref{isl:F3} usable: a compact Wiener-algebra multiplier for small spin (\ref{spinnotes:K1}) and polynomial multipliers for intermediate spin intervals (\ref{spinnotes:K2}). The exact inverse and the local holomorphic estimates suffice for the variable-radius averaging argument. Their boundary and interior bounds are certified in \ref{spinnotes:K4}, with the plain tip bounds in \ref{spinnotes:K4a}, and the consequences for wider twist cones are recorded in \ref{spinnotes:L4}. These are the inputs of the Liouville-cone estimates of Section~\ref{spinnotes:Lsec}.
+
+\paragraph{Certificate scope.} The strip-edge and intermediate-spin bounds in \ref{spinnotes:K4} use rigorous ball arithmetic (Arb) where indicated below. The remaining enclosures use exact rational arithmetic.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\hline
+bound & method & domain\\\hline
+\ref{spinnotes:K4a}(1), quadratic plain tip bound \eqref{eq:K29} & exact rational & $0\le\Delta\le0.004$\\
+\ref{spinnotes:K4}(1), slit excess ($D_s$) & exact rational & $0<\Delta\le5\times10^{-5}$, slit $[\xi_*,\infty)$\\
+\ref{spinnotes:K4}(1), strip-edge excess ($D_e$) & Arb & $0<\Delta\le5\times10^{-5}$, edge $[0,\infty)$\\
+\ref{spinnotes:K4}(2), unregularized symbol $P_{4,0}$ & exact rational & $5\times10^{-5}\le\Delta\le0.0038$\\
+\ref{spinnotes:K4}(3), intermediate boxes & Arb & $0.0038\le\Delta\le0.072$\\
+\ref{spinnotes:K4a}(2), large-spin plain tip bound & elementary inequalities & $[0.072,\kappa/2)$\\\hline
+\end{tabular}
+\end{center}
+
+The constant-spin tip bound \eqref{isl:eq-F21} has a positive first-order term $d_0\Delta$
+at $\kappa=\kappa_*$. The holomorphic saddle $q_*=e^{-F_*}$ from \eqref{isl:eq-H25} supplies
+a harmonic boundary term whose subtraction cancels that order: at
+$(f,\theta)=(1,\theta_0)$ in \eqref{eq:K3}, $\partial_f q=-F_*q_*$, and since
+$\coth(\pi(u+\frac i2))=\tanh(\pi u)$ and $(\frac12+iu)(u+\frac i2)=i(u^2+\frac14)$,
+one has $\operatorname{Re}[-F_*g_1q_*]=r_*$, cancelling the $f$-derivative of the
+linear penalty $-fr_*$. On the slit, $q_*P_4'(q_*)$ is real so the angular
+derivative vanishes, and the integrated first-order edge penalty is $-d_0\Delta$
+by \eqref{isl:eq-H26}. \ref{spinnotes:K1} builds the compact Wiener-algebra multiplier $M_4=\exp(a\Delta P_4)$ keeping the
+residual quadratic as $\Delta\downarrow0$; \ref{spinnotes:K2} constructs
+polynomial multipliers for intermediate spin intervals. \ref{spinnotes:L3a}
+converts the resulting boundary slope into a variable-radius tip estimate.
+
+\subsection{Notation and uniform expansions}\label{spinnotes:K0}
+
+Keep the notation of Sections~\ref{isl:poincare} and~\ref{isl:multipliers}: $a = (c - 1)/12 > 0$, $\Delta = |j|/(2a) \ge 0$, $\xi_* := \pi^{-1}\operatorname{arsinh}(1) = 0.280549926170\ldots$, $\kappa_* := 4\xi_*^2$, $G_1 := \sqrt 2/\xi_*$, and $\gamma := \frac18\log 1728 = 0.9318399937\ldots$. Fix any $\kappa \in [\kappa_* - 10^{-4}, \kappa_*]$ and set
+\[
+\delta \;:=\; \kappa_* - \kappa \;\in\; [0, 10^{-4}], \qquad b_t(\kappa, \Delta) \;:=\; \sqrt{\max(0, \kappa - 2\Delta)/4}, \qquad A(\kappa, \Delta) \;:=\; \sinh^2\bigl(\pi b_t(\kappa, \Delta)\bigr). \label{eq:K1}
+\]
+Note that $A(\kappa_*, 0) = 1$, and for all $\kappa \in [\kappa_* - 10^{-4}, \kappa_*]$ and $\Delta \in [0, 0.072]$, $1/5<b_t(\kappa,\Delta)\le\xi_*$.
+
+On the reference domain $\Omega_{\xi_*}$ ($A = 1$), the conformal coordinate $\zeta_{\xi_*}(b) = \sqrt{1 - \sinh^2(\pi b)}/\cosh(\pi b)$ sends:
+\begin{itemize}
+\item the real segment $b \in [0, \xi_*]$ to $\xi \in [0, 1]$ via $\sinh(\pi b(\xi)) = \sqrt{\frac{1-\xi^2}{1+\xi^2}}$;
+\item the upper slit edge $b = x_0 + i0^+$ ($x_0 \ge \xi_*$) to $\zeta = -iv$ ($v \in [0, 1)$) via $\sinh(\pi x_0(v)) = \sqrt{\frac{1+v^2}{1-v^2}}$;
+\item the upper strip edge $b = u_0 + \frac{i}{2}$ ($u_0 \ge 0$) to $\zeta = -i/s$ ($s \in [0, 1)$) via $\sinh(\pi u_0(s)) = \frac{\sqrt 2\,s}{\sqrt{1-s^2}}$, equivalently $s(u_0) = \frac{\tanh(\pi u_0)}{\sqrt{1 + \operatorname{sech}^2(\pi u_0)}}$.
+
+\end{itemize}
+For any $b_t>0$, matching the conformal coordinate $s \in (0, 1)$ on $\Omega_{b_t}$ to $u_0(s)$ on $\Omega_{\xi_*}$ yields the exact $A$-shift relations
+\[
+\sinh\bigl(\pi u(s; A)\bigr) \;=\; \sqrt{\frac{1 + A}{2}}\,\sinh\bigl(\pi u_0(s)\bigr), \qquad \sinh\bigl(\pi x(v; A)\bigr) \;=\; \sqrt{\frac{A + v^2}{1 - v^2}}. \label{eq:K2}
+\]
+Let $F_*(\zeta) := \frac{2\arcsin(\sinh(\pi b(\zeta)))}{b(\zeta)}$ be the holomorphic dual extremizer \eqref{isl:eq-H25} pulled back to $\{\operatorname{Re}\zeta > 0\}$ via $b(\zeta) := \zeta_{\xi_*}^{-1}(\zeta)$, and put $q_*(\zeta) := e^{-F_*(\zeta)}$, $z(\zeta) := 1 - q_*(\zeta)$, $\tau(\zeta) := \frac{\zeta - 1}{\zeta + 1}$, and $B(\zeta) := \frac{1 - \tau(\zeta)^2}{2} = \frac{2\zeta}{(\zeta + 1)^2}$. On the upper strip edge $\zeta = -i/s$ ($u_0 = u_0(s)$), $F_*(-i/s) = \frac12 r_*(u_0) + i u_0 r_*(u_0)$ with $r_*(u_0) := \frac{2\operatorname{arsinh}(\cosh(\pi u_0))}{u_0^2 + 1/4}$ (note $r_* = \tilde r_*$ in \eqref{isl:eq-H25}--\eqref{isl:eq-H26}); on the upper slit edge $\zeta = -iv$ ($x_0 = x_0(v)$), $F_*(-iv) = \frac{\pi + 2i\operatorname{arccosh}(\sinh(\pi x_0))}{x_0}$.
+
+\textbf{Exact $A$-shift edge and slit reparametrizations.}
+In formulas involving division by $\Delta$ take $\Delta>0$;
+the zero-spin multiplier is the identity and needs no such
+reparametrization. At $b = u_A + \frac{i}{2}$ ($u_A = u(s; A)$) with $b_L(u_A, \Delta) = p_L + i v_L$, put $\theta_0 := \arctan(-2 u_0)$, $\theta_* := \arctan(-p_L/v_L)$, $y := \theta - \theta_*$, and rescale the Bromwich radius $\tilde r$ of \eqref{isl:eq-H11} to $f := \frac{u_A^2 + 1/4}{2 v_L (u_0^2 + 1/4)}\frac{\tilde r}{r_*(u_0)} \ge 0$. Then $q_{\tilde r, \theta} = \exp\bigl(-2(u_0^2 + \frac14)f r_*(u_0)(\cos^2\theta - i\cos\theta\sin\theta)\bigr)$ equals $q_*(-i/s)$ \textbf{identically} at $(f, \theta) = (1, \theta_0)$, while the Bromwich penalty in \eqref{isl:eq-H11} takes the exact cancellation-free form
+\[
+-\tilde r\bigl(\alpha_{\rm lin} + \alpha_{\rm quad}\sin^2(\theta - \theta_*)\bigr) \;=\; -\Delta\,f\,r_*(u_0)\,\bigl(1 - D_{\rm lin}\Delta\bigr) - c_q\,f\,r_*(u_0)\sin^2(\theta - \theta_*), \label{eq:K3}
+\]
+where $\hat\alpha = 1 - D_{\rm lin}\Delta := \frac{16 v_L^3(u_0^2 + 1/4)}{(1 + 2 v_L)(u_A^2 + v_L^2)}$ satisfies the exact algebraic identities (with $\delta_v := \frac{1/2 - v_L}{\Delta} = \frac{2 v_L^2}{(1 + 2 v_L)(u_A^2 + v_L^2)}$ and $\delta_{u^2} := \frac{u_0^2 - u_A^2}{\Delta}$)
+\[
+D_{\rm lin} \;=\; \frac{2\delta_v\bigl(u_0^2(1 + 4 v_L + 8 v_L^2) + v_L^2\bigr) - (1 + 2 v_L)\delta_{u^2}}{(1 + 2 v_L)(u_A^2 + v_L^2)}, \qquad \frac{\tan(\theta_* - \theta_0)}{\Delta} \;=\; \frac{\frac{u_0 - u_A}{\Delta} - \frac{4 v_L^2 u_0}{u_A^2 + v_L^2}}{2(v_L^2 + u_0 u_A)}, \label{eq:K4}
+\]
+and $c_q := 4(u_0^2 + \frac14)(p_L^2 + v_L^2) \ge c_{q,\rm lo} > 0$. Notice that when $\delta = \kappa_* - \kappa \le \Delta$, we have $1 - A = (2 + \lambda)\Delta\,\frac{\pi\sinh(2\pi\tilde b)}{8\tilde b}$ with $\lambda := \delta/\Delta \in [0, \min(1, 10^{-4}/\Delta)]$, so $D_{\rm lin}$ and $\omega_\theta := (\theta_* - \theta_0)/\Delta$ stay uniformly bounded for all $0<\Delta\le0.004$ with $\delta\le\Delta$ and all $u_0\ge0$.
+
+Similarly, on the upper slit edge $b = x_A + i0^+$ ($x_A = x(v; A)$), setting $\rho := e^{-\pi/\sqrt{x_A^2 + \Delta + u/2}} = |q_*(-iv)|\,e^{s}$ with $t := \sqrt{x_A^2 + \Delta + u/2} - \sqrt{x_A^2 + \Delta} \ge 0$ yields the exact quadratic slit penalty
+\[
+f_{x_A}(u) + u\log\rho \;=\; 4\pi t - \frac{2\pi(2\sqrt{x_A^2 + \Delta}\,t + t^2)}{\sqrt{x_A^2 + \Delta} + t} \;=\; \frac{2\pi t^2}{\sqrt{x_A^2 + \Delta} + t}, \label{eq:K5}
+\]
+with exact radial shift $s = \log(\rho / |q_*(-iv)|) = a_{\rm rate}\Delta + b_{\rm rate} t$, where
+\[
+a_{\rm rate} \;=\; \frac{\pi\bigl(\sqrt{x_A^2 + \Delta} - x_0\bigr)}{\Delta\,x_0\sqrt{x_A^2 + \Delta}}, \qquad b_{\rm rate} \;=\; \frac{\pi}{\sqrt{x_A^2 + \Delta}(\sqrt{x_A^2 + \Delta} + t)}. \label{eq:K6}
+\]
+In particular, because $\frac{\partial x}{\partial A} = \frac{1}{2\pi\sqrt{(A+v^2)(1+A)}}$, we have $a_{\rm rate} = O(x_0^{-2})$ as $x_0 \to \infty$ uniformly for $0<\Delta\le0.004$ and $0\le\delta\le\Delta$.
+
+\medskip
+
+\subsection{Zero-slack Wiener multiplier}
+
+\begin{result}{Lemma}\label{spinnotes:K1}
+
+Define the rational-plus-polynomial symbol $P_4(q; \zeta)$ on $\mathbb D_q \times \{\operatorname{Re}\zeta > 0\}$ by
+\[
+P_4(q; \zeta) \;:=\; g_1(\zeta)\,q \;+\; A_4(\zeta)\!\left(\frac{w(\zeta) q}{1 - w(\zeta) q} - \frac{w(\zeta) q}{\bigl(1 - w(\zeta) q_*(\zeta)\bigr)^2}\right) \;+\; \sum_{r = 2}^{3} g_r(\zeta)\bigl(q^r - r q_*(\zeta)^{r - 1} q\bigr), \label{eq:K7}
+\]
+where, with $C_{\rm amp} = 13$, $B_0 = \frac14$, $(c_1, c_2, c_3, c_4) = (\frac1{100}, \frac3{20}, \frac3{100}, \frac1{50})$, and
+$p_r(\tau) = c_{r,0} + c_{r,1}\tau + (1 - B(\zeta))(c_{r,2} + c_{r,3}\tau + c_{r,4}\tau^2)$ with $(c_{2,0},\dots,c_{2,4})=(7,41,356,-333,-106)$ and $(c_{3,0},\dots,c_{3,4})=(-13,-7,-1544,1498,-535)$,
+\[
+g_1(\zeta) := \bigl(G_1 b(\zeta)\coth(\pi b(\zeta)) - 2\bigr)e^{F_*(\zeta)}\ \ \bigl(b\coth(\pi b):=\tfrac1\pi\text{ at }b=0\bigr), \qquad g_r(\zeta) := B(\zeta)^3 z(\zeta)^2 p_r(\tau(\zeta)) \quad (r = 2, 3), \label{eq:K8}
+\]
+\[
+A_4(\zeta) := B(\zeta)^{6} C_{\rm amp} z(\zeta)\bigl(1 + B_0\sqrt{z(\zeta)}\,\tau(\zeta)\bigr), \qquad w(\zeta) := \exp\bigl(-e_a(\zeta)\bigr), \label{eq:K9}
+\]
+\[
+e_a(\zeta) \;:=\; z(\zeta)\!\left(c_1 z(\zeta) + c_2\,\frac{\sqrt{z(\zeta)}}{\zeta + c_3\sqrt{z(\zeta)}}\right) + c_4\bigl(1 - B(\zeta)\bigr). \label{eq:K10}
+\]
+Thus $g_r(\zeta) = O(\zeta^3)$ and $A_4(\zeta) = O(\zeta^6)$ at $\zeta = 0$. Put $h_4(\zeta) := P_4(q_*(\zeta); \zeta)$ and $M_4(q; \zeta) := \exp\bigl(a\Delta\,P_4(q; \zeta)\bigr) = \sum_{n=0}^\infty m_n(\zeta)\,q^n$, with $M_4(q; \zeta)^{-1} = \sum_{k=0}^\infty m_k^{(-1)}(\zeta)\,q^k$. Suppose $\operatorname{Re} e_a(\zeta) > 0$ along the entire slit $\zeta = -iv$ ($v \in [0, 1)$) and strip edge $\zeta = -i/s$ ($s \in [0, 1)$; $s=0$, i.e.\ $u_0=0$, denotes the limit $\zeta=\infty$, where $b(\zeta)\to\frac i2$, $q_*\to e^{-4\operatorname{arsinh}1}$, $B\to0$ and $e_a(\infty)=\frac1{100}(1-e^{-4\operatorname{arsinh}1})^2+\frac1{50}>0$), with $\operatorname{Re} e_a(-iv) \ge c_e/x_0(v)^2$ for $x_0 \ge 6$ and $\operatorname{Re} e_a(-i/s) \ge c_e'/u_0(s)^2$ for $u_0 \ge 10$ (certified in \ref{spinnotes:K4}). Then:
+
+\begin{enumerate}
+\item \textbf{(Holomorphy, vertical end-cap bound on $\Omega_{\xi_*}$, and $|w(\zeta)| < 1$ on all of $\{\operatorname{Re}\zeta > 0\}$ and $\Omega_{b_t}$.)} On the reference domain $\Omega_{\xi_*}$ ($\zeta = \zeta_{\xi_*}(b)$), $\operatorname{Re} F_* > 0$, hence $|q_*| < 1$, $\operatorname{Re} z > 0$, $\operatorname{Re}\sqrt{z} > 0$, and $\operatorname{Re}(\zeta + c_3\sqrt{z}) > 0$ on $\{\operatorname{Re}\zeta > 0\}$. Thus $e_a(\zeta)$ is holomorphic on $\{\operatorname{Re}\zeta > 0\}$; it is bounded and continuous on $\{\operatorname{Re}\zeta\ge0\}$, with $e_a(\pm i)=0$ and $e_a(\zeta)\to e_a(\infty)$ as $\zeta\to\infty$. Hence $\operatorname{Re} e_a(\zeta) > 0$ and $|w(\zeta)| < 1$ throughout $\{\operatorname{Re}\zeta > 0\} = \zeta_{\xi_*}(\Omega_{\xi_*})$, and hence throughout $\Omega_{b_t}$ for every $b_t>0$ via the conformal pullback $\zeta_{b_t}(\Omega_{b_t}) = \{\operatorname{Re}\zeta > 0\}$. Near the corners, with $L(\zeta):=1+\bigl|\log|\zeta\mp i|\bigr|$ for $\operatorname{Re}\zeta>0$, $|\zeta\mp i|\le\frac14$, there are constants $c,C>0$ with
+   \[
+   \operatorname{Re}F_*(\zeta)\;\ge\;\frac{c}{L(\zeta)},\qquad |1-q_*(\zeta)|\;\le\;\frac{C}{L(\zeta)},\qquad \operatorname{Re}e_a(\zeta)\;\ge\;\frac{c}{L(\zeta)^2}. \label{eq:K11}
+   \]
+   On the vertical end-caps $b=\pm R+iy$ of $\Omega_{b_t}$ one has $L(\zeta_{b_t}(b))\asymp R$, uniformly for $b_t$ in compact positive intervals.
+
+\item \textbf{(Wiener-algebra bound and strip-edge dominance.)} For $\operatorname{Re}\zeta\ge0$ away from $\zeta=\pm i$, $P_4(\cdot; \zeta) = \sum_{r=1}^\infty a_r(\zeta) q^r$ lies in the Wiener algebra $A^+(\mathbb D)$ with finite $\ell^1$ norm
+   \[
+   \begin{aligned}
+   W_4(\zeta) \;:=\; \sum_{r = 1}^\infty |a_r(\zeta)|
+   &\;\le\; |g_1(\zeta)| + |A_4(\zeta)|\!\left(\frac{|w(\zeta)|}{1 - |w(\zeta)|} + \frac{|w(\zeta)|}{|1 - w(\zeta) q_*(\zeta)|^2}\right)\\
+   &\quad + \sum_{r = 2}^{3} (1 + r)|g_r(\zeta)| \;<\; \infty,
+   \end{aligned} \label{eq:K12}
+   \]
+   (the last term uses $|q_*(\zeta)|\le1$, from $\operatorname{Re}F_*\ge0$ in (1); without it the coefficient sum of $q^r-rq_*^{r-1}q$ is $1+r|q_*|^{r-1}$), satisfying $W_4(\zeta_{b_t}(R + iy)) = O(1 + R)$ uniformly on $|\operatorname{Re} b| = R$, $|\operatorname{Im} b| \le \frac12$. By submultiplicativity of $(\ell^1(\mathbb Z_{\ge 0}), *)$,
+   \[
+   \sum_{n = 0}^\infty |m_n(\zeta)| \;=\; \bigl\|\exp\bigl(a\Delta\,P_4(\cdot; \zeta)\bigr)\bigr\|_{\ell^1} \;\le\; \exp\bigl(a\Delta\,W_4(\zeta)\bigr). \label{eq:K13}
+   \]
+   Consequently, with $F^{(M_4, k)}_{\Phi, j}(b) = \sum_{n=0}^\infty m_n(\zeta_{b_t}(b)) H^{(8,N,\mu)}_{\Phi, j+k+n}(b)$ in the $(N,\mu)$-step convention of Section~\ref{isl:H1} ($N,\mu\ge1$, $6\mid N$, $N+\mu\le a$) and $M[\Phi]=\int_{\Omega_0^{\mathbb Z}}|\Phi|\,d\mu_+$ (\ref{spinnotes:L2}):
+\begin{itemize}
+\item $F^{(M_4, k)}_{\Phi, j}$ converges absolutely and uniformly on compact subsets of $\Omega_{b_t}$, is holomorphic on $\Omega_{b_t}$, and obeys the exact Bromwich identities \eqref{isl:eq-H8}--\eqref{isl:eq-H9} (with $|e^{-2\pi/z}| \le 1$ on $\operatorname{Re} z > 0$).
+\item The $c\ge2$ bound \eqref{eq:L11} of \ref{spinnotes:L2}(2) combined directly with \eqref{eq:K13} (requiring \textbf{no} $1 + 1/a$ Cauchy radius) and the $c=1$ Bromwich bound \eqref{isl:eq-H13} (with $W_{\max}$ replaced at each $u \ge 0$ by $W_4(-i/s) = O(1 + u)$), compared with $\rho_V+\rho_B$ as in Section~\ref{isl:H1}(3), yield, uniformly for all $a \ge a_0$, $u \ge 0$, $\Delta \in (0, 5\times 10^{-5}]$, $k \ge 0$, and $\Phi \in \overline{\mathcal A}_{\rm spin}$:
+     \[
+     \bigl|F^{(M_4, k)}_{\Phi, j}\bigl(u + \tfrac{i}{2}\bigr)\bigr| \;\le\; C_4\,N^2\mu\,a^3(1 + u)^4\log(2 + a)\,\exp\!\Bigl(a\,E_{\rm eff}^*(u, \Delta)\Bigr)\,M[\Phi], \label{eq:K14}
+     \]
+     where $E_{\rm eff}^*(u, \Delta) := \max\bigl(E_{\rm raw}^*(u, \Delta),\; \Delta W_4(-i/s) - \gamma\bigr)$ and $E_{\rm raw}^*$ is \eqref{isl:eq-H12} with $P=\Delta P_4$ (the factor $a$ is outside the rate in the multiplier $M_4=\exp(a\Delta P_4)$).
+\item On the vertical end-caps $|\operatorname{Re} b| = R \ge 10$, $|\operatorname{Im} b| \le \frac12$, $|F^{(M_4, k)}_{\Phi, j}(b)| \le C\,N^2\mu\,a^2 M[\Phi]\exp(a\Delta\,C' R)$, so $\log|F^{(M_4, k)}_{\Phi, j}| \le C_1(a)(1 + R)$ while the harmonic measure of $\{|\operatorname{Re} b| = R\}$ in $\Omega_{b_t, R}$ is $O_{b_0}(e^{-\pi R})$. Letting $R \to \infty$, the positive vertical end-cap contribution to the upper Poisson--Jensen inequality vanishes exponentially, so $\log|F^{(M_4, k)}_{\Phi, j}|$ is bounded above by the Poisson integral of its slit and edge boundary values. (A one-sided growth bound does not exclude negative singular mass at $\zeta=\pm i$; only this upper inequality is used. For the exact harmonic subtraction of $\operatorname{Re}h$ in \ref{spinnotes:L3a}, the at-most-linear growth of $h$ bounds both $\pm\operatorname{Re}h$.)
+
+\end{itemize}
+\item \textbf{(Weighted slit $L^1$ bound for $P_4$.)} Define $\psi_{\rm slit}^*(u; v) := \inf_{0 < \rho < 1/|w(-iv)|}\bigl(-u\log\rho + \Delta\max_\theta\operatorname{Re} P_4(\rho e^{i\theta}; -iv)\bigr)$ and $S_{\rm slit}^*(x, \Delta; u_0) := \sup_{u \ge 0}(\psi_{\rm slit}^*(u; v) - f_x(u + u_0))$. (The radius infimum may be taken over $\rho=t/|w(-iv)|$ with $t\in\mathbb Q\cap(0,1)$, by continuity, so $\psi_{\rm slit}^*(u;v)$ is measurable in $v$ for fixed $u$. It is finite and concave in $u\ge0$: the angular maximum is nonnegative since $P_4(0)=0$, giving the lower bound $u\log|w(-iv)|$, and any fixed admissible radius gives a finite upper bound; hence it is continuous for $u>0$. The outer supremum may therefore be taken over positive rational $u$ together with $u=0$, so $S_{\rm slit}^*$ is measurable; an admissible radius greater than one shows that it is finite. At $\Delta=0$, $S_{\rm slit}^*=-f_x(u_0)$.) Then for all $a \ge a_0$, $j\ge0$ with $\Delta=j/(2a)\le1$, $k \ge 0$ ($u_0 = k/a$), $\Phi \in \overline{\mathcal A}_{\rm spin}$, and $b_t$ in a fixed compact subinterval of $(1/5,\infty)$,
+   \[
+   \int_{b_t}^\infty \bigl|F^{(M_4, k)}_{\Phi, j}(x + i0^+)\bigr|\,\frac{w_{\rm slit}(x)}{(1 + x)^8}\,\exp\!\bigl(-a\,S_{\rm slit}^*(x, \Delta; u_0)\bigr)\,dx \;\le\; C_4'\,(1 + \sqrt{u_0})\,a^3\,M[\Phi]. \label{eq:K15}
+   \]
+
+\item \textbf{(Exact cancellation-free identities and collar holomorphy.)} For $wq\ne1$ and $wq_*\ne1$, the pole and polynomial corrections have the following exact first-order subtraction:
+   \[
+   P_4(q; \zeta) - P_4(q_*; \zeta) \;=\; g_1(q - q_*) + A_4\left(\frac{w(q - q_*)}{1 - w q_*}\right)^2\frac{1}{1 - w q} + \sum_{r = 2}^{3} g_r\bigl(q^r - q_*^r - r q_*^{r-1}(q - q_*)\bigr) \label{eq:K16}
+   \]
+   \[
+   \;=\; \tilde g_1(\zeta)(q - q_*) + \frac{A_4 w q}{1 - w q} - \frac{A_4 w q_*}{1 - w q_*} + \sum_{r = 2}^{3} g_r\bigl(q^r - q_*^r - r q_*^{r-1}(q - q_*)\bigr), \label{eq:K17}
+   \]
+   where $\tilde g_1(\zeta) := g_1(\zeta) - \frac{A_4(\zeta) w(\zeta)}{(1 - w(\zeta) q_*(\zeta))^2}$. In particular $P_4'(q_*;\zeta)=g_1(\zeta)$, and $P_4(q;\zeta)-P_4(q_*;\zeta)-g_1(\zeta)(q-q_*)=O((q-q_*)^2)$. The quadratic residuals of the full boundary variational estimates are supplied by the small-$\Delta$ certificate (\ref{spinnotes:K4}(1)). Moreover, on any compact real collar $\zeta=\xi$ where $|w(\xi)|\le w_{\max}<1$ (such a collar exists by continuity at the tip and $|w(0)|<1$), $M_4(q;\xi)^{-1}$ is holomorphic on $|q|<1/w_{\max}$, so Cauchy's bound \eqref{isl:eq-H4} applies at every radius $\rho \in (0, 1/w_{\max})$. The $(N,\mu)$-step version of \eqref{isl:eq-H28} holds with absolute convergence on this collar and at every $b\in\Omega_{b_t}$ for $\Phi\in\overline{\mathcal A}_{\rm spin}$:
+   \[
+   H^{(8,N,\mu)}_{\Phi,j}(b)=\sum_{k\ge0}m_k^{(-1)}(\zeta_{b_t}(b))F^{(M_4,k)}_{\Phi,j}(b).
+   \]
+
+\end{enumerate}
+\end{result}
+
+\emph{Proof.}
+\textbf{(1)} On $\partial\Omega_{\xi_*}^+$, $\operatorname{Re} F_* > 0$ on the slit ($\pi/x$), edge ($r_*(u)/2$), imaginary axis ($2\operatorname{arsinh}(\sin\pi y)/y$), and $[0,\xi_*)$. On the upper right end-cap $b=R+iy$ ($0\le y\le\frac12$), $\sinh(\pi b)=\frac12 e^{\pi b}(1-e^{-2\pi b})$ gives $\arcsin(\sinh(\pi b))=\frac\pi2(1-2y)+i\pi R+O(e^{-2\pi R})$, whence $\frac{\pi(1-2y)+2\pi iR}{R+iy}-2\pi i=\frac{\pi}{R+iy}$ and $F_*(R+iy)-2\pi i=\frac{\pi}{R+iy}+O(R^{-1}e^{-2\pi R})$. Thus $F_*$ is a bounded holomorphic function of $\zeta\in\{\operatorname{Re}\zeta>0\}$, continuous on $\{\operatorname{Re}\zeta\ge0\}\setminus\{\pm i\}$, with $F_*\to2\pi i$ at $-i$ (and $-2\pi i$ at $+i$, by conjugation); $\operatorname{Re}F_*$ is the Poisson integral of its positive boundary values, so $\operatorname{Re}F_*>0$. Thus $|q_*|<1$, $\operatorname{Re}z,\operatorname{Re}\sqrt z,\operatorname{Re}(\zeta+c_3\sqrt z)>0$, so $e_a$ is holomorphic on $\{\operatorname{Re}\zeta>0\}$. Since $\operatorname{Re}\sqrt z\ge|\sqrt z|/\sqrt2$, $|z\sqrt z/(\zeta+c_3\sqrt z)|\le\sqrt2\,|z|/c_3$; with $|\tau|\le1$ and $|B|\le1$ this bounds $e_a$ on the closed half-plane, and $z\to0$, $B\to1$ at $\pm i$ give $e_a(\pm i)=0$. So $\operatorname{Re}e_a$ is the Poisson integral of its boundary values, positive on the slit and edge by hypothesis (and on their conjugates), whence $\operatorname{Re}e_a>0$ and $|w|<1$ on $\{\operatorname{Re}\zeta>0\}$, hence on every $\Omega_{b_t}$ via $\zeta_{b_t}$.
+
+For \eqref{eq:K11} (at $-i$; the other corner is conjugate) use two Poisson estimates. Let $g$ be bounded on $i\mathbb R$ and $\ell(t):=1+|\log|t-1||$ near $t=1$ (boundary point $-it$). (i) If $g\ge0$ and $g\ge c\,\ell^{-p}$ for $0<|t-1|<\varepsilon$, then $P[g](\zeta)\ge c'L(\zeta)^{-p}$: write $\zeta=x+iy$, $r=|\zeta+i|$, and integrate over the boundary points $i\eta$ with $x\le|\eta-y|\le2x$ on the side of $iy$ away from the corner; their distance $|y+1|+|\eta-y|$ from the corner lies in $[r,3r]$, and they carry Poisson mass $(\arctan2-\arctan1)/\pi>1/(5\pi)$, uniformly in the angle of approach. (ii) If $|g|\le C\ell^{-p}$ for $|t-1|<\varepsilon$, then $|P[g](\zeta)|\le C'L(\zeta)^{-p}$: split at $|t-1|=\sqrt r$; the near part has mass at most one, and the far part has mass $O(\operatorname{Re}\zeta/\sqrt r)=O(\sqrt r)$, smaller than any power of $L^{-1}$. On the boundary near $-i$, $F_*(-i/s)-2\pi i=\frac12r_*(u_0)+i(u_0r_*(u_0)-2\pi)$ with $\operatorname{arsinh}(\cosh\pi u_0)=\pi u_0+O(1)$, and similarly on the slit with $\operatorname{arccosh}(\sinh\pi x_0)=\pi x_0+O(1)$; since $x_0,u_0\asymp\ell$ near the corner, $\operatorname{Re}F_*\ge c/\ell$ and $|F_*-2\pi i|\le C/\ell$ there, hence $|1-q_*|\le C/\ell$. Apply (i) to $\operatorname{Re}F_*$, (ii) to the bounded holomorphic $1-q_*$, and (i) with $p=2$ to $\operatorname{Re}e_a$, whose boundary values are $\ge c_e/x_0^2$, $c_e'/u_0^2$ by hypothesis. On the caps, $\zeta_{b_t}(b)^2+1=(1+A)/\cosh^2(\pi b)$ and $|\cosh(\pi b)|^2=\sinh^2(\pi\operatorname{Re}b)+\cos^2(\pi\operatorname{Im}b)$ give $|\zeta\mp i|\asymp e^{-2\pi R}$, so $L\asymp R$. (The sharper cap asymptotics $\operatorname{Re}e_a=(c_1+c_2c_3)\pi^2/R^2+O(R^{-5/2})$ on $\Omega_{\xi_*}$ also follow by expanding \eqref{eq:K10}, but are not needed.)
+
+\textbf{(2)} Expanding $\frac{wq}{1-wq}=\sum_{r\ge1}w^rq^r$ gives \eqref{eq:K12}. On $|\operatorname{Re}b|=R$ ($|\operatorname{Im}b|\le\frac12$), $\zeta_{b_t}(R+iy)=\zeta_{\xi_*}(R'+iy')$ with $R'=R+O_{b_t}(1)$, so by \eqref{eq:K11} ($L\asymp R$ on the caps), $1-|w|\ge\operatorname{Re}e_a/(1+\operatorname{Re}e_a)\ge c_0/R^2$, $|1-wq_*|\ge1-|q_*|\ge c_1/R$, $|A_4|=O(|z|)=O(R^{-1})$ and $|g_1|=O(R)$, yielding $W_4(\zeta_{b_t}(R+iy))=O(1+R)$. Banach-algebra submultiplicativity of $\ell^1(\mathbb Z_{\ge0})$ gives \eqref{eq:K13}, and Section~\ref{isl:H1}(1) gives \eqref{isl:eq-H8}--\eqref{isl:eq-H9}. For $c\ge2$, \eqref{eq:L11} summed against $|m_n(-i/s)|$ via \eqref{eq:K13} gives $CN^2\mu\,a^2 e^{a(\Delta W_4(-i/s)-\gamma)}M[\Phi]$; for $c=1$, Section~\ref{isl:H1}(2)--(3) with $W_{\max}$ replaced by $W_4(-i/s)=O(1+u)$ gives $R_{\rm cut}=O((1+u)^3\log(2+a))$ and \eqref{eq:K14}. On $|\operatorname{Re}b|=R$, \ref{spinnotes:L2}(2) ($\sup_{|\operatorname{Im}b|\le1/2}|H^{(8,N,\mu)}_{\Phi,m}(b)|\le CN^2\mu\,a^2M[\Phi]$) and \eqref{eq:K13} give $\log|F^{(M_4,k)}_{\Phi,j}|\le C_1(a)(1+R)$, while the end-cap harmonic measure is bounded by the unslit strip's $O_{b_0}(e^{-\pi R})$, so the positive part of the end-cap contribution to the upper Poisson--Jensen inequality tends to zero as $R\to\infty$ (the one-sided growth bound does not control its negative part).
+
+\textbf{(3)} At $\Delta=0$ the multiplier is $1$, $S_{\rm slit}^*=-f_x(u_0)$, and the surviving $n=0$ term is bounded by \eqref{isl:eq-F29} with shift $k$. For $\Delta>0$, set $g_n(x):=(1+x)^{-8}|m_n(-iv)|\exp(-af_x(u_0+n/a)-aS_{\rm slit}^*(x,\Delta;u_0))$; by \eqref{isl:eq-F29} ($\Delta\le1$, $\ell=k+n$), the $n$th slit integral is $\le Ca(1+\sqrt{u_0})(1+\sqrt{n/a})\sup_x g_n(x)$. Uniformly on compact $b_t$, $1+x\asymp 1+x_0$ gives $\operatorname{Re}e_a(-iv)\ge c_e/(1+x)^2$. At Cauchy radius $\rho_x=\exp(\operatorname{Re}e_a(-iv)/2)$, $1-\rho_x|w(-iv)|\ge c/(1+x)^2$, so $\max_\theta\operatorname{Re}P_4(\rho_xe^{i\theta};-iv)\le C_1(1+x)^2$ by \eqref{eq:K7}. Always $g_n(x)\le(1+x)^{-8}$, which for $1\le n\le(4C_1/c_e)a\Delta(1+x)^4$ is $\le\min(1,(4C_1a\Delta/(c_e n))^2)$. For larger $n$, $S_{\rm slit}^*\ge -f_x(u_0)$ ($u=0$) and Cauchy at $\rho_x$ give exponent $\le -c_e n/[4(1+x)^2]$, so $t^4 e^{-t}=O(1)$ yields $g_n(x)\le\min(1,C/n^4)$. Since $\Delta\le1$, both ranges sum against $1+\sqrt{n/a}$ to $O(a)$ (including $g_0\le1$), and Tonelli proves \eqref{eq:K15}. The same proof applies with $S_{\rm slit}^*$ replaced by any measurable real-valued $S$ satisfying $|m_n(-iv)|\le\exp(a[S(x)+f_x(u_0+n/a)])$ for every $n\ge0$. In particular, $m_0=1$ implies $S(x)\ge-f_x(u_0)$, which is the lower bound used in the large-$n$ estimate. A sufficient condition is an admissible Cauchy radius $\rho$ for each $(n,x)$ with $-(n/a)\log\rho+\Delta\max_\theta\operatorname{Re}P_4(\rho e^{i\theta};-iv)-f_x(u_0+n/a)\le S(x)$. No attaining radius is required: the same conclusion follows by allowing an arbitrary positive error and letting it tend to zero.
+
+\textbf{(4)} Equations \eqref{eq:K16}--\eqref{eq:K17} are rational identities; $|w(\xi)|\le w_{\max}<1$ on the stated collar gives the Cauchy bound. At every interior point $\zeta=\zeta_{b_t}(b)$, (1) gives $|w(\zeta)|<1$, so both $M_4$ and its inverse are holomorphic on $|q|<1/|w(\zeta)|$; a Cauchy radius $1<\rho<1/|w(\zeta)|$ gives $\sum_k|m_k^{(-1)}(\zeta)|<\infty$. Together with \eqref{eq:K13} and $\sup_m|H^{(8,N,\mu)}_{\Phi,m}(b)|<\infty$ (\ref{spinnotes:L2}(2)), this bounds the absolute double convolution by the product of the two Wiener norms times the supremum of the shifted slices. The coefficient of each shift $\ell$ is $\sum_{k=0}^\ell m_k^{(-1)}m_{\ell-k}=\mathbf1_{\ell=0}$, proving the inversion on the full class; the same argument at real collar points uses the common Cauchy radius there. $\square$
+
+\medskip
+
+\subsection{Polynomial multipliers}
+\begin{result}{Lemma}\label{spinnotes:K2}
+
+For $K \ge 2$ and real polynomials $p_2, \dots, p_K$ of degree $d$, define the zero-slack polynomial
+\[
+P_{K, 0}(q; \zeta) \;:=\; g_{1,0}(\zeta)\,q + \sum_{r = 2}^K g_{r, 0}(\zeta)\bigl(q^r - r q_*(\zeta)^{r - 1} q\bigr) \;=\; \sum_{r = 1}^K \tilde g_{r, 0}(\zeta)\,q^r, \qquad M_{K,0}:=\exp\bigl(a\Delta P_{K,0}\bigr), \label{eq:K18}
+\]
+with $g_{1, 0}(\zeta) = (G_1 b(\zeta)\coth(\pi b(\zeta)) - 2)e^{F_*(\zeta)}$ and $g_{r, 0}(\zeta) = B(\zeta)^3 z(\zeta)^2 p_r(\tau(\zeta))$. Then:
+\begin{enumerate}
+\item \textbf{(Multiplier compatibility.)} The coefficients $\tilde g_{r,0}$ are holomorphic on $\{\operatorname{Re}\zeta>0\}$, with possible singularities only at $\zeta=\pm i$. At infinity, $\cosh^2(\pi b(\zeta))=2/(1+\zeta^2)$ gives $b(\zeta)=i/2+O(\zeta^{-1})$ on the continued branch, and both $b\coth(\pi b)$ and $F_*(b)$ are regular there; near the slit tip, $\arcsin(\sinh(\pi b(\zeta)))=\pi/2-\arcsin(\sqrt{2}\zeta/\sqrt{1+\zeta^2})$ gives the analytic continuation on $|\zeta|<1$. For $0<\Delta\le0.0038$ and $b_t$ in a fixed compact positive interval, $M_{K,0}$ is admissible for the circle argument of \ref{spinnotes:L3a}: \eqref{eq:K14} and the weighted slit estimate \eqref{eq:K15} hold with its own boundary excesses, and the positive part of the vertical end-cap contribution to the upper Poisson--Jensen inequality tends to zero.
+\item \textbf{(Tip vanishing.)} Each $\tilde g_{r,0}$, and $h:=P_{K,0}(q_*(\zeta);\zeta)$, vanishes to order at least $2$ at $\zeta=0$. Hence inversion at $|q|=\frac32$ and reinstatement of $h$ cost $O(\Delta|\zeta|^2)$.
+\end{enumerate}
+\end{result}
+\emph{Proof.}
+\textbf{(1)} By \eqref{eq:K11} ($L\asymp R$ there), $q_*=1+O(R^{-1})$ on the vertical caps $|\operatorname{Re}b|=R$, so $g_{1,0}=O(R)$, $g_{r,0}=O(R^{-2})$ for $r\ge2$, and the Wiener norm $W=\sum_r|\tilde g_{r,0}|=O(1+R)$ there, uniformly for $b_t$ in compact positive intervals. It follows as in \ref{spinnotes:K1}(2) that the series and pairing converge locally, the pointwise edge bound has only a polynomial prefactor and rate $\max(E_{\rm raw},\Delta W-\gamma)$, and the logarithmic end-cap growth is $O_a(R)$ against harmonic measure $O(e^{-\pi R})$. The same cap argument applies to $h$.
+For the slit, use \eqref{eq:K15} with $g_n(x)$ as in the proof of \ref{spinnotes:K1}(3), taking the Cauchy infimum over all positive radii for the polynomial. Optimized Cauchy bounds give $g_n(x)\le(1+x)^{-8}$; at radius $2$ the polynomial has modulus $O(1+x)$, so $g_n(x)\le(1+x)^{-8}2^{-n/2}$ for $n\ge C a(1+x)$, using $S_{\rm slit}(x,\Delta;u_0)\ge-f_x(u_0)$ and monotonicity of $f_x$. Otherwise $g_n(x)\le\min(1,(Ca/n)^8)$. Summing against $1+\sqrt{n/a}$ costs $O(a)$, hence \eqref{isl:eq-F29} proves \eqref{eq:K15} (in fact with $a^2$). The additional logarithm of $(1+x)^8$ in Poisson--Jensen is integrable and contributes $O(\operatorname{Re}\zeta)$ near the tip on the far slit; the near-tip prefactor is unchanged.
+\textbf{(2)} On $|\zeta| < 1$, $\sqrt{1 \pm \zeta^2}$, $b(\zeta) = \pi^{-1}\operatorname{arsinh}\sqrt{\frac{1-\zeta^2}{1+\zeta^2}}$, and $F_*(\zeta)$ are holomorphic (the branch points of $\arcsin(\sinh(\pi b))$ correspond exclusively to $\zeta = \pm i$). Since $G_1 b(\zeta)\coth(\pi b(\zeta))-2$ is even and vanishes at $\zeta=0$, and $B(\zeta)^3 = O(\zeta^3)$, each $\tilde g_{r, 0}(\zeta)$ vanishes to order $\ge 2$ at $\zeta = 0$, and so does $h$. The inversion and reinstatement costs follow from Cauchy's estimate at $|q|=\frac32$. $\square$
+
+\medskip
+\subsection{Two elementary estimates for the certified bounds}
+
+\textbf{Small-spin region.} Using the integral $I$ in Section~\ref{isl:F3}(1) ($x(s;b_t)\ge b_t$ on $[0,1]$; changing to $x$ with $\tanh s\ge\tanh 1$ on $[1,\infty)$) gives $I\le\Delta(\frac{1}{\pi b_t^3}+\frac{\coth 1}{2b_t^2})$. For $0\le\Delta\le\delta\le 10^{-4}$ between $b_t(\kappa,\Delta)$ and $b_t(\kappa_*,\Delta)$ we have $\frac14<b_t\le\xi_*<\frac3{10}$, so $I<\frac1{100}$ and $\partial_{b_t}(12C_1^{\rm orig})=(16-8I)\coth(\pi b_t)>20$, while the tip difference is $\delta/[4(b_t(\kappa_*,\Delta)+b_t(\kappa,\Delta))]>\frac5{12}\delta$. For the edge, $f(u)=\operatorname{arsinh}(\cosh(\pi u))$ has $f'(0)=0$ and decreasing $f''(u)=2\pi^2\cosh(\pi u)/(1+\cosh^2(\pi u))^{3/2}$ with $f''(0)<8f(0)$; thus $g(y)=f(\sqrt y)$ is concave (as $g'(u^2)$ is half the average of $f''$ on $[0,u]$), so $(y+\frac14)g'(y)-g(y)\le\frac14 g'(0)-g(0)<0$ and $r_*(u)=2g(u^2)/(u^2+\frac14)$ decreases from $8\operatorname{arsinh}(1)$. Hence $d_0<5$ by \eqref{isl:eq-H26}, and combining with \eqref{eq:K29} at $\kappa_*$ yields $12C_1^{\rm orig}(b_t(\kappa,\Delta),\Delta)\le -3\delta$ on $0\le\Delta\le\delta$.
+
+\textbf{Auxiliary measure (exact-rational proof).} Put $s_i=t_i'/a$ with $s_L\ge s_R\ge-\frac1{30}$, $e=s_L+s_R\le\kappa\in[\kappa_-,\kappa_+]$ ($\kappa_-:=\kappa_*-10^{-4}$, $\kappa_+:=\kappa_*$), $\Delta=(s_L-s_R)/2$, $b:=b_t(\kappa,\Delta)\in[0,b_*]$ ($b_*:=\xi_*$), and $b'=\sqrt{s_R/2}$ ($s_R\ge0$) or $i\sqrt{-s_R/2}$ ($s_R<0$), taking the interior limit at a slit endpoint. For $e<\kappa$, the folded Poisson formula (including $b=0$ on the upper half-strip) reads $-12U_{\rm orig}^{(b)}(b')=\frac2\pi\int_0^1 4\pi(x(v)+\sqrt{x(v)^2+\Delta})\frac{\xi}{\xi^2+v^2}\,dv$ with $\xi=\zeta_b(b')$. Set $\ell_\pm:=\sqrt{\kappa_\pm/2-b^2}$ and
+\[
+ d_0(b):=4\pi(b+\ell_-),\quad d_2(b):=2(1+b/\ell_+),
+ \qquad Q_b(v):=d_0(b)+d_2(b)v^2.
+\]
+On the physical graph, $\Delta=\kappa/2-2b^2\ge0$ for $b>0$ (equality), so $\ell_-\le\sqrt{b^2+\Delta}\le\ell_+$; for $b=0$ only $\Delta\ge\kappa/2$, i.e.\ $\ell_-\le\sqrt\Delta$, is used, since $d_2(0)=2$ does not involve $\ell_+$. Differentiating \eqref{eq:K2} gives $dx/d(v^2)=\sqrt{1+A}/[2\pi(1-v^2)\sqrt{A+v^2}]$, hence $x(v)-b\ge-\log(1-v^2)/(2\pi)\ge v^2/(2\pi)$; convexity and monotonicity (increasing for $x\ge0$) of $x+\sqrt{x^2+\Delta}$ and its supporting tangent at $b$ then yield
+\[
+ 4\pi\bigl(x(v)+\sqrt{x(v)^2+\Delta}\bigr)\ge
+ d_0(b)+d_2(b)v^2=Q_b(v). \label{eq:K-aux1}
+\]
+With $t_\xi:=\arctan(1/\xi)$ ($\xi>0$), the Poisson integral of $Q_b$ is
+\[
+ \mathscr P_b(\xi)=\frac2\pi\int_0^1
+ \frac{\xi Q_b(v)}{\xi^2+v^2}\,dv
+ =\frac2\pi\left[d_0(b)t_\xi+
+    d_2(b)\xi(1-\xi t_\xi)\right],
+ \quad\mathscr P_b(0)=d_0(b). \label{eq:K-aux2}
+\]
+For \textbf{any nondecreasing} $Q$ on $[0,1]$, $\mathscr P(\xi)$ attains its minimum on $[0,X]$ at an endpoint: writing $Q(v)=Q(0)+\int_{(0,v]}dQ(t)$ and differentiating shows $(1+\xi^2)\mathscr P'(\xi)$ is nonincreasing (since $\partial_\xi[t(1+\xi^2)/(\xi^2+t^2)]\le0$ for $t\in(0,1)$), ruling out an interior minimum.
+
+For $s_R\ge0$, put $X_+(b)=\sinh(\pi b)$ and $e_{\max,+}=\kappa_+$; for $s_R<0$, put $X_-(b)=\sqrt{\sinh^2(\pi b)+\sin^2\theta}/\cos\theta$, $\theta=\pi/\sqrt{60}$, and $e_{\max,-}(b)=\kappa_+-4b^2$. These are valid upper bounds on $\xi=\zeta_b(b')=\sqrt{A-\sinh^2(\pi b')}/\cosh(\pi b')$ ($A=\sinh^2(\pi b)$) and on $e$: for $s_R\ge0$, $b'$ is real and $\xi\le\sqrt A=\sinh(\pi b)$; for $s_R<0$, $b'=iy$ with $y=\sqrt{-s_R/2}\le1/\sqrt{60}$ (from $s_R\ge-\frac1{30}$), so $\xi=\sqrt{A+\sin^2\pi y}/\cos\pi y\le\sqrt{A+\sin^2\theta}/\cos\theta$ by monotonicity in $y$; and $e=2s_R+2\Delta\le\kappa-4b^2$ for $b>0$, $e\le\kappa$ for $b=0$. On the eight intervals $b\in[ib_*/8,(i+1)b_*/8]$ ($0\le i<8$), concavity of $d_0(b)$, monotonicity of $d_2,X_\pm$, and exact rational Taylor enclosures with outward tails certify all $16$ endpoint bounds
+\[
+ d_0(b)>2\pi\kappa_++2\gamma+1,\qquad
+ \mathscr P_b(X_\pm(b))>
+ 2\pi e_{\max,\pm}(b)+2\gamma+\tfrac1{20}
+ \label{eq:K-aux3}
+\]
+(with verified margins $>0.073$ and $>0.078$). Combining \eqref{eq:K-aux1}--\eqref{eq:K-aux3} with the endpoint-minimum principle gives
+\[
+ 2\pi e+2\gamma+12U_{\rm orig}^{(b_t)}(b')
+ <-\tfrac1{20}<-\tfrac1{50}, \label{eq:K-aux}
+\]
+where $2\gamma=\log(1728)/4$ is the thermal rate of $B$ ($\Lambda_a=e^{2\gamma a}$ in \ref{spinnotes:L2}).
+
+\subsection{Certified boundary and interior bounds}\label{spinnotes:K4sec}
+\begin{result}[certified boundary and interior bounds]{Lemma}\label{spinnotes:K4}
+Let $\kappa\in[\kappa_*-10^{-4},\kappa_*]$ and $\delta=\kappa_*-\kappa\in[0,10^{-4}]$.
+The following bounds across $0\le\Delta<\kappa/2$ use analytic estimates and exact-rational arithmetic, except for the small-spin strip-edge excess in (1) and the intermediate boxes in (3), for which we use rigorous Arb ball arithmetic:
+\begin{enumerate}
+\item \textbf{(Small-$\Delta$ compact symbol $P_4$ on $0\le\Delta\le5\times10^{-5}$.)}
+  \begin{itemize}
+  \item \emph{Quadratic plain tip bound (exact rational, no Arb):} for $0\le\Delta\le0.004$,
+    \[
+      12 C_1^{\rm orig}(b_t(\kappa_*,\Delta),\Delta)-d_0\Delta
+        \le -c_{\rm quad}\Delta^2,\quad c_{\rm quad}=58.8, \label{eq:K29}
+    \]
+    proved in \ref{spinnotes:K4a}(1).
+  \item \emph{Slit, edge, and combined quadratic slope:} For $P_4$,
+    $\operatorname{Re}e_a>0$ holds along the entire slit $[\xi_*,\infty)$ and strip
+    edge $[0,\infty)$ with $\operatorname{Re}e_a(-iv)\ge c_e/x_0(v)^2$ ($x_0\ge6$)
+    and $\operatorname{Re}e_a(-i/s)\ge c_e'/u_0(s)^2$ ($u_0\ge10$), closing interior
+    positivity $|w_4|<1$ by \ref{spinnotes:K1}(1). The edge certificate bounds the nonnegative excess $(E_{\rm eff}-\Delta\operatorname{Re}h_4+\Delta r_*)_+$, not a signed integral: on the finite bins the raw saddle has nonnegative quadratic cost and the $c\ge2$ branch lies below the calibrated baseline; on the tail a nonnegative Wiener majorant covers both branches. Thus the clamped edge envelope
+    $\widetilde E_0=(E_{\rm eff}-\Delta\operatorname{Re}h_4+\Delta r_*)_+-\Delta r_*$ has the same certified cost; take a nonnegative slit majorant $\widetilde S_0$ of $S_{\rm slit}^*-\Delta\operatorname{Re}h_4$. Define the effective tip coefficient by
+    \[
+    12 C_1^{\rm new}=12 C_1^{\rm orig}
+      +\frac2\pi\int_0^1\widetilde E_0(s)\,ds
+      +\frac2\pi\int_0^1\widetilde S_0(v)\frac{dv}{v^2}.
+    \] Across $\Delta\in[\delta,5\times10^{-5}]$ (in
+    particular all $\Delta\in(0,5\times10^{-5}]$ at $\kappa=\kappa_*$), the full slit
+    $[\xi_*,\infty)$ and edge $[0,\infty)$ boundary excesses satisfy
+    $\frac2\pi\int_0^1\widetilde E_0(s)\,ds+\frac2\pi\int_0^1\frac{\widetilde S_0(v)}{v^2}\,dv
+    \le-d_0\Delta+D_{\rm tot}\Delta^2$ with $D_{\rm tot}=D_s+D_e<14.67$, where the slit part satisfies $D_s<10.94$ (proved below in exact rational arithmetic) and the strip-edge part $D_e<3.73$ (interval enclosure). This yields
+    $12C_1^{\rm new}(b_t(\kappa,\Delta),\Delta)\le-c_{1,P_4}\Delta^2$ with
+    $c_{1,P_4}:=c_{\rm quad}-D_{\rm tot}>40$.
+    More precisely, the slit certificate bounds the nonnegative
+    trial-radius envelope
+    \[
+    T_{A,\Delta}(v)=
+      \max\left(0,\sup_{t\ge0,\theta}
+      \left[\Delta\operatorname{Re}\{P_4(e^{-\pi/(y+t)}e^{i\theta};-iv)
+                          -h_4(-iv)\}-\frac{2\pi t^2}{y+t}\right]\right),
+    \qquad y=\sqrt{x(v;A)^2+\Delta}.
+    \]
+    By \eqref{eq:K5} it majorizes the actual slit excess after
+    harmonic subtraction; we may use $\widetilde S_0=T_{A,\Delta}$.
+    The normalized finite-slit bins below give the pointwise bound
+    $T_{A,\Delta}(v)\le C\Delta^2 v^2$ for $0<v\le0.86$,
+    in addition to the certified weighted integral.
+  \end{itemize}
+\item \textbf{(Intermediate regime $5\times10^{-5}\le\Delta\le0.0038$.)}
+  Use the single unregularized symbol $P=P_{4,0}$ of \eqref{eq:K18}, with the rows of coefficients of $p_2,p_3,p_4$ (in increasing powers of $\tau$)
+  \[
+    \begin{pmatrix}
+    -62.262&51.772&-83.156\\
+    -163.271&33.238&-138.469\\
+    -19.14&-12.988&12.754
+    \end{pmatrix}.
+  \]
+  Set $h=P(q_*)$ and $W=\sum_\ell|\tilde g_{\ell,0}|$ (before multiplying by $\Delta$). For the actual excesses
+  $E=\max(E_{\rm raw},\Delta W-\gamma)-\Delta\operatorname{Re}h$ and
+  $S=\max(0,S_{\rm slit}-\Delta\operatorname{Re}h)$,
+  the following exact-rational bounds hold at $\kappa=\kappa_*$ (indeed for $0\le\delta\le\Delta$ for the boundary integrals):
+  \[
+  \begin{aligned}
+   \frac2\pi\int_0^1 S(v)\frac{dv}{v^2}&<13.2\Delta^2,\\
+   \frac2\pi\int_0^1(E(s)+\Delta r_*(u_0(s)))\,ds
+     &<8.4\Delta^2+0.00165\Delta,\\
+   \frac2\pi\int_0^1 W(-i/s)\tanh(\pi u_0(s))\,ds&<70 .
+  \end{aligned}
+  \]
+  In particular \eqref{eq:K29} and \eqref{isl:eq-H26} give
+  $12C_1^{\rm eff}(\kappa_*,\Delta)\le-4.2\Delta^2\le-1.05\times10^{-8}$.
+  The pointwise slit estimate also gives $S(v)=O(v^2)$ near zero, and $|E|\le2\Delta W=O(1+u_0)$, so $B_S$ and $\|E\|_1$ are uniformly bounded.
+  The weighted Wiener bound, rather than a global cap on $W$, suffices for the sliding-tip comparison in \ref{spinnotes:L4}(b).
+\item \textbf{(Intermediate regime $0.0038\le\Delta\le0.072$.)}
+  A finite contiguous cover by boxes $[\Delta_{\rm lo},\Delta_{\rm hi}]$ of $[0.0038,0.072]$
+  with polynomial symbols in $q$ (four explicit families, all with $h\equiv0$)
+  satisfy the $c\ge2$-inclusive strict tip margin
+  $12C_1^{\rm eff}(\kappa_*,\Delta)\le-c_{\rm box}<0$ ($\min c_{\rm box}\ge8.3\times10^{-6}$),
+  with pointwise $\ell^1$ edge amplitudes $W_{\rm abs}(\Delta)\le0.925$ and $W_{\rm abs}(\Delta)/\sqrt{\Delta}\le9.25$
+  on $[0.0038,0.0125]$, and $W_{\rm abs}(\Delta)\le0.76$ and $W_{\rm abs}(\Delta)/\sqrt{\Delta}\le5.8$
+  on $[0.0125,0.072]$. For the $\Delta$-scaled symbols the logged box bound $\mathrm{We}$ satisfies $W_{\rm abs}(\Delta)\le(\Delta/\Delta_{\rm hi})\mathrm{We}$, so the ratio is at most $\mathrm{We}/\sqrt{\Delta_{\rm hi}}$; for the unscaled symbol it is at most $\mathrm{We}/\sqrt{\Delta_{\rm lo}}$.
+\end{enumerate}
+
+\paragraph{Intermediate-box data and reproduction.}
+In (3) the four symbols have the common form
+\[
+ Q(q;\zeta)=s_\Delta\left(\frac{\zeta}{\zeta+0.15}\right)^3
+   \sum_{k=1}^{K}p_k\!\left(\frac{\zeta-1}{\zeta+1}\right)q^k .
+\]
+The intervals, scaling and number of boxes in the default certificate are
+\[
+\begin{array}{c|c|c|c|c}
+ \text{family}&\Delta\text{ interval}&s_\Delta&K&\text{boxes}\\ \hline
+ \mathrm{M4b}&[0.0038,0.0075]&\Delta&2&6\\
+ \mathrm{M3}&[0.0075,0.0125]&\Delta&2&3\\
+ \mathrm{M2}&[0.0125,0.021]&\Delta&2&2\\
+ \mathrm{M1}&[0.021,0.072]&1&1&9
+\end{array}
+\]
+All decimal coefficients of the $p_k$ and all box endpoints are specified
+by exact input tables included with the supplementary computer-assisted
+certificate. The cubic
+factor proves the uniform $O(|\zeta|^3)$ vanishing needed in
+\ref{spinnotes:L3a}. The enclosure of $W_{\rm abs}$ includes the final
+edge interval $s\in[s_{\rm tail},1]$, not only the finite interior
+bins: the computation encloses the coefficients on that whole interval
+and takes its bound in the same maximum. Thus it covers $u_0\to\infty$
+as well.
+
+\end{result}
+
+\subsubsection{Finite slit: angular factorisation and radial majorant}
+
+On the reference slit, write $x=x_0(v)$, $t_1=g_1q_*\ge0$ (real), $\omega=wq_*$, and set
+\[
+ C_2=g_2q_*^2,\qquad C_3=g_3q_*^3,\qquad C_4=\frac{A_4\omega^2}{(1-\omega)^2}.
+\]
+In \eqref{eq:K16}, put $q=q_*U$ to obtain the exact identity
+\[
+ P_4(q_*U)-h_4=t_1(U-1)+(U-1)^2
+ \left(C_2+C_3(U+2)+\frac{C_4}{1-\omega U}\right).
+\]
+For $U=e^{i\phi}$, the square is $-4U\sin^2(\phi/2)$. Moreover, for $|\omega|<1$, the image of $|U|=1$ under $U/(1-\omega U)$ is the circle with centre $\bar\omega/(1-|\omega|^2)$ and radius $1/(1-|\omega|^2)$ (subtract the centre and take moduli). Thus the real part of the difference is at most $-k\sin^2(\phi/2)$, for any lower bound $k$ on
+\[
+ 2\left[t_1-2\left(|C_2+2C_3|+|C_3|+
+ \frac{|C_4|-\operatorname{Re}(C_4\bar\omega)}{1-|\omega|^2}\right)\right].
+\]
+This estimate is uniform in the angle, including at the saddle, without subdividing $\phi$.
+
+Here and below all estimates may be normalised by $\mu=v^2$ on $0<v\le0.86$ and by $\mu=1$ on the remaining finite slit. In the former case replace $t_1,C_2,C_3,C_4,A_4$ by their values divided by $\mu$ in the scalar formulas, and write $k$ for the resulting positive angular constant. The normalized coefficients are nonsingular: $B/v=-2i/(1-iv)^2$, and $t_1/v^2$ at the first few bins is enclosed by the mean value theorem in $u=v^2$, using
+\[
+ x(u)=\pi^{-1}\operatorname{arsinh}\sqrt{(1+u)/(1-u)},\qquad
+ \frac{dt_1}{du}
+ =\frac{G_1(\coth(\pi x)-\pi x/\sinh^2(\pi x))}
+ {\pi(1-u)\sqrt{2(1+u)}} .
+\]
+The derivative enclosure is taken on the full interval from $0$ to the bin's upper $u$ endpoint.
+
+For the radial estimate put $X=\sqrt{x_A^2+\Delta}$ and use the radius $\rho=e^{-\pi/(X+t)}$ with $t\ge0$ as in \eqref{eq:K5}--\eqref{eq:K6}. The excess above $\Delta\operatorname{Re} h_4$ is bounded by the supremum of
+\[
+ \Delta\operatorname{Re}(P_4(q_*e^{\ell+i\phi})-h_4)
+ -\frac{2\pi t^2}{X+t},\qquad
+ \ell=\log(\rho/|q_*|)=a_{\rm rate}\Delta+b_{\rm rate}t .
+\]
+With $D=5\cdot10^{-5}$, bound $a_{\rm rate}\le A_+$, $|a_{\rm rate}|\le A_0$ and $b_{\rm rate}\le B_r$. To do so uniformly for $0\le\delta\le\Delta\le D$, use $\sigma=\delta+2\Delta$, $b_t^2=\xi_*^2-\sigma/4$, $-dA/d\sigma=\pi\sinh(\pi b_t)\cosh(\pi b_t)/(4b_t)\in(3.9,4)$ and $A\in[1-12D,1]$. In differentiating along $\delta=\lambda\Delta$, $\lambda\in[0,1]$ fixed, the derivative of $x_A$ lies in
+\[
+ -\frac{[7.8,12]}{2\pi\sqrt{(A+v^2)(1+A)}} .
+\]
+If its interval enclosure is $J$, enclose $x_A$ by $x+[0,D]J$, then $X$ by $\sqrt{x_A^2+[0,D]}$. The mean value theorem for $X$ and \eqref{eq:K6} enclose $a_{\rm rate}$ by $\pi(1+2x_AJ)/(2xX^2)$ (the two occurrences of $X$ may be at different points of the same enclosure); $B_r$ is the upper bound on $\pi/X^2$.
+
+We can exclude large $t$ by a scalar cutoff. Let $W(\rho)$ bound the normalized modulus of $P_4(q)-h_4$ on $|q|\le\rho$. In the following formulas the coefficients are normalized as above, $R=\rho/|q_*|$, $d=1-|w|\rho>0$, $d_*=|1-\omega|$:
+\[
+\begin{aligned}
+ W(\rho)={}&t_1(R+1)+(R+1)^2(|C_2|+|C_3|(R+2))\\
+ &+\min\left\{\frac{|C_4|(R+1)^2}{d},\
+ |A_4|\left(\frac{|w|\rho}{d}+\frac{|\omega|}{d_*}
+                 +\frac{|\omega|(R+1)}{d_*^2}\right)\right\}.
+\end{aligned}
+\]
+The two bounds for the pole term follow from \eqref{eq:K16} and \eqref{eq:K17}. Start with $W(1)$ and exclude $t\ge t_c$ if $2\pi t_c^2/(D(X+t_c))>\mu W(1)$, since the penalty increases with $t$. Refine this cutoff by using $W(e^{-\pi/(X+t_c)})$ on the remaining range, accepting a smaller $t_c$ only when the same strict inequality holds with that preceding modulus bound. This entails only a fixed finite list of scalar comparisons, not a variational search. On $0\le t\le t_c$ let $c=2\pi/(X+t_c)$ (or a lower bound), and in the next formula take $\rho\ge\max(|q_*|,e^{-\pi/(X+t_c)})$. Logarithmic second derivatives of the normalized symbol are bounded in modulus by
+\[
+ M=t_1R+|A_4||w|\rho
+ \left(\frac{1+|w|\rho}{d^3}+\frac1{d_*^2}\right)
+ +|C_2|(4R^2+2R)+|C_3|(9R^3+3R).
+\]
+This follows by differentiating the polynomial and pole terms with $q\partial_q$. In particular the radial second derivative and the mixed radial-angular derivative of the normalized real part are bounded by $M$ along the paths from $0$ to $\ell$ and $0$ to $\phi$.
+
+The radial first derivative at $(0,0)$ equals the normalized $t_1$. With $|\phi|\le\pi|\sin(\phi/2)|$ for $|\phi|\le\pi$, the mean value theorem and completion of the angular square give
+\[
+ \frac{\operatorname{Re}(P_4(q_*e^{\ell+i\phi})-h_4)}{\mu}
+ \le-k\sin^2(\phi/2)+t_1\ell+\frac M2\ell^2+M|\ell|\,|\phi|
+ \le t_1\ell+J_2\ell^2,\quad
+ J_2=\frac M2+\frac{\pi^2M^2}{4k}.
+\]
+If $T$ bounds the normalized $t_1$ above, $\mu_+$ bounds $\mu$ above, and $c_{\rm eff}=c-D\mu_+J_2B_r^2>0$, substituting the shift bounds and completing the radial square yields the normalized excess bound
+\[
+ \frac{\widetilde S_0(v)}{\mu\Delta^2}
+ \le T A_++J_2 A_0^2D+
+ \frac{\mu_+ B_r^2(T+2J_2 A_0 D)^2}{4c_{\rm eff}} .
+\]
+Here $\widetilde S_0$ can be chosen nonnegative; the right-hand side is nonnegative and also covers the excluded $t$ range. For $\Delta=0$ the excess is zero.
+
+Exact rational rectangular enclosures of the coefficients and these scalar inequalities on $100$ equal $v$ bins of $[0,0.86]$ and $100$ equal $x$ bins of $[0.53,6]$ give $\operatorname{Re}e_a>0.0024$ throughout the finite slit, $k>0.74$ in the normalized near-tip bins and $k>0.77$ in the middle bins. All the cutoff and radial-coercivity inequalities hold. Integrating the displayed cost with weights $(2/\pi)\,dv$ and $(2/\pi)\,dv/v^2$ respectively gives $D_{s,\rm near}<9.658$, $D_{s,\rm mid}<1.276$, hence $D_{s,\rm fin}<10.94$; the overlap is harmless because the majorants are nonnegative and $0.53<x_0(0.86)$. In an $x$ bin $[x_a,x_b]$ the weight is exactly $(2/\pi)(1/v(x_a)-1/v(x_b))$. The remaining $x\ge6$ tail is certified by the same majorant after the rescaling below.
+
+\subsubsection{Infinite slit: rescaled pole-circle bound}
+
+The same angular and radial estimates extend to $x=x_0(v)\ge6$ without an angular tail analysis. Write $h=1/x$, $t=\sqrt h$, and use the reduced phase $F=F_*-2\pi i$ (so $q_*=e^{-F}$). Put $e=e^{-2\pi x}$ and $\epsilon=10^{-8}$. The reference-chart formulas give $c_s=\sinh^{-2}(\pi x)=4e/(1-e)^2\le5e$, $v=\sqrt{(1-c_s)/(1+c_s)}$, $\tau=-c_s-i\sqrt{1-c_s^2}$ and $B=(1-\tau^2)/2$. Since $x^4e^{-2\pi x}$ decreases for $x\ge6$, $10e\le\epsilon h^4$. Consequently
+\[
+ |1-v|,\ |\tau+i|,\ |B-1|,\ |\coth(\pi x)-1|\le\epsilon h^4.
+\]
+Writing $\operatorname{arcosh}(\sinh\pi x)=\pi x+\log((1-e+\sqrt{1-6e+e^2})/2)$ gives $|\operatorname{Im}F|\le8he\le\epsilon h^5$: indeed the logarithm lies between $-4e$ and $0$ by $\sqrt{1-6e+e^2}\ge1-4e$ for $e\le0.001$ and $-\log(1-5e/2)\le4e$. Thus $Z=z/h$ differs from the real quantity $(1-e^{-\pi h})/h$ by at most $\epsilon h^4$, using $|1-e^{i\alpha}|\le|\alpha|$.
+
+For stable rescaling of the pole exponent write $E=\operatorname{Re}e_a/h^2$, $J=\operatorname{Im}(e_a+F)/h^{3/2}$. In the formula for $e_a$, use
+\[
+ \frac1{-iv+0.03t\sqrt Z}
+ =\frac{i}{v}+\frac{0.03t\sqrt Z}{v^2(1+0.03it\sqrt Z/v)}.
+\]
+It follows that $E$ is enclosed by the real part of the $Z^2$ terms and the scaled imaginary term:
+\[
+ E=0.01\operatorname{Re}Z^2+
+ 0.15\left(-\frac{\operatorname{Im}(Z\sqrt Z)}{vt}
+ +0.03\operatorname{Re}\frac{Z^2}{v^2(1+0.03it\sqrt Z/v)}\right)
+ +0.02\operatorname{Re}(1-B)/h^2.
+\]
+Here $2<\operatorname{Re}Z<4$, $1.5<\operatorname{Re}\sqrt Z<2$, as checked below. The identity $\operatorname{Im}\sqrt Z=\operatorname{Im}Z/(2\operatorname{Re}\sqrt Z)$ bounds $|\operatorname{Im}(Z\sqrt Z)|/t\le5\epsilon$. The last term has modulus at most $0.02\epsilon$. For $J$ use directly the imaginary part of
+$Z(0.01t Z+0.15\sqrt Z/(-iv+0.03t\sqrt Z))$, with error at most $1.02\epsilon$ from $B$ and $F$. These enclosures need no division by an interval containing zero. In particular the rational checks below give $E>0.08$.
+
+Let $r=|\omega|=e^{-h(\pi+hE)}$ and $L_s=(1-r)/h$. All quotients $(1-e^{-hP})/h$ are evaluated as $P\int_0^1 e^{-hPu}\,du$ by the alternating series, continuously at $h=0$. Let $A_s$ bound $|A_4|/h$, obtained from
+$A_4/h=13B^6 Z(1+t\sqrt Z\,\tau/4)$.
+If $m=\operatorname{Re}(1+t\sqrt Z\,\tau/4)>0$, then
+\[
+ |\arg A_4|/t\le20\epsilon+|\sqrt Z|/(4m).
+\]
+Indeed the arguments of $B^6 Z$ are bounded by $20\epsilon t$ from the above chart errors, and $|\arg(a+ib)|\le |b|/a$ for $a>0$, with $|\tau|=1$. Arguments here can be taken as sums of arguments of factors, without reducing modulo $2\pi$. Since $|\arg\omega|\le h^{3/2}|J|$ in the same sense and
+$|\arg(1-\omega)|\le r h^{3/2}|J|/(1-r)$, the phase of $C_4\bar\omega$ in the cosine has modulus at most $t\Theta$, where
+\[
+ \Theta=20\epsilon+|\sqrt Z|/(4m)+h|J|+2r|J|/L_s .
+\]
+In particular the pole loss in the finite-slit angular bound can be bounded after multiplying by $h$, without interval subtraction:
+\[
+ h\,\frac{|C_4|-\operatorname{Re}(C_4\bar\omega)}{1-r^2}
+ \le \frac{A_s r^2}{L_s^2}
+ \left(\frac1{1+r}+\frac{r\Theta^2}{2(1+r)L_s}\right).
+\]
+This uses $1-\cos(t\Theta)\le h\Theta^2/2$ in the sense of the phase bound above. The other two coefficients $C_2/h^2,C_3/h^2$ have the finite-slit formulas with $z$ replaced by $Z$, and $ht_1=G_1\coth(\pi x)-2h$. On $40$ equal bins of $h\in[0,1/6]$ the resulting exact rational enclosures give $hk>0.31$.
+
+For the radial bounds, the derivative enclosure in the finite-slit argument now gives $-1\le x_A'\le0$, $0.99999<X/x<1.000001$, and $|a_{\rm rate}|<4h^2$. Also $b_{\rm rate}\le\pi h^2/(0.99999)^2$. In the global modulus bound use the pole-difference form, with $1-|w|=h^2 E\int_0^1 e^{-h^2Eu}\,du$ and $|1-\omega|\ge h L_s$. Substitution in $h W(1)$ gives a bound $<403$ on the same bins. The fixed cutoff $t_c=x/10$ (radial displacement, distinct from the variable $t=\sqrt h$) is valid because the penalty divided by $D x$ is at least $2\pi(0.1)^2/[D(1.000001+0.1)]>403$. On the remaining range use
+$\rho=e^{-\pi h/1.100001}$, $1-|w|\rho\ge1-\rho$, and $|1-\omega|\ge hL_s$ in the formula for $M$ from the finite-slit proof. With $M_s=h^2M$, the angular square gives $J_s=h^3J_2=hM_s/2+\pi^2 M_s^2/(4hk)$. The same bins give $J_s<102$ and
+\[
+ c_{\rm eff}/h\ge 2\pi/1.100001-D J_s(\pi/0.99999^2)^2>5.66 .
+\]
+The radial cost density from the finite-slit proof is thus at most
+\[
+ h\left(4T_s+16D J_s+
+ \frac{(\pi/0.99999^2)^2(T_s+8D J_s)^2}{4(c_{\rm eff}/h)}\right)<32h,
+ \qquad T_s\ge ht_1 ,
+\]
+where the last inequality uses the bin-specific scalar bounds. Since $1/v(6)-1\le4c_s(6)\le20e^{-12\pi}$, the integrated slit tail is at most $(2/\pi)(32/6)20e^{-12\pi}<3\cdot10^{-15}$. This proves the entire slit bound with $240$ coefficient cells and no angular, radial or $\Delta$ subdivision.
+
+\subsubsection{Proof of part~(2) of \texorpdfstring{\ref{spinnotes:K4}}{the lemma}: one unregularized symbol}
+
+The bounds of \ref{spinnotes:K4}(2) come from a calibrated quadratic residual on both boundaries. Write $T=g_{1,0}q_*$, $C_j=g_{j,0}q_*^j$ ($j=2,3,4$) and $U=q/q_*$, so that
+\[
+ P(q)-h=T(U-1)+(U-1)^2[C_2+C_3(U+2)+C_4(U^2+2U+3)] .
+\]
+
+\emph{Slit.} On the reference slit $T$ is real, and the verified inequality
+$T>2(|C_2+2C_3+3C_4|+|C_3+2C_4|+|C_4|)$, with $|U-1|^2=4\sin^2(\arg U/2)$, gives $\max_{|q|=|q_*|}\operatorname{Re}P=\operatorname{Re}h$. By the three-circle theorem for $e^P$ this maximum is convex in $\log|q|$. With $x=x_0(v)$ and $X=\sqrt{x(v;A)^2+\Delta}$, take the radius $\exp(-\pi/(X+t))$ in the Cauchy--Legendre bound, with penalty $2\pi t^2/(X+t)$. For $0\le X+t-x\le y$, a secant of the convex maximum bounds its increment by $C_y(X+t-x)/(X+t)$, where $C_y$ bounds $(x+y)/y$ times the increment at radius $\exp(-\pi/(x+y))$. If $(X-x)_+\le d\Delta$ and $X\ge X_{\min}>0$, completing the square bounds the excess by $\Delta^2(C_y d+C_y^2/(8\pi))/X_{\min}$ (by $\Delta^2\mu(C_y d+\mu C_y^2/(8\pi))/X_{\min}$ after dividing the coefficients by $\mu=v^2$, which is used near $v=0$; the far tail uses the chart $x^{-1}$). Radii beyond the local secant are excluded by the same penalty. Exact interval arithmetic gives costs $<12.81\Delta^2$ on $x\le1.6$ and $<0.32\Delta^2$ on the tail.
+
+\emph{Edge.} Put $q=e^{-\alpha+i\beta}$ and $b_L=p+iv_L$. The penalty in the Bromwich rate is exactly $m\alpha+c(\beta+u_A\alpha/c)^2/\alpha$, with $c=2v_L(1-v_L)$ and $m/\Delta=2[1-(1-2v_L)^2v_L^2/(u_A^2+v_L^2)]/[1+v_L(1-2v_L)]$, and $\Delta\sum_k k|\tilde g_{k,0}|/(2e)<c$ on the finite edge makes it strongly concave in the phase. With $f=2\alpha/r_*$, $q_b=e^{-fF_*}$, $L=(2u_0-u_A/c)/\Delta$, $N=(2-m/\Delta)/\Delta$ and $P_1=q\partial_qP$, strong concavity at the reference phase bounds the relative edge excess, divided by $\Delta^2$, by
+\[
+ \frac{(1-f)r_*+\operatorname{Re}(P(q_b)-h)}{\Delta}
+ +\alpha\left[N-cL^2+\frac{(2cL-\operatorname{Im}P_1(q_b))^2}{4c(1-K_0)}\right],
+\]
+where $K_0=\Delta\alpha\sum_k k^2|\tilde g_{k,0}|e^{-k\alpha}/(2c)<1$. The calibrated identity and $\operatorname{Re}(-F_*T)=r_*$ give a double zero of the first numerator at $f=1$, and its Taylor residual is enclosed without dividing by $f-1$. Exact interval arithmetic on $0\le u_0\le1.45$ (303 coefficient intervals) bounds the relative cost by $8.4\Delta^2$. The outer finite edge uses the same concavity bound with radial quadratic chords; there the $c\ge2$ branch is covered by $\Delta(W-\operatorname{Re}h+r_*)<0.90<\gamma$ on $u_0\le2.5$, and beyond $2.5$ the bounds $W<70u_0$ and $r_*\le2u_0$ give relative cost density at most $142u_0\Delta$, integrable against $(2/\pi)\,ds/du_0\le16e^{-2\pi u_0}$. The outer cost, tail included, is $<0.00165\Delta$, and the same Wiener estimates give the weighted integral $<70$. The interval formulas, covers and outward-rounded scalar arithmetic are those of the exact-rational certificate.
+
+\subsubsection{Plain tip bounds}
+
+Part (1) uses exact-rational quadrature. Part (2) uses elementary
+inequalities and one-sided estimates at fixed arguments.
+
+\emph{Notation.} For $\kappa\in[\kappa_*-10^{-4},\kappa_*]$ and $0\le\Delta<\kappa/2$ put $b_t=b_t(\kappa,\Delta)=\sqrt{(\kappa-2\Delta)/4}$, $\varphi(x,\Delta)=1-x/\sqrt{x^2+\Delta}$, $\sinh(\pi x)=\sinh(\pi b_t)\cosh s$, and, by \eqref{isl:eq-F21},
+\[
+ f_\kappa(\Delta):=12C_1^{\rm orig}(b_t,\Delta)=\frac{16}{\pi}\log\sinh(\pi b_t)+\frac8\pi\int_0^\infty\varphi\bigl(x(s;b_t),\Delta\bigr)\,ds .
+\]
+Write $W=\sinh(\pi x)$, $T=\tanh(\pi x)=W/\sqrt{1+W^2}$. Differentiating $W=\sinh(\pi b_t)\cosh s$ gives
+\[
+\begin{aligned}
+ x_b&:=\partial_{b_t}x=\coth(\pi b_t)\,T,\qquad ds=\pi\coth(\pi x)\coth(s)\,dx,\\
+ x_{bb}&:=\partial_{b_t}^2x=\pi T\Bigl(\frac{\coth^2(\pi b_t)}{1+W^2}-\frac1{\sinh^2(\pi b_t)}\Bigr),
+\end{aligned} \label{eq:K30}
+\]
+and $\partial_\Delta b_t=-1/(4b_t)$, $\partial^2_\Delta b_t=-1/(16b_t^3)$.
+
+\begin{result}{Lemma}\label{spinnotes:K4a}
+(1) $f_{\kappa_*}''(\Delta)<-117.6$ on $[0,0.004]$, hence
+$12C_1^{\rm orig}(b_t(\kappa_*,\Delta),\Delta)-d_0\Delta\le-58.8\,\Delta^2$ on $[0,0.004]$, which is \eqref{eq:K29}.
+(2) For $\kappa\in[\kappa_*-10^{-4},\kappa_*]$ and $0.072\le\Delta<\kappa/2$,
+$f_\kappa(\Delta)<-0.005$. For $b_t\le0.08$ the bound is $f_\kappa(\Delta)<-0.30$.
+For $b_t\ge0.08$ one has $f_\kappa'(\Delta)<-0.5$.
+\end{result}
+\emph{Proof of (1).} Since $f_{\kappa_*}(0)=0$ and $f_{\kappa_*}'(0^+)=d_0$ \eqref{isl:eq-H26}, it suffices to bound $f''<-117.6$. We do this by a base curvature estimate at $\Delta=0$ and a uniform third-derivative bound, avoiding subdivision in $\Delta$. Write $b=b_t$, $C=\cosh s$, $S=\sinh(\pi b)$, $H=\cosh(\pi b)$, $g=(16/\pi)\log S$, $\phi=1-x/\sqrt{x^2+\Delta}$. Direct differentiation gives
+\[
+ x_b=\frac{HC}{\sqrt{1+S^2C^2}},\quad
+ x_{bb}=-\frac{\pi SC(C^2-1)}{(1+S^2C^2)^{3/2}},\quad
+ x_{bbb}=\frac{\pi^2HC(C^2-1)(2S^2C^2-1)}{(1+S^2C^2)^{5/2}}.
+\]
+Here $x_b$ decreases in $b$ and increases in $C$, $0\le -x_{bb}\le\pi/S^2$, and $0\le x_{bbb}\le2\pi^2 H/S^3$ since $2S^2>1$ throughout the interval. The last upper bound decreases in $b$. With $p=-\partial_\Delta x=x_b/(4b)$, $q=-\partial_\Delta^2 x=(x_b/b-x_{bb})/(16b^2)$ and $r=-\partial_\Delta^3 x=(x_{bbb}-3x_{bb}/b+3x_b/b^2)/(64b^3)$, these give uniform bounds on $p,q,r$, while $x\ge b>0.27$ and $x\ge(s+\log S)/\pi$. The integrand and its first three derivatives thus have uniform integrable tails, justifying differentiation under the integral.
+
+At $\Delta=0$, $b=\xi_*$, $S=1$, and
+\[
+ f''(0)=-\pi/\xi_*^2-\sqrt2/\xi_*^3
+ +\frac8\pi\int_0^\infty (2xp-3/4)x^{-4}\,ds .
+\]
+On $[0,9]$ use $320$ equal bins on $[0,2]$ and $128$ on $[2,9]$. Bound the first product by the smaller of the sign-aware upper bound (upper endpoint of $2xp-3/4$ times the appropriate endpoint of $x^{-4}$) and the separate monotone bounds on $2p x^{-3}$ and $-3x^{-4}/4$. For $s\ge9$, $s/\pi\le x\le(s+1)/\pi$ (from $\sinh s\le\cosh s\le\sinh(s+\operatorname{arsinh}1)$) and $p\le\sqrt2/(4\xi_*)$ bound both inverse powers explicitly. Exact rational arithmetic gives $f''(0)<-119.92$.
+
+For $0\le\Delta\le D=0.004$, differentiating $g$ gives
+\[
+ g'''=-\frac{3\pi}{4b^4S^2}-\frac{\pi^2 H}{2b^3S^3}-\frac{3\coth(\pi b)}{4b^5}
+ \le g'''(0),
+\]
+since each positive magnitude decreases in $b$. Put $y=xp\ge1/4$ (as $x\ge b$ and $x_b\ge1$), $t=\Delta/x^2$, and $P(y)=15/8-9y+9y^2$. The total third derivative of $\phi$ is
+\[
+ \frac{x\,[P(y)+t(9y/4-27y^2/2)]}{(x^2+\Delta)^{7/2}}
+ +\frac{3\Delta p^3(4x^2-\Delta)}{(x^2+\Delta)^{7/2}}
+ +\frac{3q(2x^2-\Delta)}{2(x^2+\Delta)^{5/2}}
+ +\frac{9\Delta p q x}{(x^2+\Delta)^{5/2}}
+ +\frac{\Delta r}{(x^2+\Delta)^{3/2}} .
+\]
+The $t$ term is nonpositive. On each of $160$ bins on $[0,2]$ and $80$ on $[2,9]$, use the entire $\Delta$ interval (so $b$ ranges between $\sqrt{\xi_*^2-D/2}$ and $\xi_*$). The convex polynomial $P$ is bounded above at the endpoints of the enclosed $y$ interval; multiply this bound by the sign-appropriate endpoint of $x/(x^2+\Delta)^{7/2}$, which decreases in $x$ here ($6x^2>D$) and in $\Delta$. Bound the remaining terms by
+\[
+ 12D p^3/x^5+3q/x^3+9D p q/x^4+D r/x^3
+\]
+using the positive endpoint bounds above on $p,q,r$. On $s\ge9$, replace $P(y)$ by $15/8+9y^2$, use the uniform bounds on $p,q,r$ and integrate the resulting inverse powers using $x\ge(s+\log S_{\min})/\pi$, $S_{\min}=\sinh(\pi\sqrt{\xi_*^2-D/2})$. The $240$ finite cells and this analytic tail give $f'''<562$ uniformly, again in exact rational arithmetic. Hence
+\[
+ f''(\Delta)\le f''(0)+562\Delta<-119.92+562\cdot0.004=-117.672<-117.6 .
+\]
+Taylor's formula proves \eqref{eq:K29}. The scalar integrations use $688$ cells in total, with no parameter subdivision. $\square$
+
+\emph{Proof of (2).}
+Put $z=\operatorname{arsinh}1$, $y=\pi b_t$, $d=\pi^2\Delta$ and
+$u(s)=\operatorname{arsinh}(\sinh y\cosh s)$. Then
+$d=\pi^2\kappa/2-2y^2$ and
+\[
+  F=\frac{\pi}{8} f_\kappa
+  =2\log\sinh y+\int_0^\infty
+       \left(1-\frac{u(s)}{\sqrt{u(s)^2+d}}\right)ds .
+\]
+For $b_t\le0.08$, \eqref{isl:eq-F23} gives the bound $f_\kappa<-0.30$
+by taking $b_t=0.08$ and $\Delta=\kappa_*/2$ on its right side.
+Otherwise $1/4<y<0.65$. At fixed $\kappa$, differentiation under the
+integral gives
+\[
+ \frac{F_y}{\coth y}
+ =2-\int_0^\infty\frac{d\tanh u+k u}{(u^2+d)^{3/2}}\,ds,
+ \qquad k=2y\tanh y .
+\]
+The differentiation is justified by the integrable large-$s$ bound
+$O(s^{-2})$ locally in $y>0$. For the head $[0,s_0]$ use
+$\tanh u\le u$ and $u/(u^2+d)^{3/2}\le2/(3\sqrt3\,d)<0.385/d$.
+For the tail use $ds=\coth u\coth s\,du$. Choose
+$d_-\le d\le d_+$, $k\le k_+$, $U\le u(s_0)$,
+$\coth U-1\le C$ and $\coth s_0-1\le A$.
+Let $J$ bound $u/(u^2+d_-)^{3/2}$ for $u\ge U$.
+First cancel $\tanh u$ against $\coth u$. The terms with the
+remaining hyperbolic cotangents replaced by $1$ integrate
+to at most $1-U/\sqrt{U^2+d_+}+k_+/\sqrt{U^2+d_-}$.
+For the correction from $\coth u-1$ use
+$\coth u-1\le C e^{-2(u-U)}$. For the correction from $\coth s-1$ use
+$\coth s-1\le A e^{-2(u-u(s_0))}$, since $u'(s)\le1$,
+and $d/(u^2+d)^{3/2}<0.385/U$. Including the head, the integral is at most
+\[
+  0.385s_0(1+k_+/d_-)+1-\frac{U}{\sqrt{U^2+d_+}}
+   +\frac{k_+}{\sqrt{U^2+d_-}}+\frac{k_+ C J}{2}
+   +\frac{A}{2}\left(\frac{0.385}{U}+k_+(1+C)J\right).
+\]
+The following choices bound the expression by $1.95$ throughout.
+The bounds follow from monotonicity of $u(s_0)$ in $y$, the formula
+for $d$, and the maximum of $u/(u^2+d_-)^{3/2}$ at
+$u=\sqrt{d_-/2}$ or at $U$.
+\[
+\begin{array}{c|rrrrrrrr}
+ y & s_0& d_-&d_+&k_+&U&C&A&J\\\hline
+ [1/4,0.5]&1.8&1.05&1.43&0.463&0.72&0.63&0.057&0.367\\
+ {}[0.5,0.6]&1.25&0.83&1.06&0.65&0.87&0.43&0.18&0.436\\
+ {}[0.6,0.65]&1.25&0.708&0.84&0.744&1&0.32&0.18&0.449
+\end{array}
+\]
+Thus $F_y>0.05\coth y$, giving $f_\kappa'<-0.5$ since
+$dy/d\Delta=-\pi^2/(4y)$ and $\coth y\ge1/y$ with $y<0.65$.
+
+It remains to bound $f_{\kappa_*}(0.072)$, since
+$f_\kappa(0.072)\le f_{\kappa_*}(0.072)$ by Section~\ref{isl:F3}(1).
+At that point $d<0.711$ and $-0.3627<\log\sinh y<-0.3626$.
+The function $u(s)$ is convex because $u'=\tanh u\tanh s$ is
+increasing. Use supporting lines at $0,0.6,1.2,2.2$ and the lower
+bound $u(s)\ge s+\log\sinh y$. Rounding the slopes and intercepts
+downwards, their maximum $l(s)$ is a lower bound for $u(s)$:
+\[
+ l(s)=\max\{0.6492,\ 0.3417s+0.5469,\ 0.6529s+0.2701,\
+                   0.9307s-0.1743,\ s-0.3627\}.
+\]
+The integrand decreases in $u$ and increases in $d$. With $d=0.711$
+and $u=l(s)$ its integral is $<0.7232$, by evaluating
+$x-\sqrt{x^2+0.711}$ at the intersections of successive lines
+and dividing by the slope on each nonconstant segment. Hence
+$F<-0.7252+0.7232=-0.002$, which gives $f_{\kappa_*}(0.072)<-0.005$.
+
+The fixed scalar comparisons in (2) can be obtained from the
+Taylor series for the exponential and logarithm with geometric
+remainder bounds, and rational squaring for the square roots.
+
+$\square$
+

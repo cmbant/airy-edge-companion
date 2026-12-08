@@ -1,0 +1,9 @@
+[PASS] 1D quadrature, lower bound >= 2/N^2, orthogonality, SS^T = (N/2)I
+[PASS] 1D constructive 50-digit test M=8, W0=1944.00, res=2.86e-50, bessel=1.2394 <= 4.9348
+[PASS] 4.2 explicit constant: max req_W0 / (N^2 log^2(2N)) = 526.84 (so C0 = 1000 suffices for all M >= 1)
+[PASS] 4.2 l_inf operator norm bound verified numerically for M=1..20
+[PASS] 2D constructive 50-digit test M=4, W0=1118033.99, max_err=1.12e-44
+[PASS] filtered signed-defect and two-grid correction M=3
+[PASS] filtered signed-defect and two-grid correction M=8
+[PASS] filtered signed-defect and two-grid correction M=20
+[PASS] filtered signed-defect and two-grid correction M=40

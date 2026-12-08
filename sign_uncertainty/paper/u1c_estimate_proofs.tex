@@ -1,0 +1,375 @@
+\providecommand{\dsh}{d_{\mathrm s}}
+\providecommand{\Rl}{\operatorname{Re}}
+\providecommand{\Seff}{S_{\mathrm{eff}}}
+\providecommand{\cs}{c_s}
+\providecommand{\tw}{\tilde w}
+\providecommand{\wt}{\widetilde}
+\providecommand{\RAi}{\mathcal R_{\mathrm{Ai}}}
+\providecommand{\bl}{\bigl}\providecommand{\br}{\bigr}\providecommand{\Bl}{\Bigl}\providecommand{\Br}{\Bigr}
+\emergencystretch=6em
+
+\section{Uniform symbol, phase, and seed-lift estimates}\label{sec:u1c-proofs}
+This section gives the proofs of the Airy symbol and middle-band transfers
+(\mainref{cegt:GT1s}, \mainref{cegt:GT1}, \mainref{cegt:GT2a}), the rational-Airy
+square-root, symbol-decay, and lift estimates
+(\mainref{u1c:U1}, \mainref{u1c:U2}, \mainref{u1c:U3}), the high-band,
+cubic-phase, and window estimates (\mainref{u1co:O3}, \mainref{u1co:O4},
+\mainref{u1co:O5}).
+
+\subsection{Airy symbol and middle-band transfers}\label{sec:proof-symbol-transfer}
+
+\begin{proof}[Proof of \mainref{cegt:GT1s}]
+Put $\Theta_\sigma(x;q)=q^3/12+\sigma4x^{3/2}/3-qx$, $N=3j+3$, and $\|b\|=\|b\|_{(N)}$. Constants $C$ depend only on $j,x_{\min}$. Note $\Theta'=\partial_x\Theta_\sigma=2\sigma\sqrt x-q$, and for $\sigma=+1$ the only critical point is $x_*=q^2/4$, where $\Theta_+(x_*;q)=0$ exactly. Assume first that $b$ has compact support; Step~4 removes this assumption. Then $\partial_q^jI_\sigma$ is computed under the integral sign, and the integrations by parts below have no boundary terms.
+
+\emph{Step 0 (differentiating the phase).} $\partial_q\Theta_\sigma=q^2/4-x$, so $\partial_q^je^{i\Theta}=P_je^{i\Theta}$ with $P_0=1$, $P_{j+1}=\partial_qP_j+i(q^2/4-x)P_j$. Each $P_j$ is a polynomial in $(q,x)$ whose monomials $q^ax^{m}$ have $a+2m\le2j$. Hence for $q\ge1$, $|P_j|\le C(q^2+x)^j$ and $x^k|\partial_x^kP_j|\le C(q^2+x)^j$.
+
+\emph{Step 1 (non-stationary gain).} For $m\ge1$, $|x^m\partial_x^m\Theta'|\le C|\sigma|\sqrt x$. On every set below $|\sigma|\sqrt x\le C'|\Theta'|$ (vacuous for $\sigma=0$, where $\Theta'=-q$ is constant), so Fa\`a di Bruno gives $|x^k\partial_x^k(1/\Theta')|\le C|\Theta'|^{-1}$. One integration by parts, $\int ae^{i\Theta}dx=\int[-\partial_x(a/(i\Theta'))]e^{i\Theta}dx$, turns an amplitude with $|x^ka^{(k)}|\le A(x)$ for $k\le n$ into one with $|x^k(\cdot)^{(k)}|\le CA(x)(x|\Theta'|)^{-1}$ for $k\le n-1$. There are no boundary terms, because $b$ has compact support in $[x_1,\infty)$ and vanishes to all orders at $x_1$. After $N$ steps,
+\begin{equation}
+ \Big|\int ae^{i\Theta}dx\Big|\le C\int A(x)\,(x|\Theta'|)^{-N}dx
+ \label{cegt:GT1s1}
+\end{equation}
+for any amplitude $a$ with $|x^ka^{(k)}(x)|\le A(x)$ for $k\le N$.
+
+\emph{Step 2 (partition in $Y=x/q^2$; Regions I, II).} Take smooth $\chi_I,\chi_{II}$ of $Y$ with $\chi_I=1$ on $Y\le\frac1{16}$, $\chi_I=0$ on $Y\ge\frac18$, $\chi_{II}=0$ on $Y\le2$, $\chi_{II}=1$ on $Y\ge4$, and $\chi_c=1-\chi_I-\chi_{II}$, supported in $[\frac1{16},4]$. All $(Y\partial_Y)^k\chi_*$ are bounded, so $x^k\partial_x^k\chi_*(x/q^2)=O(1)$ and $\partial_q^m\chi_*(x/q^2)=q^{-m}\times$(a bounded function supported in the transition zone).
+
+\emph{Region I} ($Y\le\frac18$). Here $|\Theta'|\ge(1-2/\sqrt8)q>0.29q$ for $\sigma\in\{0,\pm1\}$, and $(q^2+x)^j\le(9/8)^jq^{2j}$. By \eqref{cegt:GT1s1} with $a=bP_j\chi_I$ and $|a|\le C\|b\|q^{2j}x^{-3/2}$,
+\begin{equation}
+ \Big|\int bP_j\chi_Ie^{i\Theta}dx\Big|\le C\|b\|q^{2j-N}\int_{x_{\min}}^\infty x^{-3/2-N}dx\le C\|b\|x_{\min}^{-1/2-N}q^{-j-3},
+\end{equation}
+and $-j-3<-\frac52-j$. This is where $N=3j+3$ derivatives are needed: the twist costs $q^{2j}$ and each integration gains only $q^{-1}$.
+
+\emph{Region II} ($Y\ge2$; all $x$ if $\sigma\in\{-1,0\}$). For $\sigma=+1$, $2\sqrt x-q\ge(2-2^{-1/2})\sqrt x$; for $\sigma=-1$, $|\Theta'|=2\sqrt x+q\ge\sqrt x$. In both cases $|\Theta'|\gtrsim\sqrt x$ and $(q^2+x)^j\le Cx^j$, so \eqref{cegt:GT1s1} gives
+$\le C\|b\|\int_{2q^2}^\infty x^{j-3/2-3N/2}dx=C\|b\|q^{2j-1-3N}$, and $2j-1-3N\le-\frac52-j$ already for $N\ge j+1$. For $\sigma\in\{-1,0\}$ on all of $x\ge x_{\min}$ we have $|\Theta'|\ge q$, hence $\le C\|b\|\int_{x_{\min}}^\infty x^{-3/2-N}(q^{2j}+x^j)q^{-N}dx\le C\|b\|(x_{\min}^{-1/2-N}+x_{\min}^{j-1/2-N})q^{2j-N}$ (as $q\ge1$), again $q^{-j-3}$. (For $\sigma\in\{-1,0\}$ no stationary chart is needed.)
+
+\emph{Cutoff derivatives.} By Leibniz, $\partial_q^j(\chi_*F)=\sum_m\binom jm\partial_q^m\chi_*\,\partial_q^{j-m}F$. The terms with $m\ge1$ carry $q^{-m}$ and are supported where $|\Theta'|\gtrsim q$ (resp.\ $\sqrt x$), so the same bounds hold with $j-m$ in place of $j$, and the factor $q^{-m}$ restores $q^{-5/2-j}$ (the norm only decreases, since $3(j-m)+3\le N$).
+
+\emph{Step 3 (stationary zone, $\sigma=+1$).} The cutoff $\chi_c$ is $q$-independent in $Y$ and, below, in the coordinate $z$, so $q$-derivatives are taken directly. Put $s=\sqrt Y\in[\frac14,2]$ and
+\begin{equation}
+ \phi(Y)=\tfrac43Y^{3/2}-Y+\tfrac1{12}=\tfrac1{12}(2s-1)^2(4s+1),\qquad z(s):=(2s-1)\sqrt{(4s+1)/12}.
+\end{equation}
+Then $z^2=\phi$, $dz/ds=s\sqrt{12/(4s+1)}>0$ and $dz/dY=\sqrt{3/(4s+1)}$, which equals $1$ at $s=\frac12$. So $z$ is a smooth diffeomorphism of $Y\in(0,\infty)$ onto $(-1/\sqrt{12},\infty)$ with $Y'(z)>0$ smooth: a global explicit Morse coordinate, so no parametric Morse lemma is needed. With $x=q^2Y$, $dx=q^2Y'(z)dz$ and $\Theta_+=q^3z^2$,
+\begin{equation}
+ J_c(q):=\int\chi_c\,b\,e^{i\Theta_+}dx=q^{-1}\int A(q,z)e^{iq^3z^2}dz,\qquad A:=q^3\chi_c(Y(z))\,b(q^2Y(z))\,Y'(z).
+\end{equation}
+On $\operatorname{supp}A$, $x\ge q^2/16$, so $q^3x^{-3/2}\le64$. Since $q\partial_q\,b(q^2Y)=2(xb')(x)$ and $\partial_z\,b(q^2Y(z))=(Y'/Y)(xb')(x)$, each $q\partial_q$ or $\partial_z$ on $A$ costs one operator $x\partial_x$ on $b$, and
+\begin{equation}
+ |(q\partial_q)^a\partial_z^rA(q,z)|\le C\|b\|_{(a+r)},\qquad\operatorname{supp}A\subset[z_-,z_+]\ \text{fixed},
+ \label{cegt:GT1s2}
+\end{equation}
+uniformly in $q\ge1$ and in $x_1$ (only $(x\partial_x)^kb\cdot x^{3/2}$ enters). For the exponential, $q\partial_qe^{iq^3z^2}=3iq^3z^2e^{iq^3z^2}=\tfrac32z\partial_ze^{iq^3z^2}$; integrating by parts in $z$ (no boundary terms, $A$ has compact support) gives
+\begin{equation}
+ (q\partial_q)\Big[q^{-1}\!\int Ae^{iq^3z^2}dz\Big]=q^{-1}\!\int(\mathcal T'A)e^{iq^3z^2}dz,\qquad
+ \mathcal T':=q\partial_q-\tfrac32\partial_zz-1 .
+ \label{cegt:GT1s3}
+\end{equation}
+Hence $(q\partial_q)^kJ_c=q^{-1}\int(\mathcal T'^kA)e^{iq^3z^2}dz$. Each application of $\mathcal T'$ costs at most one derivative of $b$, so $\mathcal T'^kA$ is supported in $[z_-,z_+]$ and $\|\partial_z\mathcal T'^kA\|_{L^1}\le C\|b\|_{(k+1)}$ by \eqref{cegt:GT1s2}. The second-derivative test \cite[VIII.1.2]{Stein1993} for the phase $z^2$, whose second derivative is $2$, gives for compactly supported $\psi\in C^1$ and $\lambda>0$
+$|\int\psi e^{i\lambda z^2}dz|\le8(2\lambda)^{-1/2}\|\psi'\|_{L^1}$. With $\lambda=q^3$ this yields $|(q\partial_q)^kJ_c|\le C\|b\|_{(k+1)}q^{-1}q^{-3/2}=C\|b\|_{(k+1)}q^{-5/2}$. Finally $q^j\partial_q^j=\sum_{k\le j}s(j,k)(q\partial_q)^k$ (Stirling numbers of the first kind) gives $|\partial_q^jJ_c|\le C\|b\|_{(j+1)}q^{-5/2-j}$.
+
+Summing Regions I, II and the stationary zone (and noting that $\|b\|_{(j+1)}\le\|b\|_{(3j+3)}$) proves the bound for compactly supported $b$, with the norm $\|b\|_{(3j+3)}$ dictated by Region~I. The constant depends on $x_1$ only through $x_1\ge x_{\min}$, which enters as the powers $x_{\min}^{-1/2-N}$ and $x_{\min}^{j-1/2-N}$ (both decreasing, $j-\frac12-N<0$); this is why the rescaled symbols whose support moves to $x\ge d/\varsigma^2$ are admissible.
+
+\emph{Step 4 (general $b$).} Fix $\chi_0\in C^\infty$ with $\chi_0=1$ on $[0,1]$ and $\chi_0=0$ on $[2,\infty)$, and put $b_R(x):=b(x)\chi_0(x/R)$ ($R\ge1$). On $\operatorname{supp}b_R$ we have $x\le2R$, so by Leibniz $x^{3/2+k}|b_R^{(k)}|\le\sum_{i\le k}\binom ki2^i\|\chi_0^{(i)}\|_\infty\,x^{3/2+k-i}|b^{(k-i)}|$, i.e.\ $\|b_R\|_{(N)}\le C_N\|b\|_{(N)}$ uniformly in $R$; Steps 0--3 therefore bound $\partial_q^jI_\sigma(q;b_R)$ uniformly in $R$. Since $|b(x)|\le\|b\|x^{-3/2}$ is integrable, $I_\sigma(q;b_R)\to I_\sigma(q;b)$ for each $q$ by dominated convergence. Fix $Q\ge1$, $j'\le j$ and $N'=3j'+3$. For $R'>R\ge4Q^2$, $d:=b_{R'}-b_R$ is compactly supported in $[R,\infty)$ with $\|d\|_{(N')}\le2C_{N'}\|b\|_{(N')}$, and for $q\in[1,Q]$ its support lies in $x\ge4q^2$, where $|\Theta'|\ge2\sqrt x-q\ge\sqrt x$ ($\sigma=\pm1$) or $|\Theta'|=q\ge1$ ($\sigma=0$), and $(q^2+x)^{j'}\le2^{j'}x^{j'}$. Step~1 with $N'$ integrations, applied to the amplitude $dP_{j'}$, gives
+\begin{equation}
+|\partial_q^{j'}I_\sigma(q;d)|\le C\|b\|_{(N')}\int_R^\infty x^{j'-3/2-N'}dx=C\|b\|_{(N')}R^{j'-1/2-N'}\qquad(1\le q\le Q),
+\end{equation}
+which tends to $0$ as $R\to\infty$, because $j'-\frac12-N'<0$. So for every $j'\le j$ the functions $\partial_q^{j'}I_\sigma(\cdot;b_R)$ converge uniformly on $[1,Q]$; with the pointwise convergence of $I_\sigma(\cdot;b_R)$ this gives $I_\sigma(\cdot;b)\in C^j([1,\infty))$ with $\partial_q^jI_\sigma(q;b)=\lim_{R\to\infty}\partial_q^jI_\sigma(q;b_R)$, and the bound passes to the limit.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{cegt:GT1}]
+Insert smooth cutoffs in the tail decomposition. At frequency $q=|c_sv|\le1$, the differentiated untwisted smooth tail on $x\asymp D$ is $O(D^{j-1/2}(1+qD)^{-N})$ for any fixed $N$, by integration by parts. Summing below and above $D=q^{-1}$ gives $O(q^{1/2-j})$ for $j\ge1$. For the oscillatory tails, $|2\sigma\sqrt x-c_sv|\gtrsim\sqrt x$ for sufficiently large $x$ and $q\le1$. Integration on shells gains $D^{-3N/2}$ and gives bounded derivatives. Continuity at zero follows from integrability, and the smooth twist and spline preserve these estimates; integrating the $j=1$ bound $|\partial_v W_F(iv)|\le C_1|v|^{-1/2}$ from $0$ to $v$ yields $W_F(iv)-W_F(0)=O(|v|^{1/2})$ for $|v|\le1$.
+
+For $q\ge1$ consider $c_sv=q>0$ (so $|v|\ge1$ gives $q\ge c_s>1$). By the definition of the twist (\mainref{gt:3.1}), $\widetilde F(-q)=ke^{iq^3/12}\int F(u)e^{iqu}\,du$. Let $\chi_+$ be the fixed cutoff of the hypothesis ($\chi_+=1$ on $u\ge-x_0$, $\operatorname{supp}\chi_+\subset[-2x_0,\infty)$). The piece $F\chi_+$ has uniformly bounded Schwartz seminorms, so its Fourier transform and all its $q$-derivatives decay faster than any power of $q$, uniformly in the family, and the twist $e^{iq^3/12}$ costs only powers of $q$ per derivative. The piece $F(1-\chi_+)$ is supported in $u\le-x_0$, where $F(-x)(1-\chi_+(-x))=\sum_{\sigma\in\{0,\pm1\}}\tilde b_\sigma(x)e^{i\sigma4x^{3/2}/3}$ with $\tilde b_\sigma:=b_\sigma(1-\chi_+(-\cdot))\in C^\infty$, $\operatorname{supp}\tilde b_\sigma\subset[x_0,\infty)$ and $\|\tilde b_\sigma\|_{(N)}\le C_N$ uniformly in the family (Leibniz). Its contribution to $\widetilde F(-q)$ is $k\sum_\sigma I_\sigma(q;\tilde b_\sigma)$, and \mainref{cegt:GT1s} with $x_{\min}=x_0$ gives $|\partial_q^jI_\sigma(q;\tilde b_\sigma)|\le C\|\tilde b_\sigma\|_{(3j+3)}q^{-5/2-j}$; for $j\le3$ this uses $3j+3\le12$ symbol derivatives. Hence $|\partial_q^j\widetilde F(-q)|\le C_jq^{-5/2-j}$ for $q\ge1$, $j\le3$. Negative frequencies follow by conjugation for real $F$. Finally, (\mainref{e28}) gives $|\partial_v^\ell M_\psi(iv)|\le C_{\ell,m}\delta_0^\ell(1+\delta_0|v|)^{-m}\le C_{\ell,m}|v|^{-\ell}$ for $|v|\ge1$ and $m\ge\ell$. The constant spline at $\delta_0=0$ satisfies the same bounds.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{cegt:GT2a}]
+Write $u$ for $v$ and $\theta=\varsigma u$. \mainref{u1co:O4} applies since $L\le 0.002$. Put $\psi(u):=c_s\tilde v u-\pi^2u^3/36$ and $u_0:=2(3\kappa_0S)^{1/2}$, the positive zero of $\psi'$; then $34<u_0$ and $2u_0<0.1/\varsigma$ . The reference $R:=(k\beta_1/(\pi^2\xi))F_\psi(-\tilde v-\varsigma/(2c_s))$ equals $(2\pi\xi)^{-1}\int e^{i\psi(u)}e^{i\varsigma u/2}W(iu)\,du$ (the Airy inversion formula of \mainref{gt:3.1}).
+
+\emph{Outer pieces.} Let $\chi_L(\tau):=\chi(\theta(\tau)/0.18)$, where $\theta(\cdot)$ is the inverse of $\tau(\cdot)$, defined on $\tau([-0.2,0.2])\supset[-0.19,0.19]$ ($\tau(0.18)<0.19<\tau(0.2)$ by \mainref{u1co:O4}(3) and $\tau(0.2)\ge 0.95\cdot 0.2$), and $\chi_L:=0$ beyond. By \mainref{u1co:O4}(3), $1-\chi_L$ vanishes on $|\tau|\le 0.128$. Its derivatives are bounded, because $\theta'=\PhiPh'/\PhiMod'$ with $|\PhiMod'|\ge\pi^2(0.135)^2/12-0.0021>0.012$  where $\chi_L'\ne 0$.
+\begin{itemize}
+\item The main outer piece $(c^{1/3}/(2\pi\xi))\int(1-\chi_L)K_0(i\tau,\xi)W(i\tau/\varsigma)\,d\tau$: integrate by parts twice. Here $-\PhiPh'\ge 0.011$, $\PhiPh''$ and $\PhiPh'''$ are bounded \mainref{mat:P4}, and $|\partial_\tau^rW(i\tau/\varsigma)|\le C\varsigma^{5/2}|\tau|^{-5/2-r}$ for $r\le 2$ by (\mainref{cegt:eqGT1}), $|v|\ge1$ half, with $v=\tau/\varsigma$ (order $r\le 2$, uniformly in $\delta_0\in[0,2]$, so no $\delta_0$ enters). This gives $\le C\xi^{-1}c^{1/3-2}\varsigma^{5/2}=C\xi^{-1}c^{-5/2}$.
+\item The reference outer piece $(1-\chi(\varsigma u/0.18))$ lives on $|u|\ge 0.135/\varsigma\ge 2u_0$, where $|\psi'|\ge\pi^2u^2/16$ and $|\psi''|\le C|u|$. Integrate by parts twice against $e^{i\psi}$. A derivative falling on $W(iu)$ or on $1/\psi'$ costs $C|u|^{-1}$ (by (\mainref{cegt:eqGT1}), $r\le2$), and one falling on $e^{i\varsigma u/2}$ or on the cutoff costs $C\varsigma$, so the integrand is $\le C(|u|^{-17/2}+\varsigma|u|^{-15/2}+\varsigma^2|u|^{-13/2})$, and the piece is $\le C\xi^{-1}\int_{|u|\ge 0.135/\varsigma}(|u|^{-17/2}+\varsigma|u|^{-15/2}+\varsigma^2|u|^{-13/2})\,du\le C\xi^{-1}\varsigma^{15/2}=C\xi^{-1}c^{-5/2}$.
+\end{itemize}
+
+\emph{Inner difference.} Substitute $\tau=\tau(\varsigma u)$ in the inner main piece. By \mainref{u1co:O4}(2), $c\PhiPh(\tau(\varsigma u);L)=c\PhiMod(\varsigma u)=\psi(u)$, because $c^{2/3}\tilde\alpha=\kappa_0\pi^2S=c_s\tilde v$. So the inner difference is $(2\pi\xi)^{-1}\int\chi(\varsigma u/0.18)e^{i\psi(u)}\mathcal{D}(u)\,du$, where
+\begin{equation}
+\begin{aligned}\mathcal{D}(u)&:=P(u)W(iw_1(u))-e^{i\varsigma u/2}W(iu),\qquad w_1(u):=\tau(\varsigma u)/\varsigma,\\
+P(u)&:=(1-i\tau(\varsigma u))^{-1/2}e^{B_c(i\tau(\varsigma u))}\tau'(\varsigma u).\end{aligned}
+\end{equation}
+From $\tau(\theta)=\kappa_0\theta+\theta^3H(\theta)$, $\kappa_0-1\le L/4$ and $|\theta|/c=\varsigma^4|u|\le C(L+\varsigma^2u^2)$, we get for real $|\varsigma u|\le 0.18$:
+\begin{equation}|P(u)-e^{i\varsigma u/2}|\le C(L+\varsigma^2|u|^2),\qquad |w_1(u)-u|\le C(L|u|+\varsigma^2|u|^3).\label{e7}\end{equation}
+For real $|u|\ge 1$ each $u$-derivative of order $\le 3$ costs a factor $C|u|^{-1}$, by the bounds on $\partial^jH$. With (\mainref{cegt:eqGT1}) through order three (sharp: for $r=2$ the difference $W(iw_1)-W(iu)$ differentiates to $W'''$) and $|w_1|\ge 0.59|u|$ (\mainref{u1co:O4}(3)) this gives
+\begin{equation}|\partial_u^r\mathcal{D}(u)|\le C(L+\varsigma^2u^2)|u|^{-5/2-r}\qquad(r\le 2,\ |u|\ge 1).\label{e8}\end{equation}
+
+Split $\chi(\varsigma u/0.18)=\chi_z+\chi_{\mathrm{st}}+\chi_{\mathrm{far}}$ with $\chi_z(u):=\chi(2u/u_0)$, $\chi_{\mathrm{st}}(u):=\chi(u/(2u_0))-\chi(2u/u_0)$ and $\chi_{\mathrm{far}}(u):=\chi(\varsigma u/0.18)-\chi(u/(2u_0))$. Their supports are $|u|\le u_0/2$, $3u_0/8\le|u|\le 2u_0$ and $3u_0/2\le|u|\le 0.18/\varsigma$.
+\begin{itemize}
+\item \emph{Shoulders.} The shoulders outside a fixed neighbourhood of zero and inside half the saddle radius ($1\le|u|\le u_0/2$, with $\chi_z$) have $|\psi'|\gtrsim S$ ($|\psi'|\ge(3/4)c_s\tilde v\ge 7S$) and contribute $O(\xi^{-1}(L+\varsigma^2)S^{-2})$ by two integrations by parts against \eqref{e8} with smooth cutoffs (the first two derivatives of each cutoff are included in the corresponding bound).
+\item \emph{Stationary.} On $\operatorname{supp}\chi_{\mathrm{st}}$, $|\psi''|=\pi^2|u|/6\ge\pi^2u_0/16$ and $\psi'$ is monotone on each half. Van der Corput ($k=2$) with \eqref{e8} gives $\le C\xi^{-1}u_0^{-1/2}\int_{3u_0/8}^{2u_0}(L+\varsigma^2u^2)u^{-7/2}\,du\le C\xi^{-1}S^{-1/4}(\varsigma^2S)S^{-5/4}=C\xi^{-1}S^{-3/2}(\varsigma^2S)$.
+\item \emph{Far.} On $\operatorname{supp}\chi_{\mathrm{far}}$, $|\psi'|\ge(5\pi^2/108)u^2$, and $L\le C\varsigma^2u^2$, so $|\partial^r(\chi_{\mathrm{far}}\mathcal{D})|\le C\varsigma^2|u|^{-1/2-r}$. Two integrations by parts give $\le C\xi^{-1}\varsigma^2u_0^{-11/2}\le C\xi^{-1}\varsigma^2S^{-11/4}$.
+\item \emph{Near zero.} On $|u|\le2$ the odd analytic normal form of \mainref{u1co:O4} and bounds \eqref{e7} give $w_1(u)\asymp u$ on each half-axis and
+\begin{equation}
+ |\partial_u^j(w_1-u)|\lesssim (L+\varsigma^2)|u|^{1-j},
+ \quad
+ |\partial_u^j(P-e^{i\varsigma u/2})|\lesssim L+\varsigma^2
+ \quad(0\le j\le2).
+\end{equation}
+By (\mainref{cegt:eqGT1}), $W(0)=O(1)$, the H\"older bound $W(iu)-W(0)=O(|u|^{1/2})$ and the mean-value formula,
+\begin{equation}
+ |\mathcal D(0)|\lesssim L+\varsigma^2,\qquad
+ \left|\partial_u^j\big(\mathcal D(u)-\mathcal D(0)\big)\right|
+ \lesssim (L+\varsigma^2)|u|^{1/2-j}
+ \quad (0<|u|\le2,\ 0\le j\le2).
+\end{equation}
+After multiplying the main integral by $\xi$, integrating $\mathcal D(0)$ against the fixed smooth compact cutoff by parts twice with $|\psi'|\gtrsim S$ contributes $O((L+\varsigma^2)S^{-2})$. For the remainder $\mathcal D(u)-\mathcal D(0)$, the region $|u|\lesssim S^{-1}$ has absolute integral $O((L+\varsigma^2)S^{-3/2})$; on $S^{-1}\lesssim|u|\le2$, two integrations by parts with $|\psi'|\gtrsim S$ and bounded higher derivatives gain $S^{-2}$ against a second derivative with integral $O((L+\varsigma^2)S^{1/2})$, including the first two derivatives of the smooth cutoff at $S^{-1}$.
+\end{itemize}
+In the stated range $L=\pi^2\varsigma^2S$, $S\ge100$, so $\varsigma^2\le L$ and $\varsigma^2 S^{-11/4}\le LS^{-3/2}$. The two outer pieces contribute $O(c^{-5/2})$. Summation gives (\mainref{cegt:eqGT2a}), with constants depending only on the constants in (\mainref{cegt:eqGT1}), the bound on $W(0)$ and the H\"older constant at $0$, the fixed cutoff choices, and the fixed spline order and width bound. In particular only the Fourier-side conclusion of \mainref{cegt:GT1} is used.
+\end{proof}
+
+\subsection{Square-root term, symbol decay, and the band tail of the lift}\label{sec:proof-rational-lift}
+
+\begin{proof}[Proof of \mainref{u1c:U1}]
+\textbf{(1)} Put $a:=\tw$, $b:=1+\tw$ and $g(x):=e^{-ax}-e^{-bx}$, so that $\int_\R F_{\mathrm{lead}}(u)e^{\tw u}\,du=\frac{\beta_\infty(F_0)}{2\pi}\int_0^\infty x^{-3/2}g(x)\,dx$. For $\Rl\tw>0$ one integration by parts ($x^{-3/2}dx=d(-2x^{-1/2})$, $g(0)=0$) and $\int_0^\infty x^{-1/2}e^{-ax}\,dx=\sqrt\pi\,a^{-1/2}$ ($\Rl a>0$) give $\int_0^\infty x^{-3/2}g\,dx=2\int_0^\infty x^{-1/2}(be^{-bx}-ae^{-ax})\,dx=2\sqrt\pi(b^{1/2}-a^{1/2})$. Multiplying by $k\beta_\infty(F_0)/(2\pi)$ gives (1) on $\Rl\tw>0$; both sides are continuous on $\Rl\tw\ge 0$ ($F_{\mathrm{lead}}\in L^1$).
+
+\textbf{(2) Real-axis splitting.} Set $\omega_3:=e^{2\pi i/3}$ and $e_\pm:=e^{\pm i\pi/3}$. By DLMF 9.2.12~\cite{DLMF}, $\Ai(u)=e_+\Ai(\bar\omega_3 u)+e_-\Ai(\omega_3 u)$ and $\Ai'(u)=e_-\Ai'(\bar\omega_3 u)+e_+\Ai'(\omega_3 u)$. Expanding $\Ai^2$, $\Ai\Ai'$ and $(\Ai')^2$ in (\mainref{e22}) splits $F_0$ on $\C\setminus[-R_*,R_*]$ into three holomorphic summands $F_0=F_0^{\mathrm{diag}}+F_0^++F_0^-$, where $F_0^-(u):=\overline{F_0^+(\bar u)}$ and
+\begin{equation}
+\begin{aligned}
+F_0^+(u)&:=e_+^2R_{00}(u)\Ai(\bar\omega_3 u)^2+R_{01}(u)\Ai(\bar\omega_3 u)\Ai'(\bar\omega_3 u)+e_-^2R_{11}(u)\Ai'(\bar\omega_3 u)^2,\\
+F_0^{\mathrm{diag}}(u)&:=2R_{00}(u)\Ai(\bar\omega_3 u)\Ai(\omega_3 u)+R_{01}(u)[e_+^2\Ai(\bar\omega_3 u)\Ai'(\omega_3 u)+e_-^2\Ai'(\bar\omega_3 u)\Ai(\omega_3 u)]\\&\quad+2R_{11}(u)\Ai'(\bar\omega_3 u)\Ai'(\omega_3 u).
+\end{aligned}\label{e25}
+\end{equation}
+Write $u=-x$ with $x$ in the sector $\Sigma:=\{|\arg x|\le\frac\pi4,\ |x|\ge R_0\}$. There $\bar\omega_3(-x)=e^{i\pi/3}x$ and $\omega_3(-x)=e^{-i\pi/3}x$ have arguments in $[\frac{\pi}{12},\frac{7\pi}{12}]$ and $[-\frac{7\pi}{12},-\frac{\pi}{12}]$, at distance at least $\frac{5\pi}{12}$ from $\pm\pi$, so DLMF 9.7.5--9.7.6 apply with uniform constants. Since $(e^{\pm i\pi/3}x)^{3/2}=\pm ix^{3/2}$, they give $F_0^\pm(-x)=b_{\mp}(x)e^{\mp i\frac43x^{3/2}}$ with $b_\mp$ holomorphic on $\Sigma$ and $|b_\mp(x)|\le C|x|^{-3/2}$ there. In $F_0^{\mathrm{diag}}(-x)$ the exponential factors cancel identically. With $(e^{i\pi/3}x)^{-1/4}(e^{-i\pi/3}x)^{-1/4}=x^{-1/2}$, $(-1)^2(e^{i\pi/3}x)^{1/4}(e^{-i\pi/3}x)^{1/4}=x^{1/2}$, the vanishing of the leading $R_{01}$ cross term ($e_+^2e^{-i\pi/6}(-1)+e_-^2e^{+i\pi/6}(-1)=-(e^{i\pi/2}+e^{-i\pi/2})=0$, leaving $O(|x|^{-3/2})R_{01}(-x)=O(|x|^{-7/2})$) and (\mainref{e23}), this gives
+\begin{equation}
+F_0^{\mathrm{diag}}(-x)=\frac{\beta_\infty(F_0)}{2\pi}\,x^{-3/2}+R_{\mathrm{diag}}(x),\qquad|R_{\mathrm{diag}}(x)|\le C_{\mathrm{diag}}|x|^{-5/2}\qquad(x\in\Sigma).\label{e26}
+\end{equation}
+For real $x\ge 2R_0$ the disc $|z-x|\le x/2$ lies in $\Sigma$, so Cauchy's estimates give $|\partial_x^jb_\pm(x)|\le C_jx^{-3/2-j}$ and $|\partial_x^jR_{\mathrm{diag}}(x)|\le C_jx^{-5/2-j}$ there. Fix $\chi_\infty\in C^\infty(\R)$ with $\chi_\infty=0$ on $(-\infty,2R_0]$ and $\chi_\infty=1$ on $[2R_0+1,\infty)$. Define $F_{\mathrm{osc}}(-x):=\chi_\infty(x)\sum_{\sigma=\pm1}b_\sigma(x)e^{i\sigma\frac43x^{3/2}}$ for $x>0$, $F_{\mathrm{osc}}:=0$ on $[0,\infty)$, and $F_{\mathrm{rem}}:=F_0-F_{\mathrm{lead}}-F_{\mathrm{osc}}$. Then
+\begin{equation}
+F_0=F_{\mathrm{lead}}+F_{\mathrm{osc}}+F_{\mathrm{rem}},\qquad
+\begin{gathered}|\partial_x^jF_{\mathrm{rem}}(-x)|\le Cx^{-5/2-j}\ \ (x\ge 2R_0+1,\ j\le1),\\ \int_\R(1+|u|)e^{3\max(u,0)}|F_{\mathrm{rem}}(u)|\,du\le C.\end{gathered}\label{u1c:split}
+\end{equation}
+Indeed $F_{\mathrm{rem}}(-x)=R_{\mathrm{diag}}(x)+\frac{\beta_\infty(F_0)}{2\pi}e^{-x}x^{-3/2}$ for $x\ge 2R_0+1$. On $[-2R_0-1,0)$, $F_0$ and $F_{\mathrm{osc}}$ are bounded and $0\le(1-e^u)(-u)^{-3/2}\le(-u)^{-1/2}$. On $u\ge0$, $F_{\mathrm{rem}}=F_0$ is bounded on $[0,R_0]$ and $O(u^{1/2}e^{-\frac43u^{3/2}})$ beyond, by (\mainref{e22}) and DLMF 9.7.5--9.7.6. All constants are bounded by a constant times the coefficients of $F_0$.
+
+\textbf{(3) The expansion (\mainref{e24}).} Let $\Rl\tw\ge0$, $|\tw|\le3$, and write $\int_\R F_0e^{\tw u}\,du=I_{\mathrm{lead}}+I_{\mathrm{osc}}+I_{\mathrm{rem}}$ according to \eqref{u1c:split}. By (1), $kI_{\mathrm{lead}}(\tw)=\gamma_*-\gamma_*\tw^{1/2}+\gamma_*[(1+\tw)^{1/2}-1]$, and $|(1+\tw)^{1/2}-1|=|\tw|/|(1+\tw)^{1/2}+1|\le|\tw|$. Since $|e^{\tw u}-1|\le|\tw||u|e^{3\max(u,0)}$, \eqref{u1c:split} gives $|I_{\mathrm{rem}}(\tw)-I_{\mathrm{rem}}(0)|\le C|\tw|$. For $I_{\mathrm{osc}}=\sum_\sigma\int_0^\infty\chi_\infty b_\sigma e^{\Psi_\sigma}\,dx$, $\Psi_\sigma(x):=i\sigma\frac43x^{3/2}-\tw x$, we have $|\Psi_\sigma'|=|2i\sigma x^{1/2}-\tw|\ge2x^{1/2}-3\ge x^{1/2}$ on $\operatorname{supp}\chi_\infty$ ($x\ge 2R_0\ge 12$). For $\Rl\tw>0$, $I_{\mathrm{osc}}'(\tw)=-\sum_\sigma\int x\chi_\infty b_\sigma e^{\Psi_\sigma}\,dx$; one integration by parts (no boundary terms) turns this into $\sum_\sigma\int(x\chi_\infty b_\sigma/\Psi_\sigma')'e^{\Psi_\sigma}\,dx$, whose integrand is $O(x^{-2})$ as $\Psi_\sigma''=i\sigma x^{-1/2}$. So $|I_{\mathrm{osc}}'|\le C$ on $\Rl\tw>0$, $|\tw|\le 3$; as $I_{\mathrm{osc}}$ is continuous on $\Rl\tw\ge0$ ($b_\sigma\in L^1$), $|I_{\mathrm{osc}}(\tw)-I_{\mathrm{osc}}(0)|\le C|\tw|$. Adding, $k\int_\R F_0e^{\tw u}\,du=k\int_\R F_0-\gamma_*\tw^{1/2}+O(|\tw|)$. Finally $|e^{-\tw^3/12}-1|\le C|\tw|^3$ on $|\tw|\le3$ and $|\int F_0e^{\tw u}\,du|\le\int e^{3\max(u,0)}|F_0|$, which gives (\mainref{e24}).
+\end{proof}
+
+\begin{proof}[Proof of \mainref{u1c:U2}]
+For $\Omega_0\ge 1$ and $\alpha\in\R$, write $S^\alpha([\Omega_0,\infty)):=\{a\in C^\infty([\Omega_0,\infty)):\ \forall j\ge 0,\ \sup_{\Omega\ge\Omega_0}\Omega^{j-\alpha}|a^{(j)}(\Omega)|<\infty\}$.
+
+\textbf{Step 1 (Distributional twisted Fourier transforms of $\Ai^2$, $\Ai\Ai'$, and $(\Ai')^2$ on $\Omega>0$).}
+Since $F_0$ is real-valued, $\wt F_0(-\Omega)=\overline{\wt F_0(\Omega)}$ for all $\Omega\in\R$, so in (\mainref{e27}) it suffices to consider $\Omega>0$ and bound $\mathfrak t_g(\Omega):=\wt g(-\Omega)=k e^{+i\Omega^3/12}\widehat g(-\Omega)$ ($\widehat g(-\Omega)=\int_\R g(u)e^{+i\Omega u}\,du$ in $\mathcal S'(\R)$). Set $h_0:=\Ai^2$, $h_1:=\Ai\Ai'=\frac12 h_0'$, and $h_2:=(\Ai')^2=\frac12 h_0''-u h_0$ (using $\Ai''=u\Ai$).
+\begin{itemize}
+\item From the exact identity $h_0(u)=c_0\int_0^\infty\Ai(k(u+\tau))\tau^{-1/2}\,d\tau$ ($c_0=2^{-1/3}/\pi$, Appendix~\mainref{app:airy}) and $\int_\R\Ai(k(u+\tau))e^{+i\Omega u}\,du=k^{-1}e^{-i\Omega^3/12}e^{-i\Omega\tau}$, testing against any $\varphi\in C_c^\infty((0,\infty))$ gives on $\Omega>0$:
+\begin{equation}
+\mathfrak t_{h_0}(\Omega)=c_0\lim_{\epsilon\downarrow 0^+}\int_0^\infty\tau^{-1/2}e^{-(\epsilon+i\Omega)\tau}\,d\tau=c_0\sqrt\pi\,e^{-i\pi/4}\,\Omega^{-1/2}\in S^{-1/2}([\Omega_0,\infty)).
+\end{equation}
+\item Since $\widehat{h_0'}(-\Omega)=-i\Omega\widehat{h_0}(-\Omega)$, we get $\mathfrak t_{h_1}(\Omega)=-\frac i2\Omega\mathfrak t_{h_0}(\Omega)\in S^{+1/2}([\Omega_0,\infty))$.
+\item Since $\widehat{h_0''}(-\Omega)=-\Omega^2\widehat{h_0}(-\Omega)$ and $\widehat{(-u h_0)}(-\Omega)=i\partial_\Omega\widehat{h_0}(-\Omega)=i\partial_\Omega(k^{-1}e^{-i\Omega^3/12}\mathfrak t_{h_0}(\Omega))=k^{-1}e^{-i\Omega^3/12}\bl(\frac14\Omega^2\mathfrak t_{h_0}(\Omega)+i\mathfrak t_{h_0}'(\Omega)\br)$, we get on $\Omega>0$:
+\begin{equation}
+\mathfrak t_{h_2}(\Omega)=-\frac14\Omega^2\mathfrak t_{h_0}(\Omega)+i\mathfrak t_{h_0}'(\Omega)=c_0\sqrt\pi\,e^{-i\pi/4}\Bl(-\frac14\Omega^{3/2}-\frac i2\Omega^{-3/2}\Br)\in S^{+3/2}([\Omega_0,\infty)).
+\end{equation}
+\end{itemize}
+
+\textbf{Step 2 (Oscillatory Volterra inverse $\mathcal I[\cdot;z]:S^\alpha\to S^{\alpha-2}$ for $\alpha<2$).}
+For $z\in\R$ put $P_z(\Omega):=\frac1{12}\Omega^3+z\Omega$, $Q_z:=P_z'=\frac14\Omega^2+z$ and $\Omega_0(z):=\max\bl(\cs,\sqrt{8\max(1,|z|)}\br)$, so $Q_z\ge\frac18\Omega^2>0$ and $Q_z^{-1}\in S^{-2}([\Omega_0,\infty))$. For $\alpha<2$ and $f\in S^\alpha([\Omega_0,\infty))$ define
+\begin{equation}
+\mathcal I[f;z](\Omega):=-e^{+iP_z(\Omega)}\int_\Omega^\infty i f(s)e^{-iP_z(s)}\,ds\qquad(\Omega\ge\Omega_0).\label{e211}
+\end{equation}
+Since $-if e^{-iP_z}=\frac{f}{Q_z}(e^{-iP_z})'=\bl(\frac{f}{Q_z}e^{-iP_z}\br)'-\bl(\frac{f}{Q_z}\br)'e^{-iP_z}$ with $\frac{f}{Q_z}=O(s^{\alpha-2})\to 0$ and $\bl(\frac{f}{Q_z}\br)'=O(s^{\alpha-3})\in L^1$, the integral \eqref{e211} converges and
+\begin{equation}
+\mathcal I[f;z]=-\frac{f}{Q_z}+\mathcal I[\mathcal D_zf;z],\qquad\mathcal D_zf:=-i\Bl(\frac{f}{Q_z}\Br)'\in S^{\alpha-3}([\Omega_0,\infty)).
+\end{equation}
+Iterating $N:=M+1$ times ($M\ge 0$ a given derivative order) gives $\mathcal I[f;z]=-\sum_{l=0}^{N-1}(\mathcal D_z^lf)/Q_z+\mathcal I[\mathcal D_z^Nf;z]$, whose sum terms lie in $S^{\alpha-2-3l}\subset S^{\alpha-2}$. In the remainder $R_N(\Omega):=\mathcal I[\mathcal D_z^Nf;z](\Omega)$ we have $|\mathcal D_z^Nf(s)|\le C_Ns^{\alpha-3N}$; differentiating $j\le M$ times produces factors $P_z'=O(\Omega^2)$ (and lower derivatives) times $\int_\Omega^\infty s^{\alpha-3N}ds=O(\Omega^{\alpha-3N+1})$, plus boundary terms $O(\Omega^{2(j-1)+\alpha-3N})$, all bounded by $C_{N,j}\Omega^{\alpha-3(M+1)+1+2j}\le C_{N,j}\Omega^{\alpha-2-j}$. As $M$ was arbitrary, $\mathcal I[f;z]\in S^{\alpha-2}([\Omega_0,\infty))$, and $\frac{d}{d\Omega}(e^{-iP_z}\mathcal I[f;z])=if\,e^{-iP_z}$.
+
+\textbf{Step 3 (ODE integration constants and completion of (\mainref{e27})).}
+If $(u-z)g=h$ in $\mathcal S'(\R)$, then $(-i\partial_\Omega-z)\widehat g(-\Omega)=\widehat h(-\Omega)$ in $\mathcal D'(0,\infty)$, which in terms of $\mathfrak t_g(\Omega)=ke^{+i\Omega^3/12}\widehat g(-\Omega)$ is the exact linear ODE $\frac{d}{d\Omega}(e^{-iP_z(\Omega)}\mathfrak t_g(\Omega))=i\mathfrak t_h(\Omega)e^{-iP_z(\Omega)}$ on $(0,\infty)$ (so $\mathfrak t_g\in C^\infty(0,\infty)$ whenever $\mathfrak t_h\in C^\infty(0,\infty)$, bounded on $[\cs,\Omega_0]$ by continuity).
+\begin{itemize}
+\item \emph{For $f_1=\frac{\Ai^2}{u-a_1}$:} $(u-a_1)f_1=h_0$ with $\mathfrak t_{h_0}\in S^{-1/2}$, so $\mathfrak t_{f_1}(\Omega)=C_\infty e^{iP_{a_1}(\Omega)}+\mathcal I[\mathfrak t_{h_0};a_1](\Omega)$ on $[\Omega_0,\infty)$, where $\mathcal I[\mathfrak t_{h_0};a_1]\in S^{-5/2}$. Since $f_1\in L^1(\R)$, Riemann--Lebesgue gives $|\mathfrak t_{f_1}(\Omega)|=k|\widehat{f_1}(-\Omega)|\to 0$ as $\Omega\to+\infty$, forcing $C_\infty=0$ and $\mathfrak t_{f_1}\in S^{-5/2}([\Omega_0,\infty))$.
+\item \emph{For $g=G_{\theta,z_a,z_b}=\frac{\psi_\theta^2}{(u-z_a)(u-z_b)}$:} Put $g_{\mathrm{mid}}:=\frac{\psi_\theta^2}{u-z_a}$, so $(u-z_a)g_{\mathrm{mid}}=\psi_\theta^2$ and $(u-z_b)g=g_{\mathrm{mid}}$. By Step 1, $\mathfrak t_{\psi_\theta^2}=\cos^2\theta\,\mathfrak t_{h_0}-2\cos\theta\sin\theta\,\mathfrak t_{h_1}+\sin^2\theta\,\mathfrak t_{h_2}\in S^{+3/2}$. Since $\frac32<2$, Step 2 gives $\wt{\mathfrak t}_1:=\mathcal I[\mathfrak t_{\psi_\theta^2};z_a]\in S^{-1/2}$, and $\mathfrak t_{g_{\mathrm{mid}}}(\Omega)=C_{1,\infty}e^{iP_{z_a}(\Omega)}+\wt{\mathfrak t}_1(\Omega)$. Applying the second ODE with $-\frac12<2$ gives $\wt{\mathfrak t}_2:=\mathcal I[\wt{\mathfrak t}_1;z_b]\in S^{-5/2}$ and
+\begin{equation}
+\mathfrak t_g(\Omega)=C_{1,\infty}\mathcal H_1(\Omega)+C_{2,\infty}e^{iP_{z_b}(\Omega)}+\wt{\mathfrak t}_2(\Omega),\qquad\mathcal H_1(\Omega):=\begin{cases}i\Omega\,e^{iP_{z_a}(\Omega)}, & z_a=z_b,\\[4pt]\dfrac{e^{iP_{z_a}(\Omega)}}{z_a-z_b}, & z_a\ne z_b.\end{cases}
+\end{equation}
+Since $g\in L^1(\R)$, $|\mathfrak t_g(\Omega)|\to 0$ as $\Omega\to+\infty$ while $\wt{\mathfrak t}_2(\Omega)=O(\Omega^{-5/2})\to 0$. If $z_a=z_b$, $|iC_{1,\infty}\Omega+C_{2,\infty}|\to 0$ forces $C_{1,\infty}=C_{2,\infty}=0$; if $z_a\ne z_b$, $\lim_{T\to\infty}\frac1T\int_T^{2T}\bl|\frac{C_{1,\infty}}{z_a-z_b}e^{iz_a\Omega}+C_{2,\infty}e^{iz_b\Omega}\br|^2\,d\Omega=\frac{|C_{1,\infty}|^2}{|z_a-z_b|^2}+|C_{2,\infty}|^2=0$ likewise forces $C_{1,\infty}=C_{2,\infty}=0$. Hence $\mathfrak t_g=\wt{\mathfrak t}_2\in S^{-5/2}([\Omega_0,\infty))$, proving (\mainref{e27}).
+\end{itemize}
+
+\textbf{Step 4 (Proof of (\mainref{e29})--(\mainref{e210})).}
+On $\Rl w\ge 0$, $H_{\mathrm{PL}}(w):=(1+w)^{5/2}\wt F_0(i\cs w)$ is holomorphic on $\Rl w>0$, continuous on $\Rl w\ge 0$, $O(|w|^{5/2})$ (\mainref{gt:3.1}: $|\wt F_0|\le k\|F_0\|_{L^1}$ on $\overline{\mathbb H}$), and bounded on $i\R$ by (\mainref{e27}) ($r=0$) and $\|\wt F_0\|_\infty\le k\|F_0\|_{L^1}$. Since $O(|w|^{5/2})$ has exponential order $0<1$, Phragm\'en--Lindel\"of gives $|\wt F_0(i\cs w)|\le C_*(F_0)|1+w|^{-5/2}$ on $\Rl w\ge 0$. For $w_0=c^{1/3}-iv$ ($c\ge 2$), the disc $\overline{D(w_0,\frac12 c^{1/3})}\subset\{\Rl w\ge\frac12 c^{1/3}\}$ has $|1+w|\ge\frac12\sqrt{c^{2/3}+v^2}$, so Cauchy's estimates give $|\partial_v^j\wt F_0(i\cs(c^{1/3}-iv))|\le C_j^*(F_0)(c^{2/3}+v^2)^{-5/4}$ ($j\le 2$, since $c^{-j/3}\le 1$). Finally $g_{\mathrm{spl}}(z):=\frac{1-e^{-z}}{z}=\int_0^1 e^{-sz}ds$ satisfies $|g_{\mathrm{spl}}^{(l)}(z)|\le\frac{C_l}{1+|z|}$ on $\Rl z\ge 0$, so $M_\psi(w)=g_{\mathrm{spl}}(\frac{\cs\delta_0}{m}w)^m$ obeys $|\partial_w^jM_\psi(w)|\le C_{m,j}\delta_0^j(1+\delta_0|w|)^{-m}$ on $\Rl w\ge 0$. Leibniz's rule for $W(iv)$ ($|v|\ge 1$) and for $W(c^{1/3}-iv)$ yields (\mainref{e29}) and (\mainref{e210}).
+
+\textbf{Step 5 (Extension to $\RAi^{\mathrm{gen}}$).}
+For any $F_0\in\RAi^{\mathrm{gen}}$ (real entire of the form (\mainref{e22})--(\mainref{e23})), \mainref{mat:T6} yields $F_0(-x)=b_0(x)+\sum_{\sigma=\pm 1}b_\sigma(x)e^{i\sigma\frac43x^{3/2}}$ on $x\ge x_0:=R_0$ with $|\partial_x^jb_\sigma(x)|\le C_jx^{-3/2-j}$ for all $j\ge 0$. Splitting $F_0=F_0\chi_++F_0(1-\chi_+)$ with a fixed smooth cutoff $\chi_+=1$ on $u\ge -x_0$ ($\operatorname{supp}\chi_+\subset[-2x_0,\infty)$), the Schwartz piece $F_0\chi_+$ has rapidly decaying twisted transform and derivatives, while \mainref{cegt:GT1s} gives $|\partial_q^rI_\sigma(q;\tilde b_\sigma)|\le C_r\|\tilde b_\sigma\|_{(3r+3)}q^{-5/2-r}$ ($q\ge\cs>1$) for every integer $r\ge 0$. Reality gives (\mainref{e27}) for all $|\omega|\ge\cs$ and all $r\ge 0$, and Step~4 then yields $|\wt F_0(i\cs w)|\le C_*(F_0)|1+w|^{-5/2}$ on $\Rl w\ge 0$ together with (\mainref{e29})--(\mainref{e210}).
+\end{proof}
+
+\begin{proof}[Proof of \mainref{u1c:U3}(2)--(3)]
+\textbf{Step 1 (Proof of (\mainref{e313}) and the $\xi\to\infty$ tail at fixed $c\ge 2$).}
+Use the absolutely convergent edge representation (\mainref{e314}), already established in \mainref{u1c:U3}(1) by \mainref{ceo:O11ak}. This is the Mellin line $z=c(1-i\tau)$; the opposite endpoint $z=0$ is not part of the argument.
+Assume either \textbf{(i)} $\Seff(\xi)\ge S_1\ge 16$ and $c\ge C_2\delta_0^{-6m/(2m-3)}\ge 2000$, or \textbf{(ii)} $c\ge 2$ is fixed and $L=\log(\pi^2\xi)\ge 6$. In both cases (\mainref{e36}) satisfies $\varsigma=c^{-1/3}\le\frac14\tau_*(\xi)$. Fix an even $\chi_0\in C_c^\infty(\R)$ with $0\le\chi_0\le 1$, $\chi_0\equiv 1$ on $[-\frac12,\frac12]$, $\operatorname{supp}\chi_0\subset[-1,1]$, put $\chi_\xi(\tau):=\chi_0(\tau/\tau_*(\xi))$, and split (\mainref{e314}) into three pieces:
+\begin{itemize}
+\item \emph{Piece A (Outer integral $1-\chi_\xi(\tau)$, supported on $|\tau|\ge\frac12\tau_*(\xi)$, i.e.\ $|v|\ge v_1:=\frac{\tau_*(\xi)}{2\varsigma}\ge 2$):}
+Using $|K_0(i\tau,\xi)|\le e^{1/12}<2$, (\mainref{e29})--(\mainref{e210}) ($r=0$), and $c^{1/3}d\tau=dv$, the outer integral is bounded by
+\begin{equation}
+\frac{C_m}{\xi}\int_{v_1}^\infty v^{-5/2}(1+\delta_0 v)^{-m}\,dv\le\frac{C_m'}{\xi}\,\delta_0^{-m}v_1^{-m-3/2}.
+\end{equation}
+If $0<L\le 1$, $v_1=\frac12 \Seff^{1/2}$, giving $\frac{C_m''}{\xi}\delta_0^{-m}\Seff^{-(2m+3)/4}=\frac1\xi(\pi^2\Seff)^{-3/2}\cdot O_m(\delta_0^{-m}\Seff^{-(2m-3)/4})$. If $L>1$, $v_1=\frac{c^{1/3}}{2\pi}e^{(L-1)/2}$ while $(\pi^2\Seff)^{-3/2}=c^{-1}L^{-3/2}$, so the ratio to $\frac1\xi(\pi^2\Seff)^{-3/2}$ is $O_m\bl(\delta_0^{-m}c^{-(2m-3)/6}L^{3/2}e^{-\frac{2m+3}{4}(L-1)}\br)$, which tends to $0$ as $L\to\infty$ at fixed $c\ge 2$ and is uniformly $\le C_m'''\delta_0^{-m}c^{-(2m-3)/6}$ for all $L>1$.
+
+\item \emph{Piece B (Smooth dual term $-\chi_\xi(\tau)W(c^{1/3}-i\tau/\varsigma)$ on $[-\tau_*,\tau_*]$):}
+Put $g_K(\tau):=(1-i\tau)^{-1/2}e^{B_c(i\tau)}$ and $h_{\mathrm{dual}}(\tau):=\chi_\xi g_KW(c^{1/3}-i\tau/\varsigma)\in C_c^\infty([-\tau_*,\tau_*])$. By (\mainref{e37}), $\PhiPh'\ge\frac12L$ on $[-\tau_*,\tau_*]$, so two integrations by parts in $\tau$ (no boundary terms) turn $\int_\R e^{ic\PhiPh}h_{\mathrm{dual}}\,d\tau$ into $\frac1{(ic)^2}\int e^{ic\PhiPh}\partial_\tau\bl[\frac1{\PhiPh'}\partial_\tau\bl(\frac{h_{\mathrm{dual}}}{\PhiPh'}\br)\br]d\tau$. To track the rescaling in these derivatives, write $w_0=c^{1/3}(1-i\tau)$. The unsmoothed bound of \mainref{u1c:U2}(2) and $|M_\psi(w)|\le1$ on $\operatorname{Re}w\ge0$ give $|W(w)|\le C|1+w|^{-5/2}$. On the disc of radius $c^{1/3}/2$ about $w_0$, $|1+w|\ge|w_0|/2$. Cauchy's estimates (including the factors $c^{j/3}$ from the chain rule) therefore yield
+\[
+ |\partial_\tau^j W(w_0)|\le C_j c^{-5/6}(1+\tau^2)^{-5/4},
+ \qquad 0\le j\le2.
+\]
+Together with (\mainref{e31}) this bounds the first two derivatives of $g_K W(w_0)$ by $Cc^{-5/6}(1+\tau^2)^{-3/2}$, uniformly in the spline width. For $0<L\le1$, $\tau_*\asymp\sqrt L$, so $\|h_{\rm dual}^{(j)}\|_1\le Cc^{-5/6}L^{(1-j)/2}$ for $j\le2$, and $|\PhiPh''|\le C\sqrt L$, $|\PhiPh'''|\le C$ on the support. For $L\ge1$, $\tau_*\ge1/\pi$ and these three $L^1$ norms are $O(c^{-5/6})$, with both phase derivatives bounded. Expanding the twice-integrated amplitude, its four terms have denominators $\PhiPh'^2,\PhiPh'^3,\PhiPh'^3,\PhiPh'^4$ and numerators $h_{\rm dual}'',\,3h_{\rm dual}'\PhiPh'',\,h_{\rm dual}\PhiPh''',\,3h_{\rm dual}(\PhiPh'')^2$ in absolute value. Thus after restoring the factor $c^{1/3}/(2\pi\xi)$ the contribution is bounded by
+\[
+ C\xi^{-1}c^{-5/2}
+ \begin{cases} L^{-5/2},&0<L\le1,\\ L^{-2},& L\ge1.\end{cases}
+\]
+Dividing by $\xi^{-1}c^{-1}L^{-3/2}$ gives respectively $O(c^{-3/2}L^{-1})$ and $O(c^{-3/2}L^{-1/2})$. With $L=\pi^2c^{-2/3}\Seff$, these are $O(\Seff^{-1})$ and $O(\Seff^{-1/2})$, and the latter tends to zero also at fixed $c$ as $L\to\infty$.
+
+\item \emph{Piece C (Cut-off main term $\chi_\xi(\tau)W(i\tau/\varsigma)$ on $[-\tau_*,\tau_*]$):}
+Substitute $\tau=\varsigma v$ ($c^{1/3}d\tau=dv$) and put $v_*:=\tau_*(\xi)/\varsigma\ge4$ and $A:=\pi^2\Seff(\xi)=c\varsigma L$. The piece is $I_C:=(2\pi\xi)^{-1}\int_\R\chi_0(v/v_*)K_0(i\varsigma v,\xi)W(iv)\,dv$. Write $K_0(i\varsigma v,\xi)W(iv)=g(v)e^{i\psi(v)}\wt F_0(-\cs v)$ with
+\begin{equation}
+g(v):=(1-i\varsigma v)^{-1/2}e^{B_c(i\varsigma v)}M_\psi(iv),\qquad\psi(v):=c\PhiPh(\varsigma v;L)=Av-\tfrac{\pi^2}{36}v^3-ic\wt R_5(i\varsigma v)\in\R
+\end{equation}
+($c\varsigma^3=1$; $\wt R_5(i\tau)\in i\R$ by \mainref{mat:T4}(b)). By (\mainref{e31}) and $|\partial_w^jM_\psi(w)|\le C_{m,j}\delta_0^j$ (proof of \mainref{u1c:U2}, Step~4), $g(0)=1$ and $|g|+|g'|+|g''|\le C$ on $\R$, uniformly in $\delta_0\in(0,4]$ and $c\ge2$. On $|v|\le v_*$, (\mainref{e37}) and \mainref{mat:T4}(d) give
+\begin{equation}
+\psi'(v)\ge\tfrac12A,\qquad|\psi''(v)|\le\min\Bl(\tfrac{\pi^2}{6}|v|,\ \frac{c^{2/3}}{|v|}\Br),\qquad|\psi'''(v)|\le\tfrac{\pi^2}{3}.\label{u1c:psibd}
+\end{equation}
+Since $\cs^3/12=\pi^2/36$, $\wt F_0(-\cs v)=ke^{i\frac{\pi^2}{36}v^3}\int_\R F_0(u)e^{i\cs vu}\,du$, so the cubic part of $\psi$ cancels against the twist: $e^{i\psi(v)}e^{i\frac{\pi^2}{36}v^3}=e^{iAv}e^{c\wt R_5(i\varsigma v)}$, the second factor being unimodular.
+\begin{enumerate}
+\item \emph{Subtraction of the branch point.} Fix an even $\chi_1\in C_c^\infty((-1,1))$ with $\chi_1=1$ on $[-\frac12,\frac12]$, and put
+\begin{equation}
+G_{\mathrm{sm}}(v):=\wt F_0(-\cs v)+\gamma_0(iv)^{1/2}e^{i\frac{\pi^2}{36}v^3}\chi_1(v),\qquad\gamma_0=\cs^{1/2}\gamma_*.
+\end{equation}
+For $|v|\ge1$, $G_{\mathrm{sm}}(v)=\wt F_0(-\cs v)$ and $|\partial_v^rG_{\mathrm{sm}}|\le C|v|^{-5/2-r}$ ($r\le2$) by (\mainref{e27}). For $|v|\le1$ put $q:=\cs v\in[-\cs,\cs]$ ($\cs<1.49$) and insert the splitting (\ref{u1c:split}) into $\int F_0(u)e^{iqu}\,du$. By \mainref{u1c:U1}(1) at $\tw=iq$, $k\int F_{\mathrm{lead}}e^{iqu}du=\gamma_*(1+iq)^{1/2}-\gamma_0(iv)^{1/2}$, so
+\begin{equation}
+G_{\mathrm{sm}}(v)=e^{i\frac{\pi^2}{36}v^3}\Bl[\gamma_*(1+i\cs v)^{1/2}-\gamma_0(1-\chi_1(v))(iv)^{1/2}+k\mathfrak f_{\mathrm{osc}}(\cs v)+k\mathfrak f_{\mathrm{rem}}(\cs v)\Br],
+\end{equation}
+where $\mathfrak f_\bullet(q):=\int_\R F_\bullet(u)e^{iqu}\,du$. The first two terms are smooth on $[-1,1]$. $\mathfrak f_{\mathrm{osc}}\in C^2([-\cs,\cs])$: in $\mathfrak f_{\mathrm{osc}}=\sum_\sigma\int\chi_\infty b_\sigma e^{i(\sigma\frac43x^{3/2}-qx)}dx$ the phase derivative has modulus $\ge2x^{1/2}-\cs\ge x^{1/2}$ on $\operatorname{supp}\chi_\infty$; integrate by parts twice, each time gaining $x^{-3/2}$ uniformly in $|q|\le\cs$, and then differentiate under the integral, which leaves integrands $O(x^{r-9/2})$ for $r\le2$. $\mathfrak f_{\mathrm{rem}}\in C^1(\R)$ by the first-moment bound in (\ref{u1c:split}), and it is $C^2$ off $q=0$ with $|\mathfrak f_{\mathrm{rem}}''(q)|\le C|q|^{-1/2}$ for $0<|q|\le\cs$: split $\int u^2F_{\mathrm{rem}}e^{iqu}du$ at $u=-X$, $X:=\max(2R_0+1,|q|^{-1})$; the part $u>-X$ is at most $C+C\int_1^Xx^{-1/2}dx\le C|q|^{-1/2}$, and the part $u<-X$, integrated by parts once in $x=-u$ before differentiating in $q$ (the resulting integral and its $q$-derivative converge absolutely for $q\ne0$, so $\mathfrak f_{\mathrm{rem}}'$ is differentiable there), is at most $|q|^{-1}(X^2|F_{\mathrm{rem}}(-X)|+\int_X^\infty|\partial_x(x^2F_{\mathrm{rem}}(-x))|dx)\le C|q|^{-1}X^{-1/2}\le C|q|^{-1/2}$ by (\ref{u1c:split}). Hence $G_{\mathrm{sm}}\in C^1(\R)$, $G_{\mathrm{sm}}'$ is absolutely continuous, and $|G_{\mathrm{sm}}''(v)|\le C|v|^{-1/2}$ on $0<|v|\le1$.
+\item \emph{The smooth part.} Put $a(v):=\chi_0(v/v_*)g(v)G_{\mathrm{sm}}(v)$, supported in $|v|\le v_*$. Then $|a|+|a'|\le C$ and $|a''|\le C|v|^{-1/2}$ on $|v|\le1$, and $|a|+|a'|+|a''|\le C|v|^{-5/2}$ on $|v|\ge1$ ($|\chi_0^{(j)}(v/v_*)|v_*^{-j}\le C$). Two integrations by parts against $e^{i\psi}$ (no boundary terms) give
+\begin{equation}
+\Bl|\int_\R a e^{i\psi}dv\Br|\le\int_\R\Bl(\frac{|a''|}{\psi'^2}+\frac{3|a'||\psi''|}{|\psi'|^3}+\frac{|a||\psi'''|}{|\psi'|^3}+\frac{3|a|\psi''^2}{\psi'^4}\Br)dv.
+\end{equation}
+By \eqref{u1c:psibd} the first three terms are $O(A^{-2})$ (using $\int|a'||v|\,dv\le C$). In the last, $\psi''^2/\psi'^4\le(4/A^2)(\psi''/\psi')^2$ with $(\psi''/\psi')^2\le\pi^4v^2/(9A^2)$, and also $\le4/(Lv)^2$ since $c^{2/3}/A=1/L$. If $L\le1$, $v_*=\Seff^{1/2}$ and $\int_{|v|\le v_*}|a|v^2dv\le C\Seff^{1/4}$, giving $O(A^{-4}\Seff^{1/4})$; if $L>1$, $\int_{|v|\ge1}|a|v^{-2}dv\le C$ gives $O(A^{-2})$. Hence the smooth part of $I_C$ is $O(\xi^{-1}A^{-2})$.
+\item \emph{The branch term.} As $v_*\ge2$, $\chi_0(v/v_*)=1$ on $\operatorname{supp}\chi_1$, so the remaining part of $I_C$ is
+\begin{equation}
+I_{\mathrm{br}}:=\frac{-\gamma_0}{2\pi\xi}\int_\R\chi_1(v)H_c(v)(iv)^{1/2}e^{iAv}\,dv,\qquad H_c(v):=g(v)e^{c\wt R_5(i\varsigma v)}.
+\end{equation}
+Since $h_{\mathrm{th}}$ (\mainref{mat:T4}(b)) is real-analytic and even with $h_{\mathrm{th}}(x)=O(x^4)$, $c\wt R_5(i\varsigma v)=\varsigma^2v^5\rho(\varsigma v)$ with $\rho$ smooth on $[-1,1]$ ($|\varsigma v|\le2^{-1/3}$); hence $H_c(0)=1$ and $|H_c|+|H_c'|+|H_c''|\le C$ on $[-1,1]$. So $\varphi:=\chi_1H_c\in C^2(\R)$ vanishes off $[-1,1]$, $\varphi(0)=1$ and $|\varphi|+|\varphi'|+|\varphi''|\le C$, and the branch integral below gives, for $A\ge 1$,
+\begin{equation}
+\int_\R\varphi(v)(iv)^{1/2}e^{iAv}\,dv=-\sqrt\pi\,A^{-3/2}+O(A^{-2}).
+\end{equation}
+\emph{Branch integral.} Let $\varphi\in C^2(\R)$ vanish off $[-1,1]$ with $|\varphi|,|\varphi'|,|\varphi''|\le M$, and let $|a|\ge1$. Then $\int_0^\infty\varphi(t)\sqrt t\,e^{iat}dt=\frac{i}{2a}\varphi(0)\sqrt{\pi/(-ia)}+O(Ma^{-2})$ (principal root). Indeed, one integration by parts (no boundary terms, since $\varphi\sqrt t$ vanishes at $0$ and $\infty$) gives
+\begin{equation}
+\int_0^\infty\varphi\sqrt t\,e^{iat}dt=\frac ia\Bigl[\int_0^\infty\varphi'\sqrt t\,e^{iat}dt+\frac12\int_0^\infty\varphi\,t^{-1/2}e^{iat}dt\Bigr].
+\end{equation}
+The first integral is $O(M/|a|)$ by one more integration by parts, as $\varphi''\sqrt t+\tfrac12\varphi't^{-1/2}\in L^1(0,1)$. For the second write $\varphi=\varphi(0)e^{-t}+\psi$. The substitution $t=x^2$ and the Gaussian integral give $\int_0^\infty t^{-1/2}e^{-(1-ia)t}dt=\sqrt{\pi/(1-ia)}$. Since $|\psi(t)|\le2Mt$, the function $\psi t^{-1/2}$ vanishes at $0$ and has derivative in $L^1(0,\infty)$ of norm $O(M)$, so one integration by parts bounds $\int_0^\infty\psi t^{-1/2}e^{iat}dt$ by $O(M/|a|)$. Finally $|\sqrt{\pi/(1-ia)}-\sqrt{\pi/(-ia)}|\le\frac12\sqrt\pi|a|^{-3/2}$ (mean value theorem along $[-ia,1-ia]$). For $\int_{-\infty}^0$ substitute $v\mapsto-v$, which replaces $\varphi$ by $\varphi(-\cdot)$ and $a$ by $-a$. Since $(iv)^{1/2}=e^{\pm i\pi/4}|v|^{1/2}$ for $\pm v>0$, $\sqrt{\pi/(\mp iA)}=e^{\pm i\pi/4}\sqrt{\pi/A}$ and $e^{\pm i\pi/2}=\pm i$, the two main terms are each $-\frac12\sqrt\pi\varphi(0)A^{-3/2}$.
+
+Therefore, with $\gamma_0=\cs^{1/2}\gamma_*$,
+\begin{equation}
+I_{\mathrm{br}}=\frac{\gamma_0}{2\sqrt\pi\,\xi}A^{-3/2}+O(\xi^{-1}A^{-2})=\frac{\gamma_0}{2\sqrt\pi\,\xi}(\pi^2\Seff(\xi))^{-3/2}\bl(1+O(\Seff^{-1/2})\br).
+\end{equation}
+\end{enumerate}
+All constants here depend only on $F_0$ (through a bounded family) and $m$, not on $\delta_0\in(0,4]$, $c\ge2$ or $\xi$, and only $v_*\ge2$ was used. So $I_C=\frac{\gamma_0}{2\sqrt\pi\,\xi}(\pi^2\Seff)^{-3/2}(1+O_m(\Seff^{-1/2}))$, and the relative error tends to $0$ as $L\to\infty$ at fixed $c\ge2$.
+\end{itemize}
+Choosing $C_1(F_0,m),C_2(F_0,m)$ large enough makes $|\mathcal E_{\mathrm{tail}}(\xi,c)|\le\frac12$ on $\Seff\ge S_1$, proving (\mainref{e313}) and the fixed-$c$ tail as $\xi\to\infty$.
+
+\textbf{Step 2 (Proof of (2): Airy-window limit and (\mainref{e312})).}
+For $F_\psi(u):=\int_0^{\delta_0}F_0(u+t)\psi_m(t)\,dt$, left-translation $t\ge 0$ preserves $e(u+t)\le e(u)$ (Appendix~\mainref{app:airy}), so $F_\psi\in\mathcal G$ with $\wt F_\psi(\omega)=W(-i\omega/\cs)$ on $\omega\in\R$. For $u\le u_0-\delta_0$ and $t\in[0,\delta_0]$, (\mainref{e38}) and $\int_0^{\delta_0}\psi_m=1$ give the two-sided $(1+|u|)^{-3/2}$ bounds on $F_\psi(u)$. In (\mainref{e314}), substitute $\tau=\varsigma v$:
+\begin{itemize}
+\item For fixed $s\in\R$ and $\xi_c=\frac1{\pi^2}+\varsigma^2 s$, $c\PhiMel(i\varsigma v;\xi_c)\to-i\frac{\pi^2}{36}v^3+i\pi^2sv$ pointwise while $|K_0(i\varsigma v,\xi_c)|\le 2$ and $|W(iv)|\in L^1(\R)$, so dominated convergence and \mainref{gt:3.1} yield (\mainref{e311}), uniformly for $s$ on compact sets since the pointwise kernel convergence is uniform there and the same integrable majorant works. The reflected integral tends uniformly to zero by (\mainref{e210}) with $r=0$.
+\item For $S:=\Seff(\xi)\ge s_{\min}$: (\mainref{e210}) ($r=0$) gives $\int_\R|K_0(i\varsigma v,\xi)W(c^{1/3}-iv)|\,dv\le C_m\delta_0^{-m}c^{-(2m+3)/6}$; $|e^{B_c(i\varsigma v)}-1|\le\frac Cc$ and $\int_\R|W(iv)|\,dv\le C(F_0)$ give $O(c^{-1})$; writing $A:=(1-i\varsigma v)^{-1/2}$, $A_1:=1+\frac12 i\varsigma v$, and $B:=e^{c\wt R_5(i\varsigma v)}$, (\mainref{e34}) gives $|AB-A_1|\le 2\varsigma^2|v|^5+\frac38\varsigma^2v^2$, and multiplying by $|W(iv)|\le C(F_0)(1+|v|)^{-5/2}(1+\delta_0|v|)^{-m}$ ($m\ge 4$) gives $O(c^{-2/3}\delta_0^{-7/2})$; finally $\frac{1}{2\pi\xi}\int_\R e^{i(-\frac{\pi^2}{36}v^3+\pi^2Sv)}(1+\frac12 i\varsigma v)W(iv)\,dv=\frac{k\beta_1}{\pi^2\xi}F_\psi(-\beta_1S)-\frac{\varsigma k\beta_1^2}{2\pi^4\xi}F_\psi'(-\beta_1S)$, and integrating $F_\psi'(u)=-\int_0^{\delta_0}F_0(u+t)\psi_m'(t)\,dt$ bounds $|F_\psi'(-\beta_1S)|\le C_mC_{\mathrm{fl}}\delta_0^{-1}(1+S)^{-3/2}$, proving (\mainref{e312}).
+\end{itemize}
+\end{proof}
+
+\subsection{High-band, cubic-phase, and window estimates}\label{sec:proof-band-estimates}
+
+\begin{proof}[Proof of \mainref{u1co:O3}]
+\emph{(1)} We first prove (\mainref{u1co:dual-phase}). Use the cutoffs at $\tau_0=\tau_0(L)$ from Section~\mainref{sec:u1c}. On the middle part the second-derivative test and \mainref{mat:P3} (\mainref{mat:T4}(e)) give $CA[c\tau_0/(1+\tau_0^2)]^{-1/2}(1+\tau_0)^{-2}$, since the $L^1$ norm of the differentiated cutoff amplitude is at most $CA(1+\tau_0)^{-2}$. For $0<L\le1$, $\tau_0\asymp\sqrt L$. On the inner and outer parts $|\PhiPh'|\gtrsim L$ by \mainref{mat:P2}. On each half-axis $\PhiPh'$ is monotone, so the variation of $1/\PhiPh'$ on each of these pieces is $O(L^{-1})$. One integration by parts bounds them by $CA/(cL)\le CA c^{-1/2}L^{-1/4}$ since $cL^{3/2}\ge1$. The same argument gives $O(Ac^{-1/2})$ on any fixed compact interval of $L>0$ (using $c\ge1$).
+
+For large $L$, split the nonstationary pieces also at $T=e^{L/2}$, with a smooth transition from $T$ to $2T$. By \mainref{mat:P4}, $\PhiPh'\ge L/2-O(1)$ on $|\tau|\le2T$, which lies in the inner region for sufficiently large $L$ by \mainref{mat:P1}. Two integrations by parts there give $CAc^{-2}L^{-2}$, using \mainref{mat:P4} and the integrable derivative bounds on the cutoff amplitude. On $|\tau|\ge T$ the nonstationary parts have $|\PhiPh'|\gtrsim1$ by \mainref{mat:P2}, and one integration with monotonicity gives $CAc^{-1}T^{-2}$ there. The middle-part bound is $O(Ac^{-1/2}\tau_0^{-3/2})$. Using $c\ge1$ (so $c^{-2}L^{-2}\le c^{-1/2}L^{-3/2}$ and $c^{-1}T^{-2}\le c^{-1/2}L^{-3/2}$ for large $L$), these estimates imply (\mainref{u1co:dual-phase}).
+
+For $I_{\rm dual}$ put $b=c_s\delta_0/(m\varsigma)$. When $\delta_0/\varsigma\le1$, include the spline in $a$: its first two $\tau$-derivatives are bounded and \mainref{u1co:O2} and (\mainref{e31}) give $A=Cc^{-5/6}$. Otherwise expand
+\begin{equation}
+ M_\psi(\varsigma^{-1}(1-i\tau))
+ =b^{-m}(1-i\tau)^{-m}\sum_{j=0}^m(-1)^j\binom mj e^{-jb}e^{ijb\tau}.
+\end{equation}
+Each exponential changes $L$ to $L_j=L+jb/c\ge L$. With $(1-i\tau)^{-m}$ included in $a$, the same bound $A=Cc^{-5/6}$ holds, and the sum of coefficient moduli is at most $2^m b^{-m}$. Since the right side of (\mainref{u1co:dual-phase}) decreases as $L$ increases and $S\ge1$ implies $cL^{3/2}\ge1$, the prefactor $c^{1/3}/(2\pi\xi)$ gives (\mainref{e3}) in both cases.
+
+\emph{(2)} Since $c\ge 8K^3\ge K^3/M_1$ and $L\ge\pi^2M_1K^{-2}$, we have $\pi^2K/(2c)\le L/2$. Split $I_{\mathrm{main}}[F]$ with $\chi_\xi(\tau):=\chi_0(\tau/\tau_*(L))$ as in Step~1 of the proof of \mainref{u1c:U3}(3) above. Piece C of that step gives, uniformly in $\delta_0\in(0,4]$ and over the bounded family, that the $\chi_\xi$-part equals $\mathcal{A}_F(\xi)(1+O(S^{-1/2}))$; here $\mathcal{A}_F\ge c(\beta_{\min})\xi^{-1}(\pi^2S)^{-3/2}$. For the $(1-\chi_\xi)$-part:
+\begin{itemize}
+\item \emph{Expansion.} On $|\tau|\ge\tau_*/2$, expand $M_\psi(i\tau/\varsigma)=(i\kappa'\tau)^{-m}\sum_j(-1)^j\binom mj e^{-ij\kappa'\tau}$, with $\kappa':=c_s\delta_0/(m\varsigma)=\pi^2K/(2m)$. Then $e^{-ij\kappa'\tau}e^{ic\PhiPh(\tau;L)}=e^{ic\PhiPh(\tau;L'_j)}$ with $L'_j:=L-j\kappa'/c\in[L/2,L]$.
+\item \emph{Amplitude bounds.} The amplitude $b(\tau):=(1-\chi_\xi)(\kappa'\tau)^{-m}(1-i\tau)^{-1/2}e^{B_c(i\tau)}\tilde F(-c_s\tau/\varsigma)$ satisfies $|\partial_\tau^rb|\le CK^{-m}\varsigma^{5/2}|\tau|^{-m-5/2-r}(1+|\tau|)^{-1/2}$ for $r\le 1$, by (\mainref{e27}), since $|c_s\tau/\varsigma|\ge c_s$, together with $|e^{B_c(i\tau)}|\le e^{1/(6c)}$ ((\mainref{e31})) and $|\partial_\tau B_c(i\tau)|=c|B_{\mathrm{Bin}}'(c(1-i\tau))|\le\frac12(1+\tau^2)^{-1/2}\le\frac12|\tau|^{-1}$ (integrating $B_{\mathrm{Bin}}'(w)=-\int_0^\infty t\mu_{\mathrm{Bin}}(t)e^{-tw}\,dt$ by parts once, since $t\mu_{\mathrm{Bin}}(t)$ increases from $0$ to $\frac12$).
+\item \emph{Pieces.} Split at $\tilde\tau:=\tau_0(L'_j)\ge\tau_0(L/2)$ as in (1). By \mainref{mat:P1}, $\tilde\tau\ge 0.77L^{1/2}$ for $L\le 1$, and $\tilde\tau\ge\tau_0(L/2)$ grows like $e^{L/2}$ for $L>2$. Multiplying by $c^{1/3}/(2\pi\xi)$ and comparing with $\mathcal{A}_F\asymp\xi^{-1}c^{-1}L^{-3/2}$:
+\begin{itemize}
+\item Middle (van der Corput, $k=2$): $\le C(K\tilde\tau)^{-m}\tilde\tau^{-3}L^{3/2}\mathcal{A}_F\le C(K\tilde\tau)^{-m}\mathcal{A}_F$ for $L\le 1$, and $\le CK^{-m}e^{-(m+1)L/2}L^{3/2}\mathcal{A}_F$ for $L>1$.
+\item Inner, on $\tau_*/2\le|\tau|\le\tilde\tau/2$ (one integration by parts; $\PhiPh'\ge\nu(L/2)$, $\int|\PhiPh''|\le 2L$): $\le C(K\tau_*)^{-m}S^{-3/4}\mathcal{A}_F$ for $L\le 1$, and $\le CK^{-m}c^{-1/2}\mathcal{A}_F$ for $L>1$.
+\item Outer (one integration by parts, \mainref{mat:P2}): $\le C(K\tilde\tau)^{-m}S^{-3/4}\mathcal{A}_F$ for $L\le 1$, and $\le CK^{-m}c^{-1/2}\mathcal{A}_F$ for $L>1$.
+\end{itemize}
+For $L\le 1$, $K\tilde\tau\ge K\tau_*=K\sqrt L/\pi\ge M_1^{1/2}$. For $L>1$, $(K\tau_*)^{-m}\le\pi^mK^{-m}$. This proves (\mainref{e4}), and the same $(1-\chi_\xi)$ bounds give the fixed-$(K,L_0)$ bound.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of \mainref{u1co:O4}]
+(1) Put $R_5(\tau):=\PhiPhL(\tau)-L\tau+\pi^2\tau^3/36=\int_0^\tau h_{\mathrm{th}}(\pi u/2)\,du\in(0,\pi^4\tau^5/600]$ for $0<\tau\le 2/\pi$ (\mainref{mat:T4}(b)).
+\begin{itemize}
+\item Lower bound: $L\tau-\pi^2\tau^3/36$ is maximal at $\tau_A:=(2\sqrt 3/\pi)L^{1/2}$, with value $(4\sqrt 3/(3\pi))L^{3/2}$, and $\PhiPhL(\tau_0)\ge \PhiPhL(\tau_A)$ exceeds this value. So $\kappa_0>1$.
+\item Upper bound: $\PhiPh'(\tau)\le L-(\pi^2\tau^2/12)(1-\pi^2\tau^2/10)$ is negative at $\tau=0.065$. So $\tau_0<0.065$, and then $\tau_0\le 1.105L^{1/2}$ . Hence $\PhiPhL(\tau_0)\le(4\sqrt 3/(3\pi))L^{3/2}+(\pi^4/600)\tau_0^5\le(4\sqrt 3/(3\pi))L^{3/2}(1+0.365L)$ , and $\kappa_0\le(1+0.365L)^{2/3}\le 1+L/4$.
+\end{itemize}
+
+(2) \emph{Reduction to a fixed point.} Write $\PhiPhL(\tau)=L\tau-\frac{\pi^2}{36}\tau^3+\rho(\tau)$, $\rho(\tau)=\sum_{n\ge2}(-1)^nc_n(\frac\pi2)^{2n}\frac{\tau^{2n+1}}{2n+1}$ ($|\tau|<1$), where $\log\frac{\tan z}{z}=\sum_{n\ge1}c_nz^{2n}$, $c_n=\frac{2^{2n}(2^{2n}-2)|B_{2n}|}{(2n)!\,2n}>0$ (\mainref{mat:T3}(1)); as $|B_{2n}|=2(2n)!\zeta(2n)/(2\pi)^{2n}$, $c_n(\frac\pi2)^{2n}\le\zeta(2n)/n\le2/n$. Put $\sigma_0:=\tau_0/\theta_0$. By \mainref{mat:P1}, $\tau_0>\frac{2\sqrt3}{\pi}L^{1/2}$, and $\theta_0=\frac{2\sqrt3}{\pi}(\kappa_0L)^{1/2}$ with (1), so $\sigma_0\ge(1+L/4)^{-1/2}\ge1-L/8$. Conversely $L=m(\tau_0)\ge\frac{x^2}3-\frac2{15}x^4$ at $x=\frac\pi2\tau_0\le1$ (\mainref{mat:T4}(b)), and $\tau_0\le1.105L^{1/2}$ give $\tau_0^2\le\frac{12}{\pi^2}(L+1.212L^2)$, so $\sigma_0\le1+0.606L$ . Set $\widehat\Phi(\theta):=\PhiPhL(\sigma_0\theta)$. Both $\widehat\Phi$ and $\PhiMod$ are odd, holomorphic on $|\theta|<1/\sigma_0$, and agree with vanishing first derivatives at $\theta=\pm\theta_0$. So $\widehat\Phi-\PhiMod$ vanishes to at least first order at $0$ and at least second order at $\pm\theta_0$, and
+\begin{equation}
+\mathcal F(\theta):=\frac{\widehat\Phi(\theta)-\PhiMod(\theta)}{\theta(\theta^2-\theta_0^2)^2}=\frac{(L\sigma_0-\tilde\alpha)\theta-\frac{\pi^2}{36}(\sigma_0^3-1)\theta^3+\rho(\sigma_0\theta)}{\theta(\theta^2-\theta_0^2)^2}
+\end{equation}
+is even and holomorphic on $|\theta|<1/\sigma_0$, real on the real part of this disc. We bound $\mathcal F$ analytically on $|\theta|=1/4$ and then use the maximum principle. The bounds on $\sigma_0$ and $\tilde\alpha$ imply
+\[
+-\tfrac38L^2\le L\sigma_0-\tilde\alpha\le0.606L^2,\qquad
+0.99975\le\sigma_0\le1.001212.
+\]
+Consequently $|L\sigma_0-\tilde\alpha|<0.0000025$ and $(\pi^2/36)|\sigma_0^3-1|<0.001$. Set $T=1.001212/4=0.250303$ and $d_n=c_n(\pi/2)^{2n}/(2n+1)$. The Bernoulli formula gives $d_2=7\pi^4/7200$, $d_3=31\pi^6/635040$, and $d_n\le2/(n(2n+1))\le1/18$ for $n\ge4$. Since $|\sigma_0\theta|\le T<1$,
+\[
+|\rho(\sigma_0\theta)|\le d_2T^5+d_3T^7+\frac{T^9}{18(1-T^2)}<0.0000962.
+\]
+Also $\theta_0^2\le12L(1+L/4)/\pi^2<0.0025$, so on $|\theta|=1/4$ the denominator has modulus at least $\frac14(1/16-0.0025)^2=0.0009$. The triangle inequality and the maximum principle therefore give
+\begin{equation}
+M_{\mathcal F}:=\sup_{0<L\le0.002}\ \sup_{|\theta|\le0.25}|\mathcal F(\theta)|
+\le\frac{0.0000025/4+0.001/64+0.0000962}{0.0009}<0.125<0.13.\label{u1co:O4MF}
+\end{equation}
+All scalar decimal comparisons here follow using $3.14159<\pi<3.1416$ . Seek $\tau=\sigma_0(\theta+\delta)$ with $\delta=\theta p\eta$, $p:=\theta^2-\theta_0^2$. Since $\PhiMod(\theta+\delta)-\PhiMod(\theta)=-\frac{\pi^2}{36}\theta p^2[3\eta+3\theta^2\eta^2+\theta^2p\eta^3]$ (use $\tilde\alpha=\frac{\pi^2}{12}\theta_0^2$) and $(\theta+\delta)((\theta+\delta)^2-\theta_0^2)^2=\theta p^2(1+p\eta)(1+2\theta^2\eta+\theta^2p\eta^2)^2$, the equation $\widehat\Phi(\theta+\delta)=\PhiMod(\theta)$ becomes, after division by $\theta p^2$, the fixed-point equation $\eta=\mathcal T(\eta)$,
+\begin{equation}
+\mathcal T(\eta):=\frac{12}{\pi^2}(1+p\eta)(1+2\theta^2\eta+\theta^2p\eta^2)^2\,\mathcal F\bl(\theta(1+p\eta)\br)-\theta^2\eta^2-\tfrac13\theta^2p\eta^3.
+\end{equation}
+Conversely every bounded holomorphic solution $\eta$ on $D(0,0.22)$ with $|\theta(1+p\eta)|<0.25$ gives a solution $\tau=\sigma_0\theta(1+p\eta)$ of $\PhiPhL(\tau)=\PhiMod(\theta)$.
+
+\emph{Contraction.} Let $B$ be the closed ball of radius $\frac15$ in the Banach space $H^\infty(D(0,0.22))$. On $D(0,0.22)$, $|\theta|^2\le0.0484$, $\theta_0^2\le\frac{12}{\pi^2}0.002(1+0.0005)<0.00244$ and $|p|<0.0509$, so for $\eta\in B$, $|\theta(1+p\eta)|<0.2223$. By \eqref{u1co:O4MF} and Cauchy's estimate, $|\mathcal F|\le0.13$ and $|\mathcal F'|\le0.13/0.0277$ on $D(0,0.2223)$. For clarity, put $r=0.22$, $\beta=1/5$, $P=r^2+12(0.002)(1+0.002/4)/\pi^2$, $M=0.13$, $M'=M/0.0277$, and
+\[
+g_1=1+P\beta,\qquad g_2=1+2r^2\beta+r^2P\beta^2,\qquad
+D_G=Pg_2^2+2g_1g_2(2r^2+2r^2P\beta).
+\]
+Here $g_1,g_2$ bound the two polynomial factors of $\mathcal T$, and $D_G$ bounds the derivative of their product $(1+p\eta)(1+2\theta^2\eta+\theta^2p\eta^2)^2$ with respect to $\eta$. The triangle inequality gives
+\[
+\|\mathcal T(\eta)\|_\infty\le\frac{12}{\pi^2}g_1g_2^2M+r^2\beta^2+\tfrac13r^2P\beta^3<0.168<\tfrac15.
+\]
+The product and chain rules, integrated along the segment between the two values of $\eta$ (which stays in $|\eta|\le\beta$), give $\|\mathcal T(\eta_1)-\mathcal T(\eta_2)\|_\infty\le\lambda\|\eta_1-\eta_2\|_\infty$ with
+\[
+\lambda=\frac{12}{\pi^2}(D_GM+g_1g_2^2M'rP)+2r^2\beta+r^2P\beta^2<0.127.
+\]
+The scalar comparisons again use $3.14159<\pi<3.1416$ . By the Banach fixed-point theorem $\mathcal T$ has a unique fixed point $\eta\in B$, and $\|\eta\|_\infty\le\frac15$ since $\eta\in B$. As $\mathcal T$ commutes with $\eta\mapsto\eta(-\cdot)$ and with $\eta\mapsto\overline{\eta(\bar\cdot)}$ ($\mathcal F$ is even and real on $\R$), uniqueness makes $\eta$ even and real on $\R$. Then $\tau(\theta):=\sigma_0\theta(1+(\theta^2-\theta_0^2)\eta(\theta))$ is odd, real on $\R$, holomorphic on $D(0,0.22)$ with $|\tau|\le1.0013\cdot0.2223<0.45$, and $\tau(\pm\theta_0)=\pm\sigma_0\theta_0=\pm\tau_0$. Differentiating $\PhiPhL(\tau(\theta))=\PhiMod(\theta)$ at $0$ gives $L\tau'(0)=\tilde\alpha$, i.e.\ $\tau'(0)=\kappa_0$.
+
+\emph{Uniqueness.} Let $\tilde\tau:D(0,0.22)\to D(0,0.45)$ be holomorphic with $\tilde\tau(0)=0$ and $\PhiPhL\circ\tilde\tau=\PhiMod$. Since $\PhiPhL'(0)=L\ne0$, $\PhiPhL$ is injective on a neighbourhood $U$ of $0$; for $\theta$ near $0$ both $\tau(\theta),\tilde\tau(\theta)\in U$ have the same image, so $\tilde\tau=\tau$ near $0$ and, by the identity theorem, on $D(0,0.22)$.
+
+\emph{Monotonicity.} On the real interval, $\PhiPhL'(\tau(\theta))\tau'(\theta)=\PhiMod'(\theta)$, and $\PhiMod'\ne0$ except at $\pm\theta_0$, so $\tau'\ne0$ except possibly at $\pm\theta_0$. Differentiating once more at $\theta_0$, where $\PhiPhL'(\tau_0)=0$, gives $\PhiPhL''(\tau_0)\tau'(\theta_0)^2=\PhiMod''(\theta_0)$; both second derivatives are negative ($\PhiPhL''=-m'<0$ on $(0,\infty)$, $\PhiMod''(\theta_0)=-\pi^2\theta_0/6$), so $\tau'(\theta_0)^2>0$, and likewise at $-\theta_0$ by oddness. Thus $\tau'$ has no zero on $(-0.22,0.22)$, and $\tau'(0)=\kappa_0>0$ gives $\tau'>0$: $\tau$ is strictly increasing.
+
+\emph{The bound on $H$.} From $\kappa_0=\tau'(0)=\sigma_0(1-\theta_0^2\eta(0))$,
+\begin{equation}
+H(\theta)=\theta^{-3}(\tau(\theta)-\kappa_0\theta)=\sigma_0\eta(\theta)+\sigma_0\theta_0^2\,\frac{\eta(0)-\eta(\theta)}{\theta^2},
+\end{equation}
+and the last quotient is holomorphic ($\eta$ is even). The maximum principle on circles of radius $r_0<0.22$ bounds it by $2\|\eta\|_\infty/r_0^2$ inside each circle; letting $r_0\uparrow0.22$ gives the bound $2\|\eta\|_\infty/0.0484$ throughout the disc. So $|H|\le\sigma_0\|\eta\|_\infty(1+2\theta_0^2/0.0484)\le1.0013\cdot\frac15\cdot1.101<\frac14$ on $D(0,0.22)$ , and Cauchy's estimate on discs of radii tending to $0.04$ from below gives $|\partial^jH|\le\frac14 j!\,25^j$ on $|\theta|\le0.18$.
+
+(3) For real $|\theta|\le 0.2$, $\tau(\theta)/\theta=\sigma_0(1+(\theta^2-\theta_0^2)\eta(\theta))$ with $\|\eta\|_\infty\le\frac15$ and $|\theta^2-\theta_0^2|\le0.04$, so $|\tau/\theta-\sigma_0|\le0.008\,\sigma_0$; with $1-L/8\le\sigma_0\le1+0.606L\le1.0013$ this gives $0.99<\tau(\theta)/\theta<1.011$, which contains both ratio ranges of (3) (and $\tau(0.18)<0.182<0.19$, $\tau(0.135)>0.1336>0.128$). No comparison of $\PhiPhL$ with $\PhiMod$ at $0.95\theta$ and $1.05\theta$ is needed. Finally $2\tau_0(L)\le 2.21\cdot 0.002^{1/2}<0.0989$, and $\PhiPh'(0.128;L)\le 0.002-x^2/3+(2/15)x^4<-0.011$ at $x=0.064\pi$ ; $\PhiPh'$ decreases in $|\tau|$.
+\end{proof}
+
+\begin{proof}[Proof of \mainref{u1co:O5}]
+\emph{(1)} (\mainref{e210}) with $r=0$ and $|K_0(i\tau,\xi)|\le e^{1/12}$ give $|I_{\mathrm{dual}}|\le C\xi^{-1}(1+\delta_0c^{1/3})^{-m}c^{-1/2}$. Writing $W_F(iv)=\int_0^{\delta_0}e^{-ic_svt}\tilde F(-c_sv)\psi_m(t)\,dt$, Fubini gives $I_{\mathrm{main}}=\int_0^{\delta_0}G(t)\psi_m(t)\,dt$, where $G(t):=(2\pi\xi)^{-1}\int_{\operatorname{Re}w=0}K_0(\varsigma w,\xi)e^{-c_stw}\tilde F(ic_sw)\,dw/i$. Since $K_0(\varsigma w,\xi)$ is bounded on $0\le\operatorname{Re}w\le 1$, $|\tilde F(ic_sw)|\le C_*|1+w|^{-5/2}$ and $|e^{-c_stw}|\le 1$, Cauchy's theorem moves the line to $\operatorname{Re}w=1$. There $K_0(\varsigma w,\xi)=e^{\pi^2w^3/36+\pi^2Sw}P(w)$ with $P(w):=(1-\varsigma w)^{-1/2}e^{B_c(\varsigma w)}e^{c\tilde R_5(\varsigma w)}$. For $|v|\le\varsigma^{-2/5}$, $|P(w)-e^{\varsigma w/2}|\le C\varsigma^2(1+|v|)^5$ and $|e^{\pi^2w^3/36+\pi^2Sw}|\le e^{\pi^2(S_{\mathrm{w}}+1)}e^{-\pi^2v^2/12}$; for $|v|>\varsigma^{-2/5}$, both kernels are $O(e^{-\kappa\varsigma^{-4/5}})$ for sufficiently large $c$ (with $\kappa>0$ absolute), $K_0$ by the domination bound in the proof of \mainref{lem:radial-compactness} and the reference kernel by the Gaussian bound. Hence $|G(t)-G_{\mathrm{ref}}(t)|\le C(S_{\mathrm{w}})\xi^{-1}c^{-2/3}$ uniformly in $t\in[0,2]$, where
+\begin{equation}
+G_{\mathrm{ref}}(t):=(2\pi\xi)^{-1}\int_{\operatorname{Re}w=1}e^{\pi^2w^3/36+\pi^2Sw+\varsigma w/2-c_stw}\tilde F(ic_sw)\,\frac{dw}{i}=\frac{k\beta_1}{\pi^2\xi}F\Bigl(-\beta_1S-\frac{\varsigma}{2c_s}+t\Bigr)
+\end{equation}
+by \mainref{gt:3.1}. Integrating against $\psi_m$ gives (\mainref{e5}) for sufficiently large $c$. On the remaining bounded interval of $c\ge200$ enlarge $C(S_{\rm w})$: absolute edge integration using \mainref{u1c:U2}(2) and the uniform bound on the seed control the two terms after multiplication by $\xi$.
+
+\emph{(2)} A bounded family of seeds $F\in\RAi$ satisfies the hypotheses of \mainref{cegt:GT1} (\mainref{mat:T6}). Hence \mainref{cegt:GT2a} applies in the range $S\ge 100$, $0<L\le 0.002$, with $\tilde v=\kappa_0(L)\beta_1S$. Dividing (\mainref{cegt:eqGT2a}) by $\xi$ gives (\mainref{e6}).
+\end{proof}
+

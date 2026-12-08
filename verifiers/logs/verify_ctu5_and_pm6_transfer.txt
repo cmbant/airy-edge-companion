@@ -1,0 +1,11 @@
+[1] Exact SymPy closed forms for C_pre(xi_*), C_sub^{up,(w,Q)}(xi_*), and PM.6 mu_0
+  [1] C_sub^Vir(xi_*)=11.6369303919832, mu_0=1.28783199716161 (50-dps diff=9.188e-12): PASS
+[2] (w,Q) scaling, lobe G_geo^{(w,Q)} vs G_geo^{Vir} (numerical), & Hermitian H_{Hank,p}
+  [3:N=1 NS  ] C_sub(xi_*)=20.45584; chi'_1*c~^(1/3)=[2.927, 1.656, 0.638], chi'_3*c~^(2/3)=[4.232, 6.46, 0.442]: PASS
+  [3:U(1)xVir] C_sub(xi_*)=11.63693; chi'_1*c~^(1/3)=[1.479, 1.078, 0.447], chi'_3*c~^(2/3)=[1.323, 0.507, 3.675]: PASS
+  [3:W_3     ] C_sub(xi_*)=15.49875; chi'_1*c~^(1/3)=[1.642, 1.14, 0.467], chi'_3*c~^(2/3)=[0.673, 1.093, 3.157]: PASS
+  [2] H_{Hank,p} Hermitian err=2.8e-17 (toy odd V, p=0..3); lobe G_geo^(w,Q) - G_geo^Vir max diff=7.672e-06 (numerical, tol 1e-4): PASS
+[4] General-delta C11(2) regularizer odd term & Prop. PM.6(1)-(2) regressions
+  [4] c3/c1=(6*pi)^(2/3)/40=0.177068>0; flat eta=1/4 sum Pi_n(0)=0.31436 (>>n^-1/3), R_1=1.09237: PASS
+
+PASS: verify_ctu5_and_pm6_transfer ([1], [2], [3], [4])

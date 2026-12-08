@@ -1,0 +1,5 @@
+PASS exact logarithmic penalty and D1/D2 identities
+PASS finite edge local and far-radial checks (200 exact u-cells)
+  local |Fvar-1| <= .015: integrated quadratic cost < 4.2
+  Fvar >= 20: no positive excess, uniformly in angle and Delta
+ALL PASS (local/far only; remaining radial exclusion not certified)

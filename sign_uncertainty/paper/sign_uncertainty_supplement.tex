@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hypertexnames=false,hidelinks}{hyperref}
+\input{../../common/cft_preamble}
+\input{paper_style}
+\input{fourier_notation}
+
+\IfFileExists{sign_uncertainty_core.aux}{\externaldocument[I-]{sign_uncertainty_core}}{}
+\renewcommand{\thesection}{S\arabic{section}}
+\title{Supplement to Soft-edge extremal theory for Fourier sign uncertainty and the Cohn--Elkies bound}
+\author{\PaperIAuthor}
+\date{}
+\begin{document}
+\maketitle
+This supplement provides the uniform symbol and lift estimates,
+the lobe and pre-edge bounds, and the proofs for the Airy linear program
+at prescribed shells, including contact duality. These ingredients
+give the Airy-order conclusions in the article independently of the
+five-term refinement. The refinement uses the lower-bound and upper-lift
+arguments in Sections~\ref{sec:ct-proofs} and~\ref{fct:sec1}.
+\input{u1c_estimate_proofs}
+\input{ce_rate}
+\input{ce_o1_pre_edge}
+\input{ce_shells_supplement}
+\input{ce_airy_lp_proofs}
+\input{ce_airy_duality}
+\input{constant_terms_lower}
+\input{constant_terms_upper}
+\input{constant_terms_five}
+\bibliographystyle{unsrt}
+\bibliography{../../common/cft_references}
+\end{document}

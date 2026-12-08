@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hypertexnames=false,hidelinks}{hyperref}
+\input{../../common/cft_preamble}
+\input{modular_bootstrap_style}
+\def\cftHasPaperII{}
+
+\newcommand{\importArticle}{%
+  \IfFileExists{airy_scale_core.aux}{\cftExternalLabels{airy_scale_core}}{}}
+
+  \importArticle
+
+\input{modular_bootstrap_sister_refs}
+\renewcommand{\thesection}{S\arabic{section}}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.6em}{3.6em}}
+\makeatother
+\title{Spin does not close the gap: the Airy edge of the large-$c$ modular bootstrap\\[4pt]
+  \large Supplementary proofs and certificates}
+\author{\href{https://orcid.org/0000-0001-5927-6667}{Antony Lewis}\\[2pt]{\small\normalfont \Sussex}}
+\date{}
+\begin{document}
+\maketitle
+This supplement gives the uniform estimates used in the article's
+gap expansion, the proof of the spin law within Airy clusters and the
+integer-spin lattice proof. It also shows how to replace real spectral
+weights by integer degeneracies while preserving the crossing equation.
+
+\begin{itemize}
+\item \textbf{Part~I. Thermal crossing.}
+  Sections~\ref{bl:sec}--\ref{esd:sec} connect the local Airy problem
+  to finite charge. They prove the rescaling limit, construct
+  Fourier-odd tests from Blaschke products and bound the error
+  using the two edges of the strip.
+  Section~\ref{rm:sec} traces the estimates needed for each side
+  of the five-term expansion. Sections~\ref{ctu:sec} and~\ref{cts:sec}
+  prove that expansion for fixed weight and for its Virasoro instance
+  (\ref{ctu:main} and \ref{cts:transfer}, backing
+  Theorem~\ref{thm:fixed-weight-expansion} and
+  Corollary~\ref{thm:spinless-expansion} of the article).
+  Section~\ref{dsl:sec} gives the moment compactness, derivative
+  convergence and single-level cluster results used in the article
+  (\ref{dsl:poly-compact}, \ref{ds:LP}, \ref{sd:LP},
+  \ref{dsl:one-level-clusters}).
+  Section~\ref{pmix:sec} extends the bounded-remainder gap, attainment and
+  spectral results to positive mixtures and dominated sources at fixed
+  weight (\ref{pmix:main}). Section~\ref{int:ssec} uses the density available just below the
+  optimal gap to impose integer degeneracies with exponentially small
+  loss (\ref{int:main}), including cases with prescribed dimensions.
+
+\item \textbf{Part~II. Continuous spin.}
+  Sections~\ref{spinnotes:foundations} and~\ref{scal:sec} reduce the spin
+  problem on the Liouville cone to a scalar test whose finite-charge
+  error is controlled in Appendix~\ref{s4:sec} of the article.
+  Section~\ref{sd:spinmoment-proof-sec} proves the joint Airy--Gaussian
+  law, which also applies to integer-spin measures near the thermal
+  optimum. Section~\ref{int:spin} uses the continuous-spin lower bound
+  to impose integer degeneracies with at most $O(\log c')$ loss
+  from the real-weight optimum. The proofs in Parts~I and~II are analytic.
+
+\item \textbf{Part~III. Integer spin.}
+  Sections~\ref{isl:poincare}--\ref{spinnotes:Lsec} derive the
+  Poincar\'e pairing on the spin lattice, control its multipliers
+  and recover the Airy sign constraint after summing over spin
+  (\ref{spinnotes:L4} and~\ref{spinnotes:L8}, backing \ref{isl:main}).
+  The lower bound uses exact-rational and interval enclosures
+  specified in Section~\ref{spinnotes:Ksec}. Ball arithmetic is
+  used for the small-spin strip-edge excess and the intermediate
+  multiplier boxes in \ref{spinnotes:K4}(1) and (3).
+  Section~\ref{int:lat} then imposes positive integer degeneracies on
+  the full modular lattice with $o(c'^{1/3})$ gap loss under the same
+  enclosures (\ref{int:int-spin}).
+\end{itemize}
+
+\tableofcontents
+
+\part{Uniform estimates for thermal crossing}
+\input{blowup_limit}
+\input{upper_transfer}
+\input{remainder}
+\input{lower_o1_two_edge}
+\input{comb_estimates}
+\input{edge_transform_sd}
+\input{five_term_roadmap}
+\input{constant_term_universality}
+\input{constant_term_slit_strip}
+\input{dual_spectrum_limit}
+\input{positive_mixtures}
+\input{integrality}
+
+\part{Continuous spin}
+\input{spinning_foundations}
+\input{spinning_calibration}
+\input{spinning_airy_moment_proof}
+\input{integrality_spin}
+
+\part{Crossing on the integer-spin lattice}
+\input{spinning_integer_poincare}
+\input{spinning_integer_multipliers}
+\input{spinning_integer_exact_slope}
+\input{spinning_integer_liouville}
+\input{integrality_lattice}
+
+\bibliographystyle{unsrt}
+\bibliography{../../common/cft_references}
+\end{document}

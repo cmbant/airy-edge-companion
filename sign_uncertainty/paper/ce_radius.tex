@@ -1,0 +1,240 @@
+\section{The Cohn--Elkies radius and prescribed shells}\label{sec:ce-main}
+
+In integer dimension a Cohn--Elkies function is a real function
+$h$ on $\mathbb R^d$ with $h(0)=\widehat h(0)>0$, $\widehat h\ge0$ and
+$h\le0$ outside a ball. For radial pairs these conditions extend to
+real $c=d/2>1/2$ in the Hankel formulation of Section~\ref{sec:fourier-mellin}.
+We work with continuous $h$ and integrable $h,\widehat h$. This class
+has the compactness needed to attain the optimal threshold at fixed $c$,
+also with prescribed shells. In integer dimensions smoothing relates it
+to the Schwartz class, so it suffices for the Euclidean packing bound
+(\ref{gt:7.10}); strict shell signs provide the margin needed for
+smoothing. We also derive the packing-density consequences
+of \ref{thm:ct-upper}, and then turn to the extra constraints imposed
+by prescribed shells.
+
+The normalization $h(0)=\widehat h(0)>0$ sets the dilation.
+For $h_\lambda(x)=h(\lambda x)$, the physical origin value is
+unchanged and $\widehat h_\lambda(0)=\lambda^{-d}\widehat h(0)$.
+The Hankel scaling has exponent $2c$. A positive scalar
+multiple preserves equality of the two origin values, so we can
+set both to one when proving attainment.
+
+\input{ce_finite_bounds}
+
+\begin{result}[Finite-dimensional Cohn--Elkies attainment]{Proposition}\label{prop:ce-finite-attainment}
+Fix real $c>1/2$ and a set $S\subset(0,\infty)$ of prescribed
+$\Delta$-coordinates (possibly empty). Consider continuous integrable
+mutual Hankel transforms $h,g$ with $h(0)=g(0)>0$, $g\ge0$ on $[0,\infty)$ and $h\le0$
+on $S\cup[T,\infty)$. Nonemptiness forces $S$ to be bounded away from zero
+by continuity at the origin, and is automatic for bounded such $S$
+(including $S=\emptyset$), even with strict signs at the sites and
+strict transform positivity. If the weak class is nonempty for some
+$T$, its infimal threshold is positive and attained. In particular
+$T_c^{\rm CE}$ is finite, positive and attained for every real $c>1/2$. Every minimizing sequence
+normalized by $h(0)=g(0)=1$ has a subsequence converging in weighted $L^1$
+and uniformly on $[0,\infty)$ for both members, to a minimizing pair
+with the same normalization. For integer $d=2c\ge2$ this is attainment
+and compactness for radial continuous-integrable Cohn--Elkies pairs,
+with terminal radius $\sqrt{2T}$; without shells it attains $r_{\rm CE}(d)$.
+Every minimizing pair has $h(T)=0$ at its terminal threshold $T$.
+If the infimal threshold equals the negative Hankel threshold
+with the same prescribed nonnegative signs at $S$, then every
+minimizing pair also satisfies $g(T)=0$.
+\end{result}
+\begin{proof}
+For nonemptiness when $S$ is bounded away from zero and bounded,
+use the Gaussian $h_c$ of \ref{thm:ce-gaussian} (alone if $S=\emptyset$).
+Put $w_b(\Delta)=h_c(b^2\Delta)$, so $w_b(0)=1$,
+$\widehat w_b(0)=b^{-2c}$ and $\widehat w_b>0$.
+Fix $b>1$ large enough that $w_b<0$ on the closure of $S$,
+with a uniform strict margin by compactness. For $0<a<1$ put
+\begin{equation}\label{eq:ce-gaussian-buffer}
+ h=w_b+\frac{1-b^{-2c}}{a^{-2c}-1}w_a.
+\end{equation}
+Its two origin values agree and are positive, its transform is
+strictly positive, and both summands are strictly negative sufficiently
+far out. As $a\downarrow0$ the second summand tends uniformly to zero
+on the closure of $S$; thus $h<0$ there for small $a$. In integer
+dimension these pairs are Schwartz.
+
+For attainment, in the coordinates of \eqref{eq:hankel}, take a normalized minimizing sequence $(h_j,g_j)$, $g_j=\widehat h_j\ge0$, with terminal thresholds $T_j\to T$ bounded by $B$. We have $M[g_j]=1$, $|h_j|\le1$, $\int h_j\rho_0=1$, and $(h_j)_+$ supported in $[0,B]$. Consequently $M[h_j]\le 2\int_0^B\rho_0-1$ and
+$\int_0^{T_j}\rho_0\ge1$, so in fact
+$T\ge\Gamma(c+1)^{1/c}/(2\pi)>0$.
+Compactness (\ref{lem:finite-hankel-compactness}) gives a
+locally uniform limit $(h,g)$ off zero. The positive parts have
+convergent integrals by dominated convergence on $[0,B]$; Fatou's
+lemma bounds the limiting negative mass from above by the liminf
+of the negative masses. Hence $\int h\rho_0\ge1$, while
+$g\ge0$ and $M[g]\le1$. Thus
+$g(0)=\int h\rho_0\ge1\ge h(0)=M[g]>0$:
+if $M[g]=0$, the transform relation would give $h=0$.
+All physical signs pass to the limit, including the terminal contact
+by continuity.
+
+If $g(0)>h(0)$, use the quadratic Gaussian $h_c$ of
+\ref{thm:ce-gaussian} and set $w(\Delta)=h_c(b^2\Delta)$ with $b>1$
+large enough for its terminal threshold to lie below $T$ and all
+prescribed sites. By Hankel scaling, $\widehat w\ge0$ and
+$w(0)-\widehat w(0)=1-b^{-2c}>0$, while $w<0$ at every constrained point.
+Adding $(g(0)-h(0))w/(1-b^{-2c})$ to $h$ restores equal positive
+origin values, preserves transform positivity and the shell signs,
+and makes $h$ strictly negative at $T$. Continuity gives a smaller
+terminal threshold, a contradiction. Thus $g(0)=h(0)=1$, and $(h,g)$ attains the infimum. Thus $M[g_j]\to M[g]$; convergence of the positive masses of $h_j$
+and equality of the signed masses now give $M[h_j]\to M[h]$ as well.
+Scheff\'e's lemma (applied to the two parts of the signed density)
+gives weighted $L^1$ convergence of both members. Since the kernel
+is bounded by one, the uniform error of either member is at most
+the weighted $L^1$ error of the other. In integer dimensions radial averaging suffices without shell constraints,
+since it preserves the equal positive origin values and both signs.
+
+Finally, if $h(T)<0$, continuity extends the terminal sign to
+a smaller threshold without affecting any site condition. Hence
+$h(T)=0$. By Section~\ref{sec:fourier-mellin}, the difference
+$f=g-h$ is a nonzero negative Hankel eigenfunction with
+$f(0)=0$ and the required ray and site signs. When the two
+infima coincide, $f$ minimizes the Hankel threshold, so the
+same continuity argument gives $f(T)=0$. Hence $g(T)=0$ as well.
+\end{proof}
+
+In particular strict Fourier positivity at the terminal point of
+a Cohn--Elkies minimizer is sufficient for strict separation of the
+two finite-parameter thresholds, with or without prescribed shells.
+
+\subsection{Schwartz smoothing and the packing-density bound}
+
+\begin{result}[Schwartz smoothing at strict signs]{Lemma}\label{lem:ce-schwartz}
+Let $(h,\widehat h)$ be a continuous Cohn--Elkies pair on $\mathbb R^d$ (real $h$ with $h,\widehat h\in L^1$, $\widehat h\ge0$ and $h(0)=\widehat h(0)>0$) with $h\le0$ for $|x|\ge r$, and let $X\subset\mathbb R^d$ be compact (for instance finite, or a finite union of spheres) with $h<0$ on $X$. For every $\eta_0>0$ there is a Schwartz Cohn--Elkies pair $(\widetilde h,\widehat{\widetilde h})$ (so $\widetilde h(0)=\widehat{\widetilde h}(0)>0$ and $\widehat{\widetilde h}\ge0$), radial if $h$ is, with $\widetilde h\le0$ for $|x|\ge r+\eta_0$ and $\widetilde h<0$ on $X$.
+\end{result}
+\begin{proof}
+Let $\phi_\eta$ be a nonnegative smooth bump of integral one
+supported in the ball of radius $\eta$ (radiality is not needed, since $\widehat{\phi_\eta*\check\phi_\eta}=|\widehat\phi_\eta|^2\ge0$; a radial $\phi_\eta$ keeps $h_\eta$ radial). Put
+\begin{equation}
+ h_\eta=(h e^{-\pi\eta|\cdot|^2})*(\phi_\eta*\check\phi_\eta),
+ \qquad \check\phi_\eta(x)=\phi_\eta(-x).
+\end{equation}
+Since $|h|\le\|\widehat h\|_1<\infty$, the first factor is bounded by
+a Gaussian. Every derivative can be put on the smooth compactly
+supported second factor, so all derivatives of $h_\eta$ decay faster
+than any power and $h_\eta\in\mathcal S(\R^d)$. Its Fourier transform is
+$\widehat h_\eta=\bigl(\widehat h*\mathcal F(e^{-\pi\eta|\cdot|^2})\bigr)
+|\widehat\phi_\eta|^2\ge0$.
+The support of the convolution kernel gives $h_\eta\le0$
+for $|x|\ge r+2\eta$. Since $h$ is continuous and $\phi_\eta*\check\phi_\eta$ is an approximate identity,
+$h_\eta\to h$ locally uniformly, so $h_\eta(0)\to h(0)$. If $X=\emptyset$ there is nothing to check on $X$. Otherwise, as $X$ is compact and $h<0$ on it, $\max_Xh=-\delta<0$, and uniform convergence on $X$ gives $h_\eta\le-\delta/2$ on $X$ for small $\eta$. Also
+dominated convergence gives
+$\widehat h_\eta(0)=\int_{\R^d}h(x)e^{-\pi\eta|x|^2}\,dx\to\widehat h(0)$.
+Both origin values are eventually positive. Put $\lambda_\eta=(\widehat h_\eta(0)/h_\eta(0))^{1/d}\to1$ and
+$\widetilde h(x)=h_\eta(\lambda_\eta x)$, so that $\widehat{\widetilde h}(0)=\lambda_\eta^{-d}\widehat h_\eta(0)=h_\eta(0)=\widetilde h(0)$. Then
+$\widetilde h\le0$ for $|x|\ge(r+2\eta)/\lambda_\eta$, which is at most $r+\eta_0$ once $\eta$ is small enough (as $\lambda_\eta\to1$), and $\widetilde h(x)=h_\eta(\lambda_\eta x)\to h(x)$ uniformly on $X$, because $h_\eta\to h$ uniformly on the ball $|x|\le2\max_X|x|$ and $h$ is uniformly continuous there while $\lambda_\eta\to1$. Hence $\widetilde h\le-\delta/4$ on $X$ for small $\eta$ (when $X\ne\emptyset$).
+\end{proof}
+
+\begin{result}[Packing bound for integrable Cohn--Elkies pairs]{Lemma}\label{gt:7.10}\label{lem:ce-periodization}
+Let $h\in C(\R^d)$ be real with $h,\widehat h\in L^1(\R^d)$, $\widehat h\ge0$, $h(0)=\widehat h(0)>0$ and $h\le0$ on $|x|\ge r$. Then every sphere packing in $\R^d$ has density at most $\mathrm{vol}\,B_{r/2}$. This applies in particular to $h$ with $|h(x)|+|\widehat h(x)|\le C(1+|x|)^{-d}\omega(|x|)$, where $\omega$ is decreasing and $\int_1^\oo\omega(t)\,dt/t<\oo$, the logarithmic decay class of the constructions below.
+\end{result}
+\begin{proof}
+The stated decay at infinity implies integrability there, since
+$(1+t)^{-d}t^{d-1}\le t^{-1}$; the pair is continuous on compact
+sets. By \ref{lem:ce-schwartz} with $X=\emptyset$, for every $\eta_0>0$ there is a Schwartz Cohn--Elkies pair with $\widetilde h(0)=\widehat{\widetilde h}(0)>0$ and $\widetilde h\le0$ for $|x|\ge r+\eta_0$. The Cohn--Elkies theorem \cite{CE2003} applies to Schwartz functions and bounds the density by $\mathrm{vol}\,B_{(r+\eta_0)/2}$; let $\eta_0\to0$.
+\end{proof}
+
+The smoothing lemma transfers the strict-shell constructions to Schwartz
+functions without loss in the infima. For a compact $X\subset\mathbb R^d$,
+write $R_{\rm int}^{\rm w}(X),R_{\rm int}^{\rm s}(X)$ for the continuous-integrable
+infima with respectively $h\le0$ and $h<0$ on $X$, and
+$R_{\mathcal S}^{\rm w}(X),R_{\mathcal S}^{\rm s}(X)$ for the corresponding
+Schwartz infima; in each case $h\le0$ beyond the terminal radius.
+
+\begin{result}[Strict shells in the Schwartz class]{Corollary}\label{cor:ce-schwartz-shells}
+\begin{enumerate}
+\item For every such $X$,
+\begin{equation}
+ R_{\rm int}^{\rm w}(X)\le R_{\mathcal S}^{\rm w}(X)
+ \le R_{\mathcal S}^{\rm s}(X)=R_{\rm int}^{\rm s}(X).
+\end{equation}
+The equality holds also with all competitors radial, for every compact $X$
+(the smoothing of \ref{lem:ce-schwartz} keeps radial functions radial).
+In particular, with $X=\emptyset$ the continuous and Schwartz radii agree.
+\item In integer dimensions, for the compact shell sets of \suppref{thm:ce-airy-transfer}, let
+$\rho_d^{\mathcal S}$ be the analogue, for the strict Schwartz infimum, of the normalized
+coefficient $\rho_d$ of \eqref{eq:rho-d} (Section~\ref{sec:ce-canonical-iff}), and let
+$u_{\rm sh}(S)$ be the strict-site cutoff of the limiting Airy program.
+Then
+\begin{equation}
+ \limsup_d\rho_d^{\mathcal S}\le-u_{\rm sh}(S)/\beta_1.
+\end{equation}
+The exact coefficient at $u_{\rm sh}=u_{\rm LP}$ and the uniform convergence
+in \suppref{thm:ce-airy-transfer}(4) hold for either Schwartz infimum. The
+bounded-remainder criterion of \ref{thm:ce-canonical-iff}(3) likewise holds
+with weak or strict Schwartz shell signs.
+\end{enumerate}
+\end{result}
+\begin{proof}
+In (1) all inequalities are inclusions of feasible classes; the reverse
+inequality for the strict infima follows by \ref{lem:ce-schwartz}, since
+the increase of the terminal radius can be made arbitrarily small in
+each fixed dimension. For (2), take $X$ to be the compact union of the
+spheres corresponding to the prescribed squared radii.
+The upper bounds of \suppref{thm:ce-airy-transfer}(1) and
+\suppref{thm:ce-shifted-lift} use strict signs on $X$, as does the canonical
+bounded-remainder lift \suppref{thm:ce-hb-lift}: the seed floor of
+\ref{lem:hb-seed-mass} dominates the window errors at the prescribed sites.
+Thus (1) transfers each upper bound to the strict Schwartz infimum,
+while the weak continuous lower bounds apply to both Schwartz infima.
+This gives the exact and uniform conclusions and all the implications
+of the canonical equivalence. If actual Schwartz witnesses rather than
+infima are desired, a physical radius increment $\eta_0$ changes the
+squared radius divided by two by at most $R\eta_0+\eta_0^2/2$; for
+$R=O(\sqrt d)$ choose $\eta_0=d^{-1/2}$ for bounded error, or
+$o(d^{-1/6})$ for $o(1)$ in $\rho_d$.
+\end{proof}
+
+The smoothing argument uses a strict sign margin at each prescribed
+site; it does not smooth a weak zero at a prescribed site while
+preserving its sign. When the two Airy cutoffs coincide, the weak
+continuous lower bound and the strict Schwartz upper bound identify
+the common coefficient. Existence of a weak continuous limit alone
+does not identify the strict Schwartz limit, and no equality of the
+weak and strict finite-dimensional infima with nonempty shell
+constraints is assumed.
+
+\begin{result}[the density bound and the radii compared]{Corollary}
+\label{gt:7.12a}\label{cor:ce-density}
+Let $c=d/2$, and let $V_{\rm CE}(d)$, $V_\pm(d)$ be the volumes of the balls of radii $r_{\rm CE}(d)/2$ and $\Asign_\pm(d)/2$. As $d\to\infty$ (constants not effective),
+\begin{equation}\label{eq:ce-density-exact}
+ V_{\rm CE}(d)=\frac{e^{I_0}}{8\sqrt{2\pi c}}\Bigl(\frac{e}{2\pi}\Bigr)^c
+  \exp\Bigl(\pi^2Ac^{1/3}-\frac{7\pi^4A^2}{50}\,c^{-1/3}+12A\theta_3^-\,c^{-2/3}+O(c^{-3/4})\Bigr),
+\end{equation}
+\begin{equation}\label{eq:ce-density-ratios}
+ \frac{V_{\rm CE}(d)}{V_-(d)}=1+O(c^{-3/4}),\qquad \frac{V_+(d)}{V_-(d)}=e^{-\pi}\bigl(1+2\pi^3Ac^{-2/3}+O(c^{-3/4})\bigr),
+\end{equation}
+\begin{equation}\label{eq:ce-radius-differences}
+ 0\le r_{\rm CE}(d)-\Asign_-(d)=O(d^{-5/4}),\qquad
+ \Asign_+(d)-\Asign_-(d)=d^{-1/2}\Bigl(-1+\frac32\pi^2A\,c^{-2/3}+O(c^{-3/4})\Bigr).
+\end{equation}
+In particular the Cohn--Elkies bound on the maximal density $\Delta_{\mathbb R^d}$ of sphere packings in $\mathbb R^d$ is
+\begin{equation}\label{eq:ce-log-density}
+ \begin{aligned}
+ \log\Delta_{\mathbb R^d}\le{}&\frac d2\log\frac{e}{2\pi}+\pi^2A\Bigl(\frac d2\Bigr)^{1/3}-\frac12\log d+I_0-\log8-\frac12\log\pi\\
+ &-\frac{7\pi^4A^2}{50}\Bigl(\frac d2\Bigr)^{-1/3}+12A\theta_3^-\Bigl(\frac d2\Bigr)^{-2/3}+O(d^{-3/4}).
+ \end{aligned}
+\end{equation}
+These statements concern the linear-programming bound and the radii of the two Fourier problems; they give neither an asymptotic formula nor a lower bound for the maximal packing density.
+\end{result}
+\begin{proof}
+Let $r$ be one of the three radii and $T=r^2/2$. Then $\mathrm{vol}\,B_{r/2}=(\pi T/2)^c/\Gamma(c+1)$. By \eqref{eq:ct-two-sided-d}, $T=\Delta_5^\varepsilon(c)+O(c^{-3/4})$ with $(c_0,d_2^*)=(c_0^{-},d_2^{*,-})$ for $r_{\rm CE}$ and $\Asign_-$ and $(c_0^{+},d_2^{*,+})$ for $\Asign_+$. Write $\pi^2T/c=1+x$ with $x=\pi^2\bigl(Ac^{-2/3}+c_0c^{-1}+c_1^{\rm Langer}c^{-4/3}+d_2^*c^{-5/3}\bigr)+O(c^{-7/4})$. Stirling's formula $\Gamma(c+1)=\sqrt{2\pi c}\,(c/e)^c(1+O(c^{-1}))$ gives
+\begin{equation}
+ \log\mathrm{vol}\,B_{r/2}=c\log\frac{e}{2\pi}-\frac12\log(2\pi c)+c\log(1+x)+O(c^{-1}),
+\end{equation}
+and $c\log(1+x)=cx-\frac c2x^2+O(cx^3)$ with $cx^3=O(c^{-1})$ and $\frac c2x^2=\frac{\pi^4}2\bigl(A^2c^{-1/3}+2Ac_0c^{-2/3}\bigr)+O(c^{-1})$. Hence
+\begin{equation}
+ c\log(1+x)=\pi^2Ac^{1/3}+\pi^2c_0+\bigl(\pi^2c_1^{\rm Langer}-\tfrac{\pi^4}2A^2\bigr)c^{-1/3}+\bigl(\pi^2d_2^*-\pi^4Ac_0\bigr)c^{-2/3}+O(c^{-3/4}).
+\end{equation}
+By \eqref{eq:ct-c1}, $\pi^2c_1^{\rm Langer}-\frac{\pi^4}2A^2=-\frac{7\pi^4}{50}A^2$, and by \eqref{eq:ct-d2}, $\pi^2d_2^{*,\varepsilon}-\pi^4Ac_0^{\varepsilon}=12A\theta_3^\varepsilon$. For $c_0=c_0^{-}$, $e^{\pi^2c_0^{-}}=e^{-3\log2+I_0}=e^{I_0}/8$, which is \eqref{eq:ce-density-exact}. The same computation applies to the other two radii, and the ratios \eqref{eq:ce-density-ratios} follow because the $c^{-1/3}$ term is independent of the sign, $c_0^{+}-c_0^{-}=-1/\pi$, and the $c^{-2/3}$ terms of $\log V_+$ and $\log V_-$ differ by $12A(\theta_3^+-\theta_3^-)=2\pi^3A$, while $r_{\rm CE}$ and $\Asign_-$ share the same expansion through $O(c^{-3/4})$. For the radii, $r_a^2-r_b^2=2(T_a-T_b)$ and $r_a+r_b=\frac2\pi\sqrt d\,\bigl(1+\tfrac12\pi^2Ac^{-2/3}+O(c^{-1})\bigr)$. Hence $r_{\rm CE}-\Asign_-=O(d^{-5/4})$ and, using $2(T_+-T_-)=-\frac2\pi+2\pi Ac^{-2/3}+O(c^{-3/4})$,
+\begin{equation}
+ \Asign_+(d)-\Asign_-(d)
+ = d^{-1/2}\,\frac{-1+\pi^2Ac^{-2/3}+O(c^{-3/4})}{1+\tfrac12\pi^2Ac^{-2/3}+O(c^{-1})}
+ = d^{-1/2}\Bigl(-1+\frac32\pi^2A\,c^{-2/3}+O(c^{-3/4})\Bigr),
+\end{equation}
+which is \eqref{eq:ce-radius-differences}; $\Asign_-\le r_{\rm CE}$ is the negative-eigenvalue relaxation of the Cohn--Elkies problem. Finally $\Delta_{\mathbb R^d}\le V_{\rm CE}(d)$ by \ref{gt:7.10} and the definition of $r_{\rm CE}$ as an infimum, and the logarithm of \eqref{eq:ce-density-exact} with $c=d/2$ is \eqref{eq:ce-log-density}.
+\end{proof}

@@ -1,0 +1,62 @@
+== [1] Exact SymPy algebraic identities
+PASS exact: H_*(z) = H_CE(z) - H_CE(1 - z)
+PASS exact: r_*(tau) = 1 + (47*pi^2/240)*tau^2 + O(tau^4)
+PASS exact: r_CE(tau) = 1 - (13*pi^2/240)*tau^2 + O(tau^4)
+PASS exact: r_hhat(tau; 1) = 1 - (19*pi^2/240)*tau^2 + O(tau^4)
+PASS exact: |H_*/G| amplitude = 1 + (9*pi^2/40)*tau^2 + O(tau^4)
+PASS exact: |H_CE/G| amplitude = 1 - (pi^2/40)*tau^2 + O(tau^4)
+PASS exact ODE: F_*''(a1) = 0
+PASS exact ODE: F_*^{(5)}(a1) / F_*'(a1) = (16/3)*a1^2
+PASS exact ODE: q5_coeff = -7*pi^4/7200
+PASS exact ODE: static-seed c^{-1/3} excess = (7/75)*pi^2*A^2
+
+== [2] High-precision identities, global bounds & S_pos positivity (35 dps)
+PASS int_0^infty (I_osc^* - I_fl) dL = 0 val=1.415e-21
+PASS int_0^infty (I_osc^CE - I_fl) dL = -(pi/2)*alpha_osc err=4.289e-23
+PASS int_0^infty I_osc^{h_hat} dL = +(pi/2)*alpha_osc err=0.0
+PASS global r_CE(tau) < 1 on (0, 20] max=0.9999999947
+PASS global r_hhat(tau; 1) < 1 on (0, 20] max=0.9999999922
+PASS variational penalty clipped [0, tau1] = 0.065741... val=0.06574143185
+PASS variational penalty unconstrained [0, infty) = 0.058425... val=0.05842522559
+PASS S_pos = g1 + g1' - (1/4)*f1 strictly positive on [-20, 12] min=1.147e-27
+PASS S_pos(-x)*(1+x)^{3/2} uniformly bounded below on [3, 200] min=0.08279 (theory 1/(4*pi)=0.07958)
+PASS negative regression: (g1+g1')(-x)*(1+x)^{3/2} drops to O(1/x) at Ai' zeros min=1.657e-03
+
+== [3] Exact twisted-transform identities for F_*, g1, g1' & alpha_1 = 0
+PASS contour integral along S_+ (+pi/3) vanishes |val|=2.68e-14
+PASS contour integral along S_- (-pi/3) vanishes |val|=2.68e-14
+PASS exact F_tilde, g1_tilde, g1'_tilde at i*0.5 errs=(2.4e-15, 1.1e-16, 2.9e-15)
+PASS exact F_tilde, g1_tilde, g1'_tilde at i*1.5 errs=(4.7e-16, 3.9e-16, 7.2e-16)
+PASS exact F_tilde, g1_tilde, g1'_tilde at i*3.0 errs=(8.0e-16, 6.9e-18, 8.9e-16)
+PASS g1'_tilde ray deformation matches direct integral at 2+5i err=1.65e-11
+PASS entire-function expansion: alpha_1 = 0 and E'(0) = (2/3)*a1 num=-1.55872370, exact=-1.55873827
+
+== [4] [numerical evidence] Seed first zeros vs prediction (c = 300, 1000, 3000)
+PASS seed zero c=300 eps=-1 matches T_pred (not Langer) T0=32.6571, pred=32.6519, err=5.19e-03, c^(2/3)*err=0.232, langer_diff=2.23e-02
+PASS seed zero c=300 eps=+1 matches T_pred (not Langer) T0=32.3407, pred=32.3336, err=7.12e-03, c^(2/3)*err=0.319, langer_diff=2.42e-02
+PASS seed zero c=1000 eps=-1 matches T_pred (not Langer) T0=104.7169, pred=104.7140, err=2.87e-03, c^(2/3)*err=0.287, langer_diff=1.43e-02
+PASS seed zero c=1000 eps=+1 matches T_pred (not Langer) T0=104.3994, pred=104.3957, err=3.65e-03, c^(2/3)*err=0.365, langer_diff=1.51e-02
+PASS seed zero c=3000 eps=-1 matches T_pred (not Langer) T0=308.8991, pred=308.8976, err=1.57e-03, c^(2/3)*err=0.327, langer_diff=9.50e-03
+PASS seed zero c=3000 eps=+1 matches T_pred (not Langer) T0=308.5811, pred=308.5793, err=1.89e-03, c^(2/3)*err=0.393, langer_diff=9.82e-03
+
+== [5] [numerical evidence] Airy-window, middle-band, macroscopic-band & h_hat checks
+PASS Airy-window error of seed on S in [0, 0.7] scales as O(c^{-2/3}) (c=300..3000) c^(2/3)*err: c=300->1.177, c=1000->1.216, c=3000->1.240
+PASS middle-band kappa_0(L) beats kappa_0=1 and obeys O(c^-1 L^-1/2) at c=1000 max c*L^(1/2)*|err|: kap0=0.771 vs kap0=1:4.147
+PASS middle-band kappa_0(L) beats kappa_0=1 and obeys O(c^-1 L^-1/2) at c=3000 max c*L^(1/2)*|err|: kap0=0.831 vs kap0=1:5.875
+PASS macroscopic-band asymptotic (uct:seed-mac) on [0.4, 1.3] shrinks as O(c^{-2/3}) max rel err: c=1000->0.0899, c=3000->0.0524, ratio=0.583
+PASS h_hat seed Airy-window matches c^(-2/3) Airy^2 reference (uct:hhat-ref-id) at c=300 peak=0.02688, c^(-2/3)=0.02231, rel_err=0.0383
+PASS h_hat seed Airy-window matches c^(-2/3) Airy^2 reference (uct:hhat-ref-id) at c=1000 peak=0.01288, c^(-2/3)=0.01000, rel_err=0.0220
+PASS h_hat seed macroscopic envelope matches 1 +- r_hhat on [0.25, 0.45] at c=1000 num=[0.221,1.756], pred=[0.238,1.762]
+PASS h_hat window peak scales as c^{-2/3} (not c^{-1/3}) ratio of c^(2/3)*peak (300 vs 1000)=0.9355
+
+== [6] [numerical evidence] Full feasible witnesses WITH S_pos B-spline lift (c = 300, 1000)
+PASS negative regression: unmodulated H_* seed dips below -0.24*I_fl at c=1000 min/Ifl=-0.2502
+PASS Hankel witness WITH S_pos lift (c=300, eps=-1): W(0)<0, h>0 on [T*, L=3.0] delta_*=0.2582, W(0)=-7.94e-03, T*-base=+0.5059, min(h)=+6.661e-05
+PASS Hankel witness WITH S_pos lift (c=300, eps=+1): W(0)<0, h>0 on [T*, L=3.0] delta_*=0.2583, W(0)=-7.94e-03, T*-base=+0.4797, min(h)=+6.554e-05
+PASS Hankel witness WITH S_pos lift (c=1000, eps=-1): W(0)<0, h>0 on [T*, L=3.0] delta_*=0.1831, W(0)=-7.94e-03, T*-base=+0.5486, min(h)=+1.297e-05
+PASS Hankel witness WITH S_pos lift (c=1000, eps=+1): W(0)<0, h>0 on [T*, L=3.0] delta_*=0.1831, W(0)=-7.94e-03, T*-base=+0.5370, min(h)=+1.080e-05
+PASS CE pair WITH S_pos lift (c=300): h(0)=h_hat(0)>0, -h>0, h_hat>0, pre-edge W>0 delta_*=0.2126, h(0)=0.2789, |dh0|=8.8e-11, T*-base=+0.5287, min(-h)=+3.65e-05, min(h_hat)=+2.54e-05, min(W_real)=+4.19e-02, max_vert=0.99
+PASS CE pair WITH S_pos lift (c=1000): h(0)=h_hat(0)>0, -h>0, h_hat>0, pre-edge W>0 delta_*=0.1339, h(0)=0.1867, |dh0|=5.7e-13, T*-base=+0.5754, min(-h)=+8.27e-06, min(h_hat)=+6.15e-06, min(W_real)=+1.66e-02, max_vert=0.99
+
+Elapsed: 52.2s
+ALL_CHECKS_PASSED

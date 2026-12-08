@@ -1,0 +1,534 @@
+\emergencystretch=4em
+\section{Mellin--Airy kernel and symbol estimates}\label{mat:sec}
+
+The same Mellin kernel underlies the lower bounds and the
+constructions. Binet's formula separates its exponential phase
+from a controlled amplitude. We use this separation to estimate
+vertical contours, control the oscillatory edge and transfer
+Airy seeds to Hankel pairs.
+
+The results are used throughout the appendices that follow and are
+recalled there by statement and label.
+Put $g_{\mathrm{tan}}(\zeta)=\log\bigl(\tan(\pi\zeta/2)/(\pi\zeta/2)\bigr)$
+(even, with real coefficients, $g_{\mathrm{tan}}=\pi^2\zeta^2/12+O(\zeta^4)$)
+and $\widetilde S_0(\zeta)=\int_0^\zeta g_{\mathrm{tan}}(t)\,dt$.
+The Mellin phase is
+$\PhiMel(\zeta;\xi)=\widetilde S_0(\zeta)+\zeta\log(\pi^2\xi)$,
+and $\mathcal H(\zeta)=\int_0^\zeta\log\bigl[(1-t)\tan(\pi t/2)/t\bigr]\,dt$
+is the strip majorant exponent of \ref{gt:7.4}.
+
+\subsection*{Binet remainder and the exact Mellin-strip kernel}
+
+\begin{result}[Binet remainder]{Lemma}\label{mat:T1}
+Let $B_{\mathrm{Bin}}(w):=\int_0^\infty\mu_{\mathrm{Bin}}(t)e^{-tw}\,dt$ for $\operatorname{Re}w>0$, with $\mu_{\mathrm{Bin}}(t):=\frac1t\bigl(\frac{1}{e^t-1}-\frac1t+\frac12\bigr)=\sum_{k\ge1}\frac{2}{t^2+4\pi^2k^2}\in(0,\tfrac1{12}]$.
+\begin{enumerate}
+\item[(a)] $\log\Gamma(w)=(w-\frac12)\log w-w+\frac12\log(2\pi)+B_{\mathrm{Bin}}(w)$ (the holomorphic logarithm of $\Gamma$ on the right half-plane, real for $w>0$, and the principal logarithm of $w$), and for every integer $r\ge0$ and $\operatorname{Re}w>0$: $|B_{\mathrm{Bin}}^{(r)}(w)|\le\dfrac{r!}{12(\operatorname{Re}w)^{r+1}}$. In particular $|\log\Gamma(w)-\mathrm{Stirling}(w)|\le 1/(12\operatorname{Re}w)$.
+\item[(b)] For $c\ge2$ real and $B_c(\zeta):=B_{\mathrm{Bin}}(c(1-\zeta))-B_{\mathrm{Bin}}(c)$ ($\operatorname{Re}\zeta<1$): $|B_c(\zeta)|\le\frac1{12c}\bigl(\frac{1}{1-\operatorname{Re}\zeta}+1\bigr)$, so $|B_c|\le\frac1{6c}$ on $\operatorname{Re}\zeta\le0$ and $|B_c|\le\frac{0.2}{c}$ on $0<\operatorname{Re}\zeta\le0.1$; and, for $\operatorname{Re}\zeta\le0$ and integers $r\ge1$, $|\partial_\zeta^rB_c(\zeta)|\le\frac{r!}{12c}$, see \eqref{e31} below. Moreover (vertical comparison) $\operatorname{Re}B_c(\sigma+i\tau)\le B_c(\sigma)$ for $\sigma<1$, $\tau\in\R$; in particular $\operatorname{Re}B_c(i\tau)\le0$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Binet's integral formula is DLMF 5.9.10$_2$ (Binet's first formula; Whittaker--Watson \S12.31). Differentiating under the integral, $|B_{\mathrm{Bin}}^{(r)}(w)|\le\frac1{12}\int_0^\infty t^re^{-t\operatorname{Re}w}dt=\frac{r!}{12(\operatorname{Re}w)^{r+1}}$, which is (a). For (b), $\operatorname{Re}c(1-\zeta)=c(1-\operatorname{Re}\zeta)$ and $|B_{\mathrm{Bin}}(c)|\le\frac1{12c}$. The display below is the case $\operatorname{Re}\zeta\le0$ ($1-\operatorname{Re}\zeta\ge1$); at $\operatorname{Re}\zeta=0.1$, $\frac1{12}(\frac1{0.9}+1)=\frac{19}{108}<0.2$. The vertical comparison follows by taking the real part inside the integral in the definition of $B_c$, using $\cos(c\tau t)\le1$ and $\mu_{\mathrm{Bin}}\ge0$. The bound $0<\mu_{\mathrm{Bin}}\le\sum_{k\ge1}\frac1{2\pi^2k^2}=\frac1{12}$ is read off the partial fractions. For $\operatorname{Re}\zeta\le0$ and integers $r\ge1$:
+\begin{equation}
+|B_c(\zeta)|\le\frac{1}{6c},\qquad|\partial_\zeta^rB_c(\zeta)|=c^r|B_{\mathrm{Bin}}^{(r)}(c(1-\zeta))|\le\frac{r!\,c^r}{12\,c^{r+1}(1-\operatorname{Re}\zeta)^{r+1}}\le\frac{r!}{12c}.\label{e31}
+\end{equation}
+\end{proof}
+
+\begin{result}[exact Mellin-strip kernel]{Lemma}\label{mat:T2}
+Let $c\ge2$ be real, $\varsigma:=c^{-1/3}$, $\xi>0$, and $\zeta=\sigma+i\tau$ with $0\le\sigma<1$ (so that the line $\operatorname{Re}z=c(1-\sigma)$ lies in $0<\operatorname{Re}z\le c$).
+\begin{enumerate}
+\item[(1)] (Kernel identity.) $\dfrac{\Gamma(c(1-\zeta))}{\Gamma(c)}(2\pi c\xi)^{c\zeta}e^{c\mathcal H(\zeta)}=K_0(\zeta,\xi)$, where $K_0(\zeta,\xi):=(1-\zeta)^{-1/2}e^{B_c(\zeta)}\exp(c\,\PhiMel(\zeta;\xi))$ is the kernel of \eqref{e33} below ($B_c$ of \ref{mat:T1}).
+\item[(2)] (Exact inversion form.) Suppose $f_c$ is continuous at $c\xi$ and
+$\int_0^\infty|f_c(\Delta)|\Delta^{x-1}d\Delta<\infty$,
+where $x=c(1-\sigma)$. Define its normalized Mellin transform on
+$\operatorname{Re}z=x$ by
+$\widetilde M_{f_c}(z)=(2\pi)^z\Gamma(z)^{-1}\int_0^\infty f_c(\Delta)\Delta^{z-1}d\Delta$
+and put $\widetilde W_c(\zeta)=e^{-c\mathcal H(\zeta)}\widetilde M_{f_c}(c(1-\zeta))$
+on $\operatorname{Re}\zeta=\sigma$. If
+$K_0(\sigma+i\,\cdot,\xi)\widetilde W_c(\sigma+i\,\cdot)\in L^1(\R)$,
+then \eqref{e32} holds at $\Delta=c\xi$. No continuation of the
+Mellin transform off the inversion line is needed for this identity.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) By \ref{mat:T1}(a) with $w=c(1-\zeta)$ and $w=c$, $\log\Gamma(c(1-\zeta))-\log\Gamma(c)=-\frac12\log(1-\zeta)-c\zeta\log c+c[(1-\zeta)\log(1-\zeta)+\zeta]+B_c(\zeta)$. Now $(1-\zeta)\log(1-\zeta)+\zeta=-\int_0^\zeta\log(1-t)\,dt$, $\mathcal H'(t)-\log(1-t)=\log\frac{\tan(\pi t/2)}{t}=g_{\mathrm{tan}}(t)+\log\frac\pi2$ (on $0\le\operatorname{Re}t<1$ both $1-t$ and $\tan(\pi t/2)/t$ lie in the open right half-plane: for $t=\sigma'+i\tau'$ with $\sigma'>0$, $\tan\frac{\pi t}2=\frac{\sin\pi\sigma'+i\sinh\pi\tau'}{\cos\pi\sigma'+\cosh\pi\tau'}$ and $t$ have arguments in $(-\frac\pi2,\frac\pi2)$ with the sign of $\tau'$, so the argument of the quotient has modulus $<\frac\pi2$, and for $\sigma'=0$ the quotient $\tanh(\pi\tau'/2)/\tau'$ is positive; hence the principal logarithms add without $2\pi i$ corrections) and $(2\pi c\xi)^{c\zeta}=\exp(c\zeta\log c+c\zeta\log(2\pi\xi))$; adding, the $\log c$ terms cancel and the exponent is $c[\widetilde S_0(\zeta)+\zeta\log\frac\pi2+\zeta\log(2\pi\xi)]+B_c(\zeta)-\frac12\log(1-\zeta)$, and $\frac\pi2\cdot2\pi\xi=\pi^2\xi$.
+
+(2) Let $h(t)=e^{xt}f_c(e^t)\in L^1(\R)$, where $x=c(1-\sigma)$.
+Its Fourier transform with the positive exponential convention is
+$(2\pi)^{-x-iy}\Gamma(x+iy)\widetilde M_{f_c}(x+iy)$.
+By (1), the kernel-integrability hypothesis is exactly absolute
+integrability of this transform: the factor $(c\xi)^{-x-iy}$ has
+constant modulus on the line, and $dy=-c\,d\tau$ when $z=c(1-\zeta)$.
+Fourier inversion at $t=\log(c\xi)$ (where $h$ is continuous)
+gives
+\[
+ f_c(c\xi)=\frac{1}{2\pi i}\int_{\operatorname{Re}z=x}
+ (2\pi)^{-z}\Gamma(z)\widetilde M_{f_c}(z)(c\xi)^{-z}\,dz .
+\]
+Multiplying by $\rho_0(c\xi)=(2\pi)^c(c\xi)^{c-1}/\Gamma(c)$,
+changing variables to $\zeta=1-z/c$ and using (1) yields
+\begin{equation}
+(f_c\rho_0)(c\xi)=\frac{1}{2\pi\xi}\int_\R K_0(\sigma+i\tau,\xi)\,\widetilde W_c(\sigma+i\tau)\,d\tau,\label{e32}
+\end{equation}
+where
+\begin{equation}
+\begin{gathered}K_0(\zeta,\xi):=(1-\zeta)^{-1/2}e^{B_c(\zeta)}\exp(c\,\PhiMel(\zeta;\xi)),\\\PhiMel(\zeta;\xi):=\widetilde S_0(\zeta)+\zeta\log(\pi^2\xi),\qquad\widetilde S_0(\zeta):=\int_0^\zeta\log\Bigl(\frac{\tan(\pi t/2)}{\pi t/2}\Bigr)\,dt\end{gathered}\label{e33}
+\end{equation}
+\end{proof}
+
+\subsection*{The strip function $g_{\mathrm{tan}}$: coefficients, derivative bounds, vertical-line phase}
+
+\begin{result}[the strip function $g_{\mathrm{tan}}$]{Lemma}\label{mat:T3}
+\begin{enumerate}
+\item \textbf{(Coefficients, monotonicity and two-sided derivative bounds.)} The function $g_{\mathrm{tan}}(\zeta)=\log\frac{\tan(\pi\zeta/2)}{\pi\zeta/2}$ is even and holomorphic on $|\zeta|<1$ with strictly positive Taylor coefficients $g_{\mathrm{tan}}(\zeta)=\sum_{k=1}^\infty c_{2k}\zeta^{2k}$ ($c_2=\frac{\pi^2}{12}$, $c_{2k}>0$), maps $(0,1)$ bijectively and strictly increasingly onto $(0,\infty)$, and satisfies for all $\sigma\in(0,1)$:
+\begin{equation}\frac34\,\frac{\sigma}{1-\sigma}<g_{\mathrm{tan}}'(\sigma)<\frac{2\sigma}{1-\sigma^2}<2\,\frac{\sigma}{1-\sigma}.\label{cel:5.1}\end{equation}
+\item \textbf{(Uniform bound on $|c\widetilde S_0(\varsigma w)|$ on $|w|\le\frac{2}{\sqrt3}$, $c\ge 2$.)} On $|z|<\frac\pi2$, $\log\frac{\tan z}{z}=\sum_{n=1}^\infty c_{2n}z^{2n}$ has strictly positive coefficients $c_{2n}>0$ (part (1)), so $\bigl|\log\frac{\tan z}{z}\bigr|\le\log\frac{\tan|z|}{|z|}$. For $c\ge 2$ and $|w|\le\frac{2}{\sqrt3}$, $|\varsigma w|\le 2^{-1/3}\frac{2}{\sqrt3}=\frac{2^{2/3}}{\sqrt3}<0.9165<1$, so $|\widetilde S_0(\varsigma w)|\le C|\varsigma w|^3$ ($c|\varsigma w|^3=|w|^3$) and
+\begin{equation}
+\sup_{c\ge 2,\ |w|\le 2/\sqrt3}|c\,\widetilde S_0(\varsigma w)|\le 2\,\widetilde S_0\Bigl(\frac{2^{2/3}}{\sqrt3}\Bigr)<1.1.\label{e35}
+\end{equation}
+Indeed each positive coefficient of the integrated series scales as
+$c^{1-(2n+1)/3}$ ($n\ge1$), which is nonincreasing in $c$.
+The last bound follows from
+$2\widetilde S_0(1)=2(1-\log(\pi/2))<1.1$ (the integral of
+$\log\tan(\pi t/2)$ on $[0,1]$ is zero by $t\mapsto1-t$).
+For the scalar comparison one may use
+$\log(\pi/2)\ge2(q+q^3/3)>0.45$ with $q=(\pi-2)/(\pi+2)$
+and $\pi>3.14159$.
+\item \textbf{(Global vertical phase monotonicity and lower bound.)} For all $\sigma\in(0,1)$, $\tau\in\R$, and $\xi>0$, $\operatorname{Re}\PhiMel(\sigma+i\tau;\xi)-\PhiMel(\sigma;\xi)=-\int_0^{|\tau|}\operatorname{Im} g_{\mathrm{tan}}(\sigma+it)\,dt$, and for all $\sigma\in(0,1)$ and $t>0$:
+\begin{equation}\operatorname{Im} g_{\mathrm{tan}}(\sigma+it)=\arctan\!\bigl(\frac{\sinh(\pi t)}{\sin(\pi\sigma)}\bigr)-\arctan(\frac t\sigma)\ge\begin{cases}\frac15\min(g_{\mathrm{tan}}'(\sigma)t,\;1), & 0<t<\frac12,\\[4pt]\frac{3}{20}\min(1,\;\frac\sigma t), & t\ge\frac12,\end{cases}\label{cel:5.5}\end{equation}
+so in particular $\operatorname{Im} g_{\mathrm{tan}}(\sigma+it)\ge\frac17\min\bigl(g_{\mathrm{tan}}'(\sigma)t,\;1,\;\frac\sigma t\bigr)$ for all $(\sigma,t)\in(0,1)\times(0,\infty)$.
+\item \textbf{(Gaussian-type vertical-line bound, $\sigma\le\frac12$.)} Let $\Upsilon(\mu,\nu):=\operatorname{Re}\mathcal H(1-\mu-i\nu)+\operatorname{Re}(z\log z-z)+1$ at $z=\mu+i\nu$ (so that $c\Upsilon$ is the exponent of $|\Gamma(cz)\widetilde M_f(cz)|/\Gamma(c)$ up to $c^{c(\mu-1)}$, \ref{gt:7.4}). Then $-\partial_\nu\Upsilon(1-\sigma,\nu)=\operatorname{Im}g_{\mathrm{tan}}(\sigma+i\nu)$, and for $\sigma\in(0,\frac12]$, $\nu>0$,
+\begin{equation}-\partial_\nu\Upsilon(1-\sigma,\nu)\ge2\kappa_V\,\sigma\min(\nu,1/\nu),\qquad\kappa_V:=\tfrac3{56}.\end{equation}
+
+\item \textbf{(Integrated form.)} For $\sigma\in(0,\frac12]$ and $\nu>0$,
+\begin{equation}\begin{gathered}\Upsilon(1-\sigma,0)-\Upsilon(1-\sigma,\nu)\ge2\kappa_V\sigma\bigl[\tfrac12\min(\nu^2,1)+\log_+\nu\bigr],\\ S_0(\sigma):=\Upsilon(1-\sigma,0)=\int_0^\sigma\log\frac{\tan(\pi t/2)}{t}\,dt.\end{gathered}\end{equation}
+\end{enumerate}
+\end{result}
+\begin{proof}
+\textbf{(1)} On $|x|<\frac\pi2$, $\frac{d}{dx}\log\frac{\tan x}{x}=\tan x+\cot x-\frac1x=\sum_{k=1}^\infty\frac{2^{2k}(2^{2k}-2)|B_{2k}|}{(2k)!}x^{2k-1}$ has strictly positive coefficients ($2^{2k}-2\ge 2$), giving $c_{2k}>0$ on $|\zeta|<1$. Next, Euler's partial-fraction expansion of $\frac{\pi}{\sin(\pi\sigma)}$ gives for $\sigma\in(0,1)$:
+\begin{equation}
+g_{\mathrm{tan}}'(\sigma)=\frac{\pi}{\sin(\pi\sigma)}-\frac1\sigma=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{2\sigma}{n^2-\sigma^2}.
+\end{equation}
+Since $n\mapsto\frac{2\sigma}{n^2-\sigma^2}$ is positive, strictly decreasing for $n\ge 1$, and tends to $0$, Leibniz's alternating series bound gives $\frac{2\sigma}{1-\sigma^2}-\frac{2\sigma}{4-\sigma^2}<g_{\mathrm{tan}}'(\sigma)<\frac{2\sigma}{1-\sigma^2}$. Multiplying by $\frac{1-\sigma}{\sigma}$ gives $\frac{1-\sigma}{\sigma}g_{\mathrm{tan}}'(\sigma)<\frac{2}{1+\sigma}<2$ and $\frac{1-\sigma}{\sigma}g_{\mathrm{tan}}'(\sigma)>\frac{6}{(1+\sigma)(4-\sigma^2)}>\frac{6}{2\cdot 4}=\frac34$, which is \eqref{cel:5.1}.
+
+\textbf{(2)} Proved with the statement.
+
+\textbf{(3)} Writing $\tan(\frac\pi2(\sigma+it))=\frac{\sin(\pi\sigma)+i\sinh(\pi t)}{\cos(\pi\sigma)+\cosh(\pi t)}$ with $\cos(\pi\sigma)+\cosh(\pi t)>0$, $\sin(\pi\sigma)>0$, and $\sinh(\pi t)>0$ ($t>0$) gives $\operatorname{Im} g_{\mathrm{tan}}(\sigma+it)=\arctan A-\arctan B$ with $A:=\frac{\sinh(\pi t)}{\sin(\pi\sigma)}>B:=\frac t\sigma>0$, and integrating $\partial_\tau\operatorname{Re}\PhiMel(\sigma+i\tau;\xi)=-\operatorname{Im} g_{\mathrm{tan}}(\sigma+i\tau)$ gives the real-part formula. To prove \eqref{cel:5.5}:
+\begin{itemize}
+\item \emph{Case $t\ge\frac12$:} Here $A\ge\sinh(\frac\pi2)>2.30$, so $\arctan A>\arctan(2.30)>1.16$. If $B\le 1$, $\arctan B\le\frac\pi4<0.79$, giving $\arctan A-\arctan B>0.37>\frac{3}{20}$. If $B>1$ ($\frac\sigma t<1$), write $\arctan A-\arctan B=\arctan(\frac1B)-\arctan(\frac1A)$. Since $t\mapsto\frac{\sinh(\pi t)}{t}$ increases on $(0,\infty)$, $\sinh(\pi t)\ge 2\sinh(\frac\pi2)t>4.60\,t$ while $\sin(\pi\sigma)<\pi\sigma$, so $\frac1A<\frac{\pi}{4.60}\frac\sigma t<0.69\,\frac1B$. Because $0<\frac1A<\frac1B<1$ and $(\arctan)'(x)=\frac{1}{1+x^2}\ge\frac12$ on $[0,1]$, $\arctan(\frac1B)-\arctan(\frac1A)\ge\frac12(1-0.69)\frac\sigma t>\frac{3}{20}\frac\sigma t$.
+\item \emph{Case $0<t<\frac12$:} Note the identity $A-B=\bigl(\frac{\pi}{\sin(\pi\sigma)}-\frac1\sigma\bigr)t+\frac{\sinh(\pi t)-\pi t}{\sin(\pi\sigma)}>g_{\mathrm{tan}}'(\sigma)t$. If $A\le 2$, $\arctan A-\arctan B\ge\frac{A-B}{1+A^2}>\frac15 g_{\mathrm{tan}}'(\sigma)t$. If $A>2$ and $B\le 1$, $\arctan A-\arctan B>\arctan 2-\frac\pi4>0.32>\frac15$. Finally, if $A>2$ and $B>1$, then $0<\sigma<t<\frac12$; using $\sinh(\pi t)\ge\pi t+\frac16(\pi t)^3$, $\sin(\pi\sigma)\le\pi\sigma$, and $\sinh(\pi t)\le 2\sinh(\frac\pi2)t<4.61\,t$ on $(0,\frac12)$ gives $\frac1B-\frac1A=\frac{\sigma\sinh(\pi t)-t\sin(\pi\sigma)}{t\sinh(\pi t)}\ge\frac{\pi^3}{6\times 4.61}\sigma t>1.12\,\sigma t$, so $(\arctan)'\ge\frac12$ on $[0,1]$ and \eqref{cel:5.1} ($g_{\mathrm{tan}}'(\sigma)<\frac83\sigma$ for $\sigma<\frac12$) yield $\arctan(\frac1B)-\arctan(\frac1A)>0.56\,\sigma t>\frac15 g_{\mathrm{tan}}'(\sigma)t$.
+\end{itemize}
+
+\textbf{(4)} \emph{The identity.} With $\zeta=\sigma-i\nu$ and $z=1-\zeta=\mu+i\nu$: $\partial_\nu\operatorname{Re}\mathcal H(\sigma-i\nu)=\operatorname{Im}\mathcal H'(\zeta)=\arg(1-\zeta)+\operatorname{Im}\log\frac{\tan(\pi\zeta/2)}{\zeta}$ and $\partial_\nu\operatorname{Re}(z\log z-z)=-\arg z=-\arg(1-\zeta)$, so $\partial_\nu\Upsilon=\operatorname{Im}g_{\mathrm{tan}}(\sigma-i\nu)=-\operatorname{Im}g_{\mathrm{tan}}(\sigma+i\nu)$.  \emph{The bound.} Let $\sigma\in(0,\frac12]$ and $\nu>0$. By (1), $g_{\mathrm{tan}}'(\sigma)>\frac34\frac{\sigma}{1-\sigma}\ge\frac34\sigma$, so each term of the minimum in (3) at $t=\nu$ is at least $\frac34\sigma\min(\nu,1/\nu)$: $g_{\mathrm{tan}}'(\sigma)\nu\ge\frac34\sigma\nu$, $1\ge\frac34\sigma\min(\nu,1/\nu)$ (as $\sigma\le\frac12$), and $\sigma/\nu\ge\frac34\sigma/\nu$. Hence $-\partial_\nu\Upsilon(1-\sigma,\nu)=\operatorname{Im}g_{\mathrm{tan}}(\sigma+i\nu)\ge\frac17\cdot\frac34\sigma\min(\nu,1/\nu)=2\kappa_V\sigma\min(\nu,1/\nu)$.
+
+\textbf{(5)} Integrate (4) in $\nu$, using $\int_0^\nu\min(t,1/t)\,dt=\tfrac12\min(\nu^2,1)+\log_+\nu$. For the last identity, $\Upsilon(1-\sigma,0)=\operatorname{Re}\mathcal H(\sigma)+(1-\sigma)\log(1-\sigma)+\sigma$, and $(1-\sigma)\log(1-\sigma)+\sigma=-\int_0^\sigma\log(1-t)\,dt$ cancels the factor $1-t$ in the integrand of $\mathcal H$.
+\end{proof}
+
+\subsection*{The imaginary-edge phase $\PhiPh(\tau;L)$}
+
+Notation. $\ell(x):=\log(x\coth x)$ for $x>0$ and $m(\tau):=\ell(\pi\tau/2)=\log\frac{\pi\tau/2}{\tanh(\pi\tau/2)}$. Since $\tan(i\pi u/2)/(i\pi u/2)=\tanh(\pi u/2)/(\pi u/2)>0$, $\widetilde S_0(i\tau)=-i\int_0^\tau m(u)\,du\in i\R$. For $L>0$ put $\PhiPh(\tau;L):=-i\PhiMel(i\tau;\xi)=L\tau-\int_0^\tau m$ ($L=\log\pi^2\xi$), so that $\PhiPh'(\tau;L)=L-m(\tau)$ is even and decreasing in $|\tau|$, and let $\tau_0(L)$ be its positive zero ($m(\tau_0)=L$, $\tilde x:=\pi\tau_0/2$, $\ell(\tilde x)=L$).
+
+\begin{result}[the edge phase]{Lemma}\label{mat:T4}
+\begin{enumerate}
+\item[(a)] \textbf{(Comparison inequalities.)} $\ell$ is strictly increasing from $0$ to $\infty$ on $(0,\infty)$ ($\ell'(x)=\frac1x-\frac2{\sinh2x}>0$ because $\sinh2x>2x$, and $\ell(x)=\log x+O(1)$). With $t=x^2/3$,
+\begin{equation}
+ \boxed{\log\frac{x}{\tanh x}\le\frac{x^2}{3\sqrt{1+t}},
+ \qquad
+ \frac{d}{dx}\log\frac{x}{\tanh x}\ge\frac{2x}{3(1+t)^{3/2}}\qquad(x>0),}
+ \label{ceo:O11aw.5}
+\end{equation}
+both \textbf{strict} for $x>0$.
+\item[(b)] \textbf{(Purely imaginary edge phase and remainder.)} Since $\frac{\tan(i\pi u/2)}{i\pi u/2}=\frac{\tanh(\pi u/2)}{\pi u/2}>0$, $\widetilde S_0(i\tau)\in i\R$ for all $\tau\in\R$, so $|K_0(i\tau,\xi)|=(1+\tau^2)^{-1/4}e^{\operatorname{Re} B_c(i\tau)}\le (1+\tau^2)^{-1/4}$ for all $\tau\in\R$ and $\xi>0$. Write $\widetilde S_0(\zeta)=\frac{\pi^2}{36}\zeta^3+\widetilde R_5(\zeta)$. For real $x>0$, put $h_{\mathrm{th}}(x):=\log\frac{\tanh x}{x}+\frac13 x^2$: then $h_{\mathrm{th}}(0)=0$ and $h_{\mathrm{th}}(x)>0$ by part (a) ($\ell(x)<x^2/3$); meanwhile for $0\le x\le1$ the ODE $(\tanh x)'=1-\tanh^2 x$ gives $\tanh x\le x$, then $\tanh x\ge x-x^3/3$, and then $\tanh x\le x-x^3/3+2x^5/15$ by integrating $1-(x-x^3/3)^2\le 1-x^2+2x^4/3$. Combining this with $\log u\le u-1$ gives $h_{\mathrm{th}}(x)\le\frac{2}{15}x^4$ on $(0,1]$, while $\frac{\tanh x}{x}<1$ gives $h_{\mathrm{th}}(x)<\frac13 x^2\le\frac13 x^4$ on $[1,\infty)$. Integrating $t=iu$ ($x=\frac{\pi u}{2}$) yields for all $\tau\in\R$:
+\begin{equation}
+|\widetilde R_5(i\tau)|=\Bigl|\int_0^\tau h_{\mathrm{th}}\Bigl(\frac{\pi u}{2}\Bigr)du\Bigr|\le\frac{\pi^4}{240}|\tau|^5<2|\tau|^5,\qquad|e^{c\widetilde R_5(i\tau)}-1|\le 2c|\tau|^5.\label{e34}
+\end{equation}
+Only $x\le1$ enters when $|\tau|\le\frac2\pi$, so for $0<\tau\le\frac2\pi$ the bound on $(0,1]$ alone gives the sharper $0<\int_0^\tau h_{\mathrm{th}}(\frac{\pi u}{2})\,du\le\frac{\pi^4}{600}\tau^5$.
+Also $\frac{d^2}{dx^2}(1-ix)^{-1/2}=-\frac34(1-ix)^{-5/2}$ gives $\bigl|(1-ix)^{-1/2}-(1+\frac12 ix)\bigr|\le\frac38 x^2$ for all $x\in\R$.
+\item[(c)] \textbf{(Monotone phase region below the stationary point $\tau_0$ of $\PhiPh$.)} For $\xi>\frac{1}{\pi^2}$, set $L:=\log(\pi^2\xi)>0$, $\PhiPh(\tau):=-i\PhiMel(i\tau;\xi)=\tau L+\int_0^\tau\log\frac{\tanh(\pi u/2)}{\pi u/2}\,du\in\R$, and
+\begin{equation}
+\tau_*(\xi):=\begin{cases}\dfrac{\sqrt L}{\pi}, & 0<L\le 1,\\[6pt]\dfrac{e^{(L-1)/2}}{\pi}, & L>1.\end{cases}\label{e36}
+\end{equation}
+Since $\tau\mapsto\PhiPh'(\tau)=L+\log\frac{\tanh(\pi\tau/2)}{\pi\tau/2}$ is even and strictly decreasing in $|\tau|$, for $|\tau|\le\tau_*(\xi)$ ($x_*:=\frac\pi2\tau_*(\xi)$): if $0<L\le 1$, $x_*=\frac12\sqrt L\le\frac12$ gives $\frac{\tanh x_*}{x_*}\ge 1-\frac13 x_*^2\ge\frac{11}{12}$ and $\log\frac{\tanh x_*}{x_*}\ge-\frac12 x_*^2=-\frac18 L$; if $L>1$, $x_*=\frac12 e^{(L-1)/2}\ge\frac12$ gives $\log\frac{\tanh x_*}{x_*}=\log(2\tanh x_*)-\frac{L-1}{2}\ge\log(2\tanh\tfrac12)+\frac12-\frac12 L>+0.42-\frac12 L$. Hence
+\begin{equation}
+\PhiPh'(\tau)\ge\frac12 L\qquad(\forall L>0,\ |\tau|\le\tau_*(\xi)).\label{e37}
+\end{equation}
+\item[(d)] \textbf{(Higher phase derivatives on $\R\setminus\{0\}$.)} Put $y:=\pi\tau=2x$ ($x=\frac{\pi\tau}{2}$); by evenness take $y>0$. Differentiating $\PhiPh'(\tau)=L+\log\frac{\tanh x}{x}$ gives $\PhiPh''(\tau)=-\pi\frac{\sinh y-y}{y\sinh y}$ and $\PhiPh'''(\tau)=\pi^2 g(y)$, $g(y):=\frac{1}{y^2}-\frac{\cosh y}{\sinh^2 y}$. Then
+\begin{equation}
+|\PhiPh''(\tau)|\le\min\Bigl(\frac{\pi^2}{6}|\tau|,\ \frac{1}{|\tau|}\Bigr),\qquad|\PhiPh'''(\tau)|\le\frac{\pi^2}{3}\qquad(\forall\tau\ne 0).
+\end{equation}
+\emph{Proof.} $\frac{\sinh y-y}{y\sinh y}<\frac1y$ gives $|\PhiPh''|<\frac{\pi}{y}=\frac{1}{|\tau|}$. For the other bound, $6(\sinh y-y)\le y^2\sinh y$: the coefficients of $y^{2k+1}$ ($k\ge 1$) are $\frac{6}{(2k+1)!}$ and $\frac{1}{(2k-1)!}$, and $6\le 2k(2k+1)$; hence $|\PhiPh''|\le\frac{\pi y}{6}=\frac{\pi^2}{6}|\tau|$. For $\PhiPh'''$, use $\sinh^2 y=\sum_{k\ge1}\frac{2^{2k-1}y^{2k}}{(2k)!}$ and $y^2\cosh y=\sum_{k\ge1}\frac{y^{2k}}{(2k-2)!}$. (a) $g\ge-\frac16$ is $6y^2\cosh y\le(6+y^2)\sinh^2 y$; the $y^{2k}$ coefficients are $\frac{6}{(2k-2)!}$ against $\frac{6\cdot 2^{2k-1}}{(2k)!}+\frac{2^{2k-3}}{(2k-2)!}\mathbf 1_{k\ge2}$, i.e.\ $6\le\frac{6\cdot 2^{2k-1}}{2k(2k-1)}+2^{2k-3}\mathbf 1_{k\ge2}$, which holds with equality at $k=1,2$ and since $2^{2k-3}\ge 8$ for $k\ge 3$. (b) $g\le\frac16$ is $6y^2\cosh y-(6-y^2)\sinh^2 y\ge0$. The coefficient of $y^2$ vanishes; for $k\ge2$ the coefficient of $y^{2k}$, multiplied by $(2k-2)!$, is
+$6+2^{2k-3}(1-24/[2k(2k-1)])$, which is positive at $k=2$ and at every $k\ge3$. Hence $|g|\le1/6$ and in fact $\sup_{\tau\ne0}|\PhiPh'''(\tau)|=\pi^2/6$, since $g(y)\to-1/6$ as $y\to0$.
+\item[(e)] \textbf{(Phase facts.)} In the notation above:
+\begin{itemize}
+\tagitem{mat:P1}{(P1)} $\tau_0(L)>\frac{2\sqrt 3}{\pi}L^{1/2}$ for all $L>0$ (as $\ell(x)<x^2/3$), and $\tau_0(L)>\frac 2\pi\tanh(\sqrt 3)\,e^L>0.59\,e^L$ for $L>1$ (as $\tilde x=e^L\tanh\tilde x$ with $\tilde x>\sqrt 3$) .
+\tagitem{mat:P2}{(P2)} Since $\ell'=\gamma/x$, where $\gamma(x):=x\ell'(x)=1-2x/\sinh 2x$ is increasing: $\PhiPh'(\tau;L)\ge\gamma(\tilde x/2)\log 2$ for $|\tau|\le\tau_0/2$, and $-\PhiPh'(\tau;L)\ge\gamma(\tilde x)\log(3/2)$ for $|\tau|\ge 3\tau_0/2$. Moreover $\gamma(x)\ge\min(x^2/3,\,0.149)$ : with $y=2x\le 1$, $\gamma=(\sinh y-y)/\sinh y\ge y^2/(6\cosh y)$ (from $\sinh y-y\ge y^3/6$ and $\sinh y\le y\cosh y$), so $\gamma\ge 4x^2/(6\cosh 1)\ge x^2/3$, and $\gamma$ increases. At $x=1/2$, $\sinh 1>1+1/6+1/120+1/5040>1000/851$, so $\gamma(1/2)>0.149$. Thus both bounds are $\ge\nu(L):=\log(3/2)\min(L/4,\,0.149)$. Also $-\PhiPh'(\tau;L)\ge c_3\min(\tau^2,1)$ for $|\tau|\ge 3\tau_0/2$, with $c_3>0$ absolute (integrate $\ell'\ge\min(x/3,\,0.149/x)$ from $\tilde x$ to $\pi|\tau|/2\ge 3\tilde x/2$).
+\tagitem{mat:P3}{(P3)} $|\PhiPh''(\tau)|=\pi(1/y-1/\sinh y)\ge\pi^2|\tau|/(6+\pi^2\tau^2)$ with $y=\pi|\tau|$ (because $6\sinh y-6y-y^3\ge 0$ coefficientwise). As $t/(6+t^2)$ is unimodal, its minimum on $[a,16a/3]$ is at least $3/16$ of its value at $a$. So on $3\tau_0/8\le|\tau|\le 2\tau_0$, $|\PhiPh''|\ge\mu(\tau_0):=\frac 3{16}\cdot\frac{\pi^2(3\tau_0/8)}{6+\pi^2(3\tau_0/8)^2}$, and $\mu(\tau_0)\asymp\tau_0/(1+\tau_0^2)$.
+\tagitem{mat:P4}{(P4)} $|\PhiPh''(\tau)|\le\min(\pi^2|\tau|/6,\,1/|\tau|)$ and $|\PhiPh'''|\le\pi^2/3$ (part (d)). $\PhiPh'(\tau;L)\ge L-\log(1+\pi|\tau|/2)$, since $x\coth x\le 1+x$. On $[0,\tau_0/2]$, $\int|\PhiPh''|=\PhiPh'(0)-\PhiPh'(\tau_0/2)\le L$.
+\end{itemize}
+\item[(f)] \textbf{(The function $m$.)} (M1) $m(\tau)-m(\tau/2)\ge\frac38\,\tau^2/(1+\tau^2)$ ; (M2) $\tau/(1+\tau^2)\le m'(\tau)\le(\pi^2/6)\,\tau/(1+\tau^2)$ for $\tau>0$ .
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) For the first, the positive partial-fraction identity $\coth z-\frac1z=2z\sum_{n\ge1}\frac1{z^2+\pi^2n^2}\le\frac z3$ implies $\sinh z/z\le e^{z^2/6}$. With $z=2x$,
+\begin{equation}
+ \ell'(x)=\frac1x-\frac2{\sinh2x}\le\frac{1-e^{-2t}}x.
+ \label{ceo:O11aw.6}
+\end{equation}
+Define $U(t)=t(2+t)/(1+t)^{3/2}$. Then $U(0)=0$ and $U'(t)=\frac{2+t+t^2/2}{(1+t)^{5/2}}\ge2e^{-2t}$, because $e^{2t}\ge(1+t)^2$ and $(2+t+t^2/2)^2-4(1+t)=t^2(t^2+4t+12)/4\ge0$. Thus $1-e^{-2t}\le U(t)$. But $U(t)/x=\frac{d}{dx}\frac{x^2}{3\sqrt{1+t}}$. Combining with \eqref{ceo:O11aw.6} and integrating from $0$ to $x$ gives the first inequality.
+
+For the second, truncate the positive Taylor series $\sinh2x\ge2x(1+2t+\frac65t^2)$. Then
+\begin{equation}
+ \ell'(x)\ge\frac{2x}{3}\,\frac{1+\frac35t}{1+2t+\frac65t^2}\ge\frac{2x}{3(1+t)^{3/2}}.
+ \label{ceo:O11aw.8}
+\end{equation}
+The last inequality follows by squaring both positive sides, since
+\begin{equation}
+ (1+\tfrac35t)^2(1+t)^3-(1+2t+\tfrac65t^2)^2
+ =\frac t{25}\bigl(9t^4+21t^3+22t^2+14t+5\bigr)>0.
+ \label{ceo:O11aw.7}
+\end{equation}
+
+(b)--(e) are proved in the statements above, from (a) and \ref{mat:T3}(1) (positive Taylor coefficients of $\log(\tan z/z)$).
+
+(f) (M2): with $y=\pi\tau$, $m'(\tau)(1+\tau^2)/\tau=(\pi^2+y^2)(\sinh y-y)/(y^2\sinh y)$. The lower bound is \ref{mat:P3} of part (e): $m'(\tau)=|\PhiPh''(\tau)|\ge\pi^2\tau/(6+\pi^2\tau^2)\ge\tau/(1+\tau^2)$, because $\pi^2\ge 6$. The upper bound: $m'(\tau)(1+\tau^2)/\tau\le\pi^2/6$ iff $\pi^2[y^2\sinh y-6(\sinh y-y)]\ge6y^2(\sinh y-y)$; compare coefficients of $y^{2k+1}$: $\pi^2(2k(2k+1)-6)/(2k+1)!\ge6/(2k-1)!$ for $k\ge2$ ($\Leftrightarrow(\pi^2-6)2k(2k+1)\ge6\pi^2$), and the $y^3$ terms cancel. (M1): by (M2), $m(x)-m(x/2)=\int_{x/2}^xm'\ge\tfrac12\log\frac{1+x^2}{1+x^2/4}$, and $\frac{d}{du}\bigl[\tfrac12\log\frac{1+u}{1+u/4}-\tfrac38\frac u{1+u}\bigr]=\frac{9u}{8(1+u)^2(4+u)}\ge0$ with value $0$ at $u=0$.
+\end{proof}
+
+\subsection*{The Fourier--Sobolev inequality}
+
+\begin{result}[Fourier--Sobolev inequality]{Lemma}\label{mat:T5}
+With $\widehat f(\xi)=\int f(X)e^{-iX\xi}dX$, for every $f\in H^1(\R)$
+\begin{equation}
+ \|\widehat f\|_1\le2\pi\,\|f\|_2^{1/2}\|f'\|_2^{1/2}.
+ \label{cepf:FG.3c}
+\end{equation}
+\end{result}
+\begin{proof}
+If $f=0$ there is nothing to prove, and $f'=0$ forces $f=0$ in $H^1$; otherwise put $\lambda:=\|f'\|_2/\|f\|_2>0$. By Cauchy--Schwarz and Plancherel ($\|\widehat f\|_2^2=2\pi\|f\|_2^2$, $\|\xi\widehat f\|_2^2=2\pi\|f'\|_2^2$),
+\begin{equation}
+\|\widehat f\|_1^2\le\int_\R\frac{d\xi}{\lambda^2+\xi^2}\int_\R(\lambda^2+\xi^2)|\widehat f(\xi)|^2\,d\xi=\frac\pi\lambda\cdot2\pi\bigl(\lambda^2\|f\|_2^2+\|f'\|_2^2\bigr)=4\pi^2\|f\|_2\|f'\|_2 .
+\end{equation}
+
+\end{proof}
+
+\subsection*{Airy symbol transfer: \ref{cegt:GT1}, \ref{cegt:GT1s}, \ref{cegt:GT2a}}
+
+\begin{result}[real-axis Airy symbol transfer]{Proposition}\label{cegt:GT1}
+Let $F$ range over real Airy Paley--Wiener seeds with a uniform $H^\infty$ twisted-transform bound, and uniformly bounded Schwartz seminorms after a fixed smooth cutoff to $u\ge -2x_0$. The cutoff and the seminorms (including all finite derivative orders used) are fixed across the family. Suppose on the negative tail $x=-u\ge x_0>0$ that
+\begin{equation}
+ F(-x)=b_0(x)+\sum_{\sigma=\pm1}b_\sigma(x)e^{i\sigma4x^{3/2}/3},
+ \qquad |\partial_x^j b_\sigma(x)|\le C_j x^{-3/2-j}\quad(\sigma\in\{0,\pm1\}).
+\end{equation}
+Enlarging $x_0$ (the added piece is Schwartz, with uniformly bounded seminorms) we may and do take $x_0\ge1$; the constants depend on $x_0$. Only $j\le12=3\cdot3+3$ symbol derivatives enter.
+Let $W_F(iv)=M_\psi(iv)\widetilde F(-c_sv)$, with the Airy twist and normalization of \ref{u1co:O5} and B-spline multiplier $M_\psi$ of order $m\ge3$. Then for $0\le j\le3$,
+\begin{equation}
+ |\partial_v^j W_F(iv)|\le
+ \begin{cases}
+ C_j |v|^{1/2-j}, &0<|v|\le1,\ j\ge1,\\
+ C_j |v|^{-5/2-j}, &|v|\ge1.
+ \end{cases} \label{cegt:eqGT1}
+\end{equation}
+Here $\partial_v$ differentiates the whole composition. Also $W_F(0)=O(1)$ and $W_F(iv)-W_F(0)=O(|v|^{1/2})$ for $|v|\le1$, uniformly in $0\le\delta_0\le2$.
+\end{result}
+
+\begin{result}[scalar Airy symbol transfer]{Proposition}\label{cegt:GT1s}
+Fix an integer $j\ge0$ and $x_{\min}>0$, and put $\|b\|_{(N)}:=\max_{0\le k\le N}\sup_{x>0}x^{3/2+k}|b^{(k)}(x)|$. For $\sigma\in\{-1,0,1\}$ and $q\ge1$ let
+\begin{equation}
+I_\sigma(q;b)=e^{iq^3/12}\int_0^\infty b(x)\,e^{i(\sigma4x^{3/2}/3-qx)}dx .
+\end{equation}
+There is $C=C(j,x_{\min})$ such that for every $b\in C^\infty$ with $\operatorname{supp}b\subset[x_1,\infty)$, $x_1\ge x_{\min}$,
+\begin{equation}
+\big|\partial_q^jI_\sigma(q;b)\big|\le C\,\|b\|_{(3j+3)}\,q^{-5/2-j}\qquad(q\ge1),
+\end{equation}
+with $C$ independent of $x_1$. For $j\le1$ the norm is $\|b\|_{(6)}$; the stationary zone alone uses only $\|b\|_{(j+1)}$.
+\end{result}
+
+The proofs of \ref{cegt:GT1} and \ref{cegt:GT1s} are given in
+\cite{SoftEdgeSupplement}, \suppsection{sec:proof-symbol-transfer}.
+
+\begin{remarkx}[Symbol bounds for rational Airy functions]{Remark}\label{mat:T6}
+Every bounded family of seeds $F\in\mathcal R_{\mathrm{Ai}}$ (\ref{u1c:U1}'s class, \eqref{e21}--\eqref{e23}) satisfies the hypotheses of \ref{cegt:GT1} and the intermediate transfer of \ref{cegt:GT2a}. Indeed $\mathcal R_{\mathrm{Ai}}\subset\mathcal G\cap L^1(\R)$ and $\|\widetilde F\|_{H^\infty}\le k\|F\|_{L^1}$ (\ref{gt:3.1}), uniformly on a bounded family; $F$ is real entire with Airy-square decay as $u\to+\infty$, so after a fixed cutoff its Schwartz seminorms are bounded (constants are linear in the coefficients in a fixed finite basis); and on the negative tail the connection formula $\Ai(-x)=e^{i\pi/3}\Ai(xe^{i\pi/3})+e^{-i\pi/3}\Ai(xe^{-i\pi/3})$ (DLMF 9.2.12) writes $\Ai(-x)=e^{-i\zeta}a_+(x)+e^{i\zeta}a_-(x)$, $\zeta=\frac23x^{3/2}$, with $a_\pm$ holomorphic in a sector around $x>0$ and $|a_\pm(x)|\le Cx^{-1/4}$ there (DLMF 9.7.5), so Cauchy estimates on discs of radius $\asymp x$ give $|\partial_x^ja_\pm|\le C_jx^{-1/4-j}$; likewise for $\Ai'(-x)$ with order $\frac14$ (DLMF 9.7.6). Hence $\Ai(-x)^2$, $\Ai(-x)\Ai'(-x)$ and $\Ai'(-x)^2$ in \eqref{e22} are exact $\{1,e^{\pm i4x^{3/2}/3}\}$ combinations of symbols of orders $-\frac12$, $0$, $\frac12$, while $R_{00}=O(x^{-1})$, $R_{01}=O(x^{-2})$, $R_{11}=O(x^{-2})$ are rational (each $x$-derivative gains $x^{-1}$, \eqref{e23}). Hence $F(-x)=b_0+\sum_{\sigma=\pm1}b_\sigma e^{i\sigma4x^{3/2}/3}$ with $|\partial_x^jb_\sigma|\le C_jx^{-3/2-j}$.
+\end{remarkx}
+
+\begin{result}[middle transfer for symbol families]{Proposition}\label{cegt:GT2a}
+Let $F\in\mathcal G$ range over a family bounded in $L^1$ whose multipliers $W_F$ satisfy the conclusion of \ref{cegt:GT1}: the bounds \eqref{cegt:eqGT1}, $W_F(0)=O(1)$ and $W_F(iv)-W_F(0)=O(|v|^{1/2})$ for $|v|\le1$, uniformly in $0\le\delta_0\le2$. (Every family satisfying the hypotheses of \ref{cegt:GT1} qualifies; the spatial three-phase form is not used.) Then the conclusion of \ref{u1co:O5}(2) holds with the uniform bound
+\begin{equation}
+ \left|
+ \xi I_{\rm main}[F](\xi)-\frac{k}{c_s}
+ F_\psi\!\left(-\kappa_0(L)\beta_1 S-\frac{\varsigma}{2c_s}\right)
+ \right|
+ \le C\left(S^{-3/2} L+c^{-5/2}\right)
+ \quad (S\ge100,\ 0<L\le0.002). \label{cegt:eqGT2a}
+\end{equation}
+Here $\kappa_0(L)=1+O(L)$ is the cubic phase-matching coefficient of \ref{u1co:O4}, distinct from the spline width coefficient $\kappa$ and from the constant $\kappa_V$ of \ref{mat:T3}(4).
+\end{result}
+
+The proof of \ref{cegt:GT2a} is given in \cite{SoftEdgeSupplement},
+\suppsection{sec:proof-symbol-transfer}.
+
+\subsection{Mellin-strip inversion and admissibility}\label{mat:admiss-sec}
+
+For a multiplier $W$ on the closed strip $\overline S=\{0\le\operatorname{Re}\zeta\le1\}$ and a real $c\ge2$ put, for $\Delta>0$ and $x_0\in(0,c)$,
+\begin{equation}\label{mat:lift}
+ f_W(\Delta):=\frac1{2\pi i}\int_{\operatorname{Re}z=x_0}G(z)\,W(1-z/c)\,\Delta^{-z}\,dz,\qquad G(z):=(2\pi)^{-z}\Gamma(z)e^{c\mathcal H(1-z/c)} .
+\end{equation}
+Write $K^{(c)}(\Delta,s)=\Gamma(c)(2\pi\sqrt{\Delta s})^{1-c}J_{c-1}(4\pi\sqrt{\Delta s})$ and $\rho_0(s)=(2\pi)^cs^{c-1}/\Gamma(c)$, so that $\widehat f(\Delta)=\int_0^\infty f(s)K^{(c)}(\Delta,s)\rho_0(s)\,ds$ is the radial Hankel transform (the Euclidean Fourier transform of radial functions in dimension $d=2c$ when $d$ is an integer). \ref{mat:T7} provides the common inversion, endpoint value, vertical-line representation, and Hankel reflection assuming $f_W\in L^1(\rho_0)$. Two distinct tail criteria follow it: \ref{ceo:O11ak} handles two-edge B-spline multipliers from Airy Paley--Wiener seeds with an $O(|u|^{-3/2})$ left tail via a spline-convolution kernel, whereas \ref{uct:admiss} handles general strip multipliers (such as the outer-twisted seeds and Laplace bumps of the five-term construction in the supplement) via $C^2$ edge traces and integration by parts. The two tail arguments are independent and neither implies the other.
+
+\begin{result}[Mellin-strip lift: inversion and reflection]{Lemma}\label{mat:T7}
+Fix a real $c\ge2$ and let $W:\overline S\to\C$ satisfy
+\begin{itemize}
+\item[\textup{(W1)}] $W$ is holomorphic on $S=\{0<\operatorname{Re}\zeta<1\}$, continuous on $\overline S$, real-symmetric ($W(\bar\zeta)=\overline{W(\zeta)}$), and $|W(\sigma+i\tau)|\le C(1+|\tau|)^{-1/2-\eta}$ on $\overline S$ for some $\eta>0$;
+\item[\textup{(W2)}] for some $\alpha\in(0,1]$, $|W(\zeta)-W(0)|\le C|\zeta|^\alpha$ for $\zeta\in\overline S$, $|\zeta|\le\frac12$, and $|W(\zeta)-W(1)|\le C|1-\zeta|^\alpha$ for $\zeta\in\overline S$, $|1-\zeta|\le\frac12$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item[\textup{(a)}] $f_W$ does not depend on $x_0\in(0,c)$, is real, and extends continuously to $[0,\infty)$ with $f_W(0)=W(1)$.
+\item[\textup{(b)}] For every $\xi>0$ and $\sigma\in[0,1)$, $(f_W\rho_0)(c\xi)=\frac1{2\pi\xi}\int_\R K_0(\sigma+i\tau,\xi)W(\sigma+i\tau)\,d\tau$, the integral converging absolutely ($K_0$ of \ref{mat:T2}).
+\item[\textup{(c)}] If in addition $f_W\in L^1((0,\infty),\rho_0\,d\Delta)$, then $f_W(\Delta)\Delta^{x-1}\in L^1(0,\infty)$ for every $x\in(0,c]$; the Mellin transform of $f_W$ is $G(z)W(1-z/c)$ on $0<\operatorname{Re}z\le c$; and
+\begin{equation}\label{mat:reflect}
+ \widehat{f_W}=f_{W(1-\,\cdot\,)}\ \text{ on }[0,\infty),\qquad\widehat{f_W}(0)=W(0),
+\end{equation}
+where $W(1-\,\cdot\,)$ again satisfies \textup{(W1)}--\textup{(W2)}. In particular, if $W(1-\zeta)=\sigma W(\zeta)$ with $\sigma=\pm1$, then $\widehat{f_W}=\sigma f_W$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+\emph{Kernel bound.} Put $z=c(1-\zeta)$, $\zeta=\beta+i\tau$. By \ref{mat:T2}(1) at $\xi=1/c$, $|G(z)|=\Gamma(c)(2\pi)^{-c}|K_0(\zeta,1/c)|$. Let $0\le\beta\le\beta_1<1$ and $|\tau|\ge1$. The mediant identity $|\tan(x+iy)|^2=(\sin^2x+\sinh^2y)/(\cos^2x+\sinh^2y)$ shows that $|\tan\frac{\pi(s+i\tau)}2|\le\max(1,\tan\frac{\pi\beta_1}2)$ for $0\le s\le\beta_1$, and $|s+i\tau|\ge|\tau|$, so $\operatorname{Re}\log\frac{\tan(\pi t/2)}{\pi t/2}\le\log\max(1,\tan\frac{\pi\beta_1}2)-\log\frac{\pi|\tau|}2$ at $t=s+i\tau$. On the imaginary axis $\widetilde S_0(i\tau)$ is purely imaginary, and integrating along $s\in[0,\beta]$ at height $\tau$ gives $|\exp(c\widetilde S_0(\zeta))|\le C|\tau|^{-c\beta}$. By \ref{mat:T1}(b), $|e^{B_c(\zeta)}|\le C$, and $|1-\zeta|^{-1/2}\le|\tau|^{-1/2}$. Hence $|G(z)|\le C|\tau|^{-1/2-c\beta}=C|\operatorname{Im}z|^{\operatorname{Re}z-c-1/2}\le C|\operatorname{Im}z|^{-1/2}$ for $\operatorname{Re}z=c(1-\beta)\in[1,c]$ (take $\beta_1=1-1/c$). For $0\le\operatorname{Re}z\le1$, $\mathcal H(1-\zeta)=\mathcal H(\zeta)$ gives $G(z)=(2\pi)^{c-2z}\frac{\Gamma(z)}{\Gamma(c-z)}G(c-z)$, where $\operatorname{Re}(c-z)\in[c-1,c]\subset[1,c]$ (here $c\ge2$ is used) and Stirling's formula gives $|\Gamma(z)/\Gamma(c-z)|\le C|\operatorname{Im}z|^{2\operatorname{Re}z-c}$. Altogether
+\begin{equation}\label{mat:Gbound}
+ |G(z)|\le C_c|\operatorname{Im}z|^{-1/2}\qquad(0\le\operatorname{Re}z\le c,\ |\operatorname{Im}z|\ge1).
+\end{equation}
+With (W1), the integrand $G(z)W(1-z/c)\Delta^{-z}$ of \eqref{mat:lift} is $O_{c,\Delta}(|\operatorname{Im}z|^{-1-\eta})$ uniformly on $0\le\operatorname{Re}z\le c$; it is holomorphic on $0<\operatorname{Re}z<c$ and continuous on $0<\operatorname{Re}z\le c$.
+
+(a) By Cauchy's theorem (the horizontal sides tend to $0$) $f_W$ does not depend on $x_0\in(0,c)$; it is continuous on $(0,\infty)$ by dominated convergence, and real because the integrand is real on $(0,c)$ and $\overline{G(\bar z)W(1-\bar z/c)}=G(z)W(1-z/c)$.
+For the value at $0$ fix $x_0=1$ and subtract $W(1)\Gamma(z)$, the Mellin transform of $W(1)e^{-\Delta}$. By \eqref{mat:Gbound} and (W1) the difference $G(z)W(1-z/c)-W(1)\Gamma(z)$ is $O(|\operatorname{Im}z|^{-1-\eta})$ on $0\le\operatorname{Re}z\le1$, $|\operatorname{Im}z|\ge1$. Near $z=0$, $(2\pi)^{-z}e^{c\mathcal H(1-z/c)}=1+O_c(|z|)$ (the integrand $\log[(1-t)\tan(\pi t/2)/t]$ of $\mathcal H$ is holomorphic on $|t|<1\cup|t-1|<1$, its singularities at $t=0,1$ being removable, and $\mathcal H(1)=\mathcal H(0)=0$ by the symmetry $\mathcal H(1-\zeta)=\mathcal H(\zeta)$; so the left side is holomorphic on $|z|<c$ and equals $1$ at $z=0$) and (W2) at $\zeta=1$ give $W(1-z/c)-W(1)=O_c(|z|^\alpha)$, so the difference is $O_c(|z|^{\alpha-1})$ on $\{0\le\operatorname{Re}z\le1,\,0<|z|\le1\}$, which is integrable on $i\R$. First shift the subtracted integral to $\operatorname{Re}z=\epsilon>0$ (the horizontal sides vanish), then let $\epsilon\downarrow0$. Near zero, $|\epsilon+iy|^{\alpha-1}\le|y|^{\alpha-1}$ since $0<\alpha\le1$, and the preceding large-$|y|$ bound supplies domination away from zero. For each fixed $\Delta>0$, dominated convergence therefore gives
+\begin{equation}
+ f_W(\Delta)-W(1)e^{-\Delta}=\frac1{2\pi}\int_{\R}\bigl[G(iy)W(1-iy/c)-W(1)\Gamma(iy)\bigr]\Delta^{-iy}\,dy
+\end{equation}
+with an $L^1(\R)$ integrand. The Riemann--Lebesgue lemma as $\log\Delta\to-\infty$ gives $f_W(\Delta)\to W(1)$ as $\Delta\downarrow0$.
+
+(b) Let $\sigma\in(0,1)$. Substituting $z=c(1-\zeta)$ in \eqref{mat:lift}, with $\xi=\Delta/c$, the kernel identity of \ref{mat:T2}(1) gives $G(z)\Delta^{-z}=\Gamma(c)(2\pi)^{-c}(c\xi)^{-c}K_0(\zeta,\xi)$, and the stated formula follows from $\rho_0(c\xi)=(2\pi)^c(c\xi)^{c-1}/\Gamma(c)$; absolute convergence is the bound on the integrand above. For $\sigma=0$ move the line from $\operatorname{Re}z=x_0$ to $\operatorname{Re}z=c$ by Cauchy's theorem, which applies by the uniform bound on $0<\operatorname{Re}z\le c$ and the continuity at $\operatorname{Re}z=c$.
+
+(c) First, $f_W$ is bounded on $[0,\infty)$: it is continuous with a limit at $0$ by (a), and by (b) with $\sigma=0$, the bound $|K_0(i\tau,\xi)|\le(1+\tau^2)^{-1/4}$ of \ref{mat:T4}(b) and (W1), $|(f_W\rho_0)(c\xi)|\le\frac1{2\pi\xi}\int_\R(1+\tau^2)^{-1/4}C(1+|\tau|)^{-1/2-\eta}\,d\tau\le C'/\xi$, that is $|f_W(\Delta)|\le C_c\Delta^{-c}$ for $\Delta\ge1$. Since $\Delta^{x-1}\le\Delta^{c-1}$ for $\Delta\ge1$, $x\le c$, the hypothesis then gives $f_W\Delta^{x-1}\in L^1(0,\infty)$. For $x\in(0,c)$ the line integrand of \eqref{mat:lift} is absolutely integrable, so by the Fourier inversion theorem on $\R$ (in the variable $\log\Delta$) the Mellin transform of $f_W$ on $\operatorname{Re}z=x$ is $G(z)W(1-z/c)$. The Mellin transform of a function in $L^1(\Delta^{x-1}d\Delta)\cap L^1(\Delta^{c-1}d\Delta)$ is continuous on $x\le\operatorname{Re}z\le c$, and $G(z)W(1-z/c)$ is continuous at $\operatorname{Re}z=c$, which gives the identity on $0<\operatorname{Re}z\le c$.
+
+For the reflection use the line $\operatorname{Re}z=\sigma_1:=c-\frac58\in(0,c)$. One has $|K^{(c)}|\le1$ and $|K^{(c)}(\Delta,s)|\le C_c(\Delta s)^{-(2c-1)/4}$ for $\Delta s\ge1$, so for fixed $\Delta>0$
+\begin{equation}\label{mat:weber-abs}
+ |s^{-\sigma_1}K^{(c)}(\Delta,s)\rho_0(s)|\le C_{c,\Delta}\,s^{-3/8}\min\bigl(1,s^{-(2c-1)/4}\bigr),
+\end{equation}
+which is integrable on $(0,\infty)$ for $c\ge2$ ($-\frac38>-1$ at $0$ and $-\frac38-\frac{2c-1}4\le-\frac98<-1$ at $\infty$). Together with the absolute integrability of $G(z)W(1-z/c)$ on $\operatorname{Re}z=\sigma_1$ this justifies Fubini in
+\begin{equation}
+ \widehat{f_W}(\Delta)=\frac1{2\pi i}\int_{\operatorname{Re}z=\sigma_1}G(z)W(1-z/c)\Bigl[\int_0^\infty s^{-z}K^{(c)}(\Delta,s)\rho_0(s)\,ds\Bigr]dz ,
+\end{equation}
+and Weber's integral gives the bracket $=(2\pi)^{2z-c}\frac{\Gamma(c-z)}{\Gamma(z)}\Delta^{z-c}$. With $w:=c-z$ (the line $\operatorname{Re}w=\frac58$; the orientation reversal of $z\mapsto c-z$ cancels the sign of $dz=-dw$) and $\mathcal H(w/c)=\mathcal H(1-w/c)$,
+\begin{equation}
+ \widehat{f_W}(\Delta)=\frac1{2\pi i}\int_{\operatorname{Re}w=5/8}(2\pi)^{-w}\Gamma(w)e^{c\mathcal H(1-w/c)}\,W(1-(1-w/c))\,\Delta^{-w}\,dw=f_{W(1-\cdot)}(\Delta)\qquad(\Delta>0),
+\end{equation}
+by the independence of the line. The multiplier $W(1-\cdot)$ satisfies (W1)--(W2), so by (a) $f_{W(1-\cdot)}$ is continuous on $[0,\infty)$ with value $W(0)$ at $0$. Since $f_W\in L^1(\rho_0)$, $|K^{(c)}|\le1$ and $K^{(c)}(\Delta,s)\to1$ as $\Delta\to0$, $\widehat{f_W}$ is continuous on $[0,\infty)$, so \eqref{mat:reflect} holds also at $\Delta=0$.
+\end{proof}
+
+With $k=2^{2/3}$, $c_s=(\pi^2/3)^{1/3}$, and the $m$-fold B-spline Laplace multiplier $M_\psi(w):=\bigl((1-e^{-c_s\delta_0 w/m})/(c_s\delta_0 w/m)\bigr)^m$ on $\operatorname{Re}w\ge0$ (compare \eqref{e28}), the first admissibility criterion covers all two-edge B-spline lifts of Airy Paley--Wiener seeds.
+
+\begin{result}[admissibility of two-edge B-spline Mellin lifts]{Theorem}\label{ceo:O11ak}\label{thm:mellin-lift}
+Fix \textbf{one} real $c\ge2$, a B-spline order $m\ge4$, and a width $\delta_0>0$. Let $X\in\mathcal G$ be real and suppose
+\begin{equation}
+ |X(-x)|\le C_X(1+x)^{-3/2}\quad(x\ge1).
+ \label{ceo:O11ak.1}
+\end{equation}
+No rational-Airy basis, positive tail coefficient, sign of $\int X$ or fixed-seed seminorm bound is required; the constants may depend on the \emph{fixed} $c,X,m,\delta_0$, and no bound uniform in $c$ or the spline width is asserted. Define
+\begin{equation}
+ W_X(w)=M_\psi(w)\,\widetilde X(ic_sw),
+ \quad
+ \mathcal M_\sigma(z)=e^{c\mathcal H(1-z/c)}
+     \Bigl[W_X\Bigl(\frac{c-z}{c^{2/3}}\Bigr)+\sigma W_X\Bigl(\frac z{c^{2/3}}\Bigr)\Bigr],
+ \quad \sigma\in\{+1,-1\}.
+ \label{ceo:O11ak.2}
+\end{equation}
+The function $\mathcal M_\sigma$ is holomorphic on $0<\operatorname{Re}z<c$ and continuous on $0\le\operatorname{Re}z\le c$, and $\mathcal M_\sigma(c-z)=\sigma\mathcal M_\sigma(z)$. The inverse Mellin lift
+\begin{equation}
+ L^\sigma_c[X](\Delta):=\frac1{2\pi i}\int_{\operatorname{Re}z=x_0}(2\pi)^{-z}\Gamma(z)\mathcal M_\sigma(z)\Delta^{-z}\,dz\qquad(\Delta>0,\ x_0\in(0,c))
+\end{equation}
+is independent of $x_0$ and real; it extends continuously to $[0,\infty)$ for every value $A_\sigma$ of \eqref{ceo:O11ak.8} below (including $A_\sigma=0$; at the endpoint the integrand is $A_\sigma/z+O(|z|^{-1/2})$ for fixed $\Delta>0$, as $z\to0$ within the closed strip; no meromorphic continuation is assumed); its Mellin transform is $\int_0^\infty L^\sigma_c[X](\Delta)\Delta^{z-1}d\Delta=(2\pi)^{-z}\Gamma(z)\mathcal M_\sigma(z)$ on $0<\operatorname{Re}z\le c$; and it satisfies
+\begin{equation}
+ \boxed{L^\sigma_c[X]\in L^1((0,\infty),\rho_0\,d\Delta),
+ \quad
+ \widehat{L^\sigma_c[X]}=\sigma L^\sigma_c[X],
+ \quad
+ L^\sigma_c[X](0)=W_X(c^{1/3})+\sigma k\int X ,}
+ \label{ceo:O11ak.3}
+\end{equation}
+and obeys, \textbf{at that fixed $c$},
+\begin{equation}
+ \boxed{\bigl|(L^\sigma_c[X]\rho_0)(c\xi)\bigr|
+ \le C_{c,X,\delta_0,m}\,\xi^{-1}[\log(\pi^2\xi)]^{-3/2}
+  \quad(\xi\ge\xi_0(c,X)).}
+ \label{ceo:O11ak.4}
+\end{equation}
+For real $F,D\in\mathcal G$ each satisfying \eqref{ceo:O11ak.1},
+the pair lift $f_c[F,D]=f[F,D]$ uses the multiplier
+$e^{c\mathcal H(1-z/c)}[W_F((c-z)/c^{2/3})+W_D(z/c^{2/3})]$
+of \eqref{e1}. The lift is continuous and integrable, with the
+density decay \eqref{ceo:O11ak.4}. The decomposition into
+eigenfunctions and the Hankel relation are
+\begin{equation}
+ f_c[F,D]=\tfrac12L_c^+[F+D]+\tfrac12L_c^-[F-D],
+ \qquad
+ \widehat{f_c[F,D]}=f_c[D,F].
+ \label{ceo:O11ak.15}
+\end{equation}
+The single-seed lift is $f_c[X,\sigma X]=L^\sigma_c[X]$,
+and the lift of \ref{u1c:U3} is $f_c[F_0,-F_0]=L^-_c[F_0]$.
+The two origin values of the pair are
+\begin{equation}
+ f_c[F,D](0)=W_F(c^{1/3})+W_D(0),\qquad
+ \widehat{f_c[F,D]}(0)=W_D(c^{1/3})+W_F(0).
+ \label{ceo:O11ak.16}
+\end{equation}
+For real $c$ the hat is the corresponding radial Hankel transform; when $d=2c$ is an integer it is the Euclidean Fourier transform on radial functions. The density tail and continuity follow by linearity, and the pair has the two-edge integral \eqref{e314} of \ref{u1c:U3}. Consequently its radial representative in $d=2c\in\mathbb N$ has the \textbf{logarithmically integrable} decay of \ref{gt:7.10}: with $\Delta=|x|^2/2$ and $\rho_0(c\xi)=(2\pi)^c(c\xi)^{c-1}/\Gamma(c)$, \eqref{ceo:O11ak.4} is equivalent to $|L^\sigma_c[X](\Delta)|\le C'_{c,X,\delta_0,m}\,\Gamma(c+1)(2\pi)^{-c}\Delta^{-c}[\log(\pi^2\Delta/c)]^{-3/2}$ for large $\Delta$ (the factor $\xi^{-1}/\rho_0(c\xi)$ equals $\Gamma(c+1)(2\pi)^{-c}\Delta^{-c}$), so $h(x)=L^\sigma_c[X](|x|^2/2)$ satisfies $|h(x)|\le C''_c|x|^{-d}(\log|x|)^{-3/2}$. This gives the function-class, Hankel/Fourier and integrability parts of the moving construction, not either global sign.
+\end{result}
+
+\begin{remarkx}[explicit form of \eqref{ceo:O11ak.4}]{Remark}\label{ceo:O11ak.rem}
+For $\ell:=\log(\pi^2\xi)\ge2$ the proof of the tail gives $|\xi(L\rho_0)(c\xi)|\le c^{-1/3}(M_1\ell^{-3/2}+M_2\ell^{-2})$ with $M_1=\frac k{2\pi}C_X(2c_s)^{3/2}\|\mathcal K_c\|_1$ from the upper region of \eqref{ceo:O11ak.12} and $M_2$ the sum of the lower-region term $\frac k{2\pi}4c^{-5/3}\|X\|_1B_2$ and the dual term of \eqref{ceo:O11ak.14}, where $B_2$ is the integral of $|a_c''|+3|a_c'||R''|+|a_c||R'''|+3|a_c||R''|^2$ from the two integrations by parts. Since $\xi^{-1}/\rho_0(\Delta)=\Gamma(c+1)(2\pi)^{-c}\Delta^{-c}$ at $\Delta=c\xi$, $\ell\ge2$ is $\Delta\ge ce^2/\pi^2$, and $\ell\ge\frac12\log\Delta$ is $\Delta\ge c^2/\pi^4$ (as $\pi^2\Delta/c\ge\Delta^{1/2}$), we get for $\Delta\ge\max(ce^2/\pi^2,c^2/\pi^4)$
+\begin{equation}
+ |L^\sigma_c[X](\Delta)|\le 2^{3/2}c^{-1/3}(M_1+2^{-1/2}M_2)\,\frac{\Gamma(c+1)}{(2\pi)^c}\,\Delta^{-c}(\log\Delta)^{-3/2},
+\end{equation}
+and, for $h(x)=L^\sigma_c[X](|x|^2/2)$ on $\mathbb R^d$, $d=2c$, $|h(x)|\le2^{3/2}c^{-1/3}(M_1+2^{-1/2}M_2)\Gamma(c+1)\pi^{-c}|x|^{-d}(\log\frac{|x|^2}2)^{-3/2}$ for $|x|^2/2\ge\Delta_1(c):=\max(ce^2/\pi^2,c^2/\pi^4)$. 
+\end{remarkx}
+
+\begin{proof}[Proof of \ref{ceo:O11ak}, 1: Mellin inversion]
+\ref{gt:3.1} gives
+\begin{equation}
+ \sup_{\operatorname{Re}w\ge0}|\widetilde X(ic_sw)|\le k\|X\|_1 .
+ \label{ceo:O11ak.5}
+\end{equation}
+The positive B-spline Laplace multiplier satisfies $|M_\psi(w)|\le C_{\delta_0,m}(1+|w|)^{-m}$ on $\operatorname{Re}w\ge0$, being a product of factors $(1-e^{-tw})/(tw)$. Thus
+\begin{equation}
+ |W_X(w)|\le C_{X,\delta_0,m}(1+|w|)^{-m}\quad(\operatorname{Re}w\ge0).
+ \label{ceo:O11ak.6}
+\end{equation}
+The left-tail assumption actually gives the endpoint exponent $1/2$.
+For $\operatorname{Re}w\ge0$ and $0<|w|\le1$, use
+$|e^{-c_swx}-1|\le\min(2,c_s|w|x)$ for $x\ge0$.
+Continuity of $X$ extends \eqref{ceo:O11ak.1} to $x\ge0$
+with an enlarged constant. Splitting the resulting bound
+\[
+ \int_0^\infty(1+x)^{-3/2}\min(2,c_s|w|x)\,dx
+\]
+at $x=|w|^{-1}$ gives $O(|w|^{1/2})$. The positive-$u$ piece
+of the defining integral for $\widetilde X(ic_sw)$ changes by
+$O(|w|)$ by the Airy growth bound, and both the cubic twist
+and the spline multiplier are analytic at zero. Thus
+\begin{equation}
+ |W_X(w)-W_X(0)|\le C|w|^{1/2}\quad(\operatorname{Re}w\ge0,\ |w|\le1),
+ \label{ceo:O11ak.7}
+\end{equation}
+with the fixed-parameter dependence in the statement. Now $\mathcal M_\sigma(z)=e^{c\mathcal H(1-z/c)}\widetilde W(1-z/c)$ with
+\begin{equation}
+ \widetilde W(\zeta):=W_X(c^{1/3}\zeta)+\sigma W_X(c^{1/3}(1-\zeta)),
+\end{equation}
+so $L^\sigma_c[X]=f_{\widetilde W}$ in the notation of \eqref{mat:lift}. The multiplier $\widetilde W$ is holomorphic on $S$, continuous on $\overline S$ and real-symmetric ($X$ is real), and \eqref{ceo:O11ak.6} gives $|\widetilde W(\sigma'+i\tau)|\le C(1+|\tau|)^{-m}$, so \textup{(W1)} of \ref{mat:T7} holds ($m\ge4$; no symbol gain is needed). Since $W_X$ is holomorphic near $c^{1/3}>0$, \eqref{ceo:O11ak.7} gives \textup{(W2)} with exponent $1/2$ at both ends, first in sufficiently small endpoint neighbourhoods and then up to radius $1/2$ by boundedness on the closed strip. Hence \ref{mat:T7}(a) shows that $L^\sigma_c[X]$ does not depend on $x_0$, is real and continuous on $[0,\infty)$ with $L^\sigma_c[X](0)=\widetilde W(1)=W_X(c^{1/3})+\sigma W_X(0)$. The symmetry $\mathcal H(1-\zeta)=\mathcal H(\zeta)$ gives $\mathcal M_\sigma(c-z)=\sigma\mathcal M_\sigma(z)$, and at the Mellin endpoint
+\begin{equation}
+ (2\pi)^{-z}\Gamma(z)\mathcal M_\sigma(z)=\frac{A_\sigma}{z}+O_{c,X,\delta_0,m}(|z|^{-1/2}),
+ \quad
+ A_\sigma=W_X(c^{1/3})+\sigma W_X(0),
+ \label{ceo:O11ak.8}
+\end{equation}
+as $z\to0$ in the closed strip. This is the leading $1/z$ boundary singularity mentioned in the statement ($A_\sigma=L^\sigma_c[X](0)$), not necessarily a meromorphic pole: a square-root term in $W_X$, as in \ref{u1c:U1}, can give a $z^{-1/2}$ remainder. The Mellin-transform identity, the radial eigenidentity and $\widehat{L^\sigma_c[X]}(0)=\sigma L^\sigma_c[X](0)$ follow from \ref{mat:T7}(c) once the tail \eqref{ceo:O11ak.4} has put $L^\sigma_c[X]$ in $L^1(\rho_0)$, which is the next proof.
+\end{proof}
+
+\begin{proof}[Proof of \ref{ceo:O11ak}, 2: integrable right tail]
+Write $\varsigma=c^{-1/3}$, $\xi_L=e^L/\pi^2$,
+\begin{equation}
+ \begin{gathered}R(\tau)=\int_0^\tau\Bigl[\log\frac{\tanh(\pi t/2)}{\pi t/2}+\frac{\pi^2t^2}{12}\Bigr]dt,\\
+ a_c(\tau)=(1-i\tau)^{-1/2}e^{B_c(i\tau)}M_\psi(i\tau/\varsigma),\\
+ \mathcal K_c(y)=\int_{\mathbb R}a_c(\tau)e^{ic(y\tau+R(\tau))}d\tau.\end{gathered}
+ \label{ceo:O11ak.9}
+\end{equation}
+This is the kernel of \ref{ceo:O11ae}; its $L^1$ property is needed \emph{afresh for arbitrary fixed} $\delta_0>0$ (\eqref{ceo:O11ae.5} is uniform in $c$ only for $\delta_0=\kappa c^{-1/3}$). By the bound $|g_{\rm spl}^{(l)}(z)|\le C_l/(1+|z|)$ on $\operatorname{Re}z\ge0$ (proof of \ref{u1c:U2}(2)), applied to $M_\psi(i\tau/\varsigma)=g_{\rm spl}(ic_s\delta_0c^{1/3}\tau/m)^m$ (the amplitude $a_c$ carries no $\widetilde X$),
+\begin{equation}
+ |a_c^{(j)}(\tau)|\le C_{c,\delta_0,m,j}(1+|\tau|)^{-m-1/2}\quad(j=0,1,2),
+ \label{ceo:O11ak.17}
+\end{equation}
+the derivatives of the gamma/Binet factor being bounded on the imaginary edge. Since $R'(\tau)=O((1+|\tau|)^2)$, $a_c$, $a_c'$ and $R'a_c$ lie in $L^2(\mathbb R)$ (for $m\ge4$), so $g_c(\tau):=a_c(\tau)e^{icR(\tau)}\in H^1(\mathbb R)$ at each fixed $c$. Plancherel, then Cauchy--Schwarz on low and high frequencies with an optimized splitting radius, gives
+\begin{equation}
+ \|\mathcal K_c\|_1\le Cc^{-1}\|g_c\|_2^{1/2}\|g_c'\|_2^{1/2}<\infty,
+ \qquad
+ \int_{\mathbb R}\mathcal K_c(y)\,dy=\frac{2\pi}{c}\,a_c(0)=\frac{2\pi}{c}
+ \label{ceo:O11ak.10}
+\end{equation}
+(Fourier inversion for the continuous $H^1$ function $g_c$). Moreover $R'\ge0$. For $y\ge1$ the two integrations by parts of \eqref{ceo:O11ae.6}, now keeping the lower bound $y+R'\ge y$, give $|\mathcal K_c(y)|\le C_{c,\delta_0,m}y^{-2}$, and for $0\le y\le1$, $|\mathcal K_c(y)|\le\|a_c\|_1$; hence
+\begin{equation}
+ |\mathcal K_c(y)|\le C_{c,\delta_0,m}(1+y)^{-2}\quad(y\ge0).
+ \label{ceo:O11ak.11}
+\end{equation}
+Indeed the terms contain $a_c''$, $a_c'R''$, $a_cR'''$, $a_c(R'')^2$, whose absolute integrals are finite because $a_c=O((1+|\tau|)^{-m-1/2})$, $R''=O(1+|\tau|)$, $R'''=O(1)$, $m\ge4$. No bound on $\mathcal K_c(y)$ for $y<0$ beyond $L^1$-integrability is needed.
+
+Move the inversion line to $\operatorname{Re}z=c$ ($\beta=0$, justified here by \eqref{ceo:O11ak.6}); on $0\le\beta\le1/2$ the integrand is dominated by $C_{c,\xi}(1+|\tau|/\varsigma)^{-m}$ by \eqref{ceo:O11ak.6}. Put $F_\varsigma(X)=\varsigma^{-3}X_0(-X/\varsigma^2)$ for a \textbf{seed} $X_0$ ($X_0$ avoids confusion with the spatial variable $X$). The real-frequency inverse Airy twist and $c_s^3/12=\pi^2/36$ give the \textbf{exact formula}
+\begin{equation}
+ \xi_LI_{\rm main}[X_0](\xi_L)
+  =\frac{k}{2\pi}\int_{\mathbb R}F_\varsigma(X)\,\mathcal K_c(L-c_sX)\,dX .
+ \label{ceo:O11ak.12}
+\end{equation}
+The rescaled source is integrable and, by \eqref{ceo:O11ak.1}, bounded by $C_{c,X_0}X^{-3/2}$ as $X\to+\infty$; as $X\to-\infty$ it has Airy exponential decay. For $L\gg1$ split the $X$-integral at $X=L/(2c_s)$. On the upper region $|F_\varsigma(X)|\le C_cL^{-3/2}$; use $\|\mathcal K_c\|_1$. On the lower region $L-c_sX\ge L/2$; use \eqref{ceo:O11ak.11} and $\|F_\varsigma\|_1$. Thus
+\begin{equation}
+ \sup_{L\ge L_0}L^{3/2}\bigl|\xi_LI_{\rm main}[X_0](\xi_L)\bigr|<\infty\quad(L_0\gg1).
+ \label{ceo:O11ak.13}
+\end{equation}
+The \emph{reflected} symbol $W_D(c^{1/3}-i\tau/\varsigma)$ lies on a positive half-plane line and has derivatives of all orders bounded by $C_{c,j}(1+|\tau|)^{-m}$ by Cauchy estimates and \eqref{ceo:O11ak.6}. Hence its full dual-edge amplitude, after including the smooth $e^{ic\int\log(\tanh(\pi t/2)/(\pi t/2))dt}$, has \textbf{two integrable $\tau$-derivatives} (extra logarithms are absorbed by the $m$-fold spline). Twice integrating by parts against $e^{icL\tau}$ gives
+\begin{equation}
+ \xi_LI_{\rm dual}[D](\xi_L)=O_{c,D}(L^{-2})=o_c(L^{-3/2}).
+ \label{ceo:O11ak.14}
+\end{equation}
+Together \eqref{ceo:O11ak.13}--\eqref{ceo:O11ak.14} give \eqref{ceo:O11ak.4}.
+
+\emph{Integrability, Mellin transform and radial eigenidentity.} Since $\rho_0(\Delta)$ is a constant times $\Delta^{c-1}$, the tail \eqref{ceo:O11ak.4} gives $|L^\sigma_c[X](\Delta)|\le C\Delta^{-c}(\log\Delta)^{-3/2}$ for large $\Delta$, and continuity bounds $L^\sigma_c[X]$ near $0$. Hence $L^\sigma_c[X]\in L^1(\rho_0)$, and \ref{mat:T7}(c) applies: $L^\sigma_c[X](\Delta)\Delta^{x-1}\in L^1(0,\infty)$ for every $x\in(0,c]$, the Mellin transform of $L^\sigma_c[X]$ is $(2\pi)^{-z}\Gamma(z)\mathcal M_\sigma(z)$ on $0<\operatorname{Re}z\le c$, and, because $\widetilde W(1-\zeta)=\sigma\widetilde W(\zeta)$, $\widehat{L^\sigma_c[X]}=f_{\sigma\widetilde W}=\sigma L^\sigma_c[X]$ on $[0,\infty)$.
+\end{proof}
+
+The second criterion applies to general strip multipliers that need not have the two-edge B-spline form of \ref{ceo:O11ak}, obtaining the logarithmic tail directly from $C^2$ regularity of the edge traces.
+
+\begin{result}[general Mellin-strip admissibility via $C^2$ edge traces]{Lemma}\label{uct:admiss}
+Fix one real $c\ge 2$ and an exponent $\alpha\in(0,1)$. Let $\widetilde W:\overline S\to\C$ ($\overline S=\{0\le\operatorname{Re}\zeta\le 1\}$) satisfy:
+\begin{enumerate}
+\tagitem{uct:M1}{(M1)} $\widetilde W$ is holomorphic on $S$, continuous on $\overline S$, real-symmetric ($\widetilde W(\bar\zeta)=\overline{\widetilde W(\zeta)}$), and obeys $|\widetilde W(\sigma+i\tau)|\le C_c(1+|\tau|)^{-2}$ uniformly on $\overline S$.
+\tagitem{uct:M2}{(M2)} \emph{(Endpoint $\alpha$-H\"older continuity.)} $|\widetilde W(\zeta)-\widetilde W(0)|\le C_c|\zeta|^\alpha$ for $\zeta\in\overline S$, $|\zeta|\le\frac12$, and $|\widetilde W(\zeta)-\widetilde W(1)|\le C_c|1-\zeta|^\alpha$ for $\zeta\in\overline S$, $|1-\zeta|\le\frac12$.
+\tagitem{uct:M3}{(M3)} \emph{(Edge $C^2$ regularity.)} Both edge traces $g_0(\tau):=\widetilde W(i\tau)$ and $g_1(\tau):=\widetilde W(1-i\tau)$ belong to $C^2(\R\setminus\{0\})$ and satisfy $|\partial_\tau^j(g_\iota(\tau)-g_\iota(0))|\le C_c|\tau|^{\alpha-j}$ for $0<|\tau|\le 1$ ($j=0,1,2$) and $|\partial_\tau^j g_\iota(\tau)|\le C_c(1+|\tau|)^{-2}$ for $|\tau|\ge\frac12$ ($j=0,1,2$).
+\end{enumerate}
+For $\Delta>0$ and $x_0\in(0,c)$, define $f:=f_{\widetilde W}$ by \eqref{mat:lift}:
+\begin{equation}\label{uct:mellin-inv-gen}
+ f(\Delta) := \frac{1}{2\pi i}\int_{\operatorname{Re}z=x_0} (2\pi)^{-z}\Gamma(z)\,e^{c\mathcal H(1-z/c)}\,\widetilde W(1-z/c)\,\Delta^{-z}\,dz.
+\end{equation}
+Then:
+\begin{enumerate}
+\item[(1)] $f$ is independent of $x_0\in(0,c)$, real-valued, and extends continuously to $[0,\infty)$ with $f(0)=\widetilde W(1)$.
+\item[(2)] For every $\xi>0$ and every $\sigma\in[0,1)$,
+\begin{equation}\label{uct:vert-rep}
+ (f\rho_0)(c\xi) = \frac{1}{2\pi\xi}\int_{-\infty}^\infty K_0(\sigma+i\tau,\xi)\,\widetilde W(\sigma+i\tau)\,d\tau.
+\end{equation}
+Moreover, for all $\xi=e^L/\pi^2$ with $L\ge 4$,
+\begin{equation}\label{uct:gen-tail}
+ |(f\rho_0)(c\xi)| \le C_c'\,\xi^{-1}L^{-1-\alpha},
+\end{equation}
+so $f\in L^1((0,\infty),\rho_0\,d\Delta)$ and, when $d=2c\in\mathbb N$, the radial function $x\mapsto f(|x|^2/2)$ satisfies $|f(|x|^2/2)|\le C_c''(1+|x|)^{-d}(\log(2+|x|))^{-1-\alpha}$, which for $\alpha=\frac12$ is the logarithmic decay $(\log(2+|x|))^{-3/2}$ of \ref{gt:7.10}.
+\item[(3)] (Reflection.) The normalized Mellin transform of $f$ is $\widetilde M_f(z)=e^{c\mathcal H(1-z/c)}\widetilde W(1-z/c)$ on $0<\operatorname{Re}z\le c$. The radial Hankel transform $\widehat f$ is the inverse Mellin lift \eqref{uct:mellin-inv-gen} of the reflected multiplier $\widetilde W_{\mathrm{refl}}(\zeta):=\widetilde W(1-\zeta)$, hence satisfies (1)--(2) with $\widehat f(0)=\widetilde W(0)$ and $\widehat f\in L^1((0,\infty),\rho_0\,d\Delta)$. In particular, if $\widetilde W(1-\zeta)=\varepsilon\widetilde W(\zeta)$ ($\varepsilon\in\{+1,-1\}$), then $f\in\mathcal A_c^\varepsilon$ with $\varepsilon f(0)=\widetilde W(0)$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) \ref{uct:M1} gives (W1) of \ref{mat:T7} (with $\eta=\frac32$) and \ref{uct:M2} gives (W2), so (1) is \ref{mat:T7}(a). (Parts (1) and (2) use \ref{uct:M2} only at $\zeta=1$, and \ref{uct:M3} only for the edge trace $g_0$, since the tail bound involves only the edge $\operatorname{Re}\zeta=0$ of the vertical representation at $\sigma=0$; \ref{uct:M2} at $\zeta=0$ and \ref{uct:M3} for $g_1$ enter only in (3), through the reflected multiplier.)
+
+(2) The representation \eqref{uct:vert-rep} is \ref{mat:T7}(b). To prove \eqref{uct:gen-tail} for $L\ge 4$, set $p_c(\tau):=(1-i\tau)^{-1/2}e^{B_c(i\tau)}$ and $g(\tau):=p_c(\tau)\widetilde W(i\tau)$, so that $(f\rho_0)(c\xi)=\frac{1}{2\pi\xi}\int_\R g(\tau)e^{ic\PhiPh(\tau;L)}\,d\tau$. By \ref{mat:T1}(b), $|B_c(i\tau)|\le\frac{1}{6c}$ and $|\partial_\tau^j B_c(i\tau)|\le\frac{j!}{12c}$ ($j\ge 1$), so $p_c\in C^\infty(\R)$ with $p_c(0)=1$ and $|p_c^{(j)}(\tau)|\le C_j(1+|\tau|)^{-1/2}$ ($j=0,1,2$). Combining this with \ref{uct:M3} for $g_0=\widetilde W(i\cdot)$ yields $g\in C(\R)\cap C^2(\R\setminus\{0\})$ with
+\begin{equation}
+\begin{gathered}
+ |\partial_\tau^j(g(\tau)-g(0))|\le C_c|\tau|^{\alpha-j}\quad(0<|\tau|\le 1,\;j=0,1,2),\\
+ |\partial_\tau^j g(\tau)|\le C_c(1+|\tau|)^{-5/2}\quad(|\tau|\ge\tfrac12,\;j=0,1,2).
+\end{gathered}
+\end{equation}
+Absorb the $L$-independent phase into the amplitude: put
+\[
+ \psi(\tau)=-\int_0^\tau m(t)\,dt,\qquad
+ H_c(\tau)=g(\tau)e^{ic\psi(\tau)} .
+\]
+Then the integral is the ordinary Fourier integral
+$\int H_c(\tau)e^{icL\tau}\,d\tau$. By \ref{mat:T4},
+$\psi'=-m=O(\log(2+|\tau|))$, $\psi''=-m'$ is bounded, and $\psi$ is smooth at zero. Hence $H_c$ has the same local cusp bounds as $g$ for orders $j=0,1,2$, and away from zero its derivatives through order two are integrable (bounded by $C_c(1+|\tau|)^{-5/2}\log^2(2+|\tau|)$).
+
+Choose a fixed smooth compactly supported cutoff $\chi$ equal to one on $[-1,1]$, and set $J=H_c-H_c(0)\chi$. The Fourier transform of $H_c(0)\chi$ is $O_c(L^{-2})$ by two integrations by parts. Put $d=(cL)^{-1}$ and use a smooth cutoff $\chi(\tau/d)$ for $J$. The part supported on $|\tau|\lesssim d$ has absolute integral $O_c(d^{1+\alpha})$ by the local cusp bound. On its complement the second derivative has $L^1$ norm $O_c(d^{\alpha-1}+1)$: near zero integrate $|\tau|^{\alpha-2}$ for $|\tau|\ge d$, the differentiated cutoff terms are $O_c(d^{\alpha-1})$, and away from zero use the integrable derivatives just proved. Two integrations by parts against $e^{icL\tau}$ therefore bound this part by $O_c(d^{1+\alpha})$. These integrations have no boundary terms (the cutoff removes the origin and the amplitudes and their first derivatives decay at infinity).
+This proves \eqref{uct:gen-tail}. Since $\int_{e^4/\pi^2}^\infty\xi^{-1}(\log\pi^2\xi)^{-1-\alpha}\,d\xi=\int_4^\infty L^{-1-\alpha}\,dL<\infty$ and $f$ is bounded near $0$, we obtain $f\in L^1((0,\infty),\rho_0\,d\Delta)$; the radial decay follows from $\xi^{-1}/\rho_0(c\xi)=\Gamma(c+1)(2\pi)^{-c}\Delta^{-c}$ as in \ref{ceo:O11ak}.
+
+(3) Since $f\in L^1((0,\infty),\rho_0\,d\Delta)$ by (2), \ref{mat:T7}(c) gives the Mellin transform of $f$ on $0<\operatorname{Re}z\le c$ and $\widehat f=f_{\widetilde W_{\mathrm{refl}}}$ with $\widehat f(0)=\widetilde W(0)$. Because $\widetilde W_{\mathrm{refl}}(\zeta)=\widetilde W(1-\zeta)$ again satisfies \ref{uct:M1}--\ref{uct:M3} with the two edge traces swapped, (1)--(2) apply to $\widehat f$ as well. The final clause is immediate.
+\end{proof}
+

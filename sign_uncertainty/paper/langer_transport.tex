@@ -1,0 +1,213 @@
+\section{Langer coordinate and real-axis transport}\label{app:langer}
+
+Write $g_{\mathrm{tan}}(\zeta)=\log(\tan(\pi\zeta/2)/(\pi\zeta/2))$,
+$\tilde S(\zeta)=\int_0^\zeta g_{\mathrm{tan}}(t)\,dt$,
+$\PhiMel(\zeta;\xi)=\tilde S(\zeta)+\zeta\log(\pi^2\xi)$ and
+$s(\xi)=-\log(\pi^2\xi)$. Following Langer's uniform turning-point
+transformation~\cite{Olver1974} and its counterpart for integrals with
+coalescing saddle points~\cite{CFU1957}, the estimates below turn the exact
+Mellin inversion into the holomorphic local density used in
+Section~\ref{sec:thresholds}.
+\emph{The Langer chart and the envelope.} With the notation $g_{\mathrm{tan}}$, $\tilde S$, $\PhiMel$, $s$ of this subsection, let $\eta_{\mathrm D}(t):=\sum_{n\ge1}(-1)^{n-1}n^{-t}$ be the Dirichlet eta function ($\eta_{\mathrm D}(2)=\pi^2/12$ and $0<\eta_{\mathrm D}(2j+2)<1$, by the alternating-series bound). Put $h(z):=z\,(12g_{\mathrm{tan}}(z)/(\pi^2z^2))^{1/2}$, $V(z):=\tilde S(z)-zg_{\mathrm{tan}}(z)$, $\varrho:=0.035$, $q:=\varrho^2$, $\epsilon_h:=\frac6{\pi^2}\frac q{1-q}$, $\epsilon_E:=\frac{36}{5\pi^2}\frac q{1-q}$, $D:=\{|\xi-1/\pi^2|\le r_0\}$ with $0<r_0\le10^{-4}$, $w:=\pi^2\xi-1$, $w_0:=\pi^2r_0\le9.87\cdot10^{-4}$, $c_s:=(\pi^2/3)^{1/3}$ (so $\beta_1=\pi^2/c_s$), $\lambda:=\pi^2/(12c_s)=(\pi^2/24)^{2/3}$ and $\Wwin_c^2:=\tf12\beta_1r_0c^{2/3}$.
+
+\begin{result}[the Langer chart on $D$]{Lemma}\label{gt:7.7b}\label{lem:langer-chart}
+(0) For $|z|<1$: $g_{\mathrm{tan}}'(z)=\frac\pi{\sin\pi z}-\frac1z=2\sum_{j\ge0}\eta_{\mathrm D}(2j+2)z^{2j+1}$ and $g_{\mathrm{tan}}(z)=\sum_{j\ge0}\frac{\eta_{\mathrm D}(2j+2)}{j+1}z^{2j+2}$, all coefficients positive. Hence $\frac{12}{\pi^2}g_{\mathrm{tan}}(z)=z^2(1+\epsilon(z))$ with $\epsilon=\sum_{j\ge1}a_jz^{2j}$, $0<a_j\le\frac6{\pi^2}$, so $h$ is odd with real coefficients and $h'(0)=1$; and $\mathsf m(z)^3:=-\frac{18}{\pi^2}V(z)=z^3E(z)$ with $E(z)=\frac{36}{\pi^2}\sum_{j\ge0}\frac{\eta_{\mathrm D}(2j+2)}{2j+3}z^{2j}=1+\sum_{j\ge1}b_jz^{2j}$, $0<b_j\le\frac{36}{5\pi^2}$, and $\mathsf m:=zE^{1/3}$ is odd and real with $\mathsf m'(0)=1$. On $|z|\le\varrho$: $|\epsilon|\le\epsilon_h\le7.46\cdot10^{-4}$ and $|E-1|\le\epsilon_E\le8.95\cdot10^{-4}$.
+
+For $\xi\in D$ let $s=s(\xi)=-\log(1+w)$, $w':=(2\sqrt3/\pi)\sqrt s$ (principal root; the cut $s\le0$ is $\xi\ge1/\pi^2$), and put $y:=\frac{\pi^2}{12}\mathsf m(\zeta_+)^2$, $\tu:=c^{2/3}c_s^{-1}y$. Then:
+\begin{enumerate}
+\item[(i)] For $\xi\in D$ off the cut, $\zeta_+:=h^{-1}(w')$ is the only root of $g_{\mathrm{tan}}(\zeta)=s$ with $|\zeta|<\varrho$ and $\Rp\zeta>0$; the roots of $g_{\mathrm{tan}}=s$ in $|\zeta|<\varrho$ are $\pm\zeta_+$ (coalescing to a double root at $s=0$), and $|\zeta_+|\le0.03467$. $\zeta_+$ is analytic on $D$ minus the cut, and $\zeta_+^2$ is analytic on $D$.
+\item[(ii)] $|h'-1|\le1.2\cdot10^{-3}$ and $|\mathsf m'-1|\le9\cdot10^{-4}$ on $|z|\le\varrho$, so $h$ and $\mathsf m$ are univalent there. $\tu=c^{2/3}\lambda\,\mathsf m(\zeta_+)^2$ is analytic and injective on $D$, hence $d\tu/d\xi\ne0$ on $D$. It is the branch of $c^{2/3}[-\tf34\PhiMel(\zeta_+;\xi)]^{2/3}$ analytic on $D$; this is the principal branch for real $\xi<1/\pi^2$, but not on all of $D$, since the argument $3\arg\mathsf m(\zeta_+)$ of $-\tf34\PhiMel(\zeta_+;\xi)$, before reduction modulo $2\pi$, leaves $(-\pi,\pi)$ when $|\arg\mathsf m(\zeta_+)|>\pi/3$.
+\item[(iii)] $|y+w|\le\theta|w|$ on $|w|\le w_0$, with $\theta:=1.9\cdot10^{-3}$. Hence $\tu(D)\supset\{|\tu|\le(1-\theta)\beta_1r_0c^{2/3}\}\supset\{|\tu|\le \Wwin_c^2\}$. On $|\tu|\le \Wwin_c^2$ moreover $|d\tu/d\xi|\ge0.99\,\beta_1c^{2/3}$ and $|\log\pi^2\xi|\le1.5\,c^{-2/3}|\tu|$.
+\item[(iv)] $\tu$ is real on $D\cap\R$, strictly decreasing there, $\tu(1/\pi^2)=0$, and $\tu=\beta_1c^{2/3}(1/\pi^2-\xi)(1+O(\xi-1/\pi^2))$. Off the cut $\Rp\mathsf m(\zeta_+)>0$, $\mathsf m(\zeta_+)=(\tu/(c^{2/3}\lambda))^{1/2}$ (principal root), and $c\PhiMel(\zeta_+;\xi)=-\tf43\tu^{3/2}$ for $\tu\notin(-\infty,0]$. Explicitly $\zeta_+=(2\sqrt3/\pi)\sqrt s\,m_1(s)$ and $\tu=c^{2/3}(3/\pi^2)^{1/3}s\,n(s)$ with $m_1,n$ real-analytic on $|s|\le-\log(1-w_0)$, $m_1(0)=n(0)=1$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(0) The partial fractions $\frac\pi{\sin\pi z}=\frac1z+\sum_{n\ge1}\frac{(-1)^n2z}{z^2-n^2}$ give $g_{\mathrm{tan}}'(z)=2z\sum_{n\ge1}(-1)^{n-1}(n^2-z^2)^{-1}$; for $|z|<1$ expand $(n^2-z^2)^{-1}=\sum_jz^{2j}n^{-2j-2}$ and sum over $n$ first (absolute convergence), then integrate. $V'=-zg'$ and $zg'=2\sum_j\eta_{\mathrm D}(2j+2)z^{2j+2}$ give $E$; its $j=0$ coefficient is $\frac{36}{\pi^2}\cdot\frac{\pi^2}{12}\cdot\frac13=1$. The coefficient bounds give $|\epsilon|\le\frac6{\pi^2}\sum_{j\ge1}q^j$ and $|E-1|\le\frac{36}{5\pi^2}\sum_{j\ge1}q^j$ on $|z|\le\varrho$. We use repeatedly the \emph{binomial bound}: for $|x|<1$ and $0<\alpha<1$ the coefficients $\binom\alpha k(-1)^k$, $k\ge1$, are negative, so $|(1+x)^\alpha-1|\le1-(1-|x|)^\alpha$.
+
+(i) $|s|\le-\log(1-|w|)\le s_{\max}:=-\log(1-w_0)\le9.875\cdot10^{-4}$, so $|w'|\le0.034650$. On $|\zeta|=\varrho$, $|h(\zeta)-\zeta|\le\varrho(1-\sqrt{1-\epsilon_h})=:\delta_h\le1.31\cdot10^{-5}$, and $|w'|+\delta_h<\varrho$; Rouch\'e (compare $h-w'$ with $\zeta-w'$) gives exactly one root of $h=w'$ in $|\zeta|<\varrho$, and likewise for $h=-w'$. Since $h^2=\frac{12}{\pi^2}g_{\mathrm{tan}}$, the roots of $g_{\mathrm{tan}}=s=\frac{\pi^2}{12}w'^2$ in the disc are exactly $\pm\zeta_+$ because $h$ is odd; at $s=0$ these coincide at zero, with multiplicity two since $h'(0)=1$. From $|h(\zeta)|\ge|\zeta|\sqrt{1-\epsilon_h}$, $|\zeta_+|\le|w'|/\sqrt{1-\epsilon_h}\le0.03467$. The same Rouch\'e count holds for every $|w'|<\varrho-\delta_h$, so $h^{-1}$ is analytic and odd there, with real coefficients; it maps $i\R$ to $i\R$, and $\Rp(h^{-1})'=\Rp h'/|h'|^2>0$ by (ii). For $\Rp w'>0$ integrating $(h^{-1})'$ along the horizontal segment from $i\Ipp w'$ to $w'$ gives $\Rp h^{-1}(w')>0$. As $h^{-1}(w)^2$ is even, it is an analytic function of $w^2=\frac{12}{\pi^2}s$ on $|s|<\frac{\pi^2}{12}(\varrho-\delta_h)^2$ (which is $\ge1.0067\cdot10^{-3}$), which contains $|s|\le s_{\max}$; so $\zeta_+^2$ is analytic on $D$.
+
+(ii) $h'=(1+\epsilon)^{1/2}+\zeta\epsilon'/(2(1+\epsilon)^{1/2})$ with $|\zeta\epsilon'|\le\sum_j2ja_jq^j\le\frac{12}{\pi^2}\frac q{(1-q)^2}$, so $|h'-1|\le(1-\sqrt{1-\epsilon_h})+\frac{12q}{\pi^2(1-q)^2\,2\sqrt{1-\epsilon_h}}\le1.2\cdot10^{-3}$. Likewise $\mathsf m'=E^{1/3}+\zeta E'/(3E^{2/3})$ and $|\mathsf m'-1|\le(1-(1-\epsilon_E)^{1/3})+\frac{72q}{5\pi^2(1-q)^2\,3(1-\epsilon_E)^{2/3}}\le9\cdot10^{-4}$. So $\Rp h',\Rp\mathsf m'>0$ on the convex disc, and $\Rp\frac{\mathsf m(a)-\mathsf m(b)}{a-b}=\int_0^1\Rp\mathsf m'(b+t(a-b))\,dt>0$ for $a\ne b$ (Noshiro--Warschawski); the same for $h$. If $g_{\mathrm{tan}}(\zeta_+)=s$, then $\PhiMel(\zeta_+;\xi)=\tilde S(\zeta_+)-s\zeta_+=V(\zeta_+)$, and $-\tf34V=\frac{\pi^2}{24}\mathsf m^3$ with $\lambda^{3/2}=\pi^2/24$, which gives $\tu=c^{2/3}\lambda\mathsf m(\zeta_+)^2$. As $\mathsf m^2=\zeta^2E^{2/3}$ is an analytic function of $\zeta^2$, $\tu$ is analytic on $D$ by (i), and it does not depend on the choice of the root $\pm\zeta_+$. Injectivity: if $\tu(\xi_1)=\tu(\xi_2)$ with roots $\zeta_i$ of $g_{\mathrm{tan}}=s_i$ in the disc, then $\mathsf m(\zeta_1)=\pm\mathsf m(\zeta_2)=\mathsf m(\pm\zeta_2)$, so $\zeta_1=\pm\zeta_2$, so $s_1=g_{\mathrm{tan}}(\zeta_1)=g_{\mathrm{tan}}(\zeta_2)=s_2$ ($g_{\mathrm{tan}}$ even), and $\xi_1=\xi_2$ since $s$ is injective on $|w|<1$. An injective analytic function has nonvanishing derivative.
+
+(iii) $y=\frac{\pi^2}{12}\zeta_+^2E^{2/3}$ and $s=\frac{\pi^2}{12}\zeta_+^2(1+\epsilon)$, so $y-s=\frac{\pi^2}{12}\zeta_+^2(E^{2/3}-1-\epsilon)$. With $\frac{\pi^2}{12}|\zeta_+|^2\le\frac{|s|}{1-\epsilon_h}$, $|s|\le\frac{|w|}{1-w_0}$ and $|s+w|\le\frac{|w|^2}{2(1-|w|)}$,
+\begin{equation}|y+w|\le|y-s|+|s+w|\le|w|\Bigl[\frac{(1-(1-\epsilon_E)^{2/3})+\epsilon_h}{(1-\epsilon_h)(1-w_0)}+\frac{w_0}{2(1-w_0)}\Bigr]\le1.84\cdot10^{-3}|w|\le\theta|w|.\end{equation}
+$Y(w):=y(\xi(w))$ is analytic on a neighbourhood of $|w|\le w_0$ by (i). For $|y_0|<(1-\theta)w_0$ and $|w|=w_0$, $|{-w}-y_0|>\theta w_0\ge|Y(w)+w|$, so by Rouch\'e $Y=y_0$ has exactly one solution in $|w|<w_0$; by compactness the image also contains $|y_0|\le(1-\theta)w_0$. Since $\tu=c^{2/3}c_s^{-1}y$ and $\beta_1=\pi^2/c_s$, $|\tu|\le \Wwin_c^2$ is $|y|\le w_0/2$. There $|w|\le|y|/(1-\theta)\le0.501w_0$, so the circle of radius $0.4w_0$ about $w$ lies in $|w'|\le0.91w_0$, where $|Y(w')+w'|\le0.91\theta w_0$; Cauchy's estimate gives $|Y'(w)+1|\le2.3\theta<0.005$, hence $|d\tu/d\xi|=c^{2/3}c_s^{-1}\pi^2|Y'(w)|\ge0.99\beta_1c^{2/3}$. Finally $|\log\pi^2\xi|=|s|\le\frac{|w|}{1-w_0}\le\frac{|y|}{(1-\theta)(1-w_0)}=\frac{c_s|\tu|}{(1-\theta)(1-w_0)c^{2/3}}\le1.5\,c^{-2/3}|\tu|$ ($c_s=1.4873$).
+
+(iv) For real $\xi$ with $s>0$, $\zeta_+>0$ and $\tu>0$; for $s<0$, $\zeta_+\in i\R$, $\mathsf m(\zeta_+)\in i\R$ and $\tu<0$. So $\tu$ is real, continuous and injective on $D\cap\R$, hence strictly monotone, and decreasing by these signs. $\mathsf m(i\R)\subset i\R$ and $\Rp\mathsf m'>0$ give, as in (i), $\Rp\mathsf m(\zeta)>0$ for $\Rp\zeta>0$; so $\mathsf m(\zeta_+)$ is the principal root of $\tu/(c^{2/3}\lambda)$ and $c\PhiMel(\zeta_+)=cV(\zeta_+)=-\tf43c\lambda^{3/2}\mathsf m^3=-\tf43\tu^{3/2}$. The expansion follows from $h^{-1}(w')=w'+O(w'^3)$, $E=1+O(\zeta^2)$, hence $y=s+O(s^2)=-w+O(w^2)$. For the explicit forms, $h^{-1}(w')=w'\varphi(w'^2)$ with $\varphi$ real-analytic, $\varphi(0)=1$ ($h^{-1}$ odd with real coefficients), so $m_1(s)=\varphi(\frac{12}{\pi^2}s)$; and $\tu=c^{2/3}c_s^{-1}\frac{\pi^2}{12}\zeta_+^2E(\zeta_+)^{2/3}=c^{2/3}c_s^{-1}s\,m_1(s)^2E^{2/3}$, with $E$ even, so $n=m_1^2E^{2/3}$.
+\end{proof}
+
+\paragraph{Certificate-free rational check of the Langer constants.}
+For completeness, all decimal margins in \ref{gt:7.7b}
+follow from rational comparisons; no interval subdivision or
+numerical root enclosure is needed.  Use
+$9869/1000<\pi^2<987/100$ (for example from the
+classical rational bounds on $\pi$), $q=(7/200)^2=49/40000$,
+and $w_0\le\pi^2/10^4<987/10^6$.  The geometric series in
+part~(0) give
+\begin{equation}
+  \epsilon_h\le\frac6{9869/1000}\frac{49}{39951}
+      <0.000746,\qquad
+  \epsilon_E\le\frac{36}{5(9869/1000)}
+       \frac{49}{39951}<0.000895.
+\end{equation}
+Since $-\log(1-t)\le t+t^2/(2(1-t))$ for $0\le t<1$,
+\begin{equation}
+ |w'|^2=\frac{12}{\pi^2}|s|
+ \le\frac{12}{10^4}
+       \left(1+\frac{987/10^6}{2(1-987/10^6)}\right)
+ <(0.034650)^2.
+\end{equation}
+The identity $1-\sqrt{1-t}=t/(1+\sqrt{1-t})$
+and $\sqrt{1-t}\ge1-t$ imply
+\begin{equation}
+ \delta_h\le\frac{7}{200}\frac{\epsilon_h}{2-\epsilon_h}
+       <0.0000131,\qquad
+ |\zeta_+|\le0.034650
+       \left(1+\frac{\epsilon_h}{2(1-\epsilon_h)}\right)
+       <0.03467.
+\end{equation}
+Thus $|w'|+\delta_h<0.035$, as required for
+Rouch\'e's theorem.  Differentiating the two convergent
+power series and using the same bounds gives
+\begin{equation}
+ \begin{split}
+ |h'-1|&\le\frac{\epsilon_h}{2-\epsilon_h}
+       +\frac6{\pi^2}\frac{q}{(1-q)^2(1-\epsilon_h)}
+       <0.001121<0.0012,\\
+ |\mathsf m'-1|&\le\frac{\epsilon_E}{3(1-\epsilon_E)}
+       +\frac{24}{5\pi^2}
+        \frac{q}{(1-q)^2(1-\epsilon_E)}
+       <0.000897<0.0009.
+ \end{split}
+\end{equation}
+For the distortion in part~(iii), the mean-value bound
+$1-(1-t)^{2/3}\le 2t/[3(1-t)]$ yields
+\begin{equation}
+ \frac{\frac{2\epsilon_E}{3(1-\epsilon_E)}+\epsilon_h}
+      {(1-\epsilon_h)(1-w_0)}
+ +\frac{w_0}{2(1-w_0)}
+ <0.00184<\theta=0.0019.
+\end{equation}
+The Cauchy estimate there then gives
+$|Y'(w)+1|\le2.3\theta<0.005$, hence
+$|d\tilde u/d\xi|\ge0.99\beta_1c^{2/3}$.
+Finally $c_s=(\pi^2/3)^{1/3}<1.488$ and
+$1.488/[(1-\theta)(1-987/10^6)]<1.5$, proving the
+remaining logarithm bound.  Every displayed comparison
+reduces to arithmetic of the preceding rational bounds
+(and positive powers).
+
+\emph{Two elementary analytic inequalities.} With $\zeta=\sigma+i\tau$:
+\begin{itemize}
+\item[(V)] $\Rp g_{\mathrm{tan}}'(\sigma+i\tau)\ge\frac{\pi^2}{12}\sigma$ for $\sigma\in(0,0.04]$ and $|\tau|\le\tf13$. \emph{Proof:} By partial fractions (\ref{gt:7.7b}(0)), $\Rp g_{\mathrm{tan}}'(\sigma+i\tau)/\sigma=2\sum_{n\ge1}(-1)^{n-1}t_n$ with $t_n=(n^2-a)/((n^2+b)^2+d)$, where $a:=\sigma^2+\tau^2\le\frac1{625}+\frac19<\frac18$, $b:=\tau^2-\sigma^2\in[-\frac1{625},\frac19]$, and $d:=4\sigma^2\tau^2\le\frac4{5625}$. As a function of $u=n^2\ge1$, $t(u)=(u-a)/((u+b)^2+d)$ has numerator of $t'(u)$ equal to $-(u-a)^2+(a+b)^2+d=-(u-a)^2+4\tau^2a\le-(1-\frac18)^2+\frac49\cdot\frac18<0$, so $t_n$ is strictly positive and strictly decreasing for $n\ge1$. By Leibniz's alternating-series bound, $\Rp g_{\mathrm{tan}}'/\sigma\ge2(t_1-t_2)$. On the box, $t_1\ge\frac{1-1/625-1/9}{(1+1/9)^2+4/5625}=\frac{44919}{62536}>0.7182$ and $t_2\le\frac{4}{(4-1/625)^2}<0.2503$, whence $2(t_1-t_2)>0.935>\frac56>\frac{\pi^2}{12}$ (since $\pi^2<10$).
+\item[(C)] $\partial_\sigma\Rp\PhiMel(\sigma\pm i/3;\xi)=\Rp g_{\mathrm{tan}}(\sigma\pm i/3)+\log|\pi^2\xi|\le -0.07$ for $\sigma\in[0,0.1]$ and all $\xi\in D$, complex included (as $\Rp(\zeta\log\pi^2\xi)=\sigma\log|\pi^2\xi|-\tau\arg\pi^2\xi$, only $|\pi^2\xi|\le1+w_0$ enters). \emph{Proof:} By \ref{gt:7.7b}(0), $g_{\mathrm{tan}}(\zeta)=\sum_{j\ge0}\frac{\eta_{\mathrm D}(2j+2)}{j+1}\zeta^{2j+2}$ with $\eta_{\mathrm D}(2)=\frac{\pi^2}{12}$ and $0<\eta_{\mathrm D}(2j+2)<1$. At $\zeta=\sigma\pm i/3$ ($\sigma\in[0,0.1]$): $|\zeta|^2=\sigma^2+\frac19\le\frac{109}{900}$, $\Rp(\zeta^2)=\sigma^2-\frac19\le-\frac{91}{900}$, and $\Rp(\zeta^4)=\sigma^2(\sigma^2-\frac23)+\frac1{81}\le\frac1{81}$. Hence
+\begin{equation}
+\begin{aligned}
+&\Rp g_{\mathrm{tan}}(\sigma\pm\tfrac i3)+\log|\pi^2\xi|\le-\frac{\pi^2}{12}\cdot\frac{91}{900}+\frac1{162}+\frac13\frac{(109/900)^3}{1-109/900}+\pi^2\cdot10^{-4}\\&<-0.0830+0.0062+0.0007+0.0010=-0.0751<-0.07.
+\end{aligned}
+\end{equation}
+\end{itemize}
+
+\begin{result}[local density and the envelope \eqref{e71}]{Lemma}\label{gt:7.7c}\label{lem:langer-density}
+Let $\vep=\pm1$, $f\in\gA_c^\vep$ with $M[f]=1$, $c\ge2$, $0<r_0\le10^{-4}$, $\sigma_*:=\tf1{10}$. Put $\mathsf J_\xi(\zeta):=(1-\zeta)^{-1/2}e^{B_c(\zeta)}e^{c\PhiMel(\zeta;\xi)}\widetilde W_c(\zeta)$ with $\widetilde W_c(\zeta)=e^{-c\mathcal H(\zeta)}\Mt_f(c(1-\zeta))$, and define, for every $c\ge2$, $(f\rho_0)_{\mathrm{loc}}(c\xi):=(2\pi\xi)^{-1}\int_{|\tau|\le1/3}\mathsf J_\xi(\sigma_*+i\tau)\,d\tau$ and $\tPs(\tu):=-c\,\xi'(\tu)(f\rho_0)_{\mathrm{loc}}(c\xi(\tu))$. If moreover $c>10$ and $\xi>0$ is real, then $\mathsf J_\xi(\sigma_*+i\cdot)\in L^1(\R)$ (the Phragm\'en--Lindel\"of bound $|\mathsf J_\xi(\sigma_*+i\tau)|\le C(1+|\tau|)^{-c\sigma_*}$ of the proof of \ref{lem:radial-compactness}, with $c\sigma_*>1$), and \ref{mat:T2} (eq.~\eqref{e32}) gives, for real $\xi>0$, $(f\rho_0)(c\xi)=(2\pi\xi)^{-1}\int_\R \mathsf J_\xi(\sigma_*+i\tau)\,d\tau$, of which $(f\rho_0)_{\mathrm{loc}}$ is the piece $|\tau|\le\tf13$. (For $c\sigma_*\le1$ this full-line form can fail: $\mathsf J_\xi(\sigma_*+i\cdot)$ need not be integrable. Parts (a)--(c) use only the compact integral and hold for every $c\ge2$.)
+\begin{enumerate}
+\item[(a)] $(f\rho_0)_{\mathrm{loc}}(c\xi)$ is holomorphic in $\xi\in D$, and $\tPs$ is holomorphic on $|\tu|\le \Wwin_c^2$, real on $\R$, with $c|\xi'(\tu)|\le1.011\,c^{1/3}/\beta_1$ there.
+\item[(b)] For $\xi\in D$ off the cut, with $\zeta_+=\sigma_++i\tau_+$: $\Rp\PhiMel(\sigma_++i\tau;\xi)\le\Rp\PhiMel(\zeta_+;\xi)-\frac{\pi^2}{24}\sigma_+(\tau-\tau_+)^2$ for $|\tau|\le\tf13$; in particular $\Rp\PhiMel(\sigma_+\pm\tf i3;\xi)\le\Rp\PhiMel(\zeta_+;\xi)-0.0366\,\sigma_+$.
+\item[(c)] There is an absolute $C_0$ (independent of $c$, $f$ and $\vep$) such that
+\begin{equation}
+|\tPs(\tu)|\le C_0\,e(\tu)\,(\Rm\sqrt{\tu})^{-1/2}\qquad\text{on }|\tu|\le \Wwin_c^2,\ \text{off the cut }\tu\le 0,\label{e71}
+\end{equation}
+where $e(u)=\exp(-\frac43\operatorname{Re}u^{3/2})$ is the Airy weight of Appendix~\ref{app:airy}.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) The local integral is over a compact segment of a function analytic in $\xi\in D$ ($\log\pi^2\xi$ is analytic there), so it is holomorphic. By \ref{gt:7.7b}(ii)--(iii), $\xi(\tu)$ is holomorphic on $|\tu|\le \Wwin_c^2$, and $c|\xi'(\tu)|\le c^{1/3}/(0.99\beta_1)\le1.011c^{1/3}/\beta_1$. For real $\xi$, $\mathsf J_\xi(\sigma_*-i\tau)=\overline{\mathsf J_\xi(\sigma_*+i\tau)}$ ($f$ is real), so $(f\rho_0)_{\mathrm{loc}}$ is real, and $\tu$ is real exactly on $D\cap\R$ (\ref{gt:7.7b}(iv)).
+
+(b) $|\tau_+|\le|\zeta_+|\le0.03467$ and $0<\sigma_+\le0.03467\le0.04$ (\ref{gt:7.7b}(i)). Let $\varphi(\tau):=\Rp\PhiMel(\sigma_++i\tau;\xi)$. Then $\varphi'(\tau)=-\Ipp\PhiMel'(\sigma_++i\tau)=-\Ipp(g_{\mathrm{tan}}(\sigma_++i\tau)-s)$ vanishes at $\tau_+$, and $\varphi''=-\Rp g_{\mathrm{tan}}'(\sigma_++i\tau)\le-\frac{\pi^2}{12}\sigma_+$ by (V) ($\PhiMel''=g_{\mathrm{tan}}'$ does not depend on $\xi$). Taylor's formula gives the bound, and at $\tau=\pm\tf13$, $\frac{\pi^2}{24}(\tf13-0.03467)^2>0.0366$ (using the rational lower bound for $\pi^2$ above).
+
+(c) \emph{Contour.} $\mathsf J_\xi$ is holomorphic on the closed rectangle $\sigma_+\le\Rp\zeta\le\sigma_*$, $|\Ipp\zeta|\le\tf13$ ($g_{\mathrm{tan}}$ is analytic on $|\zeta|<1$, $\widetilde W_c$ on the open strip, and $\sigma_+>0$ off the cut), so the local integral equals the integral over $\Rp\zeta=\sigma_+$, $|\tau|\le\tf13$, plus two horizontal connectors at $\tau=\pm\tf13$. On the rectangle $|(1-\zeta)^{-1/2}|\le1.06$, $|e^{B_c}|\le e^{0.2/c}$ (\ref{mat:T1}(b)) and $|\widetilde W_c|\le e^{1/(6c)}|1+\zeta|^{1/2}\le1.08\,e^{1/(6c)}\le2$ (\ref{gt:7.4}(2), which holds for either sign). By \ref{gt:7.7b}(iv), $e^{c\Rp\PhiMel(\zeta_+;\xi)}=e(\tu)$.
+\emph{Vertical segment.} By (b), $\int_{|\tau|\le1/3}e^{c\Rp\PhiMel(\sigma_++i\tau)}d\tau\le e(\tu)\int_\R e^{-\frac{\pi^2}{24}c\sigma_+(\tau-\tau_+)^2}d\tau=(24/\pi)^{1/2}(c\sigma_+)^{-1/2}e(\tu)$.
+\emph{Connectors.} By (b) and (C), $c\Rp\PhiMel(\sigma\pm\tf i3)\le c\Rp\PhiMel(\zeta_+)-0.0366c\sigma_+-0.07c(\sigma-\sigma_+)$ for $\sigma\in[\sigma_+,\sigma_*]$, so each connector is $\le e(\tu)e^{-0.0366c\sigma_+}/(0.07c)\le C(c\sigma_+)^{-1/2}e(\tu)$.
+\emph{Size of $\sigma_+$.} $\mathsf m$ is odd and real, so $\Rp\mathsf m(i\tau_+)=0$ and $\Rp\mathsf m(\zeta_+)=\int_0^{\sigma_+}\Rp\mathsf m'(x+i\tau_+)\,dx\le1.001\,\sigma_+$ (\ref{gt:7.7b}(ii)). By \ref{gt:7.7b}(iv), $\Rp\mathsf m(\zeta_+)=c^{-1/3}\lambda^{-1/2}\Rm\sqrt{\tu}$, hence $(c\sigma_+)^{-1/2}\le1.001^{1/2}\lambda^{1/4}c^{-1/3}(\Rm\sqrt{\tu})^{-1/2}$.
+\emph{Assembly.} With (a) and $1/(2\pi|\xi|)\le\pi/(2(1-w_0))\le1.58$, $|\tPs(\tu)|\le1.011\beta_1^{-1}c^{1/3}\cdot1.58\cdot1.06\,e^{0.2/c}\cdot2\cdot C(c\sigma_+)^{-1/2}e(\tu)\le C_0e(\tu)(\Rm\sqrt{\tu})^{-1/2}$; nothing here depends on $f$ or $\vep$ beyond $M[f]=1$.
+\end{proof}
+
+\begin{result}[Langer-disc chart, envelope, transport, and effective $C^1$ stability]{Proposition}\label{gt:7.7p}\label{prop:langer-transport}
+Let $\vep\in\{\pm1\}$, $r_0\in(0,10^{-4}]$, $D$, $\tu$, $\Wwin_c$ and $\tPs$ be as in \ref{gt:7.7b} and \ref{gt:7.7c}, and let $f_c\in\gA_c^\vep$ with $M[f_c]=1$ . Put $r_\oo:=Cc^{1/3}e^{-2\cdot 10^{-3}c}$. Then for $c\ge c_1$:
+\begin{enumerate}
+\item[(a)] \emph{(Envelope)} $\tPs$ satisfies \eqref{e71} on $|\tu|\le \Wwin_c^2$ off the cut (\ref{gt:7.7c}).
+\item[(b)] \emph{(Pointwise transport)} $|\tPs(\tu)+c\,\xi'(\tu)(f_c\rho_0)(c\xi(\tu))|\le r_\oo$ for real $\tu\in[-\Wwin_c^2,\Wwin_c^2]$, so $\tPs\ge -r_\oo$ wherever $f_c\ge 0$.
+\item[(c)] \emph{(Integrated transport)} $\int_{-R'}^{\Wwin_c^2}\tPs\,d\tu=\int_0^{\Delta(-R')}f_c\rho_0+O(ce^{-\kappa c})$ for $0\le R'\le \Wwin_c^2$, where $\Delta(-R'):=c\,\xi(-R')$ and $\kappa>0$ depends only on $r_0$ (Step~1 below).
+\item[(d)] \emph{(Effective uniform $C^1$ stability across the cut)} For every $R_1\ge1$ there is an effective constant $C_1(R_1)$ (and threshold $c_A(R_1)$) such that every normalised $f_c\in\gA_c^\vep$ has $|\tPs'|\le C_1(R_1)$ on $\bar D(0,R_1)$ and $\int_{-\Wwin_c^2}^{\Wwin_c^2}|\tPs|\le 1+O(ce^{-\kappa c})$. Moreover, the following $C^1$ convergence bounds are effective. For each
+tolerance $\eta>0$, \ref{teb:quant_c1} supplies effective (compactness-free) thresholds
+$c_1'(\eta,R_1)$ and $c_1'(\eta,A_1,R_{\mathrm{off}},R_1)$,
+respectively, beyond which the $C^1$ error is at most $\eta$.
+\begin{itemize}
+\item for every one-level $\vep$-feasible violator ($\tx:=\tu(T_c/c)-a_1>0$), $\tx\le C_{\mathrm{log}}c^{-1/3}\log c$, $\tPs\to f_*/(2L_*)$ uniformly in $C^1(\bar D(0,R_1))$ with effective threshold, and $\tPs(a_1+\tx/2)\ge\Ai'(a_1)^2\tx/(8L_*)-r_\oo$;
+\item for every fixed $A_1<|a_1|/\beta_1$ ($u_1:=z_1(\al)=-\beta_1A_1>a_1$, $z_2:=z_2(\al)\in(a_2,a_1)$) and $R_{\mathrm{off}}\ge0$, and every two-level $\vep$-feasible violator ($f_c(T_{1,c})\ge0$ with $T_{1,c}=c/\pi^2+A_1c^{1/3}+r_c$, $|r_c|\le R_{\mathrm{off}}$, $f_c\ge0$ on $[T_2,\oo)$, $\tx:=\tu(T_2/c)-z_2>0$), $\tx\le C_{\mathrm{log}}c^{-1/3}\log c$, $|\tu(T_{1,c}/c)-u_1|\le(\beta_1R_{\mathrm{off}}+1)c^{-1/3}$, $\tPs\to G_\al:=g_\al/\|g_\al\|_1$ uniformly in $C^1(\bar D(0,R_1))$ with effective threshold, $\tPs(z_2+\tx/2)\ge\kappa_\al\tx-r_\oo$ ($\kappa_\al:=|G_\al'(z_2)|/4$), and $\tPs'\ge\lambda_\al:=G_\al'(u_1)/2>0$ on $[u_1-\eta_0,u_1+\eta_0]$.
+\end{itemize}
+\end{enumerate}
+Every constant and threshold in (a)--(c), and $C_1(R_1)$, $c_A(R_1)$ in (d), is effective: it comes from the explicit estimates (V), (C), (T) and Steps 0--2, and depends only on $r_0$ and on the absolute constants of the cited lemmas. The thresholds $c_1'$ and the convergence rates in the two itemised parts of (d) are inherited from \ref{teb:quant_c1}, the cases $(P,Q)=(1,0)$ and $(\cos\al,-\sin\al)$ of \ref{teb:quant_c1_hb}. They depend effectively on the tolerance $\eta$ and $R_1$ (in the second part also on $\al,A_1,R_{\mathrm{off}}$), on the data $b,C_0,\kappa,D_1$ and the rates $d_c=D_1c^{-1/3}$, $\eta_{\mathrm{tr}}=O(ce^{-\kappa c})$ supplied by Steps 1--2$'$, and, through \ref{teb:quant_c1_hb}, on the effective good-radius and non-vanishing constants of \ref{gt:1.0} and \ref{gt:1.0p} and the explicit error terms of DLMF 9.7. No numerical value of any of them is evaluated here.
+\end{result}
+
+\begin{proof}[Proof of \ref{gt:7.7p}.]
+Normalise $M[f_c]=1$ and fix $\sigma_*=1/10$, $\rho_1=1/3$ and $r_0\in(0,10^{-4}]$ (\ref{gt:7.7b} and \ref{gt:7.7c} hold for every such $r_0$). Every step below is elementary and analytic (including (V), (C) above and (T) in Step 0).
+
+\emph{Step 0 (local approximant).}
+\begin{itemize}
+\item Take $c_1>10$, so that $c\sigma_*>1$ and the inversion formula in \ref{lem:radial-compactness} converges absolutely on $\Rp\zeta=\sigma_*$ ($\zeta:=1-z/c$; \ref{gt:7.7c}), and large enough that the majorant of \ref{gt:7.4}(2) and \ref{mat:T3}(5) is integrable on $|\Ipp\zeta|\ge1/3$ ($c>140$ suffices). Split it into $|\Ipp\zeta|\le\rho_1$ and the rest. The first piece, $(f\rho_0)_{\mathrm{loc}}(c\xi)$ of \ref{gt:7.7c}, is holomorphic in $\xi$ on the disc $D=\{|\xi-1/\pi^2|\le r_0\}$.
+\item \emph{Analytic tail bound \textup{(T)}.} By \ref{mat:T2}(1) and \ref{mat:T3}(5), for real $\xi\in D$, $\Upsilon(1-\sigma_*,\tau)+\sigma_*\log(2\pi\xi)=\Rp\tilde S(\sigma_*+i\tau)+\sigma_*\log(\pi^2\xi)$, and it decreases in $|\tau|$ by \ref{mat:T3}(5). Integrating \ref{gt:7.7b}(0) termwise gives $\tilde S(\zeta)=\sum_{j\ge0}\frac{\eta_{\mathrm D}(2j+2)}{(j+1)(2j+3)}\zeta^{2j+3}$. At $\zeta=\frac1{10}+\frac i3$: $|\zeta|^2=\frac{109}{900}$, $\Rp(\zeta^3)=\sigma_*^3-3\sigma_*\tau^2=-\frac{97}{3000}$, and $\Rp(\zeta^5)=\sigma_*^5-10\sigma_*^3\tau^2+5\sigma_*\tau^4<0.00508$, so
+\begin{equation}
+\begin{aligned}
+&\Rp\tilde S(\tfrac1{10}+\tfrac i3)+\tfrac1{10}\log(\pi^2\xi)\le-\frac{\pi^2}{36}\cdot\frac{97}{3000}+\frac{0.00508}{10}+\frac1{21}\frac{(109/900)^{7/2}}{1-109/900}\\&\quad+\frac{\pi^2}{10}\cdot10^{-4}<-0.0082<-8\cdot10^{-3}.
+\end{aligned}
+\end{equation}
+To integrate this bound over the unbounded tail, use monotonicity on $1/3\le|\tau|\le1$, and for $|\tau|\ge1$ integrate \ref{mat:T3}(4) starting at $1$. Thus
+\[
+ \Rp\PhiMel(\sigma_*+i\tau;\xi)\le
+ -0.008-2\kappa_V\sigma_*\log_+|\tau|
+ \qquad (|\tau|\ge1/3).
+\]
+The nonexponential factor of $\mathsf J_\xi$ is uniformly bounded on this line, by \ref{mat:T1}(b), \ref{gt:7.4}(2), and the bounded ratio $|1+\zeta|/|1-\zeta|$. Consequently the tail is bounded by
+\[
+ Ce^{-0.008c}\left(1+\int_1^\infty t^{-2c\kappa_V\sigma_*}\,dt\right)
+ \le Ce^{-0.008c}
+\]
+for $2c\kappa_V\sigma_*\ge3/2$ (in particular $c\ge140$), uniformly in real $\xi\in D$. In particular the weaker bound $|(f\rho_0)_{\mathrm{tail}}(c\xi)|\le Ce^{-2\cdot10^{-3}c}$ holds as claimed.
+\end{itemize}
+
+\emph{Step 1 (Langer coordinate, envelope and transport).}
+\begin{itemize}
+\item \emph{Chart and envelope.} \ref{gt:7.7b} (for every $0<r_0\le10^{-4}$) gives the saddle $\zeta_+$ ($g_{\mathrm{tan}}(\zeta_+)=s$, $\Rp\zeta_+>0$ off the cut, $|\zeta_+|\le0.03467$) and the Langer coordinate $\tu=c^{2/3}\lambda\,\mathsf m(\zeta_+)^2=\beta_1c^{2/3}(1/\pi^2-\xi)(1+O(|\xi-1/\pi^2|))$, analytic and univalent on $D$, real-decreasing on $\R$, with $c\PhiMel(\zeta_+)=-\tf43\tu^{3/2}$ and image containing $|\tu|\le \Wwin_c^2:=\tf12\beta_1r_0c^{2/3}$. \ref{gt:7.7c} gives $\tPs$, holomorphic on $|\tu|\le \Wwin_c^2$ and real on $\R$, with the envelope \eqref{e71} (part (a)); its factor $(\Rm\sqrt{\tu})^{-1/2}$ is integrable across the cut, it has edge-loss exponent $0$, and its constant $C_0$ does not depend on $c$.
+\item \emph{Transport.} For real $\tu\in[-\Wwin_c^2,\Wwin_c^2]$, $\xi(\tu)$ is real (\ref{gt:7.7b}(iii)--(iv)), so Step 0 and $c|\xi'|\le1.011c^{1/3}/\beta_1$ give $|\tPs(\tu)+c\,\xi'(\tu)(f\rho_0)(c\xi(\tu))|\le r_\oo:=Cc^{1/3}e^{-2\cdot10^{-3}c}$, which is (b). Integrating over $[-R',\Wwin_c^2]$ and substituting $\Delta=c\xi(\tu)$ (decreasing in $\tu$), $\int_{-R'}^{\Wwin_c^2}\tPs\,d\tu=\int_{\Delta(\Wwin_c^2)}^{\Delta(-R')}f\rho_0\,d\Delta+O(\Wwin_c^2r_\oo)$. At $\tu=\Wwin_c^2$ one has $y=w_0/2$, and $|y+w|\le\theta|w|$ gives $1/\pi^2-\xi\ge r_0/(2(1+\theta))$, so $\Delta(\Wwin_c^2)\le c/\pi^2-0.49\,r_0c$ and \ref{lem:radial-compactness} gives $\int_0^{\Delta(\Wwin_c^2)}|f|\rho_0\le C\bigl(e^{-5(0.49\,r_0)^{3/2}c}+e^{-\kappa_0c}\bigr)$, with $\kappa_0$ the constant of that lemma; this is $O(e^{-\kappa c})$ with $\kappa:=\min(\kappa_0,5(0.49\,r_0)^{3/2})$. This is (c), the integral $\int_{\tu\ge-R'}$ being over $[-R',\Wwin_c^2]$.
+\end{itemize}
+
+\emph{Step 2 (one-level effective $C^1$ stability and slope).}
+\begin{itemize}
+\item \emph{Uniform bound across the cut.} Let $R_1\ge1$ and $c\ge c_A(R_1)$. For every normalised $f_c\in\gA_c^{\vep}$ (either sign), $|\tPs(\tu)|\le 3e^{1.5R_1+1.37R_1^2}$ on $|\tu|\le R_1$, cut included. (\ref{lem:radial-compactness} treats real $s$ only, so the complex-disc bound is proved here from the local piece alone.) \emph{Contour.} The integrand of $(f\rho_0)_{\mathrm{loc}}$ is holomorphic on $c^{-1/3}\le\Rp\zeta\le\sigma_*$, $|\Ipp\zeta|\le\tf13$, so the integral on $\Rp\zeta=\sigma_*$ equals the integral on $\Rp\zeta=c^{-1/3}$ plus two horizontal connectors; on this rectangle $|(1-\zeta)^{-1/2}|\le1.06$, $|e^{B_c}|\le e^{0.2/c}$ (\ref{mat:T1}(b)) and $|\widetilde W_c|\le1.1$ (\ref{gt:7.4}(2), either sign). \emph{The point.} For $|\tu|\le R_1$ \ref{gt:7.7b}(iii) gives $|\log\pi^2\xi|\le1.5\,c^{-2/3}R_1$. \emph{Vertical line.} With $\varphi(\tau):=\Rp\PhiMel(c^{-1/3}+i\tau;\xi)$: $\varphi'(0)=-\Ipp\log\pi^2\xi$, and $\varphi''\le-\frac{\pi^2}{12}c^{-1/3}$ on $|\tau|\le\tf13$ by (V) ($\sigma\le0.04$, i.e.\ $c\ge15625$), so $\varphi(\tau)\le\varphi(0)+|\tau|\,|\Ipp\log\pi^2\xi|-\frac{\pi^2}{24}c^{-1/3}\tau^2$. Also $c\varphi(0)\le0.3+1.5R_1$, because $g_{\mathrm{tan}}(x)\le\frac{\pi^2}{12}x^2/(1-x^2)$ on $(0,1)$ and $c\,c^{-1/3}c^{-2/3}=1$. With $\tau=c^{-1/3}v$, $\int e^{c\varphi}d\tau\le c^{-1/3}e^{0.3+1.5R_1}\int e^{1.5R_1|v|-\frac{\pi^2}{24}v^2}dv\le5.53\,c^{-1/3}e^{0.3+1.5R_1+1.368R_1^2}$. \emph{Connectors.} At $\tau=\pm\tf13$, $c\varphi\le0.3+1.5R_1+0.5c^{1/3}R_1-\frac{\pi^2}{216}c^{2/3}\le-c^{2/3}/30$ for $c\ge c_A(R_1)$, and along the connector $\partial_\sigma\Rp\PhiMel\le-0.07$ by (C), which holds for all complex $\xi\in D$, so the connectors are $O(e^{-c^{2/3}/30})$. \emph{Assembly.} With $c|\xi'(\tu)|\le1.011\,c^{1/3}/\beta_1$ (\ref{gt:7.7c}(a)) and $1/(2\pi|\xi|)\le\pi/(2(1-w_0))<1.58$ on all of $D$ one gets the stated bound. Cauchy's estimate on circles of radius $1$ gives $|\tPs'|\le3e^{1.5R_1+1.37R_1^2}$ on $|\tu|\le R_1-1$; applying the bound with radius $R_1+1$ gives the claimed derivative estimate on the closed disc of radius $R_1$. With $R_1=4.4$ in the value bound this covers $[a_1-1,a_1+1]\subset\{|\tu|\le3.34\}$.
+\item \emph{Quantitative stability without compactness.} For any normalised one-level $\vep$-feasible violator ($\tu_1:=\tu(T_c/c)=a_1+\tx$, $\tx>0$), Step 1 and the previous item verify hypotheses \ref{teb:Q1} (type~\textup{(I)}) and \ref{teb:Q2} of \ref{teb:quant_c1} at $\al=0$: $\tPs\ge-r_\oo$ on $[-\Wwin_c^2,\tu_1]$ by (b); $\int_{-\Wwin_c^2}^{\Wwin_c^2}|\tPs|\le\int|f_c|\rho_0+2\Wwin_c^2r_\oo=1+O(c e^{-\kappa c})$; $\int_{\tu_1}^{\Wwin_c^2}(\tPs)_-\ge\int_{\Delta(\Wwin_c^2)}^{T_c}(f_c)_-\rho_0-2\Wwin_c^2r_\oo\ge\frac12-O(ce^{-\kappa c})$ (using $\int_0^{T_c}(f_c)_-\rho_0\ge\frac12$ and \ref{lem:radial-compactness} for $\int_0^{\Delta(\Wwin_c^2)}|f_c|\rho_0$); and for $-R'<\tu_1$, $\int_{-R'}^{\Wwin_c^2}\tPs=\int_0^{\Delta(-R')}f_c\rho_0+O(ce^{-\kappa c})\le\int_0^\oo f_c\rho_0+O(ce^{-\kappa c})\le O(ce^{-\kappa c})$ by (c) and $f_c\ge0$ on $[\Delta(-R'),\oo)\subset[T_c,\oo)$. \ref{teb:quant_c1}(1)--(2) immediately gives effective uniform $C^1(\bar D(0,R_1))$ convergence $\tPs\to f_*/(2L_*)$, $\tx\le C_{\mathrm{log}}c^{-1/3}\log c$, and $\tPs(a_1+\tx/2)\ge\Ai'(a_1)^2\tx/(8L_*)-r_\oo$, with no compactness argument.
+\end{itemize}
+
+\emph{Step 2$'$ (two-level effective $C^1$ stability and slopes, with offset $|r_c|\le R_{\mathrm{off}}$).} Fix $A_1<|a_1|/\beta_1$ and $R_{\mathrm{off}}\ge0$, put $u_1:=z_1(\al)=-\beta_1A_1>a_1$, $z_2:=z_2(\al)\in(a_2,a_1)$, $T_{1,c}:=c/\pi^2+A_1c^{1/3}+r_c$ ($|r_c|\le R_{\mathrm{off}}$), $\tu_{1,c}:=\tu(T_{1,c}/c)=u_1-\beta_1r_cc^{-1/3}+O_{A_1,R_{\mathrm{off}}}(c^{-2/3})$ (so $|\tu_{1,c}-u_1|\le(\beta_1R_{\mathrm{off}}+1)c^{-1/3}$ for effective large $c$, by \ref{gt:7.7b}(iii)--(iv)), and $\tu_{2,c}:=\tu(T_2/c)=z_2+\tx$ with $\tx>0$ for a violator ($f_c\in\gA_c^\vep$, $M[f_c]=1$, $\vep f_c(0)\le0$, $f_c(T_{1,c})\ge0$, $f_c\ge0$ on $[T_2,\oo)$). Pointwise transport (b) gives $\tPs(\tu_{1,c})\ge-r_\oo$; every remaining condition of \ref{teb:Q1}--\ref{teb:Q2} holds exactly as in Step 2 (with $D_1=\beta_1R_{\mathrm{off}}+1$). Applying \ref{teb:quant_c1}(1)--(2) at $\al\ne0$ yields effective uniform $C^1(\bar D(0,R_1))$ convergence $\tPs\to G_\al$, $\tx\le C_{\mathrm{log}}c^{-1/3}\log c$, $\tPs(z_2+\tx/2)\ge\kappa_\al\tx-r_\oo$ ($\kappa_\al:=|G_\al'(z_2)|/4$), and $\tPs'\ge\lambda_\al:=G_\al'(u_1)/2>0$ on $[u_1-\eta_0,u_1+\eta_0]$, with no compactness argument.
+\end{proof}
+
+\subsection{Boundary values and angular estimates}
+\begin{result}[Langer coordinate and angle comparability]{Lemma}\label{u1cl:langer}
+For the Langer chart of \ref{gt:7.7b} put $\kappa_\zeta=2/c_s$, $c_s=(\pi^2/3)^{1/3}$. For $|\tilde u|\le \Wwin_c^2$, $\ulIm\tilde u\ge 0$, $\tilde u\notin(-\infty,0]$:
+\begin{equation}\zeta_+=\kappa_\zeta c^{-1/3}\sqrt{\tilde u}\;q(\tilde uc^{-2/3}),\end{equation}
+with $q$ analytic, with real Taylor coefficients, $q(0)=1$ and $|q(w)-1|\le C_q|w|$ on $|w|\le\tfrac12\beta_1r_0$. For $\tilde u=a'^2e^{i(\pi-2\varphi')}$ ($a'=|\tilde u|^{1/2}$, $\varphi'\in(0,\pi/2]$):
+\begin{equation}|\zeta_+|=\kappa_\zeta c^{-1/3}a'(1+\delta_1),\qquad\ulRe\zeta_+=\kappa_\zeta c^{-1/3}a'\sin\varphi'\,(1+\delta_2),\qquad|\delta_1|,|\delta_2|\le10^{-3};\end{equation}
+the first also holds on the band, with $a'=\tilde v^{1/2}$. On the band $\tilde u=-\tilde v<0$ (limit from $\ulIm\tilde u>0$) one has $\zeta_+=i\tau_0$ with
+\begin{equation}\tau_0=\kappa_\zeta c^{-1/3}\sqrt{\tilde v}\,q(-\tilde vc^{-2/3}),\qquad m(\tau_0)=\log(\pi^2\xi),\quad m(\tau):=\log\frac{\pi\tau/2}{\tanh(\pi\tau/2)}.\end{equation}
+\end{result}
+\begin{proof}
+\ref{gt:7.7b}(iv) ($g_{\mathrm{tan}}=\widetilde S_0'$) gives, with $s=-\log\pi^2\xi$, $\zeta_+=(2\sqrt3/\pi)\sqrt s\,m_1(s)$ and $\tilde u=c^{2/3}c_{\mathrm s}^{-1}s\,n(s)$, with $m_1,n$ real-analytic and $m_1(0)=n(0)=1$. By \ref{gt:7.7b}(iii) the chart maps $D$ onto a neighbourhood of $|\tilde u|\le \Wwin_c^2$, i.e.\ $s\mapsto w:=\tilde uc^{-2/3}=c_{\mathrm s}^{-1}s\,n(s)$ has an analytic inverse on $|w|\le\frac12\beta_1r_0$ (here $w$ is the $c$-free variable). Inverting gives $\zeta_+=\kappa_\zeta c^{-1/3}\sqrt{\tilde u}\,q(w)$ with $w=\tilde uc^{-2/3}$ and $q=m_1n^{-1/2}\circ s(w)$ analytic on $|w|\le\frac12\beta_1r_0$ with real coefficients ($m_1,n$ real-analytic), independent of $c$ and $r_0$; $q(0)=1$ gives $|q(w)-1|\le C_q|w|$ there.  The odd map $\mathsf m$ of \ref{gt:7.7b} satisfies $\mathsf m(\zeta_+)=\kappa_\zeta c^{-1/3}\sqrt{\tilde u}$ (principal root), so $|\mathsf m(\zeta_+)|=\kappa_\zeta c^{-1/3}a'$ and $\ulRe\mathsf m(\zeta_+)=\kappa_\zeta c^{-1/3}a'\sin\varphi'$. By \ref{gt:7.7b}(i)--(ii), $|\zeta_+|\le0.03467<0.035$ and $|\mathsf m'-1|\le9\cdot10^{-4}$ on $|z|\le0.035$. Integrating $\mathsf m'$ along $[0,\zeta_+]$ ($\mathsf m(0)=0$) gives $|\mathsf m(\zeta_+)-\zeta_+|\le9\cdot10^{-4}|\zeta_+|$; integrating along $[i\tau_+,\zeta_+]$ with $\ulRe\mathsf m(i\tau_+)=0$ ($\mathsf m$ odd and real) gives $(1-9\cdot10^{-4})\sigma_+\le\ulRe\mathsf m(\zeta_+)\le(1+9\cdot10^{-4})\sigma_+$. Hence $|\delta_1|,|\delta_2|\le9\cdot10^{-4}/(1-9\cdot10^{-4})\le10^{-3}$; on the band the first bound follows by continuity, and $g_{\mathrm{tan}}(i\tau_0)=-m(\tau_0)=s=-\log\pi^2\xi$.
+\end{proof}
+
+\begin{result}[edge representation and strip Poisson identity]{Lemma}\label{u1cl:rep}\label{lem:hankel-boundary}
+Let $dm(\xi)=c(f\rho_0)(c\xi)\,d\xi$, $\zeta_0=\sigma_0+i\eta_0$ in the strip, and $\PhiPh(\tau;\xi):=\tau\log(\pi^2\xi)-\int_0^\tau m$. For $0\le\ulRe\zeta<1$,
+\begin{equation}\label{u1cl:weighted-mellin}\widetilde W_c(\zeta)=(1-\zeta)^{1/2}e^{-B_c(\zeta)}e^{-c\widetilde S_0(\zeta)}\int_0^\infty(\pi^2\xi)^{-c\zeta}dm(\xi);\end{equation}
+in particular $\widetilde W_c(i\tau)=a_0(\tau)\int_0^\infty e^{-ic\PhiPh(\tau;\xi)}\,dm(\xi)$ with $a_0(\tau):=(1-i\tau)^{1/2}e^{-B_c(i\tau)}$. Putting $H(\zeta):=c^{5/6}(\zeta(1-\zeta))^{5/2}e^{-\zeta(1-\zeta)}\widetilde W_c(\zeta)$, \ref{teb:kernel}(a) gives $H(\zeta_0)=\int_\R Q(\tau)H(i\tau)\,d\tau$ with $Q(\tau)=p(\tau-\eta_0)+\vep\,p_1(\tau+\eta_0)$.
+\end{result}
+\begin{proof}
+By definition of $\widetilde M_f$, $\widetilde M_f(c(1-\zeta))=(2\pi)^{-c\zeta}\frac{\Gamma(c)}{\Gamma(c(1-\zeta))}\int(f\rho_0)(\Delta)\Delta^{-c\zeta}d\Delta$. Inverting \ref{mat:T2}(1) with $\Delta=c\xi$ yields $(2\pi)^{-c\zeta}\frac{\Gamma(c)}{\Gamma(c(1-\zeta))}\Delta^{-c\zeta}=e^{c\mathcal H(\zeta)}(1-\zeta)^{1/2}e^{-B_c(\zeta)}e^{-c\widetilde S_0(\zeta)}(\pi^2\xi)^{-c\zeta}$, and $e^{c\mathcal H}$ cancels in $\widetilde W_c$. At $\zeta=i\tau$, $\widetilde S_0(i\tau)=-i\int_0^\tau m$ (\ref{mat:T4}) gives $e^{-c\widetilde S_0(i\tau)}(\pi^2\xi)^{-ic\tau}=e^{-ic\PhiPh}$. By \ref{gt:7.4}, $H$ is bounded and continuous on $0\le\ulRe\zeta\le1$ with $H(1-\zeta)=\vep H(\zeta)$, so \ref{teb:kernel}(a) applies.
+\end{proof}

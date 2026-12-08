@@ -1,0 +1,28 @@
+PASS (1a) (-z^2)^{3/2} = i z^3 on H max err 1.8e-15
+PASS (1b) |G(z)| = |z| psi(-z^2) = |z||f|/e at 6 points of H (mpmath) max err 1.0e-15
+PASS (1c) oint_{|u|=9} psi|du| = 2 int_S |G||dz| 0.168030663
+PASS (1c) oint_{|u|=25} psi|du| = 2 int_S |G||dz| 0.100287912
+PASS (2) F1=Ai^2/(u-a_1): int_{S_a}|G||dz| <= ||f||_1/2 = 0.38688 for a in [0.5,12]; max ratio 0.424 
+     arcs: a=0.5: 4.22e-02, a=1: 1.64e-01, a=2: 1.32e-01, a=4: 6.28e-02, a=6: 4.17e-02, a=8: 3.13e-02, a=12: 2.08e-02
+PASS (3) F1=Ai^2/(u-a_1): h(y) = 0.774, 0.345, 0.252, 0.169, 0.0995, 0.0493 nonincreasing, h(0) = ||f||_1 = 0.77377 
+PASS (4) F1=Ai^2/(u-a_1): sup pi Im z |G(z)|/||f||_1 on 125 points of H = 0.1102 <= 1 
+PASS (2) f_m, m on [1,4]: int_{S_a}|G||dz| <= ||f||_1/2 = 0.75108 for a in [0.5,12]; max ratio 0.114 
+     arcs: a=0.5: 1.35e-03, a=1: 1.15e-02, a=2: 8.60e-02, a=4: 1.04e-02, a=6: 1.07e-04, a=8: 3.59e-06, a=12: 4.16e-08
+PASS (3) f_m, m on [1,4]: h(y) = 1.5, 0.25, 0.0619, 0.00555, 9.56e-05, 7.49e-08 nonincreasing, h(0) = ||f||_1 = 1.50216 
+PASS (4) f_m, m on [1,4]: sup pi Im z |G(z)|/||f||_1 on 125 points of H = 0.0353 <= 1 
+PASS (2) f_m, m on [3,9]: int_{S_a}|G||dz| <= ||f||_1/2 = 0.37622 for a in [0.5,12]; max ratio 0.010 
+     arcs: a=0.5: 1.83e-08, a=1: 4.43e-07, a=2: 3.93e-03, a=4: 1.45e-05, a=6: 1.39e-08, a=8: 5.01e-10, a=12: 1.06e-11
+PASS (3) f_m, m on [3,9]: h(y) = 0.752, 0.00592, 0.000133, 3.46e-07, 4.03e-11, 8.01e-18 nonincreasing, h(0) = ||f||_1 = 0.75245 
+PASS (4) f_m, m on [3,9]: sup pi Im z |G(z)|/||f||_1 on 125 points of H = 0.0446 <= 1 
+(5) int_R G e^{i lam x} dx / i = int_0^inf f(-v) sin((4/3)v^{3/2} + lam sqrt v) dv  (X = 16); = 0 for lam >= 0 (Lemma H applied to G e^{i lam z}):
+PASS (5) m on [1,4]: lam=0: int = -8.79e-11 (int|f| = 1.502) 
+PASS (5) m on [1,4]: moments at lam = 1, 4, -1.5: 8.0e-10, -1.1e-09, -3.4e-09 
+PASS (5) m on [1,4]: moments at lam = -4, -8 (resonant, inside [-2 hi, -2 lo]): 2.32e-01, -7.11e-01 
+PASS (5) m on [0,3]: lam=0: int = 7.15e-09 (int|f| = 1.493) 
+PASS (5) m on [0,3]: moments at lam = 1, 4, 0.5: -1.7e-09, -1.1e-09, -3.4e-09 
+PASS (5) m on [3,9]: lam=0: int = -4.93e-13 (int|f| = 0.752) 
+PASS (5) m on [3,9]: moments at lam = 1, 4, -5.5: 4.4e-13, -1.9e-13, -2.2e-12 
+PASS (5) m on [-4,-1]: lam=0: int = -8.88e-03 (int|f| = 0.554) 
+PASS (5) m on [-1,2]: lam=0: int = 4.99e-01 (int|f| = 1.407) 
+PASS (5) m on [-3,0]: lam=0: int = 4.16e-02 (int|f| = 0.747) 
+ALL CHECKS PASS

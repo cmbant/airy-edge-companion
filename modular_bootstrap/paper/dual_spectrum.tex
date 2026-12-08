@@ -1,0 +1,267 @@
+\section{Crossing measures and strong duality}\label{ds:sec}
+
+\emergencystretch=6em
+
+This appendix proves the duality statement quoted in Section~\ref{sec:spectra}: at every fixed central charge $\tilde c>0$ with $\tilde c\ge12S$ (for spinless Virasoro, every $c\ge25$)
+the optimal gap $T_V$ of the test problem is strictly positive, finite, and attained both by a positive crossing measure (\ref{ds:E}) and by a nonzero weak extremal test (\ref{ds:primal}), which forces every attaining crossing measure to be locally finite atomic with an atom at $T_V$. It first shows that a crossing measure bounds every feasible test (\ref{ds:D1}), and then
+constructs one by extending the positive functional defined by the thermal moments.
+A positive majorant (\ref{ds:M}) controls the tails throughout the construction. \ref{ds:E1} records what this gives for the rigidity statements of
+Appendices~\ref{rig:sec} and~\ref{sr:sec}. Subsection~\ref{ds:LPsec} proves that the infimum over the order of the finite derivative programmes is $T_V$ at every charge in this scope.
+
+We work in the fixed-weight setting \Hw\ of Appendix~\ref{n1:sec}: an integer weight $w\ge1$, a positive product $Q(q)=\prod_{l=1}^m(1-q^{\mu_l})=\sum_rc_rq^r$ ($m\ge0$, $\mu_l>0$; $m=0$ is $Q\equiv1$, $S=0$, $V=K_a$), $S:=\sum_l\mu_l$, the large parameter $\tilde c$, $a=\tilde c/12$ and $t=\Delta-a$, with Cardy weight $V=\sum_rc_rK_{a-r}$ and Cardy density $\rho_C=2\pi V$ (\ref{n1:L4}). Spinless Virasoro is $w=1$, $Q=(1-q)^2$, $\tilde c=c'=c-1$, $S=2$. Put
+\[
+ \Xi_\beta(t)=e^{-2\pi\beta t}-\beta^{-w}e^{-2\pi t/\beta},\qquad \psi_k(t)=L_k^{(w-1)}(4\pi t)e^{-2\pi t},
+\]
+so that $\mathcal H_w\Xi_\beta=-\Xi_\beta$ and $\Xi_\beta,\psi_{2k+1}\in\overline{\mathcal A}_w$. Write $g_{\mathrm{vac}}=-\int g\rho_C\,dt$, $T_V=\inf\{T>0:\text{some }g\in\overline{\mathcal A}_w\text{ is feasible at }T\}$ (feasible: $g\ge0$ on $[T,\infty)$ and strictly $g_{\mathrm{vac}}>0$), and $T_*=\bar\xi\tilde c+\Aopt\tilde c^{1/3}$. For this product setting assume $\tilde c>0$ and $\tilde c\ge12S$ (that is, $a>0$ and $a\ge S$; for Virasoro, $c\ge25$). The fixed-charge results in this appendix also hold for rebased positive finite mixtures of \suppsection{pmix:sec}, and more generally for the following source class.
+
+\paragraph{Dominated sources $(H_{w,\lambda})$.}
+Fix an integer $w\ge1$, a finite real signed Borel measure $\lambda$ on $[0,S_\lambda]$, and a fixed positive product $Q_0$ with total shift $S_0$. At a charge $n=12a$ with $a>0$ and $a\ge\max(S_\lambda,S_0)$, suppose
+\begin{equation}\label{ds:source-floor}
+ V(t):=\int_{[0,S_\lambda]}K^{(w)}_{a-r}(t)\,d\lambda(r)
+ \ \ge\ d_\lambda V_{w,Q_0}(t)\qquad(t>0)
+\end{equation}
+for a constant $d_\lambda>0$. Here the comparison product has the same parameter $a$. Use the same test class, norm $M[g]=\int|g|V$, density $\rho_C=2\pi V$ and strict/weak thresholds, with source
+\[
+ v(b)=e^{2\pi ab}\int_{[0,S_\lambda]}e^{-2\pi rb}\,d\lambda(r).
+\]
+The product source is a finite signed combination of point masses; a positive mixture after rebasing has such a representation and satisfies \eqref{ds:source-floor} using one of its unshifted positive components. Throughout the fixed-charge arguments, $a$ denotes the rebased parameter for a mixture. No large-charge asymptotic is assumed here.
+
+The floor \eqref{ds:source-floor} gives $V>0$ on $(0,\infty)$, and monotonicity of the Bessel kernel in its parameter gives
+$|V|\le C_\lambda K^{(w)}_a$, where $C_\lambda=\|\lambda\|_{\rm TV}$; hence $0<V\le C_\lambda K^{(w)}_a$. The Bessel Laplace identity passes through the finite signed integral by absolute integrability, so
+$\int e^{-2\pi bt}\rho_C(t)\,dt=b^{-w}v(1/b)$ and hence $0<v(b)\le C_\lambda e^{2\pi ab}$ for $b>0$. The source is entire, and $V(t)/t^{w-1}$ extends continuously to zero by the Bessel series, uniformly for $r$ in the compact shift interval. At fixed $a>0$, $K^{(w)}_{a-r}(t)/K^{(w)}_a(t)\to0$ as $t\to\infty$ for each $r>0$, and is identically one for $r=0$ (the endpoint kernel $K^{(w)}_0$ has only polynomial growth). Dominated convergence gives
+\[
+ \frac{V(t)}{K^{(w)}_a(t)}\longrightarrow D_0:=\lambda(\{0\})\ge d_\lambda>0,
+\]
+the inequality by comparison with the product, whose ratio tends to one.
+
+At a fixed $a>0$, $a\ge S_\lambda$, one can equivalently assume just $V(t)>0$ for $t>0$ and $D_0>0$, allowing the comparison product to be chosen at that charge. Indeed $V(t)/t^{w-1}$ is analytic at zero by the same Bessel series, so its first nonzero coefficient is positive, say of degree $m\ge0$. Choose $Q_0$ with $m$ positive factors and $S_0\le a$ ($Q_0=1$ if $m=0$). The leading term in \ref{n1:L4}(b) then gives a positive limit of $V/V_{w,Q_0}$ at zero; at infinity the ratio tends to $D_0$, since $V_{w,Q_0}/K_a^{(w)}\to1$. On the remaining compact interval the ratio has a positive minimum. This proves \eqref{ds:source-floor} at that charge. Positivity of $V$ at one charge in fact also gives a floor uniform in large $a$: the Laplace transform $2\pi\int_0^\infty e^{-2\pi\beta t}V(t)\,dt=\beta^{-w}e^{2\pi a/\beta}A(1/(2\beta))$, with $A(x):=\int e^{-4\pi rx}\,d\lambda(r)$ independent of $a$, is then positive for every $\beta>0$, so $A>0$ on $(0,\infty)$, and together with $D_0>0$ this is the criterion of the next paragraph.
+
+For a fixed compactly supported shift measure, there exist a fixed
+comparison product and a positive constant in \eqref{ds:source-floor}
+uniformly for all sufficiently large charges if and only if the vacuum
+contribution is positive at all positive temperatures and its
+unshifted coefficient $\lambda(\{0\})$ is positive. The precise criterion
+and its coefficientwise proof are in \suppref{pmix:floor-criterion}.
+
+The asymptotic comparison at infinity gives the upper and lower Cartesian weight bounds in \ref{fw:crossing}; all its sum rules apply. Also $e^{-2\pi ab}v(b)\to D_0$ as $b\to+\infty$ by dominated convergence. For ordinary products and positive mixtures one may use the sharper upper constants $1$ and $D_{\rm tot}$, respectively, in place of $C_\lambda$.
+
+\subsection{Crossing measures}
+
+A \emph{crossing measure at gap $\tau>0$} is a positive Radon measure $\nu$ on $[\tau,\infty)$ that satisfies two conditions:
+\begin{description}
+\item[(Z1)] its Laplace transform $\int e^{-2\pi\beta t}\,d\nu$ is finite for every $\beta>0$;
+\item[(Z2)] $\int\Xi_\beta\,d(\nu-\rho_C\,dt)=0$ for all $\beta>0$.
+\end{description}
+Condition (Z2) is the reduced crossing equation after the vacuum is replaced by its $S$-transform $2\pi V\,dt$. Admissible spectra with positive threshold give atomic crossing measures. We also use the counting estimate \eqref{fw:counting} of \ref{fw:crossing}, which follows from (Z1) and (Z2) and is labelled (Z3) below.
+
+\begin{result}{Proposition}\label{ds:D1}
+ If a crossing measure at gap $\tau$ exists, no $g\in\overline{\mathcal A}_w$ is feasible at any $T\le\tau$; hence $T_V\ge\tau$ and $\Delta_{\mathrm{best}}\ge a+\tau$. Moreover $\nu$ obeys the sum rules \ref{fw:crossing}(1)--(3) of every $g\in\overline{\mathcal A}_w$, in place of the counting measure of an admissible spectrum (at $w=1$ these are \ref{sr:P1} and \ref{sr:P2}).
+\end{result}
+\begin{proof}
+Apply \ref{fw:crossing} (in the standing source class) to $\nu$: (Z2) is reduced crossing with the specified vacuum, because $\int\Xi_\beta\,\rho_C\,dt$ is the difference of the two vacuum characters, and (Z1) is the finiteness of the Laplace transform; its conclusions (1)--(3) are the sum rules, in measure form. If $g\ge0$ on $[T,\infty)$ with $T\le\tau$ and $g_{\mathrm{vac}}>0$, then (1) gives $\int g\,d\nu\le-g_{\mathrm{vac}}<0$, against $g\ge0$ on $\operatorname{supp}\nu\subset[\tau,\infty)$; so no $g$ is feasible. \ref{sr:P1} and \ref{sr:P2} use only these conclusions and the change of variables to $u$, so they apply to the image of $\nu$ verbatim.
+\end{proof}
+
+So the right dual object is a positive measure, \emph{exactly} crossing-symmetric, with test class all of $\overline{\mathcal A}_w$ (the Abel-mean argument of \ref{fw:abel} extends the sum rule from derivative functionals). The finite-order duals of the numerics of Refs.~\cite{hexagon-spinless,afkhami-hartman-tajdini} are crossing-symmetric only against derivative functionals of order $\le P$; they bound $t_1^{(P)}$ ($\ge T_V$), not $T_V$, and cannot certify a lower bound; the infimum of $t_1^{(P)}$ over $P$ is $T_V$ in the range of \ref{ds:LP}(iii).
+
+\subsection{Strong duality with attainment}
+
+Work with any of the standing sources above, using $a,V,\rho_C,\overline{\mathcal A}_w,M,v$ uniformly (after rebasing for mixtures). By the Laplace identity,
+\[
+ g_{\rm vac}(\Xi_b)=v(b)-b^{-w}v(1/b)
+ \sim-D_0 b^{-w}e^{2\pi a/b}\qquad(b\downarrow0).
+\]
+In particular the sign is strictly negative for all sufficiently small $b$. For positive products and mixtures it is negative on the entire interval $0<b<1$: each product factor increases upon replacing $b$ by $1/b$, every component has a nonnegative shifted vacuum exponent, and $b^{-w}>1$. The small-temperature sign alone suffices below.
+
+We first note that $0<T_w\le T_V<\infty$ holds throughout this range, where $T_w:=\inf\{T>0:\exists\,g\in\overline{\mathcal A}_w\setminus\{0\},\ g_{\mathrm{vac}}\ge0,\ g\ge0\text{ on }[T,\infty)\}$ is the weak infimum. Finiteness holds by an explicit test: for sufficiently small $0<\beta_1<\beta_2<1$ and small $A>0$, $g=A\,\Xi_{\beta_1}-\Xi_{\beta_2}\in\overline{\mathcal A}_w$ is nonnegative on $[T,\infty)$ for $T$ large (the slowest exponential $Ae^{-2\pi\beta_1t}$ dominates), and $g_{\mathrm{vac}}=|g_{\mathrm{vac}}(\Xi_{\beta_2})|-A\,|g_{\mathrm{vac}}(\Xi_{\beta_1})|>0$. Positivity of $T_w$ is the half-mass argument of \suppref{dsl:strip-fixed}(b), using the fixed-charge supremum bound in part~(a).
+
+Given any $T_0>0$, set
+\[
+ t_0(\beta):=\frac{\beta\log(2\beta^{-w})}{2\pi(1-\beta^2)}\qquad(\beta\in(0,1)).
+\]
+Since $t_0(\beta)\to0$ as $\beta\downarrow0$, choose $\beta_0\in(0,\tfrac12]$ so small that $\sup_{0<\beta\le\beta_0}t_0(\beta)\le T_0$ and $g_{\rm vac}(\Xi_\beta)<0$ for $0<\beta\le\beta_0$. Put $\vartheta(d\beta)=e^{-4\pi a(1/\beta-2)}\,d\beta$ on $(0,\beta_0]$, and
+\[
+w_*(t):=\int_0^{\beta_0}e^{-2\pi\beta t}\,\vartheta(d\beta),\qquad h:=2\int_0^{\beta_0}\Xi_\beta\,\vartheta(d\beta),
+\]
+\[
+C_0:=-h_{\mathrm{vac}}=2\int_0^{\beta_0}\bigl[\beta^{-w}v(1/\beta)-v(\beta)\bigr]\vartheta(d\beta).
+\]
+
+\begin{result}{Lemma}\label{ds:M}
+ For every source in the standing fixed-charge class: (a) $h\in\overline{\mathcal A}_w$, $h_{\mathrm{vac}}=-C_0$ with $0<C_0<\infty$, and $|h(t)|\le Ce^{-4\pi\sqrt{2at}}$ on $[0,\infty)$ (so $h$ and every $\Xi_\beta$ obey the exact sum rule \ref{fw:crossing}(2)); (b) $w_*\le h\le2w_*$ on $[T_0,\infty)$; (c) for every $\beta>0$ there is $C_\beta$ with $e^{-2\pi\beta t}\le C_\beta w_*(t)$ on $[0,\infty)$, and $\psi_k/w_*$, $\Xi_\beta/w_*\to0$ as $t\to\infty$.
+\end{result}
+\begin{proof}
+(b): $2\Xi_\beta(t)\ge e^{-2\pi\beta t}$ iff $e^{-2\pi t(1/\beta-\beta)}\le\beta^w/2$ iff $t\ge t_0(\beta)$. By choice of $\beta_0$, this holds for all $\beta\in(0,\beta_0]$ and $t\ge T_0$; integrate against $\vartheta$. The upper bound follows from $\Xi_\beta(t)\le e^{-2\pi\beta t}$.
+
+(a): $\int_0^\infty|\Xi_\beta|t^{w-1}\,dt\le\Gamma(w)(2\pi)^{-w}(\beta^{-w}+1)$. The Laplace identity $2\pi\int_0^\infty e^{-2\pi\beta t}V\,dt=\beta^{-w}v(1/\beta)$ with $V>0$ and $0<v(\beta)\le C_\lambda e^{2\pi a\beta}$ gives $\int|\Xi_\beta|V\,dt\le(2\pi)^{-1}C_\lambda(\beta^{-w}e^{2\pi a/\beta}+e^{2\pi a\beta})$ and $g_{\mathrm{vac}}(\Xi_\beta)=v(\beta)-\beta^{-w}v(1/\beta)$. Against $\vartheta\sim e^{-4\pi a/\beta}$ all $\beta$-integrals converge, so $h\in\overline{\mathcal A}_w$ with $h_{\mathrm{vac}}=-C_0$, $C_0<\infty$. By the choice of $\beta_0$ the integrand of $C_0$ is strictly positive, hence $C_0>0$. By AM--GM, $2\pi\beta t+4\pi a/\beta\ge4\pi\sqrt{2at}$ on $(0,\beta_0]$, while $2\pi t/\beta\ge4\pi t$ ($\beta\le\frac12$), yielding $|h(t)|\le Ce^{-4\pi\sqrt{2at}}$.
+
+(c): Restricting to $\beta\in[\beta_1,2\beta_1]$ with $2\beta_1\le\beta_0$ gives $w_*(t)\ge\beta_1e^{-4\pi\beta_1t-4\pi a(1/\beta_1-2)}$. Take $4\pi\beta_1\le2\pi\beta$ for the first claim, and $4\pi\beta_1<2\pi\min(1,\beta,1/\beta)$ for the second, since $\psi_k$ and $\Xi_\beta$ decay like $t^ke^{-2\pi t}$ and $e^{-2\pi\min(\beta,1/\beta)t}$.
+\end{proof}
+
+The same measure construction works for scalar and spin-resolving crossing, including arbitrary closed supports and reserve measures.
+
+\begin{result}[positive extension with a moment bound]{Lemma}
+\label{ds:farkas}
+Let $Y$ be locally compact Hausdorff, $X_1\supset X_2\supset\cdots$ closed subsets of $Y$ and $X=\bigcap_jX_j$. A constant sequence is allowed. Let $w_*>0$ be continuous on $Y$ and let $f_i$ be real functions with $f_i/w_*\in C_0(Y)$, indexed by any set of constraints with prescribed real moments $a_i$. Fix $C_0\ge0$. Suppose that for every $j$, every finite combination and every $b\ge0$,
+\begin{equation}\label{ds:positive-moments}
+ b+\sum_i\lambda_i f_i/w_*\ge0\quad\text{on }X_j
+ \qquad\Longrightarrow\qquad
+ bC_0+\sum_i\lambda_i a_i\ge0.
+\end{equation}
+Then a positive Radon measure $\nu$ on $X$ has $\int w_*\,d\nu\le C_0$ and $\int f_i\,d\nu=a_i$ for every $i$. Moreover, when the one-point compactification of $Y$ is metrizable (so $Y$ is metrizable), any sequence of positive measures $\nu_j$ on $X_j$ satisfying this budget and all these moments has a vaguely convergent subsequence with the same budget and moments on $X$. This compactness assertion needs only the budget and the ratios $f_i/w_*\in C_0(Y)$, not the separation hypothesis. For any finite subfamily of $n$ constraints, there is such a measure for those constraints supported on at most $n+1$ points of $X$.
+\end{result}
+\begin{proof}
+If $C_0=0$, boundedness of each $f_i/w_*$ allows the two tests $b\pm f_i/w_*\ge0$ with $b\ge0$, so \eqref{ds:positive-moments} forces $a_i=0$ for all $i$ and the zero measure suffices. The compactness claim is then immediate. Assume henceforth $C_0>0$.
+
+Adjoin the point $\infty$ to $Y$ (an isolated point if $Y$ is compact). On $K_j=X_j\cup\{\infty\}$ the ratios $F_i=f_i/w_*$ extend continuously with value zero at $\infty$. On the real span of $1,F_i$ there, prescribe
+\begin{equation}
+ L_j\left(b+\sum_i\lambda_i F_i\right)=bC_0+\sum_i\lambda_i a_i.
+\end{equation}
+A relation has $b=0$ by evaluation at $\infty$, and applying \eqref{ds:positive-moments} to both signs proves that $L_j$ is well defined. For a nonnegative function evaluation at $\infty$ gives $b\ge0$, so the same hypothesis gives positivity. Since the span contains $1$, positivity implies $\|L_j\|=L_j(1)=C_0$. Extend $L_j$ by Hahn--Banach with this norm. The extension is positive: for $0\le F\le1$, $L_j(F)=C_0-L_j(1-F)\ge0$. Riesz representation now gives a measure $m_j$ of mass $C_0$ on $K_j$ with the prescribed moments of the $F_i$.
+
+Regard the $m_j$ as measures on $Y\cup\{\infty\}$. The positive measures of mass $C_0$ carried by $K_j$ and satisfying the moments form nested nonempty weakly compact sets. Their intersection contains a measure $m$ carried by $X\cup\{\infty\}$. Restrict to $X$ and put $d\nu=dm/w_*$. This is locally finite since $w_*$ is positive and continuous. The point at infinity contributes zero to every moment. For the subsequence assertion, the measures $w_*\nu_j$ have mass at most $C_0$ on the compact metric space $Y\cup\{\infty\}$. Pass to a weakly convergent subsequence there; the decreasing closed supports imply that its limit is carried by $X\cup\{\infty\}$. Restrict to $X$ and divide by $w_*$ as above. The moments pass because the ratios vanish at infinity; testing against $\varphi/w_*$ for $\varphi\in C_c(Y)$ gives vague convergence. If a fixed symmetry of $Y$ preserves all the $\nu_j$, it also preserves their vague limit. Finally, for $n$ selected constraints the vector $(a_i/C_0)_i$ is the barycentre of the probability measure $m/C_0$ under the corresponding map $(F_i)_i$ on $X\cup\{\infty\}$. Its image is compact, so Carathéodory's theorem gives the same barycentre using at most $n+1$ points. Rescale by $C_0$, discard any mass at infinity and divide by $w_*$ as before.
+\end{proof}
+
+\begin{result}[thermal separation, strong duality and reserve]{Theorem}\label{ds:E}
+ Use any source in the standing fixed-charge class $(H_{w,\lambda})$, including products and rebased positive mixtures. Write $a_\beta:=\int_0^\infty\Xi_\beta\rho_C\,dt$, and for $T_0>0$ let $h,w_*,C_0$ be as in \ref{ds:M}.
+\begin{enumerate}
+\item[(a)] \emph{(Arbitrary closed support and decreasing supports.)} For any closed $X\subset[T_0,\infty)$, the following are equivalent:
+\begin{enumerate}
+\item[(i)] there exists a positive crossing measure $\nu$ supported on $X$ (which automatically obeys $\int h\,d\nu=C_0$, hence $\int w_*\,d\nu\le C_0$);
+\item[(ii)] no test $g\in\operatorname{span}\{\Xi_\beta,h\}$ that is nonnegative on $X$ has $g_{\mathrm{vac}}>0$.
+\end{enumerate}
+If $X$ contains a terminal ray $[\tau,\infty)$, (i)--(ii) are also equivalent to absence of a strictly feasible test $g\in\overline{\mathcal A}_w$ nonnegative on $X$. Under (ii), for every finite $B\subset(0,\infty)$ there is a positive measure on $X$ with at most $|B|+1$ atoms, $\int h\,d\nu\le C_0$, and $\int\Xi_\beta\,d\nu=a_\beta$ ($\beta\in B$). If (ii) holds on decreasing closed sets $X_1\supset X_2\supset\cdots\subset[T_0,\infty)$, then a crossing measure exists on $X=\bigcap_j X_j$; moreover any sequence of crossing measures $\nu_j$ on $X_j$ has a vaguely convergent subsequence with a crossing-measure limit on $X$.
+\item[(b)] \emph{(Constrained and unconstrained strong duality with attainment.)} For any compact set $F\subset(0,\infty)$ (possibly empty) put $X_\tau:=F\cup[\tau,\infty)$ and $T_F:=T_V(\tilde c;F)=\inf\{\tau>0:\exists\,g\in\overline{\mathcal A}_w,\ g_{\mathrm{vac}}>0,\ g\ge0\text{ on }X_\tau\}$ (with $T_\varnothing=T_V$). Then $0<T_V\le T_F<\infty$ and
+\[
+ T_F=\max\{\tau>0:\text{a positive crossing measure supported on }X_\tau\text{ exists}\}.
+\]
+The maximum is attained by a crossing measure $\nu_*$ on $X_{T_F}$. For the majorant at any $T_0<\min(\{T_V\}\cup F)$, $\int h\,d\nu_*=C_0$ and $\int w_*\,d\nu_*\le C_0$. For $F=\varnothing$, $\min\operatorname{supp}\nu_*=T_V$; for any crossing measure $\nu$ on $X_\tau$ with $\tau>T_V$, one has $\nu(F)>0$ (if $F=\{t_1\}$, $\nu(\{t_1\})>0$); for $F=\varnothing$ this statement is vacuous.
+\item[(c)] \emph{(Reserve separation.)} Let $X\subset[T_0,\infty)$ be closed and let $\sigma$ be a positive Radon measure on $X$ with $\int_X h\,d\sigma<\infty$. There exists a crossing measure $\nu$ on $X$ with $\nu\ge\sigma$ if and only if every $g\in\operatorname{span}\{\Xi_\beta\}+\mathbb R_{\ge0}h$ nonnegative on $X$ obeys $-g_{\mathrm{vac}}\ge\int_X g\,d\sigma$.
+
+More generally, if $X$ carries a crossing measure and $\sigma$ is a positive Radon measure on $X$ with $0<\int_X h\,d\sigma<\infty$, the largest coefficient of $\sigma$ which a crossing measure on $X$ can dominate is
+\begin{equation}\label{ds:reserve-max}
+ R_X(\sigma)=\inf_{\substack{g\in\operatorname{span}\{\Xi_\beta\}+\mathbb R_{\ge0}h\\
+                    g\ge0\ {\rm on}\ X,\ \int_Xg\,d\sigma>0}}
+              \frac{-g_{\mathrm{vac}}}{\int_Xg\,d\sigma}.
+\end{equation}
+The maximal coefficient is attained by a crossing measure. If $X$ contains
+a terminal ray, the same infimum may be taken over all
+$g\in\overline{\mathcal A}_w$ nonnegative on $X$ with positive
+$\sigma$-integral (an infinite denominator gives ratio zero).
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(a) For (i)$\Rightarrow$(ii): by \ref{ds:M}(a), $|h(t)|\le Ce^{-4\pi\sqrt{2at}}$ and every $\Xi_\beta$ decays exponentially, so \ref{fw:crossing}(2) gives exact pairing $\int_Xg\,d\nu=-g_{\mathrm{vac}}$ for every $g\in\operatorname{span}\{\Xi_\beta,h\}$ (without assuming a terminal ray); hence $g\ge0$ on $X$ forces $g_{\mathrm{vac}}\le0$. If $X$ contains a terminal ray, \ref{fw:crossing}(1) gives the same implication for all $g\in\overline{\mathcal A}_w$. For (ii)$\Rightarrow$(i), including decreasing supports, apply \ref{ds:farkas} on $Y=[T_0,\infty)$ with weight $h$, functions $\Xi_\beta$ and targets $a_\beta$. Indeed $h>0$ and $\Xi_\beta/h\in C_0(Y)$ by \ref{ds:M}(b)--(c). Multiplication by $h$ identifies the positivity condition \eqref{ds:positive-moments} with nonnegativity of $g=bh+\sum_\beta\lambda_\beta\Xi_\beta$ on $X_j$, and its conclusion is $-g_{\mathrm{vac}}\ge0$. The lemma gives the finite-support approximants and a measure on $X=\bigcap_jX_j$ with the prescribed thermal moments and $\int h\,d\nu\le C_0$. For the full moment family this gives (Z2), and the budget implies (Z1) by \ref{ds:M}(b)--(c). Exact pairing with $h$ then gives equality in the budget. The same argument applies to the limit in the compactness clause of \ref{ds:farkas}.
+
+(b) Positivity $0<T_V\le T_F$ was proved above ($X_\tau\supset[\tau,\infty)$). For finiteness $T_F<\infty$: if $F=\varnothing$ this was proved above; otherwise $\min F>0$. Because the unique positive zero $w\beta\log(1/\beta)/(2\pi(1-\beta^2))$ of $\Xi_\beta$ tends to $0$ as $\beta\downarrow0$, choose $b\in(0,1)$ sufficiently small that $\delta_F:=\min_{t\in F}\Xi_b(t)>0$ and $v_\beta:=g_{\mathrm{vac}}(\Xi_\beta)<0$ for $0<\beta\le b$; since $v_\gamma\sim-D_0\gamma^{-w}e^{2\pi a/\gamma}$ as $\gamma\downarrow0$ while $|\Xi_\gamma|\le1+\gamma^{-w}$ on $[0,\infty)$, choosing $\gamma\in(0,b)$ small enough makes $g_1:=\Xi_b-(2|v_b|/|v_\gamma|)\Xi_\gamma\in\overline{\mathcal A}_w$ satisfy $(g_1)_{\mathrm{vac}}=|v_b|>0$ and $g_1\ge\delta_F/2$ on $F$. Adding $\lambda\Xi_d$ with $0<d<\gamma$ and $\lambda>0$ small preserves $g_{\mathrm{vac}}>0$ and $g>0$ on $F$ while making $g>0$ on $[\tau,\infty)$ for large $\tau$, so $T_F<\infty$. Choose $T_0\in(0,\min(\{T_V\}\cup F))$ (convention $\min\varnothing=\infty$) and apply (a) to $X_{\tau_j}$ for $\tau_j\uparrow T_F$ ($\tau_j\ge T_0$): since $\tau_j<T_F$, no strictly feasible test is nonnegative on $X_{\tau_j}$, so (a) produces a crossing measure $\nu_*$ on $\bigcap_jX_{\tau_j}=X_{T_F}$. Weak duality (\ref{ds:D1}, \ref{fw:crossing}(1)) bounds every crossing-measure threshold on $X_\tau$ by $T_F$; for $F=\varnothing$ this forces $\min\operatorname{supp}\nu_*=T_V$, and if $\nu$ on $X_\tau$ ($\tau>T_V$) had $\nu(F)=0$, then $\operatorname{supp}\nu\subset[\tau,\infty)$ would contradict $\tau\le T_V$.
+
+(c) Necessity follows from the exact pairing in (a). For sufficiency use weight $h$ as in (a); all thermal moments of $\sigma$ are finite by \ref{ds:M}(b)--(c). Put $C'_0=C_0-\int_Xh\,d\sigma$ and $a'_\beta=a_\beta-\int_X\Xi_\beta\,d\sigma$. Testing $h$ gives $C'_0\ge0$. For $b\ge0$ and $g=bh+\sum_\beta\lambda_\beta\Xi_\beta\ge0$ on $X$, the assumed inequality reads
+\[
+ bC'_0+\sum_\beta\lambda_\beta a'_\beta=-g_{\mathrm{vac}}-\int_Xg\,d\sigma\ge0.
+\]
+This is \eqref{ds:positive-moments}. \ref{ds:farkas}, including its zero-budget case, supplies a residual $\tilde\nu\ge0$ with these moments and $\int h\,d\tilde\nu\le C'_0$. Then $\nu=\sigma+\tilde\nu$ satisfies (Z2), and (Z1) follows from its $h$-budget.
+
+For \eqref{ds:reserve-max}, exact pairing gives necessity and testing $h$ bounds the infimum above by $C_0/\int h\,d\sigma$. Existence of a crossing measure gives $-g_{\rm vac}\ge0$ for all the indicated nonnegative tests, including those with zero $\sigma$-integral. Thus at the infimum $r=R_X(\sigma)\ge0$, the preceding separation criterion applies to $r\sigma$, including the case of a saturated budget. It yields a crossing measure dominating $r\sigma$ directly. When $X$ contains a ray, \ref{fw:crossing}(1) gives necessity also for every test of the larger class; the smaller class is contained in it, so the infima coincide.
+\end{proof}
+
+\textbf{Remarks.} (i) The majorant $h$ gives a single weighted compactness budget for thermal separation. A single finite-order majorant does not control all thermal tails, but the increasing polynomial majorants of \ref{ds:LP} recover the same optimum (Remark~(c) after its proof, in Section~\ref{dsl:LPproof} of the supplement). (ii) $w_*$ is bounded above by a constant times $e^{-4\pi\sqrt{2at}}$, faster than the Cardy growth $e^{4\pi\sqrt{at}}$ (so $\int w_*\rho_C\,dt<\infty$) but slower than every $e^{-2\pi\beta t}$ (\ref{ds:M}(c)), so the limit measures satisfy (Z1) and (Z3) with $C_Z\le C_0\sup_{t\ge T_0}e^{-2\pi t}/w_*$, independent of $T$. (iii) \ref{ds:primal} below supplies a nonzero weak extremal $g_*\in\overline{\mathcal A}_w$ at every charge in the standing-source scope, so by complementary slackness (apply \ref{fw:crossing}(1) on $X_{T_F}$) every attaining crossing measure $\nu_*$ is locally finite atomic with a positive atom at $T_F$. (iv) $T_V$ is the strict infimum, so $0<T_w\le T_V=\max\tau(\nu)$ with $T_w$ the weak infimum; \suppref{wone:genlower} and, for spinless Virasoro, \suppref{vlo:J} bound $T_w$, hence $T_V$, from below, and $T_w=T_V$ for all sufficiently large $\tilde c$ (\suppref{int:strict-weak}). (v) Part~(c) is the separation mechanism behind the density-reserve theorems \suppref{int:reserve} and \suppref{int:hb-reserve}.
+
+\begin{result}[fixed-charge primal attainment and discreteness]{Theorem}\label{ds:primal}
+
+Use any source in the standing fixed-charge class $(H_{w,\lambda})$, and let $F\subset(0,\infty)$ be compact (possibly empty). Put $X_\tau:=F\cup[\tau,\infty)$ and let $T_F:=T_V(\tilde c;F)=\inf\{\tau>0:\exists\,g\in\overline{\mathcal A}_w,\ g_{\mathrm{vac}}>0,\ g\ge0\text{ on }X_\tau\}$ (so $T_\varnothing=T_V(\tilde c)$). Then $0<T_V(\tilde c)\le T_F<\infty$, and:
+\begin{enumerate}
+\item[(a)] There exists a nonzero weak extremal $g_*\in\overline{\mathcal A}_w$ satisfying
+\begin{equation}\label{ds:primal-eq}
+ M[g_*]=1,\qquad g_{*,\mathrm{vac}}=0,\qquad g_*\ge0\quad\text{on }X_{T_F}.
+\end{equation}
+In particular $g_*$ is real-analytic on $(-a,\infty)$. Every strictly feasible
+minimizing sequence normalized by $M[g_j]=1$ has a subsequence converging
+uniformly on the closed strip $\{|\operatorname{Im}b|\le\frac12\}$ in the strip coordinate of \suppref{dsl:strip-fixed}(a)
+(in particular locally holomorphically on the open strip) and in $M$ to such an extremal.
+\item[(b)] Every positive crossing measure $\nu_*$ supported on $X_{T_F}$ is carried by the zero set $\{t\in X_{T_F}:g_*(t)=0\}$ of this same $g_*$. In particular
+$F_{\rm act}:=F\cap\{g_*=0\}\cap(0,T_F)$ is finite and
+$T_{F_{\rm act}}=T_F$, with exactly the same attaining measures.
+Thus even a compact continuum of allowed low levels reduces at optimality
+to finitely many sites (not necessarily all occupied).
+\item[(c)] Consequently, $T_F\notin F$, and every attaining crossing measure $\nu_*$ on $X_{T_F}$ is locally finite atomic, with a strictly positive atom at $T_F$ ($\nu_*(\{T_F\})>0$; for $F=\varnothing$, $\min\operatorname{supp}\nu_*=T_V$ is an atom).
+\item[(d)] If $E\subset(0,\infty)$ is compact and $g_*>0$ on $E$, then $T_{F\cup E}=T_F$ and every attaining measure on $F\cup E\cup[T_F,\infty)$ gives $E$ zero mass.
+\end{enumerate}
+For positive mixtures use the rebased parameter in the analyticity assertion and in the strip coordinate.
+\end{result}
+\begin{proof}[Sketch]
+For normalized strictly feasible $g_j$ on $X_{T_j}$, $T_j\downarrow T_F$,
+the fixed-charge strip bound \suppref{dsl:strip-fixed}(a) and Montel give
+local holomorphic convergence along a subsequence. Since $t^{w-1}/V(t)\to0$
+at infinity, the convergence also holds in $L^1(t^{w-1}dt)$, so the limit
+$g_*$ remains Hankel-odd. The tight negative-mass 
+\suppref{dsl:compact-mass} gives $g_*\ne0$, $M[g_*]\le1$ and
+$g_{*,\mathrm{vac}}\ge0$. Pairing via \ref{fw:crossing}(1) with an attaining
+measure from \ref{ds:E} forces $g_{*,\mathrm{vac}}=0$, and the equality
+clause of \suppref{dsl:compact-mass} then gives $M[g_*]=1$ (no loss of norm);
+every attaining measure is carried by the analytic zero set of $g_*$.
+The set $F_{\rm act}$ is finite by analyticity on a neighbourhood of the compact
+set $F$. The old attaining measures are allowed on the reduced support,
+and every measure on the latter is allowed on the original support, giving
+the claimed equality of thresholds and optimisers.
+Its isolated zeros give discreteness; maximality then excludes $T_F\in F$
+and puts a support point at $T_F$. The same pairing excludes mass on any additional sites where
+$g_*>0$. Full proof: Section~\ref{dsl:primal-sec} of the supplement.
+\end{proof}
+
+\begin{result}{Corollary}\label{ds:E1}
+ For every fixed $(w,Q)$ (and every fixed positive finite mixture in $(H_{w,\mathrm{mix}})$) and all sufficiently large $\tilde c$ there is a locally finite atomic crossing measure $\nu_*(\tilde c)$ with gap exactly $T_V(\tilde c)=T_*(\tilde c)+O(1)$, i.e.\ $\Delta_1=\Delta_{\mathrm{best}}$ exactly. In particular \GapHyp\ of \ref{sr:Sigma0}, \ref{sr:Sigma} holds for $\nu_*(\tilde c_j)$, so the spectral rigidity statements are non-vacuous and the Cardy-normalised window measures of $\nu_*(\tilde c_j)$ converge vaguely to $\mu_A$. ($\nu_*$ need not be a CFT spectrum: integrality, spin and higher-genus constraints are not imposed.)
+\end{result}
+\begin{proof}
+\ref{ds:E}(b) and \ref{ds:primal} give a locally finite atomic crossing measure $\nu_*$ with $\min\operatorname{supp}\nu_*=T_V$, and $T_V=T_*+O(1)$ by \suppref{pmix:o1} (or \ref{ctu:O1}; the five-term expansion is not required). The proofs of \ref{sr:Sigma0}(b) and \ref{sr:Sigma} (extended to mixtures in \suppref{pmix:rigidity}(a)) use the spectrum only through positivity, the gap \GapHyp, and the exact sum rule \ref{fw:crossing}(2) on the comb windows $\mathcal F_1$ (\suppref{ut:ideal}, \suppref{pmix:vac}, \ref{ds:D1}), whose vacuum normalisation cancels from both sides of \eqref{sr:eI}.
+\end{proof}
+
+\subsection{The infinite-order derivative limit}\label{ds:LPsec}
+
+The derivative programmes of Refs.~\cite{hexagon-spinless,afkhami-hartman-tajdini} use the tests $e^{-2\pi t}p(t)$ with $p$ a polynomial in the odd Laguerre span. The infimum over the order of these programmes is $T_V$ throughout the fixed-charge scope above. Individual truncations give upper bounds. Put $\mu_C:=e^{-2\pi t}\rho_C\,dt$, $\mathscr L(p):=\int p\,d\mu_C$ and
+\[
+ P_k(t):=\frac{(-1)^kk!}{(4\pi)^k}L_k^{(w-1)}(4\pi t),\qquad \mathcal O_N:=\operatorname{span}\{P_k:\ k\text{ odd},\ k\le N\},
+\]
+so that $P_k$ is monic of degree $k$, $P_1=t-w/(4\pi)$, and $e^{-2\pi t}\mathcal O_N=\operatorname{span}\{\psi_k:k\text{ odd}\le N\}\subset\overline{\mathcal A}_w$. By definition $(e^{-2\pi t}p)_{\mathrm{vac}}=-\mathscr L(p)$. For a closed set $F\subset(0,\infty)$ (possibly empty) let
+\[
+ T_F^{[N]}:=\inf\{\tau>0:\exists\,p\in\mathcal O_N,\ p\ge0\text{ on }F\cup[\tau,\infty),\ \mathscr L(p)<0\},\qquad T^{[\infty]}_F:=\inf_NT^{[N]}_F .
+\]
+For $F=\varnothing$, $T^{[2P-1]}_\varnothing=T_P$ is the threshold of the programme with the first $P$ odd Laguerre modes of Section~\ref{sec:setup}, and $T^{[\infty]}_\varnothing=\inf_PT_P$. With the standing source $v$, the Laplace identity gives $\int e^{-2\pi\beta t}\rho_C\,dt=\beta^{-w}v(1/\beta)$ for $\beta>0$, so
+\begin{equation}\label{ds:vac-form}
+ \int\Xi_\beta\rho_C\,dt=\beta^{-w}v(1/\beta)-v(\beta),
+\end{equation}
+and $\mu_C$ has finite mass and $\int e^{\pi t}d\mu_C=2^wv(2)<\infty$.
+
+Five short lemmas in Section~\ref{dsl:sec} of the supplement carry both the scalar and spinning derivative limits: the Cayley identity (\suppref{ds:cay}), positive-Laplace analytic continuation (\suppref{ds:cont}, requiring only holomorphy of $v$ on $\{\operatorname{Re}\beta>0\}$), the Laguerre moment growth bound (\suppref{ds:mom}), a positive odd-polynomial majorant on every positive ray (\suppref{dsl:positive-ray}), and a single polynomial moment-compactness lemma (\suppref{dsl:poly-compact}) shared by \ref{ds:LP}, \ref{sd:LP}, and positive mixtures.
+
+\begin{result}[the infinite-order derivative limit]{Theorem}\label{ds:LP}
+ Use any source in the standing fixed-charge class $(H_{w,\lambda})$, and let $X\subset[T_0,\infty)$ be closed with $T_0>0$. By \suppref{dsl:positive-ray}, a polynomial $p_0\in\bigcup_N\mathcal O_N$ with $\inf_Xp_0>0$ always exists (one may take $p_0=P_1$ when $T_0>w/(4\pi)$).
+
+(i) The following are equivalent: (a) no finite odd-Laguerre test $g=e^{-2\pi t}p$, $p\in\bigcup_N\mathcal O_N$, is nonnegative on $X$ with $g_{\mathrm{vac}}>0$; (b) there is a crossing measure supported on $X$. The implication (b)$\Rightarrow$(a) holds for every set $X\subset\mathbb R$.
+
+(ii) For closed $F\subset[T_0,\infty)$ put $X_\tau=F\cup[\tau,\infty)$ with $T_0>0$. If $T^{[\infty]}_F<\infty$, then
+\[
+ T_F^{[\infty]}=\max\{\tau>0:\text{a crossing measure supported on }X_\tau\text{ exists}\}.
+\]
+
+(iii) At every charge in the stated scope,
+\[
+ T_V=\inf_{P\ge1}T_P=\lim_{N\to\infty}T_\varnothing^{[N]}=\max\{\tau:\text{a crossing measure at gap }\tau\text{ exists}\}.
+\]
+\end{result}
+\begin{proof}[Sketch]
+(b)$\Rightarrow$(a) is \ref{ds:cay} with $\int g\,d\nu=-g_{\mathrm{vac}}$. For (a)$\Rightarrow$(b), the shared polynomial moment-compactness \suppref{dsl:poly-compact} (positive extension using the coercive polynomial majorants and the moment bounds of \suppref{ds:mom}) gives a positive measure $\mu$ on $X$ matching all odd moments with an exponential moment $\int e^{\epsilon t}d\mu<\infty$; \ref{ds:cay} and \ref{ds:cont} then turn $\nu=e^{2\pi t}\mu$ into a crossing measure. Part~(ii) follows by decreasing-support compactness along $\tau_n\uparrow T_F^{[\infty]}$ (Section~\ref{dsl:moment-common}, or \ref{ds:E}(a)). For (iii), any $\tau$ strictly between $T_V$ and a putative larger derivative limit is strictly positive. By (i) the resulting measure on $[\tau,\infty)$ contradicts \ref{ds:D1}. Full proof: Section~\ref{dsl:LPproof} of the supplement.
+\end{proof}
+
+The common moment argument (\suppref{dsl:reserve}) also gives exact derivative separation with a prescribed positive reserve for arbitrary holomorphic sources, without assuming a reference density.
+
+\textbf{Scope.} The statement is at fixed source and fixed charge, without rate in $N$ or uniformity in $\tilde c$; each $T_P$ is only an upper bound for $T_V$. Finiteness of $T_F^{[\infty]}$, and $T_F^{[\infty]}=T_F$, hold for every compact $F\subset(0,\infty)$ (with $X_\tau=F\cup[\tau,\infty)$ adding the terminal ray). Indeed, fix $T_0\in(0,\min(\{T_V\}\cup F))$ and $\tau>T_F$ (finite by \ref{ds:E}(b)). By \ref{ds:E}(b) no crossing measure is supported on $X_\tau\subset[T_0,\infty)$, so (i) gives $p\in\bigcup_N\mathcal O_N$ with $p\ge0$ on $X_\tau$ and $\mathscr L(p)<0$; thus $T_F^{[\infty]}\le\tau$. Since every finite test lies in $\overline{\mathcal A}_w$, also $T_F\le T_F^{[\infty]}$, so $T_F^{[\infty]}=T_F$. In particular, for every such $F$ the constrained threshold $T_V(\tilde c;F)$ equals the derivative limit. See Section~\ref{dsl:LPproof} of the supplement.
+
+\subsection{What is not established}
+
+\ref{ds:E} and \ref{ds:primal} establish attainment of the optimal gap by locally finite atomic positive crossing measures supported on the zero set of a common real-analytic weak extremal $g_*$ (with a positive atom at $T_V$, and at large charge with exact one-level Airy clusters and an unconditional first-atom asymptotic, \ref{sr:single-level}), whose gap for positive-product vacua is known through the five-term expansion (\ref{ctu:main}). Hence optimal real thermal crossing measures are locally finite atomic. The following remain open and are not claimed:
+\begin{itemize}
+\item An \emph{explicit} positive crossing measure or weak extremal $g_*$ attaining the optimal gap, uniqueness of either, or whether every zero of $g_*$ is occupied. Complementary slackness puts $\operatorname{supp}\nu_*\subset\{g_*=0\}$, but does not force two attaining measures to share the same atomic weights.
+\item Integer multiplicities or physical CFT realization of an attaining real optimal measure: these atomic measures have free real dimensions and real, not necessarily integer, weights, and impose neither spin quantisation nor higher-genus or four-point OPE constraints. Integer-degeneracy crossing spectra attain their own optimum $\Delta_{\mathrm{best}}^{\mathbb Z}$ wherever an integer-degeneracy spectrum with positive gap exists (all large charge for products and mixtures; $c\ge c_4$ for continuous spin on the Liouville cone; under the interval enclosures of Appendix~\ref{isl:sec} for lattice spin), which equals $\Delta_{\mathrm{best}}^{\mathbb R}$ if and only if some attaining real crossing measure is integer-weighted (\suppref{int:obstr}), and lies within an exponentially small amount of $\Delta_{\mathrm{best}}^{\mathbb R}$ in the thermal problem (\suppref{int:main}). Whether strict inequality $\Delta_{\mathrm{best}}^{\mathbb Z}<\Delta_{\mathrm{best}}^{\mathbb R}$ actually occurs at a given charge remains open.
+\item Equality of the strict and weak infima at small $\tilde c$ (at large $\tilde c$ they coincide for every fixed $(w,Q)$ and positive mixture, \suppref{int:strict-weak}).
+\end{itemize}
+

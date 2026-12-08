@@ -1,0 +1,4 @@
+PASS K.4 infinite slit: 40 h=1/x cells; no angular/radial/Delta cells
+  Re e_a > 0.08/x^2, k > 0.31*x, cost density < 32/x
+  integrated D_s tail < 3e-15
+ALL PASS (exact rational)

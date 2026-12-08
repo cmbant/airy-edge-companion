@@ -1,0 +1,62 @@
+== Part A: Exact symbolic identities (SymPy)
+PASS  A1: W[N,M] = D * W[Ai,Bi]
+PASS  A2: N'(t) = s * D(t) at N(t)=0
+PASS  A3: s^2 D(t) = K(t,t) + s^2(P Q' - Q P')
+PASS  A4a: m_0 - 2*kappa_N = 3/2 (p > q)
+PASS  A4b: m_0 - 2*kappa_N = 3/2 (p <= q)
+
+== Part B: Explicit Hermite-Biehler instances (m_0 = 1, 2, 3, 4, 5)
+PASS  m0=1 (Airy): found 3 top zeros  [t_m0=-2.33811]
+PASS  m0=1 (Airy): t_{m_0} <= a_1  [t_m0=-2.338107, a1=-2.338107]
+PASS  m0=1 (Airy): D(t_n) > 0 for all top zeros
+PASS  m0=1 (Airy): int G_N = 0 (tail-extrapolated <= 1e-6)  [c0=7.86e-10, c1=0.3183099, beta_inf/pi=0.3183099, rel_c1=1.27e-07]
+PASS  m0=1 (Airy): int H_neg = I_N (Blaschke quadrature, extrapolated)  [exact=1.00000000, extrap=1.00000000, rel=6.51e-13]
+PASS  m0=1 (Airy): G_N'(t_{m_0}) < 0
+PASS  m0=1 (Airy): F^(m0) > 0 on sample band points <= u_0  [M_G=0.4917]
+PASS  m0=1 (Airy): [algebraic consistency check] theta-shift net coeff >= kappa_*/(4 w_{m0}^*)  [theta=0.0625, net=0.125]
+PASS  m0=2 (Clark alpha=pi/3): found 4 top zeros  [t_m0=-3.41608]
+PASS  m0=2 (Clark alpha=pi/3): t_{m_0} <= a_1  [t_m0=-3.416075, a1=-2.338107]
+PASS  m0=2 (Clark alpha=pi/3): D(t_n) > 0 for all top zeros
+PASS  m0=2 (Clark alpha=pi/3): int G_N = 0 (tail-extrapolated <= 1e-6)  [c0=2.45e-09, c1=0.2387325, beta_inf/pi=0.2387324, rel_c1=5.28e-07]
+PASS  m0=2 (Clark alpha=pi/3): int H_neg = I_N (Blaschke quadrature, extrapolated)  [exact=1.43204716, extrap=1.43204716, rel=1.36e-12]
+PASS  m0=2 (Clark alpha=pi/3): G_N'(t_{m_0}) < 0
+PASS  m0=2 (Clark alpha=pi/3): S_fl(t_j) > 0 for all j < m_0  [s_fl=0.62536]
+PASS  m0=2 (Clark alpha=pi/3): F^(m0) > 0 on sample band points <= u_0  [M_G=0.50794]
+PASS  m0=2 (Clark alpha=pi/3): F^(m0) > 0 across O(delta)-window at every prescribed t_j
+PASS  m0=2 (Clark alpha=pi/3): [algebraic consistency check] theta-shift net coeff >= kappa_*/(4 w_{m0}^*)  [theta=0.004624, net=0.09413]
+PASS  m0=3 (Regime III, deg B=1): found 5 top zeros  [t_m0=-4.26891]
+PASS  m0=3 (Regime III, deg B=1): t_{m_0} <= a_1  [t_m0=-4.268911, a1=-2.338107]
+PASS  m0=3 (Regime III, deg B=1): D(t_n) > 0 for all top zeros
+PASS  m0=3 (Regime III, deg B=1): int G_N = 0 (tail-extrapolated <= 1e-6)  [c0=1.68e-08, c1=0.3183107, beta_inf/pi=0.3183099, rel_c1=2.71e-06]
+PASS  m0=3 (Regime III, deg B=1): int H_neg = I_N (Blaschke quadrature, extrapolated)  [exact=4.44858226, extrap=4.44858226, rel=2.28e-12]
+PASS  m0=3 (Regime III, deg B=1): G_N'(t_{m_0}) < 0
+PASS  m0=3 (Regime III, deg B=1): S_fl(t_j) > 0 for all j < m_0  [s_fl=0.058791]
+PASS  m0=3 (Regime III, deg B=1): F^(m0) > 0 on sample band points <= u_0  [M_G=2.3678]
+PASS  m0=3 (Regime III, deg B=1): F^(m0) > 0 across O(delta)-window at every prescribed t_j
+PASS  m0=3 (Regime III, deg B=1): [algebraic consistency check] theta-shift net coeff >= kappa_*/(4 w_{m0}^*)  [theta=0.001868, net=0.2799]
+PASS  m0=4 (R_4, deg B=1 free phase): found 6 top zeros  [t_m0=-4.70647]
+PASS  m0=4 (R_4, deg B=1 free phase): t_{m_0} <= a_1  [t_m0=-4.706474, a1=-2.338107]
+PASS  m0=4 (R_4, deg B=1 free phase): D(t_n) > 0 for all top zeros
+PASS  m0=4 (R_4, deg B=1 free phase): int G_N = 0 (tail-extrapolated <= 1e-6)  [c0=1.91e-08, c1=0.3183109, beta_inf/pi=0.3183099, rel_c1=3.09e-06]
+PASS  m0=4 (R_4, deg B=1 free phase): int H_neg = I_N (Blaschke quadrature, extrapolated)  [exact=4.21943347, extrap=4.21943347, rel=2.79e-12]
+PASS  m0=4 (R_4, deg B=1 free phase): G_N'(t_{m_0}) < 0
+PASS  m0=4 (R_4, deg B=1 free phase): S_fl(t_j) > 0 for all j < m_0  [s_fl=1.6231e-8]
+PASS  m0=4 (R_4, deg B=1 free phase): F^(m0) > 0 on sample band points <= u_0  [M_G=2.4214]
+PASS  m0=4 (R_4, deg B=1 free phase): F^(m0) > 0 across O(delta)-window at every prescribed t_j
+PASS  m0=4 (R_4, deg B=1 free phase): [algebraic consistency check] theta-shift net coeff >= kappa_*/(4 w_{m0}^*)  [theta=1.026e-9, net=0.2637]
+PASS  m0=5 (deg B=2, fixed phase): found 7 top zeros  [t_m0=-5.91657]
+PASS  m0=5 (deg B=2, fixed phase): t_{m_0} <= a_1  [t_m0=-5.916572, a1=-2.338107]
+PASS  m0=5 (deg B=2, fixed phase): D(t_n) > 0 for all top zeros
+PASS  m0=5 (deg B=2, fixed phase): int G_N = 0 (tail-extrapolated <= 1e-6)  [c0=1.31e-07, c1=0.3183166, beta_inf/pi=0.3183099, rel_c1=2.12e-05]
+PASS  m0=5 (deg B=2, fixed phase): int H_neg = I_N (Blaschke quadrature, extrapolated)  [exact=26.58500991, extrap=26.58500991, rel=2.36e-12]
+PASS  m0=5 (deg B=2, fixed phase): G_N'(t_{m_0}) < 0
+PASS  m0=5 (deg B=2, fixed phase): S_fl(t_j) > 0 for all j < m_0  [s_fl=0.0091516]
+PASS  m0=5 (deg B=2, fixed phase): F^(m0) > 0 on sample band points <= u_0  [M_G=27.372]
+PASS  m0=5 (deg B=2, fixed phase): F^(m0) > 0 across O(delta)-window at every prescribed t_j
+PASS  m0=5 (deg B=2, fixed phase): [algebraic consistency check] theta-shift net coeff >= kappa_*/(4 w_{m0}^*)  [theta=0.0007576, net=1.662]
+
+== Part C: Negative regression (non-Hermite-Biehler pair)
+PASS  C1 [NEGATIVE REGRESSION]: non-HB pair violates P Q' - Q P' >= 0  [PQ'-QP'(-5)=-1.9]
+PASS  C2 [NEGATIVE REGRESSION]: non-HB N has non-real zero  [z=(-1.349354 + 0.368689j)]
+
+ALL CHECKS PASSED

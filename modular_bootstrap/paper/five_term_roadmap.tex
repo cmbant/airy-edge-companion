@@ -1,0 +1,59 @@
+\section{Dependency map of the five-term theorem}\label{rm:sec}
+
+This section is the dependency map of the proof of the five-term expansion. The article reduces Theorem~\ref{thm:fixed-weight-expansion}, whose Virasoro case is Corollary~\ref{thm:spinless-expansion} (written $c'=c-1$, with the class and infimum of \eqref{eq:gap-infimum}), to two statements about the phase of the first site, \ref{gp:L} (lower side) and \ref{gp:U} (upper side), with the phase-to-dimension map \eqref{eq:gp-five-terms}. Below, for each statement, we describe the construction and the chain of estimates, and name for each estimate the result of Section~\ref{ctu:sec}, Section~\ref{cts:sec} (the reference proof at spinless Virasoro) or Sections~\ref{bl:sec}--\ref{cmb:sec} that proves it. Nothing is proved here, and this is the only dependency map: the article states only the reduction. The same map holds at every fixed $(w,Q)$, with $c'$ replaced by $\widetilde c$ and $c_0^*,\gamma_0$ by the values of \eqref{ctu:consts}; the change of weight in each step is the table of Section~\ref{ctu:s4}. The supplement uses $c_0$ both for the small fraction that fixes its split index and for large-$c'$ thresholds; here the fraction is called $\nu_0$ and thresholds are written $c'_{\min}$, so that $c_0^*$ is the only constant with a zero subscript. The scale $\beta$ in the supplementary estimates is $\kappa$ in \eqref{eq:airy-units}.
+
+\subsection{The upper bound: the test}\label{app:gp-construct}
+
+Let $\mathcal J$ be the convex functional of \ref{ctu:common-functional}, the finite-part slit integral of the band budget $W_{\rm slit}\max(|\mathcal F(iy)|,|\mathcal F(iy)+K_{\rm edge}(y)\mathcal F(e^{-i\psi})|)$ minus the induced tip shift $\alpha_{\rm tip}\mathcal F'(0)$, with $\alpha_{\rm tip}=\xi_*/(4\sqrt2)$. Write $\mathsf B[\mathcal F]=\mathcal J[\mathcal F]+\alpha_{\rm tip}\mathcal F'(0)$ for its band part. By \ref{ctu:common-functional}, $\min\mathcal J=c_0^*$, attained at $\mathcal F_*$ of \eqref{eq:main-outer-envelope}. The optimal envelope is singular at the vacuum point $z=1$, so it is replaced by $\mathcal F_\delta=m_\delta\mathcal F_*$, $m_\delta(z)=\sqrt{(1-z)/(1-(1-\delta)z)}$, $\delta=K_\delta c'^{-1}\log c'$, at a cost $0\le\mathcal J[\mathcal F_\delta]-c_0^*\le C\delta^2$ (\ref{ctu:common-functional}(3)), and $\mathsf B[\mathcal F_\delta]=-\tfrac12\alpha_{\rm tip}\delta+O(\delta^2)$; the associated envelope $\mathcal E_\delta$ continues to an even zero-free function on $|\operatorname{Im}b|<\frac12+\eta_\delta$ whose only singularities near the lines $\operatorname{Im}b=\pm\frac12$ are the two square-root branch points $(b\mp i(\frac12+\eta_\delta))^{-1/2}$ at $\pm i(\frac12+\eta_\delta)$ (\ref{cts:smooth-env}).
+
+The test is $g=\frac12(h_0-\mathcal Hh_0)$ with $h_0=\mathcal E_\delta B_D$, where $B_D$ is the Blaschke comb of \eqref{eq:main-blaschke-comb}: a simple real first zero at Airy position $|a_1|+d$ with $|d|\le Dc'^{-4/3}\log c'$ fixed by the vacuum condition; sites $k\le N_{\rm split}=\lfloor\nu_0c'\rfloor$ at the Airy phase positions and sites $k\ge2N_{\rm split}$ at the shifted Chester--Friedman--Ursell quantiles of $c'N(x)+\delta\phi_\delta/2\pi$, joined by a smooth taper; every site $k\ge2$ split into a conjugate pair $\chi_k'\pm i\varepsilon_k'$ whose heights follow the phase-locked detuning of the envelope, $\cosh(2\pi\eta_k)-1\simeq R_\delta(\chi_k')$, $R_\delta=q(y)|m_\delta(e^{-i\psi})/m_\delta(iy)|$, corrected by the branch-cut factor $1-e^{-2^{2/3}\tau_{\rm reg}|a_k|}$ ($\tau_{\rm reg}\asymp c'^{-2/3}\log c'$), the secant subtraction $q_{\rm sub}$, a tip-dipole prefactor and buffer terms, all fixed in \ref{cts:shifted-langer}. The heights satisfy $\eta_k^2\le C\lambda k^{2/3}$ ($\lambda=(k_{\rm tip}c')^{-2/3}$) and $\sup_k\eta_k<\frac14$, so their vacuum sum is $O(c'^{-1/3})$ and its value is computed exactly in \ref{gp:E4}.
+
+\subsection{The upper bound: five estimates}\label{app:gp-estimates}
+
+Each statement holds for $|d|\le Dc'^{-4/3}\log c'$, uniformly, for $c'\ge c'_{\min}$.
+
+\begin{enumerate}
+\labeleditem{gp:E1}{(U1)} \emph{Admissibility and vacuum pairing.} $h_0$ is even, real on $\mathbb R$, holomorphic on $|\operatorname{Im}b|<\frac12+\eta_\delta$ and has the Cardy decay of the test class, so $g\in\overline{\mathcal A}$ and $g_{\rm vac}=-\pi\int_0^\infty(h_0-\mathcal Hh_0)V\,dt$ (\ref{cts:upper-design}(2)--(3): a branch-cut-wrapped saddle contour on the macroscopic band $x\ge x_{\rm split}$, Region~II, and a Laplace--Airy integral in the Airy window $x_-\le x\le x_{\rm split}$, Region~I).
+\labeleditem{gp:E2}{(U2)} \emph{Positivity on the macroscopic band.} There $h_0e^{c'L(x)}=2|\mathcal F_\delta(iy)|T_{\xi_*}(x)^{-3/2}(1+\epsilon_{\rm tip}(x))[\cosh2\pi\eta_{\rm II}-\cos(2\pi M_c(x)+\frac\pi2)+O(c'^{-1}\log c')]$ with $M_c=c'N+\delta\phi_\delta/2\pi$ and $\epsilon_{\rm tip}>0$ the tip dipole $\propto c'^{-2/3}(y^{-2}-y^2)$; the pair heights beat the reflected wave, so $g>0$ for $x\ge x_{\rm split}$ (\ref{cts:regionII-floor}).
+\labeleditem{gp:E3}{(U3)} \emph{Positivity in the Airy window.} On $[x_-,x_{\rm split}]$ the product $h_0$ has an exact shifted-Langer representation (the Airy product times explicit smooth factors, error $O(c'^{-1})$), and on each cell $n_0<n\le N_{\rm split}$ the pair floor plus the local square dominates the reflected wave after completing the square against the Airy-square term (\ref{cts:shifted-langer}, with the one-sided kernel comparison \ref{cts:upper-design}(2)).
+\labeleditem{gp:E4}{(U4)} \emph{The first cell and the vacuum.} On the first cells the negative part of the reflected wave is beaten by the pair dip and by the linear growth of $h_0$ beyond the shift $C_1c'^{-2}\log c'$ (\ref{cts:shifted-langer}(3)), the residual phase $\theta_{\rm out}-\psi_0(a)s=s(s^2+a)\tilde h_0$ carrying no sign obstruction. The vacuum pairing is
+\begin{equation}\label{eq:gp-vacuum-expansion}
+ \frac{V_c^{\rm tot}(d)}{F_c}=-d+\frac{c'^{-1/3}}{c_*}\,\mathsf B[\mathcal F_\delta]+O(c'^{-4/3}\log c'),
+\end{equation}
+where $V_c^{\rm tot}=-g_{\rm vac}/\pi$, $c_*=2\xi_*/(3\kappa)$ and $F_c\asymp c'^{5/6}$ is an explicit positive normalisation (\ref{cts:upper-vac}): the fixed-gap lobe is $O(e^{-cc'})$, and the Airy window and the macroscopic band are summed so that the dependence on $x_{\rm split}$ cancels, after the branch terms of the pair weights, the secant subtraction and the tip dipole cancel to $O(c'^{-4/3}\log c')$ (\ref{pm:tip-match}).
+\labeleditem{gp:E5}{(U5)} \emph{Phase-to-dimension conversion.} The Langer chart of \ref{cts:langer} converts the first-site phase into the dimension as in \eqref{eq:gp-five-terms}.
+\end{enumerate}
+
+\subsection{The upper bound: assembly}\label{app:gp-assembly}
+
+Choose
+\begin{equation}\label{eq:gp-d-choice}
+ d=\frac{c'^{-1/3}}{c_*}\mathsf B[\mathcal F_\delta]+K_+c'^{-4/3}\log c',
+\end{equation}
+with $K_+$ larger than twice the constant in the vacuum error of \eqref{eq:gp-vacuum-expansion} (uniform in $|d|\le Dc'^{-4/3}\log c'$; since $\mathsf B[\mathcal F_\delta]=-\frac12\alpha_{\rm tip}\delta+O(\delta^2)$, $|d|\le Dc'^{-4/3}\log c'$). The constant in the vacuum error does not depend on $D$, because the only $d$-dependent cost, $O(|d|\lambda)$ from replacing $d$ by $0$ in the samples $n\ge2$, is pushed into the threshold $c'\ge c_0(D)$ (\ref{cts:upper-vac}); so choosing $K_+$ first and then $D$ containing $K_+$ is not circular. Then $g_{\rm vac}>0$, and by \ref{gp:E2}--\ref{gp:E4} $g>0$ for $t\ge t_*=t(\chi_1'(d))+C_1'c'^{-1}\log c'$, so $g$ is an admissible test with strictly positive vacuum pairing, nonnegative beyond $t_*$. Inverting the shift, with $c_1(\delta)=\mathcal F_\delta'(0)$,
+\begin{equation}\label{eq:gp-first-site}
+ \tau(\chi_1')=\frac{|a_1|+d}{\kappa}c'^{-2/3}
+   -\frac{3c_1(\delta)}{8\sqrt2\,c'}
+   -\frac{|a_1|\gamma_0}{\kappa}c'^{-5/3}+O(c'^{-2}).
+\end{equation}
+In the linear part of the chart the middle term contributes $-\alpha_{\rm tip}c_1(\delta)$ and $d$ contributes $c_*d\,c'^{1/3}=\mathsf B[\mathcal F_\delta]+c_*K_+c'^{-1}\log c'$; their sum is $\mathcal J[\mathcal F_\delta]+c_*K_+c'^{-1}\log c'=c_0^*+c_*K_+c'^{-1}\log c'+O(c'^{-2}\log^2c')$, where $\mathcal J[\mathcal F_\delta]-c_0^*=O(\delta^2)$ and $c_0^*=\inf\mathcal J$ by \ref{ctu:common-functional}(2)--(3). With \eqref{eq:gp-chart-quadratic},
+\begin{equation}\label{eq:gp-upper-final}
+ a+t_*\le\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}+c_0^*
+   +c_1^{\rm Langer}c'^{-1/3}+d_2^*c'^{-2/3}+C_+c'^{-1}\log c',
+\end{equation}
+with $C_+=c_*K_++C_1'+O(1)$, and $\Delta_{\rm best}\le a+t_*$ is the upper bound. The logarithm enters through $\delta=K_\delta c'^{-1}\log c'$, which must satisfy $c'\delta\to\infty$ so that the branch-cut loops are negligible against the pair heights.
+
+\subsection{The lower bound}\label{app:gp-lower}
+
+The supplement proves \ref{gp:L} in the equivalent dimension form (equivalent since $d\Delta/d\tau\asymp c'$): the physical dimension cannot fall below the five-term polynomial by more than $C_-c'^{-1}$. Suppose it does by $Kc'^{-1}$ with $K$ sufficiently large. The steps are as follows.
+\begin{enumerate}
+\item \emph{Localisation} (\ref{vlo:J}, \ref{teb:quant_c1}, \ref{teb:bootstrap}): the first sign change lies within $O(c'^{-1/3})$ of the Airy zero in the Langer coordinate. By the coordinate transfer in \ref{cts:lower-main}, the deficit forces $\tilde u_1(g)-\phi_c(a_1)\ge (K/4c_*)c'^{-4/3}$ beyond the reference point
+ \begin{equation}\label{eq:gp-reference}
+  \phi_c(a_1)=a_1-\frac{c_0^*}{c_*}c'^{-1/3}-\gamma_0a_1c'^{-1}+O(c'^{-4/3}),
+ \end{equation}
+ the Airy zero shifted by the phase of the outer function.
+\item \emph{Cauchy pairing} (\ref{cts:cauchy-dual}): the exact dual identity compares the slit and strip-edge phases and turns the test into a finite-disc Airy quadrature. The signed CFU estimate \eqref{cts:Kedge-signed} retains analytic coefficient functions, rather than bounding their absolute half-moments.
+\item \emph{Band moments and a good circle} (\ref{ctl:dyadic}, \ref{ctl:pass2}, \ref{cts:rosc-uncond}): the ordinary two-edge envelope (including near-threshold tests of either shift sign) and the higher-power unfolding taper of \ref*{P1S-fs:circle} of the companion supplement~\cite{SoftEdgeSupplement} give two signed moments of the unshifted half-disc boundary function, hence a circle of radius $R\asymp c'^{2/3}$ with $\eta(R)=O(c'^{-1/3})$. No preliminary contradiction pass is needed.
+\item \emph{Boas positivity} (\ref{cts:boas}, \ref{ctl:freeze}): in the conformal phase coordinate, Gaussian averaging cancels the first variation of the slow coefficients. This controls the remaining boundary term to $O(c'^{-4/3})$.
+\end{enumerate}
+Together these give $P_R+g_{\rm vac}/2\pi\le C_0c'^{-4/3}$ with $C_0$ independent of $K$. Since $g_{\rm vac}\ge0$, every node contribution with index $n\ge2$ is nonnegative, and the Airy extremal \eqref{eq:main-airy-extremal} has a nonzero slope at its first zero, the displacement forces $P_R\ge\varpi_0Kc'^{-4/3}$ from that node alone. Taking $K>C_0/\varpi_0$ and large enough to absorb the reference-node error gives the contradiction (\ref{cts:lower-main}). The constants are effective in principle but not evaluated. The established upper construction still has a logarithmic loss; the article's five-term expansion and its physical conclusions are unchanged.

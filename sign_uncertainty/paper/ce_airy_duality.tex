@@ -1,0 +1,590 @@
+
+\section{Dual quadratures for the Airy program}\label{sec:airy-lp-duality}
+
+We prove \ref{thm:al-endpoint-dual} and parts (1)--(3) of
+\ref{cor:al-strict-cutoff}. A cutoff strictly above
+the weak optimum admits a finite-height exclusion certificate;
+at the endpoint the active heights may be countably infinite.
+Use $L_H(y)=\int H(u)e^{yu}\,du$ and
+$W_H(y)=\mathscr L_y(H)=e^{-y^3/12}L_H(y)$ as in the preceding section.
+
+Let $\mathcal D$ be the real linear subspace consisting of the functions
+$F(\cdot+s)$ with $s>0$ and $F\in\mathcal G\cap\mathcal S(\mathbb R)$.
+Positive translations preserve $\mathcal G$ and Schwartz regularity,
+so this is a vector space. By the regularization of \ref{lem:al-smooth}
+(with $H_\epsilon$ as in \eqref{eq:al-smooth}),
+$H_\epsilon(\cdot+s)\in\mathcal D$ for every $H\in\mathcal G$, $\epsilon>0$ and $s>0$;
+$H_\epsilon\to H$ locally uniformly and in $L^1(e^{Yu_+}du)$ for each fixed $Y\ge0$, so
+$\mathcal D$ is dense in $\mathcal G$ for the indicated fixed exponential moments;
+$\sup_{\epsilon\le1}\|H_\epsilon\|_1<\infty$; and \eqref{eq:al-shift-bound} holds:
+$|W_{H_\epsilon(\cdot+s)}(y)|\le C_He^{-sy}$.
+
+\begin{result}[A reference with a uniform left tail]{Lemma}\label{lem:al-reference}
+With $g_1=\Ai^2/(u-a_1)^2$ and $g_1'=\Ai'^2/(u-a_1')^2$ as in the preceding section, put
+\begin{equation}\label{eq:al-reference}
+ J(u)=J_0(u)+\int_0^1 g_1'(u+t)\,dt,\qquad J_0=g_1+g_1'.
+\end{equation}
+Then $J\in\mathcal G$ is strictly positive on $\mathbb R$, and
+\begin{equation}\label{eq:al-reference-bounds}
+\begin{gathered}
+ J(-x)\asymp(1+x)^{-3/2}\quad(x\ge0),\qquad
+ J(u)\asymp(1+u)^{-3/2}e^{-\frac43u^{3/2}}\quad(u\ge0),\\
+ W_J(y)\asymp(1+y)^{-5/2}\quad(y\ge0).
+\end{gathered}
+\end{equation}
+\end{result}
+\begin{proof}
+The entire growth bound for positive translates is uniform for $0\le t\le1$, and the translated
+$g_1'$ have the same $L^1$ norm. Thus the average belongs to $\mathcal G$ and
+$J\ge J_0>0$ by \ref{lem:al-reference-positive}.
+For large $x$, the leading term of $g_1'(-x)$ is $\pi^{-1}x^{-3/2}\cos^2\vartheta(x)$, with
+$\vartheta(x)=\frac23x^{3/2}+\frac\pi4$. Its average over $[x-1,x]$ is comparable to $x^{-3/2}$,
+since $\int_{x-1}^x\cos(2\vartheta(t))\,dt=O(x^{-1/2})$ by integration by parts.
+The Airy bounds give the matching upper bound, and positivity handles bounded $x$.
+On the positive axis the averaged term is bounded by a constant times the positive-axis bound for $J_0$
+from \eqref{eq:al-reference-positive-bounds}. Its twisted Laplace transform is at most $W_{g_1'}(y)$,
+since each translate multiplies this transform by $e^{-ty}\le1$.
+The two remaining comparisons therefore follow from \eqref{eq:al-reference-positive-bounds}.
+\end{proof}
+
+\begin{result}[Finite-height exclusion certificates]{Theorem}
+\label{thm:al-finite-certificate}
+Let $S$ be compact (possibly empty) and write $b=u_{\rm LP}(S)$,
+allowing $b=-\infty$. Put $S_v=(-\infty,v]\cup S$.
+For every $v>b$ there is a finite set of heights containing $0$
+such that no nonzero $H\in\mathcal G$ satisfies $H|_{S_v}\le0$
+and $L_H(y)\ge0$ at all those heights. More strongly, there are
+a finite weight
+\[
+ w_v(u)=1+\sum_{\nu=1}^d\lambda_\nu e^{y_\nu u},
+ \qquad \lambda_\nu>0,\quad y_\nu>0,
+\]
+and a positive locally finite measure $\mu_v$ supported on $S_v$
+with
+\begin{equation}
+ \int_{\mathbb R} w_v(u)H(u)\,du=\int_{S_v}H\,d\mu_v
+ \qquad(H\in\mathcal G),
+ \label{eq:al-finite-quad}
+\end{equation}
+both integrals absolutely convergent. In fact the left side is
+strictly negative for every nonzero $H$ nonpositive on $S_v$.
+The weak cutoff is the infimum of the cutoffs of the finite-height
+relaxations (with height $0$ always retained), also in the infeasible case.
+\end{result}
+\begin{proof}
+If all finite subsets of a countable dense set of heights containing
+$0$ were feasible at $v$, take witnesses for increasing finite subsets,
+normalized in $L^1$. The uniform entire bound of \mainref{ap:thmQ}(2) and
+compactness argument of \mainref{prop:ce-one-profile} give a nonzero
+limit: at least half the mass is positive and supported to the right
+of $v$, where the Airy bound is integrable uniformly. Fatou on the
+nonpositive left tail gives nonnegative mass, the positive-height
+integrals pass by exponential damping on the left, and continuity in
+height gives all Laplace inequalities. This contradicts $v>b$.
+The same argument applied at any $v>b$ proves the infimum assertion.
+
+Here is a quantitative separation of the finite-height problem.
+For the cone $\mathcal C_v=\{H\in\mathcal G:H|_{S_v}\le0\}$ put
+$I_v(H)=-\int_{-\infty}^v H$. For nonzero $H$ in the cone,
+$I_v(H)>0$ by analyticity. Moreover
+$I_v(H)\ge c_v\|H\|_1$. Otherwise normalized counterexamples with
+$I_v\to0$ have a locally uniform subsequential limit, identically
+zero on the ray but of absolute mass one to the right of $v$ by
+uniform right-tail domination, a contradiction.
+The convex set of vectors $(W_H(y_i))_i$ with
+$H\in\mathcal C_v$ and $I_v(H)=1$ has positive distance from the
+nonnegative orthant. If not, their norms in $\mathcal G$'s $L^1$
+norm are bounded and at least one, and the preceding compactness
+argument with errors tending to zero in the finitely many inequalities
+gives a nonzero feasible witness. Finite-dimensional strong separation
+therefore supplies coefficients $c_i\ge0$, not all zero, with
+$\sum_i c_i W_H(y_i)\le-c I_v(H)$ for $H\in\mathcal C_v$, for some
+$c>0$. Since $\|H\|_1\le I_v(H)/c_v$, a sufficiently small additional
+positive coefficient at height $0$ retains a strict negative bound.
+Rescaling and undoing the positive cubic twist gives a weight $w_v$
+of the claimed form, with the strict negativity property.
+
+To obtain the measure, it is convenient first to keep the
+normalization $\ell_v(J)=1$ for the positive linear functional
+$\ell_v(H)=\sum_i c_i W_H(y_i)$ (divide all coefficients by $\ell_v(J)$).
+Let $S_v^*=S_v\cup\{-\infty\}$ be its one-point compactification.
+For $F\in\mathcal D+\mathbb R J$, the ratio $F/J$ is continuous
+on $S_v^*$ by \eqref{eq:al-reference-bounds}, since the Schwartz
+part vanishes at $-\infty$. The restriction is injective by
+analyticity. The functional on these ratios is positive because
+$\ell_v(F)\ge0$ whenever $F\ge0$ on $S_v$, and it sends $1$ to $1$.
+It has norm one and extends, by the norm-preserving Hahn--Banach
+theorem and the order unit $1$, to a positive norm-one functional on
+$C(S_v^*)$. The Riesz representation theorem gives a probability
+$\widetilde\mu_v$. Set $d\mu_v=J^{-1}d\widetilde\mu_v$ on the finite
+part of $S_v^*$; the atom at infinity is invisible to $\mathcal D$.
+We have $\int J\,d\mu_v\le1$ and
+$\int H\,d\mu_v=\ell_v(H)$ for $H\in\mathcal D$. The extension to
+all of $\mathcal G$ is proved in the sampling lemma below. Restore the normalization of the coefficient at zero
+to one, rescaling the measure by the same positive factor.
+\end{proof}
+
+\begin{result}[Full-class extension of a positive weighted rule]{Lemma}
+\label{lem:al-extend}
+Let $w(u)=\sum_{y\in\mathcal Y_0}\lambda_y e^{yu}$, where
+$\mathcal Y_0\subset[0,\infty)$ is a finite or countable set,
+its positive part bounded away from zero, $\lambda_y\ge0$, and
+$\sum_y\lambda_y L_J(y)<\infty$. Suppose a positive locally finite
+measure $\mu$ supported on a set bounded above satisfies
+$\int H\,d\mu=\int wH$ for all $H\in\mathcal D$.
+Then
+\begin{equation}
+ \int |H|\,d\mu+\int_{\mathbb R} w|H|
+                  \le C\|H\|_1\qquad(H\in\mathcal G),
+ \label{eq:al-full-sampling}
+\end{equation}
+and the identity extends to the full class. The weight is an entire
+function of $u$ (locally normally convergent series).
+\end{result}
+\begin{proof}
+The summability with $J$, together with
+\eqref{eq:al-reference-bounds}, gives
+$L_J(y)\asymp e^{y^3/12}(1+y)^{-5/2}$.
+For every $R\ge0$ this implies $e^{Ry}\le C_R L_J(y)$ on $y\ge0$,
+so $\sum_y\lambda_y e^{Ry}<\infty$.
+Hence the weight is locally normally convergent on $\mathbb C$,
+$\sum_y\lambda_y<\infty$, and $\int wJ<\infty$ by Tonelli. In particular $w$ is bounded on
+the negative real axis. On $\mathcal D$, the ordinary weighted
+integral is absolutely convergent: for a positively translated
+$F\in\mathcal G$, the Airy bound and cubic saddle identity bound
+the twisted \emph{absolute} Laplace moment by a polynomial in
+$1+y$ times the translation factor $e^{-sy}$. This is summable
+against the coefficients by \eqref{eq:al-reference-bounds}.
+
+\emph{Node-side sampling.}
+Use the Airy kernel
+$K(u,v)=\int_0^\infty\Ai(u+t)\Ai(v+t)\,dt$.
+For real $v$, $K(\cdot,v)^2\in\mathcal G$ and
+$\int K(u,v)^2\,du=K(v,v)$.
+For $v=-X$, $X\ge1$, its Christoffel--Darboux formula gives,
+uniformly on $u\ge0$,
+\[
+ \frac{K(u,-X)^2}{J(u)}
+ \ \le C\frac{X^{1/2}(1+u)+X^{-1/2}(1+u)^2}{(u+X)^2}
+ \ \le C X^{-1/2}.
+\]
+Here $\Ai^2/J\lesssim1+u$, $\Ai'^2/J\lesssim(1+u)^2$ by
+\eqref{eq:al-reference-bounds} and the positive-axis Airy
+asymptotics (compact $u$ are harmless).
+Thus the weighted integral of the square is bounded by
+$C K(v,v)$: use boundedness of $w$ on the negative axis,
+and $\int wJ<\infty$ on the positive axis, noting
+$K(v,v)=\Ai'(v)^2-v\Ai(v)^2\asymp\sqrt X$.
+For fixed $v$, apply the identity first to positive approximants
+\eqref{eq:al-smooth} of this square followed by a small positive
+translation. On the negative axis they converge in $L^1$, where
+$w$ is bounded; on the positive axis, for the fixed $v=-X$ under
+consideration, they are bounded by $C_vJ$ uniformly as both
+regularization parameters tend to zero. Indeed, for $u\ge0$ and $u'=u+s+2\epsilon$ one has
+the translated approximant at $u$ is $M_\epsilon(u+s)K(u',v)^2$, and $0<M_\epsilon(u+s)\le e^{2\epsilon\sqrt{u+s}}\le e^{2\epsilon}e^{2\epsilon\sqrt u}$ and, since $(u+r)^{3/2}\ge u^{3/2}+\frac32 r\sqrt u$,
+$e(u')\le e(u)e^{-2(s+2\epsilon)\sqrt u}$; hence $M_\epsilon(u+s)e(u')\le e^{2}e(u)$.
+The Airy bound above applied at $u'$, where $(u'+X)^{-2}\le(u+X)^{-2}$ and $1+u'\le4(1+u)$, then gives $M_\epsilon(u+s)K(u',v)^2\le C_vJ(u)$ with $C_v$ independent of $\epsilon$ and $s\in(0,1]$.
+Fatou on the node side therefore gives
+$\int K(u,v)^2\,d\mu\le C K(v,v)$.
+
+When $|u-v|\le c_0/\sqrt X$, the kernel satisfies
+$K(u,v)\ge c\sqrt X$, with fixed sufficiently small $c_0>0$.
+For example expand the Christoffel--Darboux numerator
+$\Ai(u)\Ai'(v)-\Ai'(u)\Ai(v)$ at $u=v$; the linear term divided
+by $u-v$ has size $K(v,v)$, and the quadratic error after division
+is $O(c_0\sqrt X)$ by the Airy ODE and the bounds
+$|\Ai|\lesssim X^{-1/4}$, $|\Ai'|\lesssim X^{1/4}$.
+Consequently
+\begin{equation}
+ \mu([v-c_0/\sqrt X,v+c_0/\sqrt X])\le C/\sqrt X.
+ \label{eq:al-local-sampling}
+\end{equation}
+This is an Airy-scale sampling bound for a measure, not just a
+sequence of equally spaced quadrature sites.
+
+Since $\mu$ has support bounded above, the upper-bounded sampling
+criterion of \mainref{cor:airy-kernel-testing} gives
+$\int |H|\,d\mu\lesssim\|H\|_1$ on $\mathcal G$.
+
+\emph{Extension by positive regularization.}
+Let $P\in\mathcal G$ be nonnegative on $\R$, and take
+$\epsilon_n,s_n\downarrow0$. The functions
+$P_n=P_{\epsilon_n}(\cdot+s_n)=M_{\epsilon_n}(\cdot+s_n)P(\cdot+s_n+2\epsilon_n)$
+of \ref{lem:al-smooth} lie in $\mathcal D$, are nonnegative on $\R$
+($M_\epsilon=m_\epsilon^2$ with $m_\epsilon$ real), and converge to $P$
+pointwise and in $L^1$ (by \ref{lem:al-smooth} and continuity of
+translation in $L^1$). The identity on $\mathcal D$ and the node-side
+bound give $\int wP_n=\int P_n\,d\mu\le C\|P_n\|_1$, and Fatou gives
+$\int wP\le C\|P\|_1$. For signed $H\in\mathcal G$, apply this to the
+positive majorant $M\ge|H|$ of \mainref{thm:airy-product}, with
+$\int M\lesssim\|H\|_b\le\|H\|_1$; this gives \eqref{eq:al-full-sampling}.
+Both sides of the identity are therefore linear functionals on
+$\mathcal G$ bounded in the $L^1$ norm, they agree on $\mathcal D$, and
+the same regularization makes $\mathcal D$ dense in $\mathcal G$ in $L^1$.
+Hence the identity holds on $\mathcal G$, including unbounded positive
+heights.
+\end{proof}
+
+\begin{result}[No accumulation of Laplace zeros at zero]{Lemma}
+\label{lem:al-zero-height-gap}
+If $H\in\mathcal G$ is nonzero, nonpositive on a left half-line,
+and $L_H(y)\ge0$ for $y\ge0$, then $L_H(y)>0$ for all sufficiently
+small $y>0$.
+\end{result}
+\begin{proof}
+The positive part of $H$ has all exponential moments, because it
+is supported to the right of a fixed number and has Airy decay.
+If $\int H>0$, continuity suffices. Otherwise consider successive
+moments at zero. If all absolute moments are finite and all
+signed moments vanish, the positive and negative parts have equal
+moments (including even moments). Summing their common even moments against
+$\eta^{2k}/(2k)!$ shows that both have a finite $\cosh(\eta u)$
+moment for every $\eta>0$ (the positive part does). Their Laplace
+transforms are then analytic at zero and equal there to all orders,
+hence equal identically; uniqueness of the Fourier transform gives
+$H=0$, a contradiction.
+Thus there is a first order $k$ at which the moment is nonzero
+or the absolute moment is infinite, with the earlier moments finite
+and zero. In the finite case Taylor expansion from the right at zero
+gives a nonzero leading term; nonnegativity makes it positive.
+In the infinite case subtract the Taylor polynomial of $e^{yu}$
+of degree $k-1$ in $L_H$. On the negative tail the remainder has
+constant sign $(-1)^k$, and its magnitude divided by $y^k$ tends
+pointwise to $|u|^k/k!$. Since $H$ is nonpositive there, Fatou shows
+that the signed quotient tends to infinity with sign $(-1)^{k+1}$;
+the compact and positive-lobe remainder is bounded by the finite
+exponential moments there. Again nonnegativity forces the positive
+sign. This proves the assertion without assuming differentiability
+of the transform at zero.
+\end{proof}
+
+\begin{result}[Conversion of a compactified contact dual]{Lemma}
+\label{lem:al-convert-dual}
+For a compact shell set $S_0$, let $b=u_{\rm LP}(S_0)>-\infty$ and
+$S_b=(-\infty,b]\cup S_0$. Let $S\subset S_b$ be closed.
+Suppose $\nu$ is a finite positive measure on $[0,\infty]$
+with $\nu([0,\infty))>0$, and $\widetilde\mu$ is a finite positive
+measure on the one-point compactification $S\cup\{-\infty\}$, such
+that, with $d\mu_0=J^{-1}d\widetilde\mu|_S$,
+\begin{equation}
+ \int H\,d\mu_0=\int_{[0,\infty)}
+              \frac{W_H(y)}{W_J(y)}\,d\nu(y)
+ \qquad(H\in\mathcal D).
+ \label{eq:al-compactified-dual}
+\end{equation}
+Then $\nu(\{0\})>0$, and after normalizing its ordinary-integral
+coefficient to one, the finite parts give a positive quadrature
+of the form (\ref{eq:al-endpoint-dual}) on the full Airy class,
+with $\mu$ supported on $S$. The nodes and positive heights
+satisfy the common-contact conditions
+(\ref{eq:al-common-contacts}) for every weak optimizer, with
+all the discreteness, summability and support properties of
+\ref{thm:al-endpoint-dual}. The height set is finite if some
+optimizer is eventually of one sign on the positive real axis.
+\end{result}
+\begin{proof}
+\emph{Complementarity for the full optimizer.}
+Take any weak optimizer $H_*$ (not assumed to lie in $\mathcal D$).
+Use $F_{\epsilon,s}=H_{*,\epsilon}(\cdot+s)$ from
+\eqref{eq:al-smooth}, with fixed $s>0$ then $\epsilon\downarrow0$.
+On the height side of \eqref{eq:al-compactified-dual},
+\eqref{eq:al-shift-bound} and \eqref{eq:al-reference-bounds}
+give an integrable uniform majorant
+$C(1+y)^{5/2}e^{-sy}$, so the limit is
+$\int_{[0,\infty)}e^{-sy}W_{H_*}(y)/W_J(y)\,d\nu(y)\ge0$.
+On the node side, $F_{\epsilon,s}\le0$ for
+$u\le b-s-2\epsilon$; at the remaining points of the ray or in the prescribed
+compact shell set its positive part is $O(s+\epsilon)$
+on a fixed compact, since $H_*\le0$ on $S_b$ and its local
+derivative is bounded. Local finiteness therefore bounds the
+positive contribution by $C(s+\epsilon)$. It follows, letting
+$\epsilon\downarrow0$ and then $s\downarrow0$, by monotone convergence
+of $e^{-sy}W_{H_*}(y)/W_J(y)$, that
+\[
+ \int_{[0,\infty)} W_{H_*}(y)/W_J(y)\,d\nu(y)=0 .
+\]
+Thus the finite part of $\nu$ is supported on Laplace zeros
+(including height zero only if $\int H_*=0$). If a compact subset
+of $S_b$ on which $H_*<0$ had positive $\mu_0$-mass, the same
+approximants would give a fixed negative contribution there,
+with positive contribution at most $C(s+\epsilon)$ elsewhere.
+This contradicts the nonnegative limiting height side for small
+$s$. Hence $\mu_0$ is supported on the real zeros of $H_*$.
+Analyticity of the two nonzero functions $H_*$ and $L_{H_*}$
+(on $\Re y>0$) implies that the node measure and the positive
+finite-height measure are discrete, with no finite accumulation
+inside their respective analytic domains. \ref{lem:al-zero-height-gap} excludes accumulation at height zero.
+These conclusions hold for every optimizer, since the input measures are fixed independently of the choice
+of optimizer.
+
+\emph{The ordinary mass coefficient cannot vanish.}
+Suppose $\nu(\{0\})=0$. Its finite-height support then lies in
+$[\eta_1,\infty)$ for some $\eta_1>0$, and has positive mass by
+the hypothesis of the lemma. Choose a nonnegative member $J_*\in\mathcal D$
+bounded below by a positive constant near zero (for example $J_\epsilon(\cdot+s_0)$ from \eqref{eq:al-smooth}
+with fixed small $\epsilon,s_0$: $M_\epsilon\ge1$ on $[0,\infty)$ and $M_\epsilon\ge\frac12$ on a fixed interval
+$[-x_\epsilon,0]$ since $m_\epsilon(-x)\to1$ as $\epsilon\sqrt x\to0$, while $J>0$). Test
+$J_*(\cdot+s)$ in \eqref{eq:al-compactified-dual}. The ratio
+$W_{J_*}/W_J$ is bounded, so for $s>0$ the right side is
+$O(e^{-\eta_1s})$. The left side bounds the $\mu_0$-mass of
+a fixed-length interval centred at $-s$ from below by a fixed
+positive multiple. Covering the negative ray by such intervals
+shows that $\mu_0$ is finite with a finite exponential moment
+$\int e^{\eta_2|u|}\,d\mu_0$ for $0<\eta_2<\eta_1$;
+the support above is bounded.
+
+Put $\lambda_y^0=\nu(\{y\})/L_J(y)>0$ at each positive height.
+For $t>0$ one can now test $\Ai(u+t)^2$, although this function is
+not in the unweighted $L^1$ class. Indeed use the positive functions
+$M_\epsilon(u)\Ai(u+t+2\epsilon)^2\in\mathcal D$ and let
+$\epsilon\downarrow0$. Membership follows from the growth estimate
+in \eqref{eq:al-smooth} with the extra translation slack $t$
+(one may translate back by $t/2$ to verify the definition of
+$\mathcal D$). They are uniformly bounded on the negative real
+axis, and for $u\ge0$ bounded by $C_t\Ai(u+t)^2$ uniformly in
+$0<\epsilon\le1$ by the Airy asymptotics and the translation
+inequality. The node side is dominated by the finite $\mu_0$.
+The positive height mixture has exponentially damped negative
+tail and finite integral against $\Ai(u+t)^2$, since the exact
+Airy identity gives
+\[
+ I_0(y):=\int e^{yu}\Ai(u)^2du=\frac{e^{y^3/12}}{2\sqrt{\pi y}},
+ \quad
+ \sum_y\lambda_y^0 I_0(y)e^{-ty}
+ \le C_t\sum_y\nu(\{y\})<\infty
+\]
+by \eqref{eq:al-reference-bounds} and $y\ge\eta_1$.
+Dominated convergence, or Tonelli followed by dominated convergence
+for this positive mixture, thus yields
+\begin{equation}
+ A(t):=\int\Ai(u+t)^2\,d\mu_0(u)
+          =\sum_y \lambda_y^0 I_0(y)e^{-ty},\qquad t>0 .
+ \label{eq:al-translate-ai}
+\end{equation}
+The left side is entire in complex $t$: on compact $t$-sets the
+Airy bound at $u\to-\infty$ grows at most
+$C(1+|u|)^C e^{C\sqrt{|u|}}$, controlled by the exponential
+moment. Fix $t_0>0$. Differentiation of the positive Laplace series
+at $t_0$ is legitimate by exponential damping. Its Taylor series
+at $t_0$, evaluated at $t_0-x$, $x\ge0$, has nonnegative terms
+and, since $A$ is entire, converges. Tonelli in that series gives
+$A(t_0-x)=\sum_y\lambda_y^0 I_0(y)e^{-(t_0-x)y}$ for every $x\ge0$.
+The latter grows without bound as $x\to\infty$ because at least one
+positive height has positive coefficient. On the other hand, if
+$\operatorname{supp}\mu_0\subset(-\infty,U]$, then for real
+$t<-U-1$ the Airy bound gives
+$0\le A(t)\le C\mu_0(\mathbb R)|t+U|^{-1/2}\to0$. Contradiction.
+It follows that $\nu(\{0\})>0$. Rescale \eqref{eq:al-compactified-dual}
+by $L_J(0)/\nu(\{0\})$ to make the ordinary integral coefficient
+one. Discarding the invisible infinite-height atom yields
+(\ref{eq:al-endpoint-dual}) on $\mathcal D$ with the asserted
+coefficients and summability. For these translated tests the
+weighted integral is absolutely convergent as at the start of
+\ref{lem:al-extend}; that lemma now extends the identity to all
+of $\mathcal G$, without any finiteness assumption on the heights. Complementarity at height zero gives
+$\int H_*=0$ for every optimizer.
+
+For any full-class rule of the form (\ref{eq:al-endpoint-dual})
+on $S_b$, the signs of its two sides on an optimizer give
+(\ref{eq:al-common-contacts}) directly. In particular the support
+is discrete. If the node support were finite, a nonnegative nonzero member
+of $\mathcal D$ vanishing there would contradict
+(\ref{eq:al-endpoint-dual}), since its ordinary integral is positive
+and all its positive Laplace integrals are nonnegative.
+Such a test is obtained by multiplying a nonnegative Schwartz
+member of $\mathcal D$ by the squared polynomial vanishing at
+the nodes; polynomial multiplication preserves $\mathcal D$
+when the result is integrable, as here. Thus the node support
+is infinite, and discreteness with bounded upper endpoint forces
+it to be unbounded below. Every node strictly below $b$ is an
+interior contact with the ray sign and hence a zero of even order.
+
+Finally, if an optimizer is eventually nonpositive on the right,
+then a fixed strictly negative interval above all possible positive
+values dominates $L_{H_*}(y)$ for large $y$, a contradiction.
+If it is eventually nonnegative, a fixed strictly positive interval
+above all negative values gives $L_{H_*}(y)>0$ for large $y$.
+Together with \ref{lem:al-zero-height-gap} and analyticity this
+makes the positive zero set finite, hence $\mathcal Y$ finite.
+\end{proof}
+
+\begin{proof}[Proof of \ref{thm:al-endpoint-dual} and \ref{cor:al-strict-cutoff}(1)--(3)]
+Write $a=u_{\rm sh}(S)$ and $b=u_{\rm LP}(S)>-\infty$.
+We construct a rule already at the strict cutoff, using the
+thickening identity of \ref{rem:ce-compact-shells}:
+\[
+ a=\sup_{\delta>0}u_{\rm LP}(S+[0,\delta]).
+\]
+For $S=\emptyset$ the identity is immediate. It holds also with
+extended-real cutoffs, by the forward-average proof there.
+Choose $\delta_n\downarrow0$, and $v_n=a+1/n$ if $a$ is finite,
+$v_n=-n$ otherwise. There is no weak witness for
+$S^{(n)}=S+[0,\delta_n]$ at $v_n$.
+
+\emph{Compactified certificates.}
+Apply \ref{thm:al-finite-certificate} at each such cutoff, keeping
+the normalization $\ell_n(J)=1$. Thus
+$\ell_n(H)=\sum_i c_{n,i}W_H(y_{n,i})$ is nonnegative on functions
+nonnegative on $S^{(n)}\cup(-\infty,v_n]$, and
+$\nu_n=\sum_i c_{n,i}W_J(y_{n,i})\delta_{y_{n,i}}$ is a probability
+on the compactified height axis. The corresponding spatial
+probability $\widetilde\mu_n$ of that proof is supported on the
+compactification of $S^{(n)}\cup(-\infty,v_n]$. All spatial supports
+have a common finite upper bound, so we can pass to weak limits
+$\nu,\widetilde\mu$ on fixed compact spaces. If $a$ is finite the
+finite part of $\widetilde\mu$ is supported on $S_a$; if $a=-\infty$
+it is supported on $S$. Indeed the translated compact sets approach
+$S$, and the ray endpoints tend to $a$ (or to $-\infty$).
+For $H\in\mathcal D$, the ratios $H/J$ and $W_H/W_J$ extend
+continuously by zero at the respective infinities: use the Schwartz
+decay on the left and \eqref{eq:al-reference-bounds} with the
+positive translation factor $e^{-sy}$ on the height axis.
+Passing to the limit gives \eqref{eq:al-compactified-dual}, with
+$d\mu_0=J^{-1}d\widetilde\mu$ on the finite part.
+
+\emph{Finite-height mass cannot escape.}
+Choose a real $D$ larger than all the constrained spatial points.
+Put $F=(u-D)g_1=f_1+(a_1-D)g_1\in\mathcal G$
+(by \ref{lem:al-seeds}), and $B=F-\epsilon J$.
+Then $B\le-\epsilon J$ on each constrained set and
+$\ell_n(B)\le-\epsilon$ by positivity. On the positive axis
+$F(u)\sim (4\pi)^{-1}u^{-3/2}e^{-\frac43u^{3/2}}$, so
+$F\asymp J$ on some ray $[R,\infty)$. The contribution of
+$u<R$ to either twisted transform is bounded by
+$e^{Ry-y^3/12}$ times the corresponding $L^1$ norm. By
+\eqref{eq:al-reference-bounds}, $W_F/W_J$ is bounded on
+$[0,\infty)$ and bounded below by a positive constant for large
+$y$. Choose $\epsilon>0$ sufficiently small. Then
+$W_B/W_J\ge0$ for $y\ge Y$ for a fixed $Y$, and
+$W_B/W_J\ge-C$ everywhere. Hence
+\[
+ -\epsilon\ge \ell_n(B)
+ =\int (W_B/W_J)\,d\nu_n
+ \ge-C\nu_n([0,Y]).
+\]
+The closed-set inequality for weak convergence gives
+$\nu([0,Y])\ge\epsilon/C$. In particular the finite-height
+part is nonzero, whether or not it has any positive heights.
+
+\emph{Conversion and the minimum.}
+The support of the finite spatial part is contained in $S_b$,
+and $b$ is attained by \mainref{prop:ce-one-profile}. Apply
+\ref{lem:al-convert-dual}. This gives a full-class rule with
+infinite discrete support, so the case $a=-\infty$ (support
+contained in the compact set $S$) is impossible. We have therefore
+constructed a rule supported on $S_a$. The common-contact and
+finiteness assertions of part~(1) hold for every rule, by the
+last part of the conversion proof.
+
+For any rule on $S_b$, let $q=\max(\operatorname{supp}\mu\setminus S)$.
+This exists because the support is discrete without finite
+accumulation, bounded above and unbounded below, while $S$ is
+compact; also $q\le b$. If $\mu(S)>0$, a strict-site witness
+at any $v\ge q$ would give a strictly negative left side of
+(\ref{eq:al-endpoint-dual}) and a nonnegative right side.
+Thus $a\le q$. If $\mu(S)=0$, the rule is supported on
+$(-\infty,q]$. Were $q<a_1$, take $q<D<a_1$ and
+$F=(u-D)g_1$. By \ref{lem:al-seeds},
+$\int F=a_1-D>0$ and its single sign change at $D$ gives
+$L_F(y)\ge e^{Dy}\int F>0$ for $y\ge0$. Yet $F\le0$ on the
+support, a contradiction. In this case $q=b=a_1$ and again $a\le q$.
+The constructed rule on $S_a$ has $q\le a$, proving the attained
+minimum in (\ref{eq:al-strict-dual}).
+
+For a minimizing rule, it suffices to keep
+$F_0=\operatorname{supp}\mu\cap S\cap(a,\infty)$.
+This set is finite, and the rule is supported on
+$(-\infty,a]\cup F_0$. If $F_0\ne\emptyset$, a strict-site
+witness for $F_0$ at $v\ge a$ contradicts the rule as before,
+so $u_{\rm sh}(F_0)\le a$; monotonicity gives the reverse
+inequality. If $F_0=\emptyset$, the rule is supported on the
+ray $(-\infty,a]$, and the same test $(u-D)g_1$ rules out
+$a<a_1$. Thus $a=a_1=u_{\rm sh}(\emptyset)$.
+This proves part~(2), including finite determination of the strict
+cutoff, not of the weak cutoff.
+
+\emph{Terminal contacts (\ref{cor:al-strict-cutoff}) and the Hermite--Biehler specialization.}
+If $a<b$, every rule on $S_a$ must have $q=a\notin S$
+and $\mu(S)>0$. More generally, a strict witness at $a$ would
+force $\mu(S)=0$ for a minimizing rule, so $a=q=b=a_1$.
+At this one-level cutoff the optimizer is unique up to positive
+scale, namely $f_1$ (\mainref{ap:thmB}); strict attainment
+is therefore equivalent to $f_1<0$ on $S$. Conversely this
+condition on $f_1$ makes it a strict witness at $a_1$.
+When $a<b$, the contact at $a$ is an interior zero of the nonpositive ray
+of every optimizer, and hence is of even order with negative
+leading coefficient. At $b$, an optimizer must change sign
+from negative to positive: if nonpositive on a right
+neighbourhood it would extend the weak cutoff, and analyticity
+rules out vanishing on an interval. This gives the odd order
+and positive leading coefficient at $b$ in all cases.
+If $a=b$, every rule has $q=b$, giving the asserted atom and
+$b\notin S$. Conversely those conditions force $q=b$ for every
+rule. For any $v<b$, a rule on $S_v$ exists precisely when
+$v\ge a$, by the attained minimum. Such a rule must charge $S$
+since otherwise $q=b=a_1$.
+
+For the original $m-1$ HB sites, if $b<t_m$, take the
+positive-mass buffer of \ref{lem:airy-shell-buffer} at
+$v_0\in(b,t_m)$. It is nonpositive on $S_b$ and has positive
+integral; thus no rule can have only height zero.
+A gap $a<b$ for these sites implies $b<t_m$ by
+\mainref{thm:ce-canonical-iff}. For $a\le v<b\le a_1$ test
+$f_1$ in any rule supported on $S_v$: its integral is zero,
+$L_{f_1}(y)>0$ for $y>0$ by its single sign change, and
+$f_1\le0$ on $(-\infty,v]$. The strictly positive weighted
+integral must therefore come from some shell atom above $a_1$.
+\end{proof}
+
+\begin{result}[Tail moments and tangency orders]{Corollary}
+\label{cor:al-moment-rigidity}
+Let $H_*$ be any weak optimizer under the hypotheses of
+\ref{thm:al-endpoint-dual}, and take the active heights
+$\mathcal Y$ of any endpoint rule (possibly empty).
+If $\int |u|^k|H_*(u)|\,du<\infty$ for an integer $k\ge0$, then
+\[
+ \int u^j H_*(u)\,du=0,\qquad
+ L_{H_*}^{(j)}(y)=0\quad(y\in\mathcal Y,\ 0\le j\le k).
+\]
+In particular an optimizer cannot be Schwartz. Its first infinite
+absolute moment has an odd positive order $k_0$, and if an active height of the rule has a zero of order $2r$, then $k_0\le2r-1$.
+A double tangency at a height of the rule forces an infinite first absolute moment.
+Every optimizer has an odd-multiplicity zero at the terminal point
+$b$, with positive leading real Taylor coefficient.
+\end{result}
+\begin{proof}
+For $0\le j\le k$, the polynomial multiple $u^jH_*$ is in
+$\mathcal G$: it has the required polynomial Airy growth and
+is integrable, hence belongs to the full class by \mainref{ap:thmQ}(2).
+It vanishes on the dual support. Applying the full-class identity
+(\ref{eq:al-endpoint-dual}) gives
+\[
+ 0=\int u^jH_*+\sum_{y\in\mathcal Y}
+                       \lambda_y L_{H_*}^{(j)}(y).
+\]
+All terms are absolutely summable by \eqref{eq:al-full-sampling}.
+Induct on $j$, starting with \ref{thm:al-endpoint-dual}.
+Given vanishing of all lower derivatives, nonnegativity of
+$L_{H_*}$ on the positive axis forces its $j$-th derivative
+at an interior active height to be zero for odd $j$ and
+nonnegative for even $j$. At height zero the finite moment
+hypothesis gives the right Taylor expansion, so its first
+possibly nonzero moment, of order $j$, is nonnegative.
+Thus every term in the displayed equality is nonnegative,
+and each must vanish. This proves the induction.
+If all absolute moments were finite, all signed moments would
+vanish. As in \ref{lem:al-zero-height-gap}, the positive part
+has every exponential moment, and equality of even moments
+then gives the same property for the negative part by summing
+the $\cosh(\eta u)$ series. Analyticity at zero and uniqueness
+of the Laplace transform would force $H_*=0$.
+The first divergent moment has odd order by the negative-tail
+Taylor remainder argument of \ref{lem:al-zero-height-gap}, since
+all earlier moments vanish. The claimed bound in terms of
+the tangency multiplicity follows from the same induction.
+Finally $H_*(b)=0$, and it is nonpositive immediately to the
+left of $b$. If it were also nonpositive on a neighbourhood
+to the right, the same witness would extend the cutoff past
+$b$, contrary to maximality. Analyticity and nonvanishing
+give precisely the odd order and positive leading coefficient.
+\end{proof}

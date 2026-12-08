@@ -1,0 +1,10 @@
+PASS: rational pi enclosure
+PASS: 0.28 < xi* < 0.281
+PASS: Interval 1 (xi*, 1/2]: v*rho_inf < 0.40
+PASS: Interval 2 [1/2, 4/5]: v*rho_inf < 0.5010 (certified ub <= 0.500700)
+PASS: Interval 3 [4/5, 5/4]: v*rho_inf < 0.5495 (certified ub <= 0.549483)
+PASS: Interval 4 [5/4, inf): v*rho_inf < 0.5410 (certified ub <= 0.540717)
+PASS: mu_4 > 0.700 (lower bound 0.700173)
+PASS: Region-II margin 0.995^3 * 0.700 - 0.550 * 1.01 = 0.134052 >= 0.13
+PASS: Region-II margin 0.99 * 0.700 - 0.550 * 1.02 = 0.132000 >= 0.13
+ALL EXACT CHECKS PASS

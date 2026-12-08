@@ -1,0 +1,100 @@
+== [1] Exact SymPy algebraic, residue, and asymptotic identities
+PASS exact: K_sp(z, z) = 1
+PASS exact: K_sp(t, z) has triple zero at z = 0
+PASS exact: K_sp(t, z)/(t - z) = O(t^-2) at infinity (absolutely convergent against 1/log|y|)
+PASS exact: q_1(z)=16*z^3*(1-z)/(z+1)^4: triple zero at 0, q_1(1)=0, q_1'(1)=-1, bounded at inf
+PASS [arithmetic consistency of transcribed constants] Prop FCT.5(2): |C_Ai|*P_0/k == 1 and dv_hat/dL == beta_1/pi^2 == 1/c_s
+PASS [truncated-series identity] Prop FCT.5(1) Langer match: a_tilde - (-a_hat_P1) == O(q^4) [q^0..q^3 cancel identically for m truncated after tau^6 (series order 7), theta_eps cubic]
+PASS exact sign split: d_2^{*,+1} - d_2^{*,-1} == pi * A
+PASS exact 5x5 Chebyshev moment matrix det(A_5(0)) > 0 (exact rational) det=8.9284e-24
+PASS exact: phi_kill(z; a) = C(15,8)*(z/a)^8 + O(z^9)
+PASS exact: 1 - phi_kill(z; a) = C(15,7)*(a/z)^8 + O((a/z)^9)
+PASS exact: d/dz phi_kill(z; a) = 8*C(15,7)*a^8*z^7/(z+a)^16 (telescoped sum)
+PASS exact residue: int_0^inf Re(phi_kill(it))/t^2 dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf Re(phi_kill(it))/t^4 dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf Re(phi_kill(it))/t^6 dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf Re(phi_kill(it))/t^8 dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf t^0*(1-Re phi_kill(it)) dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf t^2*(1-Re phi_kill(it)) dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf t^4*(1-Re phi_kill(it)) dt = 0 (Res at -a = 0)
+PASS exact residue: int_0^inf t^6*(1-Re phi_kill(it)) dt = 0 (Res at -a = 0)
+PASS exact symbolic residue (m=1): int_0^inf th''(t)/t^3 dt == -pi/(2*(2m)!)*v^(2m+2)(0) Res_0=-36, v^(2m+2)=-72
+PASS exact symbolic residue (m=2): int_0^inf th''(t)/t^5 dt == -pi/(2*(2m)!)*v^(2m+2)(0) Res_0=324, v^(2m+2)=-7776
+PASS exact symbolic residue (m=3): int_0^inf th''(t)/t^7 dt == -pi/(2*(2m)!)*v^(2m+2)(0) Res_0=-3696, v^(2m+2)=-2661120
+PASS exact ERROR 1: paired L_tilde/(L-L1) and (L_tilde-L1*pk)/(L-L1) factorization
+PASS exact ERROR 2: (pi^2/36)*f'''(u)/f(u) leading == (u1^2-2*u2)/zeta^2 == -5*pi^2/(96*c^2*u^3)
+PASS exact ERROR 6: K_0 derivative gives relative term -(2/3)*c*L1*z in Psi_c(z)
+PASS exact N1: CFU Jacobian variation == (12/pi^2)*(th'/t^2 - 5/2 th/t^3) & model Y-jets
+PASS exact N1: divided inverse-chart equation (fct:cfu-div) & nonvanishing d/dR|_{R=0} = -d^2
+PASS exact N2: Morse 3rd-order stationary phase (c1=5/6, c2=205/72, c3=22715/1296) -> -5*pi^2/(96*c^2*u^3)
+PASS exact N3: R_cusp algebraic identity (eps0*s^2*h denominator split)
+PASS exact N3: q_tilde_lambda'(0) == -i/(2*(c+1)) & exact logarithmic derivative (fct:qtil-bnds)
+PASS exact CFU: M_sq(s;0) for H_* s^2 coeff
+PASS exact CFU: M_sq(s;0) for H_CE s^2 coeff
+PASS exact CFU (ERROR 5a): (m'(T)/(2m(T)))*(T')^2 == T'/s - T''/2 == T'(0)/s*(1+O(s^4)) and ZERO s^2 coeff
+PASS exact Airy: (P^2-Q^2)^2 + (2PQ)^2 == (P^2+Q^2)^2
+PASS exact curvature: (theta'(t)-theta_1)/m(t) - theta''(t)/m'(t) = O(t^2)
+PASS exact CE dual ratio: r_{h_hat}/r_CE = 1 - (pi^2/40)*tau^2 + O(tau^4) [= 1 - (3/10)*L + O(L^2)]
+PASS exact SymPy Lemma FCT.7(2): E_0(tau) P_9 & remainder power-counting (deg <= 15) n_ret=10, n_rem=105
+PASS exact exponent algebra (Lemma FCT.7(2)-(3), N4): max_k(k-2j<=3)==9, max_k(k-2j<=7)==21, high-freq IBP r=160,360 max_k_le3=9, max_k_le7=21
+PASS [arithmetic consistency] exponent budget: all threshold error exponents >= 3/4 > 2/3 min_exp=3/4
+
+== [2] High-precision analytic & real 5-moment compensator D_{tau_1} checks
+PASS exact 30-dps: G_0(w) = e^{-i*pi/4} int u^{-1/2} e^{-i(wu+u^3/12)} du == 2*pi^{3/2}*(Ai^2 - i*Ai*Bi) err_int=2.03e-31, G0'(a1)=0.000000+3.544908j
+PASS exact 30-dps (N3): regularized-branch Airy-square reference J_ref == 2^(2/3)*sqrt(pi)*c^(-1/6)*e^(..)*Ai(-v_ref)^2 err=1.48e-31
+PASS exact/grid (N5): |g_tan(t)+L_1| 3-region constants (Taylor<pi^2/60, compact>0.008, large-v>0.8) tay=0.00477, minK=0.00942, minLv=1.0257
+PASS exact 30-dps (ERROR 5b-c): int u^{3/2}.. == -G_0''(w) and retained-square has MINUS on gamma_1*Ai*Ai' err_u2=1.12e-30, err_en=0.00e+00
+PASS exact 30-dps (ERROR 3): Im g_D(i*tau) == -PV int v(t)/sinh(pi*(tau-t)) dt and g_D'(0) == th_D'(0) Im_diff=5.73e-07, d1_diff=0.00e+00
+PASS 5-moment D_0 (K_4=1): all 5 scaled odd moments vanish (< 1e-13) max_res=4.08e-15
+PASS 5-moment D_0 (K_4=1): cosine penalty converges as C_cos * tau_1^3 int_cos/tau1^3=['4.421e+06', '1.506e+06', '1.423e+06', '1.421e+06']
+PASS 5-moment D_0 (K_4=1): interior |g_D0(3/8)| converges as O(tau_1^3) |g_D0(3/8)|/tau1^3=[6129.8, 7961.0, 8548.7, 8705.9]
+PASS 5-moment D_0 (K_4=1): max|v_0| converges as O(tau_1^2) (<1 for tau_1 <= 0.005) max|v_0|/tau1^2=[11576.8, 11548.2, 11571.5, 11579.4], max|v_0|(0.005)=0.2893
+PASS 5-moment D_0 Hilbert transform: |th_{D0}(t)| = O(tau_1^{-9} t^{11}) on |t| <= tau_1 th/(tau1^-9 t^11) at u=0.2..0.8: ['4.714e-06', '4.857e-06', '5.179e-06', '5.681e-06']
+PASS real D_1 (v_1 = -Delta_curv) from 5-moment D_0: |v_1| = O(c^{-1} tau_1^{-3}) (fit err < 1e-4) fit_err=3.83e-06, (c*max|v_1|)*tau1^3=6.357e-02
+PASS finite-part cancellation diagnostic for H_* at a=0.1,0.05 (mpmath 30 dps) fp_exact=-4.74792906, diffs=['-1.929e-04', '-1.512e-06'], ratio=127.6
+PASS finite-part cancellation diagnostic for H_CE at a=0.1,0.05 (mpmath 30 dps) fp_exact=-0.01488684, diffs=['-1.618e-06', '-1.084e-08'], ratio=149.2
+PASS [num] O(a^8) rate: halving ratios increase towards 2^8 for H_* and H_CE (a=0.05..0.00625, 45 dps) ratios H_*=['178.3', '212.9', '230.8'], H_CE=['193.4', '221.8', '232.0']
+PASS 5-moment D_0: 1/L bump integral converges to fp_exact as O(tau_1) diffs=[1687.37, 344.91, 170.55, 86.07]
+PASS 5-moment D_0: 1/L^2 bump integral scales as O(tau_1^-1) tau1*I_2L=['1.741e+03', '8.838e+02', '9.035e+02', '9.178e+02']
+
+== [3] [numerical evidence only] Finite-c cross-checks
+  [const] theta3_m=0.894379821552389, d2_m=-0.263890169867, d2_p=0.843007353910
+PASS [num] odd asymptote F(3/8 + 20i) ~ i*pi/(c*log 20) (confirms why K_sp O(|t|^-2) is needed) c*log(20)*F(3/8+20i)=+0.152+2.804i (pi=3.142)
+  [num] K_sp split c= 1000 (a=0.120): c|F(3/8)|=61.90, c*F_+(1)=+23.604, c|F_-(0.5i)|=8.822, c|F_+(1-0.5i)|=23.646, c*beta_c=-8.263
+  [num] K_sp split c= 3000 (a=0.110): c|F(3/8)|=66.89, c*F_+(1)=+25.532, c|F_-(0.5i)|=9.433, c|F_+(1-0.5i)|=25.591, c*beta_c=-8.821
+  [num] K_sp split c=10000 (a=0.099): c|F(3/8)|=70.37, c*F_+(1)=+26.631, c|F_-(0.5i)|=9.771, c|F_+(1-0.5i)|=26.686, c*beta_c=-9.090
+PASS [num] convergent K_sp Cauchy splitting: F_+(1), F_-(0.5i), F_+(1-0.5i), beta_c scale as O(c^-1)
+PASS [num] negative regression: WITHOUT phi_kill, max|F(3/8+iy)| is >4x larger at c=3000 (O(c^-2/3)) H_*+kill=1.9894e-02, H_*_nokill=9.5390e-02, H_CE+kill=9.2420e-03
+  [num] inner-model eps=-1 c=  3000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.0570 (c^(2/3)*a=+4.966), WITH_kill T1-D5=+3.1922e-02 (|res|=1.5e-16)
+  [num] inner-model eps=-1 c= 10000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.1252 (c^(2/3)*a=+4.249), WITH_kill T1-D5=+2.2090e-03 (|res|=9.3e-17)
+  [num] inner-model eps=-1 c= 30000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.1383 (c^(2/3)*a=+4.208), WITH_kill T1-D5=-5.4216e-04 (|res|=8.5e-17)
+  [num] inner-model eps=-1 c=100000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.1520 (c^(2/3)*a=+4.212), WITH_kill T1-D5=-2.2704e-04 (|res|=6.5e-17)
+  [num] inner-model eps=-1 c=300000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.2573 (c^(2/3)*a=+4.227), WITH_kill T1-D5=-5.3563e-05 (|res|=1.1e-15)
+PASS [num] inner-model eps=-1 (e^-K4*t^4, no_kill): c*(T1-D5) consistent with d3 + d4*c^-1/3 on 30k..300k d3=+0.328, d4=-6.4, max_fit_dev=3.907e-02
+PASS [num] inner-model eps=-1 (e^-K4*t^4, WITH literal phi_kill): |T1-D5| at c=300k beats quintic >25x & < c^-3/4 |T1-D5|(300k)=5.36e-05 vs quintic=1.71e-03, c^-3/4=7.80e-05
+  [num] inner-model eps=+1 c=  3000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.1904 (c^(2/3)*a=+2.888), WITH_kill T1-D5=+2.9672e-02 (|res|=6.5e-17)
+  [num] inner-model eps=+1 c= 10000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.5866 (c^(2/3)*a=+2.786), WITH_kill T1-D5=+2.1484e-03 (|res|=5.8e-17)
+  [num] inner-model eps=+1 c= 30000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.7978 (c^(2/3)*a=+3.166), WITH_kill T1-D5=-5.0426e-04 (|res|=1.8e-17)
+  [num] inner-model eps=+1 c=100000 (e^-K4*t^4): no_kill c*(T1-D5)=+0.9569 (c^(2/3)*a=+3.502), WITH_kill T1-D5=-2.1445e-04 (|res|=9.1e-17)
+  [num] inner-model eps=+1 c=300000 (e^-K4*t^4): no_kill c*(T1-D5)=+1.1499 (c^(2/3)*a=+3.732), WITH_kill T1-D5=-4.9844e-05 (|res|=4.7e-16)
+PASS [num] inner-model eps=+1 (e^-K4*t^4, no_kill): c*(T1-D5) consistent with d3 + d4*c^-1/3 on 30k..300k d3=+1.424, d4=-19.9, max_fit_dev=3.806e-02
+PASS [num] inner-model eps=+1 (e^-K4*t^4, WITH literal phi_kill): |T1-D5| at c=300k beats quintic >25x & < c^-3/4 |T1-D5|(300k)=4.98e-05 vs quintic=1.71e-03, c^-3/4=7.80e-05
+  [num] REAL 5-mom D_0+D_1+th_D0+literal phi_kill eps=-1 c=1.6e9 (tau1=0.005, a=0.1710): T1-D5=+3.7101e-11, c*(T1-D5)=+0.0594, c^(2/3)*alpha=+4.527, |res|=2.9e-17
+  [num] REAL 5-mom D_0+D_1+th_D0+literal phi_kill eps=+1 c=1.6e9 (tau1=0.005, a=0.1710): T1-D5=+7.2062e-10, c*(T1-D5)=+1.1530, c^(2/3)*alpha=+4.532, |res|=2.5e-17
+PASS [num] REAL 5-mom D_0+D_1+th_D0+literal phi_kill eps=-1 at c=1.6e9 (single c, 4tau_1 truncation, K_4=1, D_alpha and th_D1 omitted): c|T1-D5| = O(1), |T1-D5| << c^-3/4 |T1-D5|=3.71e-11 vs quintic=9.78e-05, c^-3/4=1.25e-07
+PASS [num] REAL 5-mom D_0+D_1+th_D0+literal phi_kill eps=+1 at c=1.6e9 (single c, 4tau_1 truncation, K_4=1, D_alpha and th_D1 omitted): c|T1-D5| = O(1), |T1-D5| << c^-3/4 |T1-D5|=7.21e-10 vs quintic=9.78e-05, c^-3/4=1.25e-07
+  [sens] cutoff [2.0,2.95]tau_1 (upper 3tau_1), N=40000: c*(T1-D5) = +0.0515 (eps=-1), +1.1451 (eps=+1); max|res|=5.2e-17
+  [sens] cutoff [2.4,3.45]tau_1 (upper 3.5tau_1), N=40000: c*(T1-D5) = +0.0537 (eps=-1), +1.1474 (eps=+1); max|res|=3.6e-17
+  [sens] cutoff [2.8,3.95]tau_1, N=20000: c*(T1-D5) = +0.0600 (eps=-1), +1.1535 (eps=+1); max|res|=6.2e-17
+  [sens] cutoff [2.8,3.95]tau_1, N=80000: c*(T1-D5) = +0.0612 (eps=-1), +1.1549 (eps=+1); max|res|=4.9e-17
+  [sens] eps=-1: c*(T1-D5) over 5 settings in [+0.0515, +0.0612], spread 0.0097
+PASS [num] sensitivity eps=-1 at c=1.6e9 (cutoff position, N): c|T1-D5| < 5 for all settings (spread reported) spread=0.0097
+  [sens] eps=+1: c*(T1-D5) over 5 settings in [+1.1451, +1.1549], spread 0.0098
+PASS [num] sensitivity eps=+1 at c=1.6e9 (cutoff position, N): c|T1-D5| < 5 for all settings (spread reported) spread=0.0098
+PASS [num] Airy-window floor near a_2, a_3 (e^-K4*t^4, c=10000): Re(I_warp)*c^(1/6) >= -O(c^-1) (absorbed by eta_0) min*c^(1/6) at a2,a3=['+6.630e-05', '+1.404e-04']
+  [budget] 5-mom D_0 (K4=1, K1=1): C_cos=1.421e+06, C_tr=5.825, C_marg=1.255 => K_d=8.954e+05 (k=1.587401)
+PASS [num] asymptotic vacuum budget & K_d estimate from real 5-moment D_0 (K4=1, K1=1)
+PASS exact 30-dps Cauchy mass: int(I_osc^{H_*}-I_fl)dL == 0 and int(I_osc^{H_CE}-I_fl)dL == -(pi/2)*a_osc I_st=+1.30e-15, I_ce=-1.067317999553 vs -(pi/2)*a_osc=-1.067317999553
+PASS [grid check] A_CE(sigma) factors strictly positive on 4000-pt grid in (0, 3/8]
+
+ALL CHECKS PASSED in 137.28s

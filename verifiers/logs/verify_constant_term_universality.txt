@@ -1,0 +1,80 @@
+=== [1] Piece-4 constants from the definitions ===
+  [PASS] ell_mu(t)=f'(t)/t by numerical differentiation at t=0.3, mu=1/2,1
+  [PASS] ell_mu(t)=f'(t)/t by numerical differentiation at t=2.0, mu=1/2,1
+  [PASS] 2*ell_1 equals the Virasoro ell(q) of Theorem C4 at q=1.3
+  [PASS] 2*ell_1 equals the Virasoro ell(q) of Theorem C4 at q=4.0
+  mu=1/2: tau_1=0.412969957952780927  tau_3=2.44000392633737673
+  [PASS] closed form vs definition at mu=1/2  (|d tau_1|=5.7e-42, |d tau_3|=1.0e-27)
+  [PASS] v-integral form of tau_1 at mu=1/2
+  [PASS] discarded tau_3 integrand differs at mu=1/2  (old=-0.18511161 vs 2.4400039)
+  mu=1: tau_1=0.09917946064072454  tau_3=0.920696488638732725
+  [PASS] closed form vs definition at mu=1  (|d tau_1|=1.4e-42, |d tau_3|=7.6e-29)
+  [PASS] v-integral form of tau_1 at mu=1
+  [PASS] discarded tau_3 integrand differs at mu=1  (old=-0.05642068 vs 0.92069649)
+  mu=3/2: tau_1=0.0213749401768858485  tau_3=0.276762856211003544
+  [PASS] closed form vs definition at mu=3/2  (|d tau_1|=0.0, |d tau_3|=6.7e-28)
+  [PASS] v-integral form of tau_1 at mu=3/2
+  [PASS] discarded tau_3 integrand differs at mu=3/2  (old=-0.013608631 vs 0.27676286)
+  mu=2: tau_1=0.00432081222429047115  tau_3=0.0721623698730127298
+  [PASS] closed form vs definition at mu=2  (|d tau_1|=0.0, |d tau_3|=1.1e-29)
+  [PASS] v-integral form of tau_1 at mu=2
+  [PASS] discarded tau_3 integrand differs at mu=2  (old=-0.0029292584 vs 0.07216237)
+  mu=3: tau_1=0.000159470687973401015  tau_3=0.00386742265214874175
+  [PASS] closed form vs definition at mu=3  (|d tau_1|=0.0, |d tau_3|=6.1e-30)
+  [PASS] v-integral form of tau_1 at mu=3
+  [PASS] discarded tau_3 integrand differs at mu=3  (old=-0.00011554063 vs 0.0038674227)
+=== [2] H_3 jets and boundary moduli ===
+  [PASS] (1/4)(log H_3)'(0) = 1  ((1.0 - 3.45841136804e-53j))
+  [PASS] (1/24)(log H_3)'''(0) = 7/3  ((2.33333333333 + 4.27642353615e-50j))
+  [PASS] |H_3(iy)|=x^2/xi^2 and |H_3(e^{-i psi})|=|b_x|^2/xi^2  (1.07e-50)
+=== [3] Taylor coefficients of log G_outer^{(w,Q)} against (1.1) ===
+  [PASS] N=1 NS: g_1 and g_3 from the Schwarz integral  (g1 -0.8106798565 vs -0.8106798565; g3 2.1929925 vs 2.1929969)
+  [PASS] W_3: g_1 and g_3 from the Schwarz integral  (g1 0.7687396945 vs 0.7687396946; g3 5.8067546 vs 5.8067664)
+  [PASS] Q=1 (m=0), w=1: g_1 and g_3 from the Schwarz integral  (g1 -1.636619772 vs -1.636619772; g3 -2.6870087 vs -2.687011)
+  [PASS] Q=1 (m=0), w=2: g_1 and g_3 from the Schwarz integral  (g1 0.3633802276 vs 0.3633802276; g3 1.9796535 vs 1.9796557)
+  [PASS] Q=1 (m=0), w=3: g_1 and g_3 from the Schwarz integral  (g1 2.363380228 vs 2.363380228; g3 6.6463157 vs 6.6463223)
+=== [4] vacuum weight expansion (1.7) ===
+  [PASS] Q=1 (m=0), w=1: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.3  (values 0.17885, 0.17847, 0.17829)
+  [PASS] Q=1 (m=0), w=1: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.45  (values 0.079377, 0.079267, 0.079212)
+  [PASS] Q=1 (m=0), w=1: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.8  (values 0.025085, 0.025065, 0.025056)
+  [PASS] Q=1 (m=0), w=2: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.3  (values -0.29788, -0.29736, -0.2971)
+  [PASS] Q=1 (m=0), w=2: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.45  (values -0.13224, -0.13208, -0.13201)
+  [PASS] Q=1 (m=0), w=2: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.8  (values -0.041798, -0.04177, -0.041757)
+  [PASS] N=1 NS: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.3  (values 0.84477, 0.84273, 0.8417)
+  [PASS] N=1 NS: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.45  (values 0.72633, 0.72401, 0.72286)
+  [PASS] N=1 NS: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.8  (values 0.035213, 0.035294, 0.035334)
+  [PASS] W_3: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.3  (values 1.2658, 1.2545, 1.2489)
+  [PASS] W_3: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.45  (values 0.11973, 0.11932, 0.11912)
+  [PASS] W_3: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.8  (values -0.05912, -0.059054, -0.059021)
+  [PASS] W_4: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.3  (values 1.6664, 1.6675, 1.668)
+  [PASS] W_4: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.45  (values 1.3529, 1.3518, 1.3512)
+  [PASS] W_4: c~^2*(ratio-1-a_2/c~) bounded and stabilising at x=0.8  (values 0.28345, 0.28344, 0.28343)
+=== [5] constants for the five rows ===
+  Lambda_V = 9.12663402556469, A_opt = 0.276659704477792, c_1^Langer = 0.699041522029187
+  [PASS] A_opt = 0.2766597045
+  [PASS] c_1^Langer = 0.69904152203
+  family             g_1          g_3         c_0*         B_0*      gamma_0         d_2*        d_2c*
+  Virasoro  -1.438260851 -0.8456180074 -0.07133009934 -0.1808995197 -0.05137376081 -0.3462492832 -0.4384691846
+  N=1 NS    -0.8106798565  2.192996868 -0.04020541521 -0.2045595457 0.7573145245 -0.4126940408 -0.5510238931
+  U(1)xVir  0.5617391489  3.821048659 0.02785927829 -0.1912795624  1.048183668  -0.14920501 -0.333644813
+  W_3       0.7687396946  5.806766376 0.03812540593 -0.1810134348  1.604574687 -0.2512567313 -0.4356965343
+  W_4        2.976059182  12.46688561  0.147596729 -0.1811115321  3.262757399 -0.1568023758 -0.4334620803
+  [PASS] Virasoro row = Theorem C15 (c_0^*, gamma_0, d_2^*, B_0^*, d_{2,c}^*)
+  [PASS] N=1 NS closed forms: g_1 = 3-2/pi-8 sqrt2 xi, g_3 = 7-106/(9 pi)-8 sqrt2 xi/3, gamma_0
+  [PASS] U(1)^0 x Vir: g_1 = g_1(Vir)+2k, g_3 = g_3(Vir)+14k/3, gamma_0 shift 7 pi k/20
+  [PASS] U(1)^1 x Vir: g_1 = g_1(Vir)+2k, g_3 = g_3(Vir)+14k/3, gamma_0 shift 7 pi k/20
+  [PASS] U(1)^2 x Vir: g_1 = g_1(Vir)+2k, g_3 = g_3(Vir)+14k/3, gamma_0 shift 7 pi k/20
+  [PASS] U(1)^3 x Vir: g_1 = g_1(Vir)+2k, g_3 = g_3(Vir)+14k/3, gamma_0 shift 7 pi k/20
+  [PASS] Q=1, w=1: g_1 = 2w-3-2/pi, g_3 = (7/3)(2w-3)-10/(9 pi), c_0^* = alpha_tip g_1  (g_1=-1.63661977237, g_3=-2.68701098465, c_0^*=-0.0811676483174)
+  [PASS] Q=1, w=2: g_1 = 2w-3-2/pi, g_3 = (7/3)(2w-3)-10/(9 pi), c_0^* = alpha_tip g_1  (g_1=0.363380227632, g_3=1.97965568202, c_0^*=0.0180217293106)
+  [PASS] Q=1, w=3: g_1 = 2w-3-2/pi, g_3 = (7/3)(2w-3)-10/(9 pi), c_0^* = alpha_tip g_1  (g_1=2.36338022763, g_3=6.64632234868, c_0^*=0.117211106939)
+  [PASS] Q=1: w -> w+1 shifts g_1 by 2, g_3 by 14/3, c_0^* by xi_*/(2 sqrt2)
+  [PASS] Virasoro = (w=1, Q=1) + two mu=1 factors: g_1 = g_1(1,1)+2 tau_1(1), g_3 = g_3(1,1)+2 tau_3(1)
+  [PASS] W_3 closed form g_1 = 13 + 22/pi + 32 sqrt3/9 - 64 sqrt2 xi
+  [PASS] Lemma ctu.1 closed forms at mu=2: tau_1 = 2+4/pi+16 sqrt3/9-16 sqrt2 xi, tau_3 = 14/3-428/(9pi)+592 sqrt3/81-16 sqrt2 xi/3
+  [PASS] Lemma ctu.1 closed forms at mu=3: tau_1 = 2+4/pi+8(M14+M34)/pi-24 sqrt2 xi, tau_3 = 14/3-36004/(315pi)+968 M14/(45pi)+1544 M34/(21pi)-8 sqrt2 xi
+  [PASS] W_3 closed form g_3 = 91/3 - 130/pi + 1184 sqrt3/81 - 64 sqrt2 xi/3
+  [PASS] W_4 closed forms g_1 = 27+46/pi+64 sqrt3/9+16(M14+M34)/pi-160 sqrt2 xi, g_3 = 63-148238/(315pi)+2368 sqrt3/81+1936 M14/(45pi)+3088 M34/(21pi)-160 sqrt2 xi/3
+  [PASS] every row obeys d_2 = 2 c_0 c_1/A_opt - A_opt gamma_0 and B_0 = c_0 - c_vac/Lambda_V
+
+ALL CHECKS PASSED

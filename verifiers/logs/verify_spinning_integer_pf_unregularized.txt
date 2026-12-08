@@ -1,0 +1,29 @@
+[Check 1 (K29): base curvature and uniform third derivative]
+  OK K29 base: 448 cells; f''(0) < -119.92
+  OK K29 third derivative: 240 cells; f'''(D) < 562
+  OK K29: 688 cells, zero D-subdivisions; f''(D) < -117.672 < -117.6 => c_quad > 58.8
+  finite slit (260 coefficient cells): cost < 12.81
+  outer slit (40 finite + 100 scaled cells): cost < .32
+PASS M4_pf unregularised whole slit: D_s < 13.2 for 0<Delta<=.0038, 0<=delta<=Delta
+PASS M4_pf unregularised edge: W(u)<70*u for u>=2
+  weighted Wiener integral <70, kappa derivative coefficient <.65
+  finite c>=2 margin <.90 for u<=2.5; raw edge tail <.00015*Delta
+PASS M4_pf raw outer edge: 100 u-cells, 74 fixed radial chords each
+  integrated cost < .00165*Delta on u0>=1.45; no angle/Delta subdivisions
+core progress 0 1 23 0.050657679114865
+core progress 25 26 620 1.306944805646358
+core progress 50 51 1557 2.431829596967163
+core progress 75 76 2504 3.311133069213155
+core progress 100 101 3571 3.761115665633032
+core progress 125 126 5292 5.496505190780295
+core progress 150 154 7939 7.603357658327283
+core progress 175 179 9714 8.052836342657187
+core progress 200 204 11235 8.189262573973153
+core progress 225 229 12762 8.247467509940774
+core progress 250 254 14399 8.289569900846248
+core progress 275 279 16144 8.296723338325137
+core total 303 18398 8.308706797315123
+PASS M4_pf unregularised finite edge: D_e <8.4, 0<Delta<=.0038, 0<=delta<=Delta
+PASS recombination: finite edge <8.4*Delta^2, whole slit <13.2*Delta^2
+  outer edge <.00165*Delta; effective slope <= -4.2*Delta^2 <= -1.05e-8
+  throughout [.00005,.0038], no historical Check 4 numerical inputs

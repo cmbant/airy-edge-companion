@@ -1,0 +1,5 @@
+PASS M4_pf unregularised edge: W(u)<70*u for u>=2
+  weighted Wiener integral <70, kappa derivative coefficient <.65
+  finite c>=2 margin <.90 for u<=2.5; raw edge tail <.00015*Delta
+PASS M4_pf raw outer edge: 100 u-cells, 74 fixed radial chords each
+  integrated cost < .00165*Delta on u0>=1.45; no angle/Delta subdivisions

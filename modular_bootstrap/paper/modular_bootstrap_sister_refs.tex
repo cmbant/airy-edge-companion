@@ -1,0 +1,11 @@
+\newcommand{\importSisterArticle}{%
+  \IfFileExists{sign_uncertainty_core.aux}{\cftExternalLabels[P1-]{sign_uncertainty_core}}{%
+    \IfFileExists{../../sign_uncertainty/paper/sign_uncertainty_core.aux}{%
+      \cftExternalLabels[P1-]{../../sign_uncertainty/paper/sign_uncertainty_core}}{}}%
+  \IfFileExists{sign_uncertainty_supplement.aux}{\cftExternalLabels[P1S-]{sign_uncertainty_supplement}}{%
+    \IfFileExists{../../sign_uncertainty/paper/sign_uncertainty_supplement.aux}{%
+      \cftExternalLabels[P1S-]{../../sign_uncertainty/paper/sign_uncertainty_supplement}}{}}}
+
+  \importSisterArticle
+  
+

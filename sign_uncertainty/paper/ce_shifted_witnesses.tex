@@ -1,0 +1,72 @@
+
+\subsection{Shifted lifts of strict rational--Airy witnesses}
+\label{sec:ce-shifted}
+
+When the canonical witness $-G_N$ fails Laplace nonnegativity,
+\mainref{thm:ce-shell-gap} and \mainref{prop:ce-one-profile} force the
+Cohn--Elkies Airy-order coefficient strictly above the Hankel value $-t_m/\beta_1$.
+To bound the threshold from \emph{above} we lift strict
+rational--Airy witnesses $H_0\in\mathcal R_{\Ai}^{\mathrm{gen}}$ to
+Cohn--Elkies pairs. The lift uses no Hermite--Biehler structure: the
+prescribed sites enter only through strict signs of $H_0$ on a
+compact set of limiting shell coordinates.
+
+Recall from Section~\mainref{sec:u1c} that every
+$H_0\in\mathcal R_{\Ai}^{\mathrm{gen}}$ admits the representation
+(\mainref{e22})--(\mainref{e23}) away from its removable real poles.
+Writing $R_{00}(u)=\beta_+^{(00)}u^{-1}+O(u^{-2})$,
+$R_{01}(u)=O(u^{-2})$ and $R_{11}(u)=\beta_+^{(11)}u^{-2}+O(u^{-3})$
+as $u\to+\infty$ (so $\beta_+^{(00)}=-\beta_{00}$ and
+$\beta_+^{(11)}=\beta_{11}$ in (\mainref{e23})), positive-axis Airy
+asymptotics \cite[\S9.7]{DLMF} give
+\begin{equation}\label{eq:ce-beta-plus}
+ H_0(u)=\frac{\beta_+(H_0)}{4\pi}\,u^{-3/2}e^{-\frac43 u^{3/2}}
+        +O\bigl(u^{-2}e^{-\frac43u^{3/2}}\bigr)
+ \qquad(u\to+\infty),\qquad
+ \beta_+(H_0):=\beta_+^{(00)}+\beta_+^{(11)}.
+\end{equation}
+On the negative axis $u=-x\to-\infty$, the same asymptotics yield
+\begin{equation}\label{eq:ce-beta-minus}
+-H_0(-x)=\frac{x^{-3/2}}{\pi}\bigl(\beta_{00}(-H_0)\sin^2\vartheta(x)
++\beta_{11}(-H_0)\cos^2\vartheta(x)+O(x^{-1/2})\bigr),\quad
+\vartheta(x)=\tfrac23 x^{3/2}+\tfrac\pi4 .
+\end{equation}
+
+\begin{result}[Cohn--Elkies lift of strict shifted rational--Airy witnesses]{Theorem}
+\label{thm:ce-shifted-lift}
+Let $S\subset\mathbb R$ be compact, possibly empty. Suppose
+$H_0\in\mathcal R_{\Ai}^{\mathrm{gen}}$ is real and satisfies, for some real $u_*$:
+\begin{enumerate}
+\item[(a)] $\int_{\mathbb R}H_0(u)\,du=0$ and $H_0(s)<0$ for every $s\in S$.
+\item[(b)] The cutoff $u_*$ is either strict, with
+$-H_0(u)\ge c_0(1+|u|)^{-3/2}$ for all $u\le u_*$ and some $c_0>0$,
+or a simple first zero, with $H_0<0$ on $(-\infty,u_*)$,
+$H_0(u_*)=0<H_0'(u_*)$ and $-H_0(-x)\ge c_0(1+x)^{-3/2}$
+for all $x\ge |u_*|+1$.
+\item[(c)] $\beta_+(H_0)>0$ in \eqref{eq:ce-beta-plus}, and
+$\mathscr L_y(H_0)\ge0$ for every $y>0$ (tangential zeros of even multiplicity allowed).
+\end{enumerate}
+Then there are $K_{\mathrm{lift}}>0$ and $c_\star\ge2$ such that for every real
+$c\ge c_\star$ there is a Cohn--Elkies Hankel pair $(h_c,\widehat h_c)$, depending
+only on $c$ and $H_0$ (not on the shells or their offsets), with both members $O(\Delta^{-c}(\log\Delta)^{-3/2})$ at infinity,
+$h_c(0)=\widehat h_c(0)>0$, $\widehat h_c(\Delta)>0$ for all $\Delta\ge0$, and
+\begin{equation}
+ h_c(\Delta)<0\qquad
+ \Bigl(\Delta\ge\frac{c}{\pi^2}-\frac{u_*}{\beta_1}c^{1/3}+K_{\mathrm{lift}}\Bigr).
+\end{equation}
+Moreover, if the compact sets $S^{(c)}\to S$ in Hausdorff distance
+(or $S^{(c)}=S=\emptyset$), then $h_c<0$ on
+$E_c=\{c/\pi^2-(s/\beta_1)c^{1/3}:s\in S^{(c)}\}$ for all large $c$.
+The conclusion holds uniformly for $S^{(c)}$ contained in a sufficiently small fixed
+neighbourhood of $S$. In particular, finite prescribed sites with $o(c^{1/3})$
+offsets are allowed, uniformly when the offsets are bounded.
+Consequently,
+for such shells,
+\begin{equation}\label{eq:ce-shifted-ub}
+ \frac{(R_d^{\rm CE})^2}{2}
+ \le\frac{d}{2\pi^2}-\frac{u_*}{\beta_1}\Bigl(\frac d2\Bigr)^{1/3}+K_{\mathrm{lift}}
+ \qquad(d=2c\ \text{large}).
+\end{equation}
+\end{result}
+
+The proof is in Section~\ref{sec:ce-lift-proofs}.

@@ -1,0 +1,29 @@
+(1) constants
+  b''(sigma_*) = 1.3118570095, q = 0.6559285047, K = 2.6496890479, beta = 1.5806563099
+  L(xi_*) = 0.5875823913, e^(-4 pi xi_*) = (sqrt2-1)^4 = 0.0294372515, kappa_0 = 0.0916941895
+  [ok] avg of log(1/|y|) over unit disc = log 2 + 1/2 (1.1931471806)
+  [ok] K = 2.6497 
+(2) tip map and edge mass at complex points
+  Im z / (sqrt(eps/q) Re sqrt(-zeta)) in [0.9681, 1.0230] (246 points)
+  |z - sigma_*| / (sqrt(eps/q) |zeta|^(1/2)) in [0.9848, 1.0123]; max (1-m)/Im z = 1.1257
+  [ok] Im z_b = sqrt(eps/q) Re sqrt(-zeta) (1 + O(sqrt(eps|zeta|))) 
+  [ok] |z_b - sigma_*| = sqrt(eps|zeta|/q) (1 + O(sqrt(eps|zeta|))) 
+  [ok] 1 - m_b <= 1.2 Im z_b on eps|zeta| <= 0.005 
+(3) c'(U+L)(xi_* + eps zeta) - H(zeta)
+  max |c'(U+L) - H| / (eps |zeta|^(5/2)) = 0.2943
+  [ok] c'(U+L) = H + O(eps |zeta|^(5/2)), constant <= 0.5 
+  [ok] H(-s) = -K s^(3/2) (lobe side), H = 0 on s > 0 
+(4) Cardy weight at complex b
+  max c' |V/as(c'L(b)) - (1-e^(-4 pi b))^2| = 0.715;  max |W/(kappa_c e^(c'L(b))) - 1| / (eps(1+|zeta|)) = 2.247
+  [ok] V(t(b)) = as(c'L(b)) [(1-e^(-4 pi b))^2 + O(1/c')], constant <= 3 
+  [ok] W = kappa_c e^(c'L(b)) (1 + O(eps(1+|zeta|))) 
+(5) entropy of slit harmonic measure at complex points
+  S - [log(1/y) + log(1/|z-sigma_*|)] in [-3.187, -1.228] (20 points); 2 log(1/y) - S up to 9.75
+  [ok] S(b) <= log(1/y) + log(1/|z_b - sigma_*|) + 0 
+  [ok] the 2 log(1/y) bound loses more than 8 near the band 
+(6) elementary inequalities
+  [ok] d(zeta) >= |Im zeta|/2 (20000 random points) 
+  [ok] d(zeta) >= |zeta|/sqrt2 for Re zeta <= 0 
+  [ok] |H(a)-H(b)| <= (3K/2) max(|a|,|b|)^(1/2) |a-b| (max ratio 1.000)
+  [ok] avg_{D(zeta0,r)} log+(1/d) <= log(4/r) + 1/2 (worst excess 0.499)
+ALL CHECKS PASS

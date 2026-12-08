@@ -1,0 +1,219 @@
+\section{Blow-up of weakly feasible functionals at the tip}\label{bl:sec}
+\emergencystretch=3em
+
+This section proves \ref{bl:T}: for large effective central charge $\tilde c$, the weakly feasible odd test functions, viewed at the tip $b=\xi_*$ of the slit strip on the scale $\varepsilon=\tilde c^{-2/3}$, form a normal family whose limits are real entire functions of Airy type, with growth $e^{H(\zeta)}$ and at most a $(1+|\zeta|)^{1/2}$ loss. These limits are the input of the Airy threshold and quadrature theorems (\ref{lam:thmB} and~\ref{ap:thmQ}), and through them of the rigidity theorem (\ref{rig:R}) and the two-level theorem (\ref{gt:2.1}). The abstract blow-up argument (uniform tails, compactness, slope) is the fold-tip theorem of Paper~I (\ref{P1-ft:FT}, \ref{P1-ft:L1}, \ref{P1-ft:L2}), whose local hypotheses \ref{ft:PP} verifies for every fixed weight. What is proved here is what that theorem does not contain: the tip-map lemmas (Section~\ref{bl:s-lem}), which are independent of the weight and are also used in the spin estimates, and the refined form of the limit on the scale $\zeta$ (Section~\ref{bl:s-stmt}: the sharp growth bound, the exact mass identities and the escaping mass), proved in Sections~\ref{bl:s-i}--\ref{bl:s-rest}.
+
+\medskip\noindent The setting is the fixed-weight setting $(H_w)$ of Section~\ref{n1:sec} of the article (see \ref{n1:L4} and \ref{ctu:main}): fix an integer $w\ge 1$ and a positive product $Q(q)=\prod_{\ell=1}^m(1-q^{\mu_\ell})=\sum_r c_r q^r$ with $m\ge 0$ and $\mu_\ell>0$ (including $m=0$, $Q\equiv 1$, with $S:=\sum_{\ell=1}^m\mu_\ell=0$). Let $\tilde c>0$, $a:=\tilde c/12$, $t:=\Delta-a$, $V(t)=V_{w,Q}(t):=\sum_r c_r K_{a-r}^{(w)}(t)$ with $K_\alpha^{(w)}(t)=(t/\alpha)^{(w-1)/2}I_{w-1}(4\pi\sqrt{\alpha t})$, and let $\overline{\mathcal A}_w$ be the Hankel-odd class of Section~\ref{vlo:secJ1} and \ref{n1:L4} with $M=M[g]=\int_0^\infty|g|V\,dt$ and $g_{\mathrm{vac}}:=\sum_r c_r g(-a+r)=-2\pi\int_0^\infty gV\,dt$. Spinless Virasoro is the special case $w=1$, $Q(q)=(1-q)^2$, $\tilde c=c'=c-1$, $\overline{\mathcal A}_1=\overline A$. The slit strip $D_*$, conformal map $\mathcal B$, harmonic measure $\omega_b$, and extremal potential $U$ of \ref{vlo:Gap} are independent of $(w,Q)$, as are $\xi_*=\operatorname{arcsinh}(1)/\pi$, $\bar\xi=\xi_*^2/3$, $L(b):=(2\pi/3)b$, $K=\tfrac89\sqrt{2\sqrt2\,\pi}\simeq2.6497$, $\beta=(3K/4)^{2/3}\simeq1.58066$, $H(\zeta):=-K\operatorname{Re}(-\zeta)^{3/2}$ (principal branch, cut $\zeta>0$), and $d(\zeta):=|\zeta|^{1/2}\operatorname{Re}\sqrt{-\zeta}$. Put $\varepsilon:=\tilde c^{-2/3}$, $b=\xi_*+\varepsilon\zeta$, $t(b)=\tilde c b^2/3$, and $G(b)=g(t(b))$.
+
+\subsection{Statement}\label{bl:s-stmt}
+
+For $g\in\overline{\mathcal A}_w$, $g\not\equiv0$, and $\tilde c\ge\tilde c_0$ (the threshold of \ref{n1:L4}) put, for $\zeta$ in the strip $|\operatorname{Im}\zeta|<1/(2\varepsilon)$,
+\[
+\Phi_{\tilde c}(\zeta):=\frac{\varepsilon\,(2\tilde c b/3)\,V(t(b))\,G(b)}{M[g]},\qquad b=\xi_*+\varepsilon\zeta.
+\]
+Since $w\ge 1$ is an integer, each $K_\alpha^{(w)}(t)=(2\pi t)^{w-1}\sum_{k\ge 0}(4\pi^2\alpha t)^k/(k!\,\Gamma(k+w))$ is \textbf{entire} in $t$, so the finite sum $V(t)=\sum_r c_r K_{a-r}^{(w)}(t)$ is \textbf{entire} in $t$ (\ref{n1:L4}(b)), and $W(b):=\varepsilon(2\tilde c b/3)V(\tilde c b^2/3)$ is entire and odd in $b$; $G$ is even and holomorphic on the open strip $|\operatorname{Im}b|<\tfrac12$ (\ref{n1:L4}(a)). So $\Phi_{\tilde c}$ is holomorphic on $\{|\operatorname{Im}\zeta|<1/(2\varepsilon)\}$, real on the real axis, and not entire; the limit will be.
+
+\paragraph{Why this normalization.} (a) With $dt=(2\tilde c b/3)\varepsilon\,d\zeta$ the real-axis integrals are exact, $\int_{b>0}|\Phi_{\tilde c}|\,d\zeta=M[g]/M[g]=1$ and $\int_{b>0}\Phi_{\tilde c}\,d\zeta=\int_0^\infty gV\,dt/M=-g_{\mathrm{vac}}/(2\pi M)$ (by the Hankel vacuum identity of \ref{n1:L4}(a)); $\operatorname{sign}\Phi_{\tilde c}=\operatorname{sign}g$ on the window $b>0$ (i.e.\ $s>-\xi_*/\varepsilon$) as $V>0$ for $t>0$ (\ref{n1:L4}(b)). Since $W$ is odd and $G$ even in $b$, $\Phi_{\tilde c}$ is odd under $b\mapsto-b$, so the half-line $b<0$ carries a second copy of mass $1$. For real-axis integration only we extend the restriction to $b>0$ by $0$ to $s\le-\xi_*/\varepsilon$ ($b\le0$), retaining the notation $\Phi_{\tilde c}$ for this real function inside such integrals; the holomorphic function on the strip remains unchanged. (b) The alternative $\kappa_{\tilde c}G\,e^{\tilde c L(b)}/M$, $\kappa_{\tilde c}:=\tilde c^{-1/6}\kappa_0^{(w,Q)}$, $\kappa_0^{(w,Q)}=(2\xi_*/3)(2\xi_*)^{w-1}Q(e^{-4\pi\xi_*})(2\pi L(\xi_*))^{-1/2}$ ($L(\xi_*)=\tfrac23\operatorname{arcsinh}1$; for spinless Virasoro, $w=1$ and $Q(e^{-4\pi\xi_*})=(1-(\sqrt2-1)^4)^2$, giving $\kappa_0=0.0916942$), equals $\Phi_{\tilde c}\,(1+O_{w,Q}(\varepsilon(1+|\zeta|))+O_{w,Q}(1/\tilde c))$ locally uniformly (\ref{n1:L4}(f)) but has none of the exact identities of (a).
+
+\begin{result}[blow-up of weakly feasible functionals at the tip]{Proposition}\label{bl:T}
+Fix $(w,Q)$ in setting $(H_w)$ (integer $w\ge 1$, $Q(q)=\prod_{\ell=1}^m(1-q^{\mu_\ell})$ with $m\ge 0$ and $\mu_\ell>0$, including $m=0$, $Q\equiv 1$). Let $\tilde c_j\to\infty$ and $g_j\in\overline{\mathcal A}_w$ be weakly feasible ($g_j\not\equiv0$: $g_{\mathrm{vac}}(g_j)\ge0$ and $g_j\ge0$ on some $[T,\infty)$), and write $\Phi_j:=\Phi_{\tilde c_j}[g_j]$, $\varepsilon_j:=\tilde c_j^{-2/3}$; in real-axis integrals of $\Phi_j$ we use the zero extension of the physical window $s>-\xi_*/\varepsilon_j$ ($b>0$), as in paragraph (a) above. Local uniform convergence on $\C$ refers instead to the original holomorphic functions on the strips $|\operatorname{Im}\zeta|<1/(2\varepsilon_j)$, which exhaust $\C$; on every fixed compact real interval the two versions agree for large $j$. Let $t_1(g_j):=\inf\{T\ge0:g_j\ge0\text{ on }[T,\infty)\}$ be the least threshold, $x_1(g_j):=(3t_1(g_j)/\tilde c_j)^{1/2}$ (so $g_j\ge0$ on $[t_1,\infty)$ by continuity, and $g_j(t_1)=0$ if $t_1>0$), and suppose $s_1(\tilde c_j):=\varepsilon_j^{-1}(x_1(g_j)-\xi_*)$ is bounded above. Weak feasibility is used at this infimum: $g_{\mathrm{vac}}\ge0$ and $g_j\ge0$ on $[t_1,\infty)$. Then $s_1(\tilde c_j)$ is bounded (below by $-R_0(w,Q)$ for large $j$, see Section~\ref{bl:s-rest}: this is $t_1\ge\bar\xi\tilde c_j-C\tilde c_j^{1/3}$), and along a subsequence $s_1(\tilde c_j)\to s_1^*\in\R$ and $\Phi_j\to\Phi$ locally uniformly on $\C$, where $\Phi$ is a real entire function with:
+\begin{itemize}
+\item \textbf{(i)} [growth] $|\Phi(\zeta)|\le C_\Phi(1+|\zeta|)^{1/2}e^{H(\zeta)}$ on $\C$ ($C_\Phi$ depending only on $(w,Q)$). More precisely $\log|\Phi(\zeta)|\le H(\zeta)+\operatorname{avg}_{D(\zeta,r)}(-\log d)+C$ with $r=\tfrac12(1+|\zeta|)^{-1/2}$, hence $|\Phi(\zeta)|\le Ce^{H(\zeta)}\bigl(1+\min\{(1+|\zeta|)^{1/2},1/|\operatorname{Im}\zeta|\}\bigr)$ everywhere, and $|\Phi(\zeta)|\le Ce^{H(\zeta)}/|\zeta|$ on the sector $|\arg(-\zeta)|\le 2\pi/3$, $|\zeta|\ge 8$ (with $C$ depending only on $(w,Q)$).
+\item \textbf{(ii)} $\int_\R|\Phi|\le 1$.
+\item \textbf{(iii)} $\Phi\ge 0$ on $[s_1^*,\infty)$, and $\Phi(s_1^*)=0$.
+\item \textbf{(iv)} $\int_\R\Phi=-\gamma-m_{\mathrm{esc}}\le 0$, where $\gamma:=\lim g_{\mathrm{vac}}(g_j)/(2\pi M_j)\ge 0$ and $m_{\mathrm{esc}}:=\lim_{R\to\infty}\lim_j\int_{s>R}\Phi_j\ge 0$ (positive band mass leaving every window; both limits exist along a further subsequence).
+\item \textbf{(v)} $\int_\R\Phi_-\ge\tfrac12$ (so $\int\Phi_+\le\tfrac12$ and $\Phi\not\equiv0$); the half-mass lies in the window: $\int_{-\xi_*/\varepsilon_j<s<-R}|\Phi_j|\le\eta(R)+o(1)$ as $j\to\infty$, with $\eta(R):=C_0\int_R^\infty\lambda^{-1}e^{-K\lambda^{3/2}}\,d\lambda\to 0$ ($C_0$ the $(w,Q)$-dependent envelope constant of \ref{ft:PP}).
+\item \textbf{(vi)} In $u=-\beta\zeta$, $f(u):=\Phi(-u/\beta)$ belongs to $\mathcal G_{1/2}$ ($|f|\le C(1+|u|)^{1/2}e(u)$, $f\in L^1$, $f$ real entire, $e^{H(\zeta)}=e(u)$), $f\not\equiv0$, $f\ge0$ on $(-\infty,-\beta s_1^*]$, $\int f\le 0$. $\Phi$ has order at most $3/2$.
+\end{itemize}
+The conclusions also hold along any thresholds $T_j\ge t_1(g_j)$ at which $g_j\ge0$ on $[T_j,\infty)$ and $s(T_j):=\varepsilon_j^{-1}((3T_j/\tilde c_j)^{1/2}-\xi_*)$ is bounded above (e.g.\ $T_j\le t_2$ in a two-level argument), except that (iii) and (vi) are then stated at a limit point $s^*\ge s_1^*$ of $s(T_j)$: $\Phi\ge0$ on $[s^*,\infty)$ (as $s_1(\tilde c_j)\le s(T_j)$ is bounded above, and the sign statements follow from those for $t_1$). The equation $\Phi(s^*)=0$ is asserted only at $s_1^*$, the limit of the least thresholds: at $T_j>t_1(g_j)$ the function $g_j$ need not vanish, so $\Phi(s^*)=0$ is asserted only at $s_1^*$.
+\end{result}
+
+\subsection{Three lemmas on the tip}\label{bl:s-lem}
+
+The slit-strip geometry and \ref{bl:T1}, \ref{bl:T2} and~\ref{bl:T4} below are independent of $(w,Q)$. Let $\mathcal B(z)=\frac1{2\pi}\log\bigl((z-1)/(z(z+1))\bigr)$ be the slit-strip map of \ref{vlo:Gap}, $\sigma_*=1-\sqrt2$, $z_b\in\mathbb H$ the preimage of $b\in D_*$ (the slit strip), $y:=\operatorname{Im}z_b$, $e:=\operatorname{Re}z_b-\sigma_*$,
+\[
+q:=\tfrac12\mathcal B''(\sigma_*)=\frac{\sqrt2}{2\pi\sigma_*(\sigma_*^2-1)}=0.655929\qquad(\text{so }\mathcal B(\sigma_*+w)=\xi_*+qw^2+\cdots).
+\]
+$C$ and $\rho_1$ denote absolute constants.
+
+\begin{result}[tip map]{Lemma}\label{bl:T1}
+For $\zeta\in\C\setminus[0,\infty)$ with $\varepsilon|\zeta|\le\rho_1$: with $v:=i\varepsilon^{1/2}\sqrt{-\zeta}$, $z_b=\sigma_*+\psi(v)$, $\psi(v)=v/\sqrt q+O(v^2)$ analytic with real coefficients, and
+\[
+\begin{aligned}
+y&=\sqrt{\varepsilon/q}\,\operatorname{Re}\sqrt{-\zeta}\,\bigl(1+O(\sqrt{\varepsilon|\zeta|})\bigr),\\
+|z_b-\sigma_*|&=\sqrt{\varepsilon|\zeta|/q}\,\bigl(1+O(\sqrt{\varepsilon|\zeta|})\bigr),\\
+y\,|z_b-\sigma_*|&=\tfrac{\varepsilon}{q}\,d(\zeta)\bigl(1+O(\sqrt{\varepsilon|\zeta|})\bigr).
+\end{aligned}
+\]
+\end{result}
+
+\begin{proof}
+$\mathcal B$ is analytic near $\sigma_*$ ($\sigma_*\notin\{0,\pm1\}$), $\mathcal B(\sigma_*+w)-\xi_*=\sum_{k\ge2}\beta_kw^k$ with real $\beta_k$, $\beta_2=q>0$, so it equals $(\sqrt q\,w\varphi(w))^2$ with $\varphi$ real-analytic, $\varphi(0)=1$. Let $\psi$ invert $w\mapsto\sqrt q\,w\varphi(w)$; then $\mathcal B(\sigma_*+\psi(v))=\xi_*+v^2$. For $v=i\varepsilon^{1/2}\sqrt{-\zeta}$ we have $v^2=\varepsilon\zeta$ and $\operatorname{Im}v=\varepsilon^{1/2}\operatorname{Re}\sqrt{-\zeta}>0$, so $\operatorname{Im}\psi(v)>0$ for small $|v|$, and by uniqueness of the preimage in $\mathbb H$ (\ref{vlo:Gap}, slit-map inversion) $z_b=\sigma_*+\psi(v)$. Since $\psi$ has real coefficients, $\operatorname{Im}\psi(v)=\sum\psi_k\operatorname{Im}v^k$ and $|\operatorname{Im}v^k|\le k|v|^{k-1}|\operatorname{Im}v|$ ($|\sin k\theta|\le k|\sin\theta|$), so $\operatorname{Im}\psi(v)=(\operatorname{Im}v/\sqrt q)(1+O(|v|))$. Finally $|\psi(v)|=|v|(1+O(|v|))/\sqrt q$. $\qed$
+\end{proof}
+
+\begin{result}[blow-up of the potential]{Lemma}\label{bl:T2}
+With $A$ real-analytic, $A(0)=1$, for $\varepsilon|\zeta|\le\rho_1$ and $\zeta\notin[0,\infty)$,
+\[
+\tilde c(U+\operatorname{Re}L)(\xi_*+\varepsilon\zeta)=\operatorname{Re}\bigl[-K(-\zeta)^{3/2}A(\varepsilon\zeta)\bigr]=H(\zeta)+O(\varepsilon|\zeta|^{5/2}).
+\]
+\end{result}
+
+\begin{proof}
+On $D_*$, $U+(2\pi/3)\operatorname{Re}b=U_0+\operatorname{Re}\Psi$, $\Psi(b)=(2\pi/3)b-i(4\pi/3)\int_0^b p$, $p=\frac1\pi\operatorname{arcsinh}(-i\sinh\pi b)$ (\ref{vlo:Gap}), and $\Psi'=(2\pi/3)(1-2ip)$. With $\tau:=\sinh\pi b-1$ ($\tau'(\xi_*)=\pi\cosh\pi\xi_*=\pi\sqrt2$) and $\operatorname{arcsinh}(-iw)=-i\arcsin w$, $1-2ip=(2/\pi)\arccos(1+\tau)=(2/\pi)\sqrt{-2\tau}\,F(\tau)$, $F$ analytic, $F(0)=1$ ($\arccos(1-s)=\sqrt{2s}(1+s/12+\cdots)$); the cut $\tau>0$ is the slit ($\sinh\pi b$ real and $>1$ iff $b$ real $>\xi_*$).
+Thus $\Psi'(b)=(4/3)(2\sqrt2\pi)^{1/2}(\xi_*-b)^{1/2}\Theta(b-\xi_*)$, $\Theta$ analytic, $\Theta(0)=1$. Integrating from $\xi_*$, where $U+L=0$ (tip on the slit), gives $\Psi(b)-\Psi(\xi_*)=-K(\xi_*-b)^{3/2}A(b-\xi_*)$ with $K=(8/9)(2\sqrt2\pi)^{1/2}$.
+With $b-\xi_*=\varepsilon\zeta$ and $\tilde c\varepsilon^{3/2}=1$ the claim follows. $\qed$
+\end{proof}
+
+\paragraph{Slit-strip geometry.} For $b\in D_*$, $z=z_b\in\mathbb H$ is its preimage under the slit-strip map $\mathcal B$ of \ref{vlo:Gap}, $y=\operatorname{Im}z$, $e:=\operatorname{Re}z-\sigma_*$ ($\sigma_*=1-\sqrt2$), $\omega'=\omega_b'$ is the slit density of harmonic measure (both lips added; the Cauchy kernel at $z_b$ pushed forward by $\mathcal B$, \ref{vlo:Gap}), $m=m_b=\omega_b(\text{slits})$, and $\rho_0:=0.1$.
+
+\begin{result}[entropy and edge mass at a complex point]{Lemma}\label{bl:T4}
+Let $b\in D_*$ with $|z_b-\sigma_*|\le\rho_0$ ($\rho_0=0.1$) and let $S(b):=\int_{|\tilde x|\ge\xi_*}\omega_b'\log^+\omega_b'\,d\tilde x$. Then
+\[
+S(b)\le\log(1/y)+\log\bigl(1/|z_b-\sigma_*|\bigr)+C,\qquad 1-m_b\le Cy\quad(m_b\text{ the slit mass}).
+\]
+\end{result}
+
+\begin{proof}
+\emph{Entropy.} \emph{Left slit.}
+The left-slit preimages are $\sigma>1$. The explicit boundary map
+$\mathcal B(\sigma)=(2\pi)^{-1}\log((\sigma-1)/(\sigma(\sigma+1)))$
+has a single nondegenerate fold at $\sigma_+=1+\sqrt2$.
+As $\operatorname{Re}z\in[-0.52,-0.31]$, its Poisson kernel is bounded by
+$Cy/(1+\sigma^2)$ there. The slit density, obtained by summing over
+the two preimages of $x$, is bounded by
+$C(|x|-\xi_*)^{-1/2}$ near the fold, and by
+$Ce^{-2\pi|x|}$ for $x\to-\infty$; these follow directly from the
+simple zero of $\mathcal B'(\sigma_+)$ and the expansions of $\mathcal B(\sigma)$
+at $\sigma=1,\infty$. Hence
+$\int_{\mathrm{left\ slit}}\omega'\log^+\omega'\,dx\le C$
+uniformly in $z$, with no entropy lemma from Ref.~\cite{hexagon-spinless}.
+
+\emph{Right slit.} Write $\tilde x=\mathcal B(\sigma)$, $\sigma\in(-1,0)$, and let $\tilde\sigma$ be the other preimage of $\tilde x$ (the fold). Then $\omega'(\tilde x)=P(\sigma)J(\sigma)+P(\tilde\sigma)J(\tilde\sigma)$, with $P$ the Poisson kernel of $\mathbb H$ at $z$ and $J=1/|\mathcal B'|$. Three facts:
+\begin{itemize}
+\item $P\le 1/(\pi y)$.
+\item $J(\sigma)\le 2.61/|\sigma-\sigma_*|$ on $(-1,0)$ directly:
+the inverse Jacobian is
+\[
+ J(\sigma)=\frac{2\pi|\sigma(\sigma^2-1)|}
+     {|\sigma-\sigma_*||\sigma-(1+\sqrt2)|}
+ \le\frac{2\pi}{1+\sqrt2}
+      \frac1{|\sigma-\sigma_*|}
+ <\frac{2.61}{|\sigma-\sigma_*|}.
+\]
+Here $|\sigma(\sigma^2-1)|\le1$ and
+$|\sigma-(1+\sqrt2)|\ge1+\sqrt2$.
+\item $|\tilde\sigma-\sigma_*|\ge|\sigma-\sigma_*|/\sqrt2$ on $(-1,0)$. For $\mathcal B(\sigma)=(2\pi)^{-1}\log\bigl((1-\sigma)/((-\sigma)(1+\sigma))\bigr)$ (\ref{vlo:Gap}; the boundary values on $(-1,0)$) the fold involution on $(-1,0)$ is $\tilde\sigma=(1+\sigma)/(\sigma-1)$, fixing $\sigma_*$. Since $1+\sigma_*=2-\sqrt2=-\sqrt2\,\sigma_*$, one has $\tilde\sigma-\sigma_*=-\sqrt2(\sigma-\sigma_*)/(1-\sigma)$, so $|\tilde\sigma-\sigma_*|/|\sigma-\sigma_*|=\sqrt2/(1-\sigma)\in(1/\sqrt2,\sqrt2)$ .
+\end{itemize}
+Hence, as $y\le|z-\sigma_*|\le 1$, $\log^+\omega'\le\log(1/y)+\log^+(1/|\sigma-\sigma_*|)+C$ and, as $\int_{\R}P\,d\sigma=1$,
+\[
+\int\omega'\log^+\omega'\,d\tilde x=\sum_{\text{lips}}\int P(\sigma)\log^+\omega'(\mathcal B(\sigma))\,d\sigma\le\log(1/y)+\int_{\R}P(\sigma)\log^+\frac{1}{|\sigma-\sigma_*|}\,d\sigma+C.
+\]
+Write $u:=\sigma-\sigma_*$ and $\rho:=\max(y,|e|)\in[|z-\sigma_*|/\sqrt2,|z-\sigma_*|]$; since $\rho\le1$, $\log^+(1/|u|)\le\log(1/\rho)+\log^+(\rho/|u|)$, and $P(\sigma)=y/(\pi((u-e)^2+y^2))$.
+If $|e|\le y$: $u^2\le 2(u-e)^2+2y^2$, so $u^2+y^2\le 3((u-e)^2+y^2)$ and $P\le 3\,\mathcal C_y(u)$, $\mathcal C_y$ the Cauchy density of scale $y$; with $\mathbb E\log^+(1/|\mathcal C_1|)=2G/\pi$ ($G$ Catalan's constant), $\int P\log^+(y/|u|)\,d\sigma\le 6G/\pi$.
+If $|e|>y$: for $|u|\le|e|/2$, $|u-e|\ge|e|/2$ and $P\le 4y/(\pi e^2)\le 4/(\pi|e|)$, while $\int_{|u|\le|e|/2}\log(|e|/|u|)\,du=|e|(1+\log 2)$; for $|e|/2<|u|\le|e|$, $\log(|e|/|u|)\le\log 2$; so $\int P\log^+(\rho/|u|)\,d\sigma\le(4/\pi)(1+\log2)+\log 2$.
+In both cases $\int P\log^+(1/|u|)\,d\sigma\le\log(1/|z-\sigma_*|)+C$, which gives the entropy bound.
+
+\emph{Edge mass.} $\operatorname{Re}z\in[\sigma_*-0.1,\sigma_*+0.1]\subset[-0.52,-0.31]$, so the edge preimages $(0,1)\cup(-\infty,-1)$ are at distance $\ge 0.3$ from $\operatorname{Re}z$ and carry Poisson mass $\le 2y/(0.3\pi)$. $\qed$
+\end{proof}
+
+\begin{result}[complex majorant]{Lemma}\label{bl:T5}
+For fixed $(w,Q)$ in $(H_w)$, there are constants $C_1,C_2,C_3$ and $\tilde c_0$ depending only on $(w,Q)$ (with $\rho_1$ absolute) such that for $\tilde c\ge\tilde c_0$, $g\in\overline{\mathcal A}_w\setminus\{0\}$ and $\zeta\in\C\setminus[0,\infty)$ with $\varepsilon|\zeta|\le\rho_1$,
+\[
+\log|\Phi_{\tilde c}(\zeta)|\le H(\zeta)-\log d(\zeta)+C_1+C_2\,\varepsilon|\zeta|^{5/2}+C_3(\varepsilon|\zeta|)^{1/2}\log\tilde c.
+\]
+\end{result}
+
+\begin{proof}
+This is the envelope of Step~\ref{ft:PP:s2} in the proof of \ref{ft:PP}, in the variable $\zeta$ (that step uses no sign information; the hypotheses \ref{ft:PP:P0}--\ref{ft:PP:P2} of \ref{ft:PP} hold at fixed $(w,Q)$ with $r_1=0.1$, $p_e=m$, $p_u=0$ by \ref{n1:L4}). Take $\rho_1$ so small that $b=\xi_*+\varepsilon\zeta$ lies in the chart disc of that step. By \ref{bl:T2} the Langer variable is $\tilde u=-\beta\zeta\,A(\varepsilon\zeta)^{2/3}$ ($\tilde c^{2/3}\varepsilon=1$), so $d\tilde u/d\zeta=-\beta(1+O(\varepsilon|\zeta|))$, $\Phi_{\tilde c}(\zeta)=-\tilde\Psi_g(\tilde u)\,d\tilde u/d\zeta$ (both are $gV\,dt/M$), and $\log e(\tilde u)=\tilde c(U+\operatorname{Re}L)(b)=H(\zeta)+O(\varepsilon|\zeta|^{5/2})$. By \ref{bl:T1} and the tip estimate of Step~2, $\varepsilon d(\zeta)\asymp y|z_b-\sigma_*|\asymp\tilde c^{-2/3}|\tilde u|^{1/2}\operatorname{Re}\sqrt{\tilde u}$, i.e.\ $|\tilde u|^{1/2}\operatorname{Re}\sqrt{\tilde u}\asymp d(\zeta)$, and $\upsilon_{\tilde c}\operatorname{Re}\sqrt{\tilde u}\le C(\varepsilon|\zeta|)^{1/2}\log\tilde c$ ($C$ depending only on $(w,Q)$). Inserting these in the envelope $|\tilde\Psi_g|\le C_0e(\tilde u)e^{\upsilon_{\tilde c}\operatorname{Re}\sqrt{\tilde u}}/(|\tilde u|^{1/2}\operatorname{Re}\sqrt{\tilde u})$ gives the claim. $\qed$
+\end{proof}
+
+\subsection{Proof of the growth bound~(i): disc averaging at the band}\label{bl:s-i}
+
+Fix $R$, put $r(\zeta_0):=\tfrac12(1+|\zeta_0|)^{-1/2}\le\tfrac12$ and take $|\zeta_0|\le R$, $\tilde c$ so large that $\varepsilon(R+1)\le\rho_1$. $\Phi_{\tilde c}$ is holomorphic on $D(\zeta_0,r)$, so $\log|\Phi_{\tilde c}|$ is subharmonic and
+\[
+\log|\Phi_{\tilde c}(\zeta_0)|\le\frac1{\pi r^2}\int_{D(\zeta_0,r)}\log|\Phi_{\tilde c}|\,dA.
+\]
+The slit has area zero, so \ref{bl:T5} applies a.e.\ on $D(\zeta_0,r)$. Three facts:
+\begin{enumerate}
+\item \emph{$H$ varies by $O(1)$.} $H$ is continuous (it vanishes on the cut) with $|\nabla H|=(3K/2)|\zeta|^{1/2}$, so $|H(\zeta)-H(\zeta_0)|\le(3K/2)(|\zeta_0|+r)^{1/2}r\le 3K/4\simeq 1.99$ on the disc. \item \emph{The singular term $-\log d$ is integrable.} $d(\zeta)^2=|\zeta|(|\zeta|-\operatorname{Re}\zeta)/2$, hence $d\ge|\zeta|/\sqrt2$ for $\operatorname{Re}\zeta\le 0$ and $d\ge|\operatorname{Im}\zeta|/2$ always (for $\operatorname{Re}\zeta>0$, $|\zeta|-\operatorname{Re}\zeta=(\operatorname{Im}\zeta)^2/(|\zeta|+\operatorname{Re}\zeta)\ge(\operatorname{Im}\zeta)^2/2|\zeta|$). Thus
+\[
+\operatorname{avg}_{D(\zeta_0,r)}(-\log d)\le\operatorname{avg}\log^+\frac{2}{|\operatorname{Im}\zeta|}\le\log\frac2r+\log 2+\tfrac12=\log\frac4r+\tfrac12
+\]
+(by symmetric decreasing rearrangement in $\operatorname{Im}\zeta$ the disc average of $\log(1/|\operatorname{Im}\zeta|)$ is maximal for a disc centred on the axis, where it equals $\log(1/r)+\log 2+\tfrac12$).
+So the loss is a factor $C(1+|\zeta_0|)^{1/2}$. For $\zeta_0$ in the sector $|\arg(-\zeta_0)|\le 2\pi/3$, $|\zeta_0|\ge 8$, one has $d(\zeta)\ge|\zeta_0|/4$ on the whole disc: $d(\zeta)=|\zeta|\cos(\tfrac12\arg(-\zeta))$; on $D(\zeta_0,r)$, $r\le\tfrac16\le|\zeta_0|/48$, so $|\zeta|\ge\tfrac{47}{48}|\zeta_0|$ and $|\arg(-\zeta)-\arg(-\zeta_0)|\le\arcsin\tfrac1{48}\le\tfrac{\pi}{96}$, whence $\cos(\tfrac12\arg(-\zeta))\ge\cos(\tfrac\pi3+\tfrac\pi{192})\ge0.48$ and $d\ge0.45|\zeta_0|$. So $-\log d\le-\log(|\zeta_0|/4)$ on the disc and the factor is $C/|\zeta_0|$.
+Away from the band, if $|\operatorname{Im}\zeta_0|\ge 2r$, then $|\operatorname{Im}\zeta|\ge|\operatorname{Im}\zeta_0|/2$ on $D(\zeta_0,r)$, so $-\log d\le\log(4/|\operatorname{Im}\zeta_0|)$ there and the factor is $C/|\operatorname{Im}\zeta_0|$; if $|\operatorname{Im}\zeta_0|<2r$, then $1/|\operatorname{Im}\zeta_0|>(1+|\zeta_0|)^{1/2}$ and the first bound already gives $C(1+\min\{(1+|\zeta_0|)^{1/2},1/|\operatorname{Im}\zeta_0|\})$.
+\item \emph{Errors vanish:} $C_2\varepsilon(R+1)^{5/2}\to 0$ and $C_3(R+1)^{1/2}\tilde c^{-1/3}\log\tilde c\to 0$.
+\end{enumerate}
+
+So $|\Phi_{\tilde c}(\zeta_0)|\le C(1+|\zeta_0|)^{1/2}\exp\bigl(H(\zeta_0)+o_R(1)\bigr)$, with $o_R(1)\to 0$ as $\tilde c\to\infty$ for fixed $R$ ($C$ depending only on $(w,Q)$). Hence $\sup_{\tilde c}\sup_{|\zeta|\le R}|\Phi_{\tilde c}|<\infty$ for every $R$, and Montel gives a subsequence converging locally uniformly on $\C$ (the strips $|\operatorname{Im}\zeta|<1/(2\varepsilon)$ exhaust $\C$) to a real entire $\Phi$; (i) follows with $C_\Phi$ independent of $R$. $\qed$
+
+\subsection{Proof of parts (ii)--(vi)}\label{bl:s-rest}
+
+\emph{Tail control and the lower bound on $s_1$.} Put $\eta_j(R):=\int_{-\xi_*/\varepsilon_j<s<-R}|\Phi_j|\,ds$, the mass of $|g_j|V\,dt/M_j$ on $\tilde u>\tilde u(-R)=\beta R(1+O(\varepsilon_jR))$ in the Langer variable of Step~\ref{ft:PP:s2} of \ref{ft:PP}. As $s_1(\tilde c_j)$ is bounded above, $g_j$ is feasible at some $T_j\le\bar\xi\tilde c_j+K\tilde c_j^{1/3}$, and \ref{ft:PP} verifies the hypotheses of the fold-tip theorem for every fixed $(w,Q)$, with $r_g\equiv0$, $(N_0,q)=(0,2)$, $\upsilon_c=C_1\tilde c^{-1/3}\log\tilde c\to0$ and $\delta_{\mathrm{lobe}}=O(e^{-\kappa\tilde c})$. Hence \ref{P1-ft:L1} (with $\bar\alpha=\theta$ arbitrarily small, by enlarging $c_0$) gives $\limsup_j\eta_j(R)\le C_0\int_{\beta R}^\infty\tilde u^{-1}e^{-(4/3)\tilde u^{3/2}+\theta\sqrt{\tilde u}}\,d\tilde u$, and letting $\theta\to0$ and substituting $\tilde u=\beta\lambda$ ($\tfrac43\beta^{3/2}=K$),
+\[
+\limsup_j\eta_j(R)\le\eta(R)\to0\quad(R\to\infty).
+\]
+Moreover \ref{P1-ft:C1}, which holds for the instance by \ref{ft:PP}, gives $t_1(g_j)\ge\bar\xi\tilde c_j-C\tilde c_j^{1/3}$, that is $s_1(\tilde c_j)\ge-R_0(w,Q)$ for large $j$; so $s_1(\tilde c_j)$ is bounded and $t_1>0$.
+
+\textbf{(ii)} $\int_{-R}^R|\Phi|=\lim\int_{-R}^R|\Phi_j|\le 1$ for every $R$ (uniform convergence), so $\int|\Phi|\le 1$. $\qed$
+
+\textbf{(iii)} Since $V>0$ and $b>0$ on the window, $\operatorname{sign}\Phi_j=\operatorname{sign}g_j$ (\ref{n1:L4}(b)). By definition of $t_1$ and continuity, $\Phi_j(s)\ge0$ for $s\ge s_1(\tilde c_j)$, and $\Phi_j(s_1(\tilde c_j))=0$ because $t_1>0$ and $g_j<0$ at points arbitrarily close to the left of $t_1$. For a limit point $s_1^*$ of the bounded sequence $s_1(\tilde c_j)$, local uniform convergence gives $\Phi\ge0$ on $[s_1^*,\infty)$ and $\Phi(s_1^*)=0$. $\qed$
+
+\textbf{(iv)} Exactly, $\int_{b>0}\Phi_j\,d\zeta=-g_{\mathrm{vac}}(g_j)/(2\pi M_j)=:-\gamma_j\le 0$ (weak feasibility $g_{\mathrm{vac}}\ge0$ and the Hankel vacuum identity of \ref{n1:L4}(a); absolutely convergent). Take $R>s_1^*+1$ and $j$ large, so $\Phi_j\ge 0$ on $s>R$. Then
+\[
+\int_{-R}^R\Phi_j=-\gamma_j-\int_{-\xi_*/\varepsilon_j<s<-R}\Phi_j-\int_{s>R}\Phi_j,\qquad\Bigl|\int_{-\xi_*/\varepsilon_j<s<-R}\Phi_j\Bigr|\le\eta_j(R),\quad\int_{s>R}\Phi_j\ge 0.
+\]
+Pass to a subsequence on which $\gamma_j\to\gamma$ and $m_R:=\lim_j\int_{s>R}\Phi_j$ exist ($m_R$ decreases in $R$ to $m_{\mathrm{esc}}$): $\int_{-R}^R\Phi=-\gamma-m_R+O(\eta(R))$. Let $R\to\infty$, using $\Phi\in L^1$: $\int\Phi=-\gamma-m_{\mathrm{esc}}\le 0$ (for an extremal sequence $\gamma=0$). $\qed$
+
+\textbf{(v)} Since $\int_0^\infty g_jV\,dt\le0$ and $\int|g_j|V\,dt=M_j$, $\int g_{j,-}V\,dt\ge M_j/2$ (cf.\ \ref{ft:PP}(1)--(3)), and $g_{j,-}$ is supported on $[0,t_1)$; hence $\int_{-\xi_*/\varepsilon_j<s<s_1(\tilde c_j)}\Phi_{j,-}\,ds\ge\tfrac12$ (the mass bound of \ref{P1-ft:L2}). For $R\ge\sup_js_1(\tilde c_j)$, $\int_{-R}^R\Phi_{j,-}\ge\tfrac12-\eta_j(R)$, so $\int_{-R}^R\Phi_-\ge\tfrac12-\eta(R)$; the window statement is the bound $\eta_j(R)\le\eta(R)+o(1)$. Let $R\to\infty$. $\qed$
+
+\textbf{(vi)} The map $u=-\beta\zeta$ gives $e(u)=e^{-(4/3)\operatorname{Re}u^{3/2}}=e^{-K\operatorname{Re}(-\zeta)^{3/2}}=e^{H(\zeta)}$ (since $\tfrac43\beta^{3/2}=K$; ), so (i)--(v) give the growth, $L^1$, sign, vacuum and non-triviality conditions. Order: $|\Phi|\le C(1+|\zeta|)^{1/2}e^{K|\zeta|^{3/2}}$. $\qed$
+
+\begin{result}[shared Airy/HB normalisation and $L^1$ convergence with vacuum slack]{Lemma}\label{bl:norm}
+
+Let $(w,V)$ satisfy \ref{vlo:W1}--\ref{vlo:W4} (in particular any fixed $(w,Q)$ in $(H_w)$ or any rebased positive finite mixture in $(H_{w,\mathrm{mix}})$), and let $(P,Q_{\mathrm{HB}})$ be a strict Hermite--Biehler pair with $N=P\Ai+Q_{\mathrm{HB}}\Ai'$, intrinsic index $m_0\ge1$, ordered simple zeros $z_1>z_2>\cdots$, and extremal $G_N(u)=N(u)^2/\prod_{i=1}^{m_0}(z_i-u)\in\mathcal G$ (at $m_0=1$, $N=\Ai$, $z_1=a_1$, $G_{\Ai}(u)=\Ai(u)^2/(a_1-u)$, $\|G_{\Ai}\|_1=2L_*$). Let $\tilde c_j\to\infty$ and let $g_j\in\overline{\mathcal A}_w$, $g_j\not\equiv0$, satisfy: vacuum slack $\delta_j^+:=\max\bigl(0,M[g_j]^{-1}\int_0^\infty g_jV\,dt\bigr)=o(1)$, $g_j(s_{i,j})\ge0$ at prescribed points with $u_{\tilde c_j}(s_{i,j})\to z_i$ ($1\le i<m_0$), and $g_j\ge0$ on $[T_j,\infty)$ with $s(T_j)$ bounded above. Write $\Phi_j$ for the tip blow-up of $g_j$ (extended by $0$ below $-\xi_*/\varepsilon_j$). Then:
+\begin{enumerate}
+\item[(a)] $\liminf_j(T_j-\bar\xi\tilde c_j)/\tilde c_j^{1/3}\ge-\ell_Vz_{m_0}$ (equivalently $\limsup_j u_{\tilde c_j}(T_j)\le z_{m_0}$).
+\item[(b)] If $(T_j-\bar\xi\tilde c_j)/\tilde c_j^{1/3}\to-\ell_Vz_{m_0}$ (equivalently $u_{\tilde c_j}(T_j)\to z_{m_0}$), then along the whole sequence $\Phi_j\to\Phi_N(s):=(\beta/\|G_N\|_1)\,G_N(-\beta s)$ locally uniformly on $\C$ (hence $\Phi_j'\to\Phi_N'$ locally uniformly on $\C$ by Cauchy's estimate) and in $L^1(\R)$, with $M[g_j]^{-1}\int_0^\infty g_jV\,dt\to0$ and no escaping mass ($\lim_{R\to\infty}\limsup_j\int_{|s|>R}|\Phi_j|\,ds=0$).
+More precisely, define the linear-chart error
+\[
+ d_j^{\rm lin}:=\max\left\{\max_{i<m_0}|u_{\tilde c_j}(s_{i,j})-z_i|,
+                    |u_{\tilde c_j}(T_j)-z_{m_0}|\right\},
+ \qquad
+ E_j:=\tilde c_j^{-1/3}\log\tilde c_j+d_j^{\rm lin}+\delta_j^+ ,
+\]
+with the empty maximum zero. For each fixed $R>0$ and nonnegative integer $k$,
+$\sup_{|s|\le R}|(\Phi_j-\Phi_N)^{(k)}(s)|=O_{R,k}(E_j^{1/6})$.
+The global error also satisfies $\|\Phi_j-\Phi_N\|_1=O(E_j^{1/6})$ and
+$M[g_j]^{-1}\left|\int_0^\infty g_j V\,dt\right|=O(E_j^{1/6})$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+The tip blow-up $\Phi_j$ and the slack $\delta_j^+$ are unchanged under $g_j\mapsto\lambda g_j$ ($\lambda>0$), so we normalise $M[g_j]=1$ in the proof. Use the exact Langer coordinate $\tilde u_j(t)$ and disc of \ref{ft:PP}, and the transported density $F_j(\tilde u)=-g_j(\Delta_j(\tilde u))V(\Delta_j(\tilde u))\Delta_j'(\tilde u)$. Steps~1--3 of the proof of \ref{ft:PP} use only (P0)--(P2), not the vacuum sign. They give the type-(II) envelope \ref{teb:Q1} and left-lobe mass $\delta_{{\rm lobe},j}=O(e^{-\kappa\tilde c_j})$. The threshold lies in the chart for large $j$: its upper energy bound follows from the bound on $s(T_j)$, and its lower energy bound follows from $\int(g_j)_-V\ge(1-\delta_j^+)/2>\delta_{{\rm lobe},j}$ since the negative part is supported below $T_j$.
+
+For the transport hypotheses, use the exact real change of variables as in Step~4 of \ref{ft:PP}. One has $\int_{-\Wwin_{\tilde c_j}^2}^{\Wwin_{\tilde c_j}^2}|F_j|\le1$, $F_j\ge0$ on $[-\Wwin_{\tilde c_j}^2,\tilde u_j(T_j)]$, $\int_{\tilde u_j(T_j)}^{\Wwin_{\tilde c_j}^2}(F_j)_-\ge(1-\delta_j^+)/2-\delta_{{\rm lobe},j}$, and every truncated signed integral from $-R'$ to $\Wwin_{\tilde c_j}^2$ with $-R'<\tilde u_j(T_j)$ is at most $\delta_j^++\delta_{{\rm lobe},j}$ (the omitted high-energy tail is nonnegative). Thus \ref{teb:Q2N} holds with $r_\infty=0$ and $\eta_{{\rm tr},j}=\delta_j^++\delta_{{\rm lobe},j}=o(1)$, where $\delta_{{\rm lobe},j}\le Ce^{-\kappa\tilde c_j}\le(C/\kappa)\,\tilde c_j^{-1/3}\log\tilde c_j$ is absorbed in the first term of $E_j$, so that $\eta_{{\rm tr},j}\le CE_j$; the quantitative two-edge bootstrap, which needs stronger slack, is not invoked. On compact windows $\tilde u=-\beta s+O(\varepsilon_j s^2)$ and $d\tilde u/ds=-\beta+O(\varepsilon_j|s|)$ by the chart in Step~2 of \ref{ft:PP}, so the prescribed Langer sites tend to $z_i$ as well.
+
+If (a) fails along a subsequence, then $\tilde u_j(T_j)>z_{m_0}+\epsilon$ for some $\epsilon>0$ along a further subsequence (by monotonicity and the local coordinate relation at the fixed comparison energy). Apply \ref{teb:quant_c1_hb}(2) with $d_j=\max_{i<m_0}|\tilde u_j(s_{i,j})-z_i|$ (empty maximum zero). It bounds the violation by $O(\tilde c_j^{-1/3}\log\tilde c_j+d_j+\eta_{{\rm tr},j})=o(1)$, a contradiction. For (b) take instead $d_j$ to be the maximum of that prescribed-site error and $(z_{m_0}-\tilde u_j(T_j))_+$. The same proposition, part~(1), gives local holomorphic convergence of $F_j$ to $G_N/\|G_N\|_1$, in fact with the compact $C^1$ error $O((\tilde c_j^{-1/3}\log\tilde c_j+d_j+\delta_j^+)^{1/6})$. On the fixed node windows $d_j\le d_j^{\rm lin}+O(\varepsilon_j)$, by the local chart relation, and the analytic chart and its Jacobian differ from their linear limits by $O_R(\varepsilon_j)$ on fixed complex discs. Transforming the density to $s$ thus preserves the rate $O_R(E_j^{1/6})$ for the functions themselves; Cauchy's estimate on a slightly larger fixed disc gives the same rate for each fixed derivative. The limit is $\Phi_N(s)=\beta G_N(-\beta s)/\|G_N\|_1$.
+
+For the global rate, extend $F_j$ by zero outside its Langer window and
+write $H=G_N/\|G_N\|_1$, so that $\Phi_N(s)=\beta H(-\beta s)$. \ref{teb:quant_c1_hb} gives $\|F_j-H\|_1=O(E_j^{1/6})$.
+Since $\int|\Phi_j|=1=\int|\Phi_N|$,
+\[
+\|\Phi_j-\Phi_N\|_1\le2\int_{-R_j}^{R_j}|\Phi_j-\Phi_N|\,ds+2\int_{|s|>R_j}|\Phi_N|\,ds,\qquad R_j:=\tilde c_j^{1/6}.
+\]
+On $|s|\le R_j$ write $\Phi_j=|\tilde u_j'|\,F_j(\tilde u_j(s))$. The change of variables $u=\tilde u_j(s)$ (monotone) gives
+$\int|\tilde u_j'|\,|F_j-H|(\tilde u_j(s))\,ds\le\|F_j-H\|_1$. It remains to replace $|\tilde u_j'(s)|H(\tilde u_j(s))$ by $\beta H(-\beta s)$. The Jacobian discrepancy $|\tilde u_j'|-\beta=O(\varepsilon_j|s|)$ costs $O(\varepsilon_jR_j^2)=O(\tilde c_j^{-1/3})$, and the argument shift $\tilde u_j(s)+\beta s=O(\varepsilon_js^2)$ costs $O(\varepsilon_jR_j^3)=O(\tilde c_j^{-1/6})$ (both because $H,H'$ are bounded on $\R$). These Taylor bounds are uniform on $|s|\le R_j$: the chart $\tilde u_j$ is analytic in $\varepsilon_js$ on a fixed disc and $\varepsilon_jR_j=\tilde c_j^{-1/2}\to0$, while $H=G_N/\|G_N\|_1$ does not depend on $j$. The tail is $\int_{|s|>R_j}|\Phi_N|=O(R_j^{-1/2})$, as $H(u)=O((1+|u|)^{-3/2})$ on the real axis. The coordinate-change and tail errors are thus $O(\tilde c_j^{-1/12})=O(E_j^{1/6})$, and the total is $O(E_j^{1/6})$.
+This proves the global estimate, and the signed integral estimate
+follows since $\int\Phi_N=0$.
+\end{proof}
+
+\subsection{The class of the limit}\label{bl:s-class}
+
+$f\in\mathcal G_{1/2}$, with the sharper pointwise form of (i): the growth $e^H$ holds with no polynomial loss at $|\operatorname{Im}\zeta|\ge 1$, and with the \emph{gain} $1/|\zeta|$ in the sector $|\arg(-\zeta)|\le 2\pi/3$ (that is, $N=-1$ off the band). The loss $(1+|\zeta|)^{1/2}$ occurs only for $|\operatorname{Im}\zeta|\lesssim(1+|\zeta|)^{-1/2}$, where $\Phi$ is controlled only in the mean.
+
+Whether $f\in\mathcal A_{3/2}=\mathcal G_{-3/2}$ is not known and not needed: \ref{ap:thmQ} holds on every $\mathcal G_N$. The proof of \ref{bl:T} uses only the axioms \ref{vlo:W1}--\ref{vlo:W4} of Section~\ref{vlo:secJ1} (restricting $\Phi_{\tilde c}$ to the disc $|\varepsilon\zeta|\le r_1$ where $V(\tilde c b^2/3)$ is holomorphic by \ref{vlo:W3}, which still exhausts $\C$), so its conclusions hold for any fixed real weight $w\ge 1$ and positive $V$ satisfying \ref{vlo:W1}--\ref{vlo:W4} (with $g_{\mathrm{vac}}:=-2\pi\int_0^\infty gV\,dt$).
+
+\subsection{Input for the Airy threshold and quadrature theorems}\label{bl:s-input}
+
+\ref{lam:thmB} needs from $\Phi$ ($u=-\beta\zeta$, $f(u)=\Phi(-u/\beta)$): (a) $f$ real entire; (b) $|f(u)|\le C(1+|u|)^Ne(u)$ on $\C$, here with $N=\tfrac12$; (c) $f\in L^1(\R)$; (d) $f\not\equiv0$; (e) $f\ge 0$ on $(-\infty,u_1]$, $u_1=-\beta s_1^*$; (f) $\int f\le 0$; (g) the quadrature identity $\int f=\sum_n f(a_n)/\Ai'(a_n)^2$, with absolute convergence. \ref{bl:T} proves (a)--(f), and (g) is \ref{ap:thmQ}. (\ref{lam:thmB} uses (b) only through $f/\Ai^2=O(r)$ on good circles, a polynomial of degree $\le 1$, killed by $L^1$.) The terms $f(a_n)/\Ai'(a_n)^2$ are individually $O(1)$ at $N=\tfrac12$, so convergence of the sum is a statement about the $L^1$ mass, not a pointwise one.
+

@@ -1,0 +1,256 @@
+\section{Results recalled from Paper~I}\label{app:airy}\label{teb:sec}\label{app:recalled}
+
+The proofs of this paper use the Airy quadrature identities, the Clark and Hermite--Biehler quadratures, the finite-disc bound and the two-edge Mellin
+bootstrap of Paper~I~\cite{sign-uncertainty}. Paper~I proves them once, in its Airy--Poisson, Clark and two-edge appendices.
+They are recalled here without proof, in the form in which they are used, under the same names and labels as in Paper~I
+(each statement carries the Paper~I reference). Every other result cited from Paper~I is cited where it is used.
+
+\providecommand{\vep}{\varepsilon}
+\providecommand{\Rp}{\mathrm{Re}\,}
+\providecommand{\Ipp}{\mathrm{Im}\,}
+\providecommand{\Rm}{\mathrm{Re}}
+\providecommand{\gG}{\mathcal{G}}
+\providecommand{\tf}{\tfrac}
+\providecommand{\tpa}{\tilde\psi_\alpha}
+\providecommand{\pa}{\psi_\alpha}
+\providecommand{\HHb}{\overline{\mathbb{H}}}
+\providecommand{\HH}{\mathbb{H}}
+\providecommand{\PW}{\mathrm{PW}}
+\providecommand{\al}{\alpha}
+\providecommand{\oo}{\infty}
+\newcommand{\pone}[2]{\ref*{P1-#1}}
+\newcommand{\Pone}[2]{\emph{Paper~I, \ref*{P1-#1}.}}
+
+\subsection*{Airy quadrature}
+
+Let $a_1>a_2>\cdots$ be the zeros of $\Ai$ (real, negative, simple) and $e(u):=\exp(-\tfrac43\operatorname{Re}u^{3/2})$ (principal
+power; $e=1$ on the band $u<0$). For $N\in\R$, $\gG_N$ is the set of real entire $f\in L^1(\R)$ with $|f(u)|\le C(1+|u|)^Ne(u)$ on
+$\C$, and $\gG:=\bigcup_N\gG_N$. Put $I_r(f):=\int_{-r}^rf$, $P_r(f):=\sum_{|a_n|<r}f(a_n)/\Ai'(a_n)^2$ and $\|f\|_b:=\int_{-\infty}^0|f|$.
+A radius $r$ is \emph{good} if $\Ai\ne0$ on $|u|=r$ and $|\Ai(u)|\ge c(1+|u|)^{-1/4}e(u)^{1/2}$ there; there is an absolute $c>0$ such
+that every interval $[R,R+1]$, $R\ge R_0$, contains a good radius (\ref*{P1-ap:E2}); more precisely every $r\ge R_0$ with $|\sin(\frac23r^{3/2}+\frac\pi4)|\ge1/\sqrt2$ is good. Two elementary facts are used throughout: (E1) $|\Ai(x)|\le C(1+|x|)^{-1/4}\exp(-\tfrac23\operatorname{Re}x^{3/2})$ for $x\in\C$, and (E3) $e(u+\tau)\le e(u)\exp(-2\tau\operatorname{Re}\sqrt u)$ for $\tau\ge0$ (\ref*{P1-ap:E1}, \ref*{P1-ap:E3}).
+
+\begin{result}[exact defect formula]{Theorem}\label{ap:thmD}\label{thm:airy-defect}
+Let $r$ be a radius with no zero of $\Ai$ on $|u|=r$ and $f$ holomorphic on a neighbourhood of $|u|\le r$. Then $P_r(f)=I_r(f)+\frac i2(A_++A_-)$, where $A_\pm=\int fR_\pm\,du$ over the upper ($r\to-r$) and lower ($-r\to r$) semicircles, respectively, and $R_\pm=(\Bi\mp i\Ai)/\Ai$. If $r$ is good, $|R_\pm|\le C_0/e$ on the respective closed upper/lower semicircles ($C_0$ absolute). Hence for a good radius
+$|P_r(f)-I_r(f)|\le\tfrac{C_0}{2}\oint_{|u|=r}|f|\,e^{-1}\,|du|$. \emph{Paper~I, \ref*{P1-ap:thmD}.}
+\end{result}
+
+\begin{result}[the case $N<-1$]{Corollary}\label{ap:corD1}
+For every $N<-1$ and $f\in\gG_N$, $\int_\R f=\sum_nf(a_n)/\Ai'(a_n)^2$, absolutely convergent. \emph{Paper~I, \ref*{P1-ap:corD1}.}
+\end{result}
+
+\begin{result}[Hardy space]{Lemma}\label{ap:lemH}
+Let $G$ be analytic in $\HH$, continuous on $\HHb$, $|G(z)|\le C(1+|z|)^M$, and $g:=G|_\R\in L^1(\R)$. Then for all $y>0$,
+$\int_\R|G(x+iy)|\,dx\le\|g\|_1$, $|G(x+iy)|\le\|g\|_1/(\pi y)$, and $\int_\R g=0$. \emph{Paper~I, \ref*{P1-ap:lemH}.}
+\end{result}
+
+\begin{result}[arc bound]{Lemma}\label{ap:lemFR}
+Under the hypotheses of \ref{ap:lemH}, the semicircle $S_a=\{|z|=a\}\cap\HHb$ satisfies $\int_{S_a}|G|\,|dz|\le\tfrac12\|g\|_1$ for every
+$a>0$, and $\int_{S_a}|G|\,|dz|\to0$ as $a\to\infty$. \emph{Paper~I, \ref*{P1-ap:lemFR}.}
+\end{result}
+
+\begin{result}[from Hardy control to the Airy class]{Lemma}\label{ap:lemHp}
+Let $s\ge0$, $f$ real entire, $G(z)=zf(-z^2)\exp\bigl(i(\tfrac43z^3+2sz)\bigr)$ and $\sup_{y>0}\int_\R|G(x+iy)|\,dx\le B$. Then
+$|f(u+s)|\le C_sB(1+|u|)^{1/2}e(u)$ on $\C$; in particular, if $f\in L^1(\R)$ then $f(\cdot+s)\in\gG_{1/2}$. \emph{Paper~I, \ref*{P1-ap:lemHp}.}
+\end{result}
+
+\begin{result}[quadrature on the Airy class]{Theorem}\label{ap:thmQ}\label{thm:airy-quadrature}
+Let $N\in\R$ and $f\in\gG_N$. Then:
+\begin{enumerate}
+\item \emph{(arc)} $\oint_{|u|=\rho}(|f|/e)\,|du|\le\|f\|_b$ for every $\rho>0$, and $\to0$ as $\rho\to\infty$; hence $|P_r(f)-I_r(f)|\le\tfrac{C_0}2\|f\|_b$ at every good radius, and $\to0$ along good radii $r\to\infty$;
+\item \emph{(pointwise bound)} $|f|/e\le\|f\|_b/(4\pi|u|^{1/2}\operatorname{Re}\sqrt u)$ on $\C\setminus(-\infty,0]$, and $|f|/e\le C_1\|f\|_b|u|^{1/2}$ for $|u|\ge1$; in particular $\gG=\gG_{1/2}$;
+\item \emph{(sampling inequality)} $\sum_n|f(a_n)|/\Ai'(a_n)^2\le C_{PP}\|f\|_b$;
+\item \emph{(quadrature)} $\int_\R f=\sum_nf(a_n)/\Ai'(a_n)^2$, absolutely convergent.
+\end{enumerate}
+\emph{Paper~I, \ref*{P1-ap:thmQ}.}
+\end{result}
+
+\begin{result}[sign uncertainty at the first node]{Theorem}\label{lam:thmB}\label{ap:thmB}\label{thm:airy-threshold}
+Let $f\in\gG$, $f\not\equiv0$, with $f\ge0$ on $(-\infty,u_1]$ and $\int_\R f\le0$. Then $u_1\le a_1$. At $u_1=a_1$ the feasible functions are exactly
+$f=c\,\Ai(u)^2/(u-a_1)$ with $c<0$. The sign hypothesis is used only near the nodes $a_n<u_1$ (and on a left neighbourhood of $a_1$ if $u_1=a_1$). \emph{Paper~I, \ref*{P1-lam:thmB}.}
+\end{result}
+
+\begin{result}[orthogonal sampling]{Lemma}\label{lam:Q2}
+Let $\mathrm{PW}:=\{\int_0^\infty\varphi(t)\Ai(u+t)\,dt:\ \varphi\in L^2(0,\infty)\}$ with the $L^2(\R)$ norm. It is a reproducing-kernel space of entire functions with kernel $K(x,y)=(\Ai(x)\Ai'(y)-\Ai'(x)\Ai(y))/(x-y)$, so $|f(u)|^2\le\|f\|^2K(u,\bar u)\le C(1+|u|)^{1/2}e(u)$; and $\{K(\cdot,a_n)/|\Ai'(a_n)|\}=\{\pm\Ai/(u-a_n)\}$ is an orthonormal basis of $\mathrm{PW}$. \emph{Paper~I, \ref*{P1-lam:Q2}.}
+\end{result}
+
+\begin{result}[the Airy product space]{Theorem}\label{thm:airy-product}
+Every real $F\in\gG$ is a finite sum $\sum_jf_jg_j$ of products of real functions $f_j,g_j\in\mathrm{PW}$ (and, conversely, such sums lie in $\gG$). \emph{Paper~I, \ref*{P1-thm:airy-product}.}
+\end{result}
+
+\subsection*{Clark and Hermite--Biehler quadrature}
+
+For $\alpha\in(-\pi/2,\pi/2]$ let $\pa:=\cos\alpha\,\Ai-\sin\alpha\,\Ai'$, $\tpa:=\cos\alpha\,\Bi-\sin\alpha\,\Bi'$, with zeros $z_1(\alpha)>z_2(\alpha)>\cdots$
+(real, simple; $z_n(0)=a_n$, and for $\alpha\ne0$ one zero in each $(a_n,a_{n-1})$, $n\ge1$, $a_0:=+\infty$, so that $z_1(\alpha)>a_1$), and
+$K(u,u):=\Ai'(u)^2-u\Ai(u)^2$.
+
+\begin{result}[good circles for $\psi_\alpha$]{Lemma}\label{gt:1.0}
+Let $\mathcal K\subset(-\pi/2,\pi/2]\setminus\{0\}$ be compact. There are $c,C,R_{\mathcal K}$ such that every $[R,R+1]$, $R\ge R_{\mathcal K}$,
+contains a radius $r$ (the same for all $\alpha\in\mathcal K$) with $\pa\ne0$ on $|u|=r$, $|\pa|\ge c(1+|u|)^{1/4}e(u)^{1/2}$ there, and
+$|(\tpa\mp i\pa)/\pa|\le C/e(u)$ on the closed upper/lower half of that circle. \emph{Paper~I, \ref*{P1-gt:1.0}.}
+\end{result}
+
+\begin{result}[good circles, arc ratio and weights for $N=P\Ai+Q\Ai'$]{Lemma}\label{gt:1.0p}\label{lem:hb-good-circles}
+Let $P,Q$ be real polynomials, not both zero, $p=\deg P$, $q=\deg Q$ (with $\deg 0=-\infty$), $N:=P\Ai+Q\Ai'$, $M:=P\Bi+Q\Bi'$, $D:=P(P+Q')-Q(P'+uQ)$,
+$\kappa:=p-\frac14$ if $p>q$ and $\kappa:=q+\frac14$ if $p\le q$. There are $c,C,R_0>0$ such that: (1) every $[R,R+1]$, $R\ge R_0$, contains
+a \emph{good radius of $N$}: $N\ne0$ and $|N|\ge c\,r^\kappa e^{1/2}$ on $|u|=r$; every $r\ge R_0$ with $\operatorname{dist}(\tfrac23r^{3/2}-\tfrac\pi4,\mathcal L)\le\tfrac\pi4$ is good, where $\mathcal L=\pi\mathbb Z$ if $p>q$ and $\mathcal L=\tfrac\pi2+\pi\mathbb Z$ if $p\le q$; (2) on a good circle $|M/N\mp i|\le C/e$ on the closed
+upper/lower half; (3) outside a bounded set the zeros of $N$ are real and simple, consecutive zeros $t\to-\infty$ are separated by $\asymp|t|^{-1/2}$,
+and $D(t)/N'(t)^2\asymp|t|^{-1/2}$ there. The case $(P,Q)=(1,0)$ is \ref*{P1-ap:E2}. \emph{Paper~I, \ref*{P1-gt:1.0p}.}
+\end{result}
+
+\begin{result}[finite-Blaschke Airy quadrature]{Lemma}\label{gt:1.0pp}\label{lem:hb-quadrature}
+Let $P,Q$ be real polynomials, not both zero, with $Q+iP$ Hermite--Biehler (a nonzero constant, or all roots in the open lower half-plane),
+and $N,M,D$ as in \ref{gt:1.0p}. Then (1) every zero of $N$ is real and simple, and $D(t)>0$, $w_n^*:=N'(t_n)^2/D(t_n)>0$ at the ordered zeros $t_1>t_2>\cdots$;
+(2) for $H$ holomorphic near $|u|\le R$ and $R$ a good radius of $N$, with $P_{N,R}(H):=\sum_{|t_n|<R}H(t_n)/w_n^*$,
+$|P_{N,R}(H)-I_R(H)|\le C_N\oint_{|u|=R}|H|\,e^{-1}\,|du|$; (3) for every $f\in\gG$, $\int_\R f=\sum_nf(t_n)/w_n^*$, absolutely convergent. \emph{Paper~I, \ref*{P1-gt:1.0pp}.}
+\end{result}
+
+\begin{result}[Clark--Airy summation]{Theorem}\label{gt:1.1}\label{cor:clark-quadrature}
+For every $\alpha\in(-\pi/2,\pi/2]$ and $f\in\gG$, $\int_\R f=\sum_nf(z_n(\alpha))/K(z_n(\alpha),z_n(\alpha))$, absolutely convergent. \emph{Paper~I, \ref*{P1-gt:1.1}.}
+\end{result}
+
+\begin{result}[equality for polynomial Hermite--Biehler data]{Lemma}\label{lem:hb-uniqueness}
+With $P,Q$ as in \ref{gt:1.0pp}, put $m=\max(2\deg P+1,2\deg Q+2)$ and $G_N(u):=N(u)^2/\prod_{j=1}^m(t_j-u)\in\gG$; then $\int G_N=0$,
+$G_N\ge0$ on $(-\infty,t_m]$, and $t_m\le a_1$. If $H\in\gG$ has $\int H\ge0$, $H(t_j)\le0$ for $j<m$ and $H\le0$ on $(-\infty,t_m]$, then $H=-bG_N$ with $b\ge0$;
+for $H\ne0$, $b=\|H\|_1/\|G_N\|_1$ and $H'(t_j)\ne0$ for $j\le m$. For $m=2$, $\|G_N\|_1=2\int_{t_2}^{t_1}(-G_N)$. \emph{Paper~I, \ref*{P1-lem:hb-uniqueness}.}
+\end{result}
+
+\begin{result}[two-node sign uncertainty on $\gG$]{Theorem}\label{gt:1.2}\label{thm:clark-threshold}
+Let $u_1>a_1$, $\alpha=\alpha(u_1)\ne0$ the angle with $z_1(\alpha)=u_1$ and $z_2:=z_2(\alpha)\in(a_2,a_1)$. If $f\in\gG\setminus0$, $\int f\le0$, $f(u_1)\ge0$ and $f\ge0$ on
+$(-\infty,u_2]$, then $u_2\le z_2$. At $u_2=z_2$ the feasible functions are exactly $f=c\,g_\alpha$, $c>0$, $g_\alpha:=\psi_\alpha^2/((u-z_1)(u-z_2))$, $z_1=u_1$; $\int g_\alpha=0$ and $g_\alpha$ is $\ge0$ on $(-\infty,z_2]$, $<0$ on $(z_2,z_1)$, $>0$ on $(z_1,\infty)$. \emph{Paper~I, \ref*{P1-gt:1.2}.}
+\end{result}
+
+\begin{result}[finite-disc bound at a fixed Hermite--Biehler level]{Lemma}\label{ft:riesz}
+Let $P,Q$, $N$, $m:=\max(2\deg P+1,2\deg Q+2)$ and $t_1>t_2>\cdots$ be as in \ref{lem:hb-uniqueness}, with weights $\omega_n:=1/w_n^*$. Let $p$ be holomorphic on $|u|\le\Wwin^2$, real on the diameter, with
+\begin{equation}\label{ft:riesz-env}
+ |p(u)|\le Ce(u)e^{\upsilon\operatorname{Re}\sqrt u}(1+|u|)^B(\operatorname{Re}\sqrt u)^{-q}\qquad(u\notin(-\infty,0]),
+\end{equation}
+where $0\le\upsilon\le1$, $B\in\R$ and $q\ge0$. Suppose $0<x\le\frac12$, $p\ge-r$ on the part $[-\Wwin^2,t_m+x]$ of the diameter, and, at each prescribed site $j<m$, $p(v_j)\ge-r$ with $|v_j-t_j|\le d\le\frac12$ and $|p'|\le M$ on $[t_j-1,t_j+1]$. Let $s>0$ and $\theta\in(0,\frac12]$ satisfy $2M\theta\sum_{j<m}\omega_j\le s\omega_m/4$, and suppose $p(t_m+\theta x)\ge sx-r$. For a good radius $R\in[\Wwin^2/2,\Wwin^2/2+2]$ of $N$ (\ref{gt:1.0p}) assume $\int_{-R+\theta x}^{R+\theta x}p\le\eta$, with $r,\eta\ge0$. Then for large $\Wwin$
+\begin{equation}\label{ft:riesz-gap}
+ x\le C'\Bigl(d+\upsilon+\frac{\log\Wwin}{\Wwin}+\eta+\Wwin^2r\Bigr),
+\end{equation}
+with $C'$ depending only on the node data and on $C,B,q,M,s,\theta$. For $m=1$ ($N=\Ai$, $t_1=a_1$) take $d=0$ and $\theta=\frac12$. The proof applies the good-circle quadrature of \ref{gt:1.0pp} to the Riesz-weighted test $(1+u/R)^{k+1}p(u+\theta x)$, $k=\lceil\log\Wwin\rceil$. \emph{Paper~I, \ref*{P1-ft:riesz}.}
+\end{result}
+
+\subsection*{Dual measures: window pairing and weight recovery}
+
+The two lemmas below are pure statements on positive measures and the Airy class (any real entire $N$ with simple zeros, any Hermite--Biehler level).
+They are the rigidity engine of Appendix~\ref{sr:sec} and of the Clark and Hermite--Biehler transfers; they are used here with equality in the
+pairing hypothesis. Their proofs are in Paper~I.
+
+\begin{result}[window pairing]{Lemma}\label{sr:window-pairing}
+Let $\mu_j$ be positive Radon measures on $\R$ with supports uniformly bounded above, such that whenever $j_k\to\infty$ and $x_k\in\operatorname{supp}\mu_{j_k}$ with $x_k\to x\in\mathbb R$, one has $x\in S$, for a fixed closed set $S$.
+For each of a family of designs let the real continuous functions $U_j\in L^1(\R)$ converge locally uniformly to $W\in L^1(\R)$, with $U_j\ge0$ on $(-\infty,b]$ for a fixed $b$
+depending on the design and all large $j$, and
+\begin{equation}
+ \limsup_j\left(\int U_j\,d\mu_j-\int U_j\,du\right)\le0,\qquad
+ \limsup_j\int U_j\,du\le\int W\,du .
+\end{equation}
+If one such $W$ is strictly positive on $S$, the measures $\mu_j$ are locally bounded, and every vague limit $\mu$ is carried by $S$ and satisfies, for every design,
+\begin{equation}\label{sr:eI}
+ \int W\,d\mu\le\int W\,du .
+\end{equation}
+If equality holds in \eqref{sr:eI} for a design, then along the subsequence converging vaguely to $\mu$ both scalar pairings converge to $\int W\,du=\int W\,d\mu$. Along that subsequence the positive pairing mass does not escape: $\lim_{R\to\infty}\limsup_j\int_{u<-R}U_j\,d\mu_j=0$. \emph{Paper~I, \ref*{P1-ft:WP}.}
+\end{result}
+
+\begin{result}[weight recovery]{Lemma}\label{sr:WR}
+Let $N$ be a real entire function whose real zeros are exactly $z_1>z_2>\cdots$ (finitely or infinitely many, all simple). Let $m\ge1$ with $z_m<0$ and put
+\[
+ G(u):=\frac{(-1)^mN(u)^2}{\prod_{i=1}^m(u-z_i)},\qquad S:=\{z_1,\dots,z_{m-1}\}\cup(-\infty,z_m].
+\]
+Then $G$ has simple zeros at $z_i$ $(i\le m)$ and double zeros at $z_k$ $(k>m)$, and $G>0$ on $(-\infty,z_m)$ off the nodes, so $G'(z_m)<0$ and $H_k:=G/(u-z_k)^2$ has $H_k(z_k)>0$ for $k>m$.
+Let $\omega_j>0$ and let $\mathcal R$ consist of $R=1$ and of
+\begin{itemize}
+\item[(i)] $R=(u-p)/(u-z_i)$ for $1\le i\le m$ and $0<|p-z_i|<\delta$ ($\delta>0$ small; $p<0$ if $i=m$);
+\item[(ii)] $R=\dfrac{(u-b)^2}{(u-z_k)^2}\,\dfrac{u-q}{u-z_m}$ for $k>m$, $b<0$ with $b\ne z_k$, and $q<0$ with $q\ne z_m$, $q\ne z_k$ and $q<z_{m-1}$ if $m\ge2$ ($q$ may lie on either side of $z_k$).
+\end{itemize}
+Suppose $RG\in L^1(\R)$ and $\int RG\,du=\sum_j\omega_j(RG)(z_j)$ for $R\in\mathcal R$, and let $\mu$ be a positive Radon measure carried by $S$ with $\int RG\,d\mu\le\int RG\,du$ for $R\in\mathcal R$. Then $\mu=\sum_j\omega_j\delta_{z_j}$.
+For $N=P\Ai+Q\Ai'$ as in \ref{gt:1.0pp} with terminal index $m$ and zeros $z_j=t_j$, one has $G=G_N$ of \ref{lem:hb-uniqueness}, $RG\in\gG$ for every $R\in\mathcal R$, and the quadrature hypothesis holds with $\omega_j=1/w_j^*$. \emph{Paper~I, \ref*{P1-ft:WR}.}
+\end{result}
+
+\subsection*{The two-edge bootstrap}
+
+The setting is that of a rescaled test density $\widetilde\Psi$ on the Langer disc $|\tilde u|\le \Wwin_c^2:=2b^2c^{2/3}$, holomorphic there and real on $\R$, with
+threshold $\tilde u_T=u_*+\tilde x$, $\tilde x>0$ (a \emph{violator}). A \emph{level datum} is either one level ($\alpha=0$: $\psi_0=\Ai$, $z_n=a_n$, $w_n^*=\Ai'(a_n)^2$, $u_*=a_1$,
+$\delta_*=a_1-a_2$, $G_0=f_*/(2L_*)$, $f_*=\Ai^2/(a_1-u)$, $L_*=\frac12\|f_*\|_1$) or two levels ($\alpha\ne0$: $z_n=z_n(\alpha)$, $w_n^*=K(z_n,z_n)$, lobe node $u_1=z_1(\alpha)$, $u_*=z_2(\alpha)$,
+$\delta_*=z_2-z_3$, $G_\alpha=g_\alpha/\|g_\alpha\|_1$). The remaining hypotheses are as follows, for fixed $b,C_0,\kappa>0$ and $D_1\ge0$.
+
+\begin{enumerate}
+\tagitem{teb:Q1}{(Q1)} \emph{(Envelope.)} On $|u|\le \Wwin_c^2$, $u\notin(-\infty,0]$, either (I) $|\widetilde\Psi|\le C_0e(u)(\operatorname{Re}\sqrt u)^{-1/2}$; or (II) $|\widetilde\Psi|\le C_0e(u)e^{\upsilon_c\operatorname{Re}\sqrt u}|u|^{-1/2}(\operatorname{Re}\sqrt u)^{-1}$ with $0\le\upsilon_c\le C_0c^{-1/3}\log c$.
+\tagitem{teb:Q2}{(Q2)} \emph{(Transport and mass.)} $\widetilde\Psi\ge-r_\infty$ on $[-\Wwin_c^2,\tilde u_T]$ with $0\le r_\infty\le C_0c^{1/3}e^{-\kappa c}$; $\int_{-\Wwin_c^2}^{\Wwin_c^2}|\widetilde\Psi|\le1+\eta_{\rm tr}$, $\int_{\tilde u_T}^{\Wwin_c^2}\widetilde\Psi_-\ge\frac12-\eta_{\rm tr}$, $\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\le\eta_{\rm tr}$ whenever $0\le R'\le\Wwin_c^2$ and $-R'<\tilde u_T$, with $0\le\eta_{\rm tr}\le C_0ce^{-\kappa c}$; and, if $\alpha\ne0$, a point $\tilde u_{1,c}$ with $|\tilde u_{1,c}-u_1|\le D_1c^{-1/3}$ and $\widetilde\Psi(\tilde u_{1,c})\ge-r_\infty$.
+\end{enumerate}
+
+\begin{result}[quantitative Airy/Clark $C^1$ stability]{Proposition}\label{teb:quant_c1}\label{prop:airy-local-stability}
+Assume \ref{teb:Q1}--\ref{teb:Q2} and a violator threshold $\tilde u_T>u_*$. Then, with constants effective in $(b,C_0,\kappa,D_1,\alpha)$ and no compactness in $c$: (1) for every $\varepsilon>0$ and $R_1\ge1$ there is $c_1(\varepsilon,R_1)$ with
+$\|\widetilde\Psi-G_\alpha\|_{C^1(\bar D(0,R_1))}\le\varepsilon$ for $c\ge c_1$ (with rate $O_{R_1}(c^{-1/18}(\log c)^{1/6})$); (2) there are $\eta_0\in(0,\min(\delta_*,\frac12)]$, $C_{\log}$, $c_1'$ such that every violator with $c\ge c_1'$ has
+$\tilde x\le C_{\log}c^{-1/3}\log c\le\eta_0$, $|\widetilde\Psi'|\le C_1$ on $[u_*-1,u_*+1]$, $\widetilde\Psi(u_*+\tilde x/2)\ge\kappa_*\tilde x-r_\infty$ with $\kappa_*:=|G_\alpha'(u_*)|/4$ and $C_1:=1+\sup_{[u_*-1,u_*+1]}|G_\alpha'|$, and, if $\alpha\ne0$,
+$\widetilde\Psi'\ge\lambda_\alpha:=G_\alpha'(u_1)/2>0$ on $[u_1-\eta_0,u_1+\eta_0]$. \emph{Paper~I, \ref*{P1-teb:quant_c1}.}
+\end{result}
+
+\begin{result}[near-threshold tests at one level]{Remark}\label{teb:quant_c1_near}
+Let $\alpha=0$ and let $\widetilde\Psi$ be holomorphic and real as above and satisfy \ref{teb:Q1}--\ref{teb:Q2} except that the threshold is only required to satisfy $\tilde u_T\ge a_1-K_1c^{-1/3}$ (so $\tilde u_T\le a_1$ is allowed; the constants also depend on $K_1$). Then (1) of \ref{teb:quant_c1} holds, and
+$|\widetilde\Psi'|\le C_1$ on $[a_1-1,a_1+1]$, $\widetilde\Psi'\le-2\kappa_*$ on $[a_1-\eta_0,a_1+\eta_0]$ for $c\ge c_1'$. \emph{Paper~I, \ref*{P1-teb:quant_c1_near}.}
+\end{result}
+
+\begin{result}[quantitative Hermite--Biehler $C^1$ stability]{Proposition}\label{teb:quant_c1_hb}\label{prop:hb-local-stability}
+Let $P,Q$, $N$, $m_0:=\max(2\deg P+1,2\deg Q+2)$ and $t_1>t_2>\cdots$ be as in \ref{gt:1.0pp}, $u_*:=t_{m_0}\le a_1$, $\delta_*:=t_{m_0}-t_{m_0+1}$,
+$G_N:=h_N/\|h_N\|_1$ with $h_N=N^2/\prod_{j\le m_0}(t_j-u)$. Let $d_c=o(1)$ be nonnegative (in the fixed-offset case $d_c=\max(K_1,D_1)c^{-1/3}$). Let $\widetilde\Psi$ be holomorphic and real as above and satisfy \ref{teb:Q1}, with $\tilde u_T\ge t_{m_0}-d_c$ and $\tilde x=\tilde u_T-t_{m_0}$, and
+\begin{enumerate}
+\tagitem{teb:Q2N}{(Q2$_N$)} the sign, total-variation, negative-mass and truncated-integral conditions of \ref{teb:Q2}, with $0\le\eta_{\rm tr}=o(1)$ instead of exponential slack and with the Clark-site condition replaced by: for each $1\le j\le m_0-1$ a point $\tilde u_{j,c}$ with $|\tilde u_{j,c}-t_j|\le d_c$ and $\widetilde\Psi(\tilde u_{j,c})\ge-r_\infty$.
+\end{enumerate}
+Set $\delta_c=\max(4\upsilon_c,40\pi\log \Wwin_c/\Wwin_c)$ (with $\upsilon_c=0$ in type (I)) and $E_c=\delta_c+d_c+\eta_{\rm tr}$. Then, effectively and without compactness (thresholds for $c$ may depend on the convergence moduli of $d_c$ and $\eta_{\rm tr}$): (1) $\|\widetilde\Psi-G_N\|_{C^1(\bar D(0,R_1))}\le C(R_1)E_c^{1/6}$ (and the same rate in $L^1$ after extension by zero); (2) with $\kappa_*:=|G_N'(t_{m_0})|/4$ and $C_1:=1+\max_{j\le m_0}\sup_{[t_j-1,t_j+1]}|G_N'|$ there are $\eta_0$, $C$, $c_1'$ such that every violator with $c\ge c_1'$ has
+$\tilde x\le CE_c\le\eta_0$, $|\widetilde\Psi'|\le C_1$ on $\bigcup_{j\le m_0}[t_j-1,t_j+1]$, $\widetilde\Psi'\le-2\kappa_*$ on $[t_{m_0},t_{m_0}+\eta_0]$, and
+$\widetilde\Psi(t_{m_0}+\theta\tilde x)\ge2\kappa_*(1-\theta)\tilde x-r_\infty$ for all $\theta\in(0,1)$; (3) for every admissible threshold, not just violators, for all sufficiently large $c$ one has $|\widetilde\Psi'|\le1+\sup_{[t_j-1,t_j+1]}|G_N'|$ on $[t_j-1,t_j+1]$ ($j\le m_0$), $\widetilde\Psi'\le-2\kappa_*$ on $[t_{m_0}-\eta_0,t_{m_0}+\eta_0]$, and $(-1)^{m_0-j+1}\widetilde\Psi'\ge |G_N'(t_j)|/2$ on $[t_j-\eta_0,t_j+\eta_0]$ ($j<m_0$), with $\eta_0\in(0,\min(\delta_*,1/2)]$ depending only on the fixed pair. \emph{Paper~I, \ref*{P1-teb:quant_c1_hb}.}
+\end{result}
+
+For the bootstrap let $dm$ be a real Borel measure on $(0,\infty)$ with $\int|dm|=1$, $\tilde u=\tilde u(\xi)$ a real decreasing chart with inverse $\Delta$, $T=\Delta(\tilde u_T)$ the threshold and $K:=c^{1/3}\tilde x$. Let $R\in[\Wwin_c^2/2,\Wwin_c^2/2+1]$ be a good radius
+(of $\Ai$ if $\alpha=0$, \ref{gt:1.0p}; of $\psi_\alpha$ if $\alpha\ne0$, \ref{gt:1.0}), so that $\sqrt R\ge bc^{1/3}$, and
+$B_1:=R^{-1}\int_T^{\Delta(-R)}(-\tilde u)\,dm$, $B_2:=\int_{\Delta(-R)}^\infty dm$. With a fixed $C_D\ge1$, $\varphi_0:=C_Dc^{-1/12}$ and
+$\mathcal D:=\{\tilde u'=|\tilde u'|e^{i(\pi-2\varphi')}:\operatorname{Im}\tilde u'\ge0,\ R-1\le|\tilde u'|\le R+1,\ \sin\varphi'\ge\varphi_0\}$, $(\widetilde\Psi,dm)$ satisfies $(\mathrm{Env}_L)$ ($L\ge1$) if
+\begin{equation}\label{teb:env}
+|\widetilde\Psi(\tilde u')|\le L\,e(\tilde u')\,(\operatorname{Re}\sqrt{\tilde u'})^{-1/2}\,|\tilde u'|^{-5/4}\,(\sin\varphi')^{-1}\qquad(\tilde u'\in\mathcal D).
+\end{equation}
+
+\begin{result}[abstract two-edge Riesz--Airy--Poisson bootstrap]{Theorem}\label{teb:bootstrap}\label{thm:strip-feedback}
+Assume, for constants $C_0,C_1,\kappa_*,\kappa,\eta_0>0$, $D_1\ge0$ independent of $c$ and the violator, and $c\ge c_2$:
+\begin{enumerate}
+\tagitem{teb:B1}{(B1)} \emph{(Envelope and transport.)} $\widetilde\Psi$ obeys \ref{teb:Q1}, of type (I) ($k_0:=9$) or (II) ($k_0:=5$); $dm\ge0$ on $[T,\infty)$, $\int dm\le0$, $|\widetilde\Psi(v)\,dv-\nu|\le r_\infty\,dv$ in total variation on $I=[-\Wwin_c^2,\Wwin_c^2]$, where $\nu=(\Delta^{-1})_*(dm|_{\Delta(I)})$, with $r_\infty\le C_0c^{1/3}e^{-\kappa c}$, and $\int_{-R'}^{\Wwin_c^2}\widetilde\Psi\,dv=\int_0^{\Delta(-R')}dm+O(ce^{-\kappa c})$ for $0\le R'\le \Wwin_c^2$.
+\tagitem{teb:B2}{(B2)} \emph{(Local $C^1$ stability.)} $\tilde x\le\min(\delta_*,\eta_0,\frac12)$, $|\widetilde\Psi'|\le C_1$ on $[u_*-1,u_*+1]$, $\widetilde\Psi(u_*+\tilde x/2)\ge\kappa_*\tilde x-r_\infty$; if $\alpha\ne0$ also $\tilde u_{1,c}$ as in \ref{teb:Q2} and $\widetilde\Psi'\ge0$ on $[u_1-\eta_0,u_1+\eta_0]$.
+\tagitem{teb:B3}{(B3)} \emph{(Two-edge feedback.)} every violator satisfies $(\mathrm{Env}_{L'})$ with $L':=C_{\rm fb}(c^{1/3}(B_1+B_2)+1)$ for a fixed $C_{\rm fb}\ge1$.
+\end{enumerate}
+Then, for all sufficiently large $c$, there is a least $L\ge1$ with $(\mathrm{Env}_L)$, and $L\le Cc^\gamma$; \ref{teb:B1}--\ref{teb:B2} give (1); \ref{teb:B1}--\ref{teb:B3} give (2)--(3):
+\begin{enumerate}
+\item[(1)] $B_1+B_2\le C_X(1+\log L)\,c^{-1/3}$;
+\item[(2)] $L\le C_*(1+\log L)$, hence $L\le L_\sharp$;
+\item[(3)] $K=c^{1/3}(\tilde u_T-u_*)\le K_{\mathrm{bs}}$;
+\item[(4)] \emph{(all-level Hermite--Biehler form)} with $(P,Q)$, $N$, $m_0$, $t_j$, $w_n^*$ as in \ref{teb:quant_c1_hb}, $u_*:=t_{m_0}$, $\delta_*:=t_{m_0}-t_{m_0+1}$ and $R$ a good radius of $N$ in the same interval (using \ref{gt:1.0pp}(2) in place of Airy quadrature), and (B2) replaced by
+\textlabel{teb:B2HB}{(B2$_{\rm HB}$)}\ref{teb:B2HB}: $\tilde x:=\tilde u_T-t_{m_0}\in(0,\min(\delta_*,\eta_0,\frac12)]$, $|\widetilde\Psi'|\le C_1$ on $\bigcup_{j\le m_0}[t_j-1,t_j+1]$, $\widetilde\Psi(t_{m_0}+\theta\tilde x)\ge2\kappa_*(1-\theta)\tilde x-r_\infty$ for $\theta\in(0,1)$, and for each $1\le j<m_0$ a point $\tilde u_{j,c}$ with $|\tilde u_{j,c}-t_j|\le D_1c^{-1/3}$ and $\widetilde\Psi(\tilde u_{j,c})\ge-r_\infty$ (not merely $d_c=o(1)$ as in \ref{teb:Q2N}). Then (B1) and (B2$_{\rm HB}$) imply (1), and together with (B3) imply (2)--(3), with constants depending on the fixed pair;
+\item[(5)] \emph{(vacuum error, weak feedback)} the same holds with $\int dm\le\eta_{\rm vac}$, $0\le\eta_{\rm vac}\le C_{\rm vac}c^{-1/3}$ in (B1); in the Hermite--Biehler form it suffices to assume the terminal slope at one $\theta\in(0,\frac12]$ with $2\theta C_1\sum_{j<m_0}1/w_j^*\le\kappa_*/(4w_{m_0}^*)$; then (1) holds and $K\le C(1+\log L)$, and if $L'=C_{\rm fb}(c^{1/3}(B_1+B_2)+\Upsilon_c)$ with $\Upsilon_c\ge1$ in (B3), then $L\le C'\Upsilon_c$ and $K\le C''(1+\log\Upsilon_c)$.
+\item[(6)] \emph{(near-threshold one-level tests)} for $\alpha=0$, drop the condition $\tilde x>0$ and replace \ref{teb:B2} by $|\tilde u_T-a_1|\le K_1c^{-1/3}$ ($K_1$ fixed) and $|\widetilde\Psi'|\le C_1$ on $[a_1-1,a_1+1]$. Assume \ref{teb:B1} (which includes $\int dm\le0$) and the feedback \ref{teb:B3} for these near-threshold tests, whether or not they are violators. Then (1)--(2) hold, with constants depending also on $K_1$; no terminal slope is required.
+\end{enumerate}
+The proof of (1) runs the quadrature of \ref{ap:thmD} (resp.\ \ref{gt:1.0pp}) on a good circle for $H(u)=(1+u/R)^{k+1}\widetilde\Psi(u+\ell)$; its Arc, Line and Node estimates and the Stirling bound are the displayed estimates (\ref*{P1-teb:arccov}), (\ref*{P1-teb:line}), (\ref*{P1-teb:nodes}) and (\ref*{P1-teb:stirling}) of Paper~I, cited where they are used. \emph{Paper~I, \ref*{P1-teb:bootstrap}.}
+\end{result}
+
+\begin{result}[strip Poisson representation and kernel bounds]{Lemma}\label{teb:kernel}\label{lem:strip-poisson}
+For $\zeta_0=\sigma_0+i\eta_0$, $0<\sigma_0<1$, put $p(s):=\frac{\frac12\sin\pi\sigma_0}{\cosh\pi s-\cos\pi\sigma_0}$ and $p_1(s):=\frac{\frac12\sin\pi\sigma_0}{\cosh\pi s+\cos\pi\sigma_0}$.
+(a) For $H$ bounded and holomorphic on $0<\operatorname{Re}\zeta<1$, continuous up to the boundary, with $H(1-\zeta)=\varepsilon H(\zeta)$, $\varepsilon=\pm1$: $H(\zeta_0)=\int_\R Q(\tau)H(i\tau)\,d\tau$, $Q(\tau):=p(\tau-\eta_0)+\varepsilon p_1(\tau+\eta_0)$.
+(b) For $0<\sigma_0\le0.04$ and $\mathcal Q:=p(\cdot-\eta_0)+p_1(\cdot+\eta_0)\ge|Q|$: \textup{(Q-a)} $\mathcal Q\le1/\sigma_0$ and $\int_J|Q'|\le1/\sigma_0$ for every interval $J$; \textup{(Q-b)} for $|\tau|\ge2\rho$, $\rho:=|\zeta_0|$, $\mathcal Q(\tau)\le4\sigma_0(1+\tau^{-2})e^{-\pi|\tau|/4}$ and $|Q'|\le\pi(1+2/|\tau|)\mathcal Q$; hence on $J=[s,2s]\subset\{|\tau|\ge2\rho\}$, $\sup_{\pm J}\mathcal Q\le4\sigma_0(1+s^{-2})e^{-\pi s/4}$. \emph{Paper~I, \ref*{P1-teb:kernel}.}
+\end{result}
+
+\begin{result}[oscillatory edge estimate]{Lemma}\label{teb:edge-osc}
+Let $w\in C^1((0,\infty))$ with $w'>0$, a real phase $\phi\in C^2(w((0,\infty)))$ with monotone $\phi'$, $\tau_0\ge0$, $A,b_0>0$, $N\in\R$, with $|\phi'(w(\tau))|\ge b_0\min(\tau^2,1)$ for $\tau>2\tau_0$, $|\phi'(w(\tau))|\ge b_0\min(\tau_0^2,1)$ for $0<\tau<\tau_0/2$, and $|\phi''(w(\tau))|\ge b_0\tau_0/(1+\tau_0^3)$ on $[\tau_0/2,2\tau_0]$ when $\tau_0>0$.
+If $h$ is continuous, of locally bounded variation, vanishes for $\tau\le2Ac^{-1/3}$, and $\sup_J|h|+\mathrm{TV}_J(h)\le Ms^{5/2}(1+s)^Ne^{-s^2}$ on every $J\subseteq[s,2s]$, then for $c\ge1$
+$\bigl|\int_{\tau>0}h(\tau)e^{ic\phi(w(\tau))}\,dw(\tau)\bigr|\le CM\bigl(c^{-1}+c^{-1/2}\min(\tau_0^2,1)\mathbf 1_{\{\tau_0>Ac^{-1/3}\}}\bigr)$, $C=C(b_0,N)$. The integral exists as an improper Riemann--Stieltjes integral (limits of compact intervals); it is the Lebesgue integral with density $w'(\tau)$ when $hw'\in L^1$. \emph{Paper~I, \ref*{P1-teb:edge-osc}.}
+\end{result}
+
+\begin{result}[strip band reduction]{Proposition}\label{teb:mellin}\label{prop:mellin-feedback}
+Let $0<\xi_*<\infty$, $M\ge0$, and constants $b,\kappa_\zeta,A_0,C_W,C_a,C_\nu,C_\tau,\kappa_{\rm sub},c_1,c_2>0$ with $2\kappa_\zeta b<0.035$; let $(\widetilde\Psi,dm)$, $c\ge c_2'$, $\varepsilon\in\{\pm1\}$, be strip densities with $\Wwin_c^2=2b^2c^{2/3}$, $R$ a good radius as above, $\rho_R:=\kappa_\zeta c^{-1/3}\sqrt R$, annulus $\mathfrak A:=\{\rho_R/3\le|\zeta|\le2\rho_R\}$, sector $\mathfrak S:=\{\zeta\in\mathfrak A:\operatorname{Re}\zeta\ge c^{-1/12}|\zeta|\}$, and band moments $B_1,B_2$ at the threshold $T$ as in \ref{teb:bootstrap}.
+\begin{enumerate}
+\tagitem{teb:MS1}{(MS1)} \emph{(Strip symmetry and growth.)} $\widetilde W_c$ is holomorphic on $0<\operatorname{Re}\zeta<1$, continuous on the closed strip, $\widetilde W_c(1-\zeta)=\varepsilon\widetilde W_c(\zeta)$, and $|\widetilde W_c(\zeta)|\le C_W(1+|\zeta|)^M$.
+\tagitem{teb:MS2}{(MS2)} \emph{(Edge kernel, damping, dispersion.)} $\widetilde W_c(i\tau)=\int_0^\infty\mathcal K(\tau,\xi)\,dm(\xi)$ in the physical variable $\xi$ of the band moments, $\int|dm|=1$, $dm\ge0$ on $\{\xi\ge T\}$; on a sub-Cardy set $E_{\rm sub}\subseteq(0,T)$, $|\mathcal K|\le C_ae^{-\kappa_{\rm sub}c}$; for $\xi\notin E_{\rm sub}$, $\mathcal K=a_0(\tau)a_2(\xi)e^{c(R_0(\tau;\xi)-i\Phi(\tau;\xi))}$ with $|a_2|\le C_a$, $|a_0|+|a_0'|\le C_a(1+|\tau|)^M$, $R_0\le0$ continuous, even and unimodal in $\tau>0$, $\Phi$ odd in $\tau$, and, in an increasing coordinate $w=\nu(\tau)\in C^2([0,\infty))$ with $\nu(0)=0$, $0<1/\nu'\le C_\nu$, $1/\nu'$ absolutely continuous and $\int_0^\infty|(1/\nu')'|\le C_\nu$, $\partial_w\Phi=\mu(\xi)-m(\tau)$ for $\tau>0$, with $m\in C^1([0,\infty))$ strictly increasing, $m(0)=0$, $m(\tau)-m(\tau/2)\ge c_1\min(\tau^2,1)$ and $m'/\nu'\ge c_2\tau/(1+\tau^3)$; $\tau_0(\xi)\ge0$ is the root of $m(\tau_0)=\mu(\xi)$ when $\mu(\xi)>0$, and $0$ otherwise.
+\end{enumerate}
+Put $\tilde v=-\tilde u(\xi)$ on the band. Then for $c$ large, \emph{(universal band reduction)} if $\tau_0(\xi)\le A_0c^{-1/3}$ on $\{\xi<T\}\setminus E_{\rm sub}$ and $\tau_0(\xi)^2\le C_\tau c^{-2/3}\tilde v$ on the near band $\{T\le\xi\le\Delta(-R)\}$, then for every $\zeta_0=\rho e^{i\psi}\in\mathfrak S$
+\begin{equation}\label{teb:wbound}
+|\widetilde W_c(\zeta_0)|\le C_Yc^{-5/6}\,\frac{c^{1/3}(B_1+B_2)+c^{-1/6}}{\cos\psi}\le C_Yc^{-5/6}\Bigl[\frac{c^{1/3}(B_1+B_2)}{\cos\psi}+c^{-1/12}\Bigr].
+\end{equation}
+(Clauses (2) and (3) of the proposition in Paper~I, which use a third, vertical-contour hypothesis (MS3), are not needed here.) \emph{Paper~I, \ref*{P1-teb:mellin}.}
+\end{result}

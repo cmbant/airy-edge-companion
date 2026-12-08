@@ -1,0 +1,5 @@
+PASS edge coefficients: 100 finite + 40 rescaled cells
+  u<=4: Re e_a > .0019, W4 < 8400, Delta*(2*W4+r*) < .84
+  u>=4: Re e_a > .14/u^2, W4 < 310*u
+  u>=100: polynomial divided difference < .051, difference < .204
+ALL PASS (exact rational; edge saddle optimisation not checked)

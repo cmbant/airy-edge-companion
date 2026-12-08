@@ -1,0 +1,38 @@
+
+==============================================================================
+CHECK (1): Exact Mellin-strip kernel (1.1), Binet & phase inequalities
+==============================================================================
+  [PASS] Exact Mellin-strip kernel (1.1) rel err = 2.73e-14 (< 1e-12)
+  [PASS] sup_{tau>0} |R5_tilde(i*tau)| / tau^5 = 0.09470 <= 2.0
+  [PASS] sup_{c>=2, |w|<=2/sqrt(3)} |c * S0_tilde(eps*w)| = 0.65912 < 1.1
+  [PASS] inf_{L>0, |tau|<=tau_*} Phi_Mel'(i*tau; xi) / L = 0.53773 >= 0.5
+  [PASS] Global bounds on |Phi_Mel''(i*tau)| and |Phi_Mel'''(i*tau)| verified on [1e-4, 100]
+
+==============================================================================
+CHECK (2): Lemma U.1 (closed half-plane square-root expansion) & Lemma U.2 (|v|^{-5/2-r} decay)
+==============================================================================
+  [PASS] airye_safe vs scipy.special.airye at |z|=50000.1 max rel err = 1.38e-15
+  [PASS] Regime I vs real-line, right-line & steepest-descent max diff = 1.79e-12
+  [PASS] W(0) = -0.2896851767073 vs exact -k*d/2 = -0.2896851767081 (diff=8.30e-13)
+  [PASS] square-root remainder |W(w) - (W(0) - gamma_0 w^{1/2})| / |w| on arg w = 0, pi/4, pi/2: [[2.0117, 1.869, 1.796, 1.7616], [2.0032, 1.8613, 1.7917, 1.7595], [1.9726, 1.8378, 1.7793, 1.7536]]
+  [PASS] v=100 (r=0,1,2): 0.54524 (0.54505), 1.36350 (1.36263), 4.77321 (4.76920)
+
+==============================================================================
+CHECK (4): Non-tautological A_c membership check (hat{f}_c = -f_c & f_c(0))
+==============================================================================
+  [PASS] c=4.0: -int_0^inf f_c(s) rho_0(s) ds = 0.252011 vs -W(0)+W(c^{1/3}) = 0.252045
+  [PASS] c=4.0: max rel err of direct Hankel hat{f}_c(Delta) = -f_c(Delta) = 3.37e-09
+  [PASS] c=6.5: -int_0^inf f_c(s) rho_0(s) ds = 0.264844 vs -W(0)+W(c^{1/3}) = 0.264859
+  [PASS] c=6.5: max rel err of direct Hankel hat{f}_c(Delta) = -f_c(Delta) = 1.14e-08
+
+==============================================================================
+CHECK (5): Two-level seed negative regression & repaired seed verification
+==============================================================================
+  [PASS] Two-level A_2^{*,U(1)}(0) = |z_2(alpha)|/beta_1 = 0.4562986620 (matches 0.4562986620)
+  [PASS] [negative regression] Unrepaired (1.15) (1+|a_n'|)^{3/2} F_old(a_n') at n=10,100,500 = [0.013259, 0.001978, 0.000641] -> 0!
+  [PASS] A_1=-0.20: W(0)=-4.356352e-07 (exact -4.356355e-07), F_psi(u_1)=+1.0149e-05, inf_{u<=z_2}(1+|u|)^{3/2}F_seed=+1.3279e-06
+  [PASS] A_1=+0.00: W(0)=-9.647188e-05 (exact -9.647188e-05), F_psi(u_1)=+1.1431e-03, inf_{u<=z_2}(1+|u|)^{3/2}F_seed=+1.1283e-04
+  [PASS] A_1=+0.20: W(0)=-1.114443e-02 (exact -1.114443e-02), F_psi(u_1)=+4.7716e-02, inf_{u<=z_2}(1+|u|)^{3/2}F_seed=+3.5085e-03
+==============================================================================
+SUMMARY: ALL CHECKS PASSED in 10.23s
+==============================================================================

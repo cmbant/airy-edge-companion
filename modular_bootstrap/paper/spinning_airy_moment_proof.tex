@@ -1,0 +1,397 @@
+\section{The joint Airy--Gaussian law}\label{sd:spinmoment-proof-sec}
+
+\begin{proof}[Proof of \ref{sd:spinmoment}]
+Suppress the charge index on measures and test functions. Put $a=n/12$,
+$\xi=\xi_*$, $\lambda=n^{-2/3}$, $t(x)=nx^2/3$, $L(x)=2\pi x/3$,
+$\rho=\rho_C$ and $s_*=\xi^3/(3\pi)$. Use the Airy coordinate $u=-\beta(x-\xi)/\lambda$ of
+Appendix~\ref{sr:sec}; the comb scale in \suppsection{ut:design}
+differs from $\lambda$ by a fixed factor. Define $M_k$ as in
+\eqref{sd:spinmoment-moments} and
+$\eta_{k,n}=u_*(dM_k/(n^{k/2}\rho J))$.
+By the support and gap hypotheses, all spectral energies satisfy
+$t\ge\delta n$ for some fixed $\delta>0$ and large $n$.
+At fixed charge the Laplace transforms can be differentiated
+to any finite order: on $E_{B_n}$ this follows from
+$|j|\le t+2B_n$ and diagonal Laplace finiteness. More generally,
+fix $0<b_0<b$ and $0<\epsilon<b_0$. Finiteness at the chiral
+temperatures $(b_0+\epsilon,b_0-\epsilon)$, in both orders, gives
+$\int e^{-2\pi b_0t+2\pi\epsilon |j|}d\nu<\infty$.
+At chiral temperatures $(b_L,b_R)$ with mean $(b_L+b_R)/2\ge b_1$ and
+$|b_L-b_R|/2\le\epsilon_1$, where $b_0<b_1<b$ and $0<\epsilon_1<\epsilon$,
+the integrand times any polynomial $t^k|j|^m$ is at most a constant times
+$e^{-2\pi b_0t+2\pi\epsilon|j|}$, since $t$ is bounded below and
+$t^ke^{-2\pi(b_1-b_0)t}$, $|j|^me^{-2\pi(\epsilon-\epsilon_1)|j|}$ are bounded.
+This dominates all polynomial moments uniformly on a neighbourhood of
+$(b,b)$ and justifies differentiation there.
+
+\paragraph{Transverse hierarchy.}
+Write $\mathcal L\zeta(b)=\int e^{-2\pi bt}d\zeta(t)$ and
+$S_w f(b)=b^{-w}f(1/b)$. We treat the general equal-chiral-weight
+source $\Lambda$ of \ref{sd:spinmoment-general}, which contains the Virasoro case, writing $v$ for its translate
+to $(t,j)=(-a+r,j)$. For Virasoro, $w=1$ and $v$ consists of the
+four rows $(-a,0),(-a+1,\pm1),(-a+2,0)$ with coefficients $1,-1,-1,1$.
+By \eqref{sd:log-transverse}, the normalised logarithmic transverse
+derivative $G_k$ has crossing parity $(-1)^k$ at weight $w_k=w+2k$.
+Put $q=2\pi b$.
+For a measure $\sigma$ in $(t,j)$ write $M_l(\sigma)=(\pi_t)_*(j^l\sigma)$.
+Let $I_0$ be the identity and, for integer $p\ge1$, let
+\begin{equation}
+ (I_p\zeta)(dt)=\int_{s\le t}\frac{(t-s)^{p-1}}{(p-1)!}\,d\zeta(s)\,dt,
+ \qquad \mathcal L I_p\zeta=q^{-p}\mathcal L\zeta .
+\end{equation}
+Expanding $e^{-q(t\cosh\theta+j\sinh\theta)}$ at $\theta=0$ gives
+\begin{align}
+ T_k(\sigma)&=\sum_{e,l} c_{k,e,l} I_p(t^e M_l(\sigma)),
+ &G_k&=\mathcal L T_k(\nu+v),\label{sd:transverse-triangular}\\
+ c_{k,e,l}&=\frac{(-1)^e k!}{e!l!}[\theta^k](\cosh\theta-1)^e(\sinh\theta)^l,
+ &p&=k-e-l .\notag
+\end{align}
+Here $e,l\ge0$, $2e+l\le k$, $l\equiv k\bmod 2$, and the term
+$(e,l)=(0,k)$ is $M_k(\sigma)$; every other nonzero term has $p\ge1$
+and $l<k$. On the boundary $2e+l=k$ its coefficient is
+$(-1)^e k!/(2^e e!l!)$. For example,
+$T_2=M_2-I_1(tM_0)$.
+
+For the vacuum source set
+\begin{equation}
+ D_w(\alpha,t)=2\pi(t/\alpha)^{(w-1)/2}I_{w-1}(4\pi\sqrt{\alpha t}),
+ \qquad \mathcal L D_w(\alpha,\cdot)=b^{-w}e^{2\pi\alpha/b},
+\end{equation}
+where the Bessel series gives the continuous extension at $\alpha=0$
+and monotonicity in $\alpha\ge0$. The signed source $C_k(t)\,dt$ has transform
+$(-1)^k S_{w_k}\mathcal L T_k(v)$, or
+\begin{equation}\label{sd:spinmoment-source}
+ C_k(t)=(-1)^k\sum_{e,l} c_{k,e,l}(2\pi)^{-p}
+       \int (r-a)^e j^l D_{w_k-p}(a-r,t)\,d\Lambda(r,j).
+\end{equation}
+It is identically zero at odd orders for a swap-symmetric vacuum.
+Subtracting the eigenfunction
+$(1+(-1)^k S_{w_k})\mathcal L T_k(v)$ in
+\eqref{sd:log-transverse}, we see that the transform of
+$T_k(\nu)-C_k\,dt$ has eigenvalue $(-1)^k$ under $S_{w_k}$.
+This subtraction does not require the Volterra vacuum terms
+to be compactly supported.
+
+\paragraph{Uniform tail bound.}
+For every fixed even $k$ we first prove
+\begin{equation}\label{sd:spinmoment-thermal}
+ \mathcal L M_k(b)\ll_k n^{k/2}b^{-w_k}e^{2\pi a/b},
+ \qquad 0<b\le1 .
+\end{equation}
+Induct on even $k$. From the bound for $l<k$, by taking
+$b'=b/(1+b/n)$ and bounding $t^e e^{-2\pi(b-b')t}$, we get
+$\mathcal L(t^e M_l)(b)\ll_{k,e}n^{l/2+e}
+ b^{-w_l-2e}e^{2\pi a/b}$ on $0<b\le1$.
+The derivative equation $G_k'(1)+w_kG_k(1)/2=0$ therefore bounds
+$\int(2\pi t-w_k/2)e^{-2\pi t}dM_k$ by
+$O_k(n^{k/2+1}e^{2\pi a})$: all lower terms and the vacuum obey
+this bound, since $e+l/2\le k/2$. Positivity and $t\ge\delta n$
+give \eqref{sd:spinmoment-thermal} at $b=1$.
+At $b\ge1$, each positive spectral Laplace moment is bounded by
+its value at $1$ (for the lower terms use the preceding bound at
+$b=1$), and the vacuum terms are $O_k(n^{k/2}e^{2\pi ab})$.
+Consequently $G_k(b)\ll_k n^{k/2}e^{2\pi ab}$ in absolute value.
+Crossing gives the desired bound for $G_k$ at $b\le1$.
+Subtract its vacuum and lower terms: the bounds on
+$b^{-p}\mathcal L(t^e M_l)$ suffice since
+$p+w_l+2e=w+k+e+l\le w_k$ and $e+l/2\le k/2$;
+the compact vacuum terms obey the claimed bound as well. This proves
+\eqref{sd:spinmoment-thermal}; the argument starts at $k=0$
+with no lower terms.
+
+For fixed $X>1$, divide $x\ge X$ into bins of length $n^{-1/2}$
+with left endpoints $x_i=X+in^{-1/2}$. At $b_i=1/(2x_i)$ the identity
+$2\pi b_i t(x)+2\pi a/b_i-nL(x)=\pi n(x-x_i)^2/(3x_i)$
+and \eqref{sd:spinmoment-thermal} imply
+\begin{equation}\label{sd:spinmoment-bins}
+ \int_{\text{bin }i}e^{-nL(x)}\,\frac{dM_k}{n^{k/2}}
+ \ll_k x_i^{w_k}\qquad(k\ \text{even}).
+\end{equation}
+For odd $k$, the corresponding absolute moment is bounded by
+half the sum of the two adjacent normalised even moments, by
+$|z|^k\le (|z|^{k-1}+|z|^{k+1})/2$. In particular the bound is
+polynomial in $x_i$, uniformly in charge. No estimate involving
+the size of $B_n$ enters this argument.
+
+\paragraph{Common window tests.}
+Use the family $\mathcal F_2$ of \suppref{ut:ideal} (two simple real zeros $p>q$, $q<0$,
+and detuned pair factors), at the canonical Airy gap and in the prescribed-site case alike.
+Write $\mu=\sum_i\omega_i\delta_{z_i}$ for the limiting scalar measure and
+$S=\{z_1,\dots,z_{d-1}\}\cup(-\infty,z_d]$ for the limiting permitted support, where
+$d=1$ at the canonical gap and $d=m_0$ in the prescribed-site case; the level $d$ enters
+only through $S$. Choose $z_d<q<p<z_{d-1}$ with $q<0$ (no upper restriction on $p$ if $d=1$).
+The pair factors have no real zero and $(u-p)(u-q)>0$ on $S$, so there is a design strictly
+positive on $S$. Every $W\in\mathcal F_2$ lies in $\gG_{-5/2}$: it is real entire, since the double poles at every $a_k$ cancel the double zeros of $\Ai^2$, and outside the discs $D(a_k,\mathrm{gap}_k/4)$ one has $|(u-p)(u-q)|/(|u-a_1|^2|u-a_2|^2)\le C(1+|u|)^{-2}$, the product of the reference pair factors is bounded by the summation lemma of \suppref{ut:G}, each of the finitely many prescribed pairs adds a bounded factor, and $|\Ai|^2\le C(1+|u|)^{-1/2}e(u)$; the maximum principle on the discs completes the bound $|W|\le C(1+|u|)^{-5/2}e(u)$ on $\C$. Hence Airy quadrature (\ref{ap:corD1}, for $d=1$) and Hermite--Biehler quadrature (\ref{gt:1.0pp}(3), for every strict pair) give $\int W\,d\mu=\int W\,du$ absolutely, at every level $d$. By \suppref{pmix:two-zero-recovery}, a positive Radon measure $\eta$ carried by $S$ and satisfying $\int W\,d\eta\le\int W\,du$ for all $W\in\mathcal F_2$ equals $\mu$, at both the canonical and the prescribed-site levels. No crossing hypothesis on $\eta$ is used.
+
+Fix $W\in\mathcal F_2$ and take the same comb design at weights $w_k$,
+with the corresponding bounded macroscopic bumps. Denote its auxiliary
+by $h_k$ and set $g_k=(h_k-(-1)^k\mathcal H_{w_k}h_k)/2$.
+These tests have Fourier eigenvalue $-(-1)^k$. With $\gamma=5/2$ (that is, $(f,r)=(2,1)$),
+\suppref{ut:Vac} gives a common $A_n\asymp n^{2\gamma/3-1/6}=n^{3/2}$,
+such that locally uniformly in $u$,
+\begin{equation}\label{sd:spinmoment-window}
+ U_{k,n}=\frac{\rho J}{A_n}g_k\longrightarrow W,\qquad
+ \frac{\rho J}{2A_n}h_k\longrightarrow W .
+\end{equation}
+The bump is $1+O(n^{-1})$ locally and the transform is negligible,
+so the same normalisation works for either Fourier parity and any
+fixed weight (we use the scalar $\rho$ throughout). For general $\Lambda$ the same normalisation follows from
+the local Cardy asymptotic of \suppref{pmix:weight}(b).
+For $x\ge\xi+R_0\lambda$, with sufficiently large fixed $R_0$, put
+$E(x)=\min(x-\xi,1)^{-\gamma}e^{-\pi x}$. We have
+\begin{equation}\label{sd:spinmoment-combbounds}
+ (|h_k|+|\mathcal H_{w_k}h_k|)e^{nL}\ll E(x),\qquad
+ g_k e^{nL}\gtrsim_X \min(x-\xi,1)^{-\gamma}
+ \quad(k\text{ even},\ x\le X).
+\end{equation}
+Indeed \suppref{ut:T} gives the auxiliary upper bound. Up to
+$x-\xi=n^{-2/5}$ the transform bound $O(\sqrt n e^{-nL})$
+of \suppref{fw:SDp} is negligible compared with the overshoot
+floor of \suppref{ut:I}. Beyond that point the two-saddle prefactor
+is $O((x-\xi)^{-1/4})$ near the tip and $O(e^{-\pi x})$ on
+the far band, by \eqref{eq:esd:SD.5} and the proof of
+\suppref{ut:II}(1); the fixed-order multiplier is bounded and
+the relative error is $O(n^{-2/5})$. The positive margin over
+the reference level in \suppref{ut:II}, \suppref{ut:IIF} and
+\suppref{ut:III}, with the extra real factors and the bump,
+gives the lower bound on each fixed band. The reference power
+there is $2f-\frac12-r=\gamma$, by \suppref{cmb:K4}.
+These are the same pointwise estimates used in the fixed-weight
+transfer, with no new saddle approximation.
+
+At fixed $n$, \eqref{sd:spinmoment-thermal} with
+$b=\sqrt{a/R}$ gives $M_{2m}([0,R])\ll_n
+(1+\sqrt R)^{w+4m}e^{4\pi\sqrt{aR}}$ for large $R$.
+The adjacent even moments bound the absolute odd moments.
+By the Volterra formula and \eqref{sd:spinmoment-source},
+the Jordan parts of $T_k(\nu)-C_k\,dt$ have the same exponential
+counting bound times a polynomial. They therefore integrate
+$e^{-4\pi\sqrt{at}-\pi\sqrt{3t/n}}$, which majorises $|g_k|$
+up to a charge-dependent constant by \suppref{fw:FWM}(1).
+Apply \ref{fw:abel}(3) in radial dimension $2w_k$ with the
+appropriate parity, and use Fubini in the Volterra terms
+(the same counting bound gives absolute convergence). With $I_p^*g(t)=\int_0^\infty
+z^{p-1}g(t+z)\,dz/(p-1)!$ for $p\ge1$, and $I_0^*=\mathrm{Id}$, this gives
+\begin{equation}\label{sd:spinmoment-pair}
+ \int g_k\,dM_k=\int g_k C_k\,dt-
+ \sum_{l<k}c_{k,e,l}\int t^e I_p^*g_k(t)\,dM_l(t),
+\end{equation}
+where the sum runs over the indices of \eqref{sd:transverse-triangular}
+other than the leading term.
+
+\paragraph{Vacuum pairing.}
+Uniformly on compact positive $x$ intervals the Bessel expansion is
+\begin{equation}
+ D_w(a-r,t(x))=\frac{2\pi e^{nL(x)}}{\sqrt{2\pi nL(x)}}
+                  (2x)^{w-1}e^{-4\pi rx}(1+O(n^{-1}))
+ \qquad(r\text{ in a fixed compact interval}).
+\end{equation}
+Since $\rho=\int D_w(a-r,\cdot)\,d\lambda_{\rm vac}(r)$, the
+leading term in \eqref{sd:spinmoment-source} for $k=2m$ is
+$(e,l,p)=(m,0,m)$: its ratio to $n^m\rho$ is
+$(2m-1)!!(x^3/(3\pi))^m+O(n^{-1})$ on compact positive $x$ intervals.
+At odd orders $e\le(k-1)/2$ and the vacuum spins are bounded,
+so $C_k/(n^{k/2}\rho)=O(n^{-1/2})$ there.
+Hence on fixed Airy windows $C_k/(n^{k/2}\rho)\to b_k$, where
+\begin{equation}
+ \sum_{k\ge0} b_k z^k/k!=e^{s_*z^2/2}.
+\end{equation}
+The absolute bound $|C_k|\ll_k n^{k/2}\sum_{p=0}^k
+D_{w_k-p}(a,\cdot)$ follows termwise from Bessel monotonicity.
+Thus \suppref{ut:T}, applied to the real auxiliary at these fixed
+Cardy weights (the bounded bump does not affect the tail bound),
+controls the absolute vacuum tails after division by $n^{k/2}A_n$.
+
+For the transformed part, use the integrated Bessel identity
+\begin{equation}\label{sd:spinmoment-sonine}
+ \mathcal H_{w-p}(I_p^*h)=(2\pi)^{-p}\mathcal H_wh,\qquad 0\le p<w.
+\end{equation}
+For $p=1$ this follows by Fubini and
+$\partial_s[(s/t)^{(w-1)/2}J_{w-1}(4\pi\sqrt{st})]
+=2\pi(s/t)^{(w-2)/2}J_{w-2}(4\pi\sqrt{st})$;
+the primitive vanishes at $s=0$, and iteration proves the identity.
+For our auxiliaries all these integrals converge absolutely.
+Both $I_p^*h$ and the right-hand side have integrable radial lifts
+at weight $w-p$. Inverting and continuing to negative
+arguments as in \suppref{fw:FWM}(3) gives
+\begin{equation}\label{sd:spinmoment-sonine-vac}
+ \int(\mathcal H_w h)(t)(2\pi)^{-p}D_{w-p}(\alpha,t)\,dt
+ =I_p^*h(-\alpha),\quad 0\le\alpha\le a .
+\end{equation}
+Here the primitive $I_p^*h$ continues analytically to the convex parabolic
+domain of $h$ (its $p$th derivative is $(-1)^p h$); it is continuous
+up to the real vacuum endpoint. The continuation of the integral
+is justified by the same Cardy majorant as in \suppref{fw:FWM}(3).
+
+The right side is $O_p(1)$ at $\alpha=a-r$, uniformly for bounded
+vacuum shifts $r$. Indeed \suppref{cmb:K0} supplies $\gtrsim n$
+reference factors with centres in a fixed compact subinterval of
+$(\xi,\infty)$ and imaginary shifts $O(n^{-1})$. Each contracts as
+$|T_\zeta(iy)|\le e^{-c\cos\pi y}$ on $0\le y\le1/2$ by its
+formula in \suppref{cmb:K1} (the real part of $\cosh\pi\zeta$ is
+bounded below and its modulus bounded above). All remaining real
+factors and conjugate pairs have modulus at most one. Since
+$t=-a+z=-ny^2/3$ gives $\cos\pi y\gtrsim z/n$, we obtain
+$|h(-a+z)|\ll e^{-cz}$ for $0\le z\le a$.
+On $0\le x\le\xi/2$ the same reference factors contract uniformly;
+on $x\ge\xi/2$ the window estimate and \suppref{ut:T} give
+$|h(t(x))|\ll n^{2\gamma/3}e^{-nL(x)}$.
+Thus $\int_0^\infty(1+t)^N|h(t)|dt=O_N(e^{-c_N n})$.
+Together these bounds give $I_p^*h(-a+r)=O_p(1)$ by its defining
+integral (the polynomial kernel on the positive axis costs only
+powers of $n$).
+Equations \eqref{sd:spinmoment-source} and
+\eqref{sd:spinmoment-sonine-vac} now give
+$\int(\mathcal H_{w_k}h_k) C_k\,dt=O_k(n^{k/2})$.
+Together with the local limit and the real-auxiliary tail bound this yields
+\begin{equation}\label{sd:spinmoment-ref-limit}
+ \frac1{n^{k/2}A_n}\int g_k C_k\,dt
+ \longrightarrow b_k\int W\,du .
+\end{equation}
+
+\paragraph{Volterra pairing.}
+For fixed compact $u$ and bounded $z\ge0$, we have uniformly
+$\rho(t)J(t)g_k(t+z)/A_n\to e^{-\pi z/\xi}W(u)$:
+the change in $u$ is $O(n^{-1/3}z)$, the Jacobian ratio tends to
+one, and $\partial_t(nL)=\pi/x$.
+For $y=\sqrt{x^2+3z/n}$, \eqref{sd:spinmoment-combbounds}
+and the compact-window bound give
+$|g_k(t(y))|e^{nL(y)}\ll n^{2\gamma/3}$ for all $y\ge x$.
+Since $\rho J/A_n\asymp n^{-2\gamma/3}e^{nL}$ locally
+and $n(L(y)-L(x))=2\pi z/(y+x)\gtrsim\min(z,\sqrt z)$,
+dominated convergence in the adjoint Volterra integral gives
+\begin{equation}\label{sd:spinmoment-endpoint}
+ \frac{t^e\rho J}{n^e A_n} I_p^*g_k(t)
+ \longrightarrow (\xi^2/3)^e(\xi/\pi)^p W(u)
+\end{equation}
+locally uniformly. On $x\ge\xi+R_0\lambda$,
+the upper bound in \eqref{sd:spinmoment-combbounds} and the
+substitution $t+z=ny^2/3$ give
+$|I_p^*g_k(t(x))|\ll (1+x)^p E(x)e^{-nL(x)}$:
+write $y=x+h$, use the monotonicity of $E$ and integrate
+$O(n^p h^{p-1}(1+x+h)^p e^{-(2\pi/3)nh})$.
+On any fixed band $x\le X$ the normalised integrand in
+\eqref{sd:spinmoment-endpoint} is therefore controlled by
+a constant times the positive window of any fixed even order.
+On $x\ge X>1$, \eqref{sd:spinmoment-bins} gives an absolute
+pairing bound $O(\sqrt n/A_n)=o(1)$, since the bin sum of a fixed
+polynomial times $e^{-\pi x_i}$ is $O(\sqrt n)$.
+For odd signed measures, once the two adjacent even orders have
+been controlled, the same bounds follow from their sum. There is no tail toward $u=+\infty$, by the support
+hypotheses. In particular, whenever $\eta_{l,n}\to m_l\mu$ and its
+absolute normalised window pairing has no escaping tail, the term
+with indices $(e,l,p)$ in \eqref{sd:spinmoment-pair}, divided by
+$n^{k/2}A_n$, tends to zero if $2e+l<k$, and otherwise to
+$s_*^e m_l\int W\,du$. In the latter case $p=e$ and
+$(\xi^2/3)^e(\xi/\pi)^e=s_*^e$.
+
+\paragraph{Recovery and induction.}
+At $k=0$ scalar rigidity gives $\eta_{0,n}\to\mu$, and
+\eqref{sd:spinmoment-pair}--\eqref{sd:spinmoment-ref-limit}
+give $\int U_{0,n}d\eta_{0,n}\to\int W\,du=\int W\,d\mu$.
+By terminal positivity and \ref{sr:window-pairing} there is
+no escaping positive pairing mass (equality holds in \eqref{sr:eI} by the quadrature above).
+
+Induct on even $k$. By the induction hypothesis and the Volterra
+bounds all lower terms of \eqref{sd:spinmoment-pair} converge.
+Together with \eqref{sd:spinmoment-ref-limit}, this gives
+$\int U_{k,n}d\eta_{k,n}\to m_k\int W\,du$, where the coefficients
+are specified by
+\begin{equation}\label{sd:spinmoment-recurrence}
+ \sum_{2e+l=k}\frac{(-s_*/2)^e}{e!}\frac{m_l}{l!}
+   =\frac{b_k}{k!}.
+\end{equation}
+The coefficient of $m_k/k!$ ($e=0$) is one, so
+\eqref{sd:spinmoment-recurrence} determines $m_k$ recursively from the lower orders.
+At odd $k$ it reads $\sum_{2e+l=k}(\cdots)m_l/l!=0$ with all $l$ odd, and is solved by
+$m_l=0$. At $k=2h$ the values $m_{2j}=(2j)!\,s_*^j/j!=(2j-1)!!(2s_*)^j>0$ solve it, since
+by the binomial theorem
+$\sum_{e=0}^h\frac{(-s_*/2)^e}{e!}\frac{s_*^{h-e}}{(h-e)!}
+=\frac{s_*^h}{h!}\bigl(1-\tfrac12\bigr)^h=\frac{(s_*/2)^h}{h!}=\frac{b_{2h}}{(2h)!}$.
+Thus $m_{2h}=(2h-1)!!(2s_*)^h$ and $m_{2h+1}=0$.
+Here the pairings are known only in the limit,
+$\int U_{k,n}\,d(\eta_{k,n}/m_k)\to\int W\,du$, rather than in the two-inequality
+form assumed in \ref{sr:window-pairing}. The compact-cutoff argument of that
+lemma uses its hypotheses only through
+$\limsup_n\int U_{k,n}\,d(\eta_{k,n}/m_k)\le\int W\,du$, so it applies to the
+positive measures $\eta_{k,n}/m_k$ ($k$ even). Explicitly, the strictly
+positive design is bounded below by a positive constant on the part of the
+support in a fixed compact interval and is nonnegative below $b$, which gives
+local boundedness. For a cutoff $0\le\chi_R\le1$ equal to $1$ on $[-R+1,B]$
+and vanishing below $-R$ (with $B$ a common upper bound for the supports and
+$-R+1<b$), the discarded part $\int(1-\chi_R)U_{k,n}\,d\eta_{k,n}$ is
+nonnegative, so every vague limit $\eta$ is carried by $S$ and satisfies
+$\int\chi_RW\,d(\eta/m_k)\le\int W\,du$, hence
+$\int W\,d(\eta/m_k)\le\int W\,du$ for each design by monotone convergence.
+The recovery above forces $\eta=m_k\mu$. Then equality holds, and the same
+cutoff gives
+$\limsup_n\int_{u<-R}U_{k,n}\,d(\eta_{k,n}/m_k)\le\int W\,du-\int\chi_RW\,d\mu\to0$
+as $R\to\infty$: no positive pairing mass escapes.
+This completes the induction.
+
+For odd $k$ put $P_{k,n}=(\eta_{k-1,n}+\eta_{k+1,n})/2$ and
+$\Xi_{k,n}=P_{k,n}+\eta_{k,n}$. In the spin variable $z=j/\sqrt n$, $\Xi_{k,n}$ is the
+pushforward of the joint measure weighted by $z^{k-1}(1+z)^2/2\ge0$, and
+$(1+z)^2/2\le1+z^2$, so
+\[
+ 0\le\Xi_{k,n}\le2P_{k,n},\qquad |\eta_{k,n}|\le P_{k,n}.
+\]
+The positivity of $\Xi_{k,n}$ is an identity; no sign of the odd window is used. The
+measures $\Xi_{k,n}$ are therefore locally bounded and, by
+\eqref{sd:spinmoment-combbounds}, have no escaping absolute pairing mass
+on fixed bands; the far tails are controlled by
+\eqref{sd:spinmoment-bins}. Induct on odd $k$, now with all even
+orders known, and put $b=(m_{k-1}+m_{k+1})/2>0$. On a fixed band the odd tests are dominated
+by the positive even windows, so the even convergence
+$\eta_{k\pm1,n}\to m_{k\pm1}\mu$ with the local limit \eqref{sd:spinmoment-window} gives
+$\int U_{k,n}\,dP_{k,n}\to b\int W\,du$. The normalised vacuum limit is zero and
+every lower term involves only lower odd orders, whose limits vanish, so
+$\int U_{k,n}d\eta_{k,n}\to0$. Hence $\int U_{k,n}\,d\Xi_{k,n}\to b\int W\,du$.
+The positive, locally bounded measures $\Xi_{k,n}/b$ are vaguely relatively compact.
+Every vague limit $\Xi$ is a positive measure carried by $S$ and, using
+the absolute tail bounds, satisfies $\int W\,d\Xi\le\int W\,du$ for each design.
+The same recovery as for even $k$ gives $\Xi=\mu$, so $\Xi_{k,n}/b\to\mu$ vaguely. Since also
+$P_{k,n}/b\to\mu$, the difference $\eta_{k,n}/b=(\Xi_{k,n}-P_{k,n})/b$ tends vaguely to $0$.
+This proves \eqref{sd:spinmoment-moments} at every fixed order.
+
+Finally the even moment bounds give tightness in spin on each compact
+dimension window and uniform integrability of every fixed absolute
+spin moment there (use a higher even moment). Let $\Pi$ be a joint vague limit; it has dimension marginal $\mu=\sum_i\omega_i\delta_{u_i}$
+with $\omega_i>0$. Fix a node $u_i$ and an isolating compact window around it. Restricting $\Pi$
+to $\{u_i\}\times\mathbb R$ and dividing by $\omega_i$ gives a probability measure $\pi_i$ whose
+moments are $m_q$ for every $q$, by the moment convergence on the window. For $t\in\mathbb R$ and $r\ge1$,
+$|e^{itz}-\sum_{q<2r}(itz)^q/q!|\le|tz|^{2r}/(2r)!$, so
+\[
+ \Bigl|\widehat\pi_i(t)-\sum_{q<2r}\frac{(it)^qm_q}{q!}\Bigr|
+ \le\frac{|t|^{2r}m_{2r}}{(2r)!}=\frac{(s_*t^2)^r}{r!}\longrightarrow0 ,
+\]
+because $m_{2r}=(2r)!\,s_*^r/r!$. Hence $\widehat\pi_i(t)=\sum_h(-s_*t^2)^h/h!=e^{-s_*t^2}$, the
+characteristic function of the centred Gaussian of variance $2s_*$, and Fourier uniqueness gives
+$\pi_i=\mathcal N(0,2s_*)$. As there are countably many nodes,
+$\Pi=\mu\otimes\mathcal N(0,2s_*)$ for every joint limit; this proves
+\eqref{sd:spinmoment-limit}. No moment-determinacy theorem or disintegration is used. Restriction to an isolated cluster is
+valid because its endpoints carry no limiting dimension mass; the
+same uniform integrability proves convergence of its absolute moments.
+The limiting Gaussian distribution function is continuous, so the
+cluster distribution functions of $j/\sqrt n$ converge uniformly.
+By uniform continuity of the Gaussian distribution function, intervals
+of scaled length $o(1)$ have mass $o(1)$ uniformly in their position.
+\end{proof}
+
+\paragraph{Exact Virasoro Cardy second moment.}
+For the continuous reference of \ref{sd:spinmoment-scope},
+write $\rho=\rho_C$ and $M_{2,C}(t)\,dt$ for its dimension and
+spin-square densities, respectively. The product
+is the $S$ image of the vacuum, so the transformation of the
+normalised derivative in \eqref{sd:log-transverse} gives
+$T_2(\nu_C)=C_2\,dt$. Using $T_2=M_2-I_1(tM_0)$ and differentiating
+$\mathcal L\rho(b)=\sum_{r=0}^2\gamma_r b^{-1}e^{2\pi(a-r)/b}$,
+where $(\gamma_0,\gamma_1,\gamma_2)=(1,-2,1)$, gives
+\begin{equation}\label{sd:cardy-M2}
+ M_{2,C}(t)=
+ \sum_{r=0}^2\gamma_r\left[
+ \frac{D_3(a-r,t)}{4\pi^2}+
+ \frac{a-r}{\pi}D_4(a-r,t)\right]-2D_5(a-1,t).
+\end{equation}
+In particular $M_{2,C}/(n\rho)=2x^3/(3\pi)+O(n^{-1})$
+on compact positive $x$ intervals by the Bessel asymptotic above.

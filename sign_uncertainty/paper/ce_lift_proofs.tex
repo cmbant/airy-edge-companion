@@ -1,0 +1,356 @@
+\subsection{Canonical Laplace signs and proofs of the shell lifts}\label{sec:ce-lift-proofs}
+
+\subsubsection{Endpoint estimates and odd-level examples}
+
+\begin{proof}[Proof of \mainref{thm:ce-laplace-zeros}]
+The integral is analytic on $\operatorname{Re}y>0$ by the Airy bounds,
+and continuous from the right at zero, where quadrature gives $F_N(0)=0$.
+Differentiation under the integral gives the factored identity
+\begin{equation}\label{eq:ce-laplace-ode}
+ \prod_{j=1}^m(\partial_y-t_j)F_N(y)
+   =(-1)^{m+1}\int_{\mathbb R}N(u)^2 e^{yu}\,du .
+\end{equation}
+Its right-hand side has strict sign. Explicitly, with $J(y)=\int\Ai^2e^{yu}\,du=e^{y^3/12}/(2\sqrt{\pi y})$, integration by parts
+and $\Ai''=u\Ai$ give $\int\Ai\Ai'e^{yu}=-\tfrac12yJ$ and $\int\Ai'^2e^{yu}=(\tfrac14y^2+\tfrac1{2y})J$, so that
+\begin{equation}\label{eq:ce-laplace-forcing}
+ \int_{\mathbb R}N^2e^{yu}\,du=(P^2)(\partial_y)J-(PQ)(\partial_y)\bigl[yJ\bigr]+(Q^2)(\partial_y)\Bigl[\bigl(\tfrac14y^2+\tfrac1{2y}\bigr)J\Bigr],
+\end{equation}
+the operators acting on the whole bracket.
+The function $-G_N$ changes sign exactly at the first $m$ nodes and has zero integral. The zero bound thus follows directly from \mainref{lem:airy-laplace-general}(1); the explicit forcing above is useful for evaluating the transform.
+
+\emph{Endpoints.}
+For $x$ large the negative-axis Airy asymptotics give, with
+$\vartheta(x)=\tfrac23 x^{3/2}+\tfrac\pi4$,
+\[
+ G_N(-x)=\frac{\gamma_N^2}{\pi}x^{-3/2}T(\vartheta(x))^2
+         +d\,x^{-2}\sin(2\vartheta(x))+O(x^{-5/2}),
+\]
+where $T$ is a sine if $\deg P>\deg Q$ and a cosine otherwise, and
+$d$ is a real constant. Indeed the dominant Airy term determines
+$T$, and the relative $x^{-1/2}$ term, when present, comes from the
+other Airy function and gives the displayed cross term. The denominator
+is $x^m(1+O(x^{-1}))$. The error terms in DLMF 9.7.5--9.7.10 are explicit
+\cite[\S9.7]{DLMF}. Hence there are $X\ge1$ and $C$, depending only on bounds for the
+coefficients of $P,Q$ and for $\max_j|t_j|$, such that for $x\ge X$ the expansion above holds
+with $|d|\le C$ and an $O$-term at most $Cx^{-5/2}$, and, together with
+the positive-axis bounds, $|G_N(u)|\le C(1+|u|)^{-3/2}$ for $u\le0$ and $|G_N(u)|\le Ce^{-\frac43u^{3/2}}$ for $u\ge0$. On any fixed compact interval, the quotients are
+uniformly bounded by applying the maximum principle on a circle containing
+the interval and all the selected roots.
+
+Since $\int G_N=0$, write $F_N(y)=\int G_N(u)(1-e^{yu})\,du$.
+The preceding negative-axis expansion gives the uniform tail primitive
+\begin{equation}
+ R(X)=\int_X^\infty\left(G_N(-x)-\frac{\gamma_N^2}{2\pi}x^{-3/2}\right)dx
+      =O(X^{-3/2})\qquad(X\to\infty).
+\end{equation}
+Indeed, the oscillatory terms $x^{-\kappa}e^{i\varphi(x)}$,
+$\kappa=3/2,2$, $\varphi(x)=2\vartheta(x)$, have primitives
+$O(X^{-\kappa-1/2})$ by one integration by parts using
+$\varphi'(x)=2\sqrt x$: the boundary term is
+$X^{-\kappa-1/2}e^{i\varphi(X)}/(-2i)$ and the remaining integral
+is bounded by a constant times $\int_X^\infty x^{-\kappa-3/2}dx$.
+The nonoscillatory $O(x^{-5/2})$ remainder has the stated
+$O(X^{-3/2})$ tail bound.
+For $w(x)=1-e^{-yx}$ and any fixed sufficiently large $X$,
+the contribution of this residual to $F_N(y)$ is
+$R(X)w(X)+\int_X^\infty R(x)w'(x)\,dx=O(y)$, since
+$w(X)\le yX$ and $0\le w'\le y$.
+The contribution of $u\ge-X$ is also $O(y)$, by the uniform bounds
+above and $|1-e^{yu}|\le y|u|e^{yu^+}$ for $0<y\le1$.
+Finally, extending the averaged tail from $X$ down to zero costs $O(y)$,
+and
+\begin{equation}
+ \frac{\gamma_N^2}{2\pi}\int_0^\infty x^{-3/2}(1-e^{-yx})\,dx
+       =\frac{\gamma_N^2}{\sqrt\pi}\sqrt y.
+\end{equation}
+The constants are uniform under the stated bounds.
+The factor $e^{-y^3/12}=1+O(y^3)$ does not change the expansion.
+
+For $u$ large and positive, the leading Airy terms and the denominator give
+\[
+ -G_N(u)=(-1)^{m+1}e^{-\frac43u^{3/2}}
+          \left(\frac{\gamma_N^2}{4\pi}u^{-3/2}+O(u^{-2})\right).
+\]
+Apply \mainref{lem:airy-laplace-general}(2) with $p=3/2$ and $C=(-1)^{m+1}\gamma_N^2/(4\pi)$, obtaining the second endpoint formula uniformly under the stated bounds.
+
+\emph{Openness.} Let $m$ be odd and let $\theta_0=(P_0,Q_0)$ be strict data with
+$F_{\theta_0}>0$ on $(0,\infty)$. For $\theta$ near $\theta_0$ (fixed degrees) the zeros of $N_\theta$ are
+real and simple, and by \mainref{gt:1.0p}(1) none lies in $\{|u|\ge R_0,\ |\arg u|\le5\pi/6\}$, with $R_0$ uniform.
+By Hurwitz's theorem the first $m$ zeros $t_j(\theta)$ therefore depend continuously on $\theta$.
+On a neighbourhood $\mathcal U$ of $\theta_0$ the coefficients and the $t_j$ are bounded and
+$|\gamma_N|\ge\gamma_0>0$, so (\mainref{eq:ce-laplace-endpoints}) holds with uniform constants.
+As $m$ is odd, there are $0<\delta<Y$ with $F_\theta>0$ on $(0,\delta]\cup[Y,\infty)$ for all $\theta\in\mathcal U$
+(the first from $\frac{\gamma_N^2}{\sqrt\pi}\sqrt y-Cy>0$ for $y\le\delta$, the second from the uniform form of
+\mainref{lem:airy-laplace-general}(2)).
+The function $G_\theta=(-1)^mN_\theta^2/\prod_j(u-t_j(\theta))$ is entire, and $G_\theta\to G_{\theta_0}$ locally uniformly
+as $\theta\to\theta_0$: uniformly on a large circle avoiding the roots, then inside by the maximum principle for
+$G_\theta-G_{\theta_0}$. The bounds $|G_\theta(u)|\le C(1+|u|)^{-3/2}$ ($u\le0$) and $\le Ce^{-\frac43u^{3/2}}$ ($u\ge0$)
+are uniform on $\mathcal U$, so $|G_\theta(u)e^{yu}|$, $0\le y\le Y$, has an integrable majorant independent of $\theta$ and $y$.
+Dominated convergence gives $F_\theta\to F_{\theta_0}$ uniformly on $[\delta,Y]$. Since $\min_{[\delta,Y]}F_{\theta_0}>0$,
+$F_\theta>0$ on $[\delta,Y]$ for $\theta$ near $\theta_0$, hence on $(0,\infty)$.
+
+\emph{Parity and components.} A zero changes the sign of $F_N$ if and only if its multiplicity is odd. $F_N>0$ near $0^+$ and has the sign
+$(-1)^{m+1}$ near $\infty$, so the total multiplicity $Z$ of positive zeros is congruent modulo $2$ to the number of sign changes,
+which is odd exactly for even $m$; thus $Z\equiv m-1$ and $Z\le m-1$. Let $\{F_N<0\}$ have $k$ bounded components, and count incidences between components and their finite endpoints (two for each bounded component, one for the unbounded one when $m$ is even). A zero that is the endpoint of exactly one component is a sign change, of odd multiplicity $\ge1$; a zero shared by two components $(l_i,r_i)$, $(l_{i+1},r_{i+1})$ with $r_i=l_{i+1}$ is a touching zero, of even multiplicity $\ge2$. So every zero has multiplicity at least its number of incidences, and $Z$ is at least the total number of incidences, $2k$ for odd $m$ and $2k+1$ for even $m$.
+Hence $2k\le Z\le m-1$ for odd $m$, and $2k+1\le Z\le m-1$ for even $m$. This gives (1) and (2); in (1) if $F_N\ge0$ all zeros are tangencies of even multiplicity $\ge2$. For $m=3$ one has $Z\in\{0,2\}$,
+and $Z=2$ is a double zero or two simple zeros bounding a negative interval, which gives (3).
+\end{proof}
+
+\begin{proof}[Proof of \mainref{thm:ce-odd-family}]
+Fix $b>0$, put $B(u)=(u-b)\prod_{k=2}^{\ell}(u-a_k)$, and define
+real polynomials $P_\eta,Q_\eta$ by $Q_\eta+iP_\eta=iB(u+i\eta)$,
+$\eta>0$. Its roots are strictly below the real axis. Since $B$ is
+monic with real roots, $P_\eta=\operatorname{Re}B(u+i\eta)$ is monic of degree $\ell$ and
+$Q_\eta=-\operatorname{Im}B(u+i\eta)$ has leading term $-\ell\eta u^{\ell-1}$, so
+the degrees are $\ell,\ell-1$ for every $\ell\ge1$, $\eta>0$ (with $Q_\eta$ a nonzero constant for $\ell=1$),
+and the terminal index is $2\ell+1$.
+As $\eta\downarrow0$, $N_\eta=P_\eta\Ai+Q_\eta\Ai'$ tends locally
+uniformly to $B\Ai$. Its top $m$ zeros converge, with multiplicity,
+to $b,a_1,a_{\ell+1}$ and the double zeros at $a_2,\ldots,a_\ell$.
+Indeed, Rouch\'e's theorem counts the zeros on disjoint discs
+about those sites. On the remaining compact real intervals above
+a point between $a_{\ell+2}$ and $a_{\ell+1}$, local convergence
+excludes extra zeros. For $u\ge b+1$ the argument of $B(u+i\eta)$
+is between $0$ and $\pi/2$ for small $\eta$, so $P_\eta>0$,
+$Q_\eta<0$ and $N_\eta>0$.
+
+After cancellation, the limiting quotient is
+\[
+ G_{N_\eta}(u)\ \longrightarrow\ (b-u)H_\ell(u),
+ \qquad H_\ell(u)=\frac{\Ai(u)^2}{(a_1-u)(a_{\ell+1}-u)} .
+\]
+Convergence on compact sets follows away from the limiting nodes
+by division, and across their discs by the maximum modulus principle.
+The Airy bounds and the bounded selected roots give uniform
+$O(|u|^{-3/2})$ on the left (a uniform bound suffices there, since $e^{yu}$ is integrable on $u<0$) and exponential Airy decay on the right,
+so for fixed $b$ convergence also holds in the integral against
+$e^{yu}$ at every $y>0$.
+
+The negative part of $H_\ell$ is supported to the left of $a_1$.
+For sufficiently large $y$ the positive contribution from any fixed
+interval to its right dominates the negative contribution.
+Fix such a $y$ and choose $b$ large enough that
+\[
+ b\int_{\mathbb R}e^{yu}H_\ell(u)\,du
+   -\int_{\mathbb R}u e^{yu}H_\ell(u)\,du>0.
+\]
+This strict sign persists for small $\eta>0$, giving
+$\mathscr L_y(G_{N_\eta})>0$.
+
+For the second family replace $b$ by $a_{\ell+1}$:
+$B(u)=\prod_{k=2}^{\ell+1}(u-a_k)$, with the same $P_\eta,Q_\eta$.
+The same Rouch\'e argument sends the top $m$ zeros to $a_1$ and the
+double zeros at $a_2,\ldots,a_{\ell+1}$; the uniform exclusion of
+zeros for sufficiently large positive $u$ holds as before since all
+roots of $B$ are bounded and $\Ai>0$, $\Ai'<0$ there.
+After cancellation
+$G_{N_\eta}\to\Ai^2/(a_1-u)=G_{\Ai}$, again in the integral against
+$e^{yu}$ for each $y>0$ and uniformly for $y$ in compact subsets of
+$(0,\infty)$, by the same uniform majorant. Here $\mathscr L_y(-G_{\Ai})>0$ for $y>0$ by its single sign change and
+zero integral. The endpoint estimates of \mainref{thm:ce-laplace-zeros}
+apply uniformly since the dominant leading coefficient is one,
+the degrees are fixed for $\eta>0$, and the selected roots stay bounded.
+As $m$ is odd, these estimates give strict positivity for small and large
+$y$ uniformly in $\eta$. On the intervening compact height interval use
+uniform convergence to $\mathscr L_y(-G_{\Ai})$.
+\end{proof}
+
+\subsubsection{Common lift estimates and seed-specific signs}
+We give the common dual-line and assembly estimates for
+\ref{thm:ce-hb-lift} and \ref{thm:ce-shifted-lift}, then verify their
+hypotheses for the two kinds of seeds.
+
+\begin{result}[Dual-line hypotheses of the pre-edge criterion]{Lemma}
+\label{lem:ce-dual-line}
+Let $X\in\mathcal R_{\Ai}^{\mathrm{gen}}$ be real with $\int X=0$,
+$\beta_\infty(X)<0$, $\beta_+(X)>0$ (in \eqref{eq:ce-beta-plus}) and
+$\mathscr L_y(X)\ge0$ for every $y>0$. There are fixed $0<x_0<B$, $c_1',d_0>0$,
+depending only on $X$, with
+\begin{equation}\label{eq:ce-dual-floors}
+ \widetilde X(ic_sx)\ge c_1'\sqrt x\quad(0\le x\le x_0),\qquad
+ \widetilde X(ic_sx)\ge d_0(1+x)^{-5/2}\quad(x\ge B/2).
+\end{equation}
+Let $V\subset\mathcal R_{\Ai}^{\mathrm{gen}}$ be a fixed finite-dimensional subspace containing $X$,
+let the spline order $m_{\rm spl}\ge4$ and width $\delta_0=\kappa\varsigma$ ($\kappa>0$)
+be fixed, and let $D_c=X+\varsigma Z_c$ with $Z_c$ in a bounded subset of $V$ and
+$\widetilde Z_c(ic_sx)\ge z_0>0$ on $[0,2B]$. Then for all large $c$
+the dual hypotheses of \ref{cepe:general} other than $D_c\le0$ on $(-\infty,u_*]$ (which the caller supplies) hold, with $B$ the radius fixed by \eqref{eq:ce-dual-floors} before $z_0$ is chosen, $J=[x_0/3,2B]$, $W_D(0)\gtrsim\varsigma$,
+$W_D(x)\ge\frac12z_0\varsigma$ on $J$, and with $x_0/3$ in place of $x_0$ there.
+\end{result}
+
+\begin{proof}
+By \mainref{u1c:U1} for $X$ ($\int X=0$, $\beta_\infty(X)<0$) there are $x_0,c_1'>0$ with
+$\widetilde X(ic_sx)\ge c_1'\sqrt x$ on $[0,x_0]$. For the tail, $X(u)=\frac{\beta_+(X)}{4\pi}u^{-3/2}e^{-\frac43u^{3/2}}(1+O(u^{-1/2}))$. By \mainref{lem:airy-laplace-general}(2), $\mathscr L_y(X)\sim \beta_+(X)(2/\sqrt\pi)y^{-5/2}$, and $\widetilde X(ic_s x)=k\,\mathscr L_{c_s x}(X)$ by the transform convention of \mainref{gt:3.1}, giving the second bound of \eqref{eq:ce-dual-floors} for $x\ge X_0$ with some $d_0>0$.
+Take $B\ge\max(2X_0,2x_0)$. For $x\in[B/2,\infty)$ the bound holds;
+every tangency in the height coordinate $x=y/c_s$ lies at $x<X_0\le B/2$.
+
+Let $c$ be large. The spline multiplier satisfies
+$|M_{\psi,c}(x+iy)|\le M_{\psi,c}(x)$, $M_{\psi,c}(x/2)\le2^{m_{\rm spl}}M_{\psi,c}(x)$ and $M_{\psi,c}\ge\frac12$ on $[0,2B]$.
+On $[0,2B]$, $\widetilde X(ic_sx)\ge0$, so $\widetilde D_c(ic_sx)\ge\varsigma z_0$ there and
+$W_D(x)\ge\frac12z_0\varsigma$; on $[0,x_0]$ also $\widetilde D_c(ic_sx)\ge c_1'\sqrt x+\varsigma z_0$, so
+$W_D(x)\gtrsim\varsigma+\sqrt x$, and in particular $W_D(0)\gtrsim\varsigma$.
+For $x\ge B/2$, \mainref{u1c:U2}(2) on $V$ gives $|\widetilde Z_c(ic_sx)|\lesssim(1+x)^{-5/2}$,
+so $\widetilde D_c(ic_sx)\ge d_0(1+x)^{-5/2}-O(\varsigma)(1+x)^{-5/2}\ge\frac12d_0(1+x)^{-5/2}$, while
+$|\widetilde D_c(ic_sw)|\lesssim(1+|w|)^{-5/2}$ on $\Re w\ge0$. With the multiplier inequalities,
+Cauchy's estimate on $|w-x|\le x/2$ gives the relative variation and vertical bounds for
+$2B<x\le\varsigma^{-1}$ with no additive term. Near the origin,
+\mainref{u1c:U1} on $V$ gives $|W_D(w)-W_D(0)|\lesssim|w|^{1/2}$ on $|w|\le x_0$, $\Re w\ge0$. For $0<x<x_0/3$
+the disc $|w-x|\le x/2$ lies in $|w|\le x_0$, so $|W_D(w)-W_D(x)|\lesssim x^{1/2}\lesssim W_D(x)$;
+Cauchy's estimate on the disc of radius $x/2$ gives the relative
+variation bound for $|y|\le x/4$. The H\"older estimate near zero
+and the $H^\infty$ bound elsewhere give the vertical bound with the
+additive term $C\min(\sqrt{|y|},1)$ for $|y|>x/2$, since then
+$|x+iy|\le3|y|$.
+The uniform left-tail bound and first exponential moment on any
+fixed right half-line come from the bounded finite-dimensional span
+and the real-axis Airy asymptotics.
+\end{proof}
+
+\begin{result}[Shared lift assembly for Cohn--Elkies pairs]{Lemma}
+\label{lem:ce-lift-assembly}
+Let $S_c^{(0)}$ be the convolution source of \mainref{ceo:conv} with fixed parameters
+($p\in(\frac12,1)$, $\lambda,\gamma>0$, $0<\theta\le1$, spline order $m_{\rm spl}\ge4$), and
+$s_0:=\gamma+\theta B_p\sqrt\lambda$, so $\int S_c^{(0)}=s_0\varsigma+O(\varsigma^{2p})$.
+Let $V\subset\mathcal R_{\Ai}^{\mathrm{gen}}$ be a fixed finite-dimensional subspace containing $g_1$ and
+$C_V,C_M\ge1$. For $K\ge1$ and $c\ge8K^3$ (so $\delta:=K\varsigma\le\frac12$) take the spline width
+$\delta_0=\beta_1\delta/2$, a scale $M_{c,K}\in[1,C_M\varsigma^{-1}]$, and put
+$S_c:=M_{c,K}S_c^{(0)}$. Let $F_0=F_0(c,K)\in V$ with $\|F_0\|\le C_V$ and $\int F_0=-\int S_c$, and define
+\begin{equation}
+ Q_0:=\tfrac12(F_0+S_c),\quad
+ \eta_c:=\frac{W_{Q_0}(\varsigma^{-1})}{k-W_{g_1}(\varsigma^{-1})},\quad
+ F_c:=F_0+2\eta_cg_1,\quad D_c:=-F_c,
+\end{equation}
+and $\widehat h_c:=f[S_c,D_c]$, $-h_c:=f[F_c,-S_c]$. Then (a)--(b) hold with constants uniform in $K\ge1$ and
+$c\ge8K^3$ for $c$ sufficiently large. In (c)--(d) the order of
+choices is to fix $K$ and then take $c$ sufficiently large:
+\begin{enumerate}
+\item[(a)] $|\eta_c|\le C\varsigma^{5/2}$, $\int D_c=\int S_c-2\eta_c\ge\frac12s_0\varsigma$, and $F_c,D_c$ stay in a fixed bounded subset of $V$.
+The pair $(h_c,\widehat h_c)$ consists of continuous mutual Hankel
+transforms, with both members $O(\Delta^{-c}(\log\Delta)^{-3/2})$ at
+infinity for each fixed $c$, and
+$h_c(0)=\widehat h_c(0)=W_{S_c}(\varsigma^{-1})+k\int D_c>0$.
+\item[(b)] For the reflected seed $-S_c$, (\mainref{e3}) holds with $\kappa=\beta_1K/2$ and the fixed-window reflected bound is $O(M_{c,K}\xi^{-1}\varsigma^{11/2})=O(\xi^{-1}\varsigma^{9/2})$ (and $O(\xi^{-1}\varsigma^{11/2})$ when $M_{c,K}=1$).
+\item[(c)] There is $K_2\ge1$ such that for every fixed $K\ge K_2$ and fixed $U>0$, $\widehat h_c(\Delta)>0$ on
+$\Delta\ge(c/\pi^2)e^{-\pi^2U\varsigma^2}$ for all large $c$.
+\item[(d)] \emph{(Global physical and Fourier signs.)} Suppose in addition that:
+\begin{enumerate}
+\item[(i)] $F_c$ satisfies hypothesis~\textup{(H)} of \mainref{u1co:O6} at $u_0=u_*-C_*\delta$ (with fixed $u_*<0$, $C_*\ge0$, and $\beta_\infty(F_c)\ge\beta_0>0$,
+all constants uniform in $K\ge1$ on the subfamily $0<\delta\le\delta_*$,
+for some fixed $0<\delta_*\le\frac12$); and
+\item[(ii)] $X\in V$ satisfies the hypotheses of \ref{lem:ce-dual-line} (fixing $0<x_0<B$), and for every fixed $K\ge1$ one has $M_{c,K}\asymp_K 1$, $D_c=X+\varsigma Z_c$ with $Z_c$ bounded in $V$, $\widetilde Z_c(ic_sx)\ge z_0(K)>0$ on $[0,2B]$, and $D_c\le0$ on $(-\infty,w]$ for a fixed $w<0$ and large $c$
+(one may always decrease $w$).
+\end{enumerate}
+Then there is $K_*\ge1$ such that for every fixed $K\ge K_*$ there exists $K_{\mathrm{lift}}=K_{\mathrm{lift}}(K)>0$ for which, for all sufficiently large $c$ (in particular $\delta\le\delta_*$), $(h_c,\widehat h_c)$ satisfies $h_c(0)=\widehat h_c(0)>0$, $\widehat h_c(\Delta)>0$ for all $\Delta\ge0$, and
+\begin{equation}\label{eq:ce-lift-terminal}
+ h_c(\Delta)<0\qquad\Bigl(\Delta\ge\frac{c}{\pi^2}-\frac{u_*}{\beta_1}c^{1/3}+K_{\mathrm{lift}}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(a) By \mainref{u1c:U2}(2) on $V$ and $|M_{\psi,c}|\le1$, $|W_{F_0}(\varsigma^{-1})|\lesssim\varsigma^{5/2}$; by \mainref{ceo:conv}(5) at
+$\tau=0$, $|W_{S_c}(\varsigma^{-1})|\le M_{c,K}C_0\varsigma^{13/2}\le C_MC_0\varsigma^{11/2}$. Hence $|W_{Q_0}(\varsigma^{-1})|\lesssim\varsigma^{5/2}$,
+while $W_{g_1}(\varsigma^{-1})=O(\varsigma^{9/2})$, so $|\eta_c|\le C\varsigma^{5/2}$. Since
+$\int g_1=1$, $\int Q_0=\frac12(\int F_0+\int S_c)=0$ and $\int F_c=\int F_0+2\eta_c$, giving $\int D_c=\int S_c-2\eta_c\ge s_0\varsigma-o(\varsigma)$.
+By \mainref{ceo:O11ak}, the pair has the stated decay and mutual-transform property. For its origin values, (\mainref{ceo:O11ak.16}) gives $\widehat h_c(0)=W_{S_c}(\varsigma^{-1})+k\int D_c$ and $h_c(0)=-W_{F_c}(\varsigma^{-1})+k\int S_c$, so, as $D_c=-F_c$,
+\[
+ h_c(0)-\widehat h_c(0)=-\bigl[W_{F_c}+W_{S_c}\bigr](\varsigma^{-1})+k\Bigl(\int F_c+\int S_c\Bigr)=-2L_c^-[Q](0),\qquad Q:=\tfrac12(F_c+S_c)=Q_0+\eta_cg_1,
+\]
+where $L_c^-[Q](0)=W_Q(\varsigma^{-1})-k\int Q$ by (\mainref{ceo:O11ak.3}). Since $\int Q_0=0$ and $\int g_1=1$, $\int Q=\eta_c$, and the definition of $\eta_c$ gives $W_{Q_0}(\varsigma^{-1})+\eta_cW_{g_1}(\varsigma^{-1})-k\eta_c=0$. Hence $h_c(0)=\widehat h_c(0)$. This common origin value is $W_{S_c}(\varsigma^{-1})+k\int D_c$, strictly positive since $W_{S_c}(\varsigma^{-1})\ge0$ by \mainref{ceo:conv}(6) and $\int D_c\ge\frac12s_0\varsigma>0$ by (a).
+
+(b) By \mainref{ceo:conv}(5), $|\partial_\tau^j\widetilde S_c(ic_s\varsigma^{-1}(1-i\tau))|\le M_{c,K}C_j\varsigma^{13/2}(1+\tau^2)^{-11/4}\le C_MC_j\varsigma^{11/2}(1+\tau^2)^{-1/4}$,
+independent of $K$. \mainref{cegt:GT2b} with $A=C\varsigma^{11/2}$ gives (\mainref{e3}) with $\kappa=\beta_1K/2$, and the absolute reflected integration
+following (\mainref{cegt:fixed-window}) turns the amplitude $M_{c,K}C\varsigma^{13/2}$ into $O(M_{c,K}\xi^{-1}\varsigma^{11/2})\le O(\xi^{-1}\varsigma^{9/2})$ on each fixed window; the spline multiplier on that line is bounded by $C_m(1+|\tau|)^{-m}$.
+
+(c) Write $\widehat h_c=M_{c,K}f[S_c^{(0)},M_{c,K}^{-1}D_c]$. Since $M_{c,K}\ge1$ and $D_c$ lies in a bounded subset of $V$, \mainref{u1c:U2} and
+\mainref{u1co:O2} give the reflected $C^2$ bound $C\varsigma^{5/2}(1+\tau^2)^{-1/4}$ for $M_{c,K}^{-1}D_c$, with $C$ independent of $K\ge1$, while $S_c^{(0)}$
+does not depend on $K$ and satisfies (a)--(c) of \mainref{thm:ce-post-edge} by \mainref{ceo:conv}(1),(2),(4),(7) (with $\varrho(t)\ge2^{-p}\min(1,t)^p$ and
+$b_F=k\theta\sqrt{c_s}\,\varrho(\lambda L_F/c_s)$, $E_c=O_\kappa(c^{-1/2})$). \mainref{thm:ce-post-edge} gives $K_2$.
+
+(d) Apply \mainref{u1co:O6} to the bounded family in (i),
+restricted to $0<\delta\le\delta_*$; the reflected estimates of (b)
+remain uniform on this subfamily. This yields $K_1\ge1$ such that for every fixed $K\ge K_1$ and all large $c$, $-h_c(c\xi)>0$ for $S_{\mathrm{eff}}(\xi)\ge(|u_0|+\delta_0)/\beta_1$; the corresponding physical threshold is
+\[
+ \frac{c}{\pi^2}\exp\!\left(\frac{\pi^2}{\beta_1}
+           (|u_0|+\delta_0)c^{-2/3}\right)
+ =\frac{c}{\pi^2}+\frac{|u_*|}{\beta_1}c^{1/3}
+     +K\left(\frac{C_*}{\beta_1}+\frac12\right)+O_K(c^{-1/3}),
+\]
+using $u_*<0$ and $u_0=u_*-C_*\delta$. For fixed $K$ this gives
+\eqref{eq:ce-lift-terminal} on increasing $K_{\mathrm{lift}}$ if necessary. Set $K_*:=\max(K_1,K_2)$ and fix any $K\ge K_*$. Since $M_{c,K}\asymp_K 1$, $S_c=M_{c,K}S_c^{(0)}$ satisfies the source hypotheses of \ref{cepe:general} by \mainref{ceo:conv}(6), while (ii) and \ref{lem:ce-dual-line} supply its dual hypotheses with $J=[x_0/3,2B]$ and $u_*=w$. Thus \ref{cepe:general} gives a fixed $U>0$ with $\widehat h_c(\Delta)>0$ on $0\le\Delta\le(c/\pi^2)e^{-\pi^2U\varsigma^2}$ for all large $c$. Combining with (c) at this $U$ gives $\widehat h_c(\Delta)>0$ for all $\Delta\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of \ref{thm:ce-hb-lift}]
+Write $\varsigma=c^{-1/3}$ and fix the base convolution source $S_c^{(0)}$ of \mainref{ceo:conv} with $p=\frac34$, $\lambda=\gamma=\theta=1$ and spline order $m_{\rm spl}=4$,
+so $s_0=1+B_{3/4}>0$. As in \mainref{lem:hb-seed-mass} choose $b,\gamma_2>0$ (depending only on $(P,Q)$) so that
+$S_b=g_1+g_1'-bf_1$ is positive on fixed neighbourhoods of
+the prescribed sites $t_j$ ($j<m_0$), and $\gamma_2s>\beta_1A_G+1$,
+where $s>0$ is a common lower bound for $S_b$ and $A_G$ a common
+upper bound for $|G_N'|$ there. If $m_0=1$ there are no sites;
+take $b=\gamma_2=1$ as in the seed lemma.
+
+\emph{Step 1 (dual scales and seed parameters).}
+Apply \ref{lem:ce-dual-line} to $X=-G_N$: $\int(-G_N)=0$ by \mainref{gt:1.0pp}, $\beta_\infty(-G_N)=-\beta_\infty(G_N)<0$ and, as $m_0$ is odd,
+$\beta_+(-G_N)=\beta_\infty(G_N)>0$. This fixes $0<x_0<B$.
+By \ref{lem:ce-terminal-deflation}, $\widetilde H_N(ic_sx)=k\mathscr L_{c_sx}(H_N)$
+is continuous and strictly positive on $[0,\infty)$, so $m_H:=\min_{[0,2B]}\widetilde H_N(ic_sx)>0$. Put
+$M_S:=\max_{[0,2B]}|\widetilde S_b(ic_sx)|$, and fix (depending only on $(P,Q)$ and $s_0$)
+\begin{equation}
+ v_0:=\max\Bigl(1,\;2s_0,\;\frac{I_N(1+\gamma_2M_S)}{m_H}\Bigr),
+ \qquad
+ \gamma_1:=\frac{\gamma_2\int S_b+v_0}{I_N},
+\end{equation}
+so that $\gamma_1\widetilde H_N(ic_sx)-\gamma_2\widetilde S_b(ic_sx)\ge\frac{v_0}{I_N}m_H-\gamma_2M_S\ge1$ for all $x\in[0,2B]$.
+
+\emph{Step 2 (scaled source, seed, and verification of \ref{lem:ce-lift-assembly}(d)).}
+For $K\ge1$ put $\delta:=K\varsigma$ and
+\begin{equation}
+ S_c:=M_{c,K}S_c^{(0)},\qquad
+ M_{c,K}:=\frac{v_0\delta}{\int S_c^{(0)}}=\frac{v_0K}{s_0}\bigl(1+O(\varsigma^{1/2})\bigr),
+\end{equation}
+so $\int S_c=v_0\delta$ exactly, $M_{c,K}\in[K,C_M\varsigma^{-1}]$ for $\delta\le\frac12$, and $M_{c,K}\asymp_K 1$ for fixed $K$. Let $F_0:=G_N-\gamma_1\delta H_N+\gamma_2\delta S_b$ be the seed of \mainref{lem:hb-seed-mass} at $v=v_0$, which satisfies $\int F_0=-\int S_c$ and stays bounded in $V:=\operatorname{span}\{G_N,H_N,S_b,g_1\}$ uniformly in $K\ge1$. By \ref{lem:ce-lift-assembly}(a), $\eta_c=O(\varsigma^{5/2})=o(\delta)$, so \mainref{lem:hb-seed-mass} at $v=v_0$ gives hypothesis~(H) for $F_c=F_0+2\eta_cg_1$ at $u_0=t_{m_0}-2\gamma_1\delta$ with $\beta_\infty(F_c)\ge\beta_\infty(G_N)>0$ and $F_c\ge\delta/2$ on $|u-t_j|\le\beta_1\delta$ ($j<m_0$), uniformly in $K\ge1$ for $0<\delta\le\delta_*$ with $\delta_*>0$ fixed sufficiently small. For the dual, $D_c=-G_N+\varsigma Z_c$ with $Z_c=K(\gamma_1H_N-\gamma_2S_b)-2\eta_c\varsigma^{-1}g_1$ bounded in $V$, $\widetilde Z_c(ic_sx)\ge K-O(\varsigma^{3/2})\ge\frac12$ on $[0,2B]$, and $D_c\le0$ on $(-\infty,t_{m_0}-1]$ for large $c$ (where $G_N-\gamma_1\delta H_N\ge\frac12G_N\ge0$ and $\gamma_2\delta S_b+2\eta_cg_1\ge\frac12\gamma_2\delta S_b>0$).
+
+\ref{lem:ce-lift-assembly}(d) therefore yields $K_*\ge1$ such that, fixing $K\ge K_*$ large enough that the centre $t_j+O((1+R_{\mathrm{off}})\varsigma)$ in (\mainref{e5}) keeps every spline sample within $\beta_1\delta$ of $t_j$, the pair $(h_c,\widehat h_c)$ has the fixed-$c$ decay of (\mainref{ceo:O11ak.4}), $h_c(0)=\widehat h_c(0)>0$, $\widehat h_c>0$ on $[0,\infty)$, and $h_c<0$ on $\Delta\ge c/\pi^2-(t_{m_0}/\beta_1)c^{1/3}+K_{\mathrm{lift}}$. Finally, at each prescribed level $j<m_0$, the floor $F_c\ge\delta/2$ on $|u-t_j|\le\beta_1\delta$ dominates the fixed-window errors of (\mainref{e5}) and \ref{lem:ce-lift-assembly}(b), giving $h_c(\Delta_{j,c})<0$ uniformly over $|r_{j,c}|\le R_{\mathrm{off}}$.
+\end{proof}
+
+\begin{proof}[Proof of \ref{thm:ce-shifted-lift}]
+We invoke the shared lift assembly \ref{lem:ce-lift-assembly}(d) with the unscaled source $S_c=S_c^{(0)}$ of \mainref{ceo:conv} ($M_{c,K}=1$, fixed $p\in(\frac12,1)$, $\lambda,\gamma>0$, $0<\theta\le1$, $m_{\mathrm{spl}}\ge4$), $\varsigma=c^{-1/3}$, $\delta=K\varsigma$, and $s_S:=\gamma+\theta B_p\sqrt\lambda>0$, so $\int S_c=s_S\varsigma+O(\varsigma^{2p})$. Let $V:=\operatorname{span}\{H_0,g_1\}$ and $F_0:=-H_0-(\int S_c)g_1\in V$, which obeys $\int F_0=-\int S_c$. By \ref{lem:ce-lift-assembly}(a),
+\begin{equation}
+ F_c=-H_0-\alpha_cg_1,\qquad D_c=H_0+\alpha_cg_1,\qquad
+ \alpha_c=\int S_c-2\eta_c=s_S\varsigma+O(\varsigma^{2p})\in[\tfrac12s_S\varsigma,2s_S\varsigma],
+\end{equation}
+stay bounded in $V$ uniformly in $K\ge1$, and the pair $\widehat h_c=f[S_c,D_c]$, $-h_c=f[F_c,-S_c]$ has the fixed-$c$ decay of (\mainref{ceo:O11ak.4}) and $h_c(0)=\widehat h_c(0)>0$.
+
+\emph{Verification of \ref{lem:ce-lift-assembly}(d)(i) (physical floors).}
+First, $u_*<a_1<0$: \mainref{ap:thmB} applied to $-H_0$ gives $u_*\le a_1$, and equality would force $H_0=c\,\Ai^2/(u-a_1)$ ($c>0$), which vanishes at $a_2<a_1$ against $H_0<0$ on $(-\infty,u_*)$. Testing \eqref{eq:ce-beta-minus} along sequences where $\sin\vartheta(x)=0$ or $\cos\vartheta(x)=0$ shows from (b) that $\beta_{00}(-H_0),\beta_{11}(-H_0)\ge\pi c_0>0$, hence $\beta_\infty(F_c)=\beta_\infty(-H_0)\ge2\pi c_0>0$ (as $\beta_\infty(g_1)=0$).
+For a strict cutoff take $w=u_*$; for a simple first zero take $w<u_*$ close enough that $-H_0(u)\ge\frac12H_0'(u_*)(u_*-u)$ on $[w,u_*]$. In either case $w<0$, and (b) and strict negativity on $(-\infty,w]$ give $-H_0(-x)\ge b(1+x)^{-3/2}$ for $x\ge|w|$ with $b>0$. Since $g_1(-x)\le C_g(1+x)^{-5/2}$ and $\alpha_c=O(\varsigma)$,
+\begin{equation}\label{eq:ce-shifted-floor}
+ F_c(-x)\ge \tfrac12 b(1+x)^{-3/2}\qquad(x\ge|w|)
+\end{equation}
+for large $c$, uniformly in $K\ge1$, yielding the linear floor and the oscillatory floor ($r=0$, $y_1=\max(25,|w|)$, $c_{\rm osc}=b/4$) of hypothesis~(H). For a strict cutoff this gives (H) with $u_0=u_*$ ($C_*=0$). For a simple first zero, choosing $C_*\ge1$ with $\frac12H_0'(u_*)C_*\ge 2s_S\sup_{[w,u_*]}g_1+1$ and $u_0=u_*-C_*\delta$ gives $F_c(u)\ge\delta$ on $[w,u_0]$ for $\delta\le\delta_*:=\min(\tfrac12,(u_*-w)/C_*)$.
+Together with \eqref{eq:ce-shifted-floor}, this supplies (H) uniformly
+on the subfamily required by the assembly lemma: the fixed-interval
+floor $\delta$ implies the weaker floor $\delta(1+|u|)^{-3/2}$.
+
+\emph{Verification of \ref{lem:ce-lift-assembly}(d)(ii) (dual line).}
+Take $X=H_0$, which satisfies \ref{lem:ce-dual-line} ($\int H_0=0$, $\beta_\infty(H_0)=-\beta_\infty(-H_0)<0$, $\beta_+(H_0)>0$, $\mathscr L_y(H_0)\ge0$), fixing $0<x_0<B$. Then $D_c=H_0+\varsigma Z_c$ with $Z_c=(\alpha_c/\varsigma)g_1$ bounded in $V$, $\widetilde Z_c(ic_sx)\ge\frac12s_S\min_{[0,2B]}\widetilde g_1(ic_s\,\cdot)>0$ on $[0,2B]$ (by (\mainref{ceo:gauss.2})), and $D_c=-F_c<0$ on $(-\infty,w]$ by \eqref{eq:ce-shifted-floor}.
+
+Fixing $K:=K_*$ from \ref{lem:ce-lift-assembly}(d) gives the pair $(h_c,\widehat h_c)$ (depending only on $c$ and $H_0$) with $\widehat h_c(\Delta)>0$ on $[0,\infty)$ and $h_c(\Delta)<0$ on $\Delta\ge c/\pi^2-(u_*/\beta_1)c^{1/3}+K_{\mathrm{lift}}$.
+
+\emph{Prescribed shells.} There is nothing to check if $S=\emptyset$.
+Otherwise write $S_\rho=\{u:\operatorname{dist}(u,S)\le\rho\}$.
+Compactness and (a) give $-H_0\ge c_{\rm sh}>0$ on $S_{\rho_1}$ for some
+$\rho_1>0$. On a fixed window containing this neighbourhood the
+effective coordinate $-\beta_1 S_{\rm eff}(\Delta/c)$ differs from
+$-\beta_1(\Delta-c/\pi^2)c^{-1/3}$ by $O(\varsigma)$ uniformly
+(shell offsets are absorbed into the sets $S^{(c)}$).
+For the fixed $K$ in the lift, the centre
+$-\beta_1 S_{\rm eff}-\varsigma/(2c_s)$ in (\mainref{e5}) and its spline
+shifts $t\in[0,\delta_0]$, $\delta_0=\beta_1K\varsigma/2$, therefore
+lie in $S_{\rho_1}$ for all $\Delta\in E_c$ if
+$S^{(c)}\subset S_{\rho_1/2}$ and $c$ is large. There
+$F_c=-H_0-\alpha_c g_1\ge c_{\rm sh}/2$, dominating the uniform
+$O(\varsigma^2+\varsigma^{11/2})$ window error of (\mainref{e5}) and
+\ref{lem:ce-lift-assembly}(b). This gives strict negativity on all
+of $E_c$ and the stated uniformity. Finally \eqref{eq:ce-shifted-ub} follows from the terminal sign and integrability.
+\end{proof}

@@ -1,0 +1,750 @@
+\providecommand{\SP}[1]{\noteref{}{#1}}
+\providecommand{\CAL}[1]{\noteref{}{#1}}
+\providecommand{\BL}[1]{\noteref{}{#1}}
+\providecommand{\RM}[1]{\noteref{}{#1}}
+\providecommand{\AP}[1]{#1}
+\providecommand{\Gn}{\mathcal G_n}
+\providecommand{\Wc}{W_c}
+\providecommand{\Gcal}{G_{\mathrm{cal},n}}
+\providecommand{\Lv}{\Lambda_V}
+\providecommand{\Dbest}[1]{\Delta_{\mathrm{best}}^{\mathrm{#1}}(c)}
+\providecommand{\Lg}{(\log n)^{2/3}}\providecommand{\Pvn}{\Phi_{\mathrm{vac},n}}\providecommand{\Da}{\Delta_a\Gn}\providecommand{\wcc}{w_c\otimes w_c}\providecommand{\Hn}{\mathfrak H_{n,\chi}}\providecommand{\Pt}{\widetilde\Psi_n}
+\providecommand{\Chain}[1]{\begin{gathered}#1\le\Dbest{Liouv}\le\Dbest{spin}\le\Dbest{spinless}\\\le\frac{c-1}{\Lv}+\Aopt(c-1)^{1/3}+C_+\end{gathered}}
+\providecommand{\Th}[1]{\ref{s4:#1}}\providecommand{\Lm}[1]{\ref{s4:#1}}\providecommand{\Co}[1]{\ref{s4:#1}}\providecommand{\Pn}[1]{\ref{s4:#1}}\providecommand{\xs}{\xi_*}
+\emergencystretch=6em
+
+\section{The continuous-spin sharp Airy coefficient}\label{s4:sec}\label{app:continuous-spin}
+
+(Notation: $n=c-1$ in the proofs below is the $c'$ of the article.) This appendix states and proves the continuous-spin result of Section~\ref{sec:spin}, \ref{s4:S4}: on the Liouville cone, with spin allowed to vary continuously, the gap has the same two leading terms as in the spinless case, so that the spinless value $\Aopt$ is the sharp Airy coefficient, with a lower remainder of order $\log c'$. The upper bound is inherited from the spinless problem. For the lower bound the negative mass of a slack-feasible functional (one whose vacuum pairing may have the wrong sign by $n^{-1}M_2$, \eqref{s4:eH}) is localised at the tip, projected to a calibrated scalar function of one variable (Section~\ref{scal:sec}), and shown not to vanish there, and the complex Langer envelope of that scalar is fed into the Riesz-weighted finite-disc bound of Paper~I (\ref{ft:riesz}, recalled in Appendix~\ref{app:recalled}). Section~\ref{s4:sec0} states the theorem, lists the inputs and gives the proof map.
+
+\subsection{Statement, inputs and proof map}\label{s4:sec0}
+
+\subsubsection{Statement}\label{s4:sec0.1}
+
+\begin{result}[continuous spin; relative to Section~\ref{s4:sec0.2}]{Theorem}\label{s4:S4}
+There are constants $C_\pm>0$ and $c_1\ge40$ such that for $c\ge c_1$
+\[
+\Chain{\frac{c-1}{\Lv}+\Aopt(c-1)^{1/3}-C_-\log(c-1)}
+\]
+with $1/\Lv=1/12+\xs^2/3$ and the gap functions of \ref{spinnotes:S1}; here $\Dbest{Liouv}$ is $a$ plus the strict threshold infimum over the full continuous-spin class of \ref{spinnotes:S1} on $t_L,t_R\ge0$, and $\Dbest{spin}$ the corresponding gap over the subclass with the stronger $J$ norm finite. The spinless term of the chain satisfies the sharper bound $\Dbest{spinless}\le\frac{c-1}{\Lv}+\Aopt(c-1)^{1/3}+c_0^*+C_+(c-1)^{-1/3}$, where $c_0^*\simeq-0.0713301<0$ is the constant of \eqref{eq:main-sharp-constants}; in particular $\Dbest{Liouv}<\frac{c-1}{\Lv}+\Aopt(c-1)^{1/3}$ for large $c$. The constants $C_-$ and $c_1$ of the lower bound are ineffective: the proof obtains them from compactness arguments by contradiction (the normal-family argument of \Th{4.3} and the uniform slope on the equality face in \Th{6.1}), unlike the compactness-free spinless lower bound. The lower bound is proved for a wider class of tests than the strict infimum needs. Call a nonzero $\Phi\in\overline{\mathcal A}_{\rm spin}$ \emph{slack-feasible at $T$} (at charge $n=c-1$) if $\Phi\ge0$ on $\Omega_{\rm L}(T)$ and $\Phi_{\rm vac}\ge-n^{-1}M_2[\Phi]$; every weakly feasible test ($\Phi_{\rm vac}\ge0$) is slack-feasible. For $c\ge c_1$ no test is slack-feasible at any $T<T_-(c):=\bar\xi n+\Aopt n^{1/3}-C_-\log n$, where $\bar\xi=\xs^2/3$ (so that $a+\bar\xi n=\frac{c-1}{\Lv}$ and $a+T_-(c)$ is the left-hand side of the chain): every nonzero $\Phi\in\overline{\mathcal A}_{\rm spin}$ that is nonnegative on $\Omega_{\rm L}(T)$ for some $T<T_-(c)$ satisfies
+\begin{equation}
+-\Phi_{\rm vac}>n^{-1}M_2[\Phi].
+\label{s4:eSlack}
+\end{equation}
+For $c\ge c_1$ (so that $c\ge40$, and $T_{[0,\infty)^2}>0$ by the lower bound above, with $c_1$ taken large enough that $T_-(c)>0$) the continuous-spin positive measure optimum is attained and equals both test infima (\ref{sd:SD}, quadrant case). Thus the sharp Airy coefficient of the continuous-spin Liouville cone equals the spinless one. The lower bound also holds for the primal infimum over the wider cone $\{t_L,t_R\ge-\eta a\}$, for fixed $\eta\in[0,\frac12)$ and the classes $\overline{\mathcal A}_{\rm spin}$ and $\overline{\mathcal A}_{\rm spin}^{J}$: a test nonnegative on the wider cone beyond $T$ is nonnegative on the Liouville cone beyond $T$, so the wider-cone infimum is at least $\Dbest{Liouv}$ (respectively $\Dbest{spin}$). The diagonal comparison in \ref{sd:SD} gives the matching spinless upper bound there, since the wider-cone infima are at most the certified-class infimum and its gap parameter is positive for large $c$.
+\end{result}
+
+\subsubsection{Inherited inputs}\label{s4:sec0.2}
+
+\begin{itemize}
+\item \emph{Definitions and hierarchy.} The gap functions $\Dbest{Liouv},\Dbest{spin},\Dbest{spinless}$ (strict primal infima, \ref{spinnotes:S1}) and the hierarchy \ref{spinnotes:S1}(c). The lower bound concerns the test infimum. \ref{sd:SD} identifies it with the attained measure optimum on the quadrant and gives the diagonal comparison on wider cones.
+\item \emph{Strip and fold.} \SP{\ref{spinnotes:S21}--\ref{spinnotes:S23}}, including the slit-strip fold estimate \SP{\ref{spinnotes:S22b}}.
+\item \emph{Calibration.} \CAL{\ref{scal:C1}, \eqref{scal:eC1} and \ref{scal:C3}} (\ref{scal:C1}: the calibrated adjoint ratio $R_c$; \eqref{scal:eC1}: the exact scalar projection $G_{\mathrm{cal}}$; \ref{scal:C3}: the bounded inverse on $K_r$).
+\item \emph{Blow-up.} \BL{\ref{bl:T1}, \ref{bl:T2}, \ref{bl:T4}, \ref{bl:T5}} (square-root tip map, cubic fold potential, entropy and edge mass at a complex point, complex majorant) and the disc averaging at the band of \suppsection{bl:s-i}.
+\item \emph{Airy transfer.} The exact Langer map and envelope of \RM{\ref{rem:thmL}} (from Step~2 of the proof of \suppref{ft:PP}), the Riesz-weighted finite-disc bound \ref{ft:riesz} of Paper~I, good circles (\ref{gt:1.0p}; for $N=\Ai$ this is \ref*{P1-ap:E2}), with \AP{\ref{ap:thmD}, \ref{ap:thmQ} and \ref{lam:thmB}} (its equality case). L$^*$ uses the slit-strip estimates in \ref{vlo:Bessel}, \ref{vlo:Gap} and \ref{vlo:PJ}.
+\item \emph{Sign-free form.} None of these inputs uses a sign of $\Phi_{\rm vac}$: the strip, fold, calibration and blow-up statements (including the pointwise lemmas \BL{\ref{bl:T1}, \ref{bl:T2}, \ref{bl:T4}, \ref{bl:T5}}) are about $\Phi$ and its calibrated scalar for every $\Phi\in\overline{\mathcal A}_{\rm spin}$, and the Airy transfer is applied to the scalar $\Gcal$ through its one-sided vacuum inequality, as in \Th{6.1} below. The vacuum sign enters only through the standing hypothesis \eqref{s4:eH}, and is used in \Co{2.3}, Section~\ref{s4:sec2.4}, \Th{3.4}, \Th{4.3}, \Pn{5.2} and \Th{6.1}.
+\item \emph{Upper half.} The hierarchy \ref{spinnotes:S1}(c) and the spinless upper bound: \ref{ctu:O1} for the Airy-order headline, and \ref{ctu:c0} for the $c_0^*$ clause of \ref{s4:S4}. The continuous-spin proof itself uses only the $+O(1)$ part of that bound.
+\end{itemize}
+
+\subsubsection{Proof map}\label{s4:sec0.3}
+
+The upper half of \ref{s4:S4} follows from the class inclusions and the diagonal crossing comparison of \ref{spinnotes:S1}(c) and the upper half of \eqref{eq:app-spinless-expansion} (Corollary~\ref{thm:spinless-expansion}), whose terms after $c_0^*$ are $O(c'^{-1/3})$. Strong duality, \ref{sd:SD}, gives the equality of the two infima with the positive measure optimum and its attainment by a positive continuous-spin crossing measure. For the lower half let $\Phi_n$ be a normalised slack-feasible functional (hypothesis \eqref{s4:eH} below). Section~\ref{s4:sec2} localises its negative mass at the four tips (\Th{2.1}) and gives a one-sided calibrated vacuum bound (\Co{2.3}) and a comparison with the longitudinal marginals (\Lm{2.4}). Section~\ref{s4:sec3} removes the logarithm from the longitudinal window (\Th{3.3}) and shows that local vanishing of the calibrated scalar implies global vanishing (\Th{3.4}). Section~\ref{s4:sec4} bounds the calibrated mass below on any fixed exterior Airy interval (\Th{4.3}), through a uniform analytic normal family of transverse slices (\Lm{4.2}) and the identity theorem. Section~\ref{s4:sec5} gives the complex Langer envelope (\Th{5.1}) and the truncated real integral (\Pn{5.2}); Section~\ref{s4:sec6} inserts the positive vacuum defect of \Co{2.3} into the Riesz-weighted finite-disc bound \ref{ft:riesz}, with the first-node slope from \Th{4.3} and the equality case of \AP{\ref{lam:thmB}} (\Th{6.1}), giving \Co{4.4}.
+
+\subsubsection{Notation and standing hypothesis}\label{s4:sec0.4}
+
+Put $n=c'=c-1\ge39$, $a=n/12$, $k=2\pi/3$ (so $L(b)=k|b|$), $\epsilon=n^{-2/3}$, $\delta_n=n^{-2/3}\Lg$, $\xs=\operatorname{arcsinh}(1)/\pi$, $\gamma=\sqrt{1-24/n}$, $\lambda=\gamma^{-1}$, $b_*=\gamma\xs$, $\Wc=w_c(x_L)w_c(x_R)$, $\xi=(x_L+x_R)/2$, $d=(x_L-x_R)/2$. In the positive quadrant $w_c(x_L)w_c(x_R)\le ae^{nL(\xi)}$; $D_4$ transfers every estimate to the other quadrants. $M_2$, $w_c$, $\Delta_a$, $\mathcal G$ are as in \ref{spinnotes:S21}.
+
+\textbf{Hypothesis \eqref{s4:eH}.} $\Gn(x_L,x_R)=\Phi_n(2\sqrt a\,x_L,2\sqrt a\,x_R)$ is real, $D_4$-invariant and Fourier-odd,
+\[
+M_2[\Phi_n]=\iint|\Gn|\,\Wc=1,\qquad
+\Pvn\ge-n^{-1},\qquad
+\Gn\ge0\ \text{on }\xi^2+d^2\ge\widetilde x_{1,n}^2,
+\label{s4:eH}
+\]
+that is, $\Phi_n$ is slack-feasible at $T=\frac n3\widetilde x_{1,n}^2$ and normalised (the slack bound $\Phi_{\rm vac}\ge-n^{-1}M_2[\Phi]$ replaces the vacuum sign $\Phi_{\rm vac}\ge0$ of a weakly feasible test, which it contains), and the gap-disc radius is $\widetilde x_{1,n}=\xs+O(\epsilon)$ (one half of this $O(\epsilon)$ is the threshold bound $T_n\le\bar\xi n+\Aopt n^{1/3}+O(1)$; the other half, a bounded violation, is arranged by the re-thresholding step in the proof of \Th{6.1}; constants may depend on the implied $O(1)$). The Jordan negative part of $\Gn$ is supported in the gap disc $B_n=\{\xi^2+d^2<\widetilde x_{1,n}^2\}$.
+
+\textbf{Calibrated scalar.} $\Gcal(b)=4F(\xs)^2\int_{\R}h^{\mathrm{cal}}_b(d)\,\Gn(b+d,b-d)\,dd$ is the exact projection \eqref{scal:eC1}. By \eqref{scal:eC1} and the formula for $h_b$ in \SP{\ref{spinnotes:S23}}, for real $b$ its kernel $h^{\mathrm{cal}}_b(d)$ is a positive factor times $\tanh^2\frac{b+d}2\,\tanh^2\frac{b-d}2\,e^{-d^2/\sigma_0^2}$. Hence $h^{\mathrm{cal}}_b(d)\ge0$ for all real $b,d$ (also for $|d|>b$), $h^{\mathrm{cal}}_b(d)>0$ for $|d|\ne|b|$, and $h^{\mathrm{cal}}_{\xs}(0)=1$, so that $4F(\xs)^2h^{\mathrm{cal}}_b(d)\ge h_0:=2F(\xs)^2>0$ for $|b-\xs|+|d|\le\kappa_0$, with $\kappa_0>0$ independent of $n$. It is even, real, holomorphic on the strip $|\Im b|<1/2$, and positive for $|b|\ge\widetilde x_{1,n}$ (the positivity clause of \SP{\ref{spinnotes:S23}}, the calibration factor of $h^{\mathrm{cal}}_b$ being positive for real $b$).
+
+\subsection{Tip localisation and the calibrated vacuum remainder}\label{s4:sec2}
+
+\subsubsection{Fold-localised negative mass}\label{s4:sec2.1}
+
+\begin{result}[fold-localised negative mass at the $\Lg$ scale]{Theorem}\label{s4:2.1}
+Let $\Phi_n\in\overline{\mathcal A}_{\rm spin}$ with $M_2[\Phi_n]=1$, and let $B_n=\{\xi^2+d^2<\widetilde x_{1,n}^2\}$ with $\widetilde x_{1,n}\le\xs+O(\epsilon)$; no positivity is used (under \eqref{s4:eH}, $B_n$ is the gap disc). For every prescribed $p>0$ there are constants $K_p,C_p>0$ such that
+\[
+\iint_{\substack{(x_L,x_R)\in B_n,\ x_L,x_R>0\\ \xi<\xs-K_p n^{-2/3}\Lg}}
+|\Gn|w_c(x_L)w_c(x_R)\,dx_Ldx_R\le C_p n^{-p}
+\label{s4:eL1.1}
+\]
+for all sufficiently large $n$ (the constants depend only on $p$ and the $O(1)$ in $\widetilde x_{1,n}$), and likewise in the $D_4$ copies. Under \eqref{s4:eH}, all but $O(n^{-p})$ of the negative weighted mass therefore lies in their caps
+\[
+|\xi-\xs|\le K'_p n^{-2/3}\Lg,\qquad
+|d|\le K''_p n^{-1/3}(\log n)^{1/3}.
+\label{s4:eL1.2}
+\]
+\end{result}
+
+\begin{proof}
+Let $\delta\in[K_0\epsilon\Lg,\delta_0]$ and $E_\delta:=B_n\cap\{\xi\le b_*-\delta\}\cap\{0\le x_R\le x_L\}$ (the other half of the quadrant by $D_4$). We show that there are constants $P,\kappa,\kappa'>0$, independent of $\delta,n$, with
+\[
+\int_{B_n\cap\{\xi\le b_*-\delta\}\cap\{x_L,x_R>0\}}|\Gn|\,\wcc
+\le C_K n^{P}\exp[-\kappa 2^{-3/2}n\delta^{3/2}]+C_K e^{-\kappa' n\delta}\qquad(\delta=K\epsilon\Lg,\ K\ge K_0).
+\label{s4:eL1.4}
+\]
+The disc $B_n$ enters only through the distance below the fold and the bound $|x_{L,R}|\le\sqrt2\,\widetilde x_{1,n}$ on it.
+\begin{itemize}
+\item \emph{Fold estimate.} By \SP{\ref{spinnotes:S22b}(a),(b)} (here $M_2[\Gn]=1$ and $f_d(\zeta)=\Da(\zeta+d,\zeta-d)$), for all real $|d|\le\tfrac34b_*$ and $0\le\xi<b_*$ (not only points of $B_n$), $ae^{nL(\xi)}|f_d(\xi)|\le Cn^{k}(b_*-\xi)^{-1}e^{-\kappa n(b_*-\xi)^{3/2}}(1+S_d)$ with $\int_{|d|\le\frac34b_*}S_d\,dd\le C$.
+\item \emph{Outward telescope.} Since $\Phi_n\in L^1(\R^2)$ (\SP{\ref{spinnotes:S21}}), Riemann--Lebesgue gives $\Gn(y)\to0$ as $|y|\to\infty$, so for $x_Lx_R\ne0$
+\[
+\Gn(x_L,x_R)=\lim_{M,N\to\infty}\sum_{m<M,\,\ell<N}\Da(\lambda^mx_L,\lambda^\ell x_R),
+\]
+the finite sums telescoping through $\Delta_a=(I-S_L)(I-S_R)$; Fatou's lemma then bounds the $|\Gn|$-integral over $E_\delta$ by the sum over $m,\ell\ge0$ of the integrals of $|\Da|$ over the images $y=(\lambda^mx_L,\lambda^\ell x_R)$ (no pointwise absolute convergence is used). The Jacobians $\gamma^{m+\ell}$ sum to $(1-\gamma)^{-2}=O(n^2)$, and monotonicity of $w_c(u)e^{-\pi nu/3}$ (as in \CAL{\ref{scal:C3}}) gives
+\[
+\frac{w_c(x_L)w_c(x_R)}{w_c(y_L)w_c(y_R)}\le\exp\Bigl[-\frac{\pi n}{3}\bigl((y_L-x_L)+(y_R-x_R)\bigr)\Bigr]\le1.
+\]
+Split the images into three classes.
+  \begin{enumerate}
+  \item $\xi_y\le b_*-\delta/2$ and $|d_y|\le\tfrac34b_*$: integrating the fold estimate over $d$ and over $\xi\le b_*-\delta/2$ (using $\wcc\le ae^{nL(\xi)}$ and $(b_*-\xi)^{-1}\le2\delta^{-1}\le n$) bounds this class by $Cn^{k+3}e^{-\kappa2^{-3/2}n\delta^{3/2}}$.
+  \item $\xi_y-\xi_x\ge\delta/2$: then $(y_L-x_L)+(y_R-x_R)\ge\delta$, the weight ratio is at most $e^{-\pi n\delta/3}$, and with $\|\Da\|_{L^1(\wcc)}\le4$ (\SP{\ref{spinnotes:S22}}) and the $O(n^2)$ Jacobian sum this class is $\le Cn^2e^{-\pi n\delta/3}$.
+  \item $|d_y|>\tfrac34b_*$: then one coordinate of $y$ exceeds $\tfrac32b_*$ (both are $\ge 0$), while both coordinates of $x\in B_n$ are $\le\sqrt2\,\widetilde x_{1,n}=\sqrt2\,b_*+O(\epsilon)$, so that coordinate increased by at least $(\tfrac32-\sqrt2)b_*-O(\epsilon)\ge\delta$ for $\delta\le\delta_0$ small and $n$ large; as in class 2 this class is $\le Cn^2e^{-\pi n\delta/3}$.
+  \end{enumerate}
+\end{itemize}
+Every image lies in one of the classes: if $\xi_y>b_*-\delta/2$ and $|d_y|\le\tfrac34b_*$, then $\xi_y-\xi_x>\delta/2$ because $\xi_x\le b_*-\delta$. This gives \eqref{s4:eL1.4} with $P=k+3$ and, for example, $\kappa'=\pi/6$ (the $n^2$ is absorbed into the reduced exponential rate since $n\delta\gg\log n$).
+
+For our $\delta$,
+\[
+n\delta^{3/2}=K^{3/2}\log n,\qquad n\delta=Kn^{1/3}\Lg.
+\label{s4:eL1.5}
+\]
+Choose $K=K_p$ with $\kappa 2^{-3/2}K^{3/2}>P+p+1$; then \eqref{s4:eL1.4} is $O(n^{-p})$. The displacement
+\[
+|b_*-\xs|=O(n^{-1})=o(\delta)
+\label{s4:eL1.6}
+\]
+allows replacing $b_*-\delta$ by $\xs-K'_p\delta/K_p$ after enlarging the constant, which proves \eqref{s4:eL1.1}.
+
+For points of the gap disc under \eqref{s4:eH}, $\widetilde x_1=\xs+O(\epsilon)$, so
+\[
+d^2\le\widetilde x_1^2-\xi^2\le C_p\epsilon\Lg
+\label{s4:eL1.7}
+\]
+where the lower $\xi$ bound holds, and $\xi\le\xs+O(\epsilon)$ gives the upper bound. Taking square roots gives \eqref{s4:eL1.2}; the negative part of $\Gn$ vanishes outside $B_n$, so the cap description holds for all but $O(n^{-p})$ of its negative mass.
+\end{proof}
+
+\subsubsection{The positive-mass angular-variance penalty}\label{s4:sec2.2}
+
+Write $R_c(\xi,d)$ for the exact ratio of \ref{scal:C1}: with $I_{\mathrm{cal},n}:=\int ae^{nL(\xi)}\Gcal(\xi)\,d\xi$, the adjoint symmetrized under $\xi\leftrightarrow d$ satisfies
+\[
+I_{\mathrm{cal},n}=\iint R_c\,\Gn\,\wcc .
+\label{s4:eP.0}
+\]
+In the canonical chamber $x_L,x_R\ge0$ put $d_{\mathrm{tr}}(x_L,x_R)=\tfrac12\bigl||x_L|-|x_R|\bigr|$, extend it $D_4$-invariantly to $\R^2$, put $v:=\min(d_{\mathrm{tr}}^2,1)$, and define the positive-mass angular variance
+\[
+V_{+,n}:=\iint_{\R^2}v\,(\Gn)_+\,w_c(x_L)w_c(x_R)\,dx_Ldx_R .
+\label{s4:eP.1}
+\]
+
+\begin{result}[from \ref{scal:C1}]{Lemma}\label{s4:2.2}
+There is an absolute $c_\sigma>0$ such that, with $M_2=1$,
+\[
+\iint(1-R_c)(\Gn)_+\,\wcc\ \ge\ c_\sigma V_{+,n}-C/n .
+\label{s4:eP.2}
+\]
+\end{result}
+
+\begin{proof}
+\ref{scal:C1} \eqref{scal:eC2} gives on each canonical $D_4$ chamber $0\le R_c\le e^{-d^2/\sigma^2}+C/n$, $\sigma=1/20$, and $1-e^{-d^2/\sigma^2}\ge c_\sigma\min(d^2,1)$, so $1-R_c\ge c_\sigma v-C/n$. Multiply by $(\Gn)_+$ and integrate, using $\iint(\Gn)_+\wcc\le M_2=1$.
+\end{proof}
+
+\subsubsection{Calibrated vacuum remainder}\label{s4:sec2.3}
+
+\begin{result}[calibrated vacuum remainder]{Corollary}\label{s4:2.3}
+With $I_{\mathrm{cal},n}$, the exact calibrated weight $R_c$ and $V_{+,n}$ of \eqref{s4:eP.1}, there are absolute $c_\sigma>0$, $C>0$ such that
+\[
+I_{\mathrm{cal},n}\le-\Pvn-c_\sigma V_{+,n}+C\,n^{-2/3}\Lg.
+\label{s4:eL2.1}
+\]
+In particular, without the nonnegative penalty,
+\[
+I_{\mathrm{cal},n}\le-\Pvn+C\,n^{-2/3}\Lg.
+\label{s4:eL2.2}
+\]
+Both bounds are one-sided: they do not imply that the signed scalar projection is nonzero. Under \eqref{s4:eH}, $-\Pvn\le n^{-1}\le n^{-2/3}\Lg$, so
+\[
+I_{\mathrm{cal},n}\le(C+1)\,n^{-2/3}\Lg.
+\label{s4:eL2.5}
+\]
+\end{result}
+
+\begin{proof}
+Take $p>2$ in \Th{2.1}. On the negative-mass cap \eqref{s4:eL1.2}, the edge contact \eqref{scal:eC3} gives
+\[
+|1-R_c(\xi,d)|\le C\bigl((\xi-\xs)^2+d^2+n^{-1}\bigr)\le Cn^{-2/3}\Lg.
+\label{s4:eL2.3}
+\]
+The negative mass outside the cap is $O(n^{-p})$ since $0\le R_c\le1+C/n$, so
+\[
+\int|1-R_c|(\Gn)_-\,\wcc\le Cn^{-2/3}\Lg.
+\label{s4:eL2.4}
+\]
+By \Lm{2.2}, \eqref{s4:eP.2} bounds $\iint(1-R_c)(\Gn)_+\Wc$ from below. With $M_2=1$ the signed decomposition
+\[
+I_{\mathrm{cal}}=-\Phi_{\mathrm{vac}}-\int(1-R_c)(\Gn)_+\,\wcc+\int(1-R_c)(\Gn)_-\,\wcc
+\]
+and \eqref{s4:eL2.4}, with $n^{-1}=o(\delta_n)$, give \eqref{s4:eL2.1}. Since $V_{+,n}\ge0$, \eqref{s4:eL2.2} follows. The decomposition uses no sign of $\Pvn$, and \eqref{s4:eL2.5} follows from the slack bound in \eqref{s4:eH}.
+\end{proof}
+
+\subsubsection{Comparison of the calibrated projection with the longitudinal marginals}\label{s4:sec2.4}
+
+Let $G^{\pm}_{\mathrm{cal},n}$ be the result of applying the same positive calibrated transverse kernel to $(\Gn)_\pm$ separately, so $\Gcal=G^+_{\mathrm{cal},n}-G^-_{\mathrm{cal},n}$. With $b_\triangle=\tfrac12(|x_L|+|x_R|)$, define positive Borel measures on $[0,\infty)$ by
+\[
+\rho_n^\pm(E)=\int_{\{|b|\in E\}}ae^{nL(b)}G^\pm_{\mathrm{cal},n}(b)\,db,\qquad
+\eta_n^\pm(E)=\iint_{\{b_\triangle\in E\}}(\Gn)_\pm \Wc\,dx_Ldx_R ,
+\label{s4:eR.1}
+\]
+and put $M_{\pm,n}=\eta_n^\pm([0,\infty))=\iint(\Gn)_\pm \Wc$, $P_n=\rho_n^+([0,\infty))$, $N_n=\rho_n^-([0,\infty))$. Normalisation and the vacuum bound of \eqref{s4:eH} give $M_{+,n}+M_{-,n}=1$ and $M_{-,n}-M_{+,n}=\Pvn\ge-n^{-1}$, hence
+\[
+M_{+,n}\le\tfrac12+\tfrac1{2n},\qquad M_{-,n}\ge\tfrac12-\tfrac1{2n}.
+\label{s4:eM.1}
+\]
+
+\begin{result}[from \ref{scal:C1} and \ref{s4:2.1}]{Lemma}\label{s4:2.4}
+Under \eqref{s4:eH}, with $\delta_n=n^{-2/3}\Lg$ and every $p>2$:
+\begin{itemize}
+\item[(a)] $\|\rho_n^--\eta_n^-\|_{\mathrm{TV}}\le C\delta_n$;
+\item[(b)] $P_n\le M_{+,n}+C/n$ and $N_n\ge M_{-,n}-C\delta_n$;
+\item[(c)] for fixed $r_0\in(0,\xs)$, $\rho_n^-([0,\xs-r_0])\le C\delta_n+C_pn^{-p}$.
+\end{itemize}
+\end{result}
+
+\begin{proof}
+\ref{scal:C1}'s exactly symmetrized adjoint is $R_c=R_{1,n}+R_{2,n}$ with two nonnegative terms (the first term of the finite-$c$ ratio samples the scalar longitudinal coordinate $b=\xi$, the second samples $b=d$). For every bounded Borel test $\varphi:[0,\infty)\to\R$ and either sign,
+\[
+\int\varphi\,d\rho_n^\pm=\iint(\Gn)_\pm \Wc\bigl[R_{1,n}(\xi,d)\varphi(\xi)+R_{2,n}(\xi,d)\varphi(d)\bigr]\,dx_Ldx_R ,
+\label{s4:eR.6}
+\]
+where $(\xi,d)=(b_\triangle,d_\triangle)$, $d_\triangle=\tfrac12\bigl||x_L|-|x_R|\bigr|$. This follows by inserting $\varphi(|b|)$ in \ref{scal:C1}'s adjoint integral before $D_4$-symmetrization; each symmetry image produces $|b|=\xi$ or $|b|=d$. The global \ref{scal:C1} estimates give
+\[
+R_{1,n},R_{2,n}\ge0,\quad R_{1,n}+R_{2,n}\le1+C/n,\quad R_{2,n}\le C/n .
+\label{s4:eR.7}
+\]
+Put $v(\xi,d)=\min((\xi-\xs)^2,1)+\min(d^2,1)$. On a fixed neighbourhood $|\xi-\xs|+d\le\kappa<\xs/4$, \eqref{scal:eC3} gives $|1-R_c|\le C((\xi-\xs)^2+d^2+n^{-1})$, while $R_{2,n}=O(e^{-c_\kappa n})$. On the complement $v\ge c_\kappa>0$, so the trivial estimates \eqref{s4:eR.7} give the same inequality with a larger constant. Thus globally
+\[
+|1-R_{1,n}(\xi,d)|+R_{2,n}(\xi,d)\le C(v(\xi,d)+n^{-1}).
+\label{s4:eR.8}
+\]
+Subtracting the defining identity for $\eta_n^\pm$ from \eqref{s4:eR.6}, taking the supremum over $\|\varphi\|_\infty\le1$, and using \eqref{s4:eR.8},
+\[
+\|\rho_n^\pm-\eta_n^\pm\|_{\mathrm{TV}}\le C\iint v(\Gn)_\pm \Wc+C/n .
+\label{s4:eR.9}
+\]
+For the negative sign, \Th{2.1} places all but $O(n^{-p})$ of the weighted negative mass in $|\xi-\xs|\le K\delta_n$, $|d|\le K\sqrt{\delta_n}$, where $v=O(\delta_n)$; with $p>2$, $\iint v(\Gn)_-\Wc\le C\delta_n$. This proves (a). For (b), $\varphi=1$ in \eqref{s4:eR.6} and $R_c\le1+C/n$ give $P_n\le M_{+,n}+C/n$; (a) on $E=[0,\infty)$ gives $|N_n-M_{-,n}|\le C\delta_n$. For (c), $\eta_n^-([0,\xs-r_0])=O(n^{-p})$ by \Th{2.1}, and (a) adds $C\delta_n$.
+\end{proof}
+
+The push-forward by $b\mapsto|b|$ of the even signed scalar measure $ae^{nL}\Gcal\,db$ is $\rho_n^+-\rho_n^-$ and has total variation $L_n=\int ae^{nL(b)}|\Gcal(b)|\,db$ exactly.
+
+\subsection{Fixed Airy windows: tightness and local-to-global}\label{s4:sec3}
+\subsubsection{Fixed Airy-window tightness of the negative weighted mass}\label{s4:sec3.1}
+
+\begin{result}[fixed Airy-window tightness]{Theorem}\label{s4:3.3}
+There are $C,c,R_0>0$, depending only on the implied constant in \eqref{s4:eH}, such that for $R\ge R_0$,
+\[
+\limsup_{n\to\infty}\iint_{\substack{\xi^2+d^2<\widetilde x_{1,n}^2\\ b_\triangle\le\xs-\epsilon R}}
+(\Gn)_-\,w_c(x_L)w_c(x_R)\,dx_Ldx_R\le Ce^{-cR^{3/2}},
+\label{s4:eW7}
+\]
+where $b_\triangle=(|x_L|+|x_R|)/2$. On the negative support $b_\triangle\le\xs+O(\epsilon)$, so \eqref{s4:eW7} gives tightness in the fixed Airy coordinate $u=(b_\triangle-\xs)/\epsilon$.
+\end{result}
+
+\begin{proof}
+By \Th{2.1}, all but $o(1)$ of the negative weighted mass lies in the positive-quadrant cap and its $D_4$ copies,
+\[
+|\xi-\xs|\le K\epsilon\Lg,\quad |d|\le K\epsilon^{1/2}(\log n)^{1/3},
+\label{s4:eW8}
+\]
+and these caps lie in $K_r=\{x_L,x_R\ge r\}$ for $r=\xs/4$ and large $n$. In the positive quadrant $w_c(x_L)w_c(x_R)\le ae^{nL(\xi)}$. Integrating \SP{\ref{spinnotes:S22b}(c)} over $|d|\le D$ and $\epsilon R/2\le b_*-\xi\le2K\epsilon\Lg$, using \SP{\ref{spinnotes:S22b}(a)} and $n\epsilon^{3/2}=1$, gives
+\[
+\int_{\substack{|d|\le D\\ b_*-2K\epsilon\Lg\le\xi\le b_*-\epsilon R/2}}
+|\Da|\,\wcc
+\le C\int_{R/2}^{\infty}u^{-1}e^{-\kappa u^{3/2}}\,du=:\eta(R)\le Ce^{-cR^{3/2}}.
+\label{s4:eW9}
+\]
+For each fixed integer $N$, telescope outward on the cap portion with $\xi\le\xs-\epsilon R$. The \ref{scal:C3} finite-tail identity and $\|\Da\|_{L^1(\wcc)}\le4$ bound its $|\Gn|$ integral by the sum of the $N^2$ first dilated $\Da$ integrals plus $C_r(N+1)e^{-4\pi rN}$. For fixed $N,R$, $\lambda^j=1+O(N/n)$ for $j<N$, so every dilation image satisfies $\xi_y\le b_*-\epsilon R/2$, $|d_y|\le D$ and the lower $\xi_y$ bound of \eqref{s4:eW9} for large $n$. The Jacobians and monotonicity of $w_c$ make each image integral at most \eqref{s4:eW9}. Therefore, with $\eta_n^-$ the negative measure of \eqref{s4:eR.1},
+\[
+\limsup_{n\to\infty}\eta_n^-\{b_\triangle\le\xs-\epsilon R\}\le CN^2\eta(R)+C_r(N+1)e^{-4\pi rN}.
+\label{s4:eW10}
+\]
+The negative mass outside the caps is $o(1)$. Now choose $N=\lceil R^{3/2}\rceil$ after the $\limsup$ in $n$; for each fixed $R$, $N$ is finite. Both terms in \eqref{s4:eW10} are bounded by $Ce^{-cR^{3/2}}$ after absorbing polynomial factors, and $D_4$ contributes a fixed factor.
+\end{proof}
+
+\subsubsection{Local scalar vanishing implies global scalar vanishing}\label{s4:sec3.2}
+
+\begin{result}[local to global]{Theorem}\label{s4:3.4}
+Let $\Gcal$ be the exact positive-kernel projection of \ref{scal:C1}. Define
+\[
+\mathfrak F_n(u)=a\epsilon\,e^{nL(\xs+\epsilon u)}\Gcal(\xs+\epsilon u),\qquad
+L_n=\int_{\R}ae^{nL(b)}|\Gcal(b)|\,db .
+\]
+If $\mathfrak F_n\to0$ in $L^1_{\mathrm{loc}}(\R_u)$ (in particular if it tends locally uniformly to zero), then
+\[
+L_n\to0.
+\label{s4:eW11}
+\]
+\end{result}
+
+\begin{proof}
+Let $\rho_n^\pm$ be the positive projected measures of $(\Gn)_\pm$ on $[0,\infty)$, as in Section~\ref{s4:sec2.4}, with $P_n=\rho_n^+([0,\infty))$, $N_n=\rho_n^-([0,\infty))$. \Lm{2.4}(b) and \eqref{s4:eM.1} give
+\[
+P_n\le M_{+,n}+C/n\le\tfrac12+o(1),\qquad
+N_n\ge M_{-,n}-C\epsilon\Lg\ge\tfrac12-o(1).
+\label{s4:eW12}
+\]
+\Lm{2.4}(a) gives $\|\rho_n^--\eta_n^-\|_{\mathrm{TV}}\le C\epsilon\Lg$. \Th{3.3} therefore implies that for $K_{n,R}=[\xs-\epsilon R,\xs+\epsilon R]$, with $R$ beyond the fixed upper-tip offset,
+\[
+\limsup_n\rho_n^-(K_{n,R}^c)\le\eta(R):=Ce^{-cR^{3/2}}.
+\label{s4:eW13}
+\]
+By Section~\ref{s4:sec2.4} the total variation of $\rho_n^+-\rho_n^-$ is $L_n$, with density $2|\mathfrak F_n|$ in $u$, so 
+\[
+D_n(R):=\|\rho_n^+-\rho_n^-\|_{\mathrm{TV}}(K_{n,R})=2\int_{-R}^{R}|\mathfrak F_n(u)|\,du\to0.
+\label{s4:eW14}
+\]
+For any window $K$, subtracting the two masses on $K$ gives $\rho_n^+(K^c)\le P_n-N_n+\rho_n^-(K^c)+\|\rho_n^+-\rho_n^-\|_{\rm TV}(K)$. The total variation on $K^c$ is at most the sum of the two exterior masses. Thus \eqref{s4:eW12}--\eqref{s4:eW14} give $\limsup_n L_n\le2\eta(R)$; let $R\to\infty$.
+\end{proof}
+
+\begin{remarkx}[observability, equivalent form]{Remark}\label{s4:3.5}
+In each fixed gap band, \Th{3.4} makes the cone-frame inequality \eqref{s4:eO3.1} equivalent to the absence of a normalised sequence with $n\to\infty$ and $\mathfrak F_n\to0$ in $L^1_{\mathrm{loc}}$.
+\end{remarkx}
+
+\subsection{Transverse observability: non-vanishing of the calibrated scalar}\label{s4:sec4}
+
+Standing notation of Section~\ref{s4:sec0}. The normalised calibrated profile is
+\[
+\mathfrak F_n(u)=\epsilon a\,e^{nk(\xs+\epsilon u)}\Gcal(\xs+\epsilon u),
+\label{s4:eO0.3}
+\]
+whose limit must be shown nonzero. The device is a logarithmically truncated outward inverse of the Fourier-odd double difference, kept before applying an arbitrary nonnegative, $n$-dependent transverse selector of Airy width.
+
+\subsubsection{Charge-uniform weighted inverse and a logarithmic analytic surrogate}\label{s4:sec4.1}
+
+\begin{result}{Lemma}\label{s4:4.1}
+Choose
+\[
+N_n=\lceil\log n\rceil,\qquad
+\Gn^{[N]}(x_L,x_R)=\sum_{0\le j,\ell<N}\Da(\lambda^j x_L,\lambda^\ell x_R).
+\label{s4:eO1.1}
+\]
+For every fixed $r_0>0$, the \ref{scal:C3} outward inverse and the \ref{spinnotes:S22} weighted difference give
+\[
+\int_{\{x_L,x_R\ge r_0\}}|\Gn-\Gn^{[N_n]}|\,\Wc\le C_{r_0}(N_n+1)e^{-4\pi r_0N_n}=o(1),
+\label{s4:eO1.2}
+\]
+\[
+\int_{\{x_L,x_R\ge r_0\}}|\Gn^{[N_n]}|\,\Wc\le C_{r_0},
+\label{s4:eO1.3}
+\]
+and by $D_4$ the same holds in the negative-coordinate counterpart. Write $\gamma_N=\gamma\lambda^{-(N_n-1)}$. For fixed $V>0$, $|d|\le V\sqrt\epsilon$, and complex $b$ with $|\Im b|\le\gamma_N/2$,
+\[
+\left|\Gn^{[N_n]}(b+d,b-d)\right|\le C N_n^2(1+|\Re b|^2)^2,
+\label{s4:eO1.4}
+\]
+where $C$ depends on $V$ but not on $n$. Furthermore
+\[
+\gamma_N=1+O((\log n)/n),\qquad
+\frac{\gamma_N\xs-\xs}{\epsilon}=O((\log n)/n^{1/3})\longrightarrow0.
+\label{s4:eO1.5}
+\]
+\end{result}
+
+\begin{proof}
+\eqref{s4:eO1.2}--\eqref{s4:eO1.3} are the \ref{scal:C3} geometric-tail estimate for the full inverse, with its termwise charge-uniform weighted bound and $\|\Da\|_{L^1(\Wc)}\le4$. For \eqref{s4:eO1.4}, each term of \eqref{s4:eO1.1} is holomorphic because $\lambda^j|\Im b|\le\gamma/2$, and \SP{\ref{spinnotes:S22}} ($\Da(x_L,x_R)=\mathcal D_a\Gn(\lambda x_L,\lambda x_R)$) bounds it by $(1+4\lambda^{2(j+1)}(\Re b+d)^2)(1+4\lambda^{2(\ell+1)}(\Re b-d)^2)$. For $j,\ell<N_n=O(\log n)$ the $\lambda^j$ are uniformly bounded and $d=o(1)$; summing $N_n^2$ terms gives \eqref{s4:eO1.4}. Finally $\log\lambda=O(n^{-1})$ and $\gamma=1+O(n^{-1})$ give \eqref{s4:eO1.5}.
+\end{proof}
+
+\subsubsection{Uniform adaptive transverse-slice normal family}\label{s4:sec4.2}
+
+\begin{result}{Lemma}\label{s4:4.2}
+Fix $V>0$. For any sequence of Borel selectors
+\[
+0\le\chi_n(v)\le1,\qquad \chi_n(v)=0\ (|v|>V),
+\label{s4:eO2.1}
+\]
+define
+\begin{align}
+Q_{n,\chi}(b)&=\int_{\R}\chi_n(d/\sqrt\epsilon)\,\Gn^{[N_n]}(b+d,b-d)\,dd,
+\label{s4:eO2.2}\\
+\Hn(\zeta)&=\epsilon a\,e^{nk(\xs+\epsilon\zeta)}Q_{n,\chi}(\xs+\epsilon\zeta).
+\label{s4:eO2.3}
+\end{align}
+Then the functions $\Hn$ are holomorphic on expanding strips and form a normal family on $\C$, uniformly over all selectors $\chi_n$. In particular
+\[
+\sup_{|\zeta|\le R}|\Hn(\zeta)|\le C_{R,V}\quad\text{for each fixed }R>0,
+\label{s4:eO2.4}
+\]
+independently of $n,\Phi_n,\chi_n$. Every sequence therefore has a locally uniformly convergent subsequence with a real entire limit.
+\end{result}
+
+\begin{proof}
+By \eqref{s4:eO1.4} and the support of $\chi_n$,
+\[
+|Q_{n,\chi}(b)|\le C_VN_n^2\sqrt\epsilon(1+|\Re b|^2)^2
+\label{s4:eO2.5}
+\]
+for $|\Im b|\le\gamma_N/2$. $Q_{n,\chi}$ is real on the real axis and holomorphic by dominated convergence in $d$ ($\chi_n$ need not be continuous). $Q_{n,\chi}$ is even in $b$ even if $\chi_n$ is not even in $d$: the truncated double sum is $D_4$-invariant (in particular, swapping the two coordinates exchanges the summation indices), giving $\Gn^{[N]}(-b+d,-b-d)=\Gn^{[N]}(b-d,b+d)=\Gn^{[N]}(b+d,b-d)$.
+
+\emph{Slit-strip bound.} Put $b_{*,N}=\gamma_N\xs$ and $D_{\gamma_N}=\{|\Im b|<\gamma_N/2\}\setminus((-\infty,-b_{*,N}]\cup[b_{*,N},\infty))$. On either real slit $|b|\ge b_{*,N}$, for large $n$, $|d|\le V\sqrt\epsilon$ implies $|b\pm d|\ge\xs/4$, and the exact weight formula gives $W_c(b+d,b-d)\ge c_0ae^{nk|b|}$. Integrating over the slits and using \eqref{s4:eO1.3}, with $D_4$ symmetry for the negative slit, yields the charge- and selector-independent bound
+\[
+S_{n,\chi}:=\int_{|b|\ge b_{*,N}}ae^{nk|b|}|Q_{n,\chi}(b)|\,db\le C_V.
+\label{s4:eO2.6}
+\]
+
+\emph{Subharmonic argument.} Apply the slit-strip subharmonic/Jensen argument of \ref{bl:T4}--\ref{bl:T5} (or \SP{\ref{spinnotes:S22b}}) to the scalar analytic function $Q_{n,\chi}$. The conformal slit map for the moving strip rescales exactly by $\gamma_N$ (see the moving-strip normalization below); its fold lies at $b_{*,N}$, and by \eqref{s4:eO1.5} the rescaled tip displacement is $o(1)$ in Airy coordinates. Let $z_b$ be the upper-half-plane preimage of $b/\gamma_N$ under the standard \ref{bl:T4} conformal map and $\sigma_*=1-\sqrt2$ its critical point. The precise bounds (not a coarse distance-to-tip estimate near the Airy cut) are
+\[
+1-m_b\le C\Im z_b,\qquad
+\int_{\mathrm{slit}}\omega_b'\log^+\omega_b'\le\log\frac{C}{\Im z_b}+\log\frac{C}{|z_b-\sigma_*|}.
+\label{s4:eO2.7}
+\]
+Writing $\log|Q|=\log(ae^{nk|b|}|Q|)-\log a-nk|b|$ before Jensen, \eqref{s4:eO2.6} leaves only $(1-m_b)\log a$, not $\log a$. The prefactor $\log\epsilon$ cancels the scale part of the entropy singularity (details below), and off the shifted cut $[-\tau_n,\infty)$ (the image of the slit $b\ge b_{*,N}$; $\tau_n\ge 0$ is defined below)
+\[
+\log|\Hn(\zeta)|\le H(\zeta)-\log d(\zeta+\tau_n)+C_V+o_R(1),
+\label{s4:eO2.8}
+\]
+with $H$ and $d(\zeta)=\Re\sqrt{-\zeta}\sqrt{|\zeta|}$ the Airy fold/entropy functions of \ref{bl:T5} and an error uniform in $\chi_n$. Averaging the subharmonic logarithm on a disc $D(\zeta,r)$, $r=\tfrac12(1+|\zeta|)^{-1/2}$ (\suppsection{bl:s-i}; $-\log d$ is locally integrable), the average of $-\log d(\cdot+\tau_n)$ over $D(\zeta,r)$ is that of $-\log d$ over $D(\zeta+\tau_n,r)$, which \suppsection{bl:s-i} bounds in terms of $r$ and $|\zeta+\tau_n|\le|\zeta|+\sup_n\tau_n$ only; hence
+\[
+|\Hn(\zeta)|\le C_V(1+|\zeta|)^{1/2}e^{H(\zeta)+o_R(1)}.
+\]
+This implies \eqref{s4:eO2.4} uniformly in $\chi_n$, and Montel's theorem yields the limit.
+\end{proof}
+
+\emph{Moving-strip normalization (used in the proof of \Lm{4.2}).} The rescaling is exact. Write $D$ for the standard slit strip of half-height $1/2$ with tips $\pm\xs$, and let $D_{\gamma_N}=\gamma_N D$. For $b\in D_{\gamma_N}$ put $b'=b/\gamma_N$. Harmonic measure is pushed forward by $s=\gamma_N t$, and
+\[
+\omega'_{\gamma_N,b}(\gamma_N t)=\gamma_N^{-1}\omega'_{b'}(t),\qquad
+U_{\gamma_N}(b)=\gamma_N U(b').
+\label{s4:eO2.9}
+\]
+Because $\gamma_N\to1$, the entropy differs from the standard \ref{bl:T4} entropy by at most $O(|\log\gamma_N|)$, and the horizontal harmonic-mass estimate is unchanged up to an absolute factor. Put
+\[
+\tau_n=\frac{\xs(1-\gamma_N)}{\epsilon},\qquad
+z=\frac{b-\gamma_N\xs}{\epsilon}=\zeta+\tau_n,\qquad
+b'=\xs+\frac{\epsilon}{\gamma_N}z.
+\]
+By \ref{bl:T2}'s cubic fold expansion with scale $\epsilon/\gamma_N$, on each fixed complex Airy compact away from the cut,
+\begin{align}
+n(U_{\gamma_N}+k\Re b)(b)&=n\gamma_N(U+k\Re b')(b')=\gamma_N^{-1/2}H(z)+O_R(\epsilon |z|^{5/2})=H(\zeta)+o_R(1).
+\label{s4:eO2.10}
+\end{align}
+\ref{bl:T1}'s square-root preimage gives (the factor $d(z)$ must be kept near the positive-real Airy cut; replacing it by $|b-b_{*,N}|$ would be invalid there)
+\[
+(\Im z_{b'})\,|z_{b'}-\sigma_*|=\frac{\epsilon}{\gamma_N q}\,d(z)(1+o_R(1)),
+\label{s4:eO2.11}
+\]
+with the critical conformal constant $q>0$ of \ref{bl:T1}. Thus \ref{bl:T4}'s two-term entropy bound contributes $-\log\epsilon-\log d(z)+O(1)$, which the prefactor $\log\epsilon$ in \eqref{s4:eO2.3} cancels. The horizontal term is bounded by
+\[
+(1-m_b)\bigl(\log a+\log^+(C_V N_n^2\sqrt\epsilon)\bigr)=O_R(\sqrt\epsilon\log n)=o_R(1),
+\label{s4:eO2.12}
+\]
+where the $\log^+$ term is $0$ for large $n$. The horizontal data also carry the polynomial factor $2\log(1+|\Re s|^2)$ of \eqref{s4:eO2.5}; its harmonic-measure integral $v(b):=\int_{E_\pm}2\log(1+|\Re s|^2)\,d\omega_b(s)$ is a nonnegative harmonic function vanishing on the slits. In the upper-half-plane coordinate $z_b$ it is the Poisson integral of nonnegative data supported on the image of the edges, at a fixed positive distance from the image of the tip, and integrable against $dt/(1+t^2)$ (logarithmic growth against the exponential map of the strip ends); so $v(b)\le C\Im z_b$ near the tip, exactly like $1-m_b$. By \eqref{s4:eO2.11} and \ref{bl:T1} ($|z_{b'}-\sigma_*|\asymp(\epsilon|z|)^{1/2}$), $\Im z_b=O_R(\sqrt\epsilon)$, so this term is also $O_R(\sqrt\epsilon)=o_R(1)$. Equations \eqref{s4:eO2.9}--\eqref{s4:eO2.12}, followed by \ref{bl:T5}'s subharmonic disc averaging across the cut, establish \eqref{s4:eO2.4}. No real-axis spatial derivative of $\chi_n$ is used.
+
+\subsubsection{Non-vanishing}\label{s4:sec4.3}
+
+\begin{result}[global non-vanishing]{Theorem}\label{s4:4.3}
+Fix a gap band $|\widetilde x_{1,n}-\xs|\le C_0\epsilon$ and a compact interval $J\subset(C_0,\infty)$ of positive length. There exists $\kappa(C_0,J)>0$ such that every normalised slack-feasible functional satisfying \eqref{s4:eH} in this band obeys
+\[
+ \int_J\mathfrak F_n(u)\,du\ge\kappa(C_0,J)
+\]
+for all sufficiently large $n$. In particular the profiles cannot tend to zero in $L^1_{\mathrm{loc}}(\R_u)$, and there is $\kappa(C_0)>0$ such that
+\[
+\int_{\R}ae^{nL(b)}|\Gcal(b)|\,db\ge\kappa M_2[\Phi_n]
+\label{s4:eO3.1}
+\]
+uniformly over the near-critical continuous-spin positive cone. \eqref{s4:eO3.1} is the restricted observability (cone-frame) inequality.
+\end{result}
+
+\begin{proof}
+Suppose there is a sequence $n\to\infty$ of normalised slack-feasible $\Phi_n$ in the fixed gap band with $\int_J\mathfrak F_n\to0$. Write $r_n=\widetilde x_{1,n}$. On $J$ the exterior sign gives $\mathfrak F_n\ge0$. The vacuum bound of \eqref{s4:eH}, in the form \eqref{s4:eM.1}, gives
+\[
+\iint(\Gn)_-\Wc\ge\tfrac12-\tfrac1{2n}\ge\tfrac13 .
+\label{s4:eO3.2}
+\]
+The tightness of \Th{3.3}, with $D_4$ symmetry, gives fixed constants $R,V>0$ and $m_0>0$ such that for all large $n$ the positive-quadrant box
+\[
+\mathcal B_n=\{x_L,x_R>0:\ -R\le(\xi-\xs)/\epsilon\le R,\ |d|\le V\sqrt\epsilon\}
+\label{s4:eO3.3}
+\]
+carries at least $m_0$ of negative weighted mass. Indeed the lower tail is small for $R$ large, $\xi\le r_n=\xs+O(\epsilon)$, and within the gap disc $d^2\le r_n^2-\xi^2\le C_R\epsilon$. On this box $\Wc\le ae^{nk\xi}$, so
+\[
+m_n(u):=\epsilon a\,e^{nk(\xs+\epsilon u)}\int_{|d|\le V\sqrt\epsilon}(\Gn)_-(\xs+\epsilon u+d,\xs+\epsilon u-d)\,dd
+\label{s4:eO3.4}
+\]
+has $\int_{-R}^R m_n(u)du\ge m_0/2$ (the factor $2$ from $dx_Ldx_R=2\,d\xi\,dd$ is absorbed here). On the same box $\Wc\ge c_Rae^{nk\xi}$, since $x_L,x_R\to\xs>0$, so \eqref{s4:eO1.2} gives
+\[
+\int_{-R}^R\epsilon a e^{nk\xi}\int_{|d|\le V\sqrt\epsilon}|\Gn^{[N_n]}-\Gn|\,dd\,du=o(1).
+\label{s4:eO3.5}
+\]
+Since the integral of $m_n(u)-\mathrm{error}_n(u)$ over $[-R,R]$ is bounded below by a fixed positive constant for large $n$, choose $u_n\in[-R,R]$ with $m_n(u_n)-\mathrm{error}_n(u_n)\ge c_0>0$. Define the adaptive nonnegative selector
+\[
+\chi_n(v)={\bf1}_{\{|v|\le V\}}{\bf1}_{\{\Gn(\xi_n+\sqrt\epsilon\,v,\xi_n-\sqrt\epsilon\,v)<0\}},\qquad \xi_n=\xs+\epsilon u_n .
+\label{s4:eO3.6}
+\]
+It is Borel, $0\le\chi_n\le1$, and fixed as a function of $v$ for the subsequent variable $\zeta$. By construction
+\[
+\Hn(u_n)\le-m_n(u_n)+\mathrm{error}_n(u_n)\le-c_0 .
+\label{s4:eO3.7}
+\]
+\Lm{4.2}, uniformly for these $n$-dependent selectors, gives a subsequence with $u_n\to u_0\in[-R,R]$ and $\Hn\to\mathfrak H$ locally uniformly on $\C$. By \eqref{s4:eO3.7}, $\mathfrak H(u_0)\le-c_0$, so $\mathfrak H\not\equiv0$.
+
+For $u\in J$ and large $n$, $\xi=\xs+\epsilon u>r_n$, hence $\Gn(\xi+d,\xi-d)\ge0$ for every real $d$, independently of transverse spin. For $|d|\le V\sqrt\epsilon$ the exact calibrated kernel $4F(\xs)^2h_\xi^{\mathrm{cal}}(d)$ has a fixed positive lower bound $h_0>0$, by \ref{scal:C1}'s explicit formula and continuity at $(\xs,0)$. Therefore
+\[
+0\le\epsilon a e^{nk\xi}\int\chi_n(d/\sqrt\epsilon)\,\Gn(\xi+d,\xi-d)\,dd\le h_0^{-1}\mathfrak F_n(u)\quad(u\in J).
+\label{s4:eO3.8}
+\]
+The assumed vanishing of the mass on $J$ makes the middle expression tend to zero in $L^1(J)$. Replacing $\Gn$ by its truncated inverse changes this $L^1(J)$ norm by $o(1)$, by \eqref{s4:eO1.2} and the weighted comparison of \eqref{s4:eO3.5}. Thus $\Hn\to0$ in $L^1(J)$. The locally uniform analytic limit $\mathfrak H$ vanishes on the real interval $J$, hence is identically zero by the identity theorem, contradicting $\mathfrak H(u_0)\le-c_0$.
+
+This proves the uniform lower bound on $J$ by contradiction. Taking $J=[C_0+1,C_0+2]$ and changing variables $b=\xs+\epsilon u$ gives \eqref{s4:eO3.1} by homogeneity.
+\end{proof}
+
+\subsection{The complex Langer envelope of the calibrated scalar}\label{s4:sec5}
+
+Standing notation of Section~\ref{s4:sec0}. \emph{Sign convention.} In Sections~\ref{s4:sec3}--\ref{s4:sec4} the Airy variable is $u=(b-\xs)/\epsilon$, which increases into the band. From here on $u$ denotes the exact Langer coordinate $\widetilde u$ of \eqref{s4:eE2}, which decreases in $b$, $\widetilde u=-\beta u\,(1+O(\epsilon u))$: the band is $\widetilde u<0$ and the deep lobe $\widetilde u>0$, as in Appendix~\ref{app:recalled} and the main text. Let $Q_n(b)=\Gcal(b)$ be the exact calibrated scalar of \ref{scal:C1} and set $B_n=\int_{\R}ae^{nk|b|}|Q_n(b)|\,db$, $M_n=M_2[\Phi_n]$. Assume $Q_n\not\equiv0$ and the restricted observability bound $B_n\ge\kappa M_n$ (\Th{4.3}, in each fixed near-critical cone). Independently, \ref{spinnotes:S23} and \ref{scal:C1} give
+\[
+B_n\le C M_n,\qquad Q_n(-b)=Q_n(b),\qquad \sup_{|\Im b|<1/2}|Q_n(b)|\le C M_n .
+\label{s4:eE1}
+\]
+The real-line bound, evenness and holomorphy follow from \ref{spinnotes:S23} and \ref{scal:C1}. Their $O(n^2M_n)$ strip bound would suffice for the logarithmic remainder, since its logarithm is multiplied by $1-m_b$ in \eqref{s4:eE9}. For the sharper $O(M_n)$ bound, the calibration multiplier is bounded, so use the kernel $K_b$ in the proof of \ref{spinnotes:S23}. With $S=|r_L|+|r_R|$ and $D=\big||r_L|-|r_R|\big|$, one has $|K_b|\le C$ on $S\le a^{-1/2}$ or $D>S/2$, costing $O(M_n)$ by the unweighted $L^1$ bound of \ref{spinnotes:S21}. In the remaining cone $|K_b|\le Ca^2V_1(r_L)V_1(r_R)$. Its portion $S\le\sqrt a\,\xs$ lies in the deep interior of the gap disc ($|x_L|+|x_R|\le\xs/2$), of weighted mass $O(n^{-4}M_n)$ by \Th{2.1}; the weighted mass is identical in $r$ and $x$ coordinates by the definition of $w_c$. On $S>\sqrt a\,\xs$, $D\le S/2$ implies $|r_L|,|r_R|\ge S/4$, so the product formula gives $V_1(r_L)V_1(r_R)\ge c_0e^{2\pi\sqrt a S}$, while $|K_b|\le Ce^{2\pi\sqrt a S}$. Both portions cost $O(M_n)$. This argument uses no vacuum sign.
+
+\subsubsection{A source-independent scalar complex majorant}\label{s4:sec5.1}
+
+\begin{result}[scalar complex majorant]{Theorem}\label{s4:5.1}
+Let $\widetilde u$ be the exact analytic Langer coordinate of \ref{rem:thmL}, normalized by
+\[
+\widetilde u=\beta n^{2/3}(\xs-b)A(b-\xs)^{2/3},\quad A(0)=1,\qquad
+n(U+k\Re b)(b)=-\tfrac43\Re\widetilde u^{3/2}.
+\label{s4:eE2}
+\]
+Choose the same fixed small Langer neighbourhood as in \ref{rem:thmL}, and put
+\[
+\Pt(u)=\frac{ae^{nk b(u)}[-b'(u)]\,Q_n(b(u))}{B_n}.
+\label{s4:eE3}
+\]
+Then $\Pt$ is holomorphic in the corresponding Langer disc, real on the real axis, and for $0<|u|\le \Wwin_n^2$, $\Wwin_n\asymp n^{1/3}$, off the Langer slit,
+\[
+|\Pt(u)|\le C_\kappa
+\frac{\exp[-\frac43\Re u^{3/2}]\exp[\alpha_n\Re\sqrt u]}{|u|^{1/2}\Re\sqrt u},\qquad
+\alpha_n=C_\kappa n^{-1/3}\log n.
+\label{s4:eE4}
+\]
+The first exponential is the Airy envelope $e(u)$; the second is the acceptable strip-edge term of \ref{rem:thmL}. On compact discs, disc averaging of the locally integrable $-\log d(u)$ factor also gives
+\[
+|\Pt(u)|\le C_{\kappa,R}\quad(|u|\le R).
+\label{s4:eE5}
+\]
+In particular the envelope part of hypothesis (D) of \Th{6.1} holds for the actual calibrated scalar; its local signed-mass part is \ref{s4:5.2}.
+\end{result}
+
+\begin{proof}
+Work in the slit strip $D=\{|\Im b|<1/2\}\setminus((-\infty,-\xs]\cup[\xs,\infty))$. For $b\in D$ close to $\xs$ let $\omega'_b(s)\,ds$ be harmonic measure on the two real slits, $m_b=\int_{\mathrm{slit}}\omega'_b$, and $U(b)=\int_{\mathrm{slit}}-k|s|\,\omega'_b(s)\,ds$. Let $z_b$ be the standard upper-half-plane conformal preimage, $\sigma_*=1-\sqrt2$, $y=\Im z_b$, $\rho=|z_b-\sigma_*|$. The \ref{bl:T4} bounds state
+\[
+1-m_b\le Cy,\qquad
+\int_{\mathrm{slit}}\omega'_b(s)\log^+\omega'_b(s)\,ds\le\log\frac{C}{y\rho}.
+\label{s4:eE6}
+\]
+Since $\int_{\mathrm{slit}}ae^{nk|s|}|Q_n(s)|ds\le B_n$, the slit relative-entropy/Jensen inequality, applied after dividing by $B_n$, gives
+\[
+\int_{\mathrm{slit}}\omega'_b(s)\log\frac{ae^{nk|s|}|Q_n(s)|}{B_n}\,ds
+\le\int_{\mathrm{slit}}\omega'_b(s)\log^+\omega'_b(s)\,ds+C.
+\label{s4:eE7}
+\]
+Indeed, insert $\omega'_b(s)$ into the logarithm, apply Jensen to the probability density $\omega'_b/m_b$, and use $0<m_b\le1$ and the boundedness of $-m_b\log m_b$.
+
+By \eqref{s4:eE1} and $B_n\ge\kappa M_n$, the logarithm of $|Q_n|/B_n$ on both horizontal edges is at most $C_\kappa$. The subharmonic harmonic-measure majorant for $\log|Q_n/B_n|$ therefore yields (no sign condition on $Q_n$ is used)
+\[
+\log\frac{|Q_n(b)|}{B_n}\le nU(b)-m_b\log a+\log\frac{C}{y\rho}+(1-m_b)C_\kappa+C .
+\label{s4:eE8}
+\]
+Multiply by the analytic factor $ae^{nk b}[-b'(u)]$, whose logarithm contributes $\log a+nk\Re b+\log|b'(u)|$. The exact Langer coordinate has $|b'(u)|\asymp\epsilon$ throughout the fixed small Langer disc (bounded, nonvanishing derivative). Thus, the large $\log a$ cancelling except for the factor $1-m_b$,
+\[
+\log|\Pt(u)|\le-\tfrac43\Re u^{3/2}+\log\epsilon-\log(y\rho)+(1-m_b)(\log a+C_\kappa)+C .
+\label{s4:eE9}
+\]
+\ref{bl:T1} and the exact analytic Langer map (the tip estimate in Step~2 of the proof of \ref{ft:PP}: $\Im z_b\asymp\epsilon^{1/2}\Re\sqrt u$ uniformly up to the slit) give, on the same Langer disc,
+\[
+y\rho\asymp\epsilon|u|^{1/2}\Re\sqrt u,\qquad
+1-m_b\le C\epsilon^{1/2}\Re\sqrt u=Cn^{-1/3}\Re\sqrt u .
+\label{s4:eE10}
+\]
+Substituting \eqref{s4:eE10} in \eqref{s4:eE9}, $\log\epsilon$ cancels the $-\log\epsilon$ in $-\log(y\rho)$, and $(1-m_b)(\log a+C_\kappa)\le Cn^{-1/3}(\log n)\Re\sqrt u$, giving \eqref{s4:eE4}. The factor $\log n$ in $\alpha_n$ thus comes from the term $(1-m_b)\log a$ (the slit mass deficit times $\log a$); the strip bound \eqref{s4:eE1} removes only the further $2\log n$ in the edge term, which would otherwise contribute the same order.
+
+Finally, on a fixed complex Airy compact the right-hand side of \eqref{s4:eE9} has the logarithmically integrable singularity $-\log(|u|^{1/2}\Re\sqrt u)$ along the cut. As in \suppsection{bl:s-i}, apply the subharmonic mean-value inequality to discs of radius $\tfrac12(1+|u|)^{-1/2}$, using the locally bounded cubic potential; this gives \eqref{s4:eE5}.
+\end{proof}
+
+\subsubsection{Exact Langer Jacobian and the truncated real-integral sign}\label{s4:sec5.2}
+
+\begin{result}[exact Jacobian and truncated integral]{Proposition}\label{s4:5.2}
+Take a real interval $I_n=[\xs-r_{-,n},\xs+r_{+,n}]$ in the
+closed monotone Langer chart with both endpoint distances bounded below by
+a fixed positive constant. The original symmetric choice $r_{-,n}=r_{+,n}=r_0$ is
+allowed, as are the inverse image of the real Langer window $|u|\le\Wwin_n^2$
+of \Th{5.1} and that of the whole real chart. Put $U_n=\widetilde u(I_n)$ and write $I=I_n$ below. Then, exactly, by \eqref{s4:eE3},
+\[
+\int_{U_n}\Pt(u)\,du=\frac1{B_n}\int_I ae^{nk b}Q_n(b)\,db.
+\label{s4:eE11}
+\]
+Furthermore, uniformly over the near-critical slack-feasible cone,
+\[
+\int_{U_n}\Pt(u)\,du\le C_\kappa n^{-2/3}\Lg.
+\label{s4:eE12}
+\]
+The same upper bound holds if $U_n$ is restricted to the real interval between the good-circle endpoints in the proof of \ref{ft:riesz}, up to the standard nonnegative exterior-band truncation and exponentially small deep-lobe tails.
+\end{result}
+
+\begin{proof}
+\eqref{s4:eE11} is one-variable substitution: the factor $-b'(u)$ in \eqref{s4:eE3} is the exact Jacobian, not its $\epsilon$-asymptotic approximation. For \eqref{s4:eE12}, the \ref{scal:C1} one-sided vacuum calibration and the slack bound \eqref{s4:eL2.5} (\Co{2.3}) give $\int_{\R}ae^{nk|b|}Q_n(b)\,db\le C\delta_nM_n$; as $Q_n$ is even, its positive-half-axis integral is at most $C\delta_nM_n/2$.
+
+For $b\ge\xs+r_{+,n}$, $Q_n(b)\ge0$ for all large $n$: the exterior sign condition holds for every real transverse offset once $b$ exceeds the gap radius $r_n=\xs+O(\epsilon)$. Discarding this exterior part therefore cannot increase the upper bound on the integral over $I$. For $0<b\le\xs-r_{-,n}$ only the negative part of $Q_n$ is potentially problematic; by the nonnegative \ref{scal:C1} kernel its weighted negative mass is bounded by the projected mass $\rho_n^-$ of the original negative Jordan part. Since $(Q_n)_-\le G^-_{\mathrm{cal},n}$, \Lm{2.4}(c) gives
+\[
+\int_0^{\xs-r_{-,n}}ae^{nk b}(Q_n(b))_-\,db\le C\delta_nM_n+O(n^{-p})M_n .
+\label{s4:eE13}
+\]
+(Factors of two from the push-forward into $[0,\infty)$ are absorbed in $C$.) Dropping any positive mass to the left and using \eqref{s4:eE13} gives $\int_I ae^{nk b}Q_n(b)\,db\le C\delta_nM_n$; divide by $B_n\ge\kappa M_n$ to obtain \eqref{s4:eE12}.
+
+For $U_n\subset[-\Wwin_n^2,\Wwin_n^2]$, where \eqref{s4:eE4} is available, and the real window integral of \ref{ft:riesz} over a window
+$[-R',R'']\subset U_n$ with $R'$ beyond a bounded threshold in
+absolute Airy coordinate (depending only on the near-critical constant and the chart, so that $b(-R')\ge x_{1,n}$) and $R''\ge1$ (in particular the shifted
+good-circle windows used in \Th{6.1} with $U_n$ the real Langer window of \Th{5.1}): the part of $U_n$ with $u<-R'$ is the left (band) interval, $b>x_{1,n}$, where $Q_n\ge0$; it is discarded. The part with $u>R''$ is deep lobe inside the Langer disc, and \eqref{s4:eE4} bounds its $L^1$ norm by $C_\kappa\int_{R''}^\infty u^{-1}e^{-\frac43u^{3/2}+\alpha_n\sqrt u}du=O(e^{-R''^{3/2}})$. (The deep lobe outside $U_n$, $0<b<\xs-r_{-,n}$, enters these upper bounds only through the negative part of $Q_n$, whose weighted mass is \eqref{s4:eE13}, already used for \eqref{s4:eE12}; its positive part is discarded. This is a one-sided bound, not a bound on the absolute deep-lobe mass.) The increasing Riesz multiplier is handled in \Th{6.1}.
+\end{proof}
+
+\subsection{Quantitative transfer to the sharp coefficient}\label{s4:sec6}
+
+Standing notation of Section~\ref{s4:sec0}. For a normalised ($M_2=1$) slack-feasible continuous-spin functional satisfying \eqref{s4:eH} (so $\Phi_{\mathrm{vac}}\ge-n^{-1}$), let $\Gcal$ be the calibrated scalar of \ref{scal:C1} and
+\[
+J_n:=\int_{\R}ae^{nL(b)}\Gcal(b)\,db,\qquad
+B_n:=\int_{\R}ae^{nL(b)}|\Gcal(b)|\,db,\qquad L(b)=\tfrac{2\pi}{3}|b| .
+\]
+The calibrated scalar need not have nonpositive vacuum integral: $J_n$ may be positive, but $(J_n)_+\le(C+1)\delta_n$ by \eqref{s4:eL2.5}. Only this signed-integral defect is controlled, not the positive part of $\Gcal$. This section shows that the defect is harmless at the $-O(\log n)$ scale of the lower remainder.
+
+\subsubsection{Robust scalar transfer of the Langer-disc argument under a small positive integral defect}\label{s4:sec6.1}
+
+\begin{result}[robust scalar transfer of the Langer-disc argument]{Theorem}\label{s4:6.1}
+
+Fix $C_0>0$. Suppose the following hold uniformly over a family of real even scalar functions $G_n$, indexed by sufficiently large $n$, in the near-critical band $|x_{1,n}-\xs|\le C_0\epsilon$.
+\begin{itemize}
+\item[(A)] \emph{Absolute integrability and observable mass.} For constants $\kappa,C>0$,
+\[
+\kappa\le B_n\le C .
+\label{s4:eQ1}
+\]
+The upper bound is \ref{spinnotes:S23}/\ref{scal:C1}, the lower bound is \eqref{s4:eO3.1}.
+\item[(B)] \emph{Positivity beyond the tip.} $G_n(b)\ge0$ for real $b\ge x_{1,n}$, with the appropriate even extension; this is exact (the positivity clause of \SP{\ref{spinnotes:S23}}), not approximate positivity.
+\item[(C)] \emph{Quantitative vacuum defect.} For $\eta_n=Cn^{-2/3}\Lg$ we have $J_n\le\eta_n$; no vacuum sign is assumed for $G_n$. This is the one-sided calibrated inequality \eqref{s4:eL2.2} of \Co{2.3}, together with the slack bound \eqref{s4:eL2.5}.
+\item[(D)] \emph{Scalar complex Langer envelope and local signed mass.}
+With the exact Langer coordinate and the normalized Jacobian density
+defined as in \eqref{s4:eE2}--\eqref{s4:eE3}, with $G_n$ in place of $Q_n$,
+assume the density is holomorphic on the Langer disc, real on its
+diameter, and satisfies off the cut
+\[
+|\Pt(u)|\le C_1\frac{e(u)\exp(\alpha_n\Re\sqrt u)}{|u|^{1/2}\Re\sqrt u},\qquad
+\alpha_n=C_2n^{-1/3}\log n
+\label{s4:eQ2}
+\]
+on the unfolded disc $|u|\le \Wwin_n^2$, $\Wwin_n\asymp n^{1/3}$.
+Assume also $\int_{U_n}\Pt\le C n^{-2/3}\Lg$ for a real chart
+interval $[-3\Wwin_n^2/4,3\Wwin_n^2/4]\subset U_n\subset[-\Wwin_n^2,\Wwin_n^2]$.
+This local signed bound follows in the calibrated case from \Pn{5.2},
+taking the inverse image of the full real diameter; (C) alone does not
+control omitted negative mass. The good-circle Airy quadrature
+(\ref{ap:thmD}, \ref{gt:1.0p}) and \ref{ft:riesz} are inherited.
+\item[(E)] \emph{Nonzero limit at the equality face.} Every locally uniform subsequential limit of the calibrated profiles along sequences in the family whose scaled node displacement tends to zero is nonzero. (The Airy quadrature equality theorem then identifies it as a positive multiple of $f_*$.)
+\end{itemize}
+For the calibrated scalars of the spinning application, (A) and (E) are discharged by \Th{4.3}: apply it to each convergent subsequence, using the local equivalence of the longitudinal and Langer profiles from \Pn{5.2} and the bounds in (A). \Th{4.3} is stated in the increasing variable $u=(b-\xs)/\epsilon$ of Section~\ref{s4:sec4}, so its band interval $J\subset(C_0,\infty)$ corresponds to an interval of the decreasing Langer coordinate on the band side $\widetilde u<0$ (see the sign convention at the start of Section~\ref{s4:sec5}).
+Under (A)--(E), the scaled node displacement $x_n:=\widetilde u_{1,n}-a_1$ in the exact Langer coordinate of \ref{rem:thmL}, for members with $0<x_n\le n^{-1/6}$, obeys
+\[
+x_n\le C_{\rm loc}n^{-1/3}\log n
+\label{s4:eQ3}
+\]
+for all sufficiently large $n$. Fix $C_3>C_{\rm loc}$. To extend this estimate to $x_n\le C_3 n^{-1/3}\log n$ away from the shrinking window, it suffices that every violation admits re-thresholding to $x_n=C_3 n^{-1/3}\log n$ within the family. This property holds in the slack-feasible spinning application, taking the fixed band large enough to contain the equality face. Consequently, in that application, for $c\ge c_1$ no test is slack-feasible at any threshold $T<T_-(c)$ (this is \eqref{s4:eSlack}), and the continuous-spin gap obeys the logarithmic lower bound
+\[
+\Dbest{Liouv}\ge\frac{c-1}{\Lv}+\Aopt(c-1)^{1/3}-C_-\log(c-1).
+\label{s4:eQ4}
+\]
+In particular, the calibrated error $O(n^{-2/3}\Lg)$ does not change the coefficient $\Aopt$ or degrade the logarithmic remainder.
+\end{result}
+
+\begin{proof}
+\emph{Blow-up limits at the equality face.} First restrict to sequences with $0<x_n\le n^{-1/6}$. Let $f$ be a locally uniform limit of the $B_n$-normalised profiles $\Pt$ (a normal family by (D)).
+\begin{enumerate}
+\item \emph{Airy class:} the envelope \eqref{s4:eQ2} passes to the limit with $\alpha_n\to0$ off the cut, $|f(u)|\le C_1e(u)/(|u|^{1/2}\Re\sqrt u)$; on and near the cut, the sub-mean-value inequality for $\log|f|$ on discs of radius $\tfrac12(1+|u|)^{-1/2}$ (as for \eqref{s4:eE5}; $-\log(|u|^{1/2}\Re\sqrt u)$ is locally integrable and $\log e$ varies by $O(1)$ on these discs) gives $|f(u)|\le C(1+|u|)^{1/2}e(u)$ on all of $\C$. Indeed, on a circle of radius $r\asymp(1+|u|)^{-1/2}$ about a point near the cut, the averaged singular factor $-\log(|u|^{1/2}\Re\sqrt{u})$ is at most $-\log r+O(1)$ (or use area averages as in \suppsection{bl:s-i}).
+\item \emph{Integrability:} the real change of variables in
+\eqref{s4:eE3} and the definition of $B_n$ give
+$\int_{-\Wwin_n^2}^{\Wwin_n^2}|\Pt(u)|\,du\le1/2$ (the chart is on
+the positive half-axis and $G_n$ is even).
+Fatou's lemma on the expanding real intervals gives $f\in L^1(\R)$.
+\item \emph{Sign:} $f\ge0$ beyond the limiting node by (B).
+\item \emph{Nonpositive integral:} start from the local signed bound in (D) on $U_n$ (in the calibrated application, \eqref{s4:eE12}). Split $U_n$ into the window $[-R,R]$ ($R\ge|a_1|+1$, so that the band side lies beyond $u_{1,n}$), the band side $u<-R$ (where $b>x_{1,n}$ for large $n$, so $\Pt\ge0$ by (B)) and the deep-lobe side $u>R$. Dropping the band side gives $\int_{-R}^R\Pt\le C_\kappa n^{-2/3}\Lg+\int_{U_n\cap(R,\infty)}|\Pt|$, and for real $u\ge R$ \eqref{s4:eQ2} reads $|\Pt(u)|\le C_1u^{-1}e^{-\frac43u^{3/2}+\alpha_n\sqrt u}\le C_1u^{-1}e^{-u^{3/2}}$ once $\alpha_n\le\tfrac13$ (on the positive part of $U_n$), so the deep-lobe side is $o_R(1)$ uniformly in $n$. Letting $n\to\infty$ (locally uniform convergence on $[-R,R]$) and then $R\to\infty$ ($f\in L^1$) gives $\int f\le0$.
+\end{enumerate}
+Hence \ref{lam:thmB} applies to every such limit, and its equality case is the identification in (E).
+
+The profile $\Pt$ already includes the $B_n$ normalization from \eqref{s4:eE3}. Conditions (B) and (D) give the sign pattern and Langer envelope used below.
+
+\emph{Uniform slope on the equality face.}
+For sequences with $0<x_n\le n^{-1/6}$, every subsequential limit is
+$\lambda f_*$ with $\lambda>0$ by (E). The infimum of the limiting
+multipliers is positive, since a diagonal subsequence with multipliers
+tending to zero would have the zero limit. Local uniform convergence on
+complex discs then gives $-\Pt'\ge s_1>0$ on $[a_1,a_1+x_n]$
+uniformly in this range for all large $n$. Since $\Pt(a_1+x_n)\ge 0$, this gives
+$\Pt(a_1+x_n/2)\ge s_1x_n/2$.
+
+\emph{The finite-disc bound.} Apply the finite-disc bound \ref{ft:riesz} of Paper~I (recalled in Appendix~\ref{app:recalled}) to $p=\Pt$ at the Airy level $m=1$ ($N=\Ai$, $t_1=a_1$, $d=0$, $\theta=\tfrac12$), with $\Wwin=\Wwin_n$ and $x=x_n\in(0,n^{-1/6}]\subset(0,\tfrac12]$. Its hypotheses hold as follows.
+\begin{itemize}
+\item \emph{Holomorphy and envelope.} $\Pt$ is holomorphic on $|u|\le\Wwin_n^2$ and real on the diameter (\Th{5.1}). Since $|u|^{-1/2}\le(\Re\sqrt u)^{-1}$, (D) is the envelope of \ref{ft:riesz} with $B=0$, $q=2$ and $\upsilon=\alpha_n\le1$.
+\item \emph{Band sign.} The Langer coordinate decreases in $b$, so the part $u\le a_1+x_n$ of the diameter is $b\ge x_{1,n}$, where $\Pt\ge0$ by (B); thus $r=0$.
+\item \emph{Terminal slope.} The uniform slope just proved gives $\Pt(a_1+x_n/2)\ge sx_n$ with $s=s_1/2$; there are no earlier prescribed sites.
+\item \emph{Window integral.} For a good radius $R\in[\Wwin_n^2/2,\Wwin_n^2/2+1]$ of $\Ai$, the window $[-R+x_n/2,R+x_n/2]$ lies inside $U_n$ by (D). Discarding the nonnegative band part by (B) and bounding the deep-lobe part by the exponentially decaying envelope in (D) gives $\int_{-R+x_n/2}^{R+x_n/2}\Pt\le\eta$ with $\eta=C_\kappa n^{-2/3}\Lg$. The lemma allows any $\eta\ge0$, so the positive calibrated vacuum defect enters its conclusion only additively.
+\end{itemize}
+The conclusion \eqref{ft:riesz-gap} reads $x_n\le C'(\alpha_n+\log\Wwin_n/\Wwin_n+\eta)$, which is $O(n^{-1/3}\log n)$ since $\Wwin_n\asymp n^{1/3}$. This proves \eqref{s4:eQ3} in the stated shrinking range.
+
+\emph{Re-thresholding in the spinning application.}
+A functional slack-feasible at $T$ is slack-feasible at every $T'\ge T$,
+because the positivity set $\{|\mathbf r|^2\ge2T'\}$ is smaller and the
+slack condition does not involve $T$. The displacement decreases
+continuously as the threshold increases. Fix $C_3>C_{\rm loc}$. Thus a functional with displacement
+greater than $C_3 n^{-1/3}\log n$ can be re-thresholded to displacement
+exactly $x_n=C_3 n^{-1/3}\log n$. For large $n$ this is in $(0,n^{-1/6}]$.
+Because the Langer chart has slope of order $n^{2/3}$ in $b$ near $\xs$,
+this displacement gives $|x_{1,n}-\xs|\le C_0\epsilon$ for a fixed
+sufficiently large $C_0$, so (A)--(E) apply uniformly to the
+re-thresholded slack-feasible functionals. The shrinking-range bound
+contradicts their existence. For an abstract scalar family this last
+step requires the re-thresholding property explicitly stated above.
+The exact chart converts a displacement $x_n=C_3n^{-1/3}\log n$ into a threshold shift $\frac{2\xs}{3\beta}C_3\log n+O(1)$ (as $T=\frac n3\widetilde x_1^2$ and $\widetilde u=\beta n^{2/3}(\xs-b)(1+O(b-\xs))$). Taking $C_->\frac{2\xs}{3\beta}C_3$ absorbs the $O(1)$ terms in a strict inequality and gives \eqref{s4:eQ4} in the slack form \eqref{s4:eSlack} for $c\ge c_1$. The vacuum hypothesis entered only through \eqref{s4:eM.1} (in \Th{3.4} and \Th{4.3}) and \eqref{s4:eL2.5} (in (C) and \Pn{5.2}).
+\end{proof}
+
+\subsubsection{The sharp coefficient}\label{s4:sec6.2}
+
+\begin{result}[relative to the inherited inputs of Section~\ref{s4:sec0}]{Corollary}\label{s4:4.4}
+\Th{4.3} supplies (A) (lower bound) and (E) of \Th{6.1} for the calibrated scalar, Section~\ref{s4:sec5} supplies (D), and so
+\[
+\Chain{\frac{c-1}{\Lv}+\Aopt(c-1)^{1/3}-C_-\log(c-1)}
+\label{s4:eO4.1}
+\]
+\end{result}
+
+This proves \ref{s4:S4}. 
+
+\subsection{The bounded continuous-spin remainder}\label{s4:secrem}
+
+A sufficient next step is two-edge feedback for the calibrated scalar
+on the macroscopic Langer annulus, in the form of
+\ref{teb:bootstrap}\ref{teb:B3}. The window defect in
+\eqref{s4:eE12} is $o(n^{-1/3})$, so it can enter the upper bound on the
+real contour integral at the smaller, additive scale. The logarithmic
+factor in \eqref{s4:eE4} comes from the term $(1-m_b)\log a$ in
+\eqref{s4:eE9}, where $1-m_b$ is the harmonic measure of the two horizontal
+edges and $\log a$ is the cancelled prefactor; the edge bound of
+\eqref{s4:eE1} contributes only $O(n^{-1/3})$ beyond it. The scalar is formed by integrating the
+two-variable odd test with a transverse kernel. The Hankel-odd Mellin
+reflection used for the spinless two-edge feedback has not been
+established for that projection. An estimate returning the annulus
+envelope from its real-band masses would address this step directly.
+The translated Airy profiles of \ref{rem:thmOloc}
+test any proposed replacement based only on the disc envelope.
+

@@ -1,0 +1,108 @@
+\section{Proofs for Section~\ref{sec:fourier-mellin}: the Mellin majorant and compactness in the Airy window}\label{app:mellin-proofs}
+
+\subsection*{Proof of \ref{gt:7.4}}
+
+(1) The Gaussian $g_b(\Delta)=e^{-2\pi b\Delta}$ ($b>0$) satisfies
+$\widehat g_b=b^{-c}g_{1/b}$: integrating the Bessel power series
+termwise gives the absolutely convergent exponential series
+$b^{-c}\sum_{j\ge0}(-2\pi\Delta/b)^j/j!$.
+By symmetry of the bounded Hankel kernel and Fubini,
+$\int g\,g_b\rho_0=b^{-c}\int f\,g_{1/b}\rho_0$.
+Integrate against $b^{c-z-1}\,db$ and substitute $b\mapsto1/b$
+on the right. The Gamma integral gives
+\begin{equation}
+ \frac{\Gamma(c-z)}{(2\pi)^{c-z}}\int_0^\infty g(\Delta)\Delta^{z-1}\,d\Delta
+ =\frac{\Gamma(z)}{(2\pi)^z}\int_0^\infty f(\Delta)\Delta^{c-z-1}\,d\Delta.
+\end{equation}
+All exchanges are absolute: writing $x=\Rp z\in(0,c)$, the two
+integrated absolute pairings are bounded by constants times
+$\int |g(\Delta)|\Delta^{x-1}d\Delta$ and
+$\int |f(\Delta)|\Delta^{c-x-1}d\Delta$, respectively.
+These are finite, using $|f|\le M[g]$, $|g|\le M[f]$ on $(0,1]$
+and the weighted masses on $[1,\infty)$.
+The same bounds give holomorphy in the open strip and continuity of
+the normalized transforms at $\Rp z=c$. Rearranging the Gamma
+identity proves \eqref{eq:hankel-mellin-pair}, which extends both
+transforms continuously to $\Rp z=0$. In particular
+$\Mt_f(0)=\Mt_g(c)=\int g\rho_0=f(0)$ since $K^{(c)}(0,s)=1$,
+and similarly for $g$. The edge estimate follows from the defining
+integral on $\Rp z=c$.
+
+(2) The function
+\[R(z):=(1-z)\tan(\pi z/2)/z=\dfrac{\Gamma((1+z)/2)\,\Gamma((3-z)/2)}{\Gamma((2+z)/2)\,\Gamma((2-z)/2)}\]
+is holomorphic and zero-free on the closed strip. Use the logarithm real on $[0,1]$. Since $R(1-z)=1/R(z)$ and $\mathcal{H}(1)=0$, we get $\mathcal{H}(1-\zeta)=\mathcal{H}(\zeta)$. On $\zeta=-i\nu$, $\arg R(-it)=\arctan t$, which gives $\Rp\mathcal{H}=h_B$ on both edges. Uniqueness among harmonic functions of growth $o(e^{\pi|\nu|})$ identifies $\Rp\mathcal{H}$. Binet's bound $|\log\Gamma(z)-\mathrm{Stirling}(z)|\le 1/(12\,\Rp z)$ (\ref{mat:T1}(a), with the holomorphic logarithm of $\Gamma$) gives
+\[\log(\Gamma(c)/|\Gamma(c(1+i\nu))|)\le c\,h_B(\nu)+\tf14\log(1+\nu^2)+1/(6c)\]
+on both edges. The majorant then follows from Phragm\'en--Lindel\"of applied to $\Mt_f(c(1-\zeta))e^{-c\mathcal{H}(\zeta)}(1+\zeta)^{-1/2}$ (the Binet bound uses $\Rp z$, not $|z|$). Its growth hypothesis holds: $\int|f|\Delta^{x-1}d\Delta$ is bounded for $x\in[c/2,c]$, $|\Gamma(z)^{-1}|\le C(1+|\Ipp z|)^Ae^{\pi|\Ipp z|/2}$ there, the same holds on the whole strip by (1), and $|\mathcal H(\zeta)|\le C(1+|\zeta|)$; so the logarithm of the modulus is $O(1+|\Ipp\zeta|)$, far below the threshold $e^{a|\Ipp\zeta|}$, $a<\pi$, of a strip of width $1$. \qed
+
+\subsection*{Proof of \ref{lem:radial-compactness}}
+
+Write $\varsigma=c^{-1/3}$, $\sigma=1-\mu$ and $\Upsilon(\mu,\nu)$ for the exponent function of \ref{mat:T3}(4). The proof has four steps.
+
+\emph{Step 1: inversion.} To justify inversion, put $B(z)=z\Gamma(z)\Mt_f(z)/(1+z)$. The factor $z/(1+z)$ removes the boundary pole of $\Gamma(z)$ at zero. On $\operatorname{Re}z=c$ the Mellin integral gives $B(z)=O_c(1)$. On $\operatorname{Re}z=0$, reflection and Stirling give $B(z)=O_c((1+|\operatorname{Im}z|)^{-c})$. The same arguments give boundedness throughout the strip, using the direct Mellin integral in its right half and the Gamma ratio $\Gamma(z)/\Gamma(c-z)$ in its left half. For real $t$, apply three lines to $B(z+it)e^{z^2}$. Its left edge has supremum $O_c((1+|t|)^{-c})$, by $1+|t|\le(1+|t+y|)(1+|y|)$ and the Gaussian in $y$. Its right edge has supremum $O_c(1)$. At $z=c\mu\in(0,c)$ this gives $|\Gamma(c\mu+it)\Mt_f(c\mu+it)|=O_{c,\mu}((1+|t|)^{-c(1-\mu)})$. Thus for $c(1-\mu)>1$ Fourier inversion in $\log\Delta$ yields
+\begin{equation}\label{eq:mellin-inversion}
+(f\rho_0)(c\xi)=\frac1{2\pi\xi}\int_\R
+\frac{\Gamma(c(\mu+i\nu))}{\Gamma(c)}
+(2\pi c\xi)^{c(1-\mu-i\nu)}\Mt_f(c(\mu+i\nu))\,d\nu .
+\end{equation}
+By Stirling and \ref{gt:7.4}(2), the modulus of the integrand is at most $CM_0(1+|\nu|)^{1/2}\mu^{-1/2}\exp(c[\Upsilon(\mu,\nu)+\sigma\log(2\pi\xi)])$.
+
+\emph{Step 2: the deep lobe.} Let $\xi=1/\pi^2-a$ with $0<a\le 1/(2\pi^2)$, and take $\sigma=\min(\tf12,2\sqrt{3a})$.
+Since $\log(x^{-1}\tan x)/x^2$ has nonnegative Taylor coefficients, on $(0,\pi/4]$ it is bounded by its endpoint value $(16/\pi^2)\log(4/\pi)<1.18/3$. Hence, as $S_0(\sigma)+\sigma\log(2\pi\xi)=\widetilde S_0(\sigma)+\sigma\log(\pi^2\xi)$ with $\widetilde S_0(\sigma)=\int_0^\sigma\log(\tan(\pi t/2)/(\pi t/2))\,dt$, and $\sigma\log(1-\pi^2a)\le-\pi^2a\sigma$, we have
+\[S_0(\sigma)+\sigma\log(2\pi\xi)\le 1.18\pi^2\sigma^3/36-\pi^2a\sigma.\]
+At $\sigma=2\sqrt{3a}$ this is at most $-(2\sqrt3\pi^2-\tf{1.18\pi^2}{36}24\sqrt3)a^{3/2}\le -20.7a^{3/2}$ for $a\le 1/48$. At $\sigma=\tf12$ it is at most $1.18\pi^2/288-(\pi^2/2)a\le -5a^{3/2}$ for $a\in[1/48,1/(2\pi^2)]$ (here $1.18\pi^2/288=0.04044$ and $\pi^2/2=4.935$), because $\psi(a):=1.18\pi^2/288-(\pi^2/2)a+5a^{3/2}$ has $\psi'\le-3.24$ there and $\psi(1/48)<-0.047$.
+
+With \ref{mat:T3}(5) the $\nu$-integral is at most $CM_0(c\sigma)^{-1/2}e^{c(S_0+\sigma\log 2\pi\xi)}$ once $c\kappa_V\sigma\ge3$. On $|\nu|\le1$ the majorant is Gaussian. On $|\nu|>1$ the majorant above is at most $(1+|\nu|)^{1/2}|\nu|^{-2c\kappa_V\sigma}e^{-c\kappa_V\sigma}$ times the majorant's value at $\nu=0$, by \ref{mat:T3}(5), $\Upsilon(1-\sigma,0)-\Upsilon(1-\sigma,\nu)\ge2\kappa_V\sigma(\tf12+\log|\nu|)$ there, and its integral over $|\nu|>1$ is at most $Ce^{-c\kappa_V\sigma}\le C(c\sigma)^{-1/2}$ times that value. Here $\mu=1-\sigma\ge1/2$, so the prefactor $\mu^{-1/2}$ is bounded. The constants depend only on $\kappa_V$, not on $f$. At $a=r\varsigma^2$ this gives $|(f\rho_0)(c/\pi^2-rc^{1/3})|\le CM_0c^{-1/3}r^{-1/4}e^{-5r^{3/2}}$ for $C_{\kappa_V}c^{-4/3}\le r\le c^{2/3}/48$, where $\sigma=2\sqrt{3r}\,\varsigma$ and $c\kappa_V\sigma\ge3$. This includes the stated range $r\ge1$ for sufficiently large $c$; integration uses $d\Delta=c^{1/3}\,dr$.
+
+The range $a\in[1/48,1/(2\pi^2)]$ has density at most $CM_0c^{-1/2}e^{-5c/48^{3/2}}$ over a $\Delta$-range of length at most $c$. On $\xi\le 1/(2\pi^2)$, with $\sigma=\tf12$, the exponent is at most $b+\tf12\log(\pi^2\xi)$, where $b=1.18\pi^2/288$. The prefactor $1/\xi$ in \eqref{eq:mellin-inversion} must be retained here; the same vertical-line bound gives
+\[
+ \int_0^{c/(2\pi^2)}|f|\rho_0
+ \le CM_0c^{1/2}e^{bc}\int_0^{1/(2\pi^2)}
+ (\pi^2\xi)^{c/2}\frac{d\xi}{\xi}
+ \le CM_0c^{-1/2}e^{c(b-\frac12\log2)}.
+\]
+Since $b-\frac12\log2<-0.306$, this is $O(M_0e^{-0.30c})$. Both ranges contribute $O(M_0e^{-\kappa c})$. For $R\ge1$ the unsaturated portion is bounded by
+\[
+ CM_0\int_R^\infty r^{-1/4}e^{-5r^{3/2}}\,dr
+ \le CM_0e^{-5R^{3/2}},
+\]
+using $r^{-1/4}\le r^{1/2}$ there. Hence
+$\eta(R):=\int_0^{(c/\pi^2-Rc^{1/3})_+}|f|\rho_0\le CM_0\bigl(e^{-5R^{3/2}}+e^{-\kappa c}\bigr)$. This proves \eqref{eq:deep-lobe} and the mass bound.
+
+\emph{Step 3: Airy rescaling.} Write $\Xi_c(s)=c^{1/3}(f_c\rho_0)(c/\pi^2+c^{1/3}s)$, so that $\Psi_{f,c}(u)=\beta_1^{-1}\Xi_c(-u/\beta_1)$.
+Take $\mu=1-\varsigma$ and $w:=1+iv$ with $\nu=-\varsigma v$ (reversing the real integration variable), and put $W_c(w):=e^{-c\mathcal{H}(\varsigma w)}\Mt_{f_c}(c(1-\varsigma w))$, holomorphic on $0<\Rp w<\varsigma^{-1}$. By \ref{gt:7.4}(2), $|W_c(w)|\le M_0|1+\varsigma w|^{1/2}e^{1/(6c)}$. Then
+\[\Xi_c(s)=(2\pi\xi_c)^{-1}\int K_c(1+iv,s)W_c(1+iv)\,dv,\]
+with $\xi_c=1/\pi^2+\varsigma^2 s$ and $K_c(w,s)=\Gamma(c(1-\varsigma w))\,\Gamma(c)^{-1}(2\pi c\xi_c)^{c\varsigma w}e^{c\mathcal{H}(\varsigma w)}$. By the kernel identity of \ref{mat:T2}(1) (Stirling in Binet's form), $K_c(w,s)=K_0(\varsigma w,\xi_c)$ has the analytic logarithm $-\frac12\log(1-\varsigma w)+B_c(\varsigma w)+c[\widetilde S_0(\varsigma w)+\varsigma w\log(\pi^2\xi_c)]$ (real at $w=1$ for real $s$ and large $c$), where $\widetilde S_0'(z)=\log(\tan(\pi z/2)/(\pi z/2))$ is even in $z$. On each fixed compact subset of $\Rp w>0$, the logarithmic prefactor is $O(\varsigma)$ and Binet's bound gives $B_c(\varsigma w)=O(c^{-1})$ for large $c$. Expanding $\widetilde S_0(z)=\pi^2z^3/36+O(z^5)$ and $\log(\pi^2\xi_c)=\pi^2\varsigma^2s+O(\varsigma^4)$ therefore gives $\log K_c(w,s)=\pi^2w^3/36+\pi^2sw+O(\varsigma)$ locally uniformly in $w$, uniformly for $s$ in compact sets. For domination write $\zeta=\varsigma(1+iv)$ and $V_c=\varsigma^{-1}$. By the bound on $W_c$, the factor $(1-\zeta)^{-1/2}$ in $K_c$, and \ref{mat:T1}(b), the combined prefactor of $K_cW_c$ is at most $CM_0$: indeed $|1+\zeta|/|1-\zeta|\le3$ once $\varsigma\le1/2$. The real-axis phase at $w=1$ is uniformly bounded for $s$ in compact sets by the expansion just proved. Thus \ref{mat:T3}(5) at $\sigma=\varsigma$ gives
+\[
+ |K_c(1+iv,s)W_c(1+iv)|\le CM_0
+ \begin{cases}
+ e^{-\kappa_Vv^2},& |v|\le V_c,\\
+ e^{-\kappa_V V_c^2}(|v|/V_c)^{-2\kappa_V V_c^2},& |v|>V_c.
+ \end{cases}
+\]
+For all sufficiently large $c$, $2\kappa_V V_c^2\ge4$ and the tail is bounded by $C|v|^{-4}$, since $V_c^4e^{-\kappa_V V_c^2}$ is bounded. Consequently the whole integrand, even multiplied by $1+|v|$, has a common integrable majorant. The holomorphy strips of $W_c$ exhaust the right half-plane, and the displayed bound on $W_c$ gives local boundedness there. Montel's theorem and a diagonal subsequence along any sequence $c\to\infty$ give $W_{c_j}\to W$ locally uniformly on $\Rp w>0$, with $|W|\le M_0$. Dominated convergence then gives
+\[\Xi_{c_j}(s)\to\Xi(s):=(\pi/2)\int_\R W(1+iv)\exp(\pi^2(1+iv)^3/36+\pi^2s(1+iv))\,dv,\]
+locally uniformly. The variable $s$ enters only through $\xi_c$ ($W_c$ does not depend on it), and
+$\partial_s\bigl(\xi_c^{-1}K_c(w,s)\bigr)=\xi_c^{-1}(w-\varsigma^2)\,\xi_c^{-1}K_c(w,s)$
+because $c\varsigma^3=1$. The extra factor is $O(1+|v|)$ uniformly for $s$ in compact sets, so the integrable majorant above also justifies differentiation and passage to the limit under the integral.
+Hence $\Xi_{c_j}'\to\Xi'$ locally uniformly as well.
+
+\emph{Step 4: the limiting entire function.} Set $c_s=(\pi^2/3)^{1/3}$, so $\beta_1c_s=\pi^2$. With $\tilde w=c_sw$, shifting to the line $\Rp\tilde w=a>0$ gives the exact formula
+\[
+ F(z):=\beta_1^{-1}\Xi(-z/\beta_1)
+ =\frac1{2\pi}\int_\R W((a+it)/c_s)
+       \exp\bigl((a+it)^3/12-z(a+it)\bigr)\,dt .
+\]
+Between any two fixed positive vertical lines the horizontal segments vanish by Gaussian decay, uniformly for $z$ in compact sets; the same decay shows that $F$ is entire. Completing the square, with $z=x+iy$, gives
+\[
+ |F(z)|\le\frac{M_0}{\sqrt{\pi a}}
+       \exp(a^3/12-ax+y^2/a).
+\]
+Write $p=\Rp\sqrt z$, $q=\operatorname{Im}\sqrt z$ (principal root),
+and take $a=\max((1+|z|)^{-1},2p)$. If $a=2p>0$, the exponent
+is $-\tf43\Rp z^{3/2}$. Otherwise $2p\le a=(1+|z|)^{-1}$, so
+$|y|=2p|q|\le a\sqrt{|z|}$ and
+$|\Rp z^{3/2}|=|p(p^2-3q^2)|\le3p|z|\le3/2$.
+In this case $a^3/12\le1/12$, $a|x|\le1$, and
+$y^2/a\le a|z|\le1$, whereas $e(z)\ge e^{-2}$. Since
+$a^{-1/2}\le(1+|z|)^{1/2}$ in both cases,
+$|F(z)|\le CM_0(1+|z|)^{1/2}e(z)$. Since $\Psi_{f,c_j}(u)=\beta_1^{-1}\Xi_{c_j}(-u/\beta_1)\to F(u)$ locally uniformly on $\R$ and $\int_{-\infty}^{\beta_1c_j^{2/3}/\pi^2}|\Psi_{f,c_j}(u)|\,du=M[f_{c_j}]$, $F$ is real entire and $\|F\|_1\le\liminf M[f_{c_j}]$ by Fatou's lemma. \qed

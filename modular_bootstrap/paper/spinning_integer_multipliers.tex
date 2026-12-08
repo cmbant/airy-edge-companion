@@ -1,0 +1,214 @@
+\section{Holomorphic multipliers coupling spin sectors}\label{isl:multipliers}
+
+The constant-spin estimates of Section~\ref{isl:poincare} treat each spin sector separately and leave a positive first-order term in the spin variable at the critical slope. A holomorphic multiplier $M(q)=\sum_{n\ge0}m_nq^n$ applied to the slices combines neighbouring spin sectors, $\sum_nm_nH_{j+n}$, and its coefficients can be chosen to cancel that term. This section sets up the conformal coordinates of the slit domain and the multiplier calculus (Section~\ref{isl:H0}), represents the multiplied pairing by a Bromwich integral with uniform estimates (Section~\ref{isl:H1}), and proves the monotone-envelope and inversion statements needed to undo the multiplier (Section~\ref{isl:H2}). Section~\ref{spinnotes:Ksec} constructs the multipliers that are actually used.
+
+\subsection{Conformal coordinates and multipliers}\label{isl:H0}
+
+We keep the notation of Section~\ref{isl:poincare}: \(a = (c-1)/12 > 0\), \(t_{L, R} = h_{L, R} - a/2\), \(E = t = t_L + t_R\), \(J = j = t_L - t_R\), \(\Delta = |j|/(2a) \ge 0\), \(L_\Delta(x) = \frac{\pi}{3}(\sqrt{x^2 + \Delta} + |x|)\).
+
+For \(b_t > 0\), set \(A := \sinh^2(\pi b_t) > 0\) and \(\Omega_{b_t} := \{b \in \mathbb C : |\operatorname{Im} b| < \frac12\} \setminus \bigl([b_t, \infty) \cup (-\infty, -b_t]\bigr)\).
+Define the slit-domain conformal coordinate \begin{equation}
+\zeta_{b_t}(b) \;:=\; \frac{\sqrt{A - \sinh^2(\pi b)}}{\cosh(\pi b)} \qquad (b \in \Omega_{b_t}), \label{isl:eq-H1}
+\end{equation} taking the holomorphic branch on \(\Omega_{b_t}\) that is positive on \((-b_t, b_t)\) (with \(\zeta_{b_t}(0) = \sqrt A = \sinh(\pi b_t)\) and \(\zeta_{b_t}(\pm b_t) = 0\)). Then \(\zeta_{b_t}\) is even, real-symmetric (\(\zeta_{b_t}(\bar b) = \overline{\zeta_{b_t}(b)}\)), maps \(\Omega_{b_t}\) into the right half-plane \(\{\operatorname{Re}\zeta > 0\}\), and maps the quarter-strip \(\Omega_{b_t}^+ := \{b \in \Omega_{b_t} : \operatorname{Re} b > 0,\; \operatorname{Im} b > 0\}\) conformally onto the fourth quadrant \(Q := \{\operatorname{Re}\zeta > 0,\; \operatorname{Im}\zeta < 0\}\) with boundary correspondence:
+\begin{itemize}
+\item Interior real segment \(b \in [0, b_t)\): \(\zeta_{b_t}(b) = \xi \in (0, \sqrt A]\), with \(\sinh^2(\pi b) = \frac{A - \xi^2}{1 + \xi^2}\).
+\item Upper slit edge \(b = x + i 0^+\) (\(x > b_t\)): \(\zeta_{b_t}(x + i 0^+) = -i v\) with \(v \in (0, 1)\) and \(\sinh(\pi x(v)) = \sqrt{\frac{A + v^2}{1 - v^2}}\).
+\item Upper strip edge \(b = u + \frac{i}{2}\) (\(u > 0\)): \(\zeta_{b_t}(u + \frac{i}{2}) = -i/s\) with \(s \in (0, 1)\) and \(\sinh(\pi u(s)) = s\sqrt{\frac{1 + A}{1 - s^2}}\).
+\item Imaginary axis \(b = i y\) (\(0 < y < \frac12\)): \(\zeta_{b_t}(i y) = \frac{\sqrt{A + \sin^2(\pi y)}}{\cos(\pi y)} \in [\sqrt A, \infty)\).
+\end{itemize}
+
+By symmetry, any bounded harmonic function \(h\) on \(\Omega_{b_t}\) that is even and real-symmetric (\(h(-b) = h(\bar b) = h(b)\)) is represented on \(b \in [0, b_t)\) (\(\xi = \zeta_{b_t}(b) > 0\)) by the exact Poisson integral \begin{equation}
+h(b) \;=\; \frac{2}{\pi}\int_0^1 h_{\rm slit}(v)\,\frac{\xi}{\xi^2 + v^2}\,dv \;+\; \frac{2}{\pi}\int_0^1 h_{\rm edge}(s)\,\frac{\xi}{1 + \xi^2 s^2}\,ds, \label{isl:eq-H2}
+\end{equation} where \(h_{\rm slit}(v) = h(x(v) + i 0^+)\) and \(h_{\rm edge}(s) = h(u(s) + \frac{i}{2})\).
+
+\textbf{Pure-exponential slit-holomorphic multiplier family.} Fix \(\delta_\phi := 0.15\), degree \(d \ge 0\), order \(K \in \{1, 2\}\), scale \(\sigma > 0\) (either \(\sigma = 1\) or \(\sigma = \Delta\)), and real polynomials \(p_1, \dots, p_K\) of degree \(d\).
+Set \(\tau(\zeta) := \frac{\zeta - 1}{\zeta + 1}\) (which maps \(\{\operatorname{Re}\zeta > 0\}\) conformally onto the open unit disc \(\mathbb D\)) and \(\phi_3(\zeta) := \bigl(\frac{\zeta}{\zeta + \delta_\phi}\bigr)^3\) (holomorphic and bounded on \(\{\operatorname{Re}\zeta \ge 0\}\), vanishing to order \(3\) at \(\zeta = 0\)).
+Define \begin{equation}
+\begin{aligned}
+g_r(\zeta) &:= \sigma\,\phi_3(\zeta)\,p_r(\tau(\zeta)) \quad (1 \le r \le K), \\
+P(q; \zeta) &:= \sum_{r = 1}^K g_r(\zeta)\,q^r, \qquad M(q; \zeta) := \exp\bigl(a\,P(q; \zeta)\bigr) = \sum_{n = 0}^\infty m_n(\zeta)\,q^n.
+\end{aligned} \label{isl:eq-H3}
+\end{equation} Since \(P(q; \zeta)\) is a polynomial in \(q\) with coefficients holomorphic and bounded on \(\{\operatorname{Re}\zeta \ge 0\}\) (and real on \(\zeta \ge 0\)), \(M(q; \zeta)\) and \(M(q; \zeta)^{-1} = \exp(-a\,P(q; \zeta)) = \sum_{k=0}^\infty m_k^{(-1)}(\zeta)\,q^k\) are entire in \(q \in \mathbb C\) with coefficients \(m_n(\zeta), m_k^{(-1)}(\zeta)\) holomorphic on \(\{\operatorname{Re}\zeta > 0\}\), continuous on \(\{\operatorname{Re}\zeta \ge 0\} \cup \{\infty\}\), and obeying the Cauchy bounds \begin{equation}
+\begin{aligned}
+|m_n(\zeta)| &\;\le\; \inf_{\rho > 0}\,\rho^{-n}\exp\!\Bigl(a\max_{\theta \in [0, 2\pi]} \operatorname{Re} P(\rho e^{i\theta}; \zeta)\Bigr), \\
+|m_k^{(-1)}(\zeta)| &\;\le\; \inf_{\rho > 0}\,\rho^{-k}\exp\!\Bigl(a\max_{\theta \in [0, 2\pi]} \operatorname{Re}\bigl(-P(\rho e^{i\theta}; \zeta)\bigr)\Bigr).
+\end{aligned} \label{isl:eq-H4}
+\end{equation} In particular, on \(\zeta = \xi \in [0, \infty)\) where \(g_r(\xi) \in \mathbb R\), \(|m_k^{(-1)}(\xi)| \le \inf_{\rho > 0}\rho^{-k}\exp\bigl(a\sum_{r=1}^K |g_r(\xi)|\rho^r\bigr)\).
+
+\subsection{Bromwich representation and uniform estimates}\label{isl:H1}
+
+Fix \(a \ge 1\), \(b_t > 0\), \(j \in \mathbb Z_{\ge 0}\), \(k \in \mathbb Z_{\ge 0}\), and a multiplier \(M(q; \zeta)\) of the form \eqref{isl:eq-H3} with \(W_e(\zeta) := \sum_{r=1}^K |g_r(\zeta)|\) bounded on \(\{\operatorname{Re}\zeta \ge 0\}\).
+For \(\Phi \in \mathcal B\) and \(b \in \Omega_{b_t}\) (with \(\zeta = \zeta_{b_t}(b)\)), define \begin{equation}
+F^{(M, k)}_{\Phi, j}(b) \;:=\; \sum_{n = 0}^\infty m_n\bigl(\zeta_{b_t}(b)\bigr)\,H^{(8)}_{\Phi, j + k + n}(b). \label{isl:eq-H5}
+\end{equation} Write \(\Delta := \frac{j}{2a}\), \(u_0 := \frac{k}{a} \ge 0\), and for \(b = u + \frac{i}{2}\) (\(u \ge 0\), \(\Delta \in [0, \frac14)\)) put \(b_L(u, \Delta) := \sqrt{(u + \frac{i}{2})^2 + \Delta} = p_L + i v_L\) with \(p_L \ge 0\) and \(0 < v_L \le \frac12\). Then:
+
+Parts~(3) and~(4) concern the \((N,\mu)\)-step differences \(H^{(8,N,\mu)}_{\Phi,j}\) of \eqref{eq:L2} (whose second step is \(\mu\) here because \(M\) is the multiplier), with \(N,\mu\ge1\), \(6\mid N\) and \(N+\mu\le a\); that is, \eqref{isl:eq-H5} with \(H^{(8)}\) replaced by \(H^{(8,N,\mu)}\), a series again written \(F^{(M,k)}_{\Phi,j}\). By \ref{spinnotes:L1}(2), parts~(1) and~(2) hold for it with \((1-e^{-2\pi/z})\) replaced by \((1-e^{-2\pi N/z})\) and \((1-e^{-4\pi\operatorname{Re}(1/z)})\) by \((1-e^{-4\pi\mu\operatorname{Re}(1/z)})\) (and \(\rho^{(8)}\) by \(\rho^{(8,N,\mu)}\) of \eqref{eq:L3}--\eqref{eq:L4}): all exponential rates, \(E_{\rm raw}\) included, are unchanged, and the polynomial prefactors acquire a factor \(O(N^2\mu)\). Write \(M[\Phi]=\int_{\Omega_0^{\mathbb Z}}|\Phi|\,d\mu_+\) with \(\mu_+=\nu_V+B_{\rm eff}\) of \ref{spinnotes:L2}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{(Holomorphy, exact pairing, and Bromwich representation.)} The series \eqref{isl:eq-H5} converges absolutely and uniformly on compact subsets of \(\Omega_{b_t}\) (and up to \(\partial\Omega_{b_t} \setminus \{\pm b_t\}\)), defines a holomorphic function on \(\Omega_{b_t}\) satisfying \(F^{(M, k)}_{\Phi, j}(-b) = F^{(M, k)}_{\Phi, j}(b)\) and \(F^{(M, k)}_{\Phi, j}(\bar b) = \overline{F^{(M, k)}_{\Phi, j}(b)}\) when \(\Phi\) is real, and admits the exact pairing \begin{equation}
+  F^{(M, k)}_{\Phi, j}(b) \;=\; -\sum_{J \in \mathbb Z} \int_{|J|}^\infty \Phi\!\left(\tfrac{E+J}{2},\,\tfrac{E-J}{2}\right)\,\rho^{(M, k)}_{b, j}(E, J)\,dE, \label{isl:eq-H6}
+  \end{equation} where \(\rho^{(M, k)}_{b, j}(E, J) = \sum_{n=0}^\infty m_n(\zeta)\,\rho^{(8)}_{b, j+k+n}(E, J) = \rho^{(M, k, 1)}_{b, j}(E, J) + \sum_{c=2}^\infty \rho^{(M, k, c)}_{b, j}(E, J)\), with \(c = 1\) term \begin{equation}
+  \begin{aligned}
+  \rho^{(M, k, 1)}_{b, j}(E, J) &= \frac{2}{\sqrt{E^2 - J^2}}\Bigl[K_1^{(M, k)}(\beta_j(b); 2 t_L)\,K_1(\beta_0(b); 2 t_R) \\
+  &\qquad\qquad\quad - K_1^{(M, k)}(\beta_{j+1}(b); 2 t_L)\,K_1(\beta_1(b); 2 t_R)\Bigr]
+  \end{aligned} \label{isl:eq-H7}
+  \end{equation} (\(t_L = \frac{E+J}{2}\), \(t_R = \frac{E-J}{2}\)), and \(K_1^{(M, k)}(w; 2 t_L) := \sum_{n=0}^\infty m_n(\zeta)\,K_1\bigl(\sqrt{w^2 + \frac{k+n}{2a}};\,2 t_L\bigr)\).
+Putting \(t_L^* := 2 a w^2\), for every \(w \in \mathbb C\), \(t_L > 0\), and every contour \(\Gamma_c = \{z \in \mathbb C : \operatorname{Re} z = c > 0\}\), the exact Bromwich integral identity \begin{equation}
+  K_1^{(M, k)}(w; 2 t_L) \;=\; \frac{\pi\sqrt{2 t_L}}{2\pi i}\int_{c - i\infty}^{c + i\infty} \frac{dz}{\sqrt{z}}\,e^{2\pi t_L z - \frac{2\pi t_L^*}{z}}\,M(e^{-2\pi/z}; \zeta)\,e^{-2\pi k/z}\bigl(1 - e^{-2\pi/z}\bigr) \label{isl:eq-H8}
+  \end{equation} and the exact subtracted identity \begin{equation}
+  K_1^{(M, k)}(w; 2 t_L) \;=\; \frac{\pi\sqrt{2 t_L}}{2\pi i}\int_{c - i\infty}^{c + i\infty} \frac{dz}{\sqrt{z}}\,\bigl(e^{2\pi t_L z} - 1\bigr)\,e^{-\frac{2\pi t_L^*}{z}}\,M(e^{-2\pi/z}; \zeta)\,e^{-2\pi k/z}\bigl(1 - e^{-2\pi/z}\bigr) \label{isl:eq-H9}
+  \end{equation} hold identically, with both integrals converging absolutely.
+\item
+  \textbf{(Exact algebraic identities and uniform-in-\((a, t_L, k)\) strip-edge bound.)} Let \(b = u + \frac{i}{2}\) (\(u \ge 0\), \(\Delta \in [0, \frac14)\)), \(t_L > 0\), \(\rho := \sqrt{t_L/(2a)} > 0\), and parametrize the vertical Bromwich line \(\operatorname{Re} z = v_L/\rho\) by \(z = \frac{1}{\rho}(v_L + i y) = \frac{v_L}{\rho\cos\theta}\,e^{i\theta}\) (\(y = v_L\tan\theta \in \mathbb R\), \(\theta \in (-\frac{\pi}{2}, \frac{\pi}{2})\)).
+Put \(\tilde r := \frac{2\pi\rho}{u^2 + 1/4} > 0\), \(R_L^2 := p_L^2 + v_L^2\), and \(\theta_* := \arctan(-p_L/v_L) \in (-\frac{\pi}{2}, 0]\).
+Then:
+
+  \begin{itemize}
+  \item
+    Exact square identity and cancellation-free \((1 - 2 v_L)/\Delta\) identity: \begin{equation}
+    \begin{aligned}
+    \operatorname{Re}\!\left(v_L + i y - \frac{b_L^2}{v_L + i y}\right) - 1 &\;=\; -(1 - 2 v_L) - \frac{v_L(y + p_L)^2}{v_L^2 + y^2}, \\
+    1 - 2 v_L &\;=\; \frac{4 v_L^2\,\Delta}{(1 + 2 v_L)(u^2 + v_L^2)}.
+    \end{aligned} \label{isl:eq-H10}
+    \end{equation} Equivalently, with \(t_L^* = 2a b_L^2\), \begin{equation}
+    \begin{aligned}
+    &\frac{\operatorname{Re}\bigl(2\pi t_L z - \frac{2\pi t_L^*}{z}\bigr) - 2\pi\sqrt{2 a t_L}}{a} \\
+    &\qquad =\; -\,\tilde r\left[\frac{8 v_L^2(u^2 + \frac14)\Delta}{(1 + 2 v_L)(u^2 + v_L^2)} + \frac{2(u^2 + \frac14)R_L^2}{v_L}\sin^2(\theta - \theta_*)\right],
+    \end{aligned} \label{isl:eq-H11}
+    \end{equation} while \(q(z) := e^{-2\pi/z} = \exp\bigl(-\frac{u^2 + 1/4}{v_L}\tilde r\cos\theta\,e^{-i\theta}\bigr) =: q_{\tilde r, \theta}\).
+  \item
+    Define the raw strip-edge exponent rate (independent of \(k \ge 0\) and \(a\)): \begin{equation}
+    \begin{aligned}
+    E_{\rm raw}(u, \Delta) \;:=\; \sup_{\tilde r \ge 0,\; \theta \in (-\frac{\pi}{2}, \frac{\pi}{2})} \Biggl\{&-\,\tilde r\left[\frac{8 v_L^2(u^2 + \frac14)\Delta}{(1 + 2 v_L)(u^2 + v_L^2)} + \frac{2(u^2 + \frac14)R_L^2}{v_L}\sin^2(\theta - \theta_*)\right] \\
+    &+ \operatorname{Re} P\bigl(q_{\tilde r, \theta}; -i/s\bigr)\Biggr\},
+    \end{aligned} \label{isl:eq-H12}
+    \end{equation} where \(s = \frac{\sinh(\pi u)}{\sqrt{A + \cosh^2(\pi u)}}\).
+Then there exists an explicit constant \(C_M\) depending only on the multiplier coefficients (independent of \(a \ge 1\), \(u \ge 0\), \(t_L > 0\), \(\Delta \in [0, 0.08]\), and \(k \ge 0\)) such that for \textbf{all} \(t_L > 0\) and \textbf{all} \(k \ge 0\), \begin{equation}
+    \begin{aligned}
+    \bigl|K_1^{(M, k)}\bigl(b_L(u, \Delta);\, 2 t_L\bigr)\bigr| &\;\le\; C_M\sqrt{a}\,(1 + u^3)\log(2 + a)\,\min(1, 2 t_L) \\
+    &\quad\times \exp\!\Bigl(2\pi\sqrt{2 a t_L} + a\,E_{\rm raw}(u, \Delta)\Bigr).
+    \end{aligned} \label{isl:eq-H13}
+    \end{equation} The exact same bound holds for \(K_1^{(M, k)}(\beta_{j+1}(u + \frac{i}{2});\,2 t_L) = K_1^{(M, k+1)}(b_L(u, \Delta);\,2 t_L)\).
+  \end{itemize}
+\item
+  \textbf{(Uniform \(c\ge 2\) margin and full strip-edge dominance.)} Define the effective strip-edge exponent \begin{equation}
+  E_{\rm eff}(u, \Delta) \;:=\; \max\!\Bigl(E_{\rm raw}(u, \Delta),\; W_e(-i/s) - \tfrac18\log 1728\Bigr). \label{isl:eq-H14}
+  \end{equation} Then uniformly for all \(a \ge a_0\), all \(u \ge 0\), all \(\Delta \in [0, 0.08]\), all \(k \ge 0\), and all \(\Phi \in \overline{\mathcal A}_{\rm spin}\), \begin{equation}
+  \bigl|F^{(M, k)}_{\Phi, j}\bigl(u + \tfrac{i}{2}\bigr)\bigr| \;\le\; C_M'\,N^2\mu\,a^3(1 + u^3)\log(2 + a)\,\exp\!\Bigl(a\,E_{\rm eff}(u, \Delta)\Bigr)\,M[\Phi]. \label{isl:eq-H15}
+  \end{equation}
+\item
+  \textbf{(Slit \(L^1\) bound, extra slit decay in \(u_0 = k/a\), scaling monotonicity.)} For \(x \ge b_t\) with \(v = \frac{\sqrt{\sinh^2(\pi x) - A}}{\cosh(\pi x)} \in [0, 1)\), define \begin{equation}
+  \begin{aligned}
+  f_x(u) &:= 4\pi\bigl(\sqrt{x^2 + \Delta + u/2} - \sqrt{x^2 + \Delta}\bigr), \\
+  \psi_{\rm slit}(u; v) &:= \inf_{\rho > 0}\Bigl(-u\log\rho + \max_{\theta \in [0, 2\pi]}\operatorname{Re} P(\rho e^{i\theta}; -i v)\Bigr),
+  \end{aligned} \label{isl:eq-H16}
+  \end{equation} \begin{equation}
+  S_{\rm slit}(x, \Delta; u_0) \;:=\; \sup_{u \ge 0}\,\Bigl(\psi_{\rm slit}(u; v) - f_x(u + u_0)\Bigr), \qquad S_{\rm slit}(x, \Delta) := S_{\rm slit}(x, \Delta; 0). \label{isl:eq-H17}
+  \end{equation}
+
+  \begin{itemize}
+  \item
+    \emph{\(\sigma\)-superlinearity (scale-by-\(\Delta\) box reduction):} When \(\sigma = \Delta \in (0, D_{\rm hi}]\) and \(f_{\rm lo}(u) := 4\pi(\sqrt{s_{\rm hi} + u/2} - \sqrt{s_{\rm hi}}) \le f_x(u)\) (for any fixed \(s_{\rm hi} \ge x^2 + \Delta\)), putting \(H(\sigma) := \sup_{u \ge 0}\inf_{\rho > 0}\bigl(-u\log\rho + \sigma M_1(\rho; v) - f_{\rm lo}(u)\bigr)\) with \(M_1(\rho; v) := \max_\theta \operatorname{Re}\bigl(\phi_3(-i v)\sum_{r=1}^K p_r(\tau(-i v))(\rho e^{i\theta})^r\bigr)\), the ratio \(H(\sigma)/\sigma\) is nondecreasing in \(\sigma > 0\); in particular, \begin{equation}
+    \frac{S_{\rm slit}(x, \Delta)}{\Delta} \;\le\; \frac{H(D_{\rm hi})}{D_{\rm hi}} \qquad \forall \Delta \in (0, D_{\rm hi}]. \label{isl:eq-H17p}
+    \end{equation}
+  \item
+    \emph{Weighted slit \(L^1\) bound:} Let \(w_{\rm slit}(x) := \frac{\min(1, x^2)}{1 + x}\,e^{12 a L_\Delta(x)}\).
+Then for all \(a \ge a_0\), all \(j\ge0\) with \(\Delta=j/(2a)\le1\) and \(b_t>0\) with \(4b_t^2+2\Delta\ge\kappa_0\) for a fixed \(\kappa_0>0\), all \(k \ge 0\) (\(u_0 = k/a\)) and all \(\Phi \in \overline{\mathcal A}_{\rm spin}\), \begin{equation}
+    \int_{b_t}^\infty \bigl|F^{(M, k)}_{\Phi, j}(x + i 0^+)\bigr|\,w_{\rm slit}(x)\,\exp\!\bigl(-a\,S_{\rm slit}(x, \Delta; u_0)\bigr)\,dx \;\le\; C_M''\,(1 + \sqrt{u_0})\,a^2\,M[\Phi]. \label{isl:eq-H18}
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+
+\par\emph{Proof.} \textbf{(1)} On $\mathcal B$, \eqref{isl:eq-F10}--\eqref{isl:eq-F11} give a uniform majorant $C E e^{4\pi\sqrt{aE}}/\sqrt{E^2-J^2}$ against radial majorant decay $O(e^{-4\pi\sqrt{2aE}})$ (controlled as in Section~\ref{isl:F1}(3)), while \eqref{isl:eq-H4} at $|q|=2$ makes $\sum_n|m_n|$ uniformly convergent; thus \eqref{isl:eq-H5} is holomorphic and Fubini yields \eqref{isl:eq-H6}, with $c=1$ factorization \eqref{isl:eq-H7}. For \eqref{isl:eq-H8}, inverse Laplace transform of the chiral identity in Section~\ref{isl:F1}(1) for seed difference $s,s+N$ (integrand $O(|z|^{-3/2})$ on $\Gamma_c$) gives
+\begin{equation}
+ \frac{\pi\sqrt{2t_L}}{2\pi i}\int_{\Gamma_c}
+ z^{-1/2} e^{2\pi t_L z-2\pi s/z}(1-e^{-2\pi N/z})\,dz
+ =C_1(s,t_L)-C_1(s+N,t_L). \label{isl:eq-H20}
+\end{equation}
+Setting $s=t_L^*+k+n$ and summing against $m_n(\zeta)$ (dominated since $|e^{-2\pi(k+n)/z}|\le1$ and $\sum|m_n|<\infty$) yields \eqref{isl:eq-H8} ($N=1$) and its $N$-step analogue. Closing $\Gamma_c$ to the right on $f_0(z):=z^{-1/2}e^{-2\pi t_L^*/z}M(e^{-2\pi/z};\zeta)e^{-2\pi k/z}(1-e^{-2\pi/z})=O(|z|^{-3/2})$ gives $\int_{\Gamma_c}f_0=0$, whose subtraction from \eqref{isl:eq-H8} gives \eqref{isl:eq-H9}.
+
+\textbf{(2)} Equating real and imaginary parts of $(p_L+iv_L)^2=(u+\frac i2)^2+\Delta$ gives $p_L v_L=\frac u2$ and $p_L^2-v_L^2=u^2-\frac14+\Delta$. Hence
+\[
+\operatorname{Re}\!\left(v_L + i y - \frac{b_L^2}{v_L + i y}\right) - 1 = (2v_L - 1) - \frac{v_L(y^2+2p_Ly+p_L^2)}{v_L^2+y^2} = -(1 - 2 v_L) - \frac{v_L(y + p_L)^2}{v_L^2 + y^2},
+\]
+and substituting $p_L=u/(2v_L)$ yields $\Delta=(1-4v_L^2)(u^2+v_L^2)/(4v_L^2)$, proving \eqref{isl:eq-H10}. Setting $z=\frac1\rho(v_L+iy)=\frac{v_L}{\rho\cos\theta}e^{i\theta}$ with $\rho=\sqrt{t_L/(2a)}$, $\tilde r=\frac{2\pi\rho}{u^2+1/4}$, $\tan\theta=y/v_L$, $\tan\theta_*=-p_L/v_L$, and $R_L^2=v_L^2/\cos^2\theta_*$ gives $2\pi\sqrt{2at_L}=2a(u^2+\frac14)\tilde r$, $q(z)=q_{\tilde r,\theta}$, and $\frac{v_L(y+p_L)^2}{v_L^2+y^2}=v_L\cos^2\theta(\tan\theta-\tan\theta_*)^2=\frac{R_L^2}{v_L}\sin^2(\theta-\theta_*)$, proving \eqref{isl:eq-H11}.
+
+For \eqref{isl:eq-H13}, note $|e^{-2\pi k/z}|\le1$, $v_L\in[0.41,0.50]$, $p_L\le u+0.5$, and set $W_{\max}:=\sup_{\operatorname{Re}\zeta\ge0}W_e(\zeta)$ and $\Phi_0(y):=2\pi\sqrt{2at_L}[-(1-2v_L)-\frac{v_L(y+p_L)^2}{v_L^2+y^2}]+a\operatorname{Re}P(q(z);-i/s)\le a E_{\rm raw}(u,\Delta)$ (with $E_{\rm raw}\ge -W_{\max}$ at $\tilde r=0$). Write $E_*:=\exp(2\pi\sqrt{2at_L}+aE_{\rm raw}(u,\Delta))$.
+\emph{Case A ($t_L\ge1$, from \eqref{isl:eq-H8}):} Here $\frac{\pi\sqrt{2t_L}}{2\pi\rho\sqrt{|z|}}=\frac{\sqrt{a\rho}}{(v_L^2+y^2)^{1/4}}\le 2\sqrt{a\rho}$ and $|1-e^{-2\pi/z}|\le\min(2,\frac{2\pi\rho}{\sqrt{v_L^2+y^2}})$. Set $R_{\rm cut}:=20(1+u)^2(W_{\max}+2)+8(1+u)^2\log(1+aW_{\max})$ and split at $|y+p_L|=2(1+u)$:
+(i) \emph{Outer ($|y+p_L|\ge2(1+u)$):} $\frac{v_L(y+p_L)^2}{v_L^2+y^2}\ge\frac{v_L}{4}\ge\frac1{10}$. If $\rho>10(W_{\max}+2)$, then $\Phi_0(y)\le -\frac{2\pi}{5}a\rho+aW_{\max}\le aE_{\rm raw}-a\rho$, giving integral $\le C\sqrt a\,\rho e^{-a\rho}E_*\le C E_*$; if $\rho\le10(W_{\max}+2)$, splitting at $|y|=40\pi(W_{\max}+2)$ (using $2$ inside and $\frac{2\pi\rho}{|y|}$ outside) gives $\le C_M\sqrt a\,E_*$.
+(ii) \emph{Inner ($|y+p_L|<2(1+u)$):} If $\rho\le R_{\rm cut}$, length $4(1+u)$ times height $\le 4\sqrt{aR_{\rm cut}}\,E_*$ gives $\le C_M\sqrt a\,(1+u)^2\sqrt{\log(2+a)}\,E_*$. If $\rho>R_{\rm cut}$, then $|y|\le3(1+u)$ gives $\operatorname{Re}(2\pi/z)\ge\frac{\rho}{4(1+u)^2}>5(W_{\max}+2)+2\log(1+aW_{\max})$, so $a|P(q(z);-i/s)|\le1$ throughout the window. In particular the trial $y=-p_L$ at this same $\rho$ gives $aE_{\rm raw}\ge-4\pi a\rho(1-2v_L)-1$; since $\frac{v_L(y+p_L)^2}{v_L^2+y^2}\ge\frac{(y+p_L)^2}{25(1+u)^2}$, $\Phi_0(y)\le aE_{\rm raw}+2-\frac{4\pi a\rho}{25(1+u)^2}(y+p_L)^2$, whose Gaussian integral has width $\frac{5(1+u)}{2\sqrt{a\rho}}$, cancelling $\sqrt{a\rho}$ and yielding $\le C_M(1+u)E_*$.
+\emph{Case B ($t_L\in(0,1]$, from \eqref{isl:eq-H9}):} Split at $|y|=Y_0:=(4\pi a\rho)^{-1}$. On $|y|\le Y_0$, $|e^{2\pi t_L z}-1|\le 4\pi a\rho\sqrt{v_L^2+y^2}\,e^{2\pi t_L\operatorname{Re}z}$ and $|1-e^{-2\pi/z}|\le\frac{2\pi\rho}{\sqrt{v_L^2+y^2}}$ give $\le 8\pi^2 a^{3/2}\rho^{5/2}E_*\int_{-Y_0}^{Y_0}|y|^{-1/2}dy = 8\pi^{3/2}t_L E_*$; on $|y|>Y_0$, $|e^{2\pi t_L z}-1|\le 2e^{2\pi t_L\operatorname{Re}z}$ and $|1-e^{-2\pi/z}|\le\frac{2\pi\rho}{|y|}$ give $\le 4\pi\sqrt a\,\rho^{3/2}E_*\cdot 2\int_{Y_0}^\infty y^{-3/2}dy = 16\pi^{3/2}t_L E_*$.
+Combining Cases A--B proves \eqref{isl:eq-H13}; for $\beta_{j+1}$, the extra $e^{-2\pi/z}$ has modulus $\le1$.
+
+\textbf{(3)} At $b=u+\frac i2$ in \eqref{isl:eq-H6} (with $\rho^{(8,N,\mu)}$), it suffices by \ref{spinnotes:L2}(1) to bound $\rho^{(M,k,1)}$ and $\sum_{c\ge2}\rho^{(M,k,c)}$ against $\rho_V+\rho_B$.
+For $c=1$: if $\max(t_L,t_R)\ge1$, \ref{spinnotes:L2}(1) and Section~\ref{isl:I2}(1) give $\rho_V\sqrt{E^2-J^2}\ge c\,a^{-1}\min(1,2t_L)\min(1,2t_R)e^{2\pi\sqrt{2a}(\sqrt{t_L}+\sqrt{t_R})}$, which cancels the factors from \eqref{isl:eq-H13} and \eqref{isl:eq-F9} in \eqref{isl:eq-H7} to give $|\rho^{(M,k,1)}|\le CN^2\mu\,a^{3/2}(1+u^3)\log(2+a)e^{aE_{\rm raw}}\rho_V$; if $\max(t_L,t_R)<1$, then $J=0$, $t_L=t_R=s\in(0,1)$, $\rho_B(2s,0)\ge\frac{c_2}{8}e^{2\gamma a}$ (\ref{spinnotes:L2}(2)), and $\min(1,2s)^2/(2s)\le1$, so \eqref{isl:eq-H13} and \eqref{isl:eq-F9} give $\le CN^2\mu\sqrt a\,(1+u^3)\log(2+a)e^{aE_{\rm raw}+4\pi\sqrt{2a}}\le CN^2\mu(1+u^3)e^{aE_{\rm raw}}\rho_B$ ($a\ge a_0$).
+For $c\ge2$: \eqref{isl:eq-H4} at $\rho=1+a^{-1}$ gives $\sum_{n\ge0}|m_n(-i/s)|\le C_2(M)a e^{aW_e(-i/s)}$, which combined with \eqref{eq:L11} of \ref{spinnotes:L2}(2) gives $|\sum_{c\ge2}\rho^{(M,k,c)}|\le CN^2\mu\,a^3 e^{a(W_e(-i/s)-\gamma)}(\rho_V+\rho_B)$ ($\gamma=\frac18\log1728$). Combining both terms proves \eqref{isl:eq-H15} on $\mathcal B$, hence on $\overline{\mathcal A}_{\rm spin}$ by $M_2$-continuity (\ref{spinnotes:L0b}(1)--(2)) and $M_2$-density (\ref{spinnotes:L0a}).
+
+\textbf{(4)} For \eqref{isl:eq-H17p}, put $\lambda:=\Delta/D_{\rm hi}\in(0,1]$ and $\tilde u:=u/\lambda$. Concavity of $f_{\rm lo}$ with $f_{\rm lo}(0)=0$ gives $f_x(u)\ge f_{\rm lo}(u)\ge\lambda f_{\rm lo}(\tilde u)$, so $-u\log\rho+\Delta M_1(\rho;v)-f_x(u)\le\lambda(-\tilde u\log\rho+D_{\rm hi}M_1(\rho;v)-f_{\rm lo}(\tilde u))$; taking $\inf_\rho$, $\sup_u$, and dividing by $\Delta=\lambda D_{\rm hi}$ gives \eqref{isl:eq-H17p}. On the slit, apply \eqref{isl:eq-F29} ($\Delta\le1$, $t_L\ge\kappa_0 a/2$, $\ell=k+n$, constant independent of $N,\mu$) with $u=n/a$, relative Cardy factor $e^{af_x(u_0+u)}$, $1+\sqrt{\ell/a}\le(1+\sqrt{u_0})(1+\sqrt u)$, and $|m_n(-iv)|\le e^{a\psi_{\rm slit}(u;v)}$ from \eqref{isl:eq-H4}. Each term has exponential rate $\le 0$ after removing $e^{aS_{\rm slit}(x,\Delta;u_0)}$. Since $\psi_{\rm slit}(0;v)=0$ implies $S_{\rm slit}(x,\Delta;u_0)\ge-f_x(u_0)$ and $f_x$ increases, $\psi_{\rm slit}(u;v)-f_x(u+u_0)-S_{\rm slit}(x,\Delta;u_0)\le\psi_{\rm slit}(u;v)\le-\frac12 u\log2$ (Cauchy at $\rho=2$) for $u\ge U_0(M)$, giving a uniform geometric tail in $n$, while the remaining $O_M(a)$ terms each contribute $\le C(1+\sqrt{u_0})a M[\Phi]$ from \eqref{isl:eq-F29}. This proves \eqref{isl:eq-H18}. $\square$
+
+\subsection{Monotone envelopes and multiplier inversion}\label{isl:H2}
+
+Fix \(b_t > 0\), \(\Delta \in [0, 0.08]\), and a multiplier \(M(q; \zeta)\) of the form \eqref{isl:eq-H3}. Write \(U_{\rm orig}:=U_\Delta^{(b_t)}\) and \(C_1^{\rm orig}(b_t,\Delta):=C_1(b_t,\Delta)\) for the unmultiplied slit potential and tip coefficient of Section~\ref{isl:F3}, and \(b_t(\Delta):=\sqrt{\xi_*^2-\Delta/2}\) for the critical constant-energy tip curve (in \eqref{isl:eq-H34} any constant-energy curve \(b_t(\Delta)=\sqrt{b_0^2-\Delta/2}\) applies).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{(Exact \(\Delta \downarrow 0\) dual extremizer \(F_*(b) = 2\arcsin(\sinh(\pi b))/b\).)} At \(\Delta = 0\) and \(b_t = \xi_* = \pi^{-1}\operatorname{arsinh} 1\), the function \begin{equation}
+  F_*(b) \;:=\; \frac{2\arcsin(\sinh(\pi b))}{b} \qquad (b \in \Omega_{\xi_*}) \label{isl:eq-H25}
+  \end{equation} is holomorphic and real-symmetric on \(\Omega_{\xi_*}\) (with \(F_*(0) = 2\pi\), \(F_*(\pm\xi_*) = \pi/\xi_*\)), and satisfies \(\operatorname{Re} F_*(u + \frac{i}{2}) = \frac12\tilde r_*(u),\quad \tilde r_*(u) := \frac{2\operatorname{arsinh}(\cosh(\pi u))}{u^2 + 1/4}\) on the upper strip edge and \(\operatorname{Re} F_*(x + i 0^+) = \frac{\pi}{x} = f_x'(0)|_{\Delta = 0}\) on the upper slit edge.
+Consequently: \begin{equation}
+  \frac{2}{\pi}\int_0^1 \tilde r_*(u(s))\,ds \;=\; d_0 \;:=\; \frac{4}{\pi}\int_0^\infty \frac{ds}{x(s; \xi_*)^2} - \frac{4\sqrt 2}{\xi_*} \;=\; 4.3552501073969825999\ldots, \label{isl:eq-H26}
+  \end{equation} matching \(12\partial_\Delta C_1^{\rm orig}(b_t(\Delta), \Delta)\big|_{\Delta = 0^+} = d_0\) identically.
+Furthermore, for every slit-holomorphic multiplier \(M(q; \zeta) = \exp(a\Delta P(q; \zeta))\) with bounded polynomial coefficients, \(P(q;\zeta)=o(\zeta)\) uniformly for \(|q|\le1\) at the tip, and \(\sup_{|q|\le1}|P(q;-iv)|/v^2\in L^1(0,1)\) (e.g.~\eqref{isl:eq-H3}), the function \(h(b) := P(e^{-F_*(b)}; \zeta_{\xi_*}(b))\) is bounded on \(\Omega_{\xi_*}\) (since \(\operatorname{Re} F_* > 0\) on \(\Omega_{\xi_*}\) by the minimum principle, hence \(|e^{-F_*}| < 1\)) and obeys \(\lim_{\xi \downarrow 0^+}\operatorname{Re} h(\xi)/\xi = 0\), yielding (by dominated convergence in \eqref{isl:eq-H2}) the exact dual lower bound \begin{equation}
+  \begin{aligned}
+  \mathcal J[P] \;:=\; &\frac{2}{\pi}\int_0^1 \bigl(-\tilde r_*(u(s)) + \operatorname{Re} P(e^{-F_*(u(s)+i/2)}; -i/s)\bigr)\,ds \\
+  &+ \frac{2}{\pi}\int_0^1 \frac{\max_\theta\operatorname{Re} P(e^{-\pi/x(v)} e^{i\theta}; -i v)}{v^2}\,dv \;\ge\; -d_0.
+  \end{aligned} \label{isl:eq-H27}
+  \end{equation}
+\item
+  \textbf{(Exact zero-remainder infinite-series operator inversion.)} For every \(b \in \Omega_{b_t}\), every \(j \in \mathbb Z_{\ge 0}\), and every \(\Phi \in \mathcal B\), \begin{equation}
+  H^{(8)}_{\Phi, j}(b) \;=\; \sum_{k = 0}^\infty m_k^{(-1)}\bigl(\zeta_{b_t}(b)\bigr)\,F^{(M, k)}_{\Phi, j}(b), \label{isl:eq-H28}
+  \end{equation} with the series converging absolutely.
+\item
+  \textbf{(Exact convexity, Taylor cancellation, and \(\Delta\)-concavity used in the interval enclosures.)}
+
+  \begin{itemize}
+  \item
+    \emph{Strict convexity of \(x(v)\) and monotone likelihood ratio:} For \(A > 0\) and \(v \in [0, 1)\), \(x'(v) = \frac{\sqrt{1 + A}}{\pi}\frac{v}{(1 - v^2)\sqrt{A + v^2}}\) is strictly increasing on \([0, 1)\), hence \(x''(v) > 0\).
+On any bin \([v_0, v_1] \subset [0, 1)\), the Poisson-weighted barycenter \(v_*(\xi) := \frac{\xi\log((\xi^2 + v_1^2)/(\xi^2 + v_0^2))}{2(\arctan(v_1/\xi) - \arctan(v_0/\xi))}\) is strictly increasing in \(\xi > 0\).
+Since \(\phi(b, d, \Delta) := \sqrt{(b+d)^2 + \Delta} - \sqrt{b^2 + \Delta} + d\) is increasing in \((b, d)\), decreasing in \(\Delta\), and convex in \(d\), Jensen's inequality gives, for all \(\xi \in [\xi_{\rm lo}, \xi_{\rm hi}]\) and \(\Delta \in [\Delta_{\rm lo}, \Delta_{\rm hi}]\), \begin{equation}
+    \begin{aligned}
+    \int_{v_0}^{v_1} 12\bigl(L_\Delta(x(v)) - L_\Delta(b_t)\bigr)\frac{\xi}{\xi^2 + v^2}\,dv &\;\ge\; 4\pi\,\phi\bigl(b_{t, {\rm lo}},\,x(v_*(\xi_{\rm lo}); A_{\rm hi}) - b_{t, {\rm hi}},\,\Delta_{\rm hi}\bigr) \\
+    &\quad\times \min_{\xi \in \{\xi_{\rm lo}, \xi_{\rm hi}\}}\!\Bigl(\arctan\frac{v_1}{\xi} - \arctan\frac{v_0}{\xi}\Bigr).
+    \end{aligned} \label{isl:eq-H32}
+    \end{equation}
+  \item
+    \emph{Exact \(O(\xi^2)\) Taylor cancellation near \(\xi \downarrow 0^+\):} Put \(F(s) := 12 L_\Delta\bigl(\pi^{-1}\operatorname{arsinh}\sqrt{\frac{A + s}{1 - s}}\bigr)\) (\(s \in (-A, 1)\)).
+Then for every \(\xi \in (0, \sqrt A)\) and every \(v_s \in (0, 1)\), \begin{equation}
+    \begin{aligned}
+    &\frac{12(U_{\rm orig}(x(\xi)) + L_\Delta(x(\xi)))/\xi - 12 C_1^{\rm orig}(b_t, \Delta)}{\xi^2} \\
+    &\qquad =\; \frac{F(-\xi^2) - F(0) + F'(0)\xi^2}{\xi^3} - \frac{2}{\pi}\frac{1 - \frac{\arctan\xi}{\xi}}{\xi^2}\,F(0)
+    - \frac{2}{\pi}F'(0)\frac{\arctan(\xi/v_s)}{\xi} \\
+    &\qquad\quad + \frac{2}{\pi}\int_0^{v_s}\frac{F(v^2) - F(0) - F'(0)v^2}{v^2(\xi^2 + v^2)}\,dv
+    + \frac{2}{\pi}\int_{v_s}^1 \frac{F(v^2) - F(0)}{v^2(\xi^2 + v^2)}\,dv.
+    \end{aligned} \label{isl:eq-H33}
+    \end{equation}
+  \item
+    \emph{Exact affine concavity upper bound for \(12 C_1^{\rm orig}(b_t(\Delta), \Delta)\):} On any box \([\Delta_{\rm lo}, \Delta_{\rm hi}]\) with \(b_1 = b_t(\Delta_{\rm lo}) \ge b_2 = b_t(\Delta_{\rm hi}) > 0\) and \(2 b_2^2 \ge \Delta_{\rm lo}\), for every \(\Delta \in [\Delta_{\rm lo}, \Delta_{\rm hi}]\), \begin{equation}
+    \begin{aligned}
+    12 C_1^{\rm orig}(b_t(\Delta), \Delta) &\;\le\; \left[\frac{16}{\pi}\log\sinh(\pi b_1) + \frac{8}{\pi}I_0(b_2, \Delta_{\rm lo})\right] \\
+    &\quad + \left[-\frac{4\coth(\pi b_1)}{b_1} + \frac{8}{\pi}I_1(b_2, \Delta_{\rm lo})\right](\Delta - \Delta_{\rm lo}),
+    \end{aligned} \label{isl:eq-H34}
+    \end{equation} where \(I_0(b_2, \Delta_{\rm lo}) := \int_0^\infty (1 - \frac{x(s; b_2)}{\sqrt{x(s; b_2)^2 + \Delta_{\rm lo}}})\,ds\) and \(I_1(b_2, \Delta_{\rm lo}) := \int_0^\infty \frac{x(s; b_2)}{2(x(s; b_2)^2 + \Delta_{\rm lo})^{3/2}}\,ds\).
+  \end{itemize}
+\end{enumerate}
+
+\par\emph{Proof.} \textbf{(1)} Since \(\sinh(\pi b)=\pm1\iff b=\pm\xi_*\), \(F_*(b)=2\arcsin(\sinh(\pi b))/b\) is holomorphic, even, and real-symmetric on \(\Omega_{\xi_*}\) with \(F_*(0)=2\pi\), \(F_*(\pm\xi_*)=\pi/\xi_*\). On \(b=u+\frac i2\) (\(u>0\)), \(\sinh(\pi b)=i\cosh(\pi u)\) gives \(\operatorname{Re} F_*(u+\frac i2)=\operatorname{Re}\frac{2i\operatorname{arsinh}(\cosh(\pi u))}{u+i/2}=\frac12\tilde r_*(u)>0\); on \(b=x+i0^+\) (\(x>\xi_*\)), \(\arcsin(\sinh(\pi x)+i0^+)=\frac\pi2+i\operatorname{arcosh}(\sinh(\pi x))\) gives \(\operatorname{Re} F_*(x+i0^+)=\frac\pi x>0\), so \(\operatorname{Re} F_*>0\) on \(\Omega_{\xi_*}\) by the minimum principle and \(|e^{-F_*}|<1\). Near \(\xi_*\), \(\sinh(\pi b)=1-\pi\sqrt2(\xi_*-b)+O((\xi_*-b)^2)\) and \(\zeta_{\xi_*}(b)=\sqrt{\pi\sqrt2(\xi_*-b)}+O((\xi_*-b)^{3/2})\) give \(F_*(b)-\frac{\pi}{\xi_*}=-\frac{2\sqrt2}{\xi_*}\zeta_{\xi_*}(b)+O(\zeta_{\xi_*}^2)\). Dividing \eqref{isl:eq-H2} for \(\operatorname{Re} F_*-\frac{\pi}{\xi_*}\) by \(\xi\downarrow0^+\) gives \(-\frac{2\sqrt2}{\xi_*}=\frac2\pi\int_0^1(\frac\pi{x(v)}-\frac\pi{\xi_*})\frac{dv}{v^2}+\frac2\pi\int_0^1(\frac12\tilde r_*(u(s))-\frac\pi{\xi_*})\,ds\); integrating by parts against \(-d(v^{-1}-1)\) (as in Section~\ref{isl:F3}(1), with \(\int_{\xi_*}^\infty x^{-2}\,dx=1/\xi_*\)) turns the slit term into \(\frac2{\xi_*}-\frac2\pi\int_0^\infty\frac{ds}{x(s;\xi_*)^2}\), cancelling \(\frac2{\xi_*}\) and yielding \eqref{isl:eq-H26}, which matches \(12\partial_\Delta C_1^{\rm orig}(b_t(\Delta),\Delta)|_{0^+}\): by \eqref{isl:eq-F21} this equals \(\frac{16}{\pi}\frac{d}{d\Delta}\log\sinh(\pi b_t)\big|_0+\frac8\pi\int_0^\infty\frac{ds}{2x(s;\xi_*)^2}=-\frac{4\sqrt2}{\xi_*}+\frac4\pi\int_0^\infty\frac{ds}{x(s;\xi_*)^2}=d_0\). For \(h(b):=P(e^{-F_*(b)};\zeta_{\xi_*}(b))\) (bounded holomorphic on \(\Omega_{\xi_*}\), \(h=o(\zeta_{\xi_*})\) at \(\xi_*\)), applying \eqref{isl:eq-H2} to \(\operatorname{Re} h\), taking \(\max_\theta\) on the slit, and subtracting \eqref{isl:eq-H26} gives \eqref{isl:eq-H27}.
+
+\textbf{(2)} From \(M^{-1}M=1\), \(\sum_{k+n=m}m_k^{(-1)}m_n=\delta_{m,0}\). By \eqref{isl:eq-H4} at \(\rho=2\), \(\sum_k|m_k^{(-1)}|\sum_n|m_n|<\infty\) uniformly on \(\overline{\Omega_{b_t}}\), and \(\sup_m|H^{(8)}_{\Phi,m}(b)|<\infty\) (Section~\ref{isl:H1}(1)), so Fubini yields \eqref{isl:eq-H28}.
+
+\textbf{(3)} Differentiating \(\sinh(\pi x(v))=\sqrt{\frac{A+v^2}{1-v^2}}\) gives \(x'(v)=\frac{\sqrt{1+A}}{\pi}\frac{v}{(1-v^2)\sqrt{A+v^2}}\), strictly increasing since \(\frac{v^2}{A+v^2}\) and \(\frac1{1-v^2}\) increase, so \(x''>0\). For \(0<\xi_1<\xi_2\), \(\frac{\xi_1^2+v^2}{\xi_2^2+v^2}\) increases in \(v\ge0\), so \(v_*(\xi)\) increases by monotone likelihood ratio; \(\frac{d}{d\xi}(\arctan\frac{v_1}{\xi}-\arctan\frac{v_0}{\xi})=\frac{(v_1-v_0)(v_0v_1-\xi^2)}{(\xi^2+v_0^2)(\xi^2+v_1^2)}\) is unimodal, attaining its minimum on \([\xi_{\rm lo},\xi_{\rm hi}]\) at an endpoint; and \(\partial_A x(v;A)=(2\pi\sqrt{(A+v^2)(1+A)})^{-1}\) decreases in \(v\), so \(x(v;A)-b_t\ge x(v;A_{\rm hi})-b_{t,\rm hi}\). Combining these with the monotonicities and \(d\)-convexity of \(\phi\) and Jensen gives \eqref{isl:eq-H32}. Substituting \(12L_\Delta(x(v))=F(v^2)\) and \(12L_\Delta(x(\xi))=F(-\xi^2)\) into \eqref{isl:eq-H2}, splitting at \(v_s\), and adding/subtracting \(F'(0)v^2\) on \([0,v_s]\) via \(\frac2\pi\int_0^{v_s}\frac{dv}{\xi^2+v^2}=\frac1\xi-\frac2{\pi\xi}\arctan(\xi/v_s)\) gives \eqref{isl:eq-H33}. For \eqref{isl:eq-H34}, \(\frac{d^2}{d\Delta^2}[\frac{16}\pi\log\sinh(\pi b_t(\Delta))]=-\frac1{b_t^3}(\coth(\pi b_t)+\frac{\pi b_t}{\sinh^2(\pi b_t)})<0\), while freezing \(x(s;b_t(\Delta))\ge x(s;b_2)\) in \eqref{isl:eq-F21} and using \(\partial_\Delta^2(1-x/\sqrt{x^2+\Delta})=-\frac{3x}{4(x^2+\Delta)^{5/2}}<0\) gives the tangent upper bound at \(\Delta_{\rm lo}\). \(\square\)
+
+The consequence for wider twist cones, namely the same lower bound on every $\Omega^{\mathbb Z}_{-\eta}$ with $\eta\in[0,\frac12)$, is recorded in \ref{spinnotes:L4} (see \eqref{eq:L22} and the sentence after it).

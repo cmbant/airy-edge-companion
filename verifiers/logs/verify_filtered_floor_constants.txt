@@ -1,0 +1,1 @@
+Filtered inverse: derivative bound 7n, contraction radius 1/(16n), floor 640 N^2: exact margins PASS

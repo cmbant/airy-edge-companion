@@ -1,0 +1,51 @@
+\section{Mellin transfer away from the Airy edge}\label{cepf:sec}
+
+\subsection{The Mellin multiplier and the positive-argument kernel}
+
+Fix $c_s=(\pi^2/3)^{1/3}$, $\kappa>0$ and an integer $m\ge4$ (the value of $m$ enters only through $C_{\kappa,m}$). Let $a_c$, $R$ and $\mathcal K_c(y)=\int a_c(\tau)e^{ic(y\tau+R(\tau))}d\tau$ be the amplitude, phase and kernel of (\ref{ceo:O11ae.2}) and (\ref{ceo:O11ae.4}), with $\varsigma=c^{-1/3}$. Recalled from there, uniformly in $c\ge2$: $R$ is real with $R'\ge0$, $R'(\tau)=O((1+|\tau|)^2)$, $R''=O(1+|\tau|)$, $R'''=O(1)$ and $R(\tau)=O(\tau^5)$ near $0$; $a_c(0)=1$, $\sup_c\|a_c\|_{H^2}<\infty$ (\ref{ceo:O11ae.3}); and $|a_c^{(j)}(\tau)|\le C_{\kappa,m}(1+|\tau|)^{-m-1/2}$ for $j\le2$ (\ref{ceo:O11ak}, the bound \eqref{ceo:O11ak.17} and its proof), uniformly in $c$ because $\delta_0=\kappa\varsigma$ makes the spline factor independent of $c$; on compact $\tau$-sets every derivative of $a_c$ is bounded uniformly in $c$ (the Binet factor $B_c$ has $|\partial^rB_c|=O_r(1/c)$ by Cauchy's estimates). For $f$ on $\R$ put
+\begin{equation}
+ (T_cf)(L)=\frac{c}{2\pi}\int f(X)\mathcal K_c(L-c_sX)\,dX .
+ \label{cepf:FG.3a}
+\end{equation}
+By (\ref{ceo:O11ae.7}), $c\,\xi_LI_{\rm main}[G]=k\,(T_cF_\varsigma)(L)$ with $F_\varsigma(X)=\varsigma^{-3}G(-X/\varsigma^2)$ and $\xi_L=e^L/\pi^2$, for every seed $G$ of \ref{ceo:O11ae}.
+
+\begin{result}{Lemma}\label{cepf:FG3}
+For every $f\in H^1(\R)$, with constant $1/c_s$ independent of $c$, $\kappa$ and $m$,
+\begin{equation}
+ \|T_cf\|_\infty\le c_s^{-1}\|f\|_2^{1/2}\|f'\|_2^{1/2}.
+ \label{cepf:FG.3}
+\end{equation}
+\end{result}
+
+\begin{proof}
+The Binet comparison in \ref{mat:T1}(b) and the probability spline give $|a_c(\tau)|\le(1+\tau^2)^{-1/4}\le1$, and $R$ is real. With $\widehat f(\xi)=\int f(X)e^{-iX\xi}dX$ and $w=c\tau$, the \emph{exact} multiplier representation is
+\begin{equation}
+ \widehat{T_cf}(w)=a_c(w/c)e^{icR(w/c)}\widehat f(c_sw),
+ \quad\text{i.e.}\quad
+ (T_cf)(L)=\frac1{2\pi}\int a_c(w/c)e^{icR(w/c)}\widehat f(c_sw)e^{iLw}dw .
+ \label{cepf:FG.3b}
+\end{equation}
+For $f\in L^1(\R)\cap H^1(\R)$ this is Fubini in \eqref{cepf:FG.3a} and the definition of $\mathcal K_c$, since $|f(X)a_c(\tau)|$ is integrable on $\R^2$ ($a_c=O((1+|\tau|)^{-m-1/2})$, \eqref{ceo:O11ak.17}). For general $f\in H^1(\R)$, $f$ is bounded and $\mathcal K_c\in L^1$ \eqref{ceo:O11ae.5}, so \eqref{cepf:FG.3a} converges absolutely; take Schwartz $g_n\to f$ in $H^1$. Then $\|g_n-f\|_\infty\le(2\pi)^{-1}\|\widehat{g_n}-\widehat f\|_1\to0$ by \eqref{cepf:FG.3c}, so $T_cg_n(L)\to T_cf(L)$, while the right side of \eqref{cepf:FG.3b} for $g_n$ converges to that for $f$ because $a_c$ is bounded and $\|\widehat{g_n}-\widehat f\|_1\to0$; hence \eqref{cepf:FG.3b} holds for $f$. Therefore $\|T_cf\|_\infty\le\sup|a_c|\,(2\pi c_s)^{-1}\|\widehat f\|_1$. With this normalization of $\widehat f$, the Fourier--Sobolev inequality $\|\widehat f\|_1\le2\pi\,\|f\|_2^{1/2}\|f'\|_2^{1/2}$ ($f\in H^1(\R)$; \ref{mat:T5}, eq.~\eqref{cepf:FG.3c} there) gives \eqref{cepf:FG.3}.
+
+\end{proof}
+
+The derivative falls on the \emph{actual oscillatory input} $f$, not merely its envelope. \eqref{cepf:FG.3c} is the Fourier--Sobolev inequality used in (\ref{ceo:O11ae.5}) and (\ref{ceo:O11ak.10}).
+
+\begin{result}[positive-argument kernel]{Lemma}\label{cepf:PF3}
+For every $y_0>0$ there is $C=C_{\kappa,m,y_0}$ with
+\begin{equation}
+ |\mathcal K_c(y)|\le C\,c^{-2}y^{-2}\qquad(y\ge y_0,\ c\ge2). \label{cepf:PF.3}
+\end{equation}
+\end{result}
+
+\begin{proof}
+The phase $\phi(\tau)=y\tau+R(\tau)$ has $\phi'=y+R'\ge y$, since $R'\ge0$. Two integrations by parts in $\tau$ (no boundary terms: the amplitude decays) gain $(ic)^{-2}$ and leave $\int e^{ic\phi}$ against
+\[
+ \frac{a_c''}{\phi'^2}
+ -\frac{3a_c'R''+a_c R'''}{\phi'^3}
+ +\frac{3a_c(R'')^2}{\phi'^4}.
+\]
+The first integration has boundary factor $a_c/\phi'$, and the second has boundary factor $(a_c/\phi')'/\phi'$; both vanish at infinity by the stated decay bounds. Since $\phi'^{-j}\le y_0^{-(j-2)}y^{-2}$ for $j\ge2$, $y\ge y_0$, each term is bounded by $C_{y_0}y^{-2}$ times an integrable majorant: since $m\ge4$, $a_c^{(j)}=O((1+|\tau|)^{-m-1/2})$, $R''=O(1+|\tau|)$ and $R'''=O(1)$ bound each of the four numerators by a constant times $(1+|\tau|)^{-2}$, and $\int(1+|\tau|)^{-2}d\tau=2$. So $C$ depends on $m$ and $\kappa$ only through the constant $C_{\kappa,m}$ of the decay bound. For $y_0$ fixed this refines (\ref{ceo:O11ae.6}) by the factor $y^{-2}$.
+\end{proof}
+
+The positive source of \suppref{thm:ce-hb-lift} is transferred beyond the Airy window with these two lemmas alone (\ref{ceo:conv}(7)).

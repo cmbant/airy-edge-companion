@@ -1,0 +1,216 @@
+\section{Poincaré pairing and constant-spin estimates}\label{isl:poincare}
+
+This section and the next three (Sections~\ref{isl:multipliers}, \ref{spinnotes:Ksec} and~\ref{spinnotes:Lsec}) prove the lattice gap law of \ref{isl:main} of the article. A test function on the integer-spin lattice is paired with the modular Poincaré sum of the vacuum; on a slice of constant spin the pairing becomes an estimate on a slit strip in one complex variable, to which the strip methods of Part~I apply. Here we set up the constant-spin slices and finite differences (Section~\ref{isl:F0}), bound the eight-term Poincaré pairing and its strip kernels (Section~\ref{isl:F1}), compute the tip coefficient and the interior deficit (Section~\ref{isl:F3}), prove a weighted Poisson--Jensen estimate (Section~\ref{isl:F4}), and record two elementary estimates on the Virasoro part of the signed Liouville reference measure (Section~\ref{isl:I2}).
+
+Write $a=(c-1)/12$, and let $\mathcal B$ be the class in
+\ref{isl:main}. For $\eta\ge 0$, set
+\begin{equation}
+ \Omega_{-\eta}^{\mathbb Z}=\{t_L,t_R\ge-\eta a:\ t_L-t_R\in\mathbb Z\},
+ \qquad
+ \Omega_{-\eta}^{\mathbb Z}(T)
+   =\Omega_{-\eta}^{\mathbb Z}\cap\{t_L+t_R\ge T\}.
+\end{equation}
+\subsection{Constant-spin slices and finite differences}\label{isl:F0}
+
+We use \ref{spinnotes:S1} and the conventions of Section~\ref{sd:sec}.
+Set \(a = (c - 1)/12 > 0\), \(t_{L,R} = h_{L,R} - a/2\), \(E = t = t_L + t_R = \Delta - a\), \(J = j = t_L - t_R\).
+For \(\tau = x + i y \in \mathbb H\) and \(q = e^{2\pi i\tau}\), a reduced partition function \(F(\tau) = \sqrt{y}\,|\eta(\tau)|^2 Z(\tau)\) has Virasoro vacuum \begin{equation}
+f_{\rm vac}^{(\mu)}(\tau) := \sqrt{y}\,|q|^{-\mu}(1 - q)(1 - \bar q) = \sqrt{y}\,e^{2\pi y\mu}(1 - e^{2\pi i\tau})(1 - e^{-2\pi i\bar\tau}) \qquad (\mu > 0), \label{isl:eq-F1}
+\end{equation} with physical vacuum \(f_{\rm vac}^{(a)}(\tau)\). A positive integer-spin crossing measure \(\nu\) on \(\Omega_{-\eta}^{\mathbb Z}\) satisfies crossing when it has the \(PSL(2, \mathbb Z)\)-invariant partition function \(F_\nu(\tau) = f_{\rm vac}^{(a)}(\tau) + \sqrt{y}\int_{\Omega_{-\eta}^{\mathbb Z}} q^{t_L}\bar q^{t_R}\,d\nu(t_L, t_R)\) (equivalently \eqref{sd:eSD1} with \(\operatorname{supp}\nu \subset \Omega_{-\eta}^{\mathbb Z}\)).
+
+For a functional \(\Phi \in \mathcal B\), write \(\mathcal G(b_L, b_R) := \Phi(2a b_L^2, 2a b_R^2)\) (even and entire in \((b_L, b_R)\) for finite odd Laguerre sums, and holomorphic on \(\{|\operatorname{Im} b_L| < \frac12\} \times \{|\operatorname{Im} b_R| < \frac12\}\) for radial majorants \(h\) of \ref{ds:M}, which obey \(|h(t)| \le C e^{-4\pi\sqrt{2at}}\) on \(t \ge 0\)).
+For \(j \in \mathbb Z_{\ge 0}\) and \(b \in \mathbb C\) put \(\beta_k(b) := \sqrt{b^2 + \frac{k}{2a}}\) (\(k \in \mathbb Z_{\ge 0}\), so \(2a \beta_k(b)^2 = 2a b^2 + k\)) and define the 4-point and 8-point finite differences \begin{equation}
+H_{\Phi, j}(b) := \mathcal G(\beta_j, \beta_0) - \mathcal G(\beta_{j+1}, \beta_0) - \mathcal G(\beta_j, \beta_1) + \mathcal G(\beta_{j+1}, \beta_1), \label{isl:eq-F2}
+\end{equation} \begin{equation}
+H^{(8)}_{\Phi, j}(b) := H_{\Phi, j}(b) - H_{\Phi, j}(\beta_1(b)) = \bigl[(1 - S_L)(1 - S_R)(1 - S_L S_R)\Phi\bigr](2a b^2 + j,\; 2a b^2), \label{isl:eq-F3}
+\end{equation} where \((S_L f)(t_L, t_R) = f(t_L + 1, t_R)\) and \((S_R f)(t_L, t_R) = f(t_L, t_R + 1)\). Because \(\mathcal G\) is even in each argument, \(H_{\Phi, j}(b)\) and \(H^{(8)}_{\Phi, j}(b)\) are single-valued, even, and holomorphic on a neighborhood of the closed strip \(\{|\operatorname{Im} b| \le \frac12\}\) for every \(\Phi \in \mathcal B\): finite odd Laguerre sums are entire in \(b\), while for a radial majorant \(h(t) = 2\int_0^{\beta_0}(e^{-2\pi\beta t} - \beta^{-1}e^{-2\pi t/\beta})\,e^{-4\pi a(1/\beta - 2)}\,d\beta\) (\ref{ds:M}), the integral converges uniformly on compact subsets of \(\{\operatorname{Re}(t + 2a) > 0\}\), which in \(t = 4a b^2 + j\) (\(j \ge 0\)) contains the open strip \(\{|\operatorname{Im} b| < \sqrt{2}/2\} \supset \{|\operatorname{Im} b| \le \frac12\}\).
+
+\subsection{Eight-term Poincaré pairing and strip kernel bounds}\label{isl:F1}
+
+Fix $a>0$, $|\operatorname{Im}b|\le\tfrac12$, $j\in\mathbb Z_{\ge0}$ and positive integers $N,M$. Set $t_R^*=2ab^2$, $t_L^*=2ab^2+j$, and define the seed, Poincaré series and finite difference by
+\begin{align}
+ \widetilde\Psi^{(N,M)}_{b,j}(\tau)
+   &=\sqrt y\,q^{t_L^*}\bar q^{t_R^*}(1-q^N)(1-\bar q^N)(1-e^{-4\pi My}), \notag\\
+ P^{(8,N,M)}_{b,j}(\tau)
+   &=\sum_{\gamma\in\Gamma_\infty\backslash PSL(2,\mathbb Z)}
+      \widetilde\Psi^{(N,M)}_{b,j}(\gamma\tau), \label{eq:L1}\\
+ H^{(8,N,M)}_{\Phi,j}(b)
+   &=\bigl[(1-S_L^N)(1-S_R^N)(1-S_L^MS_R^M)\Phi\bigr](t_L^*,t_R^*). \label{eq:L2}
+\end{align}
+Here powers of $q,\bar q$ stand for the corresponding exponentials of $\tau,-\bar\tau$.
+
+\begin{enumerate}
+\item \textbf{(Fourier--Laplace expansion.)} The series is absolutely and locally uniformly convergent and $PSL(2,\mathbb Z)$-invariant. It equals its identity seed plus
+\[
+ \sqrt y\sum_{J\in\mathbb Z} e^{2\pi iJx}\int_{|J|}^\infty
+  e^{-2\pi yE}\rho^{(8,N,M)}_{b,j}(E,J)\,dE,
+ \qquad \rho^{(8,N,M)}_{b,j}=\sum_{c\ge1}\rho^{(8,N,M,c)}_{b,j}.
+\]
+For $E>|J|$ put $t_{L,R}=(E\pm J)/2$ and
+$C_c(z,t)=\cos\bigl(\frac{4\pi}{c}\sqrt{zt}\bigr)$, entire in $z$. Then
+\begin{equation}
+ \rho^{(8,N,M,c)}_{b,j}(E,J)=\frac{2}{c\sqrt{E^2-J^2}}
+ \sum_{\epsilon_L,\epsilon_R\in\{0,1\}}(-1)^{\epsilon_L+\epsilon_R}
+ S(j+N(\epsilon_L-\epsilon_R),J;c)\,\Delta^{(c,N,M)}_{\epsilon_L,\epsilon_R},\label{eq:L4}
+\end{equation}
+where $S(m,J;c)=\sum_{d\in(\mathbb Z/c\mathbb Z)^\times}e^{2\pi i(m\bar d+Jd)/c}$ and, with $A_i=t_i^*+N\epsilon_i$,
+\[
+ \Delta^{(c,N,M)}_{\epsilon_L,\epsilon_R}
+  =C_c(A_L,t_L)C_c(A_R,t_R)-C_c(A_L+M,t_L)C_c(A_R+M,t_R).
+\]
+\item \textbf{(Shift bounds.)} For $w\in\mathbb C$ and $u\ge0$ define
+\[
+ K_N^{(c)}(w;u)
+  = C_c(2aw^2,u/2)-C_c(2aw^2+N,u/2).
+\]
+Then
+\begin{equation}
+ |K_N^{(c)}(w;u)|\le\min(2,4\pi^2Nu/c^2)\,
+       e^{4\pi\sqrt a|\operatorname{Im}w|\sqrt u/c}. \label{isl:eq-F9}
+\end{equation}
+Writing $Z=4\pi\sqrt a\,|\operatorname{Im}b|(\sqrt{E+J}+\sqrt{E-J})$,
+one also has
+\begin{equation}
+ |\Delta^{(c,N,M)}_{\epsilon_L,\epsilon_R}|
+ \le\min(2,8\pi^2ME/c^2)e^{Z/c}. \label{isl:eq-F-common}
+\end{equation}
+In particular, for $N=M=1$, write $K_1=K_1^{(1)}$ and omit the step indices on the densities. The two bounds used for the unit steps are
+\begin{align}
+ |\rho^{(8,1)}_{b,j}(E,J)|
+ &\le \frac{64\pi^4\min(1,E+J)\min(1,E-J)}{\sqrt{E^2-J^2}}e^Z,\label{isl:eq-F10}\\
+ \sum_{c\ge2}|\rho^{(8,c)}_{b,j}(E,J)|
+ &\le \frac{64\pi^2(\pi^2/6-1)E}{\sqrt{E^2-J^2}}e^{Z/2}.\label{isl:eq-F11}
+\end{align}
+\item \textbf{(Pairing.)} For every $\Phi\in\mathcal B$,
+\begin{equation}
+ H^{(8,N,M)}_{\Phi,j}(b)
+ =-\sum_{J\in\mathbb Z}\int_{|J|}^\infty
+     \Phi(t_L,t_R)\rho^{(8,N,M)}_{b,j}(E,J)\,dE.\label{eq:L3}
+\end{equation}
+The integral is absolutely convergent. In particular the finite difference
+vanishes identically for a lattice-null test in $\mathcal B$.
+\end{enumerate}
+
+\emph{Proof.} (1) The seed spin is integral, $1-e^{-4\pi M y'}=O(y')$ ($y'=y/|c\tau+d|^2$), and the remaining factors apart from $\sqrt{y'}$ are locally bounded for $c\ge1$, so nonidentity cosets are $O(y^{3/2}|c\tau+d|^{-3})$, giving absolute locally uniform convergence and $PSL(2,\mathbb Z)$-invariance. Grouping cosets by $c$, $d_0\in(\mathbb Z/c\mathbb Z)^\times$, and $d=d_0+cn$, the identity $\gamma\tau=\bar d_0/c-1/[c^2(\tau+d/c)]$ gives phase $e^{2\pi i(j+N(\epsilon_L-\epsilon_R))\bar d_0/c}$; unfolding $n$ in the $J$-th Fourier coefficient adds $e^{2\pi i Jd_0/c}$ and a real integral in $u=x+d/c$. Applying the chiral Laplace identity $\int_0^\infty\sqrt{2/t}\,C_c(A,t)e^{-2\pi pt}\,dt = p^{-1/2}e^{-2\pi A/(c^2p)}$ ($\operatorname{Re}p>0$, by the Gaussian cosine transform and analyticity in $A$) at $p=y\mp iu$, the product of the two chiral transforms is the Fourier transform in $u$ of a convolution of the kernels $k_A(t)=\mathbf 1_{t>0}\sqrt{2/t}\,C_c(A,t)e^{-2\pi yt}$. Form the common-$M$ difference before convolving, $h=(k_A-k_{A+M})*\check k_B+k_{A+M}*(k_B-k_{B+M})^\vee$ ($\check k(t)=k(-t)$): each difference is $O(t^{1/2})$ at $0$, bounded and integrable, so $h$ is continuous and integrable, and its Fourier transform is $O((1+|u|)^{-2})$ (the difference of transforms carries $e^{-2\pi M/(c^2p)}-1=O(1/|p|)$). One-dimensional Fourier inversion then evaluates the $J$-th coefficient as $h(J)$; the substitution $E=t_L+t_R$, $t_L-t_R=J$ gives the Jacobian $2\,dE/\sqrt{E^2-J^2}$. Inverting the two unshifted products separately is not needed and need not converge at $J=0$. The common $M$-shift leaves the phase unchanged, forms $\Delta^{(c,N,M)}_{\epsilon_L,\epsilon_R}$ in \eqref{eq:L4}, and gives $O(|u|^{-2})$ decay and $O(E)$ threshold vanishing (so $|J|<E<\varepsilon$ contributes $O(\varepsilon)$, covering $J=0$); the bounds in (2) justify summing over $c,J$ and integrating.
+
+(2) Since $f(z)=\cos\sqrt z$ is entire with $|f'(z)|\le\frac12 e^{|\operatorname{Im}\sqrt z|}$ (from $\sin\zeta/\zeta=\int_0^1\cos(s\zeta)\,ds$) and $|\operatorname{Im}\sqrt{z+v}|^2=(|z+v|-\operatorname{Re}(z+v))/2$ is nonincreasing in $v\ge0$, integrating $f'$ along the shift and bounding the endpoints give \eqref{isl:eq-F9}. Subtracting the two chiral products in $\Delta^{(c,N,M)}_{\epsilon_L,\epsilon_R}$ one factor at a time sums the chiral shift bounds to $8\pi^2 M(t_L+t_R)/c^2$ times $e^{Z/c}$, which with the triangle inequality gives \eqref{isl:eq-F-common}. At $c=1$ the phases are shift-independent, so the $N$-differences factor and \eqref{isl:eq-F9} yields \eqref{isl:eq-F10}; for $c\ge2$, \eqref{isl:eq-F-common}, $|S|/c\le1$, and $\sum_{c\ge2}c^{-2}=\pi^2/6-1$ yield \eqref{isl:eq-F11}.
+
+(3) Dividing by $\sqrt y$ with $q=e^{-2\pi\beta_L},\bar q=e^{-2\pi\beta_R}$, \eqref{eq:L4} and \eqref{isl:eq-F-common} give absolute convergence on $\operatorname{Re}\beta_i>0$, where holomorphic continuation of $S$-invariance yields $Z(\boldsymbol\beta)=(\beta_L\beta_R)^{-1/2}Z(\boldsymbol\beta^{-1})$. (The difference $H(\beta_L,\beta_R)$ of the two sides vanishes at $\beta_{L,R}=y\mp ix$, $y>0$, $x\in\mathbb R$; with $K(z,w)=H(z-iw,z+iw)$ on $\operatorname{Re}z>|\operatorname{Im}w|$, $K(\cdot,x)$ is holomorphic on $\operatorname{Re}z>0$ and vanishes on $z>0$, and then each $K(z,\cdot)$ is holomorphic on the strip $|\operatorname{Im}w|<\operatorname{Re}z$ and vanishes on $\mathbb R$; so $H=0$, using only one-variable identity theorems along these lines.) i.e.\ \eqref{eq:L3} for $X_{\boldsymbol\beta}$. Taking odd Cayley coefficients gives \eqref{eq:L3} on finite odd Laguerre sums via \eqref{sd:eCauchy}. For a radial majorant of \ref{ds:M}, integrate $\Xi_\beta$ against $2\vartheta(d\beta)$: the spectral kernel is $O(E e^{4\pi\sqrt{aE}}/\sqrt{E^2-J^2})$, whose spin sum over unit energy intervals grows polynomially (as $\int E/\sqrt{E^2-J^2}\,dE=\sqrt{E^2-J^2}$), so completing the square in $\sqrt E$ bounds its $\beta$-Laplace integral by $C_a\beta^{-p}e^{2\pi a/\beta}$ ($0<\beta\le1$), integrable against $\vartheta(d\beta)\le C_a e^{-4\pi a/\beta}d\beta$; the $1/\beta$ term is bounded by $\beta^{-1}$ times the $\beta=1$ integral, and the finite seed has $\operatorname{Re}(t_L^*+t_R^*)\ge-a$, justifying Fubini. \(\square\)
+
+\subsection{The tip coefficient and the interior deficit}\label{isl:F3}
+
+For \(b_t \ge 0\) and \(\Delta \ge 0\), let \(L_\Delta(x) := \frac{\pi}{3}(\sqrt{x^2 + \Delta} + |x|)\), and let \(U_\Delta^{(b_t)}\) be the harmonic function of at most linear growth on the slit strip \(\Omega_{b_t} := \{|\operatorname{Im} b| < \frac12\} \setminus \bigl((-\infty, -b_t] \cup [b_t, \infty)\bigr)\) with boundary values \(0\) on \(|\operatorname{Im} b| = \frac12\) and \(-L_\Delta(x)\) on \(|x| \ge b_t\).
+For \(b_t > 0\), let \(C_1(b_t, \Delta) := \lim_{x \uparrow b_t} [U_\Delta^{(b_t)}(x) + L_\Delta(x)]/\zeta_{b_t}(x)\), where \(\zeta_{b_t}(b) = \sqrt{\sinh^2(\pi b_t) - \sinh^2(\pi b)}/\cosh(\pi b)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{(Exact global identity and small-\(b_t\) bound.)} For all \(b_t > 0\) and \(\Delta \ge 0\), \begin{equation}
+  \begin{aligned}
+  C_1(b_t, \Delta) \;&=\; \frac{4}{3\pi}\log\sinh(\pi b_t) \;+\; \frac{2}{3\pi}\int_0^\infty \left(1 - \frac{x(s; b_t)}{\sqrt{x(s; b_t)^2 + \Delta}}\right) ds, \\
+  x(s; b_t) \;&:=\; \frac{1}{\pi}\operatorname{arsinh}\!\bigl(\sinh(\pi b_t)\cosh(s)\bigr).
+  \end{aligned} \label{isl:eq-F21}
+  \end{equation} For each fixed \(\Delta\ge0\), \(C_1\) strictly increases in \(b_t\) and has exactly one zero \(b_{\rm eq}(\Delta)>0\). Consequently:
+
+  \begin{itemize}
+  \item
+    At \(\Delta = 0\), \(C_1(b_t, 0) = \frac{4}{3\pi}\log\sinh(\pi b_t)\) (recovering \(b_{\rm eq}(0) = \xi_* = \pi^{-1}\operatorname{arsinh} 1\)).
+  \item
+    For any \(0 < b_2 \le b_t \le b_1\) and \(0 \le \Delta \le d_2\), \begin{equation}
+    C_1(b_t, \Delta) \;\le\; C_1(b_2, d_2) \;+\; \frac{4}{3\pi}\log\frac{\sinh(\pi b_1)}{\sinh(\pi b_2)}. \label{isl:eq-F22}
+    \end{equation}
+  \item
+    Whenever \(\sinh(\pi b_t) \le 1\) and \(\Delta \ge 0\), \begin{equation}
+    C_1(b_t, \Delta) \;\le\; \frac{2}{3\pi}\log\sinh(\pi b_t) \;+\; \frac{2}{3}\sqrt{\Delta}. \label{isl:eq-F23}
+    \end{equation}
+  \end{itemize}
+\item
+  \textbf{(Maximum principle for negative interior deficit and slit monotonicity.)} If \(b_t > 0\) and \(C_1(b_t, \Delta) \le 0\), then:
+
+  \begin{itemize}
+  \item
+    \((U_\Delta^{(b_t)} + L_\Delta)'(x) > 0\) for all \(x \in (0, b_t)\), hence \(U_\Delta^{(b_t)}(x) + L_\Delta(x) < 0\) for all \(x \in [0, b_t)\);
+  \item
+    \(U_\Delta^{(b_t)}(z) < U_\Delta^{(0)}(z)\) for all \(z \in \Omega_0 = \{|\operatorname{Im} z| < \frac12\} \setminus \mathbb R\) (in particular, \(-12 U_\Delta^{(b_t)}(i y) > -12 U_\Delta^{(0)}(i y)\) for all \(y \in (0, \frac12)\)).
+  \end{itemize}
+\item \textbf{(An analytic low-energy range.)} The tip coefficient is
+uniformly negative for $b_t>0$, $\Delta\ge0$, and $4b_t^2+2\Delta\le1/4$.
+\end{enumerate}
+
+\par\emph{Proof.} (1) With \(A = \sinh^2(\pi b_t)\) and \(v(x) = \sqrt{\sinh^2(\pi x) - A}/\cosh(\pi x) \in (0, 1)\), letting \(\xi \downarrow 0\) in the Poisson formula and integrating by parts against \(-d(v^{-1} - 1)\) (vanishing boundary terms: \(O(v)\) at \(0\), \(O((1-v)\log(1-v))\) at \(1\)) gives
+\[
+\frac{\pi}{2} C_1(b_t, \Delta) = L_\Delta(b_t) - \int_0^1 \frac{L_\Delta(x(v)) - L_\Delta(b_t)}{v^2}\,dv = L_\Delta(b_t) - \int_{b_t}^\infty L_\Delta'(x)\left(\frac{\cosh(\pi x)}{\sqrt{\sinh^2(\pi x) - A}} - 1\right) dx.
+\]
+Split \(L_\Delta'(x) = \frac{2\pi}{3} - \frac{\pi}{3}\bigl(1 - \frac{x}{\sqrt{x^2 + \Delta}}\bigr)\) and use \(\int_{b_t}^\infty (\frac{\cosh(\pi x)}{\sqrt{\sinh^2(\pi x) - A}} - 1)\,dx = b_t - \frac{1}{\pi}\log\sinh(\pi b_t)\) (evaluating the \(\operatorname{arcosh}\) antiderivative as \(X\to\infty\)) and \(\int_{b_t}^\infty (1 - \frac{x}{\sqrt{x^2 + \Delta}})\,dx = \sqrt{b_t^2 + \Delta} - b_t\). The \(\frac{\pi}{3}(\sqrt{b_t^2+\Delta} - b_t)\) terms cancel, and substituting \(\sinh(\pi x) = \sinh(\pi b_t)\cosh(s)\) (\(\frac{\cosh(\pi x)\,dx}{\sqrt{\sinh^2(\pi x)-A}} = \frac{ds}{\pi}\)) proves \eqref{isl:eq-F21}.
+
+For strict monotonicity ($\Delta=0$ is explicit), set \(\ell=\log\sinh(\pi b_t)\) and \(x=x(s;b_t)\), so \(\partial_\ell x=\tanh(\pi x)/\pi\) and \(\partial_s x=(\partial_\ell x)\tanh s\). Differentiating \eqref{isl:eq-F21} (justified by the \(O(s^{-3})\) tail) gives \(\partial_\ell C_1=(4-2I)/(3\pi)\) with \(I=\int_0^\infty\frac{\Delta\tanh(\pi x)}{\pi(x^2+\Delta)^{3/2}}\,ds\). Using \(\tanh(\pi x)/\pi\le x\) (integrand \(\le 2/(3\sqrt3)\)) on \([0,1]\) and \(\tanh(\pi x)\,ds/\pi=\coth(s)\,dx\) with \(x(1)\ge b_t\) on \([1,\infty)\) yields
+\begin{equation}
+ I\le \frac{2}{3\sqrt3}+\coth(1)\left(1-\frac{b_t}{\sqrt{b_t^2+\Delta}}\right) < \frac12+\frac32 = 2, \label{isl:eq-F-I}
+\end{equation}
+so \(\partial_\ell C_1>0\); \(C_1\to-\infty\) as \(b_t\downarrow0\) by \eqref{isl:eq-F23} and \(C_1\to+\infty\) as \(b_t\to\infty\) by \eqref{isl:eq-F21}. Inequality \eqref{isl:eq-F22} follows because \(x(s;b_t)\) increases in \(b_t\) and \(1-x/\sqrt{x^2+\Delta}\) decreases in \(x\) and increases in \(\Delta\), so for \(b_2\le b_t\le b_1\) and \(\Delta\le d_2\) the integral in \eqref{isl:eq-F21} is at most its value at \((b_2,d_2)\), while the log term \(\frac{4}{3\pi}\log\sinh(\pi b_t)\) is at most its \(b_1\) value. For \eqref{isl:eq-F23}, set \(s_0 := -\log\sinh(\pi b_t) \ge 0\): the integrand is \(\le 1\) on \([0,s_0]\), while for \(s=s_0+r\) (\(r\ge0\)), \(\sinh(\pi b_t)\cosh(s_0+r)>\frac12 e^r>\sinh r\) gives \(x(s_0+r;b_t)>r/\pi\) and tail \(\le\int_0^\infty(1-r/\sqrt{r^2+\pi^2\Delta})\,dr=\pi\sqrt\Delta\).
+
+(2) On the quarter-strip \(Q := \{\operatorname{Re} b > 0,\; 0 < \operatorname{Im} b < \frac12\}\), consider the harmonic function \(W(b) := \partial_x U_\Delta^{(b_t)}(b) + \frac{\pi}{3}\bigl(1 + \operatorname{Re}\frac{b}{\sqrt{b^2 + \Delta}}\bigr)\) (principal branch \(\operatorname{Re}\sqrt{b^2+\Delta}>0\), identically \(1\) at \(\Delta=0\)). On \(\partial Q\): on \(\operatorname{Im} b = \frac12\), \(U_\Delta^{(b_t)}\equiv 0\) gives \(W\ge\frac{\pi}{3}>0\); on \(\operatorname{Re} b = 0\) (\(0<y<\frac12\)), evenness gives \(\partial_x U_\Delta^{(b_t)}(iy)=0\) and \(\operatorname{Re}\frac{iy}{\sqrt{\Delta-y^2}}\ge0\) (both \(b\) and \(\sqrt{b^2+\Delta}\) have argument in \((0,\pi/2)\) on \(Q\)), so \(W\ge\frac{\pi}{3}\) and stays bounded below near \(i\sqrt\Delta\); on \((b_t,\infty)\), \(U_\Delta^{(b_t)}=-L_\Delta\) gives \(W=0\); on \((0,b_t)\), Schwarz reflection gives \(\partial_y W=0\); near \(b_t\), \(U_\Delta^{(b_t)}+\operatorname{Re}L_\Delta = C_1\operatorname{Re}\zeta_{b_t}+O(|b-b_t|)\) (\(\zeta_{b_t}\sim c_0\sqrt{b_t-b}\)) differentiates to \(W(b)=-\frac{c_0}{2}C_1\operatorname{Re}(b_t-b)^{-1/2}+O(1)\) (by reflection in the tip coordinate), bounded below since \(C_1\le0\) and \(\operatorname{Re}(b_t-b)^{-1/2}>0\) on \(Q\); as \(x=\operatorname{Re}b\to\infty\), \(D:=U_\Delta^{(b_t)}+\frac{2\pi}{3}x(1-2y)\) is harmonic on \(\{x>b_t,\,0<y<\frac12\}\) with \(D(x+i/2)=0\), \(D(x)=O(1/x)\), and linear growth from the slit Poisson formula, so the strip Poisson bound on \(\{\operatorname{Re}z>x/2\}\) (vertical mass \(O(e^{-\pi x})\)) gives \(D=O(1/x)\); write \(D=P[\tilde d]+R\) on \(\{x>b_t+1,\,0<y<\frac12\}\), where \(P[\tilde d]\) is the full-strip Poisson integral of a bounded smooth extension \(\tilde d\) of the slit data \(-\frac\pi3(\sqrt{x^2+\Delta}-x)\) (zero data on \(\operatorname{Im}b=\frac12\)); the full-strip kernel is translation-invariant, so \(\partial_xP[\tilde d]=P[\tilde d']=O(1/x)\), while \(R\) vanishes on both horizontal sides and is \(O(e^{-\pi x})\), so odd reflection across them and interior gradient estimates give \(\partial_xR=O(e^{-\pi x})\). Hence \(\partial_x D=O(1/x)\) uniformly up to \(\operatorname{Im}b\in\{0,\frac12\}\) (interior gradient estimates alone would lose \(\min(y,\frac12-y)^{-1}\)), and \(W(x+iy)=\frac{4\pi}{3}y+O(1/x)\) has nonnegative uniform \(\liminf\) at \(\infty\). Reflecting across \((0,b_t)\), removing the bounded-below corner points by vanishing logarithmic barriers, and sending the truncation to \(\infty\) yields \(W>0\) on \((0,b_t)\) by the strong minimum principle; integrating from \(b_t\) gives \(U_\Delta^{(b_t)}(x)+L_\Delta(x)<0\) on \([0,b_t)\). Applying the strong maximum principle to \(U_\Delta^{(b_t)}-U_\Delta^{(0)}\) on \(\Omega_0\) (zero on \(\partial\Omega_0\setminus(-b_t,b_t)\) and \(<0\) on \((-b_t,b_t)\)) proves the second claim.
+
+(3) Put \(b=b_t\), \(\ell=\log\sinh(\pi b)\), \(R=\sqrt{b^2+\Delta}\). From \(\operatorname{arsinh}z\ge\log(2z)\) and \(2\cosh s\ge e^s\), \(x(s;b)\ge\max(b,(s+\ell)/\pi)\). Integrating the constant bound on \([0,\pi b-\ell]\) and \(\int_b^\infty(1-x/\sqrt{x^2+\Delta})\,dx=R-b\) in \eqref{isl:eq-F21} gives
+\[
+ \frac{3\pi}{2} C_1(b,\Delta)
+ \le 2\ell+(\pi b-\ell)(1-b/R)+\pi(R-b)
+ =(1+b/R)\log\!\left(\frac{(1-e^{-2\pi b})e^{\pi R}}{2}\right).
+\]
+By Cauchy--Schwarz, \(b+R\le\sqrt{4b^2+2\Delta}\le\frac12\). With \(y=e^{-\pi b}\), the log argument is \(\le\frac12 e^{\pi/2}(y-y^3)\le e^{\pi/2}/(3\sqrt3)<1\) (since \(\pi/2<8/5\) and \(e^{8/5}<5<3\sqrt3\) by the degree-5 Taylor bound), giving a uniform strict bound. \(\square\)
+
+\subsection{Weighted Poisson--Jensen estimate}\label{isl:F4}
+
+The reusable estimates are as follows. Write \(\mu_+=\nu_V+B_{\rm eff}\) and \(M[\Phi]=\int|\Phi|\,d\mu_+\) for the positive majorant of the signed Liouville reference (\ref{spinnotes:L2}), and let \(H^{(8,N,\mu)}_{\Phi,j}\) be the \((N,\mu)\)-step difference \eqref{eq:L2} of \ref{spinnotes:L1} (its second step is called \(\mu\) here, since \(M\) is a multiplier in Sections~\ref{isl:multipliers} and~\ref{spinnotes:Ksec}).
+
+Let \(N,\mu\ge1\) with \(N+\mu\le a\), \(j,\ell\in\mathbb Z_{\ge0}\), \(\Delta=j/(2a)\le1\), \(B(x)=x^2+\Delta+\ell/(2a)\), and let \(0<b_t\) be such that \(t_L=2aB(x)\ge c_0a\) for \(x\ge b_t\), with \(c_0>0\) fixed and \(a\ge a_0(c_0)\).
+Set \(w_0(x)=\min(1,x^2)/(1+x)\).
+For every integer shift \(\ell\ge0\) and every \(\Phi\in\overline{\mathcal A}_{\rm spin}\), the weighted slit norm satisfies \begin{equation}
+\int_{b_t}^\infty \bigl|H^{(8,N,\mu)}_{\Phi,j+\ell}(x)\bigr| w_0(x)
+e^{4\pi a(\sqrt{B(x)}+x)}\,dx
+\le C a(1+\sqrt{\ell/a})\, M[\Phi] \label{isl:eq-F29}
+\end{equation} with \(C\) absolute. Indeed, each of the eight terms evaluates \(\Phi\) at \(t_L=2aB(x)+r_L\), \(t_R=2ax^2+r_R\) (\(r_L,r_R\in\{0,N,\mu,N+\mu\}\)) on the integer-spin row \(J=j+\ell+r_L-r_R\) of \(\Omega_0^{\mathbb Z}\). Since \(t_L\ge1\), \ref{spinnotes:L2}(1) and Section~\ref{isl:I2}(1) give \(\rho_V\sqrt{E^2-J^2}\ge D_a(2t_L)D_a(2t_R)\ge c\,a^{-1}\min(1,2t_R)\,e^{4\pi a(\sqrt{B(x)}+x)}\) (the shifts only increase the Cardy exponent), with Jacobian \(dE/\sqrt{E^2-J^2} = 2x\,dx/(\sqrt{B(x)+r_L/(2a)}\sqrt{x^2+r_R/(2a)})\). Because \(r_R\le a\), \(x\min(1,4ax^2+2r_R)/\sqrt{x^2+r_R/(2a)}\ge c\min(1,x^2)\) (splitting \(r_R=0\) vs \(r_R\ge1\)), while \(\sqrt{B(x)+r_L/(2a)}\le C(1+x)(1+\sqrt{\ell/a})\) (as \(\Delta\le1\), \(r_L\le a\)). Hence \(w_0(x)e^{4\pi a(\sqrt{B(x)}+x)}dx\le C a(1+\sqrt{\ell/a})\,d\mu_+\) on the row, giving \eqref{isl:eq-F29}.
+
+\emph{Poisson--Jensen with the weighted slit norm.}
+Let $0\le b_t\le B_0$ and let $h$ be even, real-symmetric and
+holomorphic on $\Omega_{b_t}$, with continuous boundary values
+on bounded parts. Assume $\log^+|h|=O(1+R)$ on the vertical
+end-caps $\operatorname{Re} b=\pm R$; the constant may depend on $h$.
+Suppose
+\begin{equation}
+ \int_{b_t}^{\infty}|h(x+i0)|w(x)e^{a(12L_\Delta(x)-S(x))}\,dx\le B_s,
+ \qquad
+ |h(u+i/2)|\le B_e(1+u)^p e^{aE(u)} ,
+\end{equation}
+where $w(x)=\min(1,x^2)/(1+x)^{1+q}$, $p,q\ge0$ are fixed,
+and $S,E$ have at most linear growth. For $\zeta=\zeta_{b_t}(b)$ put
+$X=\operatorname{Re}\zeta>0$ and let $m$ be the harmonic mass of the
+slits at $b$. For $|\zeta|\le Z$ there are constants $C,P$ depending
+only on $B_0,Z,p,q$ such that
+\begin{equation}
+ |h(b)|\le C(1+X^{-1})^P B_s^m B_e^{1-m}e^{aV(b)} .
+ \label{isl:eq-F29a}
+\end{equation}
+Here $V$ extends $-12L_\Delta+S$ from the slit faces and $E$
+from the strip edges by harmonic measure. At $b_t=0$, use the
+upper half-strip $\{0<\operatorname{Im}b<\frac12\}$ with the chart $\zeta_0(b)=-i\tanh(\pi b)$, which maps it onto
+$\operatorname{Re}\zeta>0$ (the half-line $[0,\infty)$ to $-i[0,1)$ and the edge $\operatorname{Im}b=\frac12$, $\operatorname{Re}b>0$, to $-i(1,\infty)$), and reflection.
+
+\emph{Proof of \eqref{isl:eq-F29a}.} Fold the right half-plane harmonic measure onto the positive slit and upper edge by symmetry. On the slit ($v(x)=\sqrt{\sinh^2(\pi x)-\sinh^2(\pi b_t)}/\cosh(\pi x)$), the folded density $d_s$ is at most $2v'(x)/(\pi X)$ (the sum of the two slit-face Poisson kernels); since $v'=\pi(1-v^2)\tanh(\pi x)/v$ and $v^2\gtrsim x(x-b_t)$ on bounded intervals, $v'(x)\le C(x-b_t)^{-1/2}$ near $b_t$ and $\le Ce^{-2\pi x}$ at $\infty$ uniformly in $b_t$, giving $\|d_s\|_{3/2}\le CX^{-1}$. On the edge ($\pm i/s(u)$, $s(u)=\sinh(\pi u)/\sqrt{1+\sinh^2(\pi b_t)+\sinh^2(\pi u)}$), the $s$-density is $\le C_Z(1+X^{-1})$ (absorbing $s^{-2}$ for small $s$ and using $|\zeta\mp i/s|\ge X$ otherwise), and $s'(u)=O(e^{-2\pi u})$ gives exponential decay. Hence the slit mass on $x<e^{-r}$ is $\le\min(1,CX^{-1}e^{-r/2})$ and each tail ($x>r$ or $u>r$) has mass $\le\min(1,C_Z(1+X^{-1})e^{-2\pi r})$, so $|\log w(x)|$ and $\log(1+u)$ integrate to $O(1+\log(1+X^{-1}))$. For $f=|h|w e^{a(12L_\Delta-S)}$, Jensen on $f^{1/3}$ and Hölder give $\int\log f\,d\omega_s\le m\log B_s+3m\log(\|d_s\|_{3/2}/m)$, with $O(1+\log(1+X^{-1}))$ entropy since $-m\log m$ is bounded. Applying this on the truncated strip (where the slit/edge measures increase to the full ones and the end-cap has harmonic mass $O_b(e^{-\pi R})$ by comparison with the unslit strip) and sending $R\to\infty$ proves \eqref{isl:eq-F29a}.
+
+\subsection{Virasoro lower bound and common-shift tail}\label{isl:I2}
+The signed Liouville reference measure $\mu_{\rm ref}$ of \ref{spinnotes:L2} is built from the Poincar\'e sum $P[f_{\rm vac}^{(a)}-f_{\rm vac}^{(0)}]$ of a difference of Virasoro vacua and a Narain integral. This subsection records the two elementary estimates on the Virasoro part that Section~\ref{spinnotes:Lsec} uses: the lower bound for the $c=1$ density, and the common-shift bound for the $c\ge2$ tail.
+
+The first estimate below is a two-sided bound for the $c=1$ density, the second a uniform bound for the part of the Poincar\'e sum coming from cosets with lower-left entry $c\ge2$. Both are proved at the end of the subsection.
+\begin{enumerate}
+\item \textbf{(Virasoro lower bound.)} For $a\ge4$ and $u>0$ put $D_a(u):=\cosh(2\pi\sqrt{au})-\cosh(2\pi\sqrt{(a-2)u})=\int_{2\pi\sqrt{(a-2)u}}^{2\pi\sqrt{au}}\sinh x\,dx$. Then \begin{equation}
+c_6\,a^{-1/2}\min(1,u)\,e^{2\pi\sqrt{au}}\ \le\ D_a(u)\ \le\ 4\pi^2u\,e^{2\pi\sqrt{au}}\qquad(\forall u>0,\ a\ge4).
+\end{equation}
+\item \textbf{(Common-shift tail.)} Let $0\le m<a/2$, interpret $f_{\rm vac}^{(0)}$ by \eqref{isl:eq-F1} at $\mu=0$, and let $\rho^{(c\ge2)}$ be the density of the $c\ge2$ part of the Poincar\'e sum $P[f_{\rm vac}^{(a)}-f_{\rm vac}^{(2m)}]$ (the cosets with lower-left entry $c\ge2$, in the notation of Section~\ref{isl:F1}). Then for all $E>|J|$, with $t_{L,R}=\frac{E\pm J}{2}$, \begin{equation}
+\bigl|\rho^{(c \ge 2)}(E, J)\bigr| \;\le\; \frac{32\pi^2(\pi^2/6 - 1)\,a E}{\sqrt{E^2 - J^2}}\,\exp\!\Bigl(\pi\sqrt{2 a}\bigl(\sqrt{t_L} + \sqrt{t_R}\bigr)\Bigr). \label{isl:eq-F20}
+\end{equation}
+\end{enumerate}
+
+\par\emph{Proof.} (1) With $x=2\pi\sqrt{au}$, $y=2\pi\sqrt{(a-2)u}$, we have $D_a(u)=\frac12 e^x(1-e^{-(x-y)})(1-e^{-(x+y)})$ with $x-y\ge2\pi\sqrt{u/a}$ and $x+y\ge2\pi\sqrt{au}$. Applying $1-e^{-v}\ge(1-e^{-1})\min(1,v)$ and $\min(1,\sqrt{u/a})\min(1,\sqrt{au})\ge a^{-1/2}\min(1,u)$ gives the lower bound; the upper bound is Section~\ref{isl:F1}(2) for the shift from $C_1(-a/2,u/2)$ to $C_1(1-a/2,u/2)$.
+
+(2) For each $(\epsilon_L,\epsilon_R)\in\{0,1\}^2$, the two vacuum levels give chiral parameters $A_i=-a/2+\epsilon_i$ and $A_i+s$ ($s=a/2-m>0$) with fixed spin and Kloosterman sum. Section~\ref{isl:F1}(1) applies to this common shift $s>0$ (using $1-e^{-4\pi sy'}$ and all real seed parameters; $C_c(A_i+s,t_i)$ is a cosine when $A_i+s\ge0$). Since $A_i\ge-a/2$, the derivative bound of Section~\ref{isl:F1}(2) bounds each factor's change by $(8\pi^2 st_i/c^2)e^{2Y_i/c}$ and the product difference by $(4\pi^2 aE/c^2)e^{2(Y_L+Y_R)/c}$; multiplying by $2|S|/(c\sqrt{E^2-J^2})$ and summing over $(\epsilon_L,\epsilon_R)$ and $c\ge2$ yields \eqref{isl:eq-F20}. $\square$

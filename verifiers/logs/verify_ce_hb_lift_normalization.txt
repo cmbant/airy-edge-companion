@@ -1,0 +1,1 @@
+exact seed mass, odd-origin cancellation, and equality of CE origin values

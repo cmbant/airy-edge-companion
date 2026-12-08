@@ -1,0 +1,794 @@
+\providecommand{\Rl}{\operatorname{Re}}
+\providecommand{\Impart}{\operatorname{Im}}
+\providecommand{\eps}{\varepsilon}
+
+\section{The constant terms of the Hankel thresholds: proof of the five-term lower bound}\label{sec:ct-proofs}
+
+This section proves the lower bound in \mainref{thm:ct-lower}; the statement is in Section~\mainref{sec:ct-lower} of the article.
+The proof is by contradiction at the first Airy node.
+
+Suppose that $f$ is feasible at a threshold below the five-term expression by more than $Kc^{-1}$.
+Section~\ref{ct:sec2} builds an outer function on the Mellin strip, whose boundary phase has the Taylor coefficients $\theta_1^\varepsilon,\theta_3^\varepsilon$ at the fold,
+and from it an exact linear identity for the mass $dm$ of $f$.
+Section~\ref{ct:sec3} gives the expansion of its kernel in the Airy window, where the phase shift produces the constants $c_0^{\varepsilon}$ and $d_2^{*,\varepsilon}$,
+and an oscillatory expansion in the outer band.
+Section~\ref{ct:sec4} bounds the window and band moments at the top radius $R_J$ by a one-radius bootstrap and selects good Airy circles, which turns the identity into an equation for the node sum at the first Airy node.
+The oscillation of the outer band has a favourable sign by a positivity inequality for the Boas kernel (Section~\ref{ct:sec5}), proved from the exact modular identity of the Hankel transform in the far tail
+and by exact-phase Fej\'er positivity and a partial Fourier-contour shift on the Mellin strip elsewhere.
+Section~\ref{ct:sec5} then combines the pieces. Throughout $c$ is real, $\varepsilon\in\{+1,-1\}$ and $A=|a_1|/\beta_1$.
+
+We write $m(t)=\log\frac{\pi t/2}{\tanh(\pi t/2)}$ as in \mainref{mat:T4}, and use the boundary-phase coefficients
+\begin{equation}\label{ct:theta1}
+ \theta_1^-:=-3\log2+I_0=\pi^2c_0^{-},
+ \qquad
+ \theta_1^+:=\theta_1^--\pi=\pi^2c_0^{+},
+\end{equation}
+\begin{equation}\label{ct:theta3}
+ \theta_3^-:=\tfrac12\zeta(3)+c_{3,\mathrm{mp}},
+ \qquad
+ \theta_3^+:=\theta_3^-+\frac{\pi^3}{6},
+\end{equation}
+with $I_0$ and $c_0^{\pm}$ as in (\mainref{eq:ct-I0})--(\mainref{eq:ct-kappa}), and $c_{3,\mathrm{mp}}:=\frac\pi6\int_0^\infty\bigl(\frac{d^2}{dt^2}\log\frac{m'(t)}{t}+\frac{7\pi^2}{30}\bigr)\frac{\cosh\pi t}{\sinh^2\pi t}\,dt$, so that \eqref{ct:theta3} is (\mainref{eq:ct-theta3}).
+In this notation $d_2^{*,\varepsilon}=A\bigl(\theta_1^\varepsilon+\frac{12}{\pi^2}\theta_3^\varepsilon\bigr)$ by (\mainref{eq:ct-d2}), since $\theta_1^\varepsilon=\pi^2c_0^{\varepsilon}$.
+The constants $c_0$ and $C$ in \mainref{thm:ct-lower} and in the lemmas below are not effective: the proofs assert their existence and do not evaluate them.
+
+\subsection{Mellin-strip outer function, Binet decay, and Cauchy duality}\label{ct:sec2}
+
+Recall from \mainref{gt:7.4}, \mainref{mat:T2} and \mainref{u1cl:rep} that for $f\in\mathcal A_c^\varepsilon$ with $M[f]=\int_0^\infty|f|\rho_0=1$ and signed measure $dm(\xi):=c(f\rho_0)(c\xi)\,d\xi$ ($\int_0^\infty|dm|=1$), the normalized Mellin multiplier $\widetilde W_c(\zeta):=e^{-c\mathcal H(\zeta)}\widetilde M_f(c(1-\zeta))$ is holomorphic on $S:=\{0<\Rl\zeta<1\}$, continuous on $\overline S$, real-symmetric ($\widetilde W_c(\bar\zeta)=\overline{\widetilde W_c(\zeta)}$), obeys strip reflection $\widetilde W_c(1-\zeta)=\varepsilon\widetilde W_c(\zeta)$, satisfies $|\widetilde W_c(\sigma+i\tau)|\le C(1+\tau^2)^{1/4}$ uniformly on $\overline S$, and has the boundary representation
+\begin{equation}\label{ct:Wc-rep}
+ \widetilde W_c(i\tau) = (1-i\tau)^{1/2}e^{-B_c(i\tau)}\int_0^\infty e^{-ic\PhiPh(\tau;\xi)}\,dm(\xi)
+ \qquad (\tau\in\R),
+\end{equation}
+where $\PhiPh(\tau;\xi):=\tau\log(\pi^2\xi)-\int_0^\tau m(u)\,du$, $m(u):=\log\frac{\pi u/2}{\tanh(\pi u/2)}$, $m'(u)=\frac1u-\frac{\pi}{\sinh(\pi u)}>0$ for $u>0$, and $B_c(\zeta)=B_{\mathrm{Bin}}(c(1-\zeta))-B_{\mathrm{Bin}}(c)$ is the Binet remainder of \mainref{mat:T1}. Note also that by feasibility,
+\begin{equation}\label{ct:gvac-def}
+ g_{\mathrm{vac}} := -2\pi\int_0^\infty dm(\xi) = -2\pi\int_0^\infty f(\Delta)\rho_0(\Delta)\,d\Delta = -2\pi\varepsilon f(0) \ge 0.
+\end{equation}
+
+\begin{result}[Mellin-strip outer function $G_\varepsilon$, analyticity, and exact phase coefficients]{Proposition}\label{ct:outer}
+Let $u_r(t):=\frac12\log\!\left(\frac{6}{\pi^2}\frac{m'(|t|)}{|t|(1+t^2)}\right)$ for $t\in\R$ ($u_r(0)=0$). Define on $S=\{0<\Rl\zeta<1\}$:
+\begin{equation}\label{ct:Gdef}
+ h(\zeta):=\int_{-\infty}^\infty \frac{u_r(t)}{\sin(\pi(\zeta-it))}\,dt,
+ \qquad
+ G_-(\zeta):=\zeta^{1/2}(1-\zeta)^{1/2}e^{h(\zeta)},
+ \qquad
+ G_+(\zeta):=b_{1/2}(\zeta)\,G_-(\zeta),
+\end{equation}
+with principal square roots and strip Blaschke factor $b_{1/2}(\zeta):=\tan(\frac\pi4-\frac{\pi\zeta}{2})$. Then:
+\begin{enumerate}
+\item[(1)] \emph{(Analyticity, parity, and boundary modulus.)} $G_\varepsilon$ is holomorphic on $S$, continuous on $\overline S$, real-symmetric ($G_\varepsilon(\bar\zeta)=\overline{G_\varepsilon(\zeta)}$), satisfies the opposite strip parity $G_\varepsilon(1-\zeta)=-\varepsilon G_\varepsilon(\zeta)$, and has boundary modulus
+\begin{equation}\label{ct:Gmod}
+ |G_\varepsilon(i\tau)| = |G_\varepsilon(1+i\tau)|
+ = \sqrt{\frac{6}{\pi^2}\,\frac{m'(|\tau|)}{\sqrt{1+\tau^2}}}
+ \qquad (\tau\in\R),
+\end{equation}
+with $|G_\varepsilon(\sigma+i\tau)|\le C(1+|\tau|)^{-1}$ uniformly on $\overline S$.
+\item[(2)] \emph{(Boundary phase, analytic continuation at $0$, and exact Taylor coefficients.)} Write $G_\varepsilon(i\tau)(1-i\tau)^{1/2}=\sqrt{\frac{6}{\pi^2}m'(\tau)}\,e^{i(\frac\pi4+\theta_\varepsilon(\tau))}$ for $\tau>0$. Then $\theta_\varepsilon$ extends to an odd $C^\infty$ function on $\R$ that is holomorphic on the disc $|\tau|<\frac12$:
+\begin{equation}\label{ct:theta-form}
+ \theta_-(\tau) = \Impart h(i\tau) - \arctan\tau,
+ \qquad
+ \theta_+(\tau) = \theta_-(\tau) - 2\arctan\!\bigl(\tanh(\tfrac{\pi\tau}{2})\bigr)
+ \qquad (\tau\in\R),
+\end{equation}
+with Taylor expansion $\theta_\varepsilon(\tau)=\theta_1^\varepsilon\tau+\theta_3^\varepsilon\tau^3+O(\tau^5)$, where $\theta_1^\pm,\theta_3^\pm$ are given by \eqref{ct:theta1}--\eqref{ct:theta3}. Moreover $c_{3,h}=\frac12\zeta(3)-\frac13+c_{3,\mathrm{mp}}$, where $c_{3,\mathrm{mp}}=\frac{\pi}{6}\int_0^\infty\bigl(\frac{d^2}{dt^2}\log\frac{m'(t)}{t}+\frac{7\pi^2}{30}\bigr)\frac{\cosh(\pi t)}{\sinh^2(\pi t)}\,dt$.
+\item[(3)] \emph{(Large-$\tau$ asymptotics and derivative bounds.)} As $\tau\to+\infty$, $\theta_-(\tau)=-\frac\pi2+O((1+\tau^2)e^{-\pi\tau})$ and $\theta_+(\tau)=-\pi+O((1+\tau^2)e^{-\pi\tau})$; moreover for every integer $j\ge 1$, $|\theta_\varepsilon^{(j)}(\tau)|\le C_j(1+\tau^2)e^{-\pi|\tau|}$ for $|\tau|\ge 1$, and $|\theta_\varepsilon^{(j)}(\tau)|\le C_j'(1+|\tau|)^{-j-1}$ for all $\tau\in\R$.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) Since $m'(t)=\frac{\pi^2}{6}t(1-\frac{7\pi^2}{60}t^2+O(t^4))$ as $t\to 0$ and $m'(t)=t^{-1}+O(e^{-\pi t})$ as $t\to\infty$, $u_r$ is even, $C^\infty$ on $\R$, satisfies $u_r(t)=u_2 t^2+O(t^4)$ ($u_2=-\frac12-\frac{7\pi^2}{120}$), and $u_r(t)=-2\log|t|+\frac12\log\frac{6}{\pi^2}+O(t^{-2})$ as $|t|\to\infty$. Moreover, by \mainref{mat:T4}(f)(M2), $m'(t)/t\le\frac{\pi^2}{6}(1+t^2)^{-1}$ for all $t>0$, so
+\begin{equation}
+ u_r(t) \le -\log(1+t^2) \le 0 \qquad (\forall t\in\R).
+\end{equation}
+Because
+\begin{equation}
+ \Rl\frac{1}{\sin(\pi(x+i(y-t)))}
+ = \frac{\sin(\pi x)\cosh(\pi(y-t))}{\sinh^2(\pi(y-t))+\sin^2(\pi x)} > 0
+ \qquad (x\in(0,1))
+\end{equation}
+is the even strip Poisson kernel (integrating to $1$ over $t\in\R$ via $v=\sinh(\pi(y-t))$), $h(\zeta)$ is holomorphic on $S$, satisfies $h(1-\zeta)=h(\zeta)$ and $h(\bar\zeta)=\overline{h(\zeta)}$, and has boundary real part $\Rl h(it)=\Rl h(1+it)=u_r(t)$ on both edges. Since $u_r\le 0$ everywhere and for $|\tau|\ge 2$ the strip Poisson kernel places mass $1-O(e^{-\pi|\tau|/2})$ on $|t-\tau|\le|\tau|/2$ (where $u_r(t)\le -\log(1+\tau^2/4)$), we obtain directly $\Rl h(\sigma+i\tau)\le -2\log(1+|\tau|)+C$ uniformly on $\overline S$ (this upper bound, with the matching lower bound, is what \ref{uct:outer-growth} uses to control $e^{-h}$ and $G_\varepsilon^{-1}$). Multiplying $e^{h(\zeta)}$ by $\zeta^{1/2}(1-\zeta)^{1/2}$ (which is even, real-symmetric, has modulus $|t|^{1/2}(1+t^2)^{1/4}$ on both edges and modulus $\le 1+|\tau|$ on $\overline S$) gives \eqref{ct:Gmod} and $|G_-(\sigma+i\tau)|\le C(1+|\tau|)^{-1}$ on $\overline S$. Since $b_{1/2}(\zeta)=\tan(\frac\pi4-\frac{\pi\zeta}{2})$ satisfies $b_{1/2}(1-\zeta)=-b_{1/2}(\zeta)$, $|b_{1/2}(\zeta)|\le 1$ on $\overline S$ (by the maximum principle, as $b_{1/2}$ is bounded on $\overline S$ and unimodular on $\partial S$: $b_{1/2}(i\tau)=\frac{1-i\tanh(\pi\tau/2)}{1+i\tanh(\pi\tau/2)}=e^{-2i\arctan(\tanh(\pi\tau/2))}$), $G_+=b_{1/2}G_-$ is odd, shares the boundary modulus \eqref{ct:Gmod}, and satisfies $|G_+(\sigma+i\tau)|\le C(1+|\tau|)^{-1}$ on $\overline S$.
+
+(2) \emph{Analytic continuation at $0$:} Write $\frac{6}{\pi^2}\frac{m'(z)}{z(1+z^2)}=\frac{6(\sinh(\pi z)-\pi z)}{(\pi z)^3}\cdot\frac{\pi z}{\sinh(\pi z)}\cdot\frac{1}{1+z^2}$. On $|z|\le\frac12$ ($|\pi z|\le\frac\pi2$), we have $|\frac{\sinh(\pi z)}{\pi z}-1|\le\frac{\sinh(\pi/2)}{\pi/2}-1<0.47$, $|\frac{6(\sinh(\pi z)-\pi z)}{(\pi z)^3}-1|\le\frac{6(\sinh(\pi/2)-\pi/2)}{(\pi/2)^3}-1<0.14$, and $|z^2|\le\frac14$, so each of the three factors (the middle one being the reciprocal of a number with positive real part) has positive real part and a holomorphic principal logarithm; $u_r(z)$, half the sum of the three logarithms, therefore extends holomorphically to $|z|\le\frac12$. For $\zeta\in S$ with $|\zeta|<\frac12$, the zeros of $\sin(\pi(\zeta-it))$ in $|t|\le\frac12$ occur only at $t=-i\zeta$, which lies in $\{\Impart t<0\}$. Splitting $h(\zeta)=\int_{|t|\ge 1/2}+\int_{-1/2}^{1/2}$ and deforming $[-1/2,1/2]$ to the upper semicircle $\gamma_+:=\{t=\frac12 e^{i\phi}:\phi\in[\pi,0]\}$ (crossing no poles for $\Rl\zeta>0$) yields
+\begin{equation}
+ h(\zeta) = \int_{|t|\ge 1/2}\frac{u_r(t)}{\sin(\pi(\zeta-it))}\,dt
+ + \int_{\gamma_+}\frac{u_r(t)}{\sin(\pi(\zeta-it))}\,dt,
+\end{equation}
+which defines a holomorphic continuation of $h$ to the entire disc $|\zeta|<\frac12$. On $\zeta=i\tau$ ($\tau>0$), $\arg(\zeta^{1/2}(1-\zeta))=\frac\pi4-\arctan\tau$, giving \eqref{ct:theta-form}. By real-symmetry, $\Impart h(i\tau)=\frac{h(i\tau)-h(-i\tau)}{2i}$ and $\arctan\tau=\frac{1}{2i}\log\frac{1+i\tau}{1-i\tau}$ are odd and holomorphic on $|\tau|<\frac12$. Since $b_{1/2}(i\tau)=\tan(\frac\pi4-i\frac{\pi\tau}{2})$ is zero-free and pole-free on $|\tau|<\frac12$ (its nearest zeros/poles are at $\tau=\pm\frac i2$), $-2\arctan(\tanh(\frac{\pi\tau}{2}))=-i\log b_{1/2}(i\tau)$ is also odd and holomorphic on $|\tau|<\frac12$; thus both $\theta_-$ and $\theta_+$ extend to odd holomorphic functions on $|\tau|<\frac12$.
+
+\emph{Exact Taylor coefficients:} Expanding $\frac{1}{\sin(\pi(\zeta-it))}=\frac{i}{\sinh(\pi t)}+\frac{\pi\cosh(\pi t)}{\sinh^2(\pi t)}\zeta+O(\zeta^2)$ and using that $u_r$ is even with $u_r(t)=O(t^2)$ at $0$ gives
+\begin{equation}
+ h'(0) = 2\pi\int_0^\infty u_r(t)\frac{\cosh(\pi t)}{\sinh^2(\pi t)}\,dt
+ = a_{\mathrm{mp}} + a_{1t2},
+\end{equation}
+where
+\begin{equation}
+ a_{\mathrm{mp}} := \pi\int_0^\infty \log\!\left(\frac{6}{\pi^2}\frac{m'(t)}{t}\right)\frac{\cosh(\pi t)}{\sinh^2(\pi t)}\,dt,
+ \qquad
+ a_{1t2} := -\pi\int_0^\infty \log(1+t^2)\frac{\cosh(\pi t)}{\sinh^2(\pi t)}\,dt.
+\end{equation}
+We evaluate both integrals explicitly:
+\begin{itemize}
+\item \emph{Evaluation of $a_{\mathrm{mp}}$:} Substituting $y=\pi t$, write $\frac{6}{\pi^2}\frac{m'(t)}{t}=\frac{6(\sinh y-y)}{y^3}\cdot\frac{y}{\sinh y}$, so $a_{\mathrm{mp}}=I_0+J_1$ with $J_1:=\int_0^\infty\log(\frac{y}{\sinh y})\frac{\cosh y}{\sinh^2 y}\,dy$. Integrating by parts with $f(y)=\log(y/\sinh y)$ ($f(y)=O(y^2)$ at $0$) gives
+\begin{equation}
+ \begin{aligned}
+ J_1 &= \int_0^\infty \left(\frac{1}{y}-\coth y\right)\frac{dy}{\sinh y}\\
+ &= \int_0^\infty\left[\frac{1}{y\sinh y}-\frac{1}{y^2}+\frac{d}{dy}\left(\frac{1}{\sinh y}-\frac{1}{y}\right)\right]dy
+ = \int_0^\infty\frac{1}{y}\left(\frac{1}{\sinh y}-\frac{1}{y}\right)dy.
+ \end{aligned}
+\end{equation}
+Using $\frac{1}{\sinh y}=\coth\frac{y}{2}-\coth y$ and $F(u):=\coth u-\frac{1}{u}$ ($F(0)=0$, $F(\infty)=1$), the integrand equals $\frac{1}{y}(F(y/2)-F(y))$, so Frullani's theorem yields $J_1=(F(\infty)-F(0))\log\frac12=-\log 2$, whence $a_{\mathrm{mp}}=-\log 2+I_0$.
+\item \emph{Evaluation of $a_{1t2}$:} Integrating by parts once gives $a_{1t2}=-\int_0^\infty\frac{2t}{(1+t^2)\sinh(\pi t)}\,dt$. Substituting the Mittag-Leffler series $\frac{\pi}{\sinh(\pi t)}=\frac{1}{t}+2t\sum_{n=1}^\infty\frac{(-1)^n}{t^2+n^2}$ and integrating termwise (justified by dominated convergence on partial sums, since the alternating partial sums are bounded in magnitude by $\frac{1}{t^2+1}$), the $n=0$ term is $\frac{2}{\pi}\int_0^\infty\frac{dt}{1+t^2}=1$ and each $n\ge 1$ term is
+\begin{equation}
+ \frac{4}{\pi}(-1)^n\int_0^\infty\frac{t^2}{(1+t^2)(t^2+n^2)}\,dt
+ = \frac{4}{\pi}(-1)^n\cdot\frac{\pi}{2(n+1)}
+ = \frac{2(-1)^n}{n+1}.
+\end{equation}
+Summing gives $\int_0^\infty\frac{2t}{(1+t^2)\sinh(\pi t)}\,dt = 1 + 2\sum_{n=1}^\infty\frac{(-1)^n}{n+1}=2\log 2-1$, hence $a_{1t2}=1-2\log 2$.
+\end{itemize}
+Therefore $h'(0)=a_{\mathrm{mp}}+a_{1t2}=1-3\log 2+I_0$, and since $\theta_-(\tau)=\Impart h(i\tau)-\arctan\tau=(h'(0)-1)\tau+O(\tau^3)$, we obtain $\theta_1^-=-3\log 2+I_0$. For $\varepsilon=+1$, $-2\arctan(\tanh(\frac{\pi\tau}{2}))=-\pi\tau+\frac{\pi^3}{6}\tau^3+O(\tau^5)$, giving $\theta_1^+=\theta_1^--\pi$ and $\theta_3^+=\theta_3^-+\frac{\pi^3}{6}$.
+
+For the cubic coefficient $c_{3,h}:=-\frac{1}{6}h'''(0)$ of $\Impart h(i\tau)=h'(0)\tau+c_{3,h}\tau^3+O(\tau^5)$, differentiating $h(\zeta)=\int_\R u_r(t)\csc(\pi(\zeta-it))\,dt$ twice via $\partial_\zeta\csc(\pi(\zeta-it))=i\partial_t\csc(\pi(\zeta-it))$ and integrating by parts twice gives $h''(\zeta)=-\int_\R u_r''(t)\csc(\pi(\zeta-it))\,dt$. Subtracting the constant $u_r''(0)$ (whose integral against the strip kernel is constant and vanishes upon differentiating) yields
+\begin{equation}
+ c_{3,h} = -\frac{h'''(0)}{6} = \frac{\pi}{3}\int_0^\infty \bigl(u_r''(t)-u_r''(0)\bigr)\frac{\cosh(\pi t)}{\sinh^2(\pi t)}\,dt.
+\end{equation}
+For the $-\frac12\log(1+t^2)$ summand, $u_{1t2}'''(t)=\frac{6t-2t^3}{(1+t^2)^3}$; integrating by parts once and applying the same Mittag-Leffler series gives $c_{3,1t2}=\frac{1}{3\pi}\int_0^\infty\frac{6-2t^2}{(1+t^2)^3}\,dt+\frac{2}{3\pi}\sum_{n=1}^\infty(-1)^n\int_0^\infty\frac{t^2(6-2t^2)}{(1+t^2)^3(t^2+n^2)}\,dt=\frac13+\frac23\sum_{n=1}^\infty\frac{(-1)^n}{(n+1)^3}=\frac13+\frac23(\frac34\zeta(3)-1)=\frac12\zeta(3)-\frac13$. Thus $\theta_3^-=c_{3,h}+\frac13=\frac12\zeta(3)+c_{3,\mathrm{mp}}$.
+
+(3) Define $\tilde u(t):=\frac12\log\!\left(1-\frac{\pi|t|}{\sinh(\pi|t|)}\right)$ for $t\in\R\setminus\{0\}$; then $\tilde u$ is even, integrable on $\R$ (with $\tilde u(t)=\log|t|+\frac12\log\frac{\pi^2}{6}+O(t^2)$ near $0$), and satisfies $|\tilde u^{(k)}(t)|\le C_k(1+|t|)e^{-\pi|t|}$ for all $|t|\ge\frac12$ and every integer $k\ge 0$. Set $\tilde h(\zeta):=\int_\R \frac{\tilde u(t)}{\sin(\pi(\zeta-it))}\,dt$ on $S$. On both edges $\Rl\zeta\in\{0,1\}$, $\tilde u(t)-u_r(t)=\frac12\log(\frac{\pi^2}{6}t^2(1+t^2))=\Rl\log(\sqrt{\frac{\pi^2}{6}}\zeta(1-\zeta))$. The strip Poisson representation applies to the real part of
+$\log(\sqrt{\frac{\pi^2}{6}}(\zeta+\delta)(1+\delta-\zeta))$ for $\delta>0$:
+its boundary values are continuous and its growth is logarithmic.
+Let $\delta\downarrow0$; dominated convergence in the Poisson integral
+is valid since the edge logarithms are bounded by
+$C(1+|\log|t||+\log(1+|t|))$ for $0<\delta\le1$, an integrable
+majorant against the kernel at any interior point.
+Thus $\tilde h-h$ and $\log(\sqrt{\frac{\pi^2}{6}}\zeta(1-\zeta))$
+have the same real part; real symmetry fixes the imaginary constant.
+It follows that
+\begin{equation}
+ G_-(\zeta) = \sqrt{\frac{6}{\pi^2}}\,\zeta^{-1/2}(1-\zeta)^{-1/2}\,e^{\tilde h(\zeta)}
+ \qquad (\zeta\in S).
+\end{equation}
+Multiplying by $(1-\zeta)^{1/2}$ cancels $(1-\zeta)^{-1/2}$ identically, giving $G_-(i\tau)(1-i\tau)^{1/2}=\sqrt{\frac{6}{\pi^2}}\,\tau^{-1/2}e^{-i\pi/4}e^{\tilde h(i\tau)}$ for $\tau>0$. Comparing arguments with $\sqrt{\frac{6}{\pi^2}m'(\tau)}\,e^{i(\frac\pi4+\theta_-(\tau))}$ and taking the boundary imaginary part $\Impart\frac{1}{\sin(\pi(i\tau-it))}=-\mathrm{p.v.}\frac{1}{\sinh(\pi(\tau-t))}=\mathrm{p.v.}\frac{1}{\sinh(\pi(t-\tau))}$ yields
+\begin{equation}
+ \theta_-(\tau) = -\frac{\pi}{2} + \Impart\tilde h(i\tau)
+ = -\frac{\pi}{2} + \mathrm{p.v.}\int_{-\infty}^\infty\frac{\tilde u(t)}{\sinh(\pi(t-\tau))}\,dt.
+\end{equation}
+For $\tau\ge1$, split with a smooth even cutoff $\chi(t-\tau)$
+equal to one for $|t-\tau|\le1/4$ and zero for $|t-\tau|\ge1/2$:
+\begin{itemize}
+\item On the cutoff support (where $t\ge1/2$ and
+$|\tilde u^{(k)}(t)|\le C_k(1+\tau)e^{-\pi\tau}$), write the principal value as
+$\int_0^{1/2}\chi(s)\frac{s}{\sinh(\pi s)}\int_{-1}^1\tilde u'(\tau+\lambda s)\,d\lambda\,ds$ and differentiating $j\ge 0$ times in $\tau$ gives $O_j((1+\tau)e^{-\pi\tau})$.
+\item For the complementary integral, differentiating the smooth kernel
+$(1-\chi(t-\tau))/\sinh(\pi(t-\tau))$ under the integral sign gives
+the bound $C_j e^{-\pi|t-\tau|}$ for every differentiated kernel. The piece $|t|\le\frac12$ ($\tilde u\in L^1([-\frac12,\frac12])$ and $|t-\tau|\ge\tau-\frac12$) is $O_j(e^{-\pi\tau})$. The piece $|t|>\frac12$ is bounded by $C_j\int_{|t|>1/2}(1+|t|)e^{-\pi(|t|+|t-\tau|)}\,dt\le C_j'(1+\tau^2)e^{-\pi\tau}$ (with the $\tau^2$ factor coming from $\int_{1/2}^\tau t\,e^{-\pi t}e^{-\pi(\tau-t)}\,dt\le\frac12\tau^2 e^{-\pi\tau}$).
+\end{itemize}
+Subtracting $2\arctan(\tanh(\frac{\pi\tau}{2}))=\frac\pi2+O(e^{-\pi\tau})$ (whose $j$-th derivative is $O_j(e^{-\pi\tau})$ for $\tau\ge 1$) yields the stated bounds for both $\theta_-$ and $\theta_+$, and smoothness on $[-1,1]$ gives $|\theta_\varepsilon^{(j)}(\tau)|\le C_j'(1+|\tau|)^{-j-1}$ on all of $\R$.
+\end{proof}
+
+\begin{result}[Binet decay along vertical lines and exact Mellin-strip Cauchy duality]{Lemma}\label{ct:dual-id}
+\begin{enumerate}
+\item[(1)] \emph{(Binet vertical-line decay.)} For every $c\ge 2$ and every integer $r\ge 1$, the Binet remainder $B_c(\zeta)=B_{\mathrm{Bin}}(c(1-\zeta))-B_{\mathrm{Bin}}(c)$ obeys
+\begin{equation}\label{ct:binet-decay}
+ \bigl|\partial_\tau^r B_c(i\tau)\bigr| \le \frac{C_r}{c(1+|\tau|)^{r+1}} \qquad (\tau\in\R),
+\end{equation}
+with $C_r$ independent of $c$; moreover, $B_c(i\tau)$ extends holomorphically to $\{\Impart\tau>-1\}$, and on $|\tau|\le\frac12$,
+\begin{equation}\label{ct:binet-small}
+ B_c(i\tau) = \frac{i\tau}{12c(1-i\tau)} + O(c^{-3}|\tau|).
+\end{equation}
+\item[(2)] \emph{(Exact Cauchy duality identity.)} For every $c\ge 2$, $\varepsilon\in\{+1,-1\}$, and $f\in\mathcal A_c^\varepsilon$ with $M[f]=1$ ($dm(\xi)=c(f\rho_0)(c\xi)\,d\xi$), the improper oscillatory integral
+\begin{equation}\label{ct:Keps}
+ K_\varepsilon(\xi;c) := -\sqrt{\frac{\pi c}{12}}\,\Rl\int_0^\infty G_\varepsilon(i\tau)(1-i\tau)^{1/2}e^{-B_c(i\tau)}e^{-ic\PhiPh(\tau;\xi)}\,d\tau
+ \qquad (\xi>0)
+\end{equation}
+converges for every $\xi>0$, obeys the uniform bound $|K_\varepsilon(\xi;c)|\le C\sqrt{c}$ on $(0,\infty)$ (with $C$ independent of $\xi$ and $c$), and satisfies the exact identity
+\begin{equation}\label{ct:dual-eq}
+ \int_0^\infty K_\varepsilon(\xi;c)\,dm(\xi) = 0.
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+(1) Recall from \mainref{mat:T1} that $B_{\mathrm{Bin}}(w)=\int_0^\infty\mu_{\mathrm{Bin}}(t)e^{-tw}\,dt$ ($\Rl w>0$), where $\mu_{\mathrm{Bin}}(t)=\frac1t(\frac{1}{e^t-1}-\frac1t+\frac12)=\sum_{k=1}^\infty\frac{2}{t^2+4\pi^2k^2}$ is smooth and even on $\R$ with $\mu_{\mathrm{Bin}}(0)=\frac{1}{12}$, $\mu_{\mathrm{Bin}}'(0)=\mu_{\mathrm{Bin}}'''(0)=0$, and asymptotic expansion $\mu_{\mathrm{Bin}}(t)=\frac{1}{2t}-\frac{1}{t^2}+O(t^{-1}e^{-t})$ as $t\to\infty$ (differentiable termwise). For every integer $r\ge 1$, the function $f_r(t):=t^r\mu_{\mathrm{Bin}}(t)$ vanishes to order $r$ at $t=0$ with $f_r^{(r)}(0)=r!/12$, while as $t\to\infty$, $f_r(t)=\frac12 t^{r-1}-t^{r-2}+O(t^{r-1}e^{-t})$, so its $(r+1)$-st derivative satisfies $f_1''(t)=-2t^{-3}+O(e^{-t})$ and $f_r^{(r+1)}(t)=O(t^{r-1}e^{-t})$ for $r\ge 2$; hence $f_r^{(r+1)}\in L^1(0,\infty)$ for every $r\ge 1$. Integrating $(-1)^r B_{\mathrm{Bin}}^{(r)}(w)=\int_0^\infty f_r(t)e^{-tw}\,dt$ by parts $r+1$ times gives, for all $\Rl w>0$,
+\begin{equation}
+ (-1)^r B_{\mathrm{Bin}}^{(r)}(w)
+ = \frac{r!}{12 w^{r+1}} + \frac{1}{w^{r+1}}\int_0^\infty f_r^{(r+1)}(t)\,e^{-tw}\,dt,
+ \qquad
+ \bigl|B_{\mathrm{Bin}}^{(r)}(w)\bigr| \le \frac{C_r}{|w|^{r+1}}.
+\end{equation}
+Setting $w=c(1-i\tau)$ ($|w|=c\sqrt{1+\tau^2}$) gives $|\partial_\tau^r B_c(i\tau)|=c^r|B_{\mathrm{Bin}}^{(r)}(c(1-i\tau))|\le C_r c^{-1}(1+|\tau|)^{-r-1}$, which is \eqref{ct:binet-decay}. Likewise, integrating $B_{\mathrm{Bin}}(w)$ by parts three times (using $\mu_{\mathrm{Bin}}'(0)=0$ and $\mu_{\mathrm{Bin}}'''\in L^1(0,\infty)$) gives $R_3(w):=B_{\mathrm{Bin}}(w)-\frac{1}{12w}=w^{-3}(\mu_{\mathrm{Bin}}''(0)+\int_0^\infty\mu_{\mathrm{Bin}}'''(t)e^{-tw}\,dt)$, which satisfies $|R_3(w)|\le C|w|^{-3}$ on $\Rl w>0$. Differentiating,
+$R_3'(w)=-3w^{-4}\bigl(\mu_{\mathrm{Bin}}''(0)+\int_0^\infty\mu_{\mathrm{Bin}}'''e^{-tw}\,dt\bigr)-w^{-3}\int_0^\infty\nu(t)e^{-tw}\,dt$ with $\nu(t):=t\mu_{\mathrm{Bin}}'''(t)$.
+Since $\nu(0)=0$ and $\nu'=\mu_{\mathrm{Bin}}'''+t\mu_{\mathrm{Bin}}''''\in L^1(0,\infty)$ (as $\mu_{\mathrm{Bin}}^{(j)}(t)=O(t^{-1-j})$ at infinity), one more integration by parts gives $\int_0^\infty\nu e^{-tw}\,dt=w^{-1}\int_0^\infty\nu'e^{-tw}\,dt=O(|w|^{-1})$. Hence $|R_3'(w)|\le C|w|^{-4}$ on $\Rl w>0$. On $|\tau|\le\frac12$, the segment from $c$ to $c(1-i\tau)$ lies in $\{|w|\ge\frac c2,\ \Rl w\ge\frac c2\}$, so $|R_3(c(1-i\tau))-R_3(c)|\le C c^{-4}\cdot c|\tau|=C c^{-3}|\tau|$, proving \eqref{ct:binet-small}.
+
+(2) For $\delta\in(0,1]$ introduce the even, zero-free regularizer $M_\delta(\zeta):=(1+\delta\zeta(1-\zeta))^{-1}$ on $\overline S$. On $\zeta=\sigma+i\tau\in\overline S$, $\Rl(1+\delta\zeta(1-\zeta))=1+\delta(\sigma(1-\sigma)+\tau^2)\ge 1+\delta\tau^2$, so $|M_\delta(\sigma+i\tau)|\le(1+\delta\tau^2)^{-1}$. By \ref{ct:outer}(1) ($|G_\varepsilon|\le C(1+|\tau|)^{-1}$) and $|\widetilde W_c(\sigma+i\tau)|\le C(1+\tau^2)^{1/4}$, the product $G_\varepsilon M_\delta\widetilde W_c$ is holomorphic on $S$, continuous on $\overline S$, and $O_\delta((1+\tau^2)^{-5/4})$ uniformly in $\sigma\in[0,1]$. Cauchy's theorem on $[0,1]\times[-Y,Y]$ ($Y\to\infty$) gives
+\begin{equation}
+ \int_{-\infty}^\infty G_\varepsilon(i\tau)M_\delta(i\tau)\widetilde W_c(i\tau)\,d\tau
+ = \int_{-\infty}^\infty G_\varepsilon(1+i\tau)M_\delta(1+i\tau)\widetilde W_c(1+i\tau)\,d\tau.
+\end{equation}
+Changing $\tau\mapsto -\tau$ on the right and using $G_\varepsilon(1-i\tau)=-\varepsilon G_\varepsilon(i\tau)$, $M_\delta(1-i\tau)=M_\delta(i\tau)$, and $\widetilde W_c(1-i\tau)=\varepsilon\widetilde W_c(i\tau)$ makes the right-hand side equal to minus the left-hand side. Hence the integral vanishes, and real-symmetry gives $\Rl\int_0^\infty G_\varepsilon(i\tau)M_\delta(i\tau)\widetilde W_c(i\tau)\,d\tau=0$. Substituting \eqref{ct:Wc-rep} and applying Fubini's theorem (justified because $\int_0^\infty|dm|=1$ and $|G_\varepsilon(i\tau)M_\delta(i\tau)(1-i\tau)^{1/2}|\le C(1+\delta\tau^2)^{-1}(1+|\tau|)^{-1/2}\in L^1(0,\infty)$) yields $\int_0^\infty K_{\varepsilon,\delta}(\xi;c)\,dm(\xi)=0$, where $K_{\varepsilon,\delta}$ inserts $M_\delta(i\tau)$ into \eqref{ct:Keps}.
+
+Set $A_\delta(\tau):=G_\varepsilon(i\tau)(1-i\tau)^{1/2}M_\delta(i\tau)e^{-B_c(i\tau)}$ for $\delta\in[0,1]$. Combining $|G_\varepsilon(i\tau)(1-i\tau)^{1/2}|=\sqrt{\frac{6}{\pi^2}m'(\tau)}$, $|m''(\tau)/m'(\tau)|\le C\tau^{-1}$, \ref{ct:outer}(3) ($|\theta_\varepsilon'(\tau)|\le C(1+\tau)^{-2}$), \eqref{ct:binet-decay} ($|\partial_\tau B_c(i\tau)|\le C c^{-1}(1+\tau)^{-2}$), and $|M_\delta(i\tau)|\le 1$, $|M_\delta'(i\tau)|\le C\min(1,\tau^{-1})$ (since $\frac{\delta(2\tau+1)}{(1+\delta\tau^2)^2}\le\frac{3}{4\tau}$ for $\tau\ge 1$), we have uniformly for all $\delta\in[0,1]$, $c\ge 2$, and $\tau>0$:
+\begin{equation}\label{ct:Adelta-bnds}
+ |A_\delta(\tau)|\le C\min(\tau^{1/2},\tau^{-1/2}),
+ \qquad
+ |A_\delta'(\tau)|\le C\min(\tau^{-1/2},\tau^{-3/2}).
+\end{equation}
+Fix $\xi>0$ with $L=\log(\pi^2\xi)$ and let $\tau_0:=\tau_0(L_+)$ ($\tau_0=0$ if $L\le 0$). For any $T\ge\max(2\tau_0,8)$, on $[T,\infty)$ we have $-\Phi'_{\mathrm{Ph}}(\tau;L)=m(\tau)-L\ge m(\tau)-m(\tau/2)\ge\frac38\frac{\tau^2}{1+\tau^2}\ge\frac13$ (\mainref{mat:T4}(f)(M1)) and $|\Phi''_{\mathrm{Ph}}(\tau)|=m'(\tau)\le\tau^{-1}$. Integrating by parts once with $e^{-ic\PhiPh}=\frac{1}{-ic\Phi'_{\mathrm{Ph}}}\partial_\tau e^{-ic\PhiPh}$ and using \eqref{ct:Adelta-bnds} shows that the $[T,\infty)$ tail of $\int_0^\infty A_\delta(\tau)e^{-ic\PhiPh}\,d\tau$ is $O(c^{-1}T^{-1/2})$ uniformly in $\delta\in[0,1]$ and $L\in\R$. In particular, letting $T\to\infty$ proves convergence of \eqref{ct:Keps} and pointwise convergence $K_{\varepsilon,\delta}(\xi;c)\to K_\varepsilon(\xi;c)$ as $\delta\downarrow 0$.
+
+For the uniform bound: if $\tau_0\le 4$, the $[0,8]$ integral is $O(1)$ and the $[8,\infty)$ tail is $O(c^{-1})$, giving $|K_{\varepsilon,\delta}(\xi;c)|\le C\sqrt{c}$. If $\tau_0>4$: on $[0,1]$ the integral is $O(1)$; on $[1,\tau_0/2]$ we have $\Phi'_{\mathrm{Ph}}(\tau;L)\ge m(\tau_0)-m(\tau_0/2)\ge\frac13$ so one integration by parts gives $O(c^{-1})$; on $[\tau_0/2,2\tau_0]$ we have $|\Phi''_{\mathrm{Ph}}(\tau)|=m'(\tau)\ge\frac{\tau}{1+\tau^2}\ge\frac{1}{4\tau_0}$ (\mainref{mat:T4}(f)(M2)), so the second-derivative van der Corput lemma~\cite{Stein1993} with \eqref{ct:Adelta-bnds} gives $\le C(c/\tau_0)^{-1/2}(\sup|A_\delta|+\int_{\tau_0/2}^{2\tau_0}|A_\delta'|)\le C c^{-1/2}$; and on $[2\tau_0,\infty)$ the tail is $O(c^{-1}\tau_0^{-1/2})$. Multiplying by $\sqrt{\pi c/12}$ gives $|K_{\varepsilon,\delta}(\xi;c)|\le C\sqrt{c}$ uniformly in $\xi>0$, $\delta\in[0,1]$, and $c\ge 2$. Letting $\delta\downarrow 0$ in $\int_0^\infty K_{\varepsilon,\delta}(\xi;c)\,dm(\xi)=0$ by dominated convergence yields \eqref{ct:dual-eq}.
+\end{proof}
+
+\subsection{Uniform CFU and outer-band asymptotics of \texorpdfstring{$K_\varepsilon$}{K\_eps}}\label{ct:sec3}
+
+\input{../../common/fine_order_fold}
+\input{../../common/fine_order_signed}
+\input{../../common/fine_order_circle}
+
+Let $\tilde u=\tilde u(\xi)$ be the Langer chart of \mainref{gt:7.7b} on $D=\{|\xi-1/\pi^2|\le r_0\}$ ($r_0=10^{-4}$), so $c\PhiPh(\tau_0(\xi);\xi)=\frac43(-\tilde u)^{3/2}$ on the band $\xi>1/\pi^2$ ($\tilde u<0$), and write $a:=2^{2/3}c^{-2/3}\tilde u(\xi)$ for the $c$-independent macro-scaled CFU parameter ($\frac23(-a)^{3/2}=\PhiPh(\tau_0;\xi)$ on $\xi>1/\pi^2$, with $a(1/\pi^2)=0$ and $a'(1/\pi^2)=-2^{2/3}\beta_1<0$). Define the phase-shift function $\psi_\varepsilon(a)$ on small negative $a$ by
+\begin{equation}\label{ct:psi-def}
+ \psi_\varepsilon(a) := \frac{\theta_\varepsilon(\tau_0(a))}{\sqrt{-a}}
+ \qquad (a<0).
+\end{equation}
+As proved in \ref{ct:cfu} below, $\psi_\varepsilon$ extends analytically across $a=0$ to a fixed disc $|a|\le a_0$. Explicitly, expanding $m(\tau_0)=\frac{\pi^2}{12}\tau_0^2-\frac{7\pi^4}{1440}\tau_0^4+O(\tau_0^6)$ and $\PhiPh(\tau_0)=\tau_0 m(\tau_0)-\int_0^{\tau_0}m$ gives $\tau_0(t)=t+\frac{7\pi^2}{240}t^3+O(t^5)$ ($t=(12L/\pi^2)^{1/2}$), $-a=(\frac{\pi^2}{12})^{2/3}q$ with $t^2=q(1-\frac{7\pi^2}{600}q+O(q^2))$, the Langer chart inversion
+\begin{equation}\label{ct:langer-inv}
+ c\xi(-v) = \frac{c}{\pi^2} + \frac{v}{\beta_1}c^{1/3} + \frac{9\pi^2}{25}\left(\frac{v}{\beta_1}\right)^2 c^{-1/3} + O(c^{-1}v^3)
+ \qquad (|v|=O(1)),
+\end{equation}
+and $\tau_0(a)=(12/\pi^2)^{1/3}\sqrt{-a}+(7/25)(-a)^{3/2}+O((-a)^{5/2})$. Thus \ref{fj:lemma}(1) gives $\psi_\varepsilon(a)=\psi_0^\varepsilon+\gamma_0^\varepsilon a+O(a^2)$, where
+\begin{equation}\label{ct:psi-coeffs}
+ \psi_0^\varepsilon = \left(\frac{12}{\pi^2}\right)^{1/3}\theta_1^\varepsilon,
+ \qquad
+ \gamma_0^\varepsilon = \psi_\varepsilon'(0) = -\left(\frac{7}{25}\theta_1^\varepsilon + \frac{12}{\pi^2}\theta_3^\varepsilon\right).
+\end{equation}
+Set $\hat a=a+c^{-1}\psi_\varepsilon(a)$ and $\hat u=\hat u(\tilde u):=\tilde u+2^{-2/3}c^{-1/3}\psi_\varepsilon(2^{2/3}c^{-2/3}\tilde u)$, with inverse $\phi_c$ on $|u|\le R_{\max}:=4c_1^2c^{2/3}$. \ref{fj:lemma}(2) gives
+\begin{equation}\label{ct:phic-exp}
+ \phi_c(u)=u-2^{-2/3}c^{-1/3}\psi_\varepsilon(2^{2/3}c^{-2/3}u)+O(c^{-4/3})
+ =u-2^{-2/3}c^{-1/3}\psi_0^\varepsilon-c^{-1}\gamma_0^\varepsilon u+O(c^{-5/3}|u|^2+c^{-4/3}),
+\end{equation}
+with $\phi_c'=1+O(c^{-1})>0$ on the real chart. The dictionary in \eqref{ct:langer-inv}--\eqref{ct:psi-coeffs} is $n=c$, $d_0=1/\pi^2$, $\ell=1/\beta_1$, $B=9\pi^2/(25\beta_1^2)$, $b_n=2^{-2/3}\psi_0^\varepsilon$, $\gamma_n=\gamma_0^\varepsilon$. Thus $C_{0,n}=c_0^{\varepsilon}$, $C_1=c_1^{\mathrm{Langer}}$ and \eqref{fj:transport} yields
+\begin{equation}\label{ct:five-term-node}
+ c\xi(\phi_c(a_1))=\frac{c}{\pi^2}+Ac^{1/3}+c_0^{\varepsilon}+c_1^{\mathrm{Langer}}c^{-1/3}+d_2^{*,\varepsilon}c^{-2/3}+O(c^{-1}),
+\end{equation}
+where $d_2^{*,\varepsilon}=2c_0^{\varepsilon} c_1^{\mathrm{Langer}}/A-A\gamma_0^\varepsilon=A(\theta_1^\varepsilon+12\theta_3^\varepsilon/\pi^2)$, as in (\mainref{eq:ct-d2}).
+
+\begin{result}[Finite real stationary-phase expansion in a Morse coordinate]{Lemma}\label{ct:morse-expansion}
+Let $r\ge1$ be an integer, $B\in C^{2r}([-a,a];\mathbb C)$ with $a>0$ fixed, and $\chi\in C_c^\infty((-a,a))$ equal to one on a neighbourhood of zero. For either sign and $\mu\ge1$,
+\[
+ \int_{\mathbb R}\chi(X)B(X)e^{\pm i\mu X^2/2}\,dX
+ =e^{\pm i\pi/4}\sqrt{\frac{2\pi}{\mu}}\left[
+ \sum_{m=0}^{r-1}\frac{B^{(2m)}(0)}{m!}
+              \left(\frac{\pm i}{2\mu}\right)^m+
+ O_{r,\chi,a}(\mu^{-r}\|B\|_{C^{2r}})\right].
+\]
+In particular only $2r$ derivatives of the pulled-back amplitude are required.
+\end{result}
+\begin{proof}
+Subtract the Taylor polynomial of degree $2r-1$ from $B$. The remainder $R$ satisfies $|R^{(j)}(X)|\le C\|B\|_{C^{2r}}|X|^{2r-j}$ for $j\le r+1\le2r$. Split with a smooth cutoff at $|X|\asymp\mu^{-1/2}$. Direct integration of the inner remainder gives $O(\|B\|_{C^{2r}}\mu^{-r-1/2})$. On its complement integrate by parts $r+1$ times using $(\pm i\mu X)^{-1}\partial_X$. Each step reduces the symbol power by two, including the differentiated cutoffs. The bound there is $C\|B\|_{C^{2r}}\mu^{-r-1}\int_{|X|\gtrsim\mu^{-1/2}}|X|^{-2}\,dX=O(\|B\|_{C^{2r}}\mu^{-r-1/2})$.
+For the Taylor polynomial, remove the fixed cutoff in the Abel sense, inserting $e^{-\epsilon X^2/2}$ first. On the complementary support, $r+1$ integrations by parts against the full damped quadratic exponential have no boundary terms and give $O(\|B\|_{C^{2r}}\mu^{-r-1})$ uniformly as $\epsilon\downarrow0$: the resulting power is at most $2r-1-2(r+1)=-3$. Evaluate the full polynomial integrals by the Gaussian formula with complex parameter $\epsilon\mp i\mu$ and then let $\epsilon\downarrow0$. Odd powers vanish; the even Gaussian moments give precisely the displayed coefficients. This proves the expansion.
+\end{proof}
+
+\begin{result}[uniform CFU and outer-band asymptotics of $K_\varepsilon$]{Lemma}\label{ct:cfu}
+There exist constants $c_1,C>0$ and $Q_0:=-\frac{7}{200}(18\pi^2)^{1/3}$, $C_{\mathrm{sub}}^\varepsilon\in\R$ (independent of $c$) such that for $R_{\max}:=4c_1^2c^{2/3}$ (with $R_{\max}\le \Wwin_c^2/16$) and all sufficiently large $c$:
+\begin{enumerate}
+\item[(1)] \emph{(Airy window.)} For all $\xi\in D$ with $|\tilde u(\xi)|\le R_{\max}$ (putting $\hat u=\hat u(\tilde u(\xi))$),
+\begin{equation}\label{ct:K-airy}
+ K_\varepsilon(\xi;c)
+ = \bigl(1+C_{\mathrm{sub}}^\varepsilon c^{-1}\bigr)\bigl(-\pi(\Ai\Bi)'(\hat u)\bigr)
+ + 2^{-1/3}\pi Q_0\,c^{-2/3}\Ai(\hat u)\Bi(\hat u)
+ + O\!\left(c^{-4/3}(1+|\tilde u|)^{1/2}\right).
+\end{equation}
+In addition, on a shifted disc $|u|\le R\asymp c^{2/3}$ strictly inside the chart, put $\xi_R(u)=\xi(\phi_c(u))$ where $\xi(\tilde u)$ is the inverse physical chart. For $f,b$ real-symmetric and holomorphic on a neighbourhood of the disc, with $M=\int_{-R}^R|f|$ and $\eta_f=\oint_{|u|=R}|f(u)|/e(u)\,|du|$,
+\begin{equation}\label{ct:K-signed}
+ \left|\int_{-R}^R f(u)b(u)\bigl[K_\varepsilon(\xi_R(u);c)+\pi(\Ai\Bi)'(u)\bigr]\,du\right|
+ \le C\|b\|_\infty(c^{-1}\eta_f+c^{-3/2}M).
+\end{equation}
+Moreover, on the band $0\le v'=-\tilde u(\xi)\le R_{\max}$, setting $v:=-\hat u(-v')$ gives the exact saddle-phase identity
+\begin{equation}\label{ct:theta-cfu-match}
+ 2v'^{1/2}(v-v') = -\theta_\varepsilon(\tau_0(L)),
+ \qquad
+ v - v' = -2^{-2/3}c^{-1/3}\psi_\varepsilon(-2^{2/3}c^{-2/3}v') = O(c^{-1/3}).
+\end{equation}
+\item[(2)] \emph{(Outer band.)} For all $\xi>1/\pi^2$ ($L=\log(\pi^2\xi)>0$) with $\mu_0:=c\min(1,L^{3/2})\ge 1$,
+\begin{equation}\label{ct:K-outer}
+ K_\varepsilon(\xi;c)
+ = -\sin\!\bigl(c\PhiPh(\tau_0(L);L)-\theta_\varepsilon(\tau_0(L))\bigr)
+ + O(\mu_0^{-1}).
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+\textbf{Step 1 (Exact complex Airy integral identities).}
+Set $\alpha:=2^{2/3}e^{2\pi i/3}$ ($\alpha^3=4$) and define the entire function
+\begin{equation}
+ Z_0(u) := \frac{1}{\alpha\sqrt{\pi}}\int_0^\infty t^{-1/2}e^{\alpha u t - t^3/3}\,dt
+ \qquad (u\in\C).
+\end{equation}
+Integrating $0=[t^{1/2}e^{\alpha u t-t^3/3}]_0^\infty$ by parts gives $Z_0'''-4u Z_0'-2 Z_0=0$, whose solution space is $\operatorname{span}_\C\{\Ai^2,\Ai\Bi,\Bi^2\}$. As $u\to+\infty$ along $\R$, $\Rl(\alpha u)=-2^{-1/3}u<0$ and $(-\alpha)^{1/2}=2^{1/3}e^{-i\pi/6}$ give $\alpha(-\alpha)^{1/2}=2i$ and $Z_0(u)=\frac{\Gamma(1/2)}{\alpha\sqrt{\pi}(-\alpha u)^{1/2}}+O(u^{-7/2})=-\frac{i}{2u^{1/2}}+O(u^{-7/2})$; comparing with the asymptotics of $\Bi^2$ (exponential growth), $\Ai\Bi\sim\frac{1}{2\pi u^{1/2}}$, and $\Ai^2$ (exponential decay) yields $Z_0(u)=-i\pi\Ai(u)\Bi(u)+c_0\Ai(u)^2$. At $u=0$, substituting $s=t^3/3$ gives $Z_0(0)=\frac{3^{-5/6}e^{-2\pi i/3}\Gamma(1/6)}{2^{2/3}\sqrt{\pi}}$; Legendre duplication $\Gamma(\frac16)\Gamma(\frac23)=2^{2/3}\sqrt{\pi}\,\Gamma(\frac13)$ and reflection $\Gamma(\frac13)\Gamma(\frac23)=\frac{2\pi}{\sqrt{3}}$ yield $Z_0(0)=-\pi\Ai(0)^2-i\pi\Ai(0)\Bi(0)$, whence $c_0=-\pi$. Thus $Z_0(u)=-\pi(\Ai^2+i\Ai\Bi)(u)$ and
+\begin{equation}
+ Z_0'(u) = \frac{1}{\sqrt{\pi}}\int_0^\infty t^{1/2}e^{\alpha u t - t^3/3}\,dt = -\pi(\Ai^2+i\Ai\Bi)'(u).
+\end{equation}
+Substituting $w=e^{i\pi/6}t$ along the ray $e^{i\pi/6}\R_+$ gives $i(2^{2/3}u w + \frac13 w^3)=\alpha u t - \frac13 t^3$ and $e^{i\pi/4}w^{1/2}\,dw = i\,t^{1/2}\,dt$, so taking $-\Rl[\cdots]$ yields
+\begin{equation}\label{ct:airy-id1}
+ -\frac{1}{\sqrt{\pi}}\Rl\int_{e^{i\pi/6}\R_+} e^{i\pi/4}w^{1/2}e^{i(2^{2/3}uw+w^3/3)}\,dw
+ = -\Rl\bigl[i\,Z_0'(u)\bigr] = -\pi(\Ai\Bi)'(u) \qquad (u\in\R).
+\end{equation}
+Similarly, $w^2+2^{2/3}u=e^{i\pi/3}(t^2-\alpha u)$, and integrating $(t^2-\alpha u)e^{\alpha u t-t^3/3}=-\frac{d}{dt}e^{\alpha u t-t^3/3}$ by parts gives $\frac{ie^{i\pi/3}}{\sqrt{\pi}}\int_0^\infty t^{1/2}(t^2-\alpha u)e^{\alpha u t-t^3/3}\,dt=\frac{ie^{i\pi/3}\alpha}{2}Z_0(u)=-2^{-1/3}i\,Z_0(u)$; taking $-\Rl[\cdots]$ gives
+\begin{equation}\label{ct:airy-id2}
+ -\frac{1}{\sqrt{\pi}}\Rl\int_{e^{i\pi/6}\R_+} e^{i\pi/4}w^{1/2}(w^2+2^{2/3}u)e^{i(2^{2/3}uw+w^3/3)}\,dw
+ = 2^{-1/3}\pi\Ai(u)\Bi(u) \qquad (u\in\R).
+\end{equation}
+
+\textbf{Step 2 (Odd CFU map, unit saddle amplitude, and phase absorption).}
+Since $m(u)=-g_{\mathrm{tan}}(iu)=\frac{\pi^2}{12}u^2-\frac{7\pi^4}{1440}u^4+O(u^6)$ is even and holomorphic on $|u|<1$, the phase $\PhiPh(\tau;\xi)=\tau L(\xi)-\int_0^\tau m(u)\,du$ is odd in $\tau$ and jointly holomorphic in $(\tau,\xi)$ on $\{|\tau|<1\}\times D$. Its critical points near $0$ solve $g_{\mathrm{tan}}(i\tau)=-L(\xi)=s(\xi)$, so by \mainref{gt:7.7b}(i),(iv) they are $\tau=\mp i\zeta_+(\xi)$:
+\begin{itemize}
+\item For $\xi>1/\pi^2$ ($a<0$): $\zeta_+=i\tau_0$ ($\tau_0>0$), giving $\tau=\pm\tau_0$ with critical values $\PhiPh(\pm\tau_0;\xi)=\pm\frac43 c^{-1}(-\tilde u)^{3/2}=\pm\frac23(-a)^{3/2}$.
+\item For $\xi<1/\pi^2$ ($a>0$): $\zeta_+=\sigma_+>0$, giving $\tau=\mp i\sigma_+$ with critical values $\PhiPh(\mp i\sigma_+;\xi)=\pm i\frac43 c^{-1}\tilde u^{3/2}=\pm i\frac23 a^{3/2}$.
+\end{itemize}
+These match the critical values $\pm\frac23(-a)^{3/2}$ ($a<0$) and $\pm i\frac23 a^{3/2}$ ($a>0$) of the odd cubic $-(as+\frac13 s^3)$ at $s=\pm\sqrt{-a}$ (resp.\ $s=\mp i\sqrt{a}$). We construct the Chester--Friedman--Ursell chart~\cite{CFU1957} in the following odd, scalar form. Write $L=L(\xi)$ and $m(\tau)=\tau^2n(\tau^2)$ with $n$ analytic, $n(0)=\frac{\pi^2}{12}$, and let $b^2=b^2(L)$ be the holomorphic root of $m(b)=L$ near $L=0$, so that $\partial_\tau\PhiPh(\pm b;\xi)=0$. Since $\int_0^\tau m=\tau^3\tilde n(\tau^2)$ with $\tilde n$ analytic, $\PhiPh(b;\xi)=b^3f(b^2)$ with $f:=n-\tilde n$ analytic and $f(0)=\frac{\pi^2}{18}$; hence $d:=(\frac32f(b^2))^{1/3}$ is holomorphic with $d(0)=(\frac{\pi^2}{12})^{1/3}$, and $d^2b^2=(\frac32\PhiPh(b;\xi))^{2/3}$ (positive root for $\xi>1/\pi^2$). We define $a:=-d^2b^2$, holomorphic in $L$ near $0$; it is the Langer parameter $a=2^{2/3}c^{-2/3}\tilde u(\xi)$ above (both are holomorphic and agree for $\xi>1/\pi^2$, where $\frac23(-a)^{3/2}=\PhiPh(b;\xi)$), and $\frac{da}{dL}(0)=-(\frac{12}{\pi^2})^{1/3}\ne0$, so $L$ and $\xi$ are holomorphic functions of $a$. Put $Q(w):=-(aw+\frac13w^3)$. The odd function $\PhiPh(x;\xi)-Q(dx)$ vanishes together with its $x$-derivative at $x=b$ (equal critical values, and $Q'(db)=0$), so
+$\PhiPh(x;\xi)-Q(dx)=x(x^2-b^2)^2H(x^2;L)$ with $H$ holomorphic near $(0,0)$ (a second divided difference in $z=x^2$ of the even holomorphic function $(\PhiPh(x;\xi)-Q(dx))/x$). Look for the inverse chart as $W(x)=dx+x(x^2-b^2)R(x^2;L)$ with $Q(W(x))=\PhiPh(x;\xi)$. Expanding the cubic $Q$ about $dx$ and dividing by $x(x^2-b^2)^2$, this is the scalar equation
+\begin{equation}\label{ct:cfu-div}
+ -d^2R-d\,zR^2-\tfrac13z(z-b^2)R^3=H(z;L)\qquad(z=x^2),
+\end{equation}
+whose left side has $R$-derivative $-d^2\neq0$ at $z=0$ (where $R=-H(0;L)/d^2$). By the holomorphic implicit function theorem it has a unique solution $R(z;L)$ near $R_*:=-H(0;0)/d(0)^2$, holomorphic near $(0,0)$ and real for real arguments. Then $W$ is odd in $x$ with $\partial_xW(0;L)=d-b^2R(0;L)$, which equals $d(0)=(\pi^2/12)^{1/3}\ne0$ at $L=0$ and hence is nonzero for $|L|$ small, so its inverse $\tau=\mathcal T(s;a)=s\,U(s^2,a)$ is an odd, jointly holomorphic (hence jointly real-analytic) biholomorphism on a polydisc $|s|\le s_0$, $|a|\le a_0$ (chosen small enough that $|\mathcal T(s;a)|\le\frac13$ there), and
+\begin{equation}
+ \PhiPh(\mathcal T(s;a);\xi(a)) = -\bigl(as + \tfrac13 s^3\bigr).
+\end{equation}
+Oddness of $\PhiPh$ in $\tau$ is what makes the cubic free of a constant term, so no further normalization is needed. Comparing $s^3$ coefficients at $a=0$ gives $U(0,0)=\kappa_0:=(\frac{12}{\pi^2})^{1/3}$ and $\mathcal T(s;0)=\kappa_0 s(1+\frac{7}{300}(18\pi^2)^{1/3}s^2+O(s^4))$.
+
+By \ref{ct:outer}(2), $G_\varepsilon(i\tau)(1-i\tau)^{1/2}=\sqrt{\frac{6}{\pi^2}m'(\tau)}\,e^{i(\frac\pi4+\theta_\varepsilon(\tau))}$ with $\theta_\varepsilon$ odd and holomorphic on $|\tau|<\frac12$. Under $\tau=\mathcal T(s;a)$, the real amplitude factor transforms to
+\begin{equation}
+ \sqrt{\frac{\pi c}{12}}\,\sqrt{\frac{6}{\pi^2}m'(\mathcal T(s;a))}\,\mathcal T_s(s;a)
+ = \frac{c^{1/2}}{\sqrt{\pi}}\,s^{1/2}\,M(s;a),
+ \qquad
+ M(s;a):=\sqrt{\frac{m'(\mathcal T(s;a))}{2s}}\,\mathcal T_s(s;a).
+\end{equation}
+Differentiating $\PhiPh(\mathcal T(s;a);\xi(a))=-(as+\frac13 s^3)$ twice at any saddle $s_*$ ($s_*^2+a=0$, where $\Phi'_{\mathrm{Ph}}(\mathcal T(s_*;a);\xi(a))=0$) gives $m'(\mathcal T(s_*;a))\mathcal T_s(s_*;a)^2=2s_*$, whence $M(\pm\sqrt{-a};a)\equiv 1$ identically (for real $a<0$ this fixes the sign, and for $a\ge 0$, where the saddles $\pm\sqrt{-a}$ are not real, $M$ is the analytic continuation in $(s,a)$ of the positive root of $M^2=m'(\mathcal T)\mathcal T_s^2/(2s)$ from real $s>0$, $a<0$; $M^2$ is even and analytic near $M^2=1$, so the root is unambiguous). Since $M(s;a)$ is even in $s$ and jointly real-analytic on $|s|\le s_0$, $|a|\le a_0$, Taylor's theorem in $s^2$ about $-a$ gives
+\begin{equation}
+ M(s;a) = 1 + (s^2+a)\,Q_{\mathrm{geo}}(s;a),
+\end{equation}
+with $Q_{\mathrm{geo}}$ even in $s$ and jointly real-analytic; expanding $M(s;0)$ to $O(s^2)$ yields $Q_0:=Q_{\mathrm{geo}}(0;0)=-\frac{7}{200}(18\pi^2)^{1/3}$.
+
+The phase $\theta_\varepsilon(\mathcal T(s;a))$ is odd in $s$ and jointly real analytic on the fixed CFU neighbourhood by \ref{ct:outer}(2) and the chart above. Applying \ref{fj:lemma}(1) gives the analytic extension of \eqref{ct:psi-def} and the factorization $\theta_\varepsilon(\mathcal T(s;a))-s\psi_\varepsilon(a)=s(s^2+a)\tilde h_\varepsilon(s^2,a)$ with $\tilde h_\varepsilon$ real analytic. At the band saddle $s_*=\sqrt{-a}=2^{1/3}c^{-1/3}v'^{1/2}$, $v=-\hat u(-v')$ satisfies $2v'^{1/2}(v-v')=-s_*\psi_\varepsilon(a)=-\theta_\varepsilon(\tau_0(L))$, proving \eqref{ct:theta-cfu-match}.
+
+Absorbing $e^{is\psi_\varepsilon(a)}$ into $e^{-ic\PhiPh}=e^{ic(as+s^3/3)}$ yields $e^{ic(\hat a s+s^3/3)}$ with $\hat a=a+c^{-1}\psi_\varepsilon(a)=2^{2/3}c^{-2/3}\hat u$, and the remaining amplitude is
+\begin{equation}
+ M(s;a)\,e^{is(s^2+a)\tilde h_\varepsilon(s^2,a)}\,e^{-B_c(i\mathcal T(s;a))}
+ = \bigl[1 + (s^2+a)\,Q_\varepsilon(s;a)\bigr]e^{-B_c(i\mathcal T(s;a))},
+\end{equation}
+where $Q_\varepsilon(s;a)$ is jointly real-analytic on $|s|\le s_0$, $|a|\le a_0$, with $Q_\varepsilon(0;0)=Q_0\in\R$ and $\partial_s Q_\varepsilon(0;0)=i\tilde h_\varepsilon(0,0)\in i\R$ (so $Q_\varepsilon(s;a)=Q_0+i\tilde h_\varepsilon(0,0)s+R_\varepsilon(s;a)$ with $R_\varepsilon(s;a)=O(|a|+|s|^2)$ and $\partial_s R_\varepsilon(s;a)=O(|a|+|s|)$, since $\partial_sQ_\varepsilon(0;a)$ depends on $a$).
+
+\textbf{Step 3 (Contour deformation, tail double-IBP, and steepest-descent evaluation for \eqref{ct:K-airy}).}
+Fix $s_1\in(0,\min(s_0/2,1))$ and $a_*\in(0,\min(a_0,\frac{1}{32}s_1^2))$ small enough that for every $|a|\le a_*$, $\tau_1:=\mathcal T(s_1;a)\in[\frac12\kappa_0 s_1,2\kappa_0 s_1]\subset(0,\frac13)$ and $|L(\xi(a))|\le\frac12 m(\frac12\kappa_0 s_1)$. Then fix $c_1>0$ small enough that $|\tilde u|\le R_{\max}=4c_1^2c^{2/3}$ implies $|a|\le a_*$ and $R_{\max}\le \Wwin_c^2/16$. For large $c$, $|\hat a|\le\frac{1}{16}s_1^2$.
+
+Split \eqref{ct:Keps} at $\tau_1$ into $\int_0^{\tau_1}+\int_{\tau_1}^\infty$. Inside $|s|\le s_1$, deform $[0,s_1]$ by Cauchy's theorem to $\Gamma_{\mathrm{SD}}\cup\Gamma_{\mathrm{arc}}$, where $\Gamma_{\mathrm{SD}}\subset\{\Rl s>0,\,|s|\le s_1\}$ runs from $0$ to $p_1=s_1 e^{i\theta_1}$ ($\theta_1\in[\frac\pi6,\frac\pi4]$, specified below) and $\Gamma_{\mathrm{arc}}$ is the circular arc $s=s_1 e^{i\theta}$ from $\theta=\theta_1$ down to $\theta=0$, mapped by $\mathcal T(\cdot;a)$ to an analytic arc $\widetilde\Gamma_{\mathrm{arc}}$ from $\mathcal T(p_1;a)$ to $\tau_1$.
+
+\emph{Tail and connecting arc ($\widetilde\Gamma_{\mathrm{arc}}\cup[\tau_1,\infty)$):}
+Along $\Gamma_{\mathrm{arc}}$ ($\theta\in[0,\theta_1]\subset[0,\frac\pi4]$), $\sin(3\theta)=\sin\theta(3-4\sin^2\theta)\ge\sin\theta$, so using $|a|\le\frac{1}{32}s_1^2$,
+\begin{equation}
+ \Impart\bigl(as_1 e^{i\theta}+\tfrac13 s_1^3 e^{3i\theta}\bigr)
+ \ge s_1\sin\theta\bigl(\tfrac13 s_1^2-|a|\bigr)
+ \ge \tfrac16 s_1^3\sin\theta \ge 0,
+\end{equation}
+with $\ge\frac{1}{12}s_1^3$ at $p_1$ ($\theta_1\ge\frac\pi6$), and $|a+s_1^2 e^{2i\theta}|\ge\frac12 s_1^2$, so $|\Phi'_{\mathrm{Ph}}(\tau;\xi)|\ge c(s_1)>0$ on $\widetilde\Gamma_{\mathrm{arc}}$. Along $[\tau_1,\infty)$, $-\Phi'_{\mathrm{Ph}}(\tau;\xi)=m(\tau)-L\ge\frac12 m(\tau)\ge c(s_1)$, $|\Phi''_{\mathrm{Ph}}(\tau)|=m'(\tau)\le\tau^{-1}$, and $|\Phi'''_{\mathrm{Ph}}(\tau)|=|m''(\tau)|\le C\tau^{-2}$; meanwhile $A(\tau):=G_\varepsilon(i\tau)(1-i\tau)^{1/2}e^{-B_c(i\tau)}$ obeys $|A^{(r)}(\tau)|\le C\tau^{-1/2-r}$ ($r=0,1,2$) on $[\tau_1,\infty)$ by \ref{ct:outer}(3) and \eqref{ct:binet-decay}. Integrating by parts twice with $e^{-ic\PhiPh}=(-ic\Phi'_{\mathrm{Ph}})^{-1}\partial_\tau e^{-ic\PhiPh}$ separately on $\widetilde\Gamma_{\mathrm{arc}}$ and $[\tau_1,\infty)$ and summing: at the join $\tau=\tau_1$, $A$ and $\PhiPh$ are holomorphic across $\tau_1$, so the boundary terms of orders $c^{-1}$ and $c^{-2}$ cancel identically; at $\mathcal T(p_1;a)$, $|e^{-ic\PhiPh}|\le e^{-\frac{1}{12}s_1^3 c}$; at $\tau=\infty$, the boundary terms vanish; and the remaining double-IBP integral is $O(c^{-2})$ (since the integrand on $[\tau_1,\infty)$ is $O(\tau^{-5/2})$). Multiplying by $\sqrt{\pi c/12}$ bounds $\widetilde\Gamma_{\mathrm{arc}}\cup[\tau_1,\infty)$ by $O(c^{-3/2})$.
+
+\emph{Steepest-descent contour $\Gamma_{\mathrm{SD}}$:}
+Set $w=c^{1/3}s$ ($c^{1/2}s^{1/2}\,ds=w^{1/2}\,dw$, $ic(\hat a s+\frac13 s^3)=i(2^{2/3}\hat u w+\frac13 w^3)$). For $\hat u\ge -1$, take the ray $s=re^{i\pi/6}$ ($r\in[0,s_1]$, $\theta_1=\frac\pi6$), along which $\Impart(2^{2/3}\hat u w+\frac13 w^3)=2^{-1/3}\hat u|w|+\frac13|w|^3$. For $W:=-\hat u>1$, put $s_*=\sqrt{-\hat a}\le\frac14 s_1$, $w_*=c^{1/3}s_*=2^{1/3}W^{1/2}$, and take $w=w_*\sigma$ along the two-segment path: $\sigma=t(1-i)$ for $t\in[0,\frac12]$ (where $\Impart(-\sigma+\frac13\sigma^3)=t-\frac23 t^3\ge\frac56 t$), followed by $\sigma=1+u(1+i)$ from $u=-\frac12$ to the exit $p_1=s_1 e^{i\theta_1}$ (where $\Impart(-\sigma+\frac13\sigma^3)=u^2(2+\frac23 u)\ge\frac53 u^2$ for $u\ge-\frac12$, and $\ge\frac23 u^3$ for $u\ge 1$). Since $s_*\le\frac14 s_1$, $\sin(\frac\pi4-\theta_1)=\frac{s_*}{\sqrt{2}\,s_1}\le\frac{1}{4\sqrt{2}}<\sin\frac{\pi}{12}$, so $\theta_1\in(\frac\pi6,\frac\pi4)$. Direct scaling along these segments (at the saddle $\sigma=1$, the Gaussian width is $u\asymp w_*^{-3/2}$, so $|dw|\asymp w_*\,du$ integrates to $w_*^{-1/2}$; near the origin $\sigma=t(1-i)$, $t$ lives at scale $w_*^{-3}$) gives, uniformly for all $|\tilde u|\le R_{\max}$ and every fixed $p\ge 0$:
+\begin{equation}\label{ct:sd-moments}
+ \begin{gathered}
+ \int_{\Gamma_{\mathrm{SD}}}|w|^{1/2+p}e^{-\Impart(2^{2/3}\hat u w+w^3/3)}\,|dw| = O_p\!\left((1+|\tilde u|)^{p/2}\right),\\
+ \int_{\Gamma_{\mathrm{SD}}}|w|^{-1/2}e^{-\Impart(2^{2/3}\hat u w+w^3/3)}\,|dw| = O\!\left((1+|\tilde u|)^{-1/2}\right).
+ \end{gathered}
+\end{equation}
+We now evaluate each term of $[1+(s^2+a)Q_\varepsilon(s;a)]e^{-B_c(i\mathcal T(s;a))}$ on $\Gamma_{\mathrm{SD}}$ (noting that extending $\Gamma_{\mathrm{SD}}$ from $p_1$ to $\infty e^{i\pi/6}$ incurs $O(e^{-c_0 s_1^3 c})$):
+\begin{itemize}
+\item \emph{Binet factor:} By \eqref{ct:binet-small}, $|e^{-B_c(i\mathcal T(s;a))}-1|\le C c^{-1}|s|=C c^{-4/3}|w|$ on $|s|\le s_1$, which by \eqref{ct:sd-moments} ($p=1$) contributes $O(c^{-4/3}(1+|\tilde u|)^{1/2})$.
+\item \emph{Leading $1$ term:} By \eqref{ct:airy-id1}, this gives $-\pi(\Ai\Bi)'(\hat u)+O(e^{-c_0 s_1^3 c})$.
+\item \emph{Subleading $(s^2+a)Q_\varepsilon(s;a)$ term:} Write $s^2+a=(s^2+\hat a)-c^{-1}\psi_\varepsilon(a)$ and $Q_\varepsilon(s;a)=Q_0+i\tilde h_\varepsilon(0,0)s+R_\varepsilon(s;a)$.
+  For $-c^{-1}\psi_\varepsilon(a)Q_\varepsilon(s;a)$, splitting $\psi_\varepsilon(a)Q_\varepsilon(s;a)=\psi_0^\varepsilon Q_0+O(|a|+|s|)$ yields $-c^{-1}\psi_0^\varepsilon Q_0(-\pi(\Ai\Bi)'(\hat u))+O(c^{-1}|a|+c^{-4/3}(1+|\tilde u|)^{1/2})=-\psi_0^\varepsilon Q_0 c^{-1}(-\pi(\Ai\Bi)'(\hat u))+O(c^{-4/3}(1+|\tilde u|)^{1/2})$ (using $|a|\asymp c^{-2/3}|\tilde u|\le c^{-1/3}(1+|\tilde u|)^{1/2}$ on $|\tilde u|\le R_{\max}$).
+  For $(s^2+\hat a)Q_0$, \eqref{ct:airy-id2} yields $2^{-1/3}\pi Q_0 c^{-2/3}\Ai(\hat u)\Bi(\hat u)+O(e^{-c_0 s_1^3 c})$.
+  For $(s^2+\hat a)(i\tilde h_\varepsilon(0,0)s+R_\varepsilon(s;a))$, integrating by parts once via $(s^2+\hat a)e^{ic(\hat a s+s^3/3)}=(ic)^{-1}\partial_s e^{ic(\hat a s+s^3/3)}$ has zero boundary term at $s=0$ and $O(e^{-c_0 s_1^3 c})$ at $p_1$: the $i\tilde h_\varepsilon(0,0)s^{3/2}$ piece differentiates to $\frac32 i\tilde h_\varepsilon(0,0)s^{1/2}$ and, dividing by $-ic$, produces $-\frac{3}{2}\tilde h_\varepsilon(0,0)c^{-1}(-\pi(\Ai\Bi)'(\hat u))$; the remainder satisfies $|\partial_s(s^{1/2}R_\varepsilon(s;a))|\le\frac12|s|^{-1/2}|R_\varepsilon|+|s|^{1/2}|\partial_sR_\varepsilon|\le C(|s|^{-1/2}|a|+|s|^{3/2})$ (using $|s|^{1/2}|a|\le s_1|s|^{-1/2}|a|$), which under $s=c^{-1/3}w$ ($c^{-1/2}ds=c^{-5/6}dw$) equals $C(c^{-2/3}|a||w|^{-1/2}+c^{-4/3}|w|^{3/2})$ and integrates by \eqref{ct:sd-moments} ($p=1$ and $w^{-1/2}$) to $O(c^{-4/3}(1+|\tilde u|)^{1/2})$.
+\end{itemize}
+Setting $C_{\mathrm{sub}}^\varepsilon:=-\psi_0^\varepsilon Q_0-\frac32\tilde h_\varepsilon(0,0)\in\R$ completes the proof of \eqref{ct:K-airy}.
+
+For \eqref{ct:K-signed}, the exact local amplitude is
+$B=M(s;a)e^{is(s^2+a)\tilde h_\varepsilon(s^2,a)}e^{-B_c(i\mathcal T(s;a))}$.
+The first two factors are Hermitian and equal one at $s=\pm\sqrt{-a}$; by \eqref{ct:binet-small} the last differs from one by $O(c^{-1}|s|)$ on the fixed complex polydisc. Therefore the even saddle value of $B$ differs from one by $O(c^{-1})$ and the odd saddle coefficient is $O(c^{-1})$, as holomorphic bounds (split into even and odd parts by analytic division by $s$). \ref{fs:half-cubic}(1),(3), with the external tail $O(c^{-3/2})$ just proved, gives \eqref{ct:K-signed}. This retains the analytic coefficients throughout the window instead of freezing them at the tip.
+
+\textbf{Step 4 (Outer-band asymptotic \eqref{ct:K-outer}).}
+Let $\xi>1/\pi^2$ ($L=\log(\pi^2\xi)>0$) with $\mu_0=c\min(1,L^{3/2})\ge 1$, and let $\tau_0=\tau_0(L)>0$ ($m(\tau_0)=L$). By \mainref{mat:T4}(e), \mainref{mat:P1} and (f)(M2), $\tau_0\asymp L^{1/2}$ for $L\le 1$ and $\tau_0\asymp e^L$ for $L>1$. If $\mu_0$ is bounded by any fixed constant, the uniform bound $|K_\varepsilon(\xi;c)|\le C$ holds: for $\tau_0>4$ one has $L\ge m(4)>0$, so $\mu_0\gtrsim c$ and $c=O(1)$, and \ref{ct:dual-id}(2) gives $|K_\varepsilon|\le C\sqrt c=O(1)$; for $\tau_0\le 4$ it holds since $\sqrt{c}\int_0^{2\tau_0}|A|\,d\tau\le C\sqrt{c}\tau_0^{3/2}\le C\mu_0^{1/2}=O(1)$ while the tail $[2\tau_0,\infty)$ integrates by parts once to $O(\mu_0^{-1/2})=O(1)$. This makes \eqref{ct:K-outer} immediate when $\mu_0$ is bounded. We may therefore assume $\mu_0$ exceeds a sufficiently large fixed constant, in particular so that $\lambda$ below is at least one.
+
+Set $\Delta\tau:=\frac12\tau_0$ (for \emph{all} $\tau_0>0$), and fix a smooth partition of unity $1=\chi_{\mathrm{loc}}(\tau)+\chi_0(\tau)+\chi_\infty(\tau)$ on $[0,\infty)$ with $\chi_{\mathrm{loc}}\in C_c^\infty(\frac12\tau_0,\frac32\tau_0)$, $\chi_{\mathrm{loc}}\equiv 1$ on $[\frac34\tau_0,\frac54\tau_0]$, $|\chi_{\mathrm{loc}}^{(k)}|\le C_k\tau_0^{-k}$, $\operatorname{supp}\chi_0\subset[0,\frac34\tau_0]$, and $\operatorname{supp}\chi_\infty\subset[\frac54\tau_0,\infty)$. Write $A(\tau)=\sqrt{\frac{6}{\pi^2}m'(\tau)}\,e^{i(\frac\pi4+\theta_\varepsilon(\tau))}e^{-B_c(i\tau)}$; by \ref{ct:outer}(3), \eqref{ct:binet-decay}, and \mainref{mat:T4}(f)(M2), we have uniformly for all $c\ge 2$ and $\tau>0$:
+\begin{equation}\label{ct:A-derivs}
+ \bigl|A^{(k)}(\tau)\bigr| \le C_k\min(\tau^{1/2-k},\,\tau^{-1/2-k}) \qquad (k=0,1,2,3,4).
+\end{equation}
+
+\emph{Piece 1 (Stationary-phase core, $\operatorname{supp}\chi_{\mathrm{loc}}$):}
+Substitute $\tau=\tau_0(1+\frac12 t)$ ($t\in[-1,1]$) and put
+\begin{equation}
+ \lambda := \frac14 c\,\tau_0^2 m'(\tau_0),
+ \qquad
+ \begin{gathered}
+ \tilde\phi(t) := \frac{\PhiPh(\tau_0;L)-\PhiPh(\tau_0(1+\frac12 t);L)}{\frac14\tau_0^2 m'(\tau_0)},\\
+ \tilde A(t) := \chi_{\mathrm{loc}}\!\bigl(\tau_0(1+\tfrac12 t)\bigr)\frac{A(\tau_0(1+\frac12 t))}{\sqrt{\frac{6}{\pi^2}m'(\tau_0)}}.
+ \end{gathered}
+\end{equation}
+Since $m'(\tau_0)\asymp\tau_0/(1+\tau_0^2)$, we have $\lambda\asymp c\tau_0^3\asymp\mu_0$ for $\tau_0\le 1$ and $\lambda\asymp c\tau_0\ge c=\mu_0$ for $\tau_0>1$; thus $\lambda\ge c_0\mu_0$ uniformly for all $L>0$. Moreover $\tilde\phi(0)=\tilde\phi'(0)=0$, $\tilde\phi''(t)=m'(\tau_0(1+\frac12 t))/m'(\tau_0)\in[c_1,C_1]$, and $|\tilde\phi^{(k)}(t)|\le C_k$ ($k=3,4,5$) uniformly on $t\in[-1,1]$ and $\tau_0>0$ (using $|m^{(r)}(\tau)|\le C_r\tau_0^{-r}$ for $\tau\in[\frac12\tau_0,\frac32\tau_0]$ when $\tau_0>1$, and $|m^{(r)}(\tau)|\le C_r$ when $\tau_0\le 1$). By \eqref{ct:A-derivs}, $\|\tilde A\|_{C^4([-1,1])}\le C$ uniformly in $\tau_0>0$ and $c\ge 2$. The real Morse coordinate
+$s=t(2\int_0^1(1-r)\tilde\phi''(rt)\,dr)^{1/2}$
+has $s'(0)=1$, with $s'$ bounded above and away from zero
+(by $\tilde\phi''\asymp1$ and $s s'=\tilde\phi'$).
+Its inverse has uniformly bounded derivatives through order three,
+using the phase derivative bounds through order five.
+Thus the pulled-back amplitude
+$B(s)=\tilde A(t(s))t'(s)$, extended by zero, has uniformly bounded
+$C^2$ norm and support in a fixed interval, and
+$B(0)=e^{i(\pi/4+\theta_\varepsilon(\tau_0))}e^{-B_c(i\tau_0)}$.
+Apply \ref{ct:morse-expansion} with $r=1$ and a fixed cutoff
+equal to one on that support:
+\[
+ \int_\R B(s)e^{i\lambda s^2/2}\,ds
+ =\sqrt{\frac{2\pi}{\lambda}}e^{i\pi/4}
+   \bigl(B(0)+O(\lambda^{-1})\bigr).
+\]
+Multiplying by $-\sqrt{\frac{\pi c}{12}}\cdot\frac{\tau_0}{2}\cdot\sqrt{\frac{6}{\pi^2}m'(\tau_0)}\cdot e^{-ic\PhiPh(\tau_0;L)}$ cancels $c,\pi,\tau_0,m'(\tau_0)$ identically (since $\sqrt{\frac{\pi c}{12}}\frac{\tau_0}{2}\sqrt{\frac{6}{\pi^2}m'(\tau_0)}\sqrt{\frac{2\pi}{\lambda}}=1$) and combines $e^{+i\pi/4}\cdot e^{i(\frac\pi4+\theta_\varepsilon(\tau_0))}=i\,e^{i\theta_\varepsilon(\tau_0)}$. Since $|e^{-B_c(i\tau_0)}-1|\le\frac{1}{5c}\le\mu_0^{-1}$ and $\lambda^{-1}=O(\mu_0^{-1})$, taking $-\Rl[\cdots]$ yields
+\begin{equation}
+ -\Rl\bigl[i\,e^{-i(c\PhiPh(\tau_0;L)-\theta_\varepsilon(\tau_0))}\bigr] + O(\mu_0^{-1})
+ = -\sin\!\bigl(c\PhiPh(\tau_0;L)-\theta_\varepsilon(\tau_0)\bigr) + O(\mu_0^{-1}).
+\end{equation}
+
+\emph{Piece 2 (Left non-stationary piece, $\operatorname{supp}\chi_0\subset[0,\frac34\tau_0]$):}
+Set $\tau_s:=(cL)^{-1}$. By increasing the fixed threshold if necessary, $\tau_s<\min(\frac14\tau_0,\frac12)$ and $\Phi'_{\mathrm{Ph}}(\tau_s;L)=L-m(\tau_s)\ge\frac12 L$ (for $L\le 1$, $m(\tau_0/4)\le\frac12 m(\tau_0)$; for $L>1$, $m(\frac12)<0.21<\frac12 L$). On $[0,\tau_s]$, \eqref{ct:A-derivs} gives $\sqrt{c}\int_0^{\tau_s}|A(\tau)|\,d\tau\le C\sqrt{c}\,\tau_s^{3/2}=C c^{-1}L^{-3/2}\le C\mu_0^{-1}$. On $[\tau_s,\frac34\tau_0]$, set $B_0:=\chi_0 A$ (which vanishes at $\frac34\tau_0$) and integrate by parts twice using $e^{-ic\PhiPh}=(-ic\Phi'_{\mathrm{Ph}})^{-1}\partial_\tau e^{-ic\PhiPh}$. At $\tau=\tau_s$, the first boundary term is $\sqrt{c}\,c^{-1}|B_0/\Phi'|$ and the second is $\sqrt{c}\,c^{-2}\,|(B_0/\Phi')'/\Phi'|\le\sqrt c\,c^{-2}\bigl(|B_0'|/|\Phi'|^2+|B_0||\Phi''|/|\Phi'|^3\bigr)$. Since $|\Phi''(\tau_s)|=m'(\tau_s)\le C\tau_s$, together they are bounded by
+\begin{equation}
+ C\sqrt{c}\,\frac{\tau_s^{1/2}}{c L} + C\sqrt{c}\,\frac{\tau_s^{-1/2}}{c^2 L^2}
+ + C\sqrt{c}\,\frac{\tau_s^{3/2}}{c^2 L^3}
+ = O(c^{-1}L^{-3/2}) = O(\mu_0^{-1}),
+\end{equation}
+the last term being at most $C\tau_s^2L^{-1}\le C$ times the middle one, because $\tau_s<\min(\frac14\tau_0,\frac12)$, with $\tau_0^2\asymp L$ if $L\le 1$ and $\tau_s^2<\frac14<L$ if $L>1$.
+The remaining double-IBP integral is bounded by $C c^{-3/2}\int_{\tau_s}^{\frac34\tau_0}\bigl(|B_0''|/|\Phi'|^2 + |B_0'\Phi''|/|\Phi'|^3 + |B_0\Phi'''|/|\Phi'|^3 + |B_0|(\Phi'')^2/|\Phi'|^4\bigr)\,d\tau$:
+\begin{itemize}
+\item If $L\le 1$ ($\tau_0\asymp L^{1/2}\lesssim 1$): on $[\tau_s,\frac34\tau_0]$, $\Phi'\asymp\tau_0^2$, $|\Phi''|\le C\tau\le C\tau_0$, $|\Phi'''|\le C$, and $|B_0^{(k)}|\le C\tau^{1/2-k}$ ($k=0,1,2$). The first term integrates to $O(\tau_s^{-1/2}\tau_0^{-4})$, giving $O(c^{-3/2}(cL)^{1/2}\tau_0^{-4})=O(\mu_0^{-1})$, while the other three integrate to $O(\tau_0^{-9/2})$, giving $O(c^{-3/2}\tau_0^{-9/2})=O(\mu_0^{-3/2})$.
+\item If $L>1$ ($\mu_0=c$): on $[\tau_s,\min(1,\frac34\tau_0)]$, $\Phi'\ge c_0 L$, $|\Phi''|,|\Phi'''|\le C$, $|B_0^{(k)}|\le C\tau^{1/2-k}$, contributing $O(c^{-3/2}\tau_s^{-1/2}L^{-2}+c^{-3/2})=O(c^{-1})=\mu_0^{-1}$; on $[1,\frac34\tau_0]$ (if $\frac34\tau_0>1$), $\Phi'\ge m(\tau_0)-m(\frac34\tau_0)\ge c_0>0$, $|\Phi''|\le\tau^{-1}$, $|\Phi'''|\le C\tau^{-2}$, and $|B_0^{(k)}|\le C\tau^{-1/2-k}$, so all four terms are $O(\tau^{-5/2})$, integrating to $O(c^{-3/2})\ll\mu_0^{-1}$.
+\end{itemize}
+
+\emph{Piece 3 (Right non-stationary piece, $\operatorname{supp}\chi_\infty\subset[\frac54\tau_0,\infty)$):}
+Set $B_\infty:=\chi_\infty A$, which vanishes at $\frac54\tau_0$ and as $\tau\to\infty$, so two integrations by parts produce zero boundary terms. On $[\frac54\tau_0,\infty)$, $-\Phi'_{\mathrm{Ph}}(\tau;L)=m(\tau)-m(\tau_0)\ge m(\tau)-m(\frac45\tau)\ge c_0\frac{\tau^2}{1+\tau^2}$. On $[\frac54\tau_0,1]$ (when $\frac54\tau_0<1$), $|\Phi'|\asymp\tau^2$, $|\Phi''|\le C\tau$, $|\Phi'''|\le C$, and $|B_\infty^{(k)}|\le C\tau^{1/2-k}$, so all four terms of the double-IBP integrand are $O(\tau^{-11/2})$, integrating to $O(c^{-3/2}\tau_0^{-9/2})=O(\mu_0^{-3/2})$. On $[\max(\frac54\tau_0,1),\infty)$, $|\Phi'|\ge c_0$, $|\Phi''|\le\tau^{-1}$, $|\Phi'''|\le C\tau^{-2}$, and $|B_\infty^{(k)}|\le C\tau^{-1/2-k}$, so all four terms are $O(\tau^{-5/2})$, integrating to $O(c^{-3/2})\ll\mu_0^{-1}$.
+
+Summing Pieces~1--3 establishes \eqref{ct:K-outer}.
+\end{proof}
+
+\subsection{Top-scale band moments, good circles, and combined dual identity}\label{ct:sec4}
+
+In this section shrink the fixed radius fraction $c_1$ from \ref{ct:cfu} by a factor two. Since $\hat u-\tilde u=O(c^{-1/3})$ and $\hat u'=1+O(c^{-1})$ holomorphically on the original window, \ref{fj:lemma}(2) gives the inverse on a neighbourhood of the smaller disc with its image strictly inside the original window. This supplies the margin for all uses of \eqref{ct:K-signed}.
+
+Throughout this section let $f\in\mathcal A_c^\varepsilon$ with $M[f]=1$ be feasible at threshold $T$ with $\tilde u_1:=\tilde u(T/c)>\phi_c(a_1)$ (hence a violator for large $c$, since $c_0^{\pm}<0$ gives $\psi_0^\varepsilon<0$ and so $\phi_c(a_1)=a_1+2^{-2/3}c^{-1/3}|\psi_0^\varepsilon|+O(c^{-1})>a_1$; so $\tilde u_1-a_1\in(0,K_0 c^{-1/3}]$ by \mainref{thm:hankel-one-two}). Fix $r_0=10^{-4}$, $A_c^2=\frac12\beta_1 r_0 c^{2/3}$ (a radius parameter, unrelated to the constant $A=|a_1|/\beta_1$), a good Airy radius $R_J\in[A_c^2/2,A_c^2/2+1]$ (\mainref{ap:E2} and \mainref{gt:1.0p}), and let $\widetilde\Psi(\tilde u)$ be the holomorphic Langer density of \mainref{gt:7.7c} and \mainref{gt:7.7p}. Recall $g_{\mathrm{vac}}=-2\pi\int_0^\infty dm=-2\pi\varepsilon f(0)\ge 0$ from \eqref{ct:gvac-def}, and for $r\in(0,R_J]$ set
+\begin{equation}
+ B_1(r) := \frac1r\int_{T/c}^{\xi(-r)}(-\tilde u(\xi))\,dm(\xi),
+ \qquad
+ B_2(r) := \int_{\xi(-r)}^\infty dm(\xi).
+\end{equation}
+Define the defect kernel
+\begin{equation}\label{ct:Ddef}
+ D(u) := -\pi(\Ai\Bi)'(u) + \mathbf 1_{u<0}\sin\!\left(\tfrac43(-u)^{3/2}\right)
+ \qquad (u\in\R).
+\end{equation}
+
+\begin{result}[top-scale band moments, good circles, $H_+^2$ orthogonalities, and combined identity]{Proposition}\label{ct:dyadic}
+Let $f_c(u):=\widetilde\Psi(\phi_c(u))\phi_c'(u)$, $W_6(u):=(1-(u/R)^{12})^2$, $H(u):=W_6(u)f_c(u)$, and $\eta(R):=\oint_{|\tilde u|=R}\frac{|\widetilde\Psi(\tilde u)|}{|e(\tilde u)|}\,|d\tilde u|+\oint_{|u|=R}\frac{|f_c(u)|}{|e(u)|}\,|du|$. There exist constants $C_{\mathrm{dyad}},L_{\sharp\sharp},C>0$ (independent of $c$ and $f$) such that for all sufficiently large $c$:
+\begin{enumerate}
+\item[(1)] \emph{(Top-scale band moments, covered-arc bound and first band moment.)} At the good radius $R_J$, setting $\varphi_0:=2c^{-1/12}$ and $\mathcal D:=\{\tilde u':\Impart\tilde u'\ge 0,\,R_J-1\le|\tilde u'|\le R_J+1,\,\sin\varphi'\ge\varphi_0\}$ ($\tilde u'=|\tilde u'|e^{i(\pi-2\varphi')}$),
+\begin{equation}\label{ct:cov}
+ |\widetilde\Psi(\tilde u')|
+ \le L_{\sharp\sharp}\,|e(\tilde u')|\,(\Rl\sqrt{\tilde u'})^{-1/2}|\tilde u'|^{-5/4}(\sin\varphi')^{-1}
+ \qquad (\tilde u'\in\mathcal D),
+\end{equation}
+the band moments at $R_J$ obey $B_1(R_J)+B_2(R_J)\le C_{\mathrm{dyad}}R_J^{-1/2}\le C c^{-1/3}$, and on the Langer band,
+\begin{equation}\label{ct:half}
+ \int_0^{R_J} v\,|\widetilde\Psi(-v)|\,dv \le C c^{1/3}.
+\end{equation}
+(Only this first moment is needed: the lower bound pairs the CFU remainder by the signed estimates of \ref{fs:half-cubic} rather than against $|\widetilde\Psi|$.)
+\item[(2)] \emph{(Macroscopic good Airy circle.)} There is a good Airy radius $R\in[c_1^2c^{2/3},4c_1^2c^{2/3}]$ with $\eta(R)\le Cc^{-1/3}$.
+\item[(3)] \emph{(Oscillatory and $H_+^2$ orthogonalities.)} At any good radius $R\in[c_1^2c^{2/3},4c_1^2c^{2/3}]$ (writing $\eta_R:=\eta(R)$),
+\begin{align}
+ P_R(H)-I_R(H) &= -2\int_0^R W_6(-v)f_c(-v)\sin\!\left(\tfrac43 v^{3/2}\right)dv + O(c^{-1}\eta_R), \label{ct:rosc}\\
+ \left|\int_{-R}^R f_c(u)D(u)\,du\right| &= O(c^{-1}\eta_R),
+ \qquad
+ \left|\int_{-R}^R f_c(u)\Ai(u)\Bi(u)\,du\right| = O(c^{-1/3}\eta_R). \label{ct:H2-orth}
+\end{align}
+\item[(4)] \emph{(Combined dual identity.)} At any good radius $R\in[c_1^2c^{2/3},4c_1^2c^{2/3}]$, put $w_R(v):=1-W_6(-v)=2(v/R)^{12}-(v/R)^{24}$ on $[0,R]$, $R':=-\phi_c(-R)$, $v_0:=c^{4/7}$, and define the $C^1$ taper $\tilde w_R(\xi):=w_R(-\hat u(\tilde u(\xi)))$ on $\xi\in[\xi(0),\xi(-R')]$ and $\tilde w_R(\xi):=1$ on $\xi>\xi(-R')$. Then
+\begin{equation}\label{ct:combined}
+ \begin{aligned}
+ &P_R(H) + \frac{g_{\mathrm{vac}}}{2\pi}
+ + \int_{\xi\ge\xi(-v_0)} \tilde w_R(\xi)
+ \Bigl[1 - 2\sin\!\bigl(c\PhiPh(\tau_0(L);L)-\theta_\varepsilon(\tau_0(L))\bigr)\Bigr]\,dm(\xi)\\
+ &\qquad= O\!\left(c^{-1}\eta_R+c^{-4/3}\right),
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+\textbf{Part (1) (Type-(I) one-radius bootstrap at $R_J$).}
+Apply \mainref{teb:bootstrap}(1)--(2) with $\alpha=0$, $b=\sqrt{\beta_1r_0/4}$, $C_D=2$ and the transport error $r_\infty$ of \mainref{gt:7.7p}. Indeed the type-(I) envelope, positivity and transport from \mainref{gt:7.7p}(a)--(c), $M[f]=1$ and $\int dm=-g_{\mathrm{vac}}/(2\pi)\le0$ give (B1); its part (d) supplies the local bounds (B2) since the test is an unshifted violator. For (B3) use \mainref{teb:mellin}(3): the strip symmetry and growth, boundary representation, dispersion and saddle hypotheses are verified for the one-level Hankel instance in the proof of \mainref{u1cl:multilevel} (take $P=1,Q=0$). In particular the same chart gives $\tau_0^2\lesssim c^{-2/3}(-\tilde u)$ on the positive near band and, by monotonicity of $\mu(\xi)=\log(\pi^2\xi)$, $\tau_0\lesssim c^{-1/3}$ below the threshold. The moment integrals there coincide with our $B_1(R_J),B_2(R_J)$ by transport in $\xi$. Thus (1)--(2) give \eqref{ct:cov} and $B_1(R_J)+B_2(R_J)=O(c^{-1/3})$. Then
+\[
+ \int_0^{R_J}v|\widetilde\Psi(-v)|\,dv
+ \le C+R_J B_1(R_J)+O(R_J^2 r_\infty)=O(c^{1/3})
+\]
+by transport, with bounded absolute mass on the fixed interval up to the threshold.
+
+\emph{Transfer to smaller radii.} Part~(4) uses $B_1,B_2$ at the radius $R'=-\phi_c(-R)$, where $R\in[c_1^2c^{2/3},4c_1^2c^{2/3}]$, so $R'\in[\frac12c_1^2c^{2/3},\,4c_1^2c^{2/3}\,(1+o(1))]$ lies below $R_J\asymp c^{2/3}$ (indeed $R_J\ge144\,c_1^2c^{2/3}$ by the condition $3c_1c^{1/3}\le\sqrt{R_J}/4$ of Part~(2)) and $R_J/R'=O(1)$. For the radii used here, restrict to $r\le R_J$ with $r\ge-\tilde u_1$ (and $r>0$); in particular this holds for $r=R'$ since $\tilde u_1=a_1+O(c^{-1/3})$ and $R'\asymp c^{2/3}$. Then $\xi(-r)\ge T/c$ by monotonicity of $r\mapsto\xi(-r)$. On the interval from $T/c$ to $\xi(-R_J)$ one has $dm\ge0$ by feasibility and $-\tilde u>0$ for large $c$; on the subinterval $[\xi(-r),\xi(-R_J)]$ one has $-\tilde u\ge r$. Thus the two comparisons below use only nonnegative integrals (they are not asserted for radii cutting into the region below the feasibility threshold):
+\[
+ B_1(r)\le \frac{R_J}{r}B_1(R_J),
+ \qquad
+ B_2(r)\le B_2(R_J)+\frac1r\int_{\xi(-r)}^{\xi(-R_J)}(-\tilde u)\,dm\le B_2(R_J)+\frac{R_J}{r}B_1(R_J).
+\]
+Hence $B_1(R')+B_2(R')\le C\,(B_1(R_J)+B_2(R_J))=O(c^{-1/3})$, which is the form used in Part~(4).
+
+\textbf{Part (2) (Good circle by two Cauchy moments).}
+Take $A=\sqrt{R_J}$ and $F=\widetilde\Psi$. The bound \eqref{ct:half}, \eqref{ct:cov}, and the type-(I) envelope of \mainref{gt:7.7c} give the sufficient conditions of \ref{fs:circle} with power $m=12$. The chart bounds \eqref{ct:phic-exp} give its inverse-chart hypothesis with $I_c=\phi_c$ and $r_*=c_1 c^{1/3}$ (so $3r_*\le A/4$). The lemma selects the required good radius.
+
+\textbf{Part (3) (Oscillatory and $H_+^2$ orthogonalities).}
+Apply \ref{fs:osc-defect} with $f=f_c$ and $W=W_6$, for which $|W_6(Re^{i(\pi-2\varphi)})|=4\sin^2(12\varphi)\le576\sin^2\varphi$. This gives \eqref{ct:rosc} and \eqref{ct:H2-orth}.
+
+\textbf{Part (4) (Combined dual identity \eqref{ct:combined}).}
+Expand $I_R(H)=\int_{-R}^R f_c(u)\,du-\int_0^R w_R(v)f_c(-v)\,dv-\int_0^R(1-W_6(u))f_c(u)\,du$. By \mainref{gt:7.7p}(c), \mainref{gt:7.7c}(c) (for the lobe tail $\tilde u\in[\phi_c(R),\Wwin_c^2]$, which is $O(e^{-R^{3/2}})$), and \eqref{ct:gvac-def},
+\begin{equation}
+ \begin{aligned}
+ \int_{-R}^R f_c(u)\,du &= \int_{-R'}^{\Wwin_c^2}\widetilde\Psi(\tilde u)\,d\tilde u + O(e^{-R^{3/2}})
+ = \int_0^{\xi(-R')}dm + O(c e^{-\kappa c})\\
+ &= -\frac{g_{\mathrm{vac}}}{2\pi} - \int_{\xi>\xi(-R')}dm + O(c e^{-\kappa c}).
+ \end{aligned}
+\end{equation}
+The lobe piece $0\le 1-W_6(u)\le 2(u/R)^{12}$ integrates against $|\widetilde\Psi(\phi_c(u))|\le C e^{-c_0 u^{3/2}}$ ($u\ge 1$) to $O(R^{-12})=O(c^{-8})$. Substituting $v=-\hat u(-v')$ and using \mainref{gt:7.7p}(b) ($|f_c(-v)\,dv-dm(\xi)|\le C r_\infty\,dv'$) and $w_R(v)=O(c^{-8})$ on $[0,1]$ turns $\int_0^R w_R(v)f_c(-v)\,dv$ into $\int_{\xi(0)}^{\xi(-R')}\tilde w_R(\xi)\,dm(\xi)+O(c^{-8})$. Substituting into \eqref{ct:rosc} yields
+\begin{equation}
+ P_R(H) + \frac{g_{\mathrm{vac}}}{2\pi} + \int_{\xi\ge\xi(0)}\tilde w_R(\xi)\,dm(\xi)
+ = -2\int_0^R\bigl(1-w_R(v)\bigr)f_c(-v)\sin\!\left(\tfrac43 v^{3/2}\right)dv + O(c^{-1}\eta_R + c^{-8}).
+\end{equation}
+Now add twice \ref{ct:dual-id} ($2\int_0^\infty K_\varepsilon(\xi;c)\,dm(\xi)=0$) to the left-hand side and split $(0,\infty)$ into three regions:
+\begin{itemize}
+\item \emph{Sub-chart $\xi<\xi(\phi_c(R))$:} Since $\phi_c(R)\ge\frac12 R\asymp c^{2/3}$, \mainref{gt:7.7b}(iii) gives $\xi(\phi_c(R))\le 1/\pi^2-c_0'$, so compactness in the Airy window (\mainref{lem:radial-compactness}) bounds $\int_0^{\xi(\phi_c(R))}|dm|=O(e^{-\kappa c})$; against $|K_\varepsilon|\le C\sqrt{c}$ (\ref{ct:dual-id}(2)), this is $O(\sqrt{c}\,e^{-\kappa c})$.
+\item \emph{Airy window $\xi\in[\xi(\phi_c(R)),\xi(-R')]$:} Change variable $\tilde u=\phi_c(u)$ as before, so $dm(\xi)=f_c(u)\,du+O(r_\infty\,du)$ in the oriented integral and $\int_{-R}^R|f_c|=O(1)$. The signed estimate \eqref{ct:K-signed} with $b=1$ and the bounded mass, together with \eqref{ct:H2-orth}, gives
+\[
+ \int_{\xi(\phi_c(R))}^{\xi(-R')} K_\varepsilon(\xi;c)\,dm(\xi)
+ =-\int_0^R f_c(-v)\sin(\tfrac43 v^{3/2})\,dv
+   +O(c^{-1}\eta_R+c^{-3/2}).
+\]
+Here $-\pi(\Ai\Bi)'=D-\mathbf1_{u<0}\sin(\frac43(-u)^{3/2})$ on the entire diameter, so the positive lobe has been included. The transport error is exponentially small, using the uniform bound on $K_\varepsilon$ in the chart. The leading term cancels the unweighted sine on the right of the quadrature identity, leaving the term with $w_R$. No absolute half-moment is used.
+\item \emph{Outer band $\xi>\xi(-R')$:} Here $L\ge L(\xi(-R'))\asymp 1$, so $\mu_0\asymp c$ and \ref{ct:cfu}(2) yields $2\int_{\xi>\xi(-R')}[-\sin(c\PhiPh(\tau_0;L)-\theta_\varepsilon(\tau_0))]\,dm(\xi)+O(c^{-1}B_2(R'))$, with $O(c^{-1}B_2(R'))=O(c^{-4/3})$ by Part~(1).
+\end{itemize}
+Finally, truncate $[\xi(0),\xi(-v_0)]$ ($v_0=c^{4/7}$): on $v'\in[0,v_0]$, $\tilde w_R(\xi)\le C((1+v')/R)^{12}$, so $\int_{\xi(0)}^{\xi(-v_0)}\tilde w_R(\xi)\,|dm(\xi)|\le C(R^{-12}+(v_0/R)^{11}B_1(R'))=O(c^{-29/21})\ll c^{-4/3}$. On the transition band $v'\in[v_0,R']$, expanding $\frac43 v^{3/2}$ about $v'$ via \eqref{ct:theta-cfu-match} gives
+\begin{equation}
+ \tfrac43 v^{3/2} = \tfrac43 v'^{3/2} + 2v'^{1/2}(v-v') + O(v'^{-1/2}(v-v')^2)
+ = c\PhiPh(\tau_0(L);L) - \theta_\varepsilon(\tau_0(L)) + O(c^{-2/3}v'^{-1/2}).
+\end{equation}
+Multiplying the phase error $O(c^{-2/3}v'^{-1/2})$ by $\tilde w_R(\xi)\le C(v'/R)^{12}$ bounds it by $C c^{-2/3}R^{-1/2}(v'/R)=O(c^{-1}v'/R)$, whose integral against $dm(\xi)$ is $O(c^{-1}B_1(R'))=O(c^{-4/3})$. Replacing $-2\int_{v_0}^{R'} w_R(v)f_c(-v)\sin(\frac43 v^{3/2})\,dv$ by $-2\int_{\xi(-v_0)}^{\xi(-R')}\tilde w_R(\xi)\sin(c\PhiPh(\tau_0;L)-\theta_\varepsilon(\tau_0))\,dm(\xi)$ therefore costs $O(c^{-4/3})$, proving \eqref{ct:combined}.
+\end{proof}
+
+\subsection{Local Boas positivity and proof of the five-term lower bound}\label{ct:sec5}
+
+The Hankel kernel has no analytic strip in position space, so positivity of the Boas kernel is proved here in two regimes.
+In the far tail $\Delta\ge c\log c$ we use the exact Hankel--Gaussian modular identity.
+On the remaining band we use finite Fej\'er positivity with Gaussian windows and a contour shift in the Mellin strip, which requires only \eqref{ct:Wc-rep} and the strip reflection $\widetilde W_c(1-\zeta)=\varepsilon\widetilde W_c(\zeta)$.
+
+\begin{result}[outer-band phase at large $\Delta$]{Lemma}\label{ct:phase-far-lem}
+For $\Delta\ge c\ge1$ and $\tau_0=\tau_0(L)$ with $L=\log(\pi^2\Delta/c)$, we have $\tau_0=\frac{2\pi\Delta}{c}\bigl(1+O(e^{-2\pi^2\Delta/c})\bigr)$ and
+\begin{equation}\label{ct:phase-far}
+ c\PhiPh(\tau_0;\Delta/c)
+ = c\int_0^{\tau_0} u\,m'(u)\,du
+ = c\tau_0 - \frac{c}{\pi}\int_0^{\pi\tau_0}\frac{y}{\sinh y}\,dy
+ = 2\pi\Delta - \frac{\pi c}{4} + O\!\left(\Delta e^{-2\pi^2\Delta/c}\right).
+\end{equation}
+\end{result}
+\begin{proof}
+Since $m(\tau)=\log\frac{\pi\tau/2}{\tanh(\pi\tau/2)}$, the equation $m(\tau_0)=L$ reads $\tau_0=\frac{2\pi\Delta}{c}\tanh(\frac{\pi\tau_0}{2})$, which gives the first claim ($\tau_0\ge1$ here). Next, $\PhiPh(\tau_0;L)=\tau_0m(\tau_0)-\int_0^{\tau_0}m=\int_0^{\tau_0}u\,m'(u)\,du$, with $m'(u)=\frac1u-\frac{\pi}{\sinh\pi u}$. Hence $c\PhiPh(\tau_0;L)=c\tau_0-\frac c\pi\int_0^{\pi\tau_0}\frac{y}{\sinh y}\,dy$; the integral equals $\frac{\pi^2}{4}+O(\tau_0e^{-\pi\tau_0})$, and $c\tau_0=2\pi\Delta+O(\Delta e^{-\pi\tau_0})$ by the first claim, with $e^{-\pi\tau_0}\asymp e^{-2\pi^2\Delta/c}$.
+\end{proof}
+
+\begin{result}[local Boas positivity for the Hankel kernel]{Lemma}\label{ct:boas}
+Under the hypotheses of \ref{ct:dyadic}, for every good radius $R\in[c_1^2c^{2/3},4c_1^2c^{2/3}]$,
+\begin{equation}\label{ct:boas-ineq}
+ \mathcal B := \int_{\xi\ge\xi(-v_0)} \tilde w_R(\xi)
+ \Bigl[1 - 2\sin\!\bigl(c\PhiPh(\tau_0(L);L)-\theta_\varepsilon(\tau_0(L))\bigr)\Bigr]\,dm(\xi)
+ \ge -O(c^{-4/3}).
+\end{equation}
+\end{result}
+
+\begin{proof}
+Work in the logarithmic band variable $L=\log(\pi^2\xi)\in\R$ with $h(L):=c\xi(f\rho_0)(c\xi)=\Delta(f\rho_0)(\Delta)$ ($\Delta=c\xi=\frac{c}{\pi^2}e^L$), so that $h(L)\,dL=dm(\xi)=(f\rho_0)(\Delta)\,d\Delta$, $\int_\R|h(L)|\,dL=1$, and $h(L)\ge 0$ for $L\ge L_T:=\log(\pi^2 T/c)$. Put $L_{\min}:=L(\xi(-v_0))\asymp c^{-2/3}v_0=c^{-2/21}$, $\Xi(L):=c\PhiPh(\tau_0(L);L)$ ($\Xi'(L)=c\tau_0(L)$, $\Xi''(L)=c/m'(\tau_0(L))$), and split $\mathcal B=\mathcal B_{\mathrm{near}}+\mathcal B_{\mathrm{far}}$ using the smooth Gaussian step at $\Delta_{\mathrm{far}}:=c\log c$ (corresponding to $L_{\mathrm{far}}:=\log(\pi^2\log c)$) of width $W_{\mathrm{far}}:=\frac{c}{4}$:
+\begin{equation}
+ \mathfrak s_{\mathrm{far}}(\Delta)
+ := \frac{1}{\sqrt{2\pi}\,W_{\mathrm{far}}}\int_{\Delta_{\mathrm{far}}}^\infty e^{-(\Delta-\Delta_0)^2/(2W_{\mathrm{far}}^2)}\,d\Delta_0
+ \in (0,1).
+\end{equation}
+Specifically, put $\Omega_{\mathrm{near}}(L):=\tilde w_R(\xi(L))\bigl(1-\mathfrak s_{\mathrm{far}}(c\xi(L))\bigr)$ and define
+\begin{equation}
+ \mathcal B_{\mathrm{far}}:=\int_{\xi\ge\xi(-v_0)}\tilde w_R(\xi)\mathfrak s_{\mathrm{far}}(c\xi)\bigl[1-2\sin(\Xi(L)-\theta_\varepsilon(\tau_0(L)))\bigr]\,dm(\xi),
+ \qquad
+ \mathcal B_{\mathrm{near}}:=\mathcal B-\mathcal B_{\mathrm{far}}.
+\end{equation}
+
+We use the following finite Fourier inequality on the far band, and its polynomial version on the near band. If $g\in L^1(\R)$ is real, $\omega>0$, $\phi\in\R$, and $n\ge2$ is an integer, with $\widehat g(\nu)=\int_\R g(x)e^{-i\nu x}\,dx$, then
+\begin{equation}\label{ct:fejer}
+ \int_\R g(x)[1+2\cos(\omega x+\phi)]\,dx
+ \ge -n\|g_-\|_1-\frac2n\|g\|_1
+      -2\sum_{k=2}^{n-1}|\widehat g(k\omega)|.
+\end{equation}
+Indeed, the Fej\'er polynomial $n^{-1}|\sum_{j=0}^{n-1}e^{ij\theta}|^2$ is between $0$ and $n$, and its Fourier coefficients are $1-|k|/n$ for $|k|<n$. Integrate it against $g$, separate its constant and first-harmonic terms, and use the triangle inequality. Here $g_-=\max(-g,0)$. This avoids any pointwise sampling or regularity requirements on $g$.
+
+\textbf{Step 1 (Far tail $\mathcal B_{\mathrm{far}}\ge -O(c^{-8.8}\log c)$ via the exact Hankel--Gaussian modular identity).}
+Define on the closed upper half-plane $\overline{\mathbb H}=\{\Impart z\ge 0\}$ the bounded continuous function (holomorphic on $\mathbb H$)
+\begin{equation}
+ F(z) := \int_0^\infty f(\Delta)\rho_0(\Delta)\,e^{2\pi i z\Delta}\,d\Delta
+ \qquad (|F(z)|\le M[f]=1).
+\end{equation}
+For $z\in\mathbb H$, put $\alpha:=-2\pi i z$ ($\Rl\alpha=2\pi\Impart z>0$). Put $b:=\alpha/(2\pi)=-iz$ ($\Rl b>0$). For $b>0$, the Gaussian identity $\widehat g_b=b^{-c}g_{1/b}$ for $g_b(\Delta)=e^{-2\pi b\Delta}$ (proof of \mainref{gt:7.4}) reads $\int_0^\infty K^{(c)}(\Delta,s)e^{-2\pi bs}\rho_0(s)\,ds=b^{-c}e^{-2\pi\Delta/b}$. Both sides are holomorphic in $\Rl b>0$ (on the left, $|K^{(c)}|\le1$ and $\int_0^\infty e^{-2\pi\sigma s}\rho_0(s)\,ds<\infty$ locally uniformly in $\sigma=\Rl b>0$; on the right $b^{-c}$ has its principal value), so the identity persists by analytic continuation. With $b=-iz$ it says that the Hankel kernel satisfies $\int_0^\infty K^{(c)}(\Delta,s)e^{2\pi i z s}\rho_0(s)\,ds=(-iz)^{-c}e^{2\pi i(-1/z)\Delta}$. Applying Fubini's theorem (justified by $\int|f|\rho_0=1$, $|K^{(c)}|\le 1$, and $\Impart z>0$) with $\widehat f=\varepsilon f$ yields the exact modular identity
+\begin{equation}
+ F(z) = \varepsilon (-iz)^{-c}\,F(-1/z) \qquad (\forall z\in\mathbb H).
+\end{equation}
+Letting $\Impart z\downarrow 0$ by dominated convergence gives, for every real $x\ne 0$,
+\begin{equation}\label{ct:mod-bound}
+ F(x) = \varepsilon (-ix)^{-c}\,F(-1/x),
+ \qquad\text{hence}\qquad
+ |F(x)| \le |x|^{-c} \quad (\forall |x|\ge 1).
+\end{equation}
+On $\Delta\le\frac12\Delta_{\mathrm{far}}=\frac12 c\log c$, we have $(\Delta_{\mathrm{far}}-\Delta)^2/(2W_{\mathrm{far}}^2)\ge 2(\log c)^2$, so $\mathfrak s_{\mathrm{far}}(\Delta)\le e^{-2(\log c)^2}\ll c^{-20}$. On $\Delta>\frac12\Delta_{\mathrm{far}}$, $\tilde w_R\equiv 1$ (as $c\xi(-R')=O(c)$), and by \eqref{ct:phase-far} and \ref{ct:outer}(3) we have
+\begin{equation}
+ \Xi(L)-\theta_\varepsilon(\tau_0(L))=2\pi\Delta-\frac{\pi c}{4}+\frac{(3+\varepsilon)\pi}{4}+O\bigl(\Delta e^{-2\pi^2\Delta/c}+(1+\tau_0^2)e^{-\pi\tau_0}\bigr).
+\end{equation}
+By \ref{ct:phase-far-lem}, $\tau_0\asymp\Delta/c$ and $e^{-\pi\tau_0}\asymp e^{-2\pi^2\Delta/c}$ uniformly for $\Delta\ge c$. On $\Delta>\frac12c\log c$, both $\Delta e^{-2\pi^2\Delta/c}$ and $(1+(\Delta/c)^2)e^{-2\pi^2\Delta/c}$ are decreasing for large $c$. Evaluating at the lower endpoint bounds the error by $O(c^{1-\pi^2}\log c+(\log c)^2c^{-\pi^2})=O(c^{-8.8}\log c)$, since $\pi^2>9.8$ gives $c^{1-\pi^2}\le c^{-8.8}$. Setting $\phi_\infty:=\frac\pi2-\frac{\pi c}{4}+\frac{(3+\varepsilon)\pi}{4}$ (so $-\sin(\Xi-\theta_\varepsilon)=\cos(2\pi\Delta+\phi_\infty)+O(c^{-8.8}\log c)$) and introducing the Schwartz-class bump
+\begin{equation}
+ \mathfrak s_{\mathrm{near}}(\Delta) := \frac{1}{\sqrt{2\pi}\,W_{\mathrm{far}}}\int_{-\Delta_{\mathrm{far}}}^{\Delta_{\mathrm{far}}}e^{-(\Delta-\Delta_0)^2/(2W_{\mathrm{far}}^2)}\,d\Delta_0 \in \mathcal S(\R),
+\end{equation}
+we observe that on $\Delta\ge 0$, $0\le(1-\mathfrak s_{\mathrm{near}}(\Delta))-\mathfrak s_{\mathrm{far}}(\Delta)=\frac{1}{\sqrt{2\pi}\,W_{\mathrm{far}}}\int_{-\infty}^{-\Delta_{\mathrm{far}}}e^{-(\Delta-\Delta_0)^2/(2W_{\mathrm{far}}^2)}\,d\Delta_0\le e^{-8(\log c)^2}$. Setting $\tilde\psi(\Delta):=(1-\mathfrak s_{\mathrm{near}}(\Delta))(f\rho_0)(\Delta)\mathbf 1_{\Delta>0}\in L^1(\R)$ therefore gives
+\begin{equation}
+ \mathcal B_{\mathrm{far}}
+ = \int_\R \tilde\psi(\Delta)\bigl[1+2\cos(2\pi\Delta+\phi_\infty)\bigr]\,d\Delta + O(c^{-8.8}\log c).
+\end{equation}
+The Fourier transform $\widehat{\mathfrak s_{\mathrm{near}}}(\omega):=\int_\R\mathfrak s_{\mathrm{near}}(\Delta)e^{-2\pi i\omega\Delta}\,d\Delta=e^{-2\pi^2 W_{\mathrm{far}}^2\omega^2}\int_{-\Delta_{\mathrm{far}}}^{\Delta_{\mathrm{far}}}e^{-2\pi i\omega\Delta_0}\,d\Delta_0$ obeys $|\widehat{\mathfrak s_{\mathrm{near}}}(\omega)|\le 2\Delta_{\mathrm{far}}e^{-2\pi^2 W_{\mathrm{far}}^2\omega^2}$ and $\|\widehat{\mathfrak s_{\mathrm{near}}}\|_1\le C\frac{\Delta_{\mathrm{far}}}{W_{\mathrm{far}}}=C\log c$. For every integer $k\ge 2$, the exact convolution identity $\widehat{\tilde\psi}(k):=\int_\R\tilde\psi(\Delta)e^{-2\pi i k\Delta}\,d\Delta=\overline{F(k)}-\int_\R\widehat{\mathfrak s_{\mathrm{near}}}(\omega)\overline{F(k-\omega)}\,d\omega$ — split at $|\omega|\le k/4$ (where $|k-\omega|\ge\frac34 k\ge\frac32$, so $|F(k-\omega)|\le(\frac34 k)^{-c}$ by \eqref{ct:mod-bound}) and $|\omega|>k/4$ (where $|F(k-\omega)|\le 1$ and $e^{-2\pi^2 W_{\mathrm{far}}^2\omega^2}\le e^{-\frac{\pi^2}{128}c^2 k^2}$) — yields
+\begin{equation}
+ \sum_{k=2}^\infty |\widehat{\tilde\psi}(k)|
+ \le \sum_{k=2}^\infty\left[k^{-c} + C(\log c)\Bigl(\frac{3k}{4}\Bigr)^{-c} + C c(\log c)e^{-\frac{\pi^2}{128}c^2 k^2}\right]
+ = O(e^{-0.4 c}).
+\end{equation}
+For $0\le\Delta\le T$, the factor $1-\mathfrak s_{\mathrm{near}}(\Delta)$ is at most $2e^{-2(\log c)^2}$, whereas $(f\rho_0)(\Delta)\ge0$ for $\Delta\ge T$. Thus $\|(\tilde\psi)_-\|_1\le2e^{-2(\log c)^2}$ and $\|\tilde\psi\|_1\le1$. Apply \eqref{ct:fejer} with $\omega=2\pi$, $\phi=\phi_\infty$ and $n=\lceil c^{10}\rceil$ (the Fourier transform here was written in the $2\pi$ convention). The sum of the higher harmonics is exponentially small by the preceding estimate, and the first two errors are $O(c^{-10})$. Consequently $\mathcal B_{\mathrm{far}}\ge-O(c^{-8.8}\log c)$.
+
+\textbf{Step 2 (Analytic continuation of $\widehat h$ and strengthened Mellin-strip inequality).}
+From \mainref{u1cl:rep}, $\int_0^\infty(\pi^2\xi)^{-c\zeta}\,dm(\xi)=\int_\R e^{-c\zeta L}h(L)\,dL=\widehat h(-ic\zeta)$ extends holomorphically to $S=\{0<\Rl\zeta<1\}$ via
+\begin{equation}\label{ct:hhat-strip}
+ \widehat h(-ic\zeta) = (1-\zeta)^{-1/2}e^{B_c(\zeta)}e^{c\widetilde S_0(\zeta)}\widetilde W_c(\zeta),
+ \qquad
+ |\widehat h(-ic(\sigma+i\tau))|\le C\,e^{c\Rl\widetilde S_0(\sigma+i\tau)}
+ \quad (\sigma\in[0,\tfrac14]),
+\end{equation}
+using $|(1-\zeta)^{-1/2}|\le C(1+|\tau|)^{-1/2}$, $|e^{B_c(\zeta)}|\le C$ (\mainref{mat:T1}(b)), and $|\widetilde W_c(\zeta)|\le C(1+|\tau|)^{1/2}$ (\mainref{gt:7.4}).
+
+We claim that for every $\tau_0>0$, every $\sigma\in(0,\min(\frac{\tau_0}{4},\frac14)]$, and \emph{every} $|\tau|\ge\frac32\tau_0$,
+\begin{equation}\label{ct:S0-ineq}
+ \Rl\widetilde S_0(\sigma+i\tau) + \sigma m(\tau_0)
+ \le -\frac45\sigma\bigl(m(|\tau|) - m(\tau_0)\bigr).
+\end{equation}
+By evenness in $\tau$, take $\tau\ge\frac32\tau_0$. Since $\Rl\widetilde S_0(i\tau)=0$ and $\partial_s\Rl\widetilde S_0(s+i\tau)=\Rl g_{\mathrm{tan}}(s+i\tau)$ with $\Rl g_{\mathrm{tan}}(i\tau)=-m(\tau)$, we have
+\begin{equation}
+ \Rl\widetilde S_0(\sigma+i\tau)+\sigma m(\tau_0)
+ = -\sigma\bigl(m(\tau)-m(\tau_0)\bigr) + \int_0^\sigma\bigl[\Rl g_{\mathrm{tan}}(s+i\tau)-\Rl g_{\mathrm{tan}}(i\tau)\bigr]\,ds.
+\end{equation}
+Using $\frac{\sin(\pi s/2)}{\pi s/2}\le 1\le\frac{\sinh(\pi\tau/2)}{\pi\tau/2}$ (so $1+\frac{\sin^2(\pi s/2)}{\sinh^2(\pi\tau/2)}\le 1+\frac{s^2}{\tau^2}$), for all $s\in[0,\frac14]$ and $\tau>0$:
+\begin{equation}
+ \begin{aligned}
+ \Rl g_{\mathrm{tan}}(s+i\tau)-\Rl g_{\mathrm{tan}}(i\tau) &= \frac12\log\!\left(\frac{1+\frac{\sin^2(\pi s/2)}{\sinh^2(\pi\tau/2)}}{1+\frac{s^2}{\tau^2}}\cdot\frac{1}{1-\frac{\sin^2(\pi s/2)}{\cosh^2(\pi\tau/2)}}\right)\\
+ &\le -\frac12\log\!\left(1-\frac{\sin^2(\pi s/2)}{\cosh^2(\pi\tau/2)}\right)
+ \le \frac{3\pi^2 s^2}{20\cosh^2(\pi\tau/2)},
+ \end{aligned}
+\end{equation}
+since $\sin^2(\frac\pi8)<0.15$ and $-\frac12\log(1-u)\le\frac35 u$ on $[0,0.15]$. Integrating $s\in[0,\sigma]$ gives at most $\frac{\pi^2\sigma^3}{20\cosh^2(\pi\tau/2)}\le\frac{\pi^2\sigma^3}{20\cosh^2(3\pi\tau_0/4)}$. Set $\Delta_{3/2}:=m(\frac32\tau_0)-m(\tau_0)\le m(\tau)-m(\tau_0)$: for $\tau_0\le 1$, \mainref{mat:T4}(e), \mainref{mat:P3} ($m'(t)\ge\frac{\pi^2 t}{6+\pi^2 t^2}$) gives $\Delta_{3/2}\ge\frac{\pi^2}{60}\tau_0^2$, while $\frac{\pi^2}{20}\sigma^2\le\frac{\pi^2}{320}\tau_0^2<\frac15\Delta_{3/2}$; for $\tau_0>1$, \mainref{mat:T4}(f)(M2) ($m'(t)\ge\frac{t}{1+t^2}$) gives $\Delta_{3/2}\ge\frac12\log\frac{13}{8}>0.24$, while $\frac{\pi^2\sigma^2}{20\cosh^2(3\pi/4)}<0.002<\frac15\Delta_{3/2}$. This proves \eqref{ct:S0-ineq}.
+
+\textbf{Step 3 (Positive smooth weights on the near band).}
+Set $X(L)=\Xi(L)-\theta_\varepsilon(\tau_0(L))$. Replace the sharp integration interval of $\mathcal B_{\rm near}$ by a nonnegative smooth cutoff equal to one on $[L_{\min},L_{\rm far}+1]$ and supported in $[L_{\min}/2,L_{\rm far}+2]$. At the lower endpoint the cost is $O(c^{-29/21})$ by the taper bound in the proof of \eqref{ct:combined}; at the upper endpoint it is $O(e^{-2(\log c)^2})$ by Gaussian decay. All the supports lie above $L_T=O(c^{-2/3})$ for large $c$.
+
+Choose a smooth nonnegative partition of unity on this compact band with $O(\log c)$ intervals of centres $L_j$ and radii at most $a_0\ell_j$, $\ell_j=\min(L_j,1)$, where $a_0>0$ is a small constant. Geometrically spaced centres below one and equally spaced centres above one give bounded overlap, and normalised smooth bumps give derivative bounds $C_r\ell_j^{-r}$ in each fixed order. Incorporate the cutoff and partition into weights $\Omega_j$ multiplying $\Omega_{\rm near}$, with $0\le\Omega_j\le1$. Write
+\[
+ \tau_j=\tau_0(L_j),\qquad D_j=m(3\tau_j/2)-m(\tau_j),\qquad T_j=3\tau_j/2.
+\]
+The bounds on $m'$ in \mainref{mat:T4}(f)(M2) give $D_j\asymp\ell_j$ and $|(\log\tau_0)'(L)|\le C/\ell_j$ on a slightly enlarged interval. Thus we can choose $a_0$ once so that on each enlarged support
+\begin{equation}\label{ct:near-block}
+ .9\tau_j\le\tau_0(L)\le1.1\tau_j,\qquad L-L_j\le(2/5)D_j.
+\end{equation}
+The taper has size $O(L^{12})$ near the lower endpoint, with first and second derivatives $O(L^{12-r})$ ($r=1,2$), by its explicit polynomial and the analytic chart ($v'=O(c^{2/3}L)$ and the shift $O(c^{-1/3})$ is negligible on this band). At the join to the constant one it has a continuous first derivative and bounded weak second derivative. The Gaussian switch has $L$ derivatives through order two bounded by $C(1+\log c)^2$, by writing $4\Delta/c=4\log c+(\Delta-\Delta_{\rm far})/W_{\rm far}$ and using Gaussian decay. The partition and lower-cutoff derivatives cost at most $O(\ell_j^{-2})$, absorbed by the taper where $\ell_j$ is small. Therefore $\|\Omega_j''\|_\infty\le C(1+\log c)^2$ in the weak sense.
+
+Convolve each weight with an even nonnegative smooth bump of integral one supported in $[-\epsilon_*,\epsilon_*]$, where $\epsilon_*=c^{-3/4}$; call the result $a_j$. The weights are nonnegative, compactly supported in the enlarged intervals of \eqref{ct:near-block} and satisfy
+\begin{equation}\label{ct:near-smooth}
+ \|a_j-\Omega_j\|_\infty\le Cc^{-3/2}(1+\log c)^2,\qquad
+ \|a_j^{(r)}\|_\infty\le C_r\epsilon_*^{-r}\quad(0\le r\le82).
+\end{equation}
+Indeed, the first bound uses the zero first moment of the bump and the Lipschitz first derivative of $\Omega_j$; the second follows by differentiating the bump. The total error against $\|h\|_1=1$ is $O(c^{-3/2}(1+\log c)^3)=o(c^{-4/3})$.
+
+\textbf{Step 4 (Exact harmonics and a partial Fourier-contour shift).}
+For $2\le k\le N_F:=\lceil c^2\rceil$, put
+\[
+ I_{jk}:=\int h(L)a_j(L)e^{ikX(L)}\,dL,\qquad
+ H(\zeta):=\int h(L)e^{-c\zeta L}\,dL,\qquad
+ B_{jk}(\zeta):=\int a_j(L)e^{ikX(L)+c\zeta L}\,dL .
+\]
+(Here $H$ is the Mellin transform of $h$, not the function $H=W_6f_c$ of \ref{ct:dyadic}.) The Mellin integral for $H$ converges absolutely for $0\le\Rl\zeta\le1/4$: at $-\infty$ this follows from boundedness of the test at $\Delta=0$ and the radial density, and at $+\infty$ from integrable mass. It agrees with \eqref{ct:hhat-strip}; in particular $|H(i\tau)|\le1$. The compact support makes $B_{jk}$ entire. Fourier inversion gives the absolutely convergent integral
+\begin{equation}\label{ct:near-fourier}
+ I_{jk}=\frac{c}{2\pi i}\int_{i\R}H(\zeta)B_{jk}(\zeta)\,d\zeta .
+\end{equation}
+Indeed, the Fourier transform of the compact smooth weight is integrable by two integrations by parts. Write $L_M=\sup\operatorname{supp}a_j$ and set $s_j=D\log c/(c\ell_j)$, where $D$ is a sufficiently large fixed constant. Uniformly, $0<s_j<\min(\tau_j/4,1/4)$ and $cs_j=O(c^{2/21}\log c)=o(\epsilon_*^{-1})$. Leave the segment $[-iT_j,iT_j]$ on its original line and deform only the tails $|\Impart\zeta|\ge T_j$ to $\Rl\zeta=s_j$, including the horizontal connectors at heights $\pm T_j$. By \eqref{ct:S0-ineq} and \eqref{ct:near-block}, on those tails and connectors, for $0\le s\le s_j$,
+\begin{equation}\label{ct:near-tail}
+ |H(s+i\tau)|e^{csL_M}
+ \le C e^{-\frac45 cs(m(|\tau|)-L_j)+cs(L_M-L_j)}
+ \le C e^{-\frac25 csD_j}.
+\end{equation}
+At $s=0$ use $|H(i\tau)|\le1$. This bounds the product uniformly on the connectors and by $O(c^{-dD})$ on the shifted tails, for some $d>0$ independent of $j$. It also justifies the deformation: after extracting $e^{csL_M}$ the Fourier integral in $B_{jk}$ decays at least quadratically at infinite height, uniformly in $s$ for fixed $c,j,k$. One may first move the boundary contour into the open strip and then take its limit, by absolute convergence of the Mellin integral and the same tail bounds.
+
+For clarity we prove the uniform bound on the unshifted segment and connectors. Put $a_{j,s}(L)=a_j(L)e^{cs(L-L_M)}$. The product rule and \eqref{ct:near-smooth} give $\|a_{j,s}^{(r)}\|_\infty\le C_{D,r}\epsilon_*^{-r}$ through order $82$. Factoring $e^{csL_M}$ out of $B_{jk}$ leaves the Fourier integral with phase $kX(L)+c\tau L$. On the supports in \eqref{ct:near-block},
+\[
+ |\tau_0^{(r)}(L)|\le C_r\tau_j\ell_j^{-r}\qquad(r\ge1).
+\]
+At zero this follows from the analytic inverse in $\tau^2$ of $m(\tau)=\pi^2\tau^2/12+O(\tau^4)$, giving $\tau_0=\sqrt L$ times a nonzero analytic factor. On a compact positive interval it follows from the inverse function theorem. At infinity, $m'(\tau)\asymp1/\tau$ and $|m^{(r)}(\tau)|\le C_r\tau^{-r}$ from the explicit hyperbolic formula; implicit differentiation gives the claim inductively. By the real phase derivatives in \ref{ct:outer}(3) and the tip expansion,
+\[
+ X'=c\tau_0-\theta_\varepsilon'(\tau_0)\tau_0',
+ \qquad |X^{(r+1)}|\le C_r c\tau_j\ell_j^{-r}\quad(r\ge1),
+ \qquad |\theta_\varepsilon'(\tau_0)\tau_0'|=o(c\tau_j).
+\]
+For the last bound the ratio near zero is $O((c\ell_j)^{-1})$, and away from zero the outer phase derivatives are bounded and decay at infinity. Thus $kX'+c\tau\ge d_1kc\tau_j$ for $k\ge2$, $|\tau|\le T_j$ and large $c$, using $.9\tau_j\le\tau_0$. Differentiating the reciprocal $q=(kX'+c\tau)^{-1}$ gives $\|q^{(r)}\|_\infty\le C_r\ell_j^{-r}/(kc\tau_j)$ by induction, and $\ell_j^{-1}\ll\epsilon_*^{-1}$. Eighty integrations by parts with the operator $a\mapsto(qa)'$ (and factors of modulus one) have no boundary terms. The product rule and bounded support length give
+\begin{equation}\label{ct:near-central}
+ |e^{-csL_M}B_{jk}(s+i\tau)|\le
+ C_D\left(\frac{\epsilon_*^{-1}}{kc\tau_j}\right)^{80}
+ \le C_D c^{-80\cdot17/84}\qquad(|\tau|\le T_j).
+\end{equation}
+Here $\tau_j\gtrsim c^{-1/21}$, and $1-3/4-1/21=17/84$. The contour length factors, including $c$, are $O(c\log c)$ on the central segment and $O(c^{2/21}\log c)$ on the connectors; $H e^{csL_M}$ is uniformly bounded there. Their contributions are therefore $O(c^{-14})$.
+
+On the shifted tails use \eqref{ct:near-tail} at $s_j$. The full real-frequency $L^1$ norm of the Fourier transform of $a_{j,s_j}e^{ikX}$ is at most
+$C(\|a_{j,s_j}e^{ikX}\|_1+\|(a_{j,s_j}e^{ikX})''\|_1)=O_D(c^8)$: split at frequency one, integrate twice by parts outside, and use $k\le 2c^2$, $|X'|+|X''|\le Cc^2$ and \eqref{ct:near-smooth}. The factor $c$ cancels in changing from $\tau$ to frequency $c\tau$. Choosing $dD>24$ gives $O(c^{-16})$ on the tails. Combining all pieces in \eqref{ct:near-fourier} proves $|I_{jk}|\le Cc^{-14}$ uniformly in the indicated finite range. In particular there is no approximation of the oscillatory phase by a linear function on a Gaussian window.
+
+\textbf{Step 5 (Positivity).}
+The measure $h a_j\,dL$ is nonnegative. Integrate the Fej\'er polynomial $N_F^{-1}|\sum_{m=0}^{N_F-1}e^{im(X+\pi/2)}|^2$ against it. The first two Fourier coefficients give
+\[
+ \int h a_j(1-2\sin X)\,dL
+ \ge-\frac{2}{N_F}\int h a_j\,dL-2\sum_{k=2}^{N_F-1}|I_{jk}|
+ \ge-O(c^{-2}).
+\]
+Summing the blocks and restoring the weights and endpoints gives an error $O(c^{-2}\log c+c^{-3/2}(1+\log c)^3+c^{-29/21})=O(c^{-4/3})$. Step~1 supplies the negligible far-tail error. This proves \eqref{ct:boas-ineq}.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \mainref{thm:ct-lower}(i)]
+Suppose for contradiction that for a constant $K>0$ (chosen below) there exist arbitrarily large $c$ and feasible $f\in\mathcal A_c^\varepsilon$ ($M[f]=1$) with
+\begin{equation}
+ T \le \frac{c}{\pi^2} + A c^{1/3} + c_0^{\varepsilon} + c_1^{\mathrm{Langer}}c^{-1/3} + d_2^{*,\varepsilon}c^{-2/3} - K c^{-1}.
+\end{equation}
+By \mainref{thm:hankel-one-two}, $T$ lies in the Langer chart with $\tilde u_1-a_1=O(c^{-1/3})$. The uncorrected-coordinate error transfer in \ref{fj:lemma}(2) gives $\tilde u_1-\phi_c(a_1)\ge\frac{K\beta_1}{4}c^{-4/3}>0$ for sufficiently large $c$, taking $K\ge2C_{\rm ref}+1$ where $C_{\rm ref}c^{-1}$ bounds the error in \eqref{ct:five-term-node}. Thus $f$ satisfies the hypotheses of \ref{ct:dyadic} and \ref{ct:boas}.
+
+Choose the good radius $R$ from \ref{ct:dyadic}(2), with $\eta(R)\le Cc^{-1/3}$. Combining \ref{ct:dyadic}(4) with \ref{ct:boas} gives
+\begin{equation}
+ P_R(H) + \frac{g_{\mathrm{vac}}}{2\pi} \le C_0 c^{-4/3}
+\end{equation}
+for a constant $C_0$ independent of $K$. On the other hand, $g_{\mathrm{vac}}\ge 0$, and every Airy node $a_n\in(-R,0)$ ($n\ge 2$) satisfies $\phi_c(a_n)<\phi_c(a_1)<\tilde u_1$, so $f_c(a_n)\ge -C r_\infty$ (\mainref{gt:7.7p}(b)) and the $n\ge 2$ terms of $P_R(H)$ sum to $\ge -O(R r_\infty)=-O(e^{-\kappa' c})$. For $n=1$, effective uniform $C^1$ stability (\mainref{gt:7.7p}(d), which invokes \mainref{teb:quant_c1} at $\alpha=0$; here $f_*(u)=\Ai(u)^2/(a_1-u)$, $L_*=\frac12\|f_*\|_1$ and $f_*'(a_1)=-\Ai'(a_1)^2$) gives $\widetilde\Psi'\le -\frac{\Ai'(a_1)^2}{4L_*}$ on $[\phi_c(a_1),\tilde u_1]$ for large $c$, while $\widetilde\Psi(\tilde u_1)\ge -r_\infty$; integrating yields $\widetilde\Psi(\phi_c(a_1))\ge\frac{\Ai'(a_1)^2\beta_1 K}{16L_*}c^{-4/3}-r_\infty$. Since $\phi_c'(a_1)\ge\frac12$ and $W_6(a_1)\ge\frac12$, we obtain
+\begin{equation}
+ P_R(H) + \frac{g_{\mathrm{vac}}}{2\pi}
+ \ge \frac{W_6(a_1)f_c(a_1)}{\Ai'(a_1)^2} - O(e^{-\kappa' c})
+ \ge \frac{\beta_1 K}{64 L_*}c^{-4/3} - O(e^{-\kappa' c}).
+\end{equation}
+Choosing $K:=\max(2C_{\rm ref}+1,128 L_*C_0/\beta_1+1)$ yields a contradiction for all sufficiently large $c$, proving (\mainref{eq:ct-lower}).
+\end{proof}
+The integer-dimensional lower bounds use only the reductions in the
+proof of \mainref{thm:ct-lower} (\mainref{gt:7.9b}, the negative eigenprojection,
+and \mainref{lem:ce-schwartz}); no further asymptotics are needed.
+
+\begin{remarkx}[Sign split]{Remark}\label{ct:rem-split}
+The constant terms of the lower bounds satisfy $c_0^{+}-c_0^{-}=-1/\pi\approx-0.318310$, and by \mainref{thm:ct-upper} this is the exact limit of $T_c^{+1}-T_c^{-1}$.
+On the strip $S=\{0<\Rl\zeta<1\}$ it comes from the unimodular odd parity factor with a simple zero at $\zeta=\frac12$, the strip Blaschke factor $b_{1/2}(\zeta)=\tan(\frac\pi4-\frac{\pi\zeta}{2})=1-\pi\zeta+O(\zeta^2)$ of \ref{ct:outer}, whose derivative $-\pi$ at the edge shifts the boundary phase $\theta_1$ by $-\pi$ and so $c_0^\varepsilon$ by $-\pi/\pi^2$.
+The Hardy--Mellin intertwiner $\mathcal I_c$ of \mainref{gt:7.9a} multiplies the Mellin transform by the rational factor $(1-2\zeta)^{-1}$ and gives the strict comparison $T_c^{+1}<T_c^{-1}$, but not the size of the split.
+\end{remarkx}
+
+\begin{remarkx}[Large-$\tau$ phase limits and phase alignment]{Remark}\label{ct:rem-lattices}
+By \ref{ct:outer}(3), $\theta_\varepsilon(\tau)=-\frac{(3+\varepsilon)\pi}{4}+O((1+\tau^2)e^{-\pi\tau})$ as $\tau\to+\infty$, that is $-\frac\pi2$ for $\varepsilon=-1$ and $-\pi$ for $\varepsilon=+1$.
+For $\Delta\gg c$, \ref{ct:phase-far-lem} gives $c\PhiPh(\tau_0;\Delta/c)=2\pi\Delta-\frac{\pi c}{4}+O(\Delta e^{-2\pi^2\Delta/c})$.
+In the kernel $1-2\sin(c\PhiPh(\tau_0;\Delta/c)-\theta_\varepsilon(\tau_0))=1+2\cos(c\PhiPh(\tau_0;\Delta/c)-\theta_\varepsilon(\tau_0)+\frac\pi2)$ of \eqref{ct:combined} and \ref{ct:boas}, the kernel takes its maximum value $3$ where $c\PhiPh(\tau_0;\Delta_n/c)-\theta_\varepsilon(\tau_0)\equiv-\frac\pi2\pmod{2\pi}$; its zeros, at $\sin(\cdot)=\frac12$, are simple.
+Inserting the large-$\Delta$ forms gives
+\begin{equation}
+ 2\pi\Delta_n-\frac{\pi c}{4}+\frac{(3+\varepsilon)\pi}{4}\equiv-\frac\pi2\pmod{2\pi}
+ \quad\Longleftrightarrow\quad
+ \Delta_n\equiv\frac c8-\frac{5+\varepsilon}{8}\pmod 1 .
+\end{equation}
+For $\varepsilon=-1$ the right side is an integer exactly when $c\equiv4\pmod8$, and for $\varepsilon=+1$ exactly when $c\equiv6\pmod8$.
+This is an asymptotic observation about the phase of the Boas kernel at large $\Delta$; it is not a statement about the zeros of $f$, and no relation to the zeros of an extremal function is claimed.
+The maxima lie at integer $\Delta$ for $(c,\varepsilon)=(4,-1)$, $(6,+1)$ and $(12,-1)$, that is $d=8$, $12$ and $24$, the dimensions in which sharp functions are known \cite{Viazovska2017,CG2019,CKMRV2017}, whose double zeros lie at integer values of $\Delta$.
+\end{remarkx}
+

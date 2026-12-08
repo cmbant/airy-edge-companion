@@ -1,0 +1,231 @@
+
+\section{Integer-spin attainment on the full \texorpdfstring{$PSL(2,\mathbb Z)$}{PSL(2,Z)} lattice}\label{int:lat}
+
+Unlike the unconditional thermal and continuous-spin constructions above, this section is \emph{conditional}: it assumes the computer-assisted interval enclosures of \ref{isl:main}. Under those inputs it treats the problem in which both the spin $J=t_L-t_R=h-\bar h\in\mathbb Z$ and the degeneracies are integers and the crossing is full $PSL(2,\mathbb Z)$ modular invariance, for the Virasoro vacuum ($w=1$, $c'=c-1$, $a=c'/12$). We use the notation of Appendices~\ref{isl:sec} and~\ref{sd:sec}: $E=t_L+t_R$, $J=t_L-t_R$, $d\omega_J(E)=dE/\sqrt{E^2-J^2}$, the Liouville cone $\Omega_0^{\mathbb Z}=\{(E,J):J\in\mathbb Z,\ E\ge|J|\}$ and the unitarity cone $\Omega_{\mathrm u}=\Omega_{-1/2}^{\mathbb Z}$, and for a cone $\Omega$, $\Omega(T):=\Omega\cap\{E\ge T\}$. A positive measure on $\Omega(T)$ satisfying \eqref{sd:eSD1} defines a $PSL(2,\mathbb Z)$-invariant Virasoro partition function. Let $\Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb R}(\Omega)$ be $a$ plus the supremum of the gaps $T$ attained by such positive measures, and $\Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb Z}(\Omega)$ the same supremum restricted to locally finite atomic measures $\nu=\sum_nd_n\delta_{(t_{L,n},t_{R,n})}$ with $d_n\in\mathbb Z_{\ge1}$. Pushing a measure forward by $(t_L,t_R)\mapsto t_L+t_R$ preserves integer multiplicities and, taking $\beta_L=\beta_R$ in \eqref{sd:eSD1}, thermal crossing, so for every $c\ge25$
+\begin{equation}\label{int:hierarchy}
+ \Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb Z}(\Omega_0^{\mathbb Z})
+ \le\Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb Z}(\Omega_{\mathrm u})
+ \le\Delta_{\mathrm{best}}^{\mathrm{spinless},\mathbb R}(c).
+\end{equation}
+
+\begin{result}[uniform lattice Cardy--Narain reserve at the Airy gap]{Proposition}\label{int:lat-reserve}
+
+Let $\mu_+=\nu_V+B_{\mathrm{eff}}$ be the positive Liouville reference measure of \ref{spinnotes:L2} on $\Omega_0^{\mathbb Z}$. For every fixed $\varepsilon>0$ there is $c_0(\varepsilon)$ such that for all $c\ge c_0(\varepsilon)$ and $T_\varepsilon:=\bar\xi c'+(\Aopt-\varepsilon)c'^{1/3}$ there is a positive measure $\nu^{(0)}$ on $\Omega_0^{\mathbb Z}(T_\varepsilon)$ satisfying exact $PSL(2,\mathbb Z)$ crossing and
+\begin{equation}\label{int:lat-res-eq}
+ \nu^{(0)}\ge a^{-42}\,\mu_+\big|_{\Omega_0^{\mathbb Z}(T_\varepsilon)}.
+\end{equation}
+\end{result}
+
+\begin{proof}
+The slack assertion of \ref{spinnotes:L8} excludes any swap-symmetric
+$\Phi\in\overline{\mathcal A}_{\mathrm{spin}}$ with $M[\Phi]=1$,
+$\Phi\ge0$ on $\Omega_0^{\mathbb Z}(T_\varepsilon)$ and
+$\Phi_{\mathrm{vac}}\ge-a^{-42}$, for all sufficiently large $c$.
+Thus every normalized swap-symmetric feasible test satisfies
+\begin{equation}\label{int:lat-sep}
+ -\Phi_{\mathrm{vac}}>a^{-42}.
+\end{equation}
+
+Set $X=\Omega_0^{\mathbb Z}(T_\varepsilon)$ and $\sigma=a^{-42}\mu_+|_X$.
+The radial majorant $\Phi_h$ at $0<T_0\le T_\varepsilon$ belongs to the
+full test class, so $\int|\Phi_h|\,d\mu_+<\infty$ by \ref{spinnotes:L0b}(1).
+Since $\Phi_h\ge w_*$ on $X$ and $e^{-2\pi b t}\le C_b w_*(t)$ for all
+$b>0$ by \ref{sd:M}(c), $\sigma$ has all positive diagonal Laplace bounds.
+For every finite swap-symmetrised odd Laguerre test $\Phi\ge0$ on $X$
+(these lie in the certified class, hence in the full class, by \ref{sd:M}),
+normalising by $M[\Phi]$ in \eqref{int:lat-sep} gives
+$-\Phi_{\mathrm{vac}}\ge\int_X\Phi\,d\sigma$. If $M[\Phi]=0$, then $\Phi=0$ on $\Omega_0^{\mathbb Z}$ ($\Phi$ is continuous and $\rho_V>0$), and $\Phi_{\mathrm{vac}}=0$: otherwise, for the normalized majorant $\Psi=\Phi_h/M[\Phi_h]$ and large $\lambda>0$, $\Psi\pm\lambda\Phi$ (sign chosen so that $\pm\Phi_{\mathrm{vac}}>0$) equals $\Psi$ on $\Omega_0^{\mathbb Z}$ and has vacuum value at least $1$, contradicting the slack assertion. So both sides are zero.
+Applying the same slack inequality to $\Phi_h$ gives the strictly
+positive residual budget $C_0-\int\Phi_h\,d\sigma>0$.
+These derivative inequalities are exactly \eqref{dsl:analytic-reserve} for the Virasoro product
+source at weights $(1/2,1/2)$, with the swap group.
+Thus \ref{dsl:reserve} supplies a swap-invariant positive crossing
+measure $\nu^{(0)}\ge\sigma$ on $X$ with all diagonal Laplace transforms
+finite. Integer spin supplies the $T$ equation. Exact pairing
+\ref{sd:P} gives the same majorant budget $\int\Phi_h\,d\nu^{(0)}=C_0$.
+\end{proof}
+
+The reserve \eqref{int:lat-res-eq} exists right down to the chiral boundary $t_R\downarrow0$, where $\nu_V$ vanishes and the singular Narain part $B_{\mathrm{eff}}$ takes over. To atomise it on the lattice we need a linear $PSL(2,\mathbb Z)$ repair operator whose exterior density is small relative to the reserve, uniformly in spin and up to $t_R=0$. We follow Chang, Liu and Ma's strategy of exact local modular repair and recursive integer moment matching~\cite[Secs.~3--4]{chang-liu-ma}. Here zero-mass Poincar\'e series and ordinary energy moments give an elementary proof of the band-inversion bound without assuming their inverse theorem.
+
+\begin{result}[zero-mass Poincar\'e kernel and energy-moment decay]{Lemma}\label{int:poinc}
+
+Fix $J_0\in\mathbb Z$, $|J_0|\le B_0<B$, and a finite signed Borel measure $\eta$ on $[B_0,B]$ in spin row $J_0$, with $\int d\eta=0$.
+\begin{enumerate}
+\item The Poincar\'e series $P[\eta](\tau):=\sum_{\gamma\in\Gamma_\infty\backslash PSL(2,\mathbb Z)}f_\eta(\gamma\tau)$ of the seed $f_\eta(\tau):=\sqrt y\,e^{2\pi iJ_0x}\int e^{-2\pi yE'}\,d\eta(E')$ converges absolutely and locally uniformly on $\mathbb H$ and is $PSL(2,\mathbb Z)$-invariant.
+\item Its spectral measure is $\eta+\mathcal K\eta$, where $\mathcal K\eta$ has \emph{no} atom, in particular none at $(0,0)$, and a continuous density $(\mathcal K\eta)(E,J)\,d\omega_J(E)$ on $E>|J|$ given by
+\begin{equation}\label{int:K-def}
+ (\mathcal K\eta)(E,J)=\sum_{c=1}^\infty\frac{2\,S(J_0,J;c)}c\int K_{c,E,J}(E')\,d\eta(E'),
+\end{equation}
+\[
+ K_{c,E,J}(E'):=\cos\Bigl(\tfrac{2\pi}c\sqrt{(E+J)(E'+J_0)}\Bigr)\cos\Bigl(\tfrac{2\pi}c\sqrt{(E-J)(E'-J_0)}\Bigr),
+\]
+where $S(J_0,J;c)=\sum_{d\in(\mathbb Z/c\mathbb Z)^\times}e^{2\pi i(J_0d^{-1}+Jd)/c}$ is real by $d\mapsto-d$. The series converges absolutely, the joint Laplace transform of $\eta+\mathcal K\eta$ converges absolutely for all $\beta_L,\beta_R>0$, and $\int X_{\boldsymbol\beta}\,d(\eta+\mathcal K\eta)=0$ for all $\boldsymbol\beta$.
+\item For every $J\in\mathbb Z$ and $E>|J|$,
+\begin{equation}\label{int:K-bound}
+ |(\mathcal K\eta)(E,J)|\le16\pi\sqrt{2BE}\,\|\eta\|_{\mathrm{TV}}.
+\end{equation}
+If $\int (E')^j\,d\eta=0$ for $0\le j<m$ with $m\ge1$, then for $U>0$, $r\ge1$ and $0<E\le U$, $E>|J|$,
+\begin{equation}\label{int:K-bound2}
+ |(\mathcal K\eta)(E,J)|\le4e^{4\pi r\sqrt{BU}}r^{-2m}(E/U)^m\|\eta\|_{\mathrm{TV}}.
+\end{equation}
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Since $\int d\eta=0$, $f_\eta(\tau)=\sqrt y\,e^{2\pi iJ_0x}\int(e^{-2\pi yE'}-e^{-2\pi yB_0})\,d\eta(E')$, so $|f_\eta(\tau)|\le2\pi B\|\eta\|_{\mathrm{TV}}\,y^{3/2}$. For $c\ge1$, $\operatorname{Im}\gamma\tau=y/|c\tau+d|^2$, hence $|f_\eta(\gamma\tau)|\le2\pi B\|\eta\|_{\mathrm{TV}}\,y^{3/2}|c\tau+d|^{-3}$, and $\sum_{(c,d)}|c\tau+d|^{-3}<\infty$ locally uniformly. This proves (1).
+
+\emph{Unfolding.} It suffices to treat the cosets with a fixed lower row $(c,d)$, $c\ge1$, grouped as $d=d_0+cn$, $d_0\in(\mathbb Z/c\mathbb Z)^\times$, $n\in\mathbb Z$. With $\tau':=\tau+d_0/c+n=u+iy$ and $p:=-i\tau'=y-iu$ one has $\gamma\tau=\bar d_0/c-1/(c^2\tau')$, $\operatorname{Im}\gamma\tau=y/(c^2|\tau'|^2)$, and for the pure seed $\psi_{E'}(\tau):=\sqrt y\,e^{2\pi iJ_0x}e^{-2\pi yE'}=\sqrt y\,q^{t_L'}\bar q^{t_R'}$ ($t_L'=\frac{E'+J_0}2$, $t_R'=\frac{E'-J_0}2$)
+\[
+ \psi_{E'}(\gamma\tau)=\frac{\sqrt y}c\,e^{2\pi iJ_0\bar d_0/c}\,p^{-1/2}e^{-2\pi t_L'/(c^2p)}\;\bar p^{-1/2}e^{-2\pi t_R'/(c^2\bar p)}.
+\]
+The chiral Laplace identity $\int_0^\infty\sqrt{2/t}\,\cos(\tfrac{4\pi}c\sqrt{At})\,e^{-2\pi pt}\,dt=p^{-1/2}e^{-2\pi A/(c^2p)}$ ($\operatorname{Re}p>0$; it is the identity used in the proof of \ref{isl:F1}(1)) turns the right side into $\frac{\sqrt y}c e^{2\pi iJ_0\bar d_0/c}\iint\frac{2}{\sqrt{t_Lt_R}}\cos(\tfrac{4\pi}c\sqrt{t_L't_L})\cos(\tfrac{4\pi}c\sqrt{t_R't_R})\,e^{-2\pi yE}e^{2\pi iuJ}\,dt_Ldt_R$ in the variables $E=t_L+t_R$, $J=t_L-t_R$. 
+
+First fix $E'\in[B_0,B]$ and take the difference $\psi_{E'}-\psi_{B_0}$. Its value at $\gamma\tau$ is $O_B(y'^{3/2})=O_{B,c,y}(|\tau'|^{-3})$ uniformly in $E'$ (the two seeds have the same spin and their real exponential factors differ by at most $2\pi B y'$), so as a function of $u$ it lies in $L^1(du)$. On the other side the difference of the cosine products is $O(E)$ as $E\downarrow0$ (it is zero at $E=0$) and bounded, uniformly in $E'$, so that the double integral is the Fourier transform in $u$ of an $L^1$ function of $J$. The Fourier density is continuous at all real $J$: on $E\ge |J|+\epsilon$ for any fixed $\epsilon>0$ this follows by dominated convergence, since $\sqrt{E^2-J^2}\ge\epsilon$ and the integrand is bounded by $C_\epsilon e^{-2\pi yE}$, which also controls $E\to\infty$. The spin-edge contribution is uniformly small near nonzero $J$ by its inverse-square-root bound, and near $(E,J)=(0,0)$ the difference is $O(E)$, so the integral up to $E=\epsilon$ is bounded by a constant times $\int_{|J|}^{\epsilon} E\,dE/\sqrt{E^2-J^2}\le\epsilon$. 
+
+Fourier inversion in $L^1$ at each fixed $E'$, followed by integration against $\eta$ (Fubini: the cosine-product difference is bounded by $2\min(4,8\pi^2BE/c^2)$ uniformly in $E'\le B$, see the bounds below), therefore identifies the $J$-th Fourier coefficient of the sum over $n$ (integrate the absolutely convergent periodisation over one period and unfold the integral over $\mathbb R$) as $\frac{\sqrt y}{c}e^{2\pi i(J_0\bar d_0+Jd_0)/c}\int_{|J|}^\infty e^{-2\pi yE}\,\frac{2\,dE}{\sqrt{E^2-J^2}}\int\bigl[K_{c,E,J}(E')-K_{c,E,J}(B_0)\bigr]\,d\eta(E')$. The subtracted term does not depend on $E'$ and is annihilated by $\eta$ (zero mass), and summing over $d_0$ gives the Kloosterman sum. After the summation justified by the bounds below, this is \eqref{int:K-def}, a Laplace transform of a density in $E$: the Fourier coefficients of $P[\eta]-f_\eta$ are $\sqrt y\,\int_{|J|}^\infty e^{-2\pi yE}(\mathcal K\eta)(E,J)\,dE/\sqrt{E^2-J^2}$, with no additional constant term. In particular there is no scalar atom: at $J=0$, $K_{c,E,0}(E')-1=O(BE/c^2)$ as $E\downarrow0$ cancels the $dE/E$ of $d\omega_0$.
+
+\emph{Bounds.} Using $\int d\eta=0$ we may replace $K$ by $K-1$. With $A=\frac{2\pi}c\sqrt{(E+J)(E'+J_0)}$ and $B'=\frac{2\pi}c\sqrt{(E-J)(E'-J_0)}$ one has $|1-\cos A\cos B'|\le\min(2,\frac12A^2)+\min(2,\frac12B'^2)\le\min\bigl(4,8\pi^2BE/c^2\bigr)$, because $\frac12(A^2+B'^2)=\frac{4\pi^2}{c^2}(EE'+JJ_0)\le\frac{8\pi^2}{c^2}EB$ ($|J|\le E$, $|J_0|\le E'\le B$). With $|S(J_0,J;c)|\le c$ and $\sum_{c\ge1}\min(4,X/c^2)\le\int_0^\infty\min(4,X/s^2)\,ds=4\sqrt X$ for $X=8\pi^2BE$,
+\[
+ |(\mathcal K\eta)(E,J)|\le2\|\eta\|_{\mathrm{TV}}\sum_c\min\bigl(4,8\pi^2BE/c^2\bigr)\le16\pi\sqrt{2BE}\,\|\eta\|_{\mathrm{TV}},
+\]
+which is \eqref{int:K-bound}. Near the origin the only row is $J=0$ and $\sqrt E\,d\omega_0=dE/\sqrt E$; at infinity the row integrals $\int_{|J|}^V E\,d\omega_J=\sqrt{V^2-J^2}\le V$ and the $O(V)$ rows below $V$ give polynomial integrated growth. These bounds justify absolute summation of the Fourier coefficients and all joint Laplace integrals for $\beta_L,\beta_R>0$. The spectral sum equals the locally uniformly convergent Poincar\'e series by uniqueness of Fourier coefficients, and modularity gives exact crossing as in \ref{isl:F1}(3).
+
+For \eqref{int:K-bound2}, denote the two real cosine arguments by $A_c,D_c$. The combined term of order $n$ in their cosine product is a polynomial in $E'$ of degree at most $n$, so terms $n<m$ vanish on integration. By the binomial theorem and Cauchy--Schwarz, its absolute value at each $E'$ in the support of $\eta$ is at most
+\[
+ \frac{(A_c+D_c)^{2n}}{(2n)!}\le
+ \frac{(4\pi\sqrt{BE}/c)^{2n}}{(2n)!}.
+\]
+For $n\ge m$, $(E/U)^nc^{-2n}r^{-2n}\le(E/U)^mc^{-2m}r^{-2m}$. The remaining even exponential series is at most $\exp(4\pi r\sqrt{BU})$. Summing with $2|S|/c\le2$ and $\sum_{c\ge1}c^{-2m}\le2$ gives \eqref{int:K-bound2}. Expansion and integration commute by uniform absolute convergence on the compact seed support.
+\end{proof}
+
+\begin{result}[chiral-boundary reserve floor for $a^{-42}(\nu_V+B_{\mathrm{eff}})$]{Lemma}\label{int:amgm-floor}
+
+Let $\rho_+^\omega(E,J):=(\rho_V+\rho_B)(E,J)\sqrt{E^2-J^2}$ be the density of $\mu_+=\nu_V+B_{\mathrm{eff}}$ with respect to $d\omega_J$, and $\gamma=\frac18\log1728$. There are absolute constants $c_5>0$ and $a_5<\infty$ such that for $a\ge a_5$, every $J\in\mathbb Z$ and every $E>\max(|J|,a/4)$,
+\begin{equation}\label{int:amgm-eq}
+ \rho_+^\omega(E,J)\ge c_5\,a^{-1}(1+E)^{-25/14}\exp\Bigl(\frac{4\pi\sqrt2}7\sqrt{aE}+\frac{10}7\gamma a\Bigr),
+\end{equation}
+where $\frac{4\pi\sqrt2}7\simeq2.5387903$ and $\frac{10}7\gamma\simeq1.3312000$.
+\end{result}
+
+\begin{proof}
+By swap symmetry take $J\ge0$; put $t_L=(E+J)/2\ge E/2>a/8\ge1$ and $t_R=(E-J)/2>0$. If $J=0$ or $t_R\ge\frac1{128J}$, then by \ref{spinnotes:L2}(2) (the bound $\rho_V\sqrt{E^2-J^2}\ge c_4a^{-1}\min(1,2t_L)\min(1,2t_R)e^{2Y}$, $2Y=2\pi\sqrt{2a}(\sqrt{t_L}+\sqrt{t_R})$, quoted in its proof) and $\sqrt{t_L}+\sqrt{t_R}\ge\sqrt E$, $\rho_+^\omega\ge c'a^{-1}(1+J)^{-1}e^{2\pi\sqrt{2aE}}$. Since $2\pi\sqrt2-\frac{4\pi\sqrt2}7=\frac{10\pi\sqrt2}7\simeq6.347$, on $E\ge a/4$ we have $\frac{10\pi\sqrt2}7\sqrt{aE}\ge\frac{5\pi\sqrt2}7a\simeq3.173\,a>\frac{10}7\gamma a$, which gives \eqref{int:amgm-eq}. If $J\ge1$ and $0<t_R<\frac1{128J}$, then by \eqref{eq:L15}, $\rho_B\sqrt{E^2-J^2}\ge c_1J^{-5/2}t_R^{-2/5}e^{2\gamma a}$, while the same bound, with $\min(1,2t_L)=1$, $\min(1,2t_R)=2t_R$ and $\sqrt{t_L}+\sqrt{t_R}\ge\sqrt E$, gives $\rho_V\sqrt{E^2-J^2}\ge c_4a^{-1}t_Re^{2\pi\sqrt{2aE}}$ with no loss in the exponent. Weighted AM--GM with weights $(\frac27,\frac57)$ cancels $t_R$ ($t_R^{2/7}t_R^{-2/7}=1$):
+\[
+ \rho_+^\omega\ge(\rho_V\sqrt{E^2-J^2})^{2/7}(\rho_B\sqrt{E^2-J^2})^{5/7}\ge c_5a^{-2/7}J^{-25/14}\exp\Bigl(\frac{4\pi\sqrt2}7\sqrt{aE}+\frac{10}7\gamma a\Bigr),
+\]
+and $J\le E$, $a^{-2/7}\ge a^{-1}$ give \eqref{int:amgm-eq}.
+\end{proof}
+
+\begin{result}[self-contained band inversion and composite repair]{Lemma}\label{int:lat-repair}
+
+For $B\ge2$ let $\mathcal B_B=\{0<E\le B,\ J\in\mathbb Z,\ |J|\le E\}$. There is a linear map $\mathcal D_B$ from finite signed measures $\nu$ on $\mathcal B_B$ to modular-invariant signed spectral measures with $[\mathcal D_B\nu]_{\le B}=\nu$, no atom at $(0,0)$, absolutely convergent joint Laplace transforms and exterior density
+\begin{equation}\label{int:band-inverse}
+ |r_{B,J}[\nu](E)|\le e^{CB}\sqrt E\,\|\nu\|_{\mathrm{TV}}\qquad(E>B,\ E>|J|)
+\end{equation}
+for an absolute $C$. Consequently, for any zero-mass seed $\eta$ supported in $\mathcal B_B$ in one row, the composite repair
+\[
+ \widetilde{\mathcal D}_B\eta=\eta+\mathcal K\eta-\mathcal D_B[(\mathcal K\eta)|_{\mathcal B_B}]
+\]
+has zero crossing moments, equals $\eta$ on $E\le B$ and has exterior density
+\begin{equation}\label{int:lat-r-bound}
+ |\tilde r_{B,J}[\eta](E)|\le|(\mathcal K\eta)(E,J)|+
+ e^{CB}\sqrt E\,\|(\mathcal K\eta)|_{\mathcal B_B}\|_{\mathrm{TV}} .
+\end{equation}
+\end{result}
+
+\begin{proof}
+Extend the data in each spin row into $[B,2B]$. In scaled coordinate $x=E/B-1$ a prescribed point $v$ lies in $[-1,0]$. For integer $m\ge1$ and $0\le\theta\le1$ use interpolation nodes $x_i=(i+\theta)/m$, $0\le i<m$, and weights
+\[
+ \ell_i(v,\theta)=\prod_{0\le j<m,\ j\ne i}\frac{mv-j-\theta}{i-j}.
+\]
+Lagrange interpolation gives $\sum_i\ell_i(v,\theta)p(x_i)=p(v)$ for polynomials of degree less than $m$. Moreover
+\[
+ \sum_i|\ell_i(v,\theta)|\le
+ \sum_i\frac{(2m)^{m-1}}{i!(m-1-i)!}
+ =\frac{(4m)^{m-1}}{(m-1)!}\le e^{4m}.
+\]
+On $B(1+i/m)\le s<B(1+(i+1)/m)$ set
+$\theta=m(s/B-1)-i$ and define the buffer by its Lebesgue density
+\[
+ \frac{d(H_B\nu)_J}{ds}(s)
+ =-\frac mB\int\ell_i(E'/B-1,\theta)\,d\nu_J(E').
+\]
+It is zero outside these intervals; all buffer points lie in the cone.
+By affine substitution and Fubini, pairing with a polynomial of degree less than $m$ reproduces the negative of the prescribed pairing. The weight sum bounds $\|H_B\nu\|_{\mathrm{TV}}\le e^{4m}\|\nu\|_{\mathrm{TV}}$, and its row Lebesgue density in absolute value is at most $(m/B)e^{4m}\|\nu\|_{\mathrm{TV}}$. The buffer has no atoms, and $R_B\nu=\nu+H_B\nu$ annihilates the first $m$ energy moments in each row with $\|R_B\nu\|_{\mathrm{TV}}\le2e^{4m}\|\nu\|_{\mathrm{TV}}$.
+
+Take $m=\lceil K_0B\rceil$ with the absolute constant $K_0=2\pi e^3\sqrt2+2$. Apply \eqref{int:K-bound2} to $R_B\nu$, summed over source rows, with source upper energy $2B$, $U=B$ and $r=e^3$: the factor $r^{-2m}=e^{-6m}$ beats the buffer growth $\|R_B\nu\|_{\mathrm{TV}}\le2e^{4m}\|\nu\|_{\mathrm{TV}}$, and $4e^{4\pi e^3\sqrt{2B\cdot B}}e^{-6m}\cdot2e^{4m}$ gives
+\[
+ |(\mathcal K R_B\nu)(E,J)|\le
+ 8\exp(4\pi e^3\sqrt2 B-2m)(E/B)^m\|\nu\|_{\mathrm{TV}}
+ \qquad(0<E\le B,\ E>|J|).
+\]
+For every row, including zero spin,
+\[
+ \int_{|J|}^B(E/B)^m\,d\omega_J(E)
+ \le B^{-1}\int_{|J|}^B E\,d\omega_J(E)
+ =B^{-1}\sqrt{B^2-J^2}\le1 .
+\]
+Let $\lambda_B$ denote the band measure given by $(E/B)d\omega_J$ on the open rows $|J|<E\le B$. Its mass is at most $2B+1$. For $q_B=8\exp(4\pi e^3\sqrt2 B-2m)$ the low-band error $L_B\nu=(\mathcal K R_B\nu)|_{\mathcal B_B}$ has a density relative to $\lambda_B$ bounded by $q_B\|\nu\|_{\mathrm{TV}}$. Since $2m-4\pi e^3\sqrt2B\ge4B\ge\log(16(2B+1))$ for $B\ge2$, $q_B(2B+1)\le1/2$; in particular $\|L_B\|\le1/2$ in total variation.
+
+The Neumann sum $w=\sum_{n\ge0}(-L_B)^n\nu$ can be constructed directly: every term except $\nu$ has a $\lambda_B$-density bounded by $q_B2^{1-n}\|\nu\|_{\mathrm{TV}}$ for $n\ge1$, so sum these densities uniformly. Telescoping in total variation gives $(I+L_B)w=\nu$ and $\|w\|_{\mathrm{TV}}\le2\|\nu\|_{\mathrm{TV}}$. Set $\mathcal D_B\nu=(I+\mathcal K)R_Bw$. Its band restriction is exactly $(I+L_B)w=\nu$, since the buffer has no atom at $B$. By \eqref{int:K-bound}, the exterior Poincar\'e correction is bounded by $O(\sqrt{BE}\,e^{4m}\|\nu\|_{\mathrm{TV}})$; the buffer's $d\omega_J$-density is bounded by $4m e^{4m}\|\nu\|_{\mathrm{TV}}$ (using $\|w\|_{\mathrm{TV}}\le2\|\nu\|_{\mathrm{TV}}$). Both satisfy \eqref{int:band-inverse}, absorbing polynomial factors in the absolute exponential. Modularity follows by \ref{int:poinc} applied row by row to $R_Bw$; the band TV and exterior bound give absolute joint Laplace convergence. No atom at $(0,0)$ is created. The composite assertions follow by subtraction, since $\mathcal K\eta$ is atomless with finite band variation.
+\end{proof}
+
+\begin{result}[full $PSL(2,\mathbb Z)$ integer-spin and integer-degeneracy attainment at Airy order]{Theorem}\label{int:int-spin}
+
+Assume the enclosures of \ref{isl:main}. As $c\to\infty$, with $c'=c-1$,
+\begin{equation}\label{int:int-spin-eq}
+ \Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb Z}(\Omega)
+ =\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}+o(c'^{1/3})
+ \qquad\bigl(\Omega\in\{\Omega_0^{\mathbb Z},\Omega_{\mathrm u}\}\bigr).
+\end{equation}
+Thus requiring integer spins and positive integer degeneracies in full $PSL(2,\mathbb Z)$ modular invariance costs nothing at order $c$ and at the Airy order $c^{1/3}$; moreover, for all sufficiently large $c$, both $\Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb Z}(\Omega_0^{\mathbb Z})$ and $\Delta_{\mathrm{best}}^{SL(2,\mathbb Z),\mathbb Z}(\Omega_{\mathrm u})$ are attained (\ref{int:obstr}(b)). Moreover, the spectra realise the Airy quadrature tower: if $\nu_j$ are integer-spin, positive-integer-degeneracy $PSL(2,\mathbb Z)$ crossing spectra on $\Omega_0^{\mathbb Z}$ at central charges $c_j\to\infty$ whose gaps $\tau_j$ (in the variable $t=t_L+t_R$) satisfy $\tau_j\ge\bar\xi c_j'+\Aopt c_j'^{1/3}-o(c_j'^{1/3})$, then the Cardy-normalised Airy-window measures of their dimension marginals converge vaguely to $\mu_A=\sum_{k\ge1}\operatorname{Ai}'(a_k)^{-2}\delta_{a_k}$ (\ref{sd:R}, \ref{sr:cor}). The same asymptotic gap law holds under the additional requirement of left--right swap invariance. By the construction below, such sequences exist for every $c_j\to\infty$.
+\end{result}
+
+\begin{proof}
+By \eqref{int:hierarchy} and \ref{cts:transfer}, both optima in \eqref{int:int-spin-eq} are at most $\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}+O(1)$. For the lower bound for $\Omega_0^{\mathbb Z}$ (which implies it for $\Omega_{\mathrm u}\supset\Omega_0^{\mathbb Z}$), fix $\varepsilon>0$, take $c\ge c_0(\varepsilon)$ so that $a=c'/12\ge a_6$ for a constant $a_6\ge a_5$ fixed below, and $T_\varepsilon=\bar\xi c'+(\Aopt-\varepsilon)c'^{1/3}\ge0.3a$. By \ref{int:lat-reserve} there is a positive crossing measure $\nu^{(0)}$ on $\Omega_0^{\mathbb Z}(T_\varepsilon)$ with $\nu^{(0)}\ge a^{-42}\mu_+|_{\Omega_0^{\mathbb Z}(T_\varepsilon)}$. Its pushforward to $E=t_L+t_R$ is a spinless crossing measure at gap $T_\varepsilon$, so \eqref{int:counting} (with $w=1$) gives $\nu^{(0)}(\{E\le B\})\le2\sqrt B\,e^{6\pi a+4\pi\sqrt{aB}}$ for $B\ge1$.
+
+Put $B_k=T_\varepsilon+k$. Apply \ref{int:shell-inv} on $X=\Omega_0^{\mathbb Z}(T_\varepsilon)$ with $\Omega_k=X\cap\{E<B_k\}$, crossing tests $X_{\boldsymbol\beta}$, targets $-X_{\boldsymbol\beta,\mathrm{vac}}$, envelopes $e_{\boldsymbol\beta}=\exp[-2\pi(\beta_Lt_L+\beta_Rt_R)]$, reserve $\mu_+|_X$, $\delta=a^{-42}$ and telescoping budget $b_k=1/(8k(k+1))$. At step $k-1\to k$ write $B=B_{k+1}$, $H=\sqrt{aB}$ and take $m=\lceil KB\rceil$ for fixed $K$ chosen below.
+
+\emph{Extraction and atomisation.} In each row $|J|<B_k$ put $L_{k,J}=\max(B_{k-1},|J|)$ and use the cell $\widetilde I_{k,J}=[L_{k,J},B]$ with unit buffer $[B_k,B)$. Since $|J|<B_k$ and $B_{k-1}=B-2$, each cell has length $B-L_{k,J}\in(1,2]$ (the unit buffer gives the lower bound). Under affine rescaling of ordinary energy onto $[-1,1]$, $dE=\frac12(B-L_{k,J})\,dx\ge\frac12dx$ and $\sqrt{E^2-J^2}\le E\le B$, so $d\omega_J\ge dx/(2B)$. By \ref{int:amgm-floor}, dropping the positive exponential in $a$, the $x$-density floor of $(\delta/8)\mu_+$ is at least
+\[
+ W_0\ge c_0a^{-43}(1+B)^{-3}e^{\kappa\sqrt{a(B-2)}},\qquad
+ \kappa=4\pi\sqrt2/7 .
+\]
+As $B\ge0.3a$ and $a\to\infty$, this exceeds $640m^2$ uniformly in the shells for any fixed $K$: $B-2\ge B/2$ and $\log a+\log B=o(\sqrt{aB})$ uniformly (use $\log B\le2\sqrt B$). The buffer has rescaled length at least one and hence $(\delta/8)\mu_+$-mass greater than one. Choose $\alpha_{k,J}\in[0,1/8)$ so that
+\[
+ \mu_{k,J}=\lambda^{(k-1)}_J|_{[L_{k,J},B_k)}
+ +(1/8+\alpha_{k,J})\delta\mu_{+,J}|_{[B_k,B)}
+\]
+has positive integer mass. Invariants (ii)--(iii) of \ref{int:shell-inv} ensure the extraction is possible, leaves at least $(7/8-1/4)\delta\mu_+$ on the next shell and leaves the farther tail unchanged; the current shell is fully extracted. The density floor allows \ref{int:cheb} to match energy moments of degrees $0,\ldots,m-1$ by a finite positive integer-weighted atomic measure $\sigma_{k,J}$ on the cell. Set $\eta_{k,J}=\sigma_{k,J}-\mu_{k,J}$. Mass equality and (ii) give
+\[
+ \mathcal N_k:=\sum_{|J|<B_k}\|\eta_{k,J}\|_{\mathrm{TV}}
+ \le\tfrac94\nu^{(0)}(\{E\le B\})\le5\sqrt B\,e^{6\pi a+4\pi H}\le e^{C_1H}
+\]
+for an absolute $C_1$, uniformly in $k$ for sufficiently large $a$.
+
+\emph{Repairs and exterior estimates.} Use $\widetilde{\mathcal D}_B\eta_{k,J}$ of \ref{int:lat-repair}. It equals the seed on $E\le B$, is absolutely continuous row by row above $B$, has zero crossing moments and convergent joint Laplace integrals, and is supported in $X$. Thus (1) and the interior part of (2) of \ref{int:shell-inv} hold. By \ref{int:amgm-floor},
+\[
+ \rho_+^\omega(E,j)\ge c_5a^{-1}(1+E)^{-25/14}e^{\kappa\sqrt{aE}}
+ \qquad(E>B,\ E>|j|).
+\]
+All polynomial factors in $a,B,k$ (including $\delta^{-1},b_k^{-1}$) are bounded by $\exp(O(H))$ uniformly, since $k\le B$, $a=O(B)$ and $\log a+\log B=o(H)$. Polynomial factors in $E$ are absorbed by half the reserve exponential since $a\ge1$. The global bound \eqref{int:K-bound}, divided by $b_k\delta\rho_+^\omega$, therefore bounds the summed direct terms by
+\[
+ \exp(C_2H-\tfrac12\kappa\sqrt{aE}).
+\]
+Choose a fixed $D>1$ with $\kappa\sqrt D/2>C_2+1$. On $E\ge DB$ the direct ratio is at most $e^{-H}$. For $B<E\le DB$ use \eqref{int:K-bound2} with $U=DB,\ r=e$: the direct sum is bounded by $4e^{4\pi e\sqrt D B-2m}\mathcal N_k$. Dividing by the reserve budget gives a ratio at most $\exp(C_3B-2m)$, with $C_3$ independent of $K$ since $H=O(B)$. The same moment bound on $0<E\le B$ with the row-integral estimate in \ref{int:lat-repair} gives
+\[
+ \sum_J\|(\mathcal K\eta_{k,J})|_{\mathcal B_B}\|_{\mathrm{TV}}
+ \le4(2B+1)e^{4\pi e\sqrt D B-2m}\mathcal N_k .
+\]
+By \eqref{int:band-inverse} its exterior inversion contribution divided by the reserve budget is at most $\exp(C_4B-2m)$ for every $E>B$; $C_4$ includes the fixed band-inverse exponent and is independent of $K$. Choose $2K>\max(C_3,C_4)+1$ and then take $a$ sufficiently large for the floor and all preceding estimates. The near and far direct ratios and the inversion ratio are each at most $1/2$. This proves (2) of \ref{int:shell-inv}, since the repairs have no extra atoms at $E=B$ or at row endpoints.
+
+On each cell $\widetilde I_{k,J}$ the spin is fixed and $E$ varies by at most $2$, so $e^{-2\pi(\beta_Lt_L+\beta_Rt_R)}$ varies by at most $e^{2\pi(\beta_L+\beta_R)}$, verifying \ref{int:shell-inv}(3). Thus \ref{int:shell-inv} produces an integer-spin integer-degeneracy crossing spectrum on $\Omega_0^{\mathbb Z}(T_\varepsilon)\subset\Omega_{\mathrm u}(T_\varepsilon)$. Letting $\varepsilon\downarrow0$ proves \eqref{int:int-spin-eq}.
+
+For swap invariance, run the construction with half the positive crossing measure $\nu^{(0)}$, half the crossing source and half the reserve coefficient $a^{-42}$. The lower density floor, now halved, still dominates the polynomial moment-matching requirement uniformly in the shells for sufficiently large $a$, while the counting bounds only improve and the exterior repair bounds absorb the extra fixed factor of two. The construction yields an integer spectrum $\sigma$ for the half-source equation. Adding its image under $J\mapsto-J$ restores the full symmetric source, preserves the gap and has integer weights, also on the fixed row $J=0$. No identification of the unrestricted and swap-invariant optima at each finite charge is needed.
+
+For the last assertion, choose $\varepsilon_j\downarrow0$ sufficiently slowly that all construction thresholds hold at $c_j$ for sufficiently large $j$. The spectra just built have gaps $\ge T_{\varepsilon_j}=\bar\xi c_j'+\Aopt c_j'^{1/3}-\varepsilon_jc_j'^{1/3}$, so such sequences exist. For any sequence in the marginal assertion, the diagonal crossing equation alone makes $(t_L+t_R)_*\nu_j$ a positive scalar crossing measure with the required scalar Airy gap. Apply the first assertion of \ref{sd:R} (equivalently \ref{sr:cor}). This implication does not require integrality or the lattice enclosures, and applies equally on $\Omega_{\mathrm u}$ or any other support with the stated diagonal crossing and scalar gap premise. Those inputs are needed here for existence, not for the marginal conclusion.
+\end{proof}
+
+\begin{remarkx}[scope and relation to earlier repairs]{Remark}
+Band inversion and atomisation are self-contained. The remaining hypothesis is the ISL enclosure input: the required vacuum slack is the strengthened assertion of \ref{spinnotes:L8}, used in \ref{int:lat-reserve}. The exact local repair and recursive moment-matching strategy comes from Chang--Liu--Ma~\cite[Secs.~3--4]{chang-liu-ma}. Their Proposition~3.2 is replaced here by \ref{int:lat-repair}: the added signed buffer cancels energy moments so that the band map is a contraction perturbation of the identity, instead of using their Hilbert-space inverse and threshold anchor. The citation is methodological, not an additional hypothesis. The Airy-order error is inherited from the reserve below the sharp gap: neither the exponentially small gap of \ref{int:main} nor a constant-order bound is claimed on the lattice. The spin content of individual Airy nodes and the effect of spin on $c_0^*$ remain open.
+
+\end{remarkx}

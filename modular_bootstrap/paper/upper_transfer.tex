@@ -1,0 +1,570 @@
+\providecommand{\sech}{\operatorname{sech}}\sloppy\setlength{\emergencystretch}{4em}
+\section{Fixed designs: transfer to finite $c$ and to fixed chiral weight}\label{ut:sec}\label{wone:sec}\label{fw:sec}
+
+A \emph{fixed design} is a finite modification of the index-$f$ reference comb of Section~\ref{cmb:sec}: finitely many sites moved or omitted, and a fixed number of extra real factors. This section proves, once and at every fixed chiral weight $w\ge1$, how such combs give admissible odd tests: the fixed-order Hankel transform and the macroscopic detuning bump (Section~\ref{fw:s1}), positivity of the transform away from the tip, in Region~II $x\ge\xi_I:=\xi_*+c'^{-2/5}$ (Section~\ref{ut:s3}), and in Region~I, the Airy window between the first zero of the comb and $\xi_I$ (Section~\ref{ut:s4}), the window limit and the vacuum (Sections~\ref{ut:s5}--\ref{ut:s7}), and the general transfer and its two applications, the designs of \ref{sr:P} (no extra real factor, Section~\ref{ut:s7}) and of \ref{ut:T2} (one extra real factor, Section~\ref{ut:two-simple}), with the duality and rigidity consequences at fixed $(w,Q)$ (Section~\ref{ut:s10}). The weights are the Cardy weights $V_{w,Q}$ of \ref{n1:L4}, $Q(q)=\prod_j(1-q^{\mu_j})$. Virasoro is $(w,Q)=(1,(1-q)^2)$ with $c'=c-1$: there the bump is absent and $\mathcal H_1$ is the Hankel transform of the Virasoro tests, so the Virasoro statements are the case $w=1$ of those below. The lower bound $-O(1)$ is proved once, at every fixed weight and for every positive Cardy weight satisfying \ref{vlo:W1}--\ref{vlo:W4}, in \ref{wone:genlower} (one and two levels) and \ref{wone:ftlfw} (every fixed Hermite--Biehler level), and the sharp five-term gap at every fixed $(w,Q)$ is \ref{ctu:main}; the designs give the leading-order upper bounds and, through the vacuum limits below, the one- and two-level duality and rigidity package. The fixed designs use the comb estimates of Section~\ref{cmb:sec}, the saddle estimates of Section~\ref{esd:sec}, and the Airy-window estimates below. The floor and the transform bound in Region II are analytic.
+
+\subsection{The setting, the design and the reference comb}\label{ut:design}\label{fw:s0}
+
+\textbf{Setting $(H_w)$} (Section~\ref{n1:sec} of the article). Fix $w\in\mathbb Z_{\ge1}$, $p:=w-1$, and $Q(q)=\prod_{\ell=1}^m(1-q^{\mu_\ell})$ with $m\ge0$ and $\mu_\ell>0$ fixed ($m=0$: $Q\equiv1$, empty products equal $1$, $c_0=1$, $S=0$). The fixed-weight reduced spinless crossing problem is
+\[
+ \widehat Z(\beta)=e^{2\pi a\beta}Q(e^{-2\pi\beta})
+ +\sum_{\Delta}d_\Delta e^{-2\pi\beta(\Delta-a)},\quad
+ \widehat Z(\beta)=\beta^{-w}\widehat Z(1/\beta),\quad
+ a=c'/12,\quad c'\to\infty,
+\]
+with generic character positivity and no additional reduced currents; $c'=\tilde c$ is the effective central charge ($c'=c-1$ for Virasoro). Its Cardy weight $V=V_{w,Q}$ is that of \ref{n1:L4}, and for Virasoro it is $V_{\mathrm{Vir}}$ of \ref{rem:cardy}. By \ref{n1:L4}(f), uniformly on $x\ge\xi_*/2$,
+\[
+ V(c'x^2/3)=\mathfrak q_{w,Q}(x)\,V_{\mathrm{Vir}}(c'x^2/3)\bigl(1+O_{w,Q}(c'^{-1})\bigr),\qquad
+ \mathfrak q_{w,Q}(x):=\frac{(2x)^{w-1}Q(e^{-4\pi x})}{(1-e^{-4\pi x})^2},
+\]
+with $\mathfrak q_{w,Q}\equiv1$ for Virasoro. Write $\mathfrak q:=\mathfrak q_{w,Q}(\xi_*)$. The comb lemmas and the Airy window below are those of the Virasoro designs; the weight $V$ enters only through $\mathfrak q$ (all normalisations $FV_c$, $FK_c^{(f)}$, $F_{2,c}$ of Sections~\ref{ut:s5} and~\ref{ut:two-simple} contain this factor, and equal the Virasoro ones at $\mathfrak q=1$), through the transform $\mathcal H_w$, and through the bump of Section~\ref{fw:s1}. At a fixed weight the test is built by applying the order-$w$ transform to the \emph{undifferentiated} positive comb $h_0$,
+\[
+ \boxed{g_w=\tfrac12(h_0^{(p)}-\mathcal H_w h_0^{(p)}),}\label{fw:e0.2}
+\]
+where $h_0^{(p)}=R_{\mathrm{bump}}h_0$ is the bumped comb of Section~\ref{fw:s1} ($R_{\mathrm{bump}}\equiv1$, $r_p:=1$ and $h_0^{(0)}=h_0$ at $w=1$, and $g_1=g$ below). This is automatically an order-$(w-1)$ Hankel odd eigenfunction, and the band holes of $h_0$ remain undifferentiated, so no lemma on differentiated holes is needed. Everything is for fixed $p$: nothing here extends to $w$ growing with $c'$.
+
+Notation: $\lambda=\lambda_c=(k_{\mathrm{tip}}c')^{-2/3}$, $\sigma=(x-\xi_*)/\lambda$, $\kappa_{\mathrm{comb}}=(3\pi/2)^{2/3}$, $u=-\kappa_{\mathrm{comb}}\sigma$ (so the band is $u<0$), $a_k$ the zeros of $\Ai$, $s_k=\lvert a_k\rvert/\kappa_{\mathrm{comb}}$, $\Phi_k=(k-\tfrac14)^{2/3}$, $u_k^W=-\kappa_{\mathrm{comb}}\Phi_k$ (WKB), $\delta_k:=a_k-u_k^W$, $\Delta_k:=u_k^W-u_{k+1}^W>0$, $e(u)=\exp(-(4/3)\operatorname{Re}u^{3/2})$.
+
+\begin{result}{Lemma}\label{ut:Z}
+(classical, DLMF 9.9.18~\cite{DLMF}): $a_k=u_k^W\bigl(1+\tfrac{5}{48t_k^2}+O(t_k^{-4})\bigr)$, $t_k=(3\pi/2)(k-\tfrac14)$; hence $\lvert\delta_k\rvert\le C k^{-4/3}$, $\mathrm{gap}_k:=a_k-a_{k+1}\asymp k^{-1/3}$, $\Delta_k\asymp k^{-1/3}$, $\lvert a_n-a_k\rvert\ge c\lvert n-k\rvert\max(n,k)^{-1/3}$.
+\end{result}
+
+\textbf{Index-$f$ reference comb} $B_{\mathrm{ref}}^{(f)}:=B^{(f)}$ of \ref{cmb:sec} ($f\ge1$, $n_1=f-\tfrac14$, $\eta_0=\tfrac14$): sites $\chi_k$, $k\ge f$, solving $c'N(\chi_k)=k-\tfrac14$, a simple zero at $\chi_f$, pairs $\chi_k\pm i\varepsilon_k^0$, $\varepsilon_k^0=\tfrac14(\chi_{k+1}-\chi_k)$, $k>f$; $h_0^{\mathrm{ref}(f)}=\operatorname{sech}^2(\pi b/2)B_{\mathrm{ref}}^{(f)}$, absent charge $2n_1=2f-\tfrac12$. For $f=1$ ($n_1=\tfrac34$) we drop the superscript ($B_{\mathrm{ref}}:=B_{\mathrm{ref}}^{(1)}$). Since $n_1\ge\tfrac34>\tfrac38$, the Region I/II hand-off exponent condition $2n_1\theta>\tfrac12$ and $\theta<\tfrac23$ holds for every $f\ge1$ at $\theta=\tfrac25$; we fix \textbf{$\theta=\tfrac25$}, $\xi_I=\xi_*+c'^{-2/5}$.
+
+\textbf{Design} $D(N,\eta_*,d)$ ($f=1$), $N\ge 1$, $\eta_*\in(0,\tfrac14]$, $0\le d<\lvert a_1-a_2\rvert$: $B_D$ has a simple zero at $\chi'_1=\xi_*+\lambda(\lvert a_1\rvert+d)/\kappa_{\mathrm{comb}}$; for $2\le k\le N$ pairs $\chi'_k\pm i\varepsilon'_k$, $\chi'_k=\xi_*+\lambda s_k$, $\varepsilon'_k=\eta_*(\chi_{k+1}-\chi_k)$; for $k>N$ the pairs of $B_{\mathrm{ref}}$;
+$h_0=\operatorname{sech}^2(\pi b/2)B_D$, $g=\tfrac12(h_0-\hat h_0)$, $t_*=c'\chi'^2_1/3$. Then $t_*=\bar\xi c'+Ac'^{1/3}(1+O(c'^{-2/3}))$, $A=(2/3)\xi_*k_{\mathrm{tip}}^{-2/3}(\lvert a_1\rvert+d)/\kappa_{\mathrm{comb}}=\Aopt(1+d/\lvert a_1\rvert)$. In the $u$-variable the design is that of the vacuum subsection below ($u_k=a_k$ for $k\le N$, $u_k=u_k^W$ for $k>N$, $u_f=a_1-d$). Put $R_N:=R(N,d):=4\max\{\Phi_{N+2},(\lvert a_1\rvert+d)/\kappa_{\mathrm{comb}},s_2,\dots,s_N\}$, a maximum over finitely many numbers; by \ref{cmb:K0}(c) the reference sites $\chi_k$ ($k\le N$) satisfy $\chi_k-\xi_*\le\lambda\Phi_k$, so $\chi'_1$ and all modified and reference sites up to $N$ lie in $[\xi_*,\xi_*+R_N\lambda/4]$ by construction, with no asymptotics for the Airy zeros.
+
+\subsection{Two finite-perturbation lemmas}\label{ut:s1}
+
+A fixed design differs from the reference comb only at finitely many sites. The first lemma bounds the resulting change of the comb away from the tip window, and the second shows that on the strip around the upper edge the logarithm of the design splits into the leading Airy-scale phase $c'\Phi_0$ and a controlled remainder, so that the saddle estimates of Section~\ref{esd:sec} apply to it.
+
+\begin{result}{Lemma}\label{ut:P}
+
+(a) There is an absolute $C_P$ such that for $c$ large and every real $x\ge \xi_*+R_N\lambda$, $R_N=R(N,d)$ of Section~\ref{ut:design}, the $f=1$ design $D(N,\eta_*,d)$ satisfies
+\[
+ \Bigl\lvert\log\frac{\lvert B_D(x)\rvert}{\lvert B_{\mathrm{ref}}(x)\rvert}\Bigr\rvert\le C_P\frac{\lambda}{x-\xi_*}(1+\lambda N^{7/3}),
+\]
+in particular $\le C_P(N^{-2/3}+\lambda N^{5/3})$ (for fixed $N$: $\le C(N)\lambda/(x-\xi_*)$).
+
+(b) More generally, fix $f\ge1$, $N\ge f$, and a compact family $\mathcal K$ of finite modifications $B_D^{(f)}$ of $B_{\mathrm{ref}}^{(f)}$ having a simple zero at $\chi'_f=\xi_*+\lambda\sigma_f$ and pairs at $\chi'_k\pm i\varepsilon'_k$ ($f<k\le N$) with $\chi'_k=\xi_*+\lambda\sigma_k$, $\lvert\sigma_k\rvert\le M$, $0\le\varepsilon'_k\le M\lambda$ (no requirement $\varepsilon'_k\le\varepsilon_k^0$), and reference pairs for $k>N$. Put $R_{\mathcal K}:=4\max\{\Phi_{N+2},M\}$. Then for $c\ge c_0(\mathcal K)$ and every real $x\ge\xi_*+R_{\mathcal K}\lambda$, uniformly over $\mathcal K$,
+\[
+ \Bigl\lvert\log\frac{\lvert B_D^{(f)}(x)\rvert}{\lvert B_{\mathrm{ref}}^{(f)}(x)\rvert}\Bigr\rvert\le C(\mathcal K)\frac{\lambda}{x-\xi_*}.
+\]
+\end{result}
+\begin{proof}
+(a) $\log\lvert B_D/B_{\mathrm{ref}}\rvert=[f_x(\chi'_1)-f_x(\chi_1)]+\sum_{k=2}^N[\log q'_k-\log q_k^0]$ with $f_x(y)=\log\lvert T_y(x)\rvert$ and $\log q=2f_x(\chi)+\delta$. All modified and reference sites up to $N$ lie in $[\xi_*,\xi_*+R_N\lambda/4]$, so $x-\chi\ge\tfrac34(x-\xi_*)>\tfrac12(x-\xi_*)$ for each of them. By \ref{cmb:K0}(c), $\Phi_k(1-\frac{2C_1}{3}\lambda\Phi_k)\le r_k/\lambda\le\Phi_k$, so $\lvert\chi'_k-\chi_k\rvert\le\lambda(\lvert\delta_k\rvert/\kappa_{\mathrm{comb}}+\frac{2C_1}{3}\lambda\Phi_k^2)$ for $k\ge 2$ and $\lvert\chi'_1-\chi_1\rvert\le\lambda((\lvert\delta_1\rvert+d)/\kappa_{\mathrm{comb}}+\frac{2C_1}{3}\lambda\Phi_1^2)$. By \ref{ut:Z} and $\sum_{k\le N}(k-\tfrac14)^{4/3}\le C(N+\tfrac14)^{7/3}$, $\sum_{k\le N}\lvert\chi'_k-\chi_k\rvert\le C\lambda(1+\lambda N^{7/3})$. By \ref{cmb:K1}(c), $\lvert\partial_y f_x(y)\rvert<1/(x-y)$ for $y<x$, and by \ref{cmb:K1}(b), $0\le\delta\le 5\varepsilon^2/(x-\chi)^2$ for $0\le\varepsilon\le\tfrac18$ (here $\varepsilon'_k\le\varepsilon_k^0\le C\lambda k^{-1/3}$ by \ref{cmb:K0}(c)). Thus $\sum_{k=2}^N(\delta'_k+\delta_k^0)\le C\lambda^2N^{1/3}/(x-\xi_*)^2\le C\lambda/(x-\xi_*)$ since $x-\xi_*\ge R_N\lambda\ge 4\Phi_{N+2}\lambda\gtrsim\lambda N^{2/3}$. Combining gives the bound.
+
+(b) Every modified and reference site $k\le N$ satisfies $\lvert\chi-\xi_*\rvert\le R_{\mathcal K}\lambda/4\le(x-\xi_*)/4$, so $x-\chi\ge\tfrac34(x-\xi_*)$ (even if $\sigma_k<0$). Also $\lvert\chi'_k-\chi_k\rvert\le C(\mathcal K)\lambda$ and $\varepsilon'_k,\varepsilon_k^0\le C(\mathcal K)\lambda\le\tfrac18$ for $c\ge c_0(\mathcal K)$. Applying \ref{cmb:K1}(b),(c) termwise to the $N-f+1$ modified factors gives $\lvert\log\lvert B_D^{(f)}/B_{\mathrm{ref}}^{(f)}\rvert\rvert\le C(\mathcal K)\bigl[\lambda/(x-\xi_*)+\lambda^2/(x-\xi_*)^2\bigr]\le C'(\mathcal K)\lambda/(x-\xi_*)$ on $x\ge\xi_*+R_{\mathcal K}\lambda$.
+\end{proof}
+(In (a), the factor $\lambda N^{5/3}$ is the displacement of an Airy-zero site from the true quantile in units of the gap; it limits $N$ to $\lesssim c^{2/5}$.)
+
+\begin{result}{Lemma}\label{ut:Phi}
+
+(a) For $B_D$ of $D(N,\eta_*,d)$ ($f=1$, $n_1=\tfrac34$), on $\mathcal N=\{|\operatorname{Im}b-\tfrac12|\le\tfrac14\}$,
+\[
+ \log B_D=c'\Phi_0+\Phi_1,\qquad \Phi_1=i\pi-2n_1\bar\varphi+\Delta_{\mathrm{det}}+R_{\mathrm{EM}}+\Delta_D,
+\]
+where $\Delta_D:=\log(B_D/B_{\mathrm{ref}})$ satisfies $\lvert\Delta_D^{(i)}\rvert\le C(\lambda+\lambda^2N^{7/3}+\lambda^2N^{1/3})$ for $i=0,1,2$ uniformly in $\operatorname{Re}b$ (for fixed $N$: $C(N,\eta_*,d)\lambda$), and $\operatorname{Re}\Phi_1=0$ on $E_+$.
+
+(b) More generally, for any fixed $f\ge1$, $N\ge f$ and compact family $\mathcal K$ of finite modifications $B_D^{(f)}$ as in \ref{ut:P}(b) (with $\sigma_k\in\R$ bounded on $\mathcal K$, so $\chi'_k\ge0$ and $\varepsilon'_k\le\tfrac18$ for $c\ge c_0(\mathcal K)$), $\log B_D^{(f)}=c'\Phi_0+\Phi_1^{(f)}+\Delta_D$ on $\mathcal N$ with $\Phi_1^{(f)}$ from \ref{cmb:K3}, $\operatorname{Re}(\Phi_1^{(f)}+\Delta_D)=0$ on $E_+$, and $\sup_{\mathcal N}|\Delta_D^{(i)}|\le C(\mathcal K)\lambda$ ($i=0,1,2$).
+
+(c) (\emph{Pair-change bound, uniform in the number of modified pairs.}) There is an absolute constant $K$ such that, for $i\le2$, all $\zeta,\zeta'$ with $\operatorname{Re}\zeta,\operatorname{Re}\zeta'\ge0$, $\lvert\operatorname{Im}\zeta\rvert,\lvert\operatorname{Im}\zeta'\rvert\le\tfrac18$, and all $\chi,\chi'\ge0$, $\lvert\varepsilon\rvert,\lvert\varepsilon'\rvert\le\tfrac18$, with $\psi(\chi,\varepsilon):=\varphi_{\chi+i\varepsilon}+\varphi_{\chi-i\varepsilon}$,
+\begin{equation}
+ \sup_{\mathcal N}\lvert\partial_b^i(\varphi_{\zeta'}-\varphi_\zeta)\rvert\le K\lvert\zeta'-\zeta\rvert,\qquad
+ \sup_{\mathcal N}\lvert\partial_b^i[\psi(\chi',\varepsilon')-\psi(\chi,\varepsilon)]\rvert\le K\lvert\varepsilon'^2-\varepsilon^2\rvert+2K\lvert\chi'-\chi\rvert.\label{eq:ut:PC}
+\end{equation}
+Summing over the modified pairs, for $c\ge c_0$ (so that $\varepsilon_k^0\le\tfrac18$) and every finite modification $B_D^{(f)}$ of $B_{\mathrm{ref}}^{(f)}$ with $\chi'_k\ge0$ and $\lvert\varepsilon'_k\rvert\le\tfrac18$ (no bound on the number $N-f$ of modified pairs, and no compactness assumption), for $i=0,1,2$,
+\begin{equation}
+ \sup_{\mathcal N}\lvert\Delta_D^{(i)}\rvert\le K\Bigl(\lvert\chi'_f-\chi_f\rvert+\sum_{f<k\le N}\bigl[\lvert\varepsilon_k'^2-(\varepsilon_k^0)^2\rvert+2\lvert\chi'_k-\chi_k\rvert\bigr]\Bigr),\label{eq:ut:PCsum}
+\end{equation}
+and the \emph{Consequently} part below holds for every such modification, with constants depending only on $f$ and on a bound $B\ge\sup_{\mathcal N}\lvert\Delta_D^{(i)}\rvert$, not on $N$.
+
+Consequently, in both (a) (for $N\lesssim c^{2/5}$) and (b), $h_0=\sech^2(\pi b/2)B_D^{(f)}$ satisfies all hypotheses of \ref{esd:hankel}, \ref{esd:global}, \ref{esd:phase} and \ref{esd:lemma} on $\mathcal N$ with uniform constants (depending on $\mathcal K$ in (b)); hence on $x\ge\xi_I=\xi_*+c'^{-\theta}$ (any fixed $0<\theta<\tfrac23$),
+\[
+ |\hat h_0(c'x^2/3)|\le\mathcal A_x\bigl(1+O(c'^{-1+3\theta/2})\bigr),
+\]
+where $\mathcal A_x$ is the comb-independent amplitude \eqref{eq:esd:SD.4} of \ref{esd:lemma}.
+\end{result}
+\begin{proof}
+$B_{\mathrm{ref}}^{(f)}$ is \ref{cmb:K3}. For $\Delta_D$, \ref{cmb:K1}(d) gives a finite absolute $K:=\sup\lvert\partial_b^i\partial_\zeta^j\varphi_\zeta(b)\rvert$ over $i\le 2$, $j\in\{1,2\}$, $b\in\mathcal N$, $\operatorname{Re}\zeta\ge0$, $\lvert\operatorname{Im}\zeta\rvert\le\tfrac18$. Put $\psi(\chi,\varepsilon):=\varphi_{\chi+i\varepsilon}+\varphi_{\chi-i\varepsilon}$. Then $\partial_\chi\psi=\partial_\zeta\varphi_{\chi+i\varepsilon}+\partial_\zeta\varphi_{\chi-i\varepsilon}$ and, $\psi$ being even in $\varepsilon$, $\partial_{\varepsilon^2}\psi=\partial_\varepsilon\psi/(2\varepsilon)=(i/2\varepsilon)[\partial_\zeta\varphi_{\chi+i\varepsilon}-\partial_\zeta\varphi_{\chi-i\varepsilon}]=-(1/2\varepsilon)\int_{-\varepsilon}^{\varepsilon}\partial_\zeta^2\varphi_{\chi+is}\,ds$. Integrating along $(\chi,\varepsilon)\to(\chi,\varepsilon')\to(\chi',\varepsilon')$ (all points with $\operatorname{Re}\zeta\ge0$, $\lvert\operatorname{Im}\zeta\rvert\le\tfrac18$) gives the second inequality of \eqref{eq:ut:PC}, and the mean value theorem for $\partial_\zeta\varphi$ the first; the first site contributes $K\lvert\chi'_f-\chi_f\rvert$. Summing \eqref{eq:ut:PC} over the modified pairs gives \eqref{eq:ut:PCsum}, and the displacement and width bounds of \ref{ut:P}'s proof (with $\varepsilon_k^0\le\tfrac14\ell_1\le C\lambda\le\tfrac18$ for $c$ large by \ref{cmb:K0}(c)) turn it into the claimed bounds on $\Delta_D^{(i)}$ in both (a) and (b).
+
+For the saddle-transform hypotheses: by \ref{cmb:K1}(a), $B_D^{(f)}$ is even, real on $\R$, analytic on $|\operatorname{Im}b|<\tfrac78$, with $|B_D^{(f)}|\le1$ on $|\operatorname{Im}b|\le\tfrac12$ and $|B_D^{(f)}|=1$ on $E_\pm$. Hence $h_0=\sech^2(\pi b/2)B_D^{(f)}$ is even and analytic on $|\operatorname{Im}b|<\tfrac78$ (the poles of $\sech^2$ are at $\operatorname{Im}b=\pm1$), in particular on $\mathcal N=\{|\operatorname{Im}b-\tfrac12|\le\tfrac14\}$ and on the closed strip $0\le\operatorname{Im}b\le\tfrac12$; it satisfies $|h_0(v+iy)|\le|\sech^2(\pi b/2)|\le Ce^{-\pi|v|}$ on all of $0\le y\le\tfrac12$, down to the real axis, since $|B_D^{(f)}|\le1$ there, which is the decay required by \ref{esd:hankel} (\ref{esd:lemma} needs it only on $\tfrac12-\delta\le y\le\tfrac12$; above the edge $|B_D^{(f)}|$ grows like $e^{\frac{4\pi}3c'(y-\frac12)|v|}$, so no decay is available there); and $\operatorname{Re}\Phi_1=0$ on $E_+$. With $\mathcal E=\sech^2(\pi b/2)$ and $\Phi_0$ from \ref{esd:phase}, all hypotheses of \ref{esd:hankel}, \ref{esd:global} and \ref{esd:lemma} hold with uniform derivative constants $M,M'$; since $m_x\ge c\min(1,(x-\xi_*)^{1/2})$ by \eqref{eq:esd:SD.5}, $c'm_x^3\gtrsim c'^{1-3\theta/2}$ on $x\ge\xi_I$, giving the error bound.
+\end{proof}
+
+\subsection{The order-$p$ transform, the macroscopic detuning bump and the fixed-order edge transfer}\label{fw:s1}
+
+At $w>1$ the saddle amplitude of $\mathcal H_wh_0$ acquires the factor $R_p(x)=(|b_x|/x)^{w-1}$, and for the $\operatorname{sech}^2$ combs of the fixed designs this can exceed the reference floor at macroscopic distance from the tip. A fixed macroscopic detuning bump (below) restores Region-II positivity without touching the Airy window. It is needed only because the prefactor $\operatorname{sech}^2(\pi b/2)$ of the fixed designs does not carry the factor $H_3^{-(w-1)/2}$ of the outer envelope of \ref{ctu:main}, whose sharp comb therefore needs no bump. For $w=1$ ($p=0$) the fixed designs are used unchanged; for integer $w>1$ the new ingredients are the order-$p$ Hankel edge formula and two-saddle extension (\ref{fw:SDp}, via \ref{esd:lemmap}), the bump, and the fixed-weight crossing sum rule and certification (\ref{fw:crossing} and \ref{fw:FWC}).
+
+\paragraph{Exact order-raising on the transform only.}
+
+Write $p=w-1$, $D_t=(2\pi)^{-1}\partial_t$, and define
+\[
+ (\mathcal H_j f)(t)=2\pi\int_0^\infty f(s)(s/t)^{(j-1)/2}J_{j-1}(4\pi\sqrt{st})\,ds .
+\]
+Differentiation of the Bessel kernel gives
+\[
+ \boxed{\mathcal H_{j+1}f=-D_t\mathcal H_jf,\qquad
+ \mathcal H_w f=(-D_t)^p\mathcal H_1f.}\label{fw:e1.1}
+\]
+The identity holds for every $t>0$ whenever $\int_0^\infty|f(s)|(1+\sqrt s)^{j}\,ds<\infty$ (differentiation under the integral sign: $|J_\nu|\le1$ bounds the $t$-derivative of the kernel by $2\pi(s/t)^{j/2}$), and $\mathcal H_wf=(-D_t)^p\mathcal H_1f$ whenever $\int_0^\infty|f(s)|(1+\sqrt s)^{p}\,ds<\infty$; in particular it is exact for radial Schwartz inputs. Check: $\mathcal H_j(e^{-2\pi\beta s})(t)=\beta^{-j}e^{-2\pi t/\beta}=(-D_t)^{j-1}[\beta^{-1}e^{-2\pi t/\beta}]$ for $\beta>0$.
+Because $\mathcal H_w^2=1$, \eqref{fw:e0.2} obeys $\mathcal H_wg_w=-g_w$ without any differentiated-positivity assumption.
+
+In the edge contour for $\mathcal H_1 h_0$, set $t=c' x^2/3$, $b=\sqrt{3s/c'}$ and $z=k_x b=(4\pi c'/3)xb$. The \emph{exact} kernel relation is
+\[
+ \boxed{(-D_t)^p H_0^{(1)}(z)=(b/x)^p H_p^{(1)}(z),}\label{fw:e1.2}
+\]
+with the analogous $J_p$ identity. This follows by induction from
+\[\partial_x[x^{-k}H_k^{(1)}(Kxb)]=-Kb\,x^{-k}H_{k+1}^{(1)}(Kxb),\qquad K=4\pi c'/3\ (k_x=Kx),\]
+and gives for every $x>0$ (either by differentiating the analytic edge identity of \ref{esd:hankel} $p$ times under $\int_{E_+}$ using $|h_0(v+i/2)|=2/\cosh\pi v$, or directly from $J_p=\tfrac12(H_p^{(1)}+H_p^{(2)})$, $H_p^{(2)}(z)=(-1)^{p+1}H_p^{(1)}(ze^{i\pi})$ [DLMF 10.11.5~\cite{DLMF}], and $b^{p+1}H_p^{(1)}(k_x b)=O(|b|(1+|\log|b||))$ at $b=0$):
+\[
+ (\mathcal H_w h_0)(c' x^2/3)=\frac{2\pi c'}{3}\int_{E_+}h_0(b)\,\Bigl(\frac{b}{x}\Bigr)^p H_p^{(1)}(k_x b)\,b\,db\qquad(x>0). \label{fw:e1.2a}
+\]
+The first route proves \eqref{fw:e1.2a}, for every $p$ and $x>0$, for any $h_0$ satisfying the edge-representation hypotheses of \ref{esd:hankel} (evenness, analyticity in $0<\operatorname{Im}b<\tfrac12$, continuity and exponential decay on $0\le\operatorname{Im}b\le\tfrac12$): by \eqref{fw:e1.1} the $t$-derivative of the order-$j$ transform is $-2\pi$ times the order-$(j+1)$ transform, and the contour integral may be differentiated in $x$ under $\int_{E_+}$, because on $E_+$ one has $\operatorname{Im}(k_xb)=k_x/2>0$, so that $|H_q^{(1)}(k_xb)|\le\frac2\pi\int_0^\infty e^{-(k_x/2)\cosh s}\cosh(qs)\,ds$ locally uniformly in $x>0$. Neither the boundary values of $H_p^{(1)}$ on $\mathbb R$ nor its behaviour at $b=0$ is used.
+The entire $b$-dependent comb factor of $h_0$ is unchanged by \eqref{fw:e1.2}--\eqref{fw:e1.2a}.
+
+\begin{result}[membership in $\overline{\mathcal A}_w$ and vacuum identity]{Lemma}\label{fw:FWM}
+
+Let $h_0=h_0^{(p)}$ be any comb of the form $\operatorname{sech}^2(\pi b/2)B(b)$ with $\max_n\varepsilon_n<1/2$ satisfying the comb hypotheses (a)--(c) of \ref{fw:SDp} and $|h_0(t(x))|\le C(c')e^{-c' L(x)-\pi x}$ for all $x\ge 0$ (\ref{cmb:K6}, \ref{ut:P}(b) and \eqref{fw:e3.3}). Put $g_w:=\tfrac12(h_0-\mathcal H_w h_0)$. Then:
+\begin{enumerate}
+\item \emph{Continuity and decay:} since $|(s/t)^{p/2}J_p(4\pi\sqrt{st})|\le(2\pi s)^p/p!$ is continuous in $t\ge 0$ for all $s\ge 0$ and $\int_0^\infty|h_0(s)|s^p\,ds<\infty$, dominated convergence makes $\mathcal H_w h_0$ real and continuous on $[0,\infty)$, bounded on $[0,c'\xi_I^2/3]$. For $x\ge\xi_I$, \ref{fw:SDp} ($R_p(x)=(|b_0(x)|/x)^p\le C_p$ since $v_0(x)=x+O(e^{-2\pi x})$, from $\cosh\pi v_0=\sinh\pi x$) gives $|\mathcal H_w h_0(t(x))|\le C_p(c')e^{-c' L(x)-\pi x}$. Hence $|g_w(t)|\le C_p'(c')e^{-c' L(x)-\pi x}$ for all $t\ge 0$, so $\int_0^\infty|g_w(t)|t^{w-1}\,dt<\infty$ and $M[g_w]=\int_0^\infty|g_w(t)|V_{w,Q}(t)\,dt<\infty$ (\noteref{}{\ref{n1:L4}(d)}).
+\item \emph{Involution:} as $h_0(\tfrac12|y|^2)$ and $(\mathcal H_w h_0)(\tfrac12|y|^2)$ are continuous radial functions in $L^1(\mathbb R^{2w})$, radial Fourier inversion on $\mathbb R^{2w}$ gives $\mathcal H_w(\mathcal H_w h_0)=h_0$ on $[0,\infty)$, so $\mathcal H_w g_w=-g_w$ and $g_w\in\overline{\mathcal A}_w$.
+\item \emph{Vacuum identity (analytic Hankel continuation at weight $w$):} on the parabolic strip image $\mathcal D_a=\{\alpha=-c' b^2/3:|\Im b|\le 1/2\}$, $|K_\alpha^{(w)}(t)|\le K_a^{(w)}(t)\le(2x)^p e^{c' L(x)}$ (\noteref{}{\ref{n1:L4}(a)}), so $\alpha\mapsto 2\pi\int_0^\infty(\mathcal H_w h_0)(t)K_\alpha^{(w)}(t)\,dt$ is holomorphic on $\operatorname{int}\mathcal D_a$ and continuous on $\mathcal D_a$. For $\alpha=-s\le 0$, $K_{-s}^{(w)}(t)=(t/s)^{p/2}J_p(4\pi\sqrt{st})$, so this integral equals $(\mathcal H_w^2 h_0)(s)=h_0(-\alpha)$. By analytic continuation on $\mathcal D_a$ (where $h_0(-\alpha)$ has no poles since $\max_n\varepsilon_n<1/2$), they agree for all $0\le\alpha\le a$, giving $g_w(-\alpha)=\tfrac12 h_0(-\alpha)-\pi\int_0^\infty h_0(t)K_\alpha^{(w)}(t)\,dt$ and hence, summing over the shifts $r$ of $Q$ with the weight $V_{w,Q}=\sum_rc_rK^{(w)}_{a-r}$ of \ref{n1:L4},
+\[
+ g_{w,\rm vac}=\tfrac12\sum_rc_r h_0(-a+r)-\pi\int_0^\infty h_0(t)V_{w,Q}(t)\,dt;
+\] moreover on $-\alpha\in[-a,0]$ ($b\in i[0,1/2]$), $|B(b)|\le 1$ (\ref{cmb:K1}(a)) and $|\operatorname{sech}^2(\pi b/2)|\le 2$ give $|h_0(-\alpha)|\le 2$.
+\item \emph{CFT certification} (\ref{fw:FWC}; items 1--3 concern only the linear program): if $g\in\overline{\mathcal A}_w$ is feasible at $T>0$, every admissible spectrum of $(H_w)$ has a primary with $t_n<T$.
+\end{enumerate}
+\end{result}
+
+\emph{Consequences of the same contour estimates.} \ref{fw:SDp} states and proves, for each fixed $p$, the crude Airy-region bound \eqref{fw:e1.3} and the two-saddle formula \eqref{fw:e1.4}, with $R_p$ as in \eqref{fw:e1.5}.
+For the outgoing $H^{(1)}$ convention, the phase is $(-i)^p$; only its modulus is used for positivity. The modulus $|b_0/x|^p$ is unambiguous from \eqref{fw:e1.2}. Thus
+\[
+ \boxed{\frac{|\mathcal H_wh_0|}{\mathrm{Lev}}
+ \le \rho_\infty(x)R_p(x)(1+o_p(1))},\qquad
+ x\ge\xi_*+c'^{-3/5}. \label{fw:e1.6}
+\]
+Here $\mathrm{Lev}=P_r\,\mathrm{Lev}^{(f)}$ is the reference level of \ref{ut:IIF}, with $P_r=1$ when there are no extra real factors.
+The common bound uses \ref{cmb:K8}:
+\[
+ \rho_\infty(x)=v\rho_\infty(x;\tfrac34),\qquad
+ \sup_{x>\xi_*}\rho_\infty(x)\le
+ \tfrac12(11/8)^{1/4}<0.542 .\label{fw:e1.7}
+\]
+The two $\tanh$ factors in \ref{cmb:K8} multiply (not their ratio). The amplitude ratio is bounded analytically, while the fixed-order factor $R_p$ is controlled by the macroscopic bump when needed.
+
+For each \emph{fixed} $p$,
+\[
+ \rho_\infty(x)R_p(x)=O_p((x-\xi_*)^{5/4})\quad(x\downarrow\xi_*),
+ \qquad
+ \rho_\infty(x)R_p(x)\to\tfrac12\quad(x\to\infty). \label{fw:e1.8}
+\]
+These two limits, not a fresh interval certificate for every $p$, suffice for the boosting construction below.
+
+\paragraph{Fixed designs plus a fixed macroscopic detuning bump.}
+Let $h_0=\operatorname{sech}^2(\pi b/2)B_D$ range over a compact family $\mathcal K$ of finite modifications $B_D^{(f)}$ of $B_{\mathrm{ref}}^{(f)}$ as in \ref{ut:P}(b), including multiplication by the real factors of \ref{ut:IIF}. Every modified site lies within $R_{\mathcal K}\lambda=O_{\mathcal K}(c'^{-2/3})$ of $\xi_*$, and every pair centred beyond $\xi_*+R_{\mathcal K}\lambda$ is a reference pair of height fraction $\tfrac14$.
+
+Choose fixed $r_p>0$ so small that
+\[
+ \rho_\infty(x)R_p(x)\le0.10\quad
+ (\xi_*<x\le\xi_*+4r_p), \label{fw:e2.2}
+\]
+possible by \eqref{fw:e1.8}. Choose $X_p>\xi_*+4r_p+2$ large enough that
+\[
+ \rho_\infty(x)R_p(x)\le0.60\qquad(x\ge X_p-1), \label{fw:e2.3}
+\]
+possible by \eqref{fw:e1.8}.
+
+\emph{One extra modification:} for all reference-quantile pair centers with
+\[
+ \xi_*+2r_p\le\chi_n\le X_p
+\]
+raise the height from $\eta_n=1/4$ to $\eta_{\rm big}(p)\ge1/4$, to be fixed below. These centers lie a \emph{fixed distance from the Airy tip}; their count is $O_p(c')$, their gaps $\ell_n=\chi_{n+1}-\chi_n\asymp_pc'^{-1}$, and their physical imaginary heights stay $<1/8$ for large $c'$. Outside this block the design is unchanged. Denote the modified auxiliary function by $h_0^{(p)}$. The bump does not alter the Airy-window sites or the saddle edge modulus, so the Airy-window and vacuum analysis of the design is unchanged up to the factor \eqref{fw:e3.3}.
+
+\paragraph{Quantitative macroscopic bump lemma.}
+For $\zeta=\chi+i\varepsilon$ ($\chi>0$, $0\le\varepsilon<\frac12$), $T_\zeta(x)=\frac{\cosh\pi x-\cosh\pi\zeta}{\cosh\pi x+\cosh\pi\zeta}=\tanh\frac{\pi(x-\zeta)}{2}\tanh\frac{\pi(x+\zeta)}{2}$ obeys
+\[
+ \boxed{|T_{\chi+i\varepsilon}(x)|^2=F_\varepsilon(x-\chi)\,F_\varepsilon(x+\chi),}\qquad F_\varepsilon(y):=\frac{\cosh\pi y-\cos\pi\varepsilon}{\cosh\pi y+\cos\pi\varepsilon}=\frac{\sinh^2(\pi y/2)+\sin^2(\pi\varepsilon/2)}{\cosh^2(\pi y/2)-\sin^2(\pi\varepsilon/2)},\label{fw:e3.1}
+\]
+which strictly increases in $\varepsilon\in[0,\frac12)$ for every $y\in\mathbb R$, so raising any pair height increases $|T_{\chi+i\varepsilon}(x)|^2$ pointwise. On a fixed compact $I=[a,b]\Subset(\xi_*,\infty)$ ($\ell=\chi_{n+1}-\chi_n\asymp_I c'^{-1}$), raising height from $\ell/4$ to $H\ell$ ($H\ge\frac14$) gives, for $|x-\chi|\le\ell/2$ ($y=(x-\chi)/\ell\in[-\frac12,\frac12]$, with the reflected factor contributing $1+O_{H,I}(\ell^2)$ and minimum at $|y|=\frac12$),
+\[
+ \frac{|T_{\chi+iH\ell}(x)|^2}{|T_{\chi+i\ell/4}(x)|^2}
+ =\frac{y^2+H^2}{y^2+1/16}\,(1+O_{H,I}(\ell^2))
+ \ge\frac{16}{5}\Bigl(H^2+\frac14\Bigr)(1-O_{H,I}(\ell^2)).\label{fw:e3.2}
+\]
+\textbf{Uniform product comparison.} Differentiating $\log F_\varepsilon(y)$ in $\varepsilon^2$ bounds its derivative by $C_H/(\sinh^2(\pi y/2)+\ell^2)$ between $\ell/4$ and $H\ell$ (and $(x+\chi)^2\ge(x-\chi)^2$ for $x,\chi\ge0$), giving for every raised pair and all real $x\ge0$:
+\[
+ 0\le\log\frac{|T_{\chi+iH\ell}(x)|^2}{|T_{\chi+i\ell/4}(x)|^2}\le C_{H,I}\frac{\ell^2}{(x-\chi)^2+\ell^2}.\label{fw:e3.2a}
+\]
+Splitting the boosted block at the first site right of $x$ and using $|\chi_{n+j}-\chi_n|\ge c_I|j|/c'$, $\ell_n\asymp_I c'^{-1}$ bounds the sum over the block by $O_{H,I}(1)$ uniformly in $x\ge0$; for $x\le\xi_*+r_p$, every raised site lies at distance $\ge r_p$, so $O_p(c')$ terms of size $O_p(c'^{-2})$ sum to $O_p(c'^{-1})$. Thus $R_{\rm bump}(x):=h_0^{(p)}(x)/h_0(x)$ obeys
+\[
+ \boxed{1\le R_{\rm bump}(x)\le C_p\quad(x\ge0),}\qquad \boxed{R_{\rm bump}(x)=1+O_p(c'^{-1})\quad(x\le\xi_*+r_p).}\label{fw:e3.3}
+\]
+\textbf{Edge-phase stability and macroscopic floor.} Because $T_{\chi+i\varepsilon}(b)T_{\chi-i\varepsilon}(b)$ is holomorphic and even in $\varepsilon$ and its zeros/poles stay away from $\mathcal N_{1/4}$ for large $c'$, Taylor and Cauchy bounds give, for $i=0,1,2$,
+\[
+ \sup_{\mathcal N_{1/4}}\left|\partial_b^i\log\frac{B_{\rm bump}(b)}{B_D(b)}\right|\le C_p\sum_{\rm bump}\ell_k^2=O_p(c'^{-1}),\label{fw:e3.4}
+\]
+preserving hypothesis (c) of \ref{fw:SDp}. The logarithm has the branch continued from zero height change (the ratio is zero-free on the strip); bounded heights $H$ stay inside $|\operatorname{Im}\zeta|<\frac18$ for large $c'$ since all modified $\ell_k=O_p(c'^{-1})$; and the design satisfies the comb hypotheses (a),(b) of \ref{esd:lemma} (\ref{ut:Phi}(b), with the bounded collar phases of \ref{cmb:K1}(d) for any extra real factors). For $x\ge\xi_*+r_p/2$, \ref{ut:P}(b) gives
+\[
+ \log\frac{|B_D(x)|}{|B_{\rm ref}^{(f)}(x)|}=O_{\mathcal K,p}(c'^{-2/3})\qquad(x\ge\xi_*+r_p/2)\label{fw:e3.4a}
+\]
+(after dividing out $T_{\chi(p)}$ in \ref{ut:T2}). On $\xi_*+3r_p\le x\le X_p-1$, the nearest site $\chi_{k_0}$ lies in the boosted block with $|x-\chi_{k_0}|\le\frac12\ell_{k_0}(1+O_p(c'^{-1}))$, so \eqref{fw:e3.2}, \eqref{fw:e3.4a}, \eqref{fw:e3.1}, and the reference floor $0.700-o(1)$ give
+\[
+ \frac{h_0^{(p)}(x)}{\mathrm{Lev}(x)}\ge(0.700-o(1))\,\frac{16}{5}\Bigl(\eta_{\rm big}^2+\frac14\Bigr)\qquad(\xi_*+3r_p\le x\le X_p-1).\label{fw:e3.5}
+\]
+\textbf{Integrability and vacuum cost.} For any fixed $r_p\in(0,1]$, combining $R_{\rm bump}\le C_p$ \eqref{fw:e3.3}, $|h_0(t(x))|e^{c'L(x)}\le C_{\mathcal K,r_p}e^{-\pi x}$ (\ref{cmb:K6}(a), \eqref{fw:e3.4a}), $V_{w,Q}(t(x))\le C_{w,Q}(1+x)^p(c'x)^{-1/2}e^{c'L(x)}$ (\ref{n1:L4}(f)), and $dt=\frac23 c'x\,dx$ yields
+\[
+ \int_{x\ge\xi_*+r_p/2}h_0^{(p)}(t(x))V_{w,Q}(t(x))\,dt=O_{p,Q,r_p}(\sqrt{c'}),\label{fw:e3.6}
+\]
+and the same for $h_0^{(p)}-h_0$; on $x\le\xi_*+r_p$, \eqref{fw:e3.3} changes the Airy integral by $1+O_p(c'^{-1})=1+o(c'^{-1/3})$, so no Airy-product extension to $\eta>\frac14$ is needed.
+
+\paragraph{Analytic fixed-order edge transfer.}
+\begin{result}[fixed-order analytic edge extension]{Lemma}\label{fw:SDp}
+
+Fix an integer $p\ge0$ and $\delta_1\in(0,\tfrac14]$, and put $\mathcal N_{\delta_1}=\{|\operatorname{Im}b-\tfrac12|\le\delta_1\}$.
+Let $h_0=\operatorname{sech}^2(\pi b/2)B(b)$ be an auxiliary comb, with $c'\to\infty$, such that
+\begin{enumerate}
+\item[(a)] $h_0=\mathcal Ee^{c'\Phi_0+\Phi_1}$ with $\mathcal E=\operatorname{sech}^2(\pi b/2)$ and $\Phi_0$ of \ref{esd:phase}, $B$ is analytic and zero-free on $\mathcal N_{\delta_1}$, and $|B|=1$ on $E_+$;
+\item[(b)] $\max_n\varepsilon_n<\tfrac12$, and the edge-representation hypotheses of \ref{esd:hankel} hold for $h_0$ (evenness, analyticity in $0<\operatorname{Im}b<\tfrac12$, continuity and exponential decay on $0\le\operatorname{Im}b\le\tfrac12$);
+\item[(c)] $|\Phi_1'|\le M_1$ and $|\Phi_1''|\le M_1'$ on $\mathcal N_{\delta_1}$, uniformly in $c'$; write $M_0:=M_1+\sup_{\mathcal N_{\delta_1}}|(\log\mathcal E)'|+2$ and $M_0':=M_1'+\sup_{\mathcal N_{\delta_1}}|(\log\mathcal E)''|+8$ (so $M_0,M_0'$ bound $(\log A_0^\circ)'$, $(\log A_0^\circ)''$ for $A_0^\circ:=\mathcal Ee^{\Phi_1}b^{1/2}$, because $|b|\ge\tfrac14$ on $\mathcal N_{\delta_1}$).
+\end{enumerate}
+Then, for large $c'$ and constants depending on the comb only through $M_0,M_0'$ (and on $p,\delta_1$): 
+\begin{enumerate}
+\item for every $x\ge\xi_*/2$ and $L(x)=2\pi x/3$,
+\[
+ |\mathcal H_wh_0(c' x^2/3)|e^{c' L(x)}
+ \le C_p\sqrt{c'};\label{fw:e1.3}
+\]
+\item for $x\ge\xi_*+c'^{-\theta}$, $0<\theta<2/3$,
+\[
+ \mathcal H_wh_0=\operatorname{Amp}(x)\,
+ \left\{\operatorname{Re}\!\left[
+ \bigl(-i b_0(x)/x\bigr)^p e^{i\widehat\Psi(x)}
+ \right]
+ +O_p\!\left(\frac{R_p(x)}{c'\min(1,v_0(x))^3}\right)\right\}, \label{fw:e1.4}
+\]
+where
+\[
+ \xi_*=\frac{\operatorname{arsinh}1}{\pi},\
+ v_0(x)=\pi^{-1}\operatorname{arccosh}(\sinh\pi x),\
+ b_0=v_0+i/2,\quad R_p(x):=\left(\frac{|b_0(x)|}{x}\right)^p , \label{fw:e1.5}
+\]
+and $\operatorname{Amp}(x)=\mathcal A_x$, $\widehat\Psi(x)=\Theta_x$ are the order-zero amplitude and phase of \eqref{eq:esd:SD.4} with $n=c'$ (the factor $1+\varepsilon_H$ and the $1+O(c'^{-1})$ corrections being absorbed in the remainder).
+\end{enumerate}
+\end{result}
+\begin{proof}
+\emph{(1)} By \eqref{fw:e1.2a}, $\mathcal H_wh_0(t(x))=\frac{2\pi c'}3\int_{E_+}h_0(b)(b/x)^pH_p^{(1)}(k_xb)\,b\,db$; the proof of \ref{esd:global} applies with $|H_p^{(1)}(k_xb)|\le C_p(k_x|b|)^{-1/2}e^{-k_x/2}$ ($|k_xb|\ge k_x/2\ge1$) and $|b/x|^p\le C_p(1+|v|)^p$ absorbed by $|\operatorname{sech}^2(\pi(v+i/2)/2)|$ on $E_+$.
+
+\emph{(2)} On $E_+\cup\mathcal N_{\delta_1}$, $|kb|\ge k/4$ and $\operatorname{Im}(kb)\ge k/4$, so $H_p^{(1)}(z)=(2/\pi z)^{1/2}e^{i(z-p\pi/2-\pi/4)}(1+\varepsilon_p(z))$ has $|\varepsilon_p|\le C_p/|z|$, and Cauchy on discs of radii $\operatorname{Im}z/2,\operatorname{Im}z/4$ gives $|k\varepsilon_p'(kb)|,|k^2\varepsilon_p''(kb)|\le C_p'/k$. Setting $c_0:=(2/\pi k_x)^{1/2}e^{-i\pi/4-k_x/2}$ and $A_p:=e^{-i\pi p/2}(b/x)^p A_0^\circ(b)[1+\varepsilon_p(k_xb)]$ turns \eqref{fw:e1.2a} into $\mathcal H_w h_0=\frac{2\pi c'}{3}c_0\mathcal J_{A_p}$. For \ref{esd:lemmap} at $A=A_p$: (i) $A_p$ is zero-free analytic on $\mathcal N_{\delta_1}$ with $|(\log A_p)'|\le M_0+4p+O_p(c'^{-1})$ and $|(\log A_p)''|\le M_0'+16p+O_p(c'^{-1})$; (ii) lower-line integrability follows from (b); (iii) reflection symmetry of $e^{-i\pi/4}A_p e^{c'\phi_x}$ on $E_+$ follows from evenness/reality of $h_0$ and $\overline{H_p^{(1)}(z)}=H_p^{(2)}(\bar z)=(-1)^{p+1}H_p^{(1)}(\bar z e^{i\pi})$ [DLMF 10.11.5~\cite{DLMF}]. Thus \ref{esd:lemmap} gives $e^{-i\pi/4}\mathcal J_{A_p}=2\sqrt{2\pi/(c'\alpha_x)}[\operatorname{Re}(e^{i\Psi_x}A_p(b_x))+|A_p(b_x)|O((c'm_x^3)^{-1})]$ with $\Psi_x:=c'\operatorname{Im}\Phi_0(b_x)+k_xv_x-\frac\pi2$ and $m_x\gtrsim\min(1,v_0)$. Since $A_p(b_x)=(-ib_x/x)^p A_0^\circ(b_x)(1+O_p(c'^{-1}))$ with $|(-ib_x/x)^p|=R_p(x)$ and the $p=0$ case \eqref{eq:esd:SD.4} agrees with $\frac{2\pi c'}3|c_0|\cdot2\sqrt{2\pi/(c'\alpha_x)}|A_0^\circ(b_x)|$ up to $1+O(c'^{-1})$ (and $e^{i\Theta_x}=e^{i\Theta_x^{(0)}}(1+O(c'^{-1}))$ with $\Theta_x^{(0)}:=\Psi_x+\arg A_0^\circ(b_x)$, only $e^{i\Theta_x^{(0)}}$ entering), multiplying by $\frac{2\pi c'}3|c_0|$ gives \eqref{fw:e1.4}.
+\end{proof}
+
+\emph{Band bound.} \ref{cmb:K4}--\ref{cmb:K6} and \ref{ut:P}(b) give $h_0e^{c'L}\le C_r$ for $x\ge\xi_*+r$ and every fixed $r>0$. This gives the $O_{p,Q,r}(\sqrt{c'})$ band estimate in \eqref{fw:e3.6}, with the factor $\operatorname{sech}^2(\pi x/2)$ supplying integrability at infinity.
+
+\paragraph{Non-circular parameter selection.}
+\textbf{Parameter selection.} All parameters are chosen \emph{before} the large-$c'$ limit, for fixed $p=w-1$ and the compact family $\mathcal K$:
+\begin{enumerate}
+\item By \eqref{fw:e1.8}, choose $r_p>0$ with \eqref{fw:e2.2}, then $X_p>\xi_*+4r_p+2$ with \eqref{fw:e2.3}.
+\item On the compact $[\xi_*+3r_p,X_p-1]$, set $M_{\rm amp}:=\sup\rho_\infty R_p<\infty$; choose fixed $H=\eta_{\rm big}(p)$ so that $0.700\cdot(16/5)(H^2+1/4)>2M_{\rm amp}+1$ ($H=M_{\rm amp}+1$ is admissible). The bump support is $[\xi_*+2r_p,X_p]$.
+\item[] The constants $r_p$, $X_p$, $M_{\rm amp}$ and $\eta_{\rm big}(p)$ of items 1--2 depend on $p$ only: not on the compact family $\mathcal K$, on $c'$, or on any comb constructed afterwards. The constant $C_p$ of \eqref{fw:e3.3} depends only on $(r_p,X_p,\eta_{\rm big})$.
+\item Finally take $c'\ge c'_0(p,\mathcal K)$ large enough for $\max\varepsilon_n<1/8$, the fixed-$p$ saddle errors and the reference-hole estimates. These choices do not depend on $c'$, so the order is not circular.
+\end{enumerate}
+
+\subsection{Positivity in Region~II, away from the tip}\label{ut:s3}
+
+\begin{result}{Proposition}\label{ut:II}
+For $c'\ge c'_0(N,\eta_*,d)$ and every $x\ge\xi_I=\xi_*+c'^{-2/5}$ ($t=c'x^2/3$): $2g(t)/\mathrm{Lev}(x)\ge 0.13$, where $\mathrm{Lev}:=4\operatorname{sech}^2(\pi x/2)\exp(-c'L+c'P+J_{\mathrm{end}})$ is the level of $B_{\mathrm{ref}}$. The same inequality holds for any fixed $f\ge1$ and compact family $\mathcal K$ of finite modifications $B_D^{(f)}$ as in \ref{ut:P}(b), uniformly over $\mathcal K$, relative to $\mathrm{Lev}^{(f)}$.
+\end{result}
+\begin{proof}
+For general fixed $f\ge1$ and $\mathcal K$: (1) By \ref{ut:Phi} and \ref{esd:lemma}, $|\hat h_0|\le\mathcal A_x(1+O(c'^{-2/5}))$ on $x\ge\xi_I$. On $b_x=v_x+\frac i2$ ($\cosh\pi v_x=\sinh\pi x$), $|\sech^2(\pi b_x/2)|=2/\sinh(\pi x)$, $e^{\operatorname{Re}\Phi_1(b_x)}=1$, and $|1+\varepsilon_H(kb_x)|\le1$ (\ref{esd:asym}), so $\mathcal A_x e^{c'L(x)}\le\frac{4}{\sinh\pi x}(\frac{|b_x|}{xF'(v_x)})^{1/2}$. Since $\frac{4/\sinh\pi x}{4\sech^2(\pi x/2)}=\frac12\coth(\pi x/2)$, $J_{\mathrm{end}}^{(f)}\ge0$, and $c'P^{(f)}\ge2n_1|f_x(\xi_*)|$ on $x\ge\xi_I>\chi_{f+1}$ (\ref{cmb:K4}, \ref{cmb:K0}(c)), \ref{cmb:K8} gives $\mathcal A_x/\mathrm{Lev}^{(f)}(x)\le v\rho_\infty(x;n_1)\le v\rho_\infty(x;\frac34)<0.55$.
+(2) On $x\ge\xi_I$, $h_0^D,h_0^{\mathrm{ref}(f)}>0$ and \ref{ut:P} gives $|\log(h_0^D/h_0^{\mathrm{ref}(f)})|\le C(\mathcal K)c'^{-4/15}\to0$.
+(3) By \ref{cmb:K4}, \ref{cmb:K5} ($j=4$, $\eta_0=\frac14$), and \ref{rem:analyticII} ($\mu_4(\frac14)>0.700$), $h_0^{\mathrm{ref}(f)}/\mathrm{Lev}^{(f)}\ge\mu_4(\frac14)[1-C_4(n^{-1}+\ell_n)]e^{-2e_L^{(f)}(x)}\ge(1-o(1))0.700$ uniformly on $x\ge\xi_I$.
+(4) Combining (1)--(3), $2g/\mathrm{Lev}^{(f)}\ge0.99\cdot0.700-0.55\cdot1.02=0.132\ge0.13$ for $c'\ge c_0'(\mathcal K)$, where $c_0'(\mathcal K)$ is taken so large that the product of the factor $1-o(1)$ of (3) with $e^{-C(\mathcal K)c'^{-4/15}}$ from (2) is at least $0.99$ and the factor $1+O(c'^{-2/5})$ of (1) is at most $1.02$ (any fixed factor above $1$ would do; with the sharper bound $\sup v\rho_\infty\le0.542$ of \ref{cmb:K8} the margin is larger).
+\end{proof}
+
+\begin{result}[finite real-factor transfer in Region II]{Lemma}\label{ut:IIF}
+Fix $f\ge1$ and an integer $r\ge0$ with
+$n_{\mathrm{eff}}=f-\frac14-\frac r2\ge\frac34$.
+Let $B_D^{(f)}$ range over a compact family of finite
+modifications as in \ref{ut:II}. Write
+$\chi(p)=\xi_*-\lambda p/\kappa_{\mathrm{comb}}$, and let
+$P_r(b)=\prod_{j=1}^r T_{\chi(p_j)}(b)$ with fixed
+$p_j$ in a compact Airy window. The full test
+$h=\sech^2(\pi b/2)P_r(b)B_D^{(f)}(b)$ satisfies
+\ref{esd:lemma} uniformly (each factor $T_{\chi(p_j)}$ keeps the phase decomposition of \ref{ut:Phi}(b) with the collar bounds of \ref{cmb:K1}(d); see the first paragraph of the proof of \ref{ut:Vac}, which uses only these), with its amplitude $\mathcal A_x$ evaluated on the
+saddle line $b_x=v_x+\tfrac i2$. On $x\ge\xi_I=\xi_*+c'^{-2/5}$,
+put $\mathrm{Lev}_r=P_r(x)\mathrm{Lev}^{(f)}(x)>0$.
+Then, uniformly over the compact family,
+\[
+ \frac{h}{\mathrm{Lev}_r}\ge(1-o(1))\mu_4(\tfrac14),
+ \qquad
+ \frac{|\widehat h|}{\mathrm{Lev}_r}
+ \le(1+o(1))v\rho_\infty(x;n_{\mathrm{eff}}).
+\]
+Consequently $2g/\mathrm{Lev}_r\ge0.13$ for all large $c'$,
+where $g=\tfrac12(h-\widehat h)$.
+\end{result}
+\begin{proof}
+On $x\ge\xi_I$, $P_r(x)>0$, so $h/\mathrm{Lev}_r=h_1/\mathrm{Lev}^{(f)}$ inherits the floor of \ref{ut:II}(2)--(3). On the saddle line $b_x=v_x+\frac i2$, $\cosh\pi b_x=i\sinh\pi v_x$ makes $|T_\chi(b_x)|=1$, so $\mathcal A_x$ is unchanged and \ref{ut:II}(1) gives $|\widehat h|/\mathrm{Lev}_r\le(1+o(1))v\rho_\infty(x;n_1)/P_r(x)$. Since $\chi(p_j)=\xi_*+O(\lambda)$, $T_{\chi(p_j)}(x)/T_{\xi_*}(x)=1+O(\lambda/(x-\xi_*))=1+o(1)$ uniformly on Region~II. Thus $\mathrm{Lev}_r=(1+o(1))T_{\xi_*}(x)^r\mathrm{Lev}^{(f)}$, and division shifts $n_1=f-\frac14$ to $n_{\mathrm{eff}}=n_1-r/2$ in \ref{cmb:K8} (bounded by $\frac12(11/8)^{1/4}<0.542$ against $\mu_4>0.700$).
+\end{proof}
+
+\subsection{Positivity in Region~I, the Airy window at the tip}\label{ut:s4}
+
+\begin{result}{Lemma}\label{ut:R}
+(compactness). Fix $f\ge1$ and a design $B_D^{(f)}$ as in \ref{ut:P}(b) with positive limit widths $\varepsilon'_k/\lambda\to\hat\varepsilon_k>0$ ($f<k\le N$) (at $f=1$ the designs $D(N,\eta_*,d)$, $\eta_*>0$, $\hat\varepsilon_k=\eta_*(\Phi_{k+1}-\Phi_k)$), with simple zero at $\chi'_f=\xi_*+\lambda\sigma_f$ ($\sigma_f=(\lvert a_1\rvert+d)/\kappa_{\mathrm{comb}}$ for $D(N,\eta_*,d)$), let $\Sigma_0\ge\max(R_{\mathcal K},\Phi_{10})$ be a fixed number (chosen in the proof of \ref{ut:I}) and $\widetilde W=\widetilde W_D^{(f)}$ the window limit of Section~\ref{ut:s5}. On $[\sigma_f,\Sigma_0]$, $h_0(x)e^{c'L(x)}=\widetilde K_c^{(f)}(\sigma-\sigma_f)w_c(\sigma)$ with $\widetilde K_c^{(f)}:=\operatorname{sech}^2(\pi\xi_*/2)(2\sqrt2/(\pi\lambda))^{2n_1}\asymp c'^{4n_1/3}$ ($\asymp c'$ at $f=1$) and $w_c\to w_\infty$ uniformly, $w_\infty\ge w_0>0$.
+\end{result}
+\begin{proof}
+By \ref{ut:W} (Section~\ref{ut:s5}) and \ref{ut:ID}, $h_0e^{c'L}/\widetilde K_c^{(f)}\to\widetilde W^{\pm(f)}(\sigma)$, which is $C_*^{(f)}\kappa_{\mathrm{comb}}$ times the Airy product $W^{(f)}$: real entire, with exactly one real zero (simple, at $\sigma_f$) because the double zeros of $\Ai^2$ at $a_k$ are cancelled by the poles of the product, the factors $(u-u_k)^2+\varepsilon_k^2$ are positive ($\hat\varepsilon_k>0$; for $\hat\varepsilon_k=0$, $W$ would keep the double zero of $\Ai^2$ at $a_k$) and $u-u_f$ changes sign once; $W<0$ on the lobe $u>u_f$ and $W>0$ on the band. The division by $\sigma-\sigma_f$ is done before the limit: $x-\chi'_f=\lambda(\sigma-\sigma_f)$ exactly, so $T_{\chi'_f}(x)=\tanh(\pi\lambda(\sigma-\sigma_f)/2)\tanh(\pi(x+\chi'_f)/2)=\frac{\pi\lambda}{2\sqrt2}(\sigma-\sigma_f)(1+O(\lambda))$ uniformly on the window ($\tanh z=z(1+O(z^2))$, $\tanh(\pi\xi_*)=2^{-1/2}$). In the proof of \ref{ut:W} the first-site factor is one of the finitely many exact factors; running that proof with $T_{\chi'_f}(x)$ replaced by $\frac{\pi\lambda}{2\sqrt2}(\sigma-\sigma_f)$ gives $w_c(\sigma):=h_0e^{c'L}/(\widetilde K_c^{(f)}(\sigma-\sigma_f))\to w_\infty:=\widetilde W^{\pm(f)}/(\sigma-\sigma_f)$ uniformly on $[\sigma_f,\Sigma_0]$. $w_\infty$ is continuous and positive there (the zero of $\widetilde W^{\pm(f)}$ at $\sigma_f$ is simple), so $w_\infty\ge w_0>0$.
+\end{proof}
+
+\begin{result}[positivity in the window with finite real factors]{Proposition}
+\label{ut:I}
+Take a design of \ref{ut:R} and multiply it by the real factors $P_r$ of \ref{ut:IIF}, with all $p_j>u_f=-\kappa_{\mathrm{comb}}\sigma_f$ and a fixed positive separation from $u_f$. Write $\gamma=2f-\tfrac12-r\ge\tfrac32$ and $h_r=P_rh_0$. The global transform bound $|\mathcal H_wh_r^{(p)}|e^{c'L}\le C\sqrt{c'}$ holds on $x\ge\xi_*/2$ (\eqref{fw:e1.3} for the full product, as in the first paragraph of the proof of \ref{ut:Vac}). Then $h_r^{(p)}-\mathcal H_wh_r^{(p)}>0$ in Region I once
+\begin{equation}
+ x-\chi'_f\ge C\lambda c'^{1/2-2\gamma/3},
+\end{equation}
+uniformly on compact design families as above. In particular the Region-I sign holds at $t\ge t_f+1$, where $t_f=c'(\chi'_f)^2/3$.
+\end{result}
+\begin{proof}
+The bump is at least one and equals $1+O_p(c'^{-1})$ on Region I for large $c'$. In the compact window of \ref{ut:R}, each extra factor divided by $\lambda$ tends uniformly to $\pi(p_j-u)/(2\sqrt2\,\kappa_{\mathrm{comb}})$, which is bounded below on the band by the assumed separation. Multiplying the bound in \ref{ut:R} gives $h_re^{c'L}\ge c_{\mathcal K}\lambda^{-\gamma}(\sigma-\sigma_f)$. The transform is $O(\sqrt{c'})$ there, so the stated distance suffices. In energy units that distance is $O(c'^{5/6-2\gamma/3})=o(1)$.
+
+For $\xi_*+\Sigma_0\lambda\le x\le\xi_I$, take $\Sigma_0$ larger than the modification radii and large enough that the cells satisfy the $j=1$ overshoot bound of \ref{cmb:K5}, as follows from \ref{cmb:K0}(c). \ref{ut:P}(b) and the overshoot bound give $B_D^{(f)}e^{c'L}\gtrsim(x-\xi_*)^{-2f+1/2}$. Each extra factor is positive and bounded below by a constant times $x-\xi_*$ on this interval, by the real $\tanh$ formula and the $O(\lambda)$ displacement of its zero. Hence $h_re^{c'L}\gtrsim(x-\xi_*)^{-\gamma}\gtrsim c'^{2\gamma/5}$. Since $2\gamma/5\ge3/5$, the real test again dominates the transform. The compact window and the overshoot interval cover Region I.
+\end{proof}
+
+\emph{Membership and vacuum identity.} By \ref{cmb:K1}(a), \ref{ut:Phi}, \ref{ut:P} and \ref{cmb:K6}(a) (and, at $w>1$, \eqref{fw:e3.3}--\eqref{fw:e3.4} for the bump), the design comb satisfies the hypotheses of \ref{cmb:K7} at $w=1$ and of \ref{fw:FWM} at every $w$. Hence $g_w\in\overline{\mathcal A}_w$, $|h_0^{(p)}|+|\mathcal H_wh_0^{(p)}|\le C(c')e^{-c'L-\pi x}$, and
+\[
+ g_{w,\mathrm{vac}}=\tfrac12\sum_rc_rh_0^{(p)}(-a+r)-\pi\int_0^\infty h_0^{(p)}V\,dt,\qquad
+ \Bigl|\tfrac12\sum_rc_rh_0^{(p)}(-a+r)\Bigr|\le C_Q:=\sum_r|c_r|,
+\]
+where $V=\sum_rc_rK^{(w)}_{a-r}$ (\ref{n1:L4}); at Virasoro $C_Q=4$ and this is $g_{\mathrm{vac}}=\tfrac12h_{0,\mathrm{vac}}-\pi\int_0^\infty h_0V\,dt$, $|h_{0,\mathrm{vac}}|\le8$. (For every shift $r$ in $Q$ the point $-a+r=c'b^2/3$ has $b\in i[0,\frac12]$, where $|B(b)|\le1$ by \ref{cmb:K1}(a) and $|\sech^2(\pi b/2)|\le2$, so $|h_0^{(p)}(-a+r)|\le2$.)
+
+\begin{result}[positivity of $g_w$ at fixed $(w,Q)$]{Proposition}
+\label{ut:III}
+Use the design and factors of \ref{ut:I}, with the macroscopic bump of Section~\ref{fw:s1}. The full product satisfies the uniform saddle hypotheses of \ref{ut:IIF} and \ref{fw:SDp} (first paragraph of the proof of \ref{ut:Vac}). Then $g_w=\tfrac12(h_r^{(p)}-\mathcal H_wh_r^{(p)})>0$ for $t\ge t_f+1$ for large $c'$, uniformly on the compact design family.
+\end{result}
+\begin{proof}
+The global bound \eqref{fw:e1.3} and \ref{ut:I} give Region~I, and \ref{ut:IIF} gives Region~II at $w=1$. For $w>1$: on $\xi_I\le x\le\xi_*+3r_p$, the bump only raises $h_0$ \eqref{fw:e3.1}, \ref{ut:IIF} gives floor $>0.69$, and \eqref{fw:e1.6} with $v\rho_\infty(x;n_{\mathrm{eff}})\le v\rho_\infty(x;\frac34)$ (\ref{cmb:K8}) and \eqref{fw:e2.2} bounds the transform ratio by $0.10+o(1)$. On $\xi_*+3r_p\le x\le X_p-1$, \eqref{fw:e3.5} gives floor $\ge0.700\cdot\frac{16}{5}(\eta_{\rm big}^2+\frac14)-o(1)$, dominating $\rho_\infty R_p$ by Step~2 of the parameter selection. On $x\ge X_p-1$, the bump does not decrease $h_0$, the floor is $\ge0.700-o(1)$ \eqref{fw:e3.4a}, and \eqref{fw:e2.3} bounds the transform ratio by $0.60+o(1)$.
+\end{proof}
+
+\subsection{The vacuum: window limit and identification with the Airy product}\label{ut:s5}
+
+Notation ($\mathfrak q=\mathfrak q_{w,Q}(\xi_*)$ of Section~\ref{ut:design}, equal to $1$ for Virasoro): put
+\[
+ FV_c:=\mathfrak q\,\frac{c'^{1/2}\lambda}{\sqrt3\,\pi}\sqrt{\xi_*}\,(1-e^{-4\pi\xi_*})^2\sech^2(\pi\xi_*/2)\propto c'^{-1/6},\qquad
+ FK_c^{(f)}:=FV_c\Bigl(\frac{2\sqrt2}{\pi\lambda}\Bigr)^{2n_1}\propto c'^{\,4n_1/3-1/6},
+\]
+with $FK_c:=FK_c^{(1)}\propto c'^{5/6}$ at $f=1$ ($2n_1=\tfrac32$). For general $f\ge1$ let $W^{(f)}$ be the Airy product
+\[
+ W^{(f)}(u)=-\Ai(u)^2\,(u-u_f)\,\frac{\prod_{k>f}\bigl((u-u_k)^2+\varepsilon_{k,u}^2\bigr)}{\prod_{k\ge1}(u-a_k)^2},
+\]
+with $W:=W^{(1)}$ at $f=1$ ($u_f=a_1-d$); it enters the window at $u=-\kappa_{\mathrm{comb}}\sigma$.
+
+\begin{result}[window limit]{Lemma}\label{ut:W}
+ Fix $f\ge1$, $N\ge f$, and a compact family $\mathcal K$ of finite modifications $B_D^{(f)}$ of $B_{\mathrm{ref}}^{(f)}$ as in \ref{ut:P}(b), with simple zero at $\chi'_f=\xi_*+\lambda\sigma_f$ ($\sigma_f\in\R$), pairs at $\chi'_k\pm i\varepsilon'_k$ ($f<k\le N$) with $\chi'_k=\xi_*+\lambda\sigma_k$ and $\varepsilon'_k=\lambda\hat\varepsilon_k(1+O_{\mathcal K}(\lambda))$ ($\hat\varepsilon_k>0$ bounded above and below on $\mathcal K$), and reference pairs for $k>N$ ($\sigma_k=\Phi_k$, $\hat\varepsilon_k=\tfrac14(\Phi_{k+1}-\Phi_k)$). For fixed $S,N_1>0$ and $c\to\infty$, uniformly for $\sigma\in[-S,\Phi_{N_1+1}]$ and $\mathfrak D\in\mathcal K$,
+\[
+ \frac{h_0V\,dt}{FK_c^{(f)}\,d\sigma}\longrightarrow\widetilde W^{\pm(f)}(\sigma),\qquad
+ \frac{h_0e^{c'L}}{\widetilde K_c^{(f)}}\longrightarrow\widetilde W^{\pm(f)}(\sigma),\qquad
+ \widetilde K_c^{(f)}:=\sech^2(\pi\xi_*/2)\Bigl(\frac{2\sqrt2}{\pi\lambda}\Bigr)^{2n_1},
+\]
+where $\widetilde W^{\pm(f)}(\sigma):=\operatorname{sgn}(\sigma-\sigma_f)\lim_{K\to\infty}\exp\{FQ_{A_K}(\sigma)-2\pi\sigma_-^{3/2}\}\cdot\lvert\sigma-\sigma_f\rvert\prod_{k=f+1}^K((\sigma-\sigma_k)^2+\hat\varepsilon_k^2)$, $FQ_A(\sigma):=-3\int_0^A s^{1/2}\log\lvert\sigma-s\rvert\,ds$, $A_K=(K+\tfrac14)^{2/3}$; the limit exists uniformly on $[-S,\Phi_{N_1+1}]\times\mathcal K$. The same holds with $h_0$ replaced by the bumped comb $h_0^{(p)}$ of Section~\ref{fw:s1}, since $R_{\mathrm{bump}}=1+O_p(c'^{-1})$ on $x\le\xi_*+r_p$ \eqref{fw:e3.3}.
+\end{result}
+\begin{proof}
+For $D(N,\eta_*,d)$, \ref{cmb:K0}(c) gives $\varepsilon'_k=\lambda\eta_*(\Phi_{k+1}-\Phi_k)(1+O_N(\lambda))$, so both $D(N,\eta_*,d)$ and \ref{ut:T2} are covered.
+
+\emph{(i) Measure.} On $x=\xi_*+\lambda\sigma$ ($\sigma\in[-S,\Phi_{N_1+1}]$), \ref{rem:cardy}, $dt=\frac23 c'x\lambda\,d\sigma$, and $V=\mathfrak q_{w,Q}V_{\mathrm{Vir}}(1+O(c'^{-1}))$ ($\mathfrak q_{w,Q}(x)=\mathfrak q(1+O(\lambda))$) give $V(t)e^{-c'L(x)}\sech^2(\pi x/2)\,dt=FV_c(1+O_{S,N_1}(\lambda))\,d\sigma$, reducing the first limit to the second.
+
+\emph{(ii) Splitting and finite part.} Fix $K_0\ge\max(4N_1+6,N+1,f+1)$, $a_0:=K_0+\frac12$. By \ref{cmb:K1}(a),(b) and \ref{cmb:K2} ($2\int_{1/4}^\infty\varphi=c'U$),
+\[
+ \log|B_D^{(f)}(x)|+c'L(x)=\Bigl[f_x(\chi'_f)+\sum_{k=f+1}^{K_0}\log q'_k-2\int_{1/4}^{a_0}\varphi(a)\,da\Bigr]+R_{>K_0}(x)+c'(U+L)(x),
+\]
+with $R_{>K_0}(x):=\sum_{k>K_0}[\log q_k^0(x)-2\int_{k-1/2}^{k+1/2}\varphi(a)\,da]$. Putting $\sigma_a:=r_a/\lambda=\Phi_a(1+O_{K_0}(\lambda))$ (\ref{cmb:K0}(c)), for any site $y=\xi_*+\lambda s$ ($|s|\le M_0$), $\tanh z=z(1+O(z^2))$ and $\tanh(\pi\xi_*)=2^{-1/2}$ give $T_y(x)=\frac{\pi\lambda}{2\sqrt2}(\sigma-s)(1+O_{M_0}(\lambda))$, $q'_k(x)=(\frac{\pi\lambda}{2\sqrt2})^2((\sigma-\sigma_k)^2+\hat\varepsilon_k^2)(1+O_{M_0,\mathcal K}(\lambda))$ (\ref{cmb:K1}(b)), and $\varphi(a)=\log\frac{\pi\lambda}{2\sqrt2}+\log|\sigma-\sigma_a|+O_{K_0,S}(\lambda)$. The $\log(\frac{\pi\lambda}{2\sqrt2})$ terms carry net weight $1+2(K_0-f)-2(a_0-\frac14)=-2n_1$, yielding $(2\sqrt2/(\pi\lambda))^{2n_1}$. Substituting $s=\sigma_a$ ($2\,da=c'\rho_U(\xi_*+\lambda s)\lambda\,ds=3s^{1/2}(1+O_{K_0}(\lambda))\,ds$ by \ref{cmb:K0}(a), $0\le A_{K_0}-\sigma_{a_0}=O_{K_0}(\lambda)$) gives $-2\int_{1/4}^{a_0}\log|\sigma-\sigma_a|\,da=FQ_{A_{K_0}}(\sigma)+O_{K_0,S}(\lambda)$. Since $U+L=0$ on $x\ge\xi_*$ and $c'(U+L)(x)=-2\pi\sigma_-^{3/2}(1+O_S(\lambda))$ on $[\xi_*-\lambda S,\xi_*]$ (\ref{rem:P1.2}(1)), and $\sech^2(\pi x/2)=\sech^2(\pi\xi_*/2)(1+O_{S,N_1}(\lambda))$, exponentiating gives $h_0(x)e^{c'L(x)}/\widetilde K_c^{(f)}=M_{K_0}(\sigma)e^{R_{>K_0}(x)}(1+O_{K_0,S,N_1,\mathcal K}(\lambda))$ (extending continuously across $\sigma_f$), with $M_{K_0}(\sigma):=\operatorname{sgn}(\sigma-\sigma_f)e^{FQ_{A_{K_0}}(\sigma)-2\pi\sigma_-^{3/2}}|\sigma-\sigma_f|\prod_{k=f+1}^{K_0}((\sigma-\sigma_k)^2+\hat\varepsilon_k^2)$.
+
+\emph{(iii) Tail $R_{>K_0}$ and Cauchy limit.} Split $R_{>K_0}=\sum_{k>K_0}\delta_k(x)+2\sum_{k>K_0}[\varphi(k)-\int_{I_k}\varphi]$. For $k>K_0$, $\chi_k-x\ge(k-N_1-2)\ell_k$ (\ref{cmb:K0}(b)), so \ref{cmb:K1}(b) gives $0\le\sum_{k>K_0}\delta_k\le C/K_0+C\lambda$. On $I_k$, $\chi_a>x$ makes $\varphi''<0$ (\ref{cmb:K0}(b), \ref{cmb:K1}(c)), so $0\le\varphi(k)-\int_{I_k}\varphi\le\frac1{24}\sup_{I_k}|\varphi''|$: for $r_a\le1$, $y-x\ge\frac12 r_a$ (\ref{cmb:K0}(c), $K_0\ge4N_1+6$) gives $|\varphi''(a)|\le C(a-\frac14)^{-2}+C\chi_a'^2/r_a$, summing to $\le C/K_0+C\lambda$ (as in \ref{cmb:K4}); for $r_a>1$, $y-x\ge\frac12 r_a\ge\frac12$ gives $|\varphi''(a)|\le C\lambda\chi_a'e^{-\pi r_a/2}$ (with $\sup_{I_k}\le C\int_{I_k}$ as $|(\log\chi')'|\le1$), summing to $\le C'\lambda$. Thus $0\le R_{>K_0}\le C/K_0+C\lambda$. The identical midpoint and detuning bounds on $\log|\sigma-\Phi_a|$ give $|\log|M_{K_2}/M_{K_1}||\le C/K_1$ ($K_2>K_1$), so $M_{K_0}\to\widetilde W^{\pm(f)}$ uniformly with error $O(1/K_0)$. Letting $c\to\infty$ then $K_0\to\infty$ concludes the proof.
+\end{proof}
+
+\begin{result}[identification]{Lemma}\label{ut:ID}
+ With the absolute constant $C_*=4\pi\sqrt\kappa_{\mathrm{comb}}$ and $C_*^{(f)}:=C_*\kappa_{\mathrm{comb}}^{2(f-1)}$, $\widetilde W^{\pm(f)}(\sigma)=C_*^{(f)}\kappa_{\mathrm{comb}}\cdot W^{(f)}(-\kappa_{\mathrm{comb}}\sigma)$ for every design at index $f\ge1$ (at $f=1$: $\widetilde W^\pm(\sigma)=C_*\kappa_{\mathrm{comb}}\cdot W(-\kappa_{\mathrm{comb}}\sigma)$).
+\end{result}
+\begin{proof}
+\emph{Step 1.} Put $G_A(z):=\int_0^A\frac{s^{1/2}}{z-s}\,ds=-2A^{1/2}+z^{1/2}\log\frac{z^{1/2}+A^{1/2}}{z^{1/2}-A^{1/2}}$. Then $\partial_\sigma FQ_A=-3\operatorname{Re}G_A(\sigma+i0)$ equals $6A^{1/2}-6\sigma A^{-1/2}+O(\sigma^2 A^{-3/2})$ for $\sigma>0$ and $6A^{1/2}-3\pi|\sigma|^{1/2}+O(|\sigma|A^{-1/2})$ for $\sigma<0$; integrating from $0$ gives $FQ_A(\sigma)-2\pi\sigma_-^{3/2}=FQ_A(0)+6A^{1/2}\sigma-3\sigma^2 A^{-1/2}+O_\sigma(A^{-3/2})$, $FQ_A(0)=-2A^{3/2}\log A+\frac43 A^{3/2}$.
+
+\emph{Step 2.} For $\widetilde W_{\mathrm{ref}}:=\lim_K\exp\{FQ_{A_K}(\sigma)-2\pi\sigma_-^{3/2}\}\prod_{k=1}^K(\sigma-s_k)^2$ (convergent by \ref{ut:W}(iii) and \ref{ut:Z}), Step~1 gives $\widetilde W_{\mathrm{ref}}=\lim_K C_K e^{\beta_K\sigma}\hat G_K(\sigma)$ with $C_K=e^{FQ_{A_K}(0)}\prod s_k^2$, $\beta_K=6A_K^{1/2}-2\sum_{k\le K}1/s_k$, and $\hat G_K=\prod_{k\le K}(1-\sigma/s_k)^2 e^{2\sigma/s_k}\to(\Ai(-\kappa_{\mathrm{comb}}\sigma)/\Ai(0))^2 e^{2\kappa_{\mathrm{comb}}(\Ai'(0)/\Ai(0))\sigma}$ (Hadamard). Existence of the limit at two nonzero points forces $C_K\to C_\infty>0$, $\beta_K\to\beta_\infty\in\mathbb R$, so $\widetilde W_{\mathrm{ref}}(\sigma)=C_\infty\Ai(0)^{-2}e^{\beta\sigma}\Ai(-\kappa_{\mathrm{comb}}\sigma)^2$ ($\beta:=\beta_\infty+2\kappa_{\mathrm{comb}}\Ai'(0)/\Ai(0)$).
+
+\emph{Step 3 ($\beta=0$).} For $\sigma=-a\to-\infty$, $FQ_A(-a)=-2\int_{1/4}^{K+1/2}\log(a+\Phi(a'))\,da'$ yields $\log\widetilde W_{\mathrm{ref}}(-a)+2\pi a^{3/2}=\sum_k 2[\log(a+s_k)-\log(a+\Phi_k)]+\sum_k[2g(k)-2\int_{k-1/2}^{k+1/2}g]-2\int_{1/4}^{1/2}g$, $g(a'):=\log(a+\Phi(a'))$. The first sum is $O(1/a)$ by $|s_k-\Phi_k|\le Ck^{-4/3}$ (\ref{ut:Z}); in the second, $|g''|\le(2/3)(a'-\frac14)^{-4/3}/a$ gives midpoint sum $O(1/a)$; the last equals $-\frac12\log a+O(1/a)$. Comparing $\log\widetilde W_{\mathrm{ref}}=-2\pi a^{3/2}-\frac12\log a+O(1/a)$ with $\log\Ai(\kappa_{\mathrm{comb}} a)^2=-\frac43(\kappa_{\mathrm{comb}} a)^{3/2}-\frac12\log(\kappa_{\mathrm{comb}} a)-\log(4\pi)+O(a^{-3/2})$ ($\frac43\kappa_{\mathrm{comb}}^{3/2}=2\pi$, DLMF 9.7.5~\cite{DLMF}) forces $\beta=0$ and $C_\infty/\Ai(0)^2=4\pi\sqrt\kappa_{\mathrm{comb}}=:C_*$.
+
+\emph{Step 4.} For any $f\ge1$, $|\widetilde W_D^{(f)}(\sigma)|/\widetilde W_{\mathrm{ref}}(\sigma)=\frac{|\sigma-\sigma_f|}{\prod_{k=1}^f(\sigma-s_k)^2}\prod_{k>f}\frac{(\sigma-\sigma_k)^2+\hat\varepsilon_k^2}{(\sigma-s_k)^2}=\kappa_{\mathrm{comb}}^{2f-1}|W^{(f)}(-\kappa_{\mathrm{comb}}\sigma)|/\Ai(-\kappa_{\mathrm{comb}}\sigma)^2$ (the product converges locally uniformly by \ref{ut:G}, and $(\sigma-\sigma_k)^2+\hat\varepsilon_k^2=\kappa_{\mathrm{comb}}^{-2}((u-u_k)^2+\varepsilon_{k,u}^2)$ gives the power $\kappa_{\mathrm{comb}}^{2f-1}$). With $\widetilde W_{\mathrm{ref}}=C_*\Ai(-\kappa_{\mathrm{comb}}\sigma)^2$ (Step~3), $|\widetilde W_D^{(f)}|=C_*\kappa_{\mathrm{comb}}^{2f-1}|W^{(f)}|=C_*^{(f)}\kappa_{\mathrm{comb}}\,|W^{(f)}(-\kappa_{\mathrm{comb}}\sigma)|$, and the sign $\operatorname{sgn}(\sigma-\sigma_f)$ matches $W^{(f)}(-\kappa_{\mathrm{comb}}\sigma)$.
+\end{proof}
+
+\subsection{The vacuum as an Airy sampling sum}\label{uc:sec}\label{uc:sec2}
+
+In the window the comb times the Cardy weight is $C_*^{(f)}\kappa_{\mathrm{comb}}\,|W|\,\mathrm{FK}_c^{(f)}$ (\ref{ut:W} and \ref{ut:ID}), with $W$ the Airy product above: the product over sites divided by the continuum, that is $\Ai^2$ with its double zeros moved to the sites. It is real entire, negative on the lobe $u>u_f$ and positive on the band. The potential of the Airy density $3s^{1/2}\,ds$ is linear on the whole line once the lobe term $2\pi(-\sigma)_+^{3/2}$ is added, so the continuum factor is exponential and the sites supply the Hadamard product of $\Ai$; the exponential factor is trivial by the lobe asymptotics.
+
+The quantity $V:=\int W\,du$ is the window limit of $g_{\mathrm{vac}}$ up to the factor $-\pi C_*\mathrm{FK}_c$: $g_{\mathrm{vac}}=\tfrac12h_{0,\mathrm{vac}}+\pi(|\mathrm{Lobe}|-\mathrm{Band})$, and $|\mathrm{Lobe}|$ grows like $c'^{(4/3)n_1-1/6}$ ($=c'^{5/6}$ at $f=1$), against $O(1)$ and $O(\sqrt{c'})$ corrections. So $V<0$ is the vacuum inequality. \ref{ut:V} and \ref{ut:E} below evaluate $V$ (the window integral, not the Cardy weight) as an Airy--Parseval sum: each paired site contributes its squared distance from the corresponding Airy zero, $(u_n-a_n)^2+\varepsilon_n^2$, times a positive weight, and $V$ vanishes exactly at the extremal configuration $u_n=a_n$, $\varepsilon_n=0$ (the equality case of \ref{lam:thmB} of the local Airy model). For $f=1$ and the first site at $u_1=a_1-d$ one finds, in the notation of \ref{ut:V}, $V(d)=E_0-d\bigl(R_1+\sum_{n\ge2}\Pi_n(0)/|a_n-a_1|\bigr)$, and the first site sits at counting index $(2/(3\pi))|a_1-d|^{3/2}$, so that $A=\Aopt(1+d/|a_1|)$.
+
+The comb of \cite{hexagon-spinless} omits the first site and places a simple zero at the second quantile; it reaches $A=\ell_V|a_2|\simeq0.4837=(|a_2|/|a_1|)\,\Aopt\simeq1.748\,\Aopt$. Restoring the first site at $|a_1|+d$ costs the lobe the vacuum, and the cost is precisely $E_0$. For the designs $D(N,\eta_*,d)$, with tail $\Pi_n\approx C_\eta n^{-4/3}$, the threshold $d_*$ solving $V(d)=0$ is, numerically:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+design ($\eta_k$, $k\ge 2$) & $E_0$ & $R_1$ & $d_*$ & $A=\Aopt(1+d_*/|a_1|)$ \\ \hline
+$\eta=1/4$ throughout & $0.3317$ & $1.054$ & $0.2944$ & $0.3115$ \\
+$N=300$, $\eta_*=0.02$ & $0.0446$ & $0.988$ & $0.0452$ & $0.2820$ \\
+$\eta=0$ (Airy-versus-WKB displacement only) & $2.8\cdot10^{-5}$ & $0.987$ & $2.8\cdot10^{-5}$ & $0.27666$ \\
+\end{tabular}
+\end{center}
+The tail $\sum_{n>N}\Pi_n\approx 3C_{\eta_0}N^{-1/3}$ is the only slowly decaying cost; \ref{ut:E} bounds it uniformly, so $E_0\to0$ as $N\to\infty$, $\eta_*\to0$. With $d=2E_0/R_1$, \ref{ut:V} gives $V\le-E_0<0$, and Regions I, II, membership and \ref{ut:Vac} make the design feasible at $A=\Aopt(1+d/|a_1|)\to\Aopt$; the sharp form of this upper bound is \ref{cts:transfer}.
+
+\subsection{Entireness, quadrature and uniform bounds for the Airy product}\label{ut:s6}
+
+\begin{result}{Lemma}\label{ut:G}
+ $W$ is real entire and $\lvert W(u)\rvert\le C(1+\lvert u\rvert)^{-3/2}e(u)$ for all $u\in\mathbb C$, $C=C(N,\eta_*,d)$. In particular $W\in\mathcal G_{-3/2}\cap L^1$ and, on every circle $\lvert u\rvert=r$ through the gaps (distance $\ge c_0\,\mathrm{gap}_k$ from all $a_k$), $\lvert W/\Ai^2\rvert\le C/\lvert u\rvert$.
+\end{result}
+\begin{proof}
+Write $W=-\Ai(u)^2\,(u-u_f)(u-a_1)^{-2}\,P(u)$, $P:=\prod_{k\ge2}(1+z_k)$, $z_k(u):=\frac{(u-u_k)^2+\varepsilon_k^2}{(u-a_k)^2}-1=\frac{2\delta_k}{u-a_k}+\frac{\delta_k^2+\varepsilon_k^2}{(u-a_k)^2}$ ($\delta_k=a_k-u_k=0$ for $k\le N$, \ref{ut:Z} for $k>N$).
+\emph{Outside the discs} $D_k:=D(a_k,\mathrm{gap}_k/4)$: $\lvert u-a_k\rvert\ge\mathrm{gap}_k/4$ for all $k$. \textbf{Summation lemma}: $\sum_k\mathrm{gap}_k^2/\lvert u-a_k\rvert^2\le C_\Sigma$ uniformly for $u\notin\bigcup D_k$ (let $k_*$ minimise $\lvert u-a_k\rvert$; $2\lvert u-a_k\rvert\ge\lvert a_k-a_{k_*}\rvert$ for $k\ne k_*$, the gaps are monotone, $\lvert a_k-a_{k_*}\rvert\ge c\lvert k-k_*\rvert\max(k,k_*)^{-1/3}$; near $k_*$ the sum is $\le C\sum j^{-2}$, far from $k_*$ it is dominated by $\sum_k k^{-2/3}/\max(\lvert a_k\rvert,\lvert a_{k_*}\rvert)^2\le C$).
+Since $\varepsilon_k\le C\mathrm{gap}_k$ and $\lvert\delta_k\rvert\le C\mathrm{gap}_k k^{-1}$, Cauchy--Schwarz gives $\sum\lvert z_k\rvert\le C(\sum\mathrm{gap}_k^2/\lvert u-a_k\rvert^2)^{1/2}(\sum k^{-2})^{1/2}+C\sum\mathrm{gap}_k^2/\lvert u-a_k\rvert^2\le C'$, so $\lvert P\rvert\le e^{C'}$. Also $\lvert u-u_f\rvert/\lvert u-a_1\rvert^2\le C/(1+\lvert u\rvert)$ outside $D_1$, and (E1) of Section~\ref{app:airy}: $\lvert\Ai\rvert^2\le C(1+\lvert u\rvert)^{-1/2}e(u)$. Hence $\lvert W\rvert\le C(1+\lvert u\rvert)^{-3/2}e(u)$ outside $\bigcup D_k$.
+\emph{Inside $D_n$:} $W$ is entire; by the maximum principle $\sup_{D_n}\lvert W\rvert\le\max_{\partial D_n}\lvert W\rvert\le C\lvert a_n\rvert^{-3/2}\max_{D_n}e$, and $\log e$ varies by $\le 2\sup_{D_n}\lvert u\rvert^{1/2}\cdot\mathrm{gap}_n/2=O(1)$ over $D_n$ (Lipschitz constant $2\lvert u\rvert^{1/2}$ of $\log e=-\tfrac43\operatorname{Re}u^{3/2}$, continuous across the real cut). Finally $W$ is real entire because the double zeros of $\Ai^2$ cancel the poles.
+\end{proof}
+
+\begin{result}[quadrature]{Lemma}\label{ut:V}\label{uc:V}
+ For $d\in[0,\lvert a_1-a_2\rvert)$, $V:=\int_{\mathbb R}W\,du=\sum_n W(a_n)/\Ai'(a_n)^2$, absolutely convergent, i.e.\ $V=-dR_1+\sum_{n\ge2}\Pi_n(d)$, $\Pi_n(d)=\Pi_n(0)(1-d/\lvert a_n-a_1\rvert)\ge 0$, $R_1=\prod_{k\ge2}\frac{(a_1-u_k)^2+\varepsilon_k^2}{(a_1-a_k)^2}$,
+$\Pi_n(0)=\frac{((a_n-u_n)^2+\varepsilon_n^2)}{\lvert a_n-a_1\rvert}\prod_{k\ge2,k\ne n}\frac{(a_n-u_k)^2+\varepsilon_k^2}{(a_n-a_k)^2}$. Hence $V\le -dR_1+E_0$, $E_0:=\sum_{n\ge2}\Pi_n(0)$.
+\end{result}
+\begin{proof}
+\ref{ut:G} and \ref{ap:corD1} ($\mathcal G_N\subset\mathcal Q$, $N=-3/2<-1$); evaluate $W$ at $a_n$ through $\Ai(u)^2/(u-a_n)^2\to\Ai'(a_n)^2$.
+\end{proof}
+
+\begin{result}[uniform bounds]{Lemma}\label{ut:E}
+ There are absolute constants $C$, $N_0$ such that for every design with $N\ge N_0$ and $\eta_*\le\tfrac14$: (i) $\Pi_n(0)\le Cn^{-4/3}$ for all $n\ge2$; (ii) $\Pi_n(0)\le C\eta_*^2n^{-4/3}$ for $2\le n\le N$; (iii) $E_0\le C(\eta_*^2+N^{-1/3})$; (iv) $\tfrac12\le R_1\le C$; (v) for $f=1$ and $|u-a_1|\le\frac12\lvert a_1-a_2\rvert$, $\lvert P'(u)\rvert\le C\,P(u)$ with $P=\prod_{k\ge2}(1+z_k)$ as in \ref{ut:G}, hence $P(u)\le R_1e^{C\lvert u-a_1\rvert}$.
+\end{result}
+\begin{proof}
+At $u=a_n$, the factors with $k\ne n$ are $1+z_k(a_n)$ with $\lvert z_k\rvert\le 2\lvert\delta_k\rvert/\lvert a_n-a_k\rvert+(\delta_k^2+\varepsilon_k^2)/(a_n-a_k)^2$, and $\lvert a_n-a_k\rvert\ge c\lvert n-k\rvert\max(n,k)^{-1/3}$ (\ref{ut:Z}). The three ranges $k<n/2$, $\lvert k-n\rvert\le n/2$, $k>2n$ give
+$\sum_k\lvert\delta_k\rvert/\lvert a_n-a_k\rvert\le C(n^{-2/3}+n^{-1}\log n+n^{-1})$ and $\sum_k\varepsilon_k^2/(a_n-a_k)^2\le Cn^{-1}+\zeta(2)/(8c^2)+Cn^{-1}=O(1)$ (in the middle range $\varepsilon_k\le\mathrm{gap}_k/4\cdot(1+o(1))$ and $\lvert a_n-a_k\rvert\ge c\lvert j\rvert\mathrm{gap}$, $j=k-n$): so $\prod_{k\ne n}(1+z_k)\le C$. The prefactor is
+$\frac{(a_n-u_n)^2+\varepsilon_n^2}{\lvert a_n-a_1\rvert}\le\frac{Cn^{-8/3}+C\eta_n^2n^{-2/3}}{cn^{2/3}}=O(\eta_n^2n^{-4/3}+n^{-10/3})$; with $\eta_n=\tfrac14$ for $n>N$ this is (i), and with $\eta_n=\eta_*$, $\delta_n=0$ for $n\le N$ it is (ii). (iii): $E_0\le C\sum_{2\le n\le N}\eta_*^2n^{-4/3}+C\sum_{n>N}n^{-4/3}\le C(\eta_*^2+N^{-1/3})$.
+(iv): the factors with $k\le N$ are $\ge 1$; for $k>N$, $(a_1-u_k)^2/(a_1-a_k)^2=(1+\delta_k/(a_1-a_k))^2\ge(1-Ck^{-2})^2$, so $R_1\ge\prod_{k>N}(1-Ck^{-2})^2\ge\tfrac12$ for $N\ge N_0$; the upper bound is the same product with $\varepsilon^2$.
+(v): for $\lvert u-a_1\rvert\le\frac12\lvert a_1-a_2\rvert$ and $k\ge2$, $\lvert u-a_k\rvert\ge\frac12\lvert a_1-a_k\rvert\ge ck^{2/3}$ (\ref{ut:Z}). For $k\le N$ ($\delta_k=0$), $(\log(1+z_k))'=-2\varepsilon_k^2/\bigl((u-a_k)((u-a_k)^2+\varepsilon_k^2)\bigr)$ has modulus $\le2\varepsilon_k^2/\lvert u-a_k\rvert^3\le Ck^{-2/3-2}$. For $k>N$, $\lvert z_k\rvert\le\frac12$ as in (iv) and $\lvert z_k'\rvert\le2\lvert\delta_k\rvert/\lvert u-a_k\rvert^2+2(\delta_k^2+\varepsilon_k^2)/\lvert u-a_k\rvert^3\le Ck^{-8/3}$, so $\lvert(\log(1+z_k))'\rvert\le2\lvert z_k'\rvert$. Summing over $k\ge2$ bounds $\lvert(\log P)'\rvert$ by an absolute constant, and $P(a_1)=R_1$.
+\end{proof}
+
+\subsection{Tail and vacuum of the fixed designs}\label{ut:s7}
+
+\begin{result}[Cardy tails for finite real factors]{Lemma}
+\label{ut:T}
+Use the fixed designs and real factors of \ref{ut:I}. Set $F_{f,r}=FK_c^{(f)}(\pi\lambda/(2\sqrt2))^r$. For fixed $S$ larger than a constant depending on the design family, the absolute vacuum mass outside $|x-\xi_*|\le S\lambda$ satisfies
+\begin{equation}\label{ut:tail-factors}
+ \limsup_{c'\to\infty}\ \sup_{\mathfrak D\in\mathcal K}
+ F_{f,r}^{-1}\int_{|x-\xi_*|>S\lambda}|h_r^{(p)}|V\,dt
+ \le C_{\mathcal K,w,Q} S^{1-\gamma}.
+\end{equation}
+On the band the same bound with $S$ of order $N_1^{2/3}$ applies from $\chi_{N_1+1}$ onward, for fixed sufficiently large $N_1$. The unnormalized contribution at $x\ge\xi_*+r_0$ is $O(\sqrt{c'})$ for fixed $r_0>0$.
+\end{result}
+\begin{proof}
+Outside $|x-\xi_*|\le S\lambda$ the ratio $|B_D^{(f)}/B_{\rm ref}^{(f)}|$ is bounded. On the band this is \ref{ut:P}(b). On the lobe the distances from the modified and reference sites to $x$ are at least $|x-\xi_*|/2$. The real factor formula of \ref{cmb:K1}(c) then bounds the log change of each real factor by $O(\lambda/|x-\xi_*|)$, and \ref{cmb:K1}(b) bounds the detuning contribution by $O(\lambda^2/|x-\xi_*|^2)$. Only finitely many factors enter. For $d=|x-\xi_*|\le r_0$ each added real factor is $O(d)$. \ref{cmb:K6}(a), together with $e^{c'P^{(f)}(x)}\le |T_{\chi_f}(x)|^{-2f+1/2}$ on the band, gives
+\begin{equation}
+ |P_rB_D^{(f)}|e^{c'L}\le C d^{-\gamma}.
+\end{equation}
+On the lobe \ref{cmb:K6}(b) gives the same bound times $e^{c'(U+L)}$. By \ref{rem:P1.2}(1) and \ref{vlo:Gap}, $U+L\le-\eta d^{3/2}$ on $[0,\xi_*]$ for a fixed $\eta>0$.
+
+On $\xi_*/2\le x\le\xi_*+r_0$, the Cardy estimate in Section~\ref{ut:design} and \ref{rem:cardy} bound $Ve^{-c'L}\sech^2(\pi x/2)\,dt$ by $C FV_c\,d\sigma$. The bump is bounded. Thus after division by $F_{f,r}\asymp FV_c\lambda^{-\gamma}$, the intermediate tails are bounded by $C\int_S^\infty s^{-\gamma}\,ds$, with additional exponential damping on the lobe. At $\chi_{N_1+1}$ one has $(\chi_{N_1+1}-\xi_*)/\lambda\asymp N_1^{2/3}$ by \ref{cmb:K0}(c). On $x\le\xi_*/2$, the fixed-weight polynomial Cardy bound of \ref{n1:L4}(d) is absorbed by the strict negative bound for $U+L$. On $x\ge\xi_*+r_0$, \ref{cmb:K6}(a), the bounded bump and $|P_r|\le1$ give $|h_r^{(p)}|e^{c'L}=O(e^{-\pi x})$. By \ref{n1:L4}(f), $Ve^{-c'L}\,dt\le C\sqrt{c'}(1+x)^p x^{1/2}\,dx$ on this band, with $p=w-1$. Integrating gives $O(\sqrt{c'})=o(F_{f,r})$, since $\gamma\ge\tfrac32$. These bounds prove \eqref{ut:tail-factors}.
+\end{proof}
+
+\begin{result}[fixed-design transfer with finitely many real factors]{Proposition}
+\label{ut:Vac}
+Fix $(w,Q)$ in $(H_w)$. Use the fixed design of \ref{ut:R} with terminal site $u_f$ (of either sign) and the extra real factors of \ref{ut:I}, with $\gamma\ge\tfrac32$. Write $W^{(f)}$ for the Airy product of \ref{ut:ID}, and put
+\begin{equation}
+ W_{f,r}(u)=W^{(f)}(u)\prod_{j=1}^r(p_j-u),
+ \qquad C_{f,r}=\frac{C_*^{(f)}}{2\kappa_{\mathrm{comb}}^r},
+ \qquad F_{f,r}=FK_c^{(f)}\left(\frac{\pi\lambda}{2\sqrt2}\right)^r .
+\end{equation}
+The test $g_w=\tfrac12(h_r^{(p)}-\mathcal H_wh_r^{(p)})$ is in $\overline{\mathcal A}_w$, with $|g_w|\le C(c')e^{-c'L-\pi x}$, and is positive for $t\ge t_f+1$ (indeed for $t-t_f\ge Cc'^{5/6-2\gamma/3}$, by \ref{ut:I}). The real zeros $p_j$ may be positive, and the pair sites are unrestricted relative to $u_f$, since the pair factors have no real zero (\ref{ut:P}(b), \ref{ut:R}, \ref{ut:IIF}). With the Cardy-window density $\Psi_{g_w}$ of \ref{sr:P},
+\begin{equation}\label{ut:fixed-transfer}
+ F_{f,r}^{-1}\Psi_{g_w}\to C_{f,r}W_{f,r}\quad\text{locally uniformly},
+ \qquad
+ F_{f,r}^{-1}\int\Psi_{g_w}\,du\to C_{f,r}\int W_{f,r}\,du.
+\end{equation}
+The convergence and positivity threshold are uniform on each compact family with positive limit pair widths and gaps between $p_j$ and $u_f$. Moreover $g_{w,\mathrm{vac}}/F_{f,r}\to-2\pi C_{f,r}\int W_{f,r}\,du$, so a uniformly negative window integral gives $g_{w,\mathrm{vac}}\gtrsim F_{f,r}$. For $r=0$ this gives (P1)--(P4) of \ref{sr:P} (for every $r$ the same four properties hold with $W_{f,r}$, $F_{f,r}$ and $2C_{f,r}$ in place of $W^{(f)}$, $FK_c^{(f)}$ and $C_*^{(f)}$), and $g_{w,\mathrm{vac}}/FK_c^{(f)}\to\pi C_*^{(f)}|\int W^{(f)}|$ for each fixed design with negative integral.
+\end{result}
+\begin{proof}
+The existing phase decomposition of \ref{ut:Phi}(b) survives multiplication: each $T_{\chi(p_j)}=\exp(i\pi+\varphi_{\chi(p_j)})$ has the uniform collar bounds of \ref{cmb:K1}(d), since $\chi(p_j)=\xi_*+O(\lambda)>0$. Each has modulus one on the strip edges and at most one inside. Thus the saddle hypotheses and the global Hankel bound hold for the full product, with the bump bounds of Section~\ref{fw:s1} when $w>1$. The real-axis bound follows from \ref{cmb:K6}(a) and \ref{ut:P}(b) beyond the modified sites, and continuity on the remaining compact interval for fixed $c'$. The membership and vacuum identity of Section~\ref{ut:s4} now apply as written, with $h_r^{(p)}$ in place of $h_0^{(p)}$: the extra factors are bounded at the imaginary vacuum points. \ref{ut:III} gives positivity.
+
+For the window, multiply the limit of \ref{ut:W}--\ref{ut:ID} by
+\begin{equation}
+ T_{\chi(p_j)}(\xi_*+\lambda\sigma)
+   =\frac{\pi\lambda}{2\sqrt2\,\kappa_{\mathrm{comb}}}(p_j-u)(1+O(\lambda)),
+ \qquad u=-\kappa_{\mathrm{comb}}\sigma .
+\end{equation}
+Use the same Jacobian and the estimate $R_{\mathrm{bump}}=1+O_p(c'^{-1})$ near the tip. After rescaling, $h_r^{(p)}V|dt/du|$ tends to $2C_{f,r}W_{f,r}$. On fixed windows the Hankel-transformed part is negligible since $\sqrt{c'}\,\lambda^\gamma=o(1)$. This proves the first limit. The window product is integrable, with $|W_{f,r}(u)|\le C(1+|u|)^{-\gamma}e(u)$. Indeed the proof of \ref{ut:G} bounds the pair product off the Airy zero discs. The $f$ removed double-site denominators give power $-2f$, and the simple factors give power $1+r$, so the Airy square supplies the remaining $-1/2$. Removability and the maximum principle give the same bound on the discs.
+
+By \ref{ut:T}, the integral of $h_r^{(p)}V$ converges after rescaling, with its absolute tails vanishing. The exact vacuum identity gives $\int\Psi_{g_w}\,du=\tfrac12\int h_r^{(p)}V\,dt+O(C_Q)$, where $C_Q$ is fixed, and hence, with the membership display of Section~\ref{ut:s4}, $g_{w,\mathrm{vac}}=-2\pi\int\Psi_{g_w}\,du+O(C_Q)$. Since $F_{f,r}\asymp c'^{2\gamma/3-1/6}\to\infty$, this gives the second limit and the strict vacuum bounds.
+\end{proof}
+
+\begin{result}[ideal windows]{Lemma}\label{ut:ideal}
+Let $m\ge1$. \ref{ut:Vac} with $(f,r)=(m,m-1)$ has $\gamma=m+\tfrac12\ge\tfrac32$ and $n_{\mathrm{eff}}=\tfrac m2+\tfrac14\ge\tfrac34$, and its hypotheses hold for the following family $\mathcal F_m$ of Airy windows: the extra real zeros lie above the terminal one and may be positive, and the pair sites are unrestricted because pair factors have no real zero. Let $\mathcal F_m$ consist of
+\begin{equation}\label{ut:Fm}
+ W(u)=(-1)^m\Ai(u)^2\frac{\prod_{i=1}^m(u-p_i)}{\prod_{i=1}^m(u-a_i)^2}\prod_{k>m}\frac{(u-u_k)^2+\varepsilon_k^2}{(u-a_k)^2},\qquad p_1>\dots>p_m=:q,\quad q<0,
+\end{equation}
+with finitely many prescribed on-band pair sites $u_k<0$ and widths $\varepsilon_k>0$ ($m<k\le N$) and the reference pairs of Section~\ref{ut:design} for $k>N$. Thus $\mathcal F_1$ is the family of \ref{sr:P} with any terminal site $q<0$, and $\mathcal F_2$ that of \ref{ut:T2}.
+\begin{enumerate}
+\item[(a)] For $K\ge m$ and centres $b_k<0$ ($m<k\le K$; $b_k=a_k$ allowed) the ideal window
+\[
+ H(u)=(-1)^m\Ai(u)^2\frac{\prod_{i=1}^m(u-p_i)}{\prod_{i=1}^m(u-a_i)^2}\prod_{m<k\le K}\Bigl(\frac{u-b_k}{u-a_k}\Bigr)^2\in\mathcal G_{-m-1/2}
+\]
+is nonnegative on $(-\infty,q]$ and is the locally uniform limit of windows $W_j\in\mathcal F_m$, nonnegative on $(-\infty,q]$, with $\int W_j\,du\to\int H\,du$.
+\item[(b)] If $\mu$ is a positive Radon measure supported in $(-\infty,B]$ with $\int W\,d\mu\le\int W\,du$ for all $W\in\mathcal F_m$, then $\int H\,d\mu\le\int H\,du$ for every ideal window $H$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) For $N>K$ and $\eta\in(0,\frac14]$ take $u_k=b_k$ ($m<k\le K$) and $u_k=a_k$ ($K<k\le N$) with $\varepsilon_k=\eta\,\mathrm{gap}_k$, and reference pairs beyond $N$ (coincident centres are separated by at most $\eta\,\mathrm{gap}_k$). As $\eta\to0$, $N\to\infty$ the finitely many factors $k\le K$ converge after cancelling the removable poles, $\sum_{K<k\le N}\varepsilon_k^2/|u-a_k|^2\le C\eta^2$ off the discs (the summation estimate in \ref{ut:G}), and the factors $k>N$ are $1+O_R(k^{-2})$ on $|u|\le R$ (\ref{ut:Z}); so $W_{N,\eta}\to H$ locally uniformly on the complement of the discs $|u-a_k|<\rho$. All $W_{N,\eta}$ and $H$ are entire, so inside each disc the maximum principle transfers the convergence on its boundary circle. For the integrals, $\int W=\sum_n\Pi_n$, $\Pi_n=W(a_n)/\Ai'(a_n)^2$ (\ref{ap:corD1}), and for $n>K$ the three factors of $\Pi_n$ are $\prod_{i\le m}(a_n-p_i)/(a_n-a_i)^2=O(n^{-2m/3})$, $(a_n-u_n)^2+\varepsilon_n^2=O(n^{-2/3})$ and $\prod_{k\ne n}(1+z_k(a_n))=O(1)$ (\ref{ut:E}; the finitely many modified factors give bounded ratios). So $|\Pi_n|\le Cn^{-(2m+2)/3}$ uniformly in $(N,\eta)$, each $\Pi_n$ converges to $H(a_n)/\Ai'(a_n)^2$, and $\int W_{N,\eta}\to\int H$ by Airy quadrature (\ref{ap:thmQ}).
+
+(b) Let $R>|q|$. All $W_{N,\eta}\ge0$ on $u<-R$, so Fatou's lemma gives $\int_{u<-R}H\,d\mu\le\liminf\int_{u<-R}W_{N,\eta}\,d\mu$, and on $[-R,B]$ local uniform convergence applies. Hence $\int H\,d\mu\le\liminf\int W_{N,\eta}\,d\mu\le\lim\int W_{N,\eta}\,du=\int H\,du$.
+\end{proof}
+
+\subsection{Two simple real zeros}\label{ut:two-simple}
+
+\begin{result}[two-simple-zero transfer, $(\mathrm P_{2s})$]{Theorem}\label{ut:T2}
+
+This is \ref{ut:Vac} with $(f,r)=(2,1)$, so $\gamma=\tfrac52$ and $n_{\mathrm{eff}}=\tfrac54$. Fix $(w,Q)$ in $(H_w)$ (Virasoro: $(1,(1-q)^2)$), $p_0>q$ with $q<0$, $N\ge3$, a finite set of on-band pair sites $u_k<0$ with positive detunings $\varepsilon_k$ ($3\le k\le N$), and the reference pairs ($\eta_0=\tfrac14$) for $k>N$. Put
+\[
+ W_2(u)=\Ai(u)^2\,\frac{(u-p_0)(u-q)}{(u-a_1)^2(u-a_2)^2}
+ \prod_{k\ge3}\frac{(u-u_k)^2+\varepsilon_k^2}{(u-a_k)^2}.
+\]
+For $c\ge c_0$ (depending on $(w,Q)$ and the compact parameter set below) there are Fourier-odd $g_c=\tfrac12(h_2^{(p)}-\mathcal H_wh_2^{(p)})\in\overline{\mathcal A}_w$ ($h_2^{(p)}$ the function $h_r^{(p)}$ of \ref{ut:Vac} at $(f,r)=(2,1)$) with $|g_c|\le Ce^{-c'L}e^{-\pi x}$ (as in (P1) of \ref{sr:P}), the normalisation
+\begin{equation}\label{eq:ut:T2-norm}
+ F_{2,c}=FK_c^{(2)}\frac{\pi\lambda}{2\sqrt2}=FV_c\Bigl(\frac{2\sqrt2}{\pi\lambda}\Bigr)^{5/2}\asymp_{w,Q}c'^{3/2}\quad(\propto\mathfrak q),
+\end{equation}
+and $C_2=C_*^{(2)}/(2\kappa_{\mathrm{comb}})=C_*\kappa_{\mathrm{comb}}/2$, independent of $(w,Q)$, such that
+\begin{equation}\label{eq:ut:T2}
+ g_c(t)>0\ \ (t\ge t(q)+1),\qquad
+ F_{2,c}^{-1}\Psi_{g_c}\to C_2W_2\ \text{locally uniformly},\qquad
+ \limsup_{c\to\infty}F_{2,c}^{-1}\int_{\mathbb R}\Psi_{g_c}\,du\le C_2\int_{\mathbb R}W_2\,du,
+\end{equation}
+where the positivity holds already for $t-t(q)=O(c'^{-5/6})$. All estimates are uniform as $p_0,q$ and the finite sites vary over fixed compact sets with $p_0-q$ bounded below, $q$ bounded above by a negative number and the pair heights bounded above and below by positive constants. In particular $p_0$ may be positive: the first real zero may lie on the lobe side of the tip. If moreover $\int_{\R}W_2\,du<0$ uniformly, then $g_{c,\mathrm{vac}}\ge c_{\mathcal K}c'^{3/2}$ for $c\ge c_0$.
+\end{result}
+\begin{proof}
+Take $f=2$ with the retained simple zero at $q$ and the prescribed pairs, and add the factor $T_{\chi(p_0)}$. In \ref{ut:Vac} the extra factor changes $q-u$ in the Airy product to $(u-p_0)(u-q)$, and \eqref{eq:ut:T2-norm} is $F_{2,c}$ at $(f,r)=(2,1)$. The overshoot is that of \ref{ut:I} at $\gamma=\tfrac52$. At $w>1$ the comb $h_2^{(p)}$ carries the macroscopic bump of Section~\ref{fw:s1}, and the argument uses only its two properties \eqref{fw:e3.3}: $1\le R_{\mathrm{bump}}\le C_p$ on $x\ge0$ (membership, integrability and the deep lobe, where it multiplies the bound by a constant) and $R_{\mathrm{bump}}\le1+C'/c'$ on $x\le\xi_*+r_p$ (so the Airy window and Region~I are those of $w=1$).
+\end{proof}
+
+\begin{remarkx}[more real zeros]{Remark}\label{ut:T2.1}
+\ref{ut:Vac} holds for any fixed number $m$ of simple real zeros, with $(f,r)=(m,m-1)$, $\gamma=m+\tfrac12$ and $n_{\mathrm{eff}}=\tfrac m2+\tfrac14$ (the family $\mathcal F_m$ of \ref{ut:ideal}; only $m\le2$ is used below). Attained sharp leading-order thresholds hold at every fixed intrinsic strict Hermite--Biehler level $m_0\ge2$. Let $(P,Q_{\mathrm{HB}})$ be as in \ref{wone:ftlfw} (the polynomial $Q$ there is written $Q_{\mathrm{HB}}$ here, to distinguish it from the vacuum product $Q$), with zeros $z_1>z_2>\cdots$ of $N=P\Ai+Q_{\mathrm{HB}}\Ai'$, and prescribe $m_0-1$ levels $s_j=\bar\xi c'-c_*z_jc'^{1/3}+r_j$, $|r_j|\le R_{\mathrm{off}}$. Then for large $c$ the largest terminal threshold $B_c$ of a positive crossing measure supported on $\{s_j\}\cup[B_c,\infty)$ exists, with $\bar\xi c'-c_*z_{m_0}c'^{1/3}-D_-\le B_c=\bar\xi c'-c_*z_{m_0}c'^{1/3}+o(c'^{1/3})$; and the Cardy-normalised window measures of measures attaining it converge vaguely to $\sum_j\omega_j\delta_{z_j}$ ($\omega_j$ the Hermite--Biehler quadrature weights), so every prescribed level carries positive mass. The lower bound is \ref{wone:ftlfw} with \ref{se:cdual}; the upper bound and the rigidity use only the two-simple-zero transfer \ref{ut:T2}, the Airy product-space theorem and \ref{sr:WR}. The proof of these statements is \ref{pmix:rigidity}(c) for positive finite mixtures of shifted product vacua; a single vacuum $(w,Q)$ is the case $s=1$, $d_1=1$, $r_1=0$. For $m_0=2$ this is \ref{gt:2.4} (and \ref{gt:hb}). No $O(1)$ upper remainder is claimed for $m_0\ge2$.
+\end{remarkx}
+
+\subsection{Duality, rigidity and the two-level Clark package at fixed $(w,Q)$}\label{ut:s10}
+
+\begin{result}[transfer of duality, spectral rigidity, and the two-level Clark curve]{Proposition}\label{wone:clark}
+Fix an integer $w\ge1$ and a positive product $Q(q)=\prod_{j=1}^m(1-q^{\mu_j})$ ($m\ge0$, $\mu_j>0$; $m=0$ is $Q\equiv1$, $V=K_a^{(w)}$) in setting $(H_w)$ of \ref{n1:L4}, with $c'\to\infty$ and $V=V_{w,Q}$.
+\begin{enumerate}
+\item[(a)] \emph{(Comb test families.)} \ref{sr:P} (every $f\ge1$) and the two-simple-zero \ref{ut:T2} hold for $\overline{\mathcal A}_w$ with weight $V_{w,Q}$: for the designs of Section~\ref{ut:design} and Section~\ref{ut:two-simple}, the bump of Section~\ref{fw:s1} and $g_w=\tfrac12(h_0^{(p)}-\mathcal H_wh_0^{(p)})$, (P1)--(P4) of \ref{sr:P} hold with the normalisations $FK_{c'}^{(f)}$ and \eqref{eq:ut:T2} with $F_{2,c'}$ of Sections~\ref{ut:s5} and~\ref{ut:two-simple}, both proportional to $\mathfrak q_{w,Q}(\xi_*)$. At $w=1$ (including $\mathcal N=1$ NS) there is no bump and the order-zero combs are used unchanged.
+\item[(b)] \emph{(Strong duality.)} For all sufficiently large $c'$, \ref{ds:E} holds in $(H_w)$: $T_V^{(w,Q)}(c')=\max\{\tau:\text{a positive weight-}w\text{ crossing measure exists on }[\tau,\infty)\}$, attained.
+\item[(c)] \emph{(Spectral rigidity and sharp two-level Clark boundary.)} One-level Airy spectral rigidity (\ref{sr:Sigma0}, \ref{sr:Sigma}), sharp leading-order two-level exclusion above $A_2^*(A_1)$, matching two-level crossing measures below $A_2^*(A_1)$, and two-level Clark spectral rigidity (\ref{gt:2.4}, the $m_0=2$ case of \ref{gt:hb}) all hold for $(w,Q)$ in $(H_w)$. Together with \ref{wone:genlower}(2), the two-level boundary has lower remainder $-O_{w,Q,A_1,R_{\mathrm{off}}}(1)$ for $|r_{c'}|\le R_{\mathrm{off}}$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+\emph{(a).} Apply \ref{ut:Vac} with $r=0$ for \ref{sr:P} and with $f=2$, $r=1$ for \ref{ut:T2}. The normalisations include $\mathfrak q_{w,Q}(\xi_*)$ through $FV_c$. The window proof includes both sides of the turning point and the absolute Cardy tails.
+
+\emph{(b).} \ref{ds:M} and \ref{ds:E} are stated and proved in $(H_w)$ for $a\ge S$ and $0<T_V^{(w,Q)}(c')<\infty$. For large $c'$, \ref{wone:genlower}(1) and \ref{ctu:O1} give $0<T_V^{(w,Q)}(c')<\infty$, so \ref{ds:E} applies.
+
+\emph{(c).} These are the single-component cases ($s=1$, $d_1=1$, $r_1=0$, $Q_1=Q$) of \ref{pmix:rigidity}(a),(b), with the lower remainder supplied by \ref{wone:genlower}(2). For clarity, the common-source argument uses \ref{fw:crossing} for exclusion and exact spectral pairing, (a) for the comb tests (including the ideal windows $\mathcal F_1$ of \ref{ut:ideal}), and (b) for attainment. The factors $FK_{c'}^{(f)}$ cancel in the window-pairing identity \eqref{sr:eI}; \ref{sr:WR} is independent of $(w,Q)$. The Clark result is the $m_0=2$ instance of the Hermite--Biehler argument in \ref{pmix:rigidity}(c).
+\end{proof}
+
+\emph{The case $m=0$ ($Q\equiv1$).} Nothing above uses $m\ge1$. The degree $m$ and the shifts of $Q$ enter only through (i) the weight $V=\sum_rc_rK^{(w)}_{a-r}$, which for $m=0$ is $K_a^{(w)}$ with $\mathfrak q_{w,Q}(x)=(2x)^{w-1}(1-e^{-4\pi x})^{-2}>0$ (\ref{n1:L4}(a)--(f) hold with empty products and sums, $S=0$, $V(0)>0$ only at $w=1$), (ii) the constants $C_Q=\sum_r|c_r|=1$ of the vacuum identity (\ref{fw:FWM}, \ref{ut:Vac}), and (iii) the exponent $p$ of the Cardy band bound \eqref{fw:e3.6}, from \ref{n1:L4}(f). The combs, the bump $R_{\mathrm{bump}}$ and the Hankel edge estimates involve neither $V$ nor $Q$. In \ref{ds:M} the bracket of $C_0$ is $\ge e^{2\pi a\beta}[\beta^{-w}e^{2\pi a(1/\beta-\beta)}-1]>0$ and $Q(e^{-2\pi/\beta})=Q(e^{-2\pi\beta})=1$ (equality instead of strict inequality, which is all that is used); \ref{ds:E} and \ref{fw:crossing} need only $a>0$. The two inputs from other homes, \ref{wone:genlower} and \ref{ctu:main}, are stated and proved including $m=0$.
+
+\paragraph{Applications.}
+For Virasoro, $(w,Q)=(1,(1-q)^2)$ and $c'=c-1$, \ref{wone:genlower}(2) gives the $-O_{A_1,R_{\mathrm{off}}}(1)$ two-level lower bound alongside \ref{gt:2.1}.
+For $\mathcal N=1$ NS--NS (\ref{n1:P1}), $(w,Q)=(1,(1-q^{1/2})^2)$ and $c'=c-\frac32$: \ref{ctu:main}, \ref{wone:genlower}(2) and \ref{wone:clark} give the five-term gap, the two-level lower $-O(1)$, strong duality, spectral rigidity, and the sharp two-level Clark curve and Clark rigidity, all with the unchanged order-zero combs.
+For higher fixed weights $(w,Q)$ under $(H_w)$ ($W_N$, $U(1)^k\times\mathrm{Vir}$) the same holds with the macroscopic bump.
+

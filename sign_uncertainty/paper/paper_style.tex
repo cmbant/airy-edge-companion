@@ -1,0 +1,59 @@
+\usepackage{lmodern,microtype,booktabs,longtable,xr,enumitem}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{claim}[theorem]{Claim}
+\makeatletter
+\def\cft@kind#1 #2\@nil{#1}
+\@namedef{cft@env@Theorem}{theorem}
+\@namedef{cft@env@Proposition}{proposition}
+\@namedef{cft@env@Lemma}{lemma}
+\@namedef{cft@env@Corollary}{corollary}
+\@namedef{cft@env@Remark}{remark}
+\@namedef{cft@env@Example}{example}
+\@namedef{cft@env@Definition}{definition}
+\@namedef{cft@env@Claim}{claim}
+\newcommand{\cft@numbered}[3]{%
+  \def\cft@env{#1}%
+  \begin{#1}[#2]%
+  \protected@edef\@currentlabel{\csname cft@name@#1\endcsname~\@currentlabel}%
+  \def\cft@alias{#3}%
+  \edef\cft@generic{\csname cft@name@#1\endcsname}%
+  \ifx\cft@alias\cft@generic\else
+    %
+  \fi
+}
+\@namedef{cft@name@theorem}{Theorem}
+\@namedef{cft@name@proposition}{Proposition}
+\@namedef{cft@name@lemma}{Lemma}
+\@namedef{cft@name@corollary}{Corollary}
+\@namedef{cft@name@remark}{Remark}
+\@namedef{cft@name@example}{Example}
+\@namedef{cft@name@definition}{Definition}
+\@namedef{cft@name@claim}{Claim}
+\renewenvironment{result}[2][]{%
+  \edef\cft@type{\expandafter\cft@kind #2 \@nil}%
+  \@ifundefined{cft@env@\cft@type}{\cft@numbered{proposition}{#1}{#2}}{%
+    \edef\cft@next{\noexpand\cft@numbered{\csname cft@env@\cft@type\endcsname}}%
+    \cft@next{#1}{#2}}%
+}{\expandafter\end\expandafter{\cft@env}}
+\renewenvironment{remarkx}[2][]{\cft@numbered{remark}{#1}{#2}}{%
+  \expandafter\end\expandafter{\cft@env}}
+\renewcommand{\cft@setlabel}[1]{%
+  %
+}
+\makeatother
+\newcommand{\Sussex}{Department of Physics \& Astronomy, University of Sussex, Brighton BN1 9QH, UK}
+\newcommand{\PaperIAuthor}{\href{https://orcid.org/0000-0001-5927-6667}{Antony Lewis}\\[2pt]{\small\normalfont \Sussex}}
+\renewcommand{\cfttag}[1]{}
+\makeatletter
+\newcommand{\suppref}[1]{\ref*{S-#1}}
+\newcommand{\suppsection}[1]{\@ifundefined{r@S-#1}{the supplement}{Section~\ref*{S-#1}}}
+\newcommand{\mainref}[1]{\ref*{I-#1}}
+\makeatother

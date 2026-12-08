@@ -1,0 +1,38 @@
+=== 1. Exact Closed Form C_* = 4*pi*(3*pi/2)^(1/3) (Proposition 1.1) ===
+C_*      = 21.068012851498022
+log(C_*) = 3.047755911621812  (cf. a research note empirical 3.04776)
+  Large-lobe E-M remainder at R= 20.0 (should -> 0 as O(1/R)): -4.955263e-04  (R*rem = -0.0099)
+  Large-lobe E-M remainder at R= 80.0 (should -> 0 as O(1/R)): -6.377911e-05  (R*rem = -0.0051)
+  Large-lobe E-M remainder at R=320.0 (should -> 0 as O(1/R)): -9.376001e-06  (R*rem = -0.0030)
+  Window product / (C_* kappa |W|) at K= 5000: 0.999983882  (K*(1-ratio) = 0.0806)
+  Window product / (C_* kappa |W|) at K=10000: 0.999992260  (K*(1-ratio) = 0.0774)
+  Window product / (C_* kappa |W|) at K=20000: 0.999996441  (K*(1-ratio) = 0.0712)
+  Window product / (C_* kappa |W|) at K=30000: 0.999997833  (K*(1-ratio) = 0.0650)
+
+=== 2. Global Real-Analytic Langer Coordinate tau(x) & Uniform O((c')^(-2/3)) Bound (Proposition 1.2) ===
+Max error in exact lobe action identity -(U+L) = 2*pi*k_tip*|tau|^1.5: 2.776e-16
+tau'(x) on [0.01, 2.50]: min = 0.987465, max = 1.557468, tau'(xi_*) = 1.000000000000
+
+Uniform O((c')^(-2/3)) test for RAMPED comb across lobe, band midpoints, AND exact cell minima x = chi'_k:
+  c= 256 lobe              : max|log_err| = 0.04280,  max|log_err|*(c')^(2/3) = 1.7213
+  c= 256 band midpoints    : max|log_err| = 0.02941,  max|log_err|*(c')^(2/3) = 1.1828
+  c= 256 EXACT cell minima : max|log_err| = 0.03393,  max|log_err|*(c')^(2/3) = 1.3645
+  c=1024 lobe              : max|log_err| = 0.01608,  max|log_err|*(c')^(2/3) = 1.6321
+  c=1024 band midpoints    : max|log_err| = 0.01342,  max|log_err|*(c')^(2/3) = 1.3625
+  c=1024 EXACT cell minima : max|log_err| = 0.01497,  max|log_err|*(c')^(2/3) = 1.5203
+  c=4096 lobe              : max|log_err| = 0.00608,  max|log_err|*(c')^(2/3) = 1.5558
+  c=4096 band midpoints    : max|log_err| = 0.00571,  max|log_err|*(c')^(2/3) = 1.4620
+  c=4096 EXACT cell minima : max|log_err| = 0.00627,  max|log_err|*(c')^(2/3) = 1.6060
+
+=== 3. Exact Analytic Formula for the (c')^(-1/3) Vacuum Shift (Proposition 1.3) ===
+Hadamard finite-part integral I_M(infty) = -3.4897899910,  I_M(xmax=1.5) = -3.5345612368
+eta0=0.25 comb: d_* = 0.29443336, V'(d_*) = -1.12702004, <W|u|^1.5> = 0.39934816
+Analytic prediction for lim (d_vac(c) - d_*)*(c')^(1/3): -0.983559 (full band), -0.996178 (xmax=1.5)
+Corresponding Delta shift -(A_opt/|a_1|)*|pred|:         -0.116381 (cf. a research note S7 empirical -0.116)
+  c= 128: (d_vac - d_*)*(c')^(1/3) = -0.98339 [xmax=1.5, pred -0.99618], -0.96977 [xmax=2.8, pred -0.98356]
+  c= 256: (d_vac - d_*)*(c')^(1/3) = -0.98214 [xmax=1.5, pred -0.99618], -0.96904 [xmax=2.8, pred -0.98356]
+  c= 512: (d_vac - d_*)*(c')^(1/3) = -0.98232 [xmax=1.5, pred -0.99618], -0.96951 [xmax=2.8, pred -0.98356]
+  c=1024: (d_vac - d_*)*(c')^(1/3) = -0.98323 [xmax=1.5, pred -0.99618], -0.97060 [xmax=2.8, pred -0.98356]
+  c=2048: (d_vac - d_*)*(c')^(1/3) = -0.98456 [xmax=1.5, pred -0.99618], -0.97203 [xmax=2.8, pred -0.98356]
+
+ALL CHECKS PASSED in 146.0s

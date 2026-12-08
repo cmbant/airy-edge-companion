@@ -1,0 +1,8 @@
+PASS (1) 2 pi int K_alpha e^{-2 pi beta t} = beta^{-w} e^{2 pi alpha/beta}, w = 1,2,3 max rel err 4.59e-41
+PASS (2) |K_alpha| <= K_a on |Re sqrt alpha| <= sqrt a (w = 1,2,3; grid) max ratio 1.0
+PASS (3)-(5) W_3 (w=2, sum mu=8): V > 0 at kappa = 12 sum mu; kappa|eps| bounded; V/K_a >= c_Q on t >= xibar kappa kappa|eps| = 3.548, 3.543; min V/K_a = 0.8858 vs Q(e^(-4 pi xi_*)) = 0.8858
+PASS (3)-(5) W_4 (w=3, sum mu=20): V > 0 at kappa = 12 sum mu; kappa|eps| bounded; V/K_a >= c_Q on t >= xibar kappa kappa|eps| = 8.576, 8.576; min V/K_a = 0.8329 vs Q(e^(-4 pi xi_*)) = 0.8329
+PASS (3)-(5) U(1)xVir (w=2, sum mu=2): V > 0 at kappa = 12 sum mu; kappa|eps| bounded; V/K_a >= c_Q on t >= xibar kappa kappa|eps| = 2.253, 2.243; min V/K_a = 0.942 vs Q(e^(-4 pi xi_*)) = 0.942
+PASS (3)-(5) N=1 (w=1, sum mu=1.0): V > 0 at kappa = 12 sum mu; kappa|eps| bounded; V/K_a >= c_Q on t >= xibar kappa kappa|eps| = 0.4043, 0.4026; min V/K_a = 0.6863 vs Q(e^(-4 pi xi_*)) = 0.6863
+PASS (3)-(5) Vir (w=1, sum mu=2): V > 0 at kappa = 12 sum mu; kappa|eps| bounded; V/K_a >= c_Q on t >= xibar kappa kappa|eps| = 0.7471, 0.7446; min V/K_a = 0.942 vs Q(e^(-4 pi xi_*)) = 0.942
+ALL PASS

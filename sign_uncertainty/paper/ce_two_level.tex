@@ -1,0 +1,138 @@
+
+\subsection{Rayleigh bounds, two-level shells and the Neumann shell}
+\label{sec:ce-two-level}
+
+By \mainref{thm:ce-canonical-iff}(1) the constrained Rayleigh quotients $\Lambda_M$ of
+Section~\ref{sec:ce-airy-lp}, and their limit $\lambda$ (\ref{thm:airy-square-attained}), bound the strict-site threshold strictly from below, hence, by
+\ref{thm:ce-airy-transfer}(1), the Airy-order coefficient strictly from above, at every strict
+configuration with at least two levels. At two levels they are explicit. Write $r=\Ai'/\Ai$, so that $r'=u-r^2$.
+
+\begin{result}[Constrained Rayleigh quotients at a single site]{Lemma}
+\label{lem:ce-rayleigh-two-level}
+Let $t\in\mathbb R\setminus\{a_n:n\ge1\}$, and for $M\ge2$
+let $\Lambda_M(t)$ be the single-site quotient of Section~\ref{sec:ce-airy-lp}, that is, the largest value of $\sum_{k\le M}a_kc_k^2/\sum_{k\le M}c_k^2$ subject to
+$\sum_{k\le M}c_k/(t-a_k)=0$. Put $\varphi_M(v)=\sum_{k\le M}(t-a_k)^{-2}(v-a_k)^{-1}$ and
+$\varphi_\infty=\lim_M\varphi_M$ on $(a_2,a_1)$. Then:
+\begin{enumerate}
+\item[(i)] $\displaystyle\Lambda_2(t)=\frac{a_1(t-a_1)^2+a_2(t-a_2)^2}{(t-a_1)^2+(t-a_2)^2}\in(a_2,a_1)$.
+\item[(ii)] For every $M\ge2$, $\Lambda_M(t)$ is the unique zero of $\varphi_M$ in $(a_2,a_1)$.
+\item[(iii)] $\Lambda_2(t)<\Lambda_3(t)<\cdots$ increase to the unique zero $v_*(t)\in(a_2,a_1)$ of $\varphi_\infty$, and $\Lambda_M(t)<v_*(t)<a_1$.
+\item[(iv)] $v_*(t)$ is the unique zero in $(a_2,a_1)$ of the divided difference
+\begin{equation}
+ \frac{r(v)-r(t)-(v-t)r'(t)}{(v-t)^2},
+\end{equation}
+with removable value $r''(t)/2$ at $v=t$. For $t>a_1$ this is the
+intersection of the graph of $r$ with its tangent line at $t$.
+\item[(v)] $\lambda(t)=v_*(t)$, and with $\ell(z)=r(t)+(z-t)r'(t)$ the function
+\begin{equation}\label{eq:ce-tangent-extremiser}
+ q(z)=\frac{\Ai'(z)-\ell(z)\Ai(z)}{(z-t)(z-v_*)},\qquad H_*=(z-v_*)q^2,
+\end{equation}
+is the extremiser of \ref{thm:airy-square-attained}: $q=\sum_nc_nk_n$ with $c_n=1/((a_n-t)(a_n-v_*))$ is entire, $q(t)=0$, and $H_*$ is a positive multiple of $H_\lambda$ (the maximiser is unique up to scale, since $c_n\propto k_n(t)/(a_n-\lambda)$).
+\item[(vi)] The function $v_*(t)$ is strictly increasing on $(a_1,\infty)$, with limits $a_2$ at $a_1^+$ and $a_1$ at infinity. For each fixed non-Dirichlet site $t$,
+\[
+ v_*(t)-\Lambda_M(t)\sim
+ \frac{(3\pi/2)^{-2}}{-\varphi_\infty'(v_*(t))}\,\frac1M .
+\]
+\end{enumerate}
+For a Dirichlet site $t=a_p$ the quotient simply omits coordinate $p$:
+$\Lambda_M(a_1)=\lambda(a_1)=a_2$ and
+$\Lambda_M(a_p)=\lambda(a_p)=a_1$ for $p>1$ and $M\ge2$.
+\end{result}
+\begin{proof}
+Put $w_k=(t-a_k)^{-1}$ (all nonzero). For $M=2$ the constraint leaves the line
+$c\propto(t-a_1,-(t-a_2))$, giving (i).
+For all $M\ge2$, $a_2<\Lambda_2\le\Lambda_M<a_1$ (padding by zeros
+preserves feasibility, whereas $e_1$ violates the constraint).
+At a maximizer with $v=\Lambda_M$, the multiplier equation
+$(A-v)c=\mu w$, where $A=\operatorname{diag}(a_1,\dots,a_M)$,
+is the finite version of \ref{prop:airy-secular}.
+Since $v$ is off the nodes, $c_k=\mu w_k/(a_k-v)$ with $\mu\ne0$,
+and $w\cdot c=0$ gives $\varphi_M(v)=0$.
+Each $\varphi_M$ strictly decreases from $+\infty$ to $-\infty$
+on $(a_2,a_1)$, giving (ii). Adding another term strictly increases
+$\varphi_M$ there, so its root increases. The series $\varphi_\infty$
+converges locally uniformly (its terms are $O(k^{-2})$ since
+$a_k\sim-(3\pi k/2)^{2/3}$), has the same
+endpoint poles and is strictly decreasing. Thus $\Lambda_M<v_*$, and
+the uniform tail bound on $[\Lambda_2,v_*]$ shows $\Lambda_M\uparrow v_*$,
+proving (iii).
+
+The Hadamard expansion of $\Ai$ (order $3/2$, simple zeros $a_k$) gives
+$r(z)=r(0)+\sum_k((z-a_k)^{-1}+a_k^{-1})$ and hence
+\[
+ r(v)-r(t)-(v-t)r'(t)=(v-t)^2\varphi_\infty(v),
+\]
+by termwise subtraction (the differentiated series converges absolutely).
+At $v=t$ the divided difference extends by continuity to $r''(t)/2$.
+This proves (iv). By \ref{thm:airy-square-attained}, $\lambda=v_*$;
+the multiplier equations give the unique optimizing line
+$c_n\propto((a_n-t)(a_n-v_*))^{-1}$.
+The second divided difference of the same Hadamard expansion at
+$z,t,v_*$ (confluent when $t=v_*$) gives
+\[
+ \frac{r(z)-\ell(z)}{(z-t)(z-v_*)}
+ =\sum_n\frac{1}{(z-a_n)(t-a_n)(v_*-a_n)}.
+\]
+Multiplying by $\Ai(z)$ gives (v); the numerator of
+\eqref{eq:ce-tangent-extremiser} vanishes at $v_*$ and to order at least
+two at $t$. If $v_*=t$, then $r''(t)=0$ by (iv), so the numerator
+vanishes to order at least three there. The confluent case occurs
+at exactly one site in $(a_2,a_1)$, since
+$r''(t)/2=\sum_n(t-a_n)^{-3}$ strictly decreases from $+\infty$
+to $-\infty$ on that gap. In either case the removable quotient has $q(t)=0$.
+
+For the monotonicity in (vi) restrict to $t>a_1$ and divide $\varphi_\infty(v)$ by $(t-a_1)^{-2}$. The result
+\[
+ \frac1{v-a_1}+\sum_{n\ge2}\left(\frac{t-a_1}{t-a_n}\right)^2\frac1{v-a_n}
+\]
+is strictly increasing in $t$ and strictly decreasing in $v$.
+At fixed $v$ the sum tends to zero as $t\downarrow a_1$ by domination
+at any fixed larger $t$, and to infinity as $t\to\infty$ by monotone convergence
+and $\sum_{n\ge2}(v-a_n)^{-1}=\infty$. Hence the root increases
+strictly from $a_2$ to $a_1$.
+For any fixed non-Dirichlet site $t$, the omitted tail satisfies
+\[
+ \varphi_\infty(\Lambda_M)=
+ \sum_{n>M}(t-a_n)^{-2}(\Lambda_M-a_n)^{-1}
+ \sim (3\pi/2)^{-2}/M
+\]
+by $a_n\sim-(3\pi n/2)^{2/3}$ (NIST DLMF, \S9.9(iv)), uniformly for $\Lambda_M$ in a compact
+subinterval of $(a_2,a_1)$. The mean-value theorem at the simple root
+$v_*$ gives the equivalent in (vi), showing that the general $O(M^{-1})$
+rate is sharp already for one site. The Dirichlet case follows
+from $k_n(a_p)=0$ for $n\ne p$ and $k_p(a_p)=\Ai'(a_p)\ne0$.
+\end{proof}
+
+\begin{result}[Rayleigh bounds on the Airy-order coefficient]{Corollary}
+\label{cor:ce-rayleigh-bound}\label{thm:ce-two-level-bracket}
+Fix strict polynomial Hermite--Biehler data with $m\ge2$ levels and prescribed shells with offsets $o(c^{1/3})$ as in
+\ref{thm:ce-airy-transfer}, and let $\rho_d$ be as there.
+\begin{enumerate}
+\item $\displaystyle\limsup_{d\to\infty}\rho_d\le-\frac{u_{\rm sh}}{\beta_1}<-\frac{\lambda}{\beta_1}\le-\frac{\Lambda_m}{\beta_1}<-\frac{a_m}{\beta_1}$.
+\item (Two levels.) Let $m=2$ with first shell $t_1>a_1$ and Clark second node $t_2<a_1$. The limit $\lim\rho_d$ exists, equals $-u_{\rm LP}/\beta_1$, and
+\begin{equation}\label{eq:ce-two-level-strict-ub}
+ -\frac{t_2}{\beta_1}<\lim_{d\to\infty}\rho_d<-\frac{v_*(t_1)}{\beta_1}<-\frac{\Lambda_2(t_1)}{\beta_1}<\frac{|a_2|}{\beta_1},
+\end{equation}
+with $\Lambda_2$ and $v_*$ as in \ref{lem:ce-rayleigh-two-level}. In particular the coefficient is strictly below $|a_2|/\beta_1$ at \emph{every} two-level shell.
+\item (The Neumann shell.) For $N=\Ai'$, $t_1=a_1'$, $t_2=a_2'$, $v_*=v_*(a_1')$ is the zero in $(a_2,a_1)$ of $\Ai'(v)/\Ai(v)=a_1'(v-a_1')$, $v_*\in(-3.777389,-3.777388)$, and
+\begin{equation}\label{eq:ce-neumann-bracket}
+ 0.489480<-\frac{u_{\rm LP}}{\beta_1}<-\frac{v_*}{\beta_1}<0.569227<\frac{|a_2|}{\beta_1}.
+\end{equation}
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) is \ref{thm:ce-airy-transfer}(1) and \mainref{thm:ce-canonical-iff}(1): $u_{\rm sh}>\lambda\ge\Lambda_m>a_m$ and $\beta_1>0$.
+(2) For $m=2$, $u_{\rm sh}=u_{\rm LP}$ (\mainref{thm:ce-canonical-iff}(2)), so the limit exists and equals $-u_{\rm LP}/\beta_1$ by \ref{thm:ce-airy-transfer}(2). Since $m$ is even, $\mathscr L_y(-G_N)<0$ for some $y>0$ (\mainref{thm:ce-shell-gap}), hence $u_{\rm LP}<t_2$ (\mainref{prop:ce-one-profile}), which is the first inequality. By \mainref{thm:ce-canonical-iff}(1) and \ref{lem:ce-rayleigh-two-level}(v), $u_{\rm LP}=u_{\rm sh}>\lambda(t_1)=v_*(t_1)>\Lambda_2(t_1)>a_2$ (the $\Lambda_M$ of the Section for $m=2$ are those of \ref{lem:ce-rayleigh-two-level}; the last two inequalities are \ref{lem:ce-rayleigh-two-level}(iii)). Finally $|a_2|/\beta_1=-a_2/\beta_1$.
+(3) The strict first inequality and $0.489480<-u_{\rm LP}/\beta_1$ are (2) for $N=\Ai'$, which is level-two Hermite--Biehler data with $t_1=a_1'>a_1$ and $t_2=a_2'$. $N=\Ai'$ has $r(a_1')=0$ and $r'(a_1')=a_1'$, so \ref{lem:ce-rayleigh-two-level}(iv) gives the equation. The value of $v_*$, the sign change of $r(v)-(v-a_1')a_1'$ on $[-3.777389,-3.777388]$ (which identifies the zero, by uniqueness), and the numbers $-a_2'/\beta_1>0.489480$, $-v_*/\beta_1<0.569227$ and $|a_2|/\beta_1>0.616$ are enclosed in 300-bit ball arithmetic.
+\end{proof}
+
+At the Neumann shell the finite quotient already gives $-\Lambda_2(a_1')/\beta_1=0.574899\ldots$, and the infinite one $-v_*/\beta_1=0.569226\ldots$.
+
+\begin{remarkx}[the Neumann shell]{Remark}\label{thm:ce-neumann}
+The Neumann enclosure \eqref{eq:ce-neumann-bracket} is proved above.
+A separate analysis of weighted Airy quadratures with ball-arithmetic inputs shows the following sharper statements, which are asserted without proof here and not used in this article or its supplement: $u_{\rm LP}=t_*\in(-3.65,-3.60278)$, so that $-t_*/\beta_1\in(0.5429,0.5501)$;
+the limiting optimizer is unique up to a positive factor and its Laplace transform has exactly one zero in $y>0$, a double zero;
+and, for first-shell offsets bounded independently of $d$, the remainder is bounded on both sides,
+$(R_d^{\rm CE})^2/2=d/(2\pi^2)-(t_*/\beta_1)(d/2)^{1/3}+O(1)$.
+
+\end{remarkx}

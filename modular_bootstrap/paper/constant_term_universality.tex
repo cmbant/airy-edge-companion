@@ -1,0 +1,555 @@
+\providecommand{\tc}{\widetilde c}
+\providecommand{\Rl}{\operatorname{Re}}
+\providecommand{\Impart}{\operatorname{Im}}
+\providecommand{\vac}{\mathrm{vac}}
+\providecommand{\bl}{\bigl}\providecommand{\br}{\bigr}\providecommand{\Bl}{\Bigl}\providecommand{\Br}{\Bigr}
+
+\section{Five-term expansion at fixed chiral weight}\label{ctu:sec}
+
+This section states and proves the five-term expansion of the gap for every chiral algebra of setting $(H_w)$ of \ref{n1:L4} and for spinless $\mathcal N=1$ NS; the spinless Virasoro gap, \ref{cts:transfer}, is the case $w=1$, $Q=(1-q)^2$. Three constants are universal, those of Virasoro: the slope $\Lambda_V$, the Airy coefficient $\Aopt$ and the Langer curvature $c_1^{\mathrm{Langer}}$. The constant term $c_0^*$ and the $\tc^{-2/3}$ coefficient depend on $(w,Q)$ only through two odd jets $g_1,g_3$ of one outer function, which are sums of explicit one-variable integrals. The proof has three parts: one common conjugated boundary problem whose defect has no $(w,Q)$ dependence (\ref{ctu:common-functional}); the two jets, the only vacuum-dependent inputs to the boundary phase (\ref{ctu:jets}); and the estimates of \ref{cts:edge-hankel}--\ref{cts:upper-vac}, carried out at the reference algebra in Section~\ref{cts:sec}, whose changes of weight are tabulated in Section~\ref{ctu:s4}.
+
+\subsection{Setting and the descendant-factor constants}\label{ctu:s1}
+
+\textbf{Setting.} Fix an integer $w\ge1$, put $p:=w-1$, $\tc:=c-c_{\vac}>0$, $a:=\tc/12$, and fix
+$Q(q)=\prod_{\ell=1}^m(1-q^{\mu_\ell})=\sum_rc_rq^r$ with $m\ge0$ and $\mu_\ell>0$ ($q=e^{-2\pi\beta}$), as in $(H_w)$; the case $m=0$, $Q\equiv1$ (the pure spin-$w$ Cardy kernel $V=K_a$) is included, with all sums and products over $\ell$ empty and $\mu_{\min}:=\infty$ (then \ref{n1:L4} gives \ref{vlo:W1}--\ref{vlo:W4} with $p_0=w-1$, $p_K=p_e=p_u=0$ and $Q_*\equiv1$, so \ref{wone:genlower} and \ref{teb:quant_c1} apply unchanged; no step below uses $m\ge1$). Write
+$K_\alpha(t):=(t/\alpha)^{p/2}I_p(4\pi\sqrt{\alpha t})$ and $V:=\sum_rc_rK_{a-r}$, so that
+$g_{\vac}=-2\pi\int_0^\infty gV\,dt$ and the admissible class $\mathcal A_{w,Q}$, the weight $M_{w,Q}[g]=\int|g|V\,dt$ and
+$\Delta_{\mathrm{best}}^{(w,Q)}(\tc)$ are those of \ref{n1:L4} and Section~\ref{fw:s0}.
+The instances are $\mathcal N=1$ NS ($w=1$, $Q=(1-q^{1/2})^2$, $c_\vac=\frac32$), $U(1)^k\times\mathrm{Vir}$ ($w=k+1$, $Q=(1-q)^2$,
+$c_\vac=k+1$) and $\mathcal W_N$ ($w=N-1$, $Q=\prod_{n<N}(1-q^n)^{2(N-n)}$, $c_\vac=N-1$); Virasoro is $w=1$, $Q=(1-q)^2$, $c_\vac=1$. As in $(H_w)$, every non-vacuum primary is assumed to carry a generic character; in particular the $\mathcal W_N$ statements exclude spectra with extra conserved currents or null vectors beyond the vacuum multiplet.
+
+The universal constants are those of \ref{cts:langer} and \ref{cts:main}:
+$\xi_*=\pi^{-1}\operatorname{arcsinh}1$, $\Lambda_V=12\pi^2/(\pi^2+4\operatorname{arcsinh}^21)$, $\Aopt=c_*|a_1|=0.2766597045\ldots$,
+$c_1^{\mathrm{Langer}}=0.6990415220\ldots$ and $\alpha_{\mathrm{tip}}=\xi_*/(4\sqrt2)$.
+
+\textbf{Descendant-factor constants.} For $\mu>0$ and $t\ge0$ put $q=\sqrt{1+t^2}$, $x=x(t)=\pi^{-1}\operatorname{arcsinh}\sqrt q\ge\xi_*$ (so that $P=it$ on $z=iy$,
+as in \ref{ctu:jets}(a)) and
+\[
+ f_\mu(t):=\log\frac{1-e^{-4\pi\mu x(t)}}{1-e^{-4\pi\mu\xi_*}},\qquad
+ \ell_\mu(t):=\frac{f_\mu'(t)}{t}=\frac{2\mu E}{(1-E)\,q^{3/2}\sqrt{1+q}},\quad E:=(\sqrt{1+q}-\sqrt q)^{4\mu},
+\]
+an even real-analytic function with $f_\mu(0)=0$ and $f_\mu''(0)=\ell_\mu(0)=\sqrt2\mu/(e^{4\mu\operatorname{arcsinh}1}-1)$. Define
+\begin{equation}\label{ctu:I13}
+ I_1(\mu):=\int_0^\infty\ell_\mu(t)\,dt,\qquad I_3(\mu):=\int_0^\infty\frac{\ell_\mu(t)-\ell_\mu(0)}{t^2}\,dt,
+\end{equation}
+\begin{equation}\label{ctu:tau}
+ \tau_1(\mu):=\frac{8}{\pi}I_1(\mu),\qquad
+ \tau_3(\mu):=-\frac{24}{\pi}I_1(\mu)-\frac{128}{3\pi}I_3(\mu).
+\end{equation}
+(For $Q=(1-q)^2$, the function $\ell$ is $2\ell_1$, evaluated in \ref{ctu:piece4}.)
+
+\subsection{The coefficients and the theorem}\label{ctu:s0}
+
+The vacuum enters the expansion through two numbers, the odd jets $g_1(w,Q)$ and $g_3(w,Q)$ of the logarithm of one outer function (\ref{ctu:jets}), given by
+\begin{equation}\label{ctu:g13}
+ g_1(w,Q):=2w-3-\frac2\pi+\sum_{\ell=1}^m\tau_1(\mu_\ell),\qquad
+ g_3(w,Q):=\frac73(2w-3)-\frac{10}{9\pi}+\sum_{\ell=1}^m\tau_3(\mu_\ell).
+\end{equation}
+The coefficients of the expansion are
+\begin{equation}\label{ctu:consts}
+ c_0^*(w,Q):=\alpha_{\mathrm{tip}}\,g_1,\qquad
+ \gamma_0(w,Q):=\frac{3\pi}{32}\Bl(g_3-\frac7{15}g_1\Br),\qquad
+ d_2^*(w,Q):=\frac{2c_0^*}{\Aopt}\,c_1^{\mathrm{Langer}}-\Aopt\,\gamma_0 .
+\end{equation}
+
+\begin{result}[five-term expansion at fixed chiral weight $(H_w)$, including spinless $\mathcal N=1$ NS]{Theorem}\label{ctu:main}
+Let $(w,Q)$ satisfy $(H_w)$ with $w\ge1$ an integer and $Q=\prod_{\ell=1}^m(1-q^{\mu_\ell})$, $\mu_\ell>0$; this includes the $S$-invariant spinless $\mathcal N=1$ NS trace ($w=1$, $\tc=c-\frac32$; with no currents beyond super-Virasoro its non-vacuum characters are generic, \ref{n1:P1}), and $U(1)^k\times\mathrm{Vir}$ and $\mathcal W_N$ when every non-vacuum primary has a generic character.
+With $g_1,g_3$ from \eqref{ctu:g13} (the odd jets of \ref{ctu:jets}) and $c_0^*,\gamma_0,d_2^*$ from \eqref{ctu:consts}, there are constants $\tilde c_0,C_-,C_+>0$ depending on $(w,Q)$ such that for all $\tc\ge\tilde c_0$
+\begin{equation}\label{ctu:five}
+ -C_-\,\tc^{-1}\ \le\ \Delta_{\mathrm{best}}^{(w,Q)}(\tc)-\frac{\tc}{\Lambda_V}-\Aopt\tc^{1/3}-c_0^*-c_1^{\mathrm{Langer}}\tc^{-1/3}-d_2^*\tc^{-2/3}\ \le\ C_+\,\tc^{-1}\log\tc.
+\end{equation}
+In the $c$-centred variable the same holds with $B_0^*=c_0^*-c_\vac/\Lambda_V$, $d_{2,c}^*=d_2^*-\frac{c_\vac}3\Aopt$ and the same error orders. $\Lambda_V$, $\Aopt$ and $c_1^{\mathrm{Langer}}$ are the Virasoro constants for every $(w,Q)$; only $c_0^*$, $\gamma_0$, $d_2^*$ depend on $(w,Q)$, through $g_1,g_3$. Spinless Virasoro is the case $w=1$, $Q=(1-q)^2$, $\tc=c'=c-1$ (\ref{cts:transfer}, with $c_0^*=\frac{3}{4\sqrt2}(1+\frac2\pi)\xi_*-4\xi_*^2$ and the closed forms of \ref{ctu:table}). By \ref{fw:FWC} the right inequality also bounds every admissible spectrum of $(H_w)$.
+\end{result}
+
+\begin{result}[bounded remainder, Airy order and constant term]{Corollary}\label{ctu:O1}\label{ctu:Airy}\label{ctu:c0}
+In the setting of \ref{ctu:main} there are $\tc_0,C<\infty$ such that for $\tc\ge\tc_0$
+\[
+ \Bigl|\Delta_{\mathrm{best}}^{(w,Q)}(\tc)-\frac{\tc}{\Lambda_V}-\Aopt\tc^{1/3}\Bigr|\le C,\qquad
+ \Bigl|\Delta_{\mathrm{best}}^{(w,Q)}(\tc)-\frac{\tc}{\Lambda_V}-\Aopt\tc^{1/3}-c_0^*(w,Q)\Bigr|\le C\tc^{-1/3},
+\]
+and the upper inequality bounds every admissible spectrum of $(H_w)$ (\ref{fw:FWC}).
+\end{result}
+\begin{proof}
+The bounded remainder also follows independently from \ref{wone:genlower} and the single-product case of the ramped comb and its vacuum estimate (\ref{pmix:ramped}, \ref{pmix:smooth}, \ref{pmix:crossing}(b)). The estimate after subtracting $c_0^*$ follows from \eqref{ctu:five}.
+\end{proof}
+The exponential gap comparison in \ref{int:main} and canonical rigidity in \ref{ds:E1} use only the bounded remainder; the agreement of all five terms in \ref{int:main} uses \ref{ctu:main}. The constant-term estimate supplies the finer upper bound in \ref{s4:S4}.
+
+\begin{result}[the five families]{Corollary}\label{ctu:table}
+The following tables give rounded numerical values of the coefficients in \ref{ctu:main}, evaluated by quadrature. The formulas below give exact values for the indicated cases.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+family & $g_1$ & $g_3$ & $c_0^*$ & $B_0^*$\\\hline
+Virasoro ($w=1$) & $-1.438260851$ & $-0.8456180074$ & $-0.07133009934$ & $-0.1808995197$\\
+$\mathcal N=1$ NS ($w=1$) & $-0.8106798565$ & $2.192996868$ & $-0.04020541521$ & $-0.2045595457$\\
+$U(1)\times\mathrm{Vir}$ ($w=2$) & $0.5617391489$ & $3.821048659$ & $0.02785927829$ & $-0.1912795624$\\
+$\mathcal W_3$ ($w=2$) & $0.7687396946$ & $5.806766376$ & $0.03812540593$ & $-0.1810134348$\\
+$\mathcal W_4$ ($w=3$) & $2.976059182$ & $12.46688561$ & $0.1475967290$ & $-0.1811115321$
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrrr@{}}
+family & $\gamma_0$ & $d_2^*$ & $d_{2,c}^*$\\\hline
+Virasoro & $-0.05137376081$ & $-0.3462492832$ & $-0.4384691846$\\
+$\mathcal N=1$ NS & $0.7573145245$ & $-0.4126940408$ & $-0.5510238931$\\
+$U(1)\times\mathrm{Vir}$ & $1.048183668$ & $-0.1492050100$ & $-0.3336448130$\\
+$\mathcal W_3$ & $1.604574687$ & $-0.2512567313$ & $-0.4356965343$\\
+$\mathcal W_4$ & $3.262757399$ & $-0.1568023758$ & $-0.4334620803$
+\end{tabular}
+\end{center}
+The universal constants are $\Lambda_V\simeq9.126634026$, $\Aopt\simeq0.2766597045$, $c_1^{\mathrm{Langer}}\simeq0.6990415220$. Closed forms, with $\xi_*=\pi^{-1}\operatorname{arcsinh}1$:
+\begin{enumerate}
+\item Virasoro is \ref{cts:transfer}: $g_1=3+\frac6\pi-16\sqrt2\xi_*$, $g_3=7-\frac{18}\pi-\frac{16\sqrt2}3\xi_*$.
+\item $\mathcal N=1$ NS: $g_1=3-\frac2\pi-8\sqrt2\xi_*$, $g_3=7-\frac{106}{9\pi}-\frac{8\sqrt2}3\xi_*$, $c_0^*=\frac{1}{4\sqrt2}(3-\frac2\pi)\xi_*-2\xi_*^2$, $\gamma_0=\frac{63\pi-122+12\sqrt2\pi\xi_*}{120}$.
+\item $U(1)^k\times\mathrm{Vir}$: $g_1=g_1(\mathrm{Vir})+2k$, $g_3=g_3(\mathrm{Vir})+\frac{14}3k$, so $c_0^*=c_0^*(\mathrm{Vir})+\frac{\xi_*}{2\sqrt2}k$ and $\gamma_0=\gamma_0(\mathrm{Vir})+\frac{7\pi}{20}k$.
+\item $\mathcal W_3$ ($Q=(1-q)^4(1-q^2)^2$): $g_1=13+\frac{22}\pi+\frac{32\sqrt3}9-64\sqrt2\,\xi_*$, $g_3=\frac{91}3-\frac{130}\pi+\frac{1184\sqrt3}{81}-\frac{64\sqrt2}3\xi_*$.
+\item $\mathcal W_4$ ($Q=(1-q)^6(1-q^2)^4(1-q^3)^2$), with $m_1,m_3$ as in \eqref{ctu:tau-values}:
+$g_1=27+\frac{46+16(m_1+m_3)}\pi+\frac{64\sqrt3}9-160\sqrt2\,\xi_*$, $g_3=63-\frac{148238}{315\pi}+\frac{2368\sqrt3}{81}+\frac{1936\,m_1}{45\pi}+\frac{3088\,m_3}{21\pi}-\frac{160\sqrt2}3\xi_*$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Evaluate \eqref{ctu:g13}, \eqref{ctu:consts} with the values \eqref{ctu:tau-values} of \ref{ctu:piece4} ($\mu=\frac12,1,2,3$ are the values occurring in the five families). The rows $\mathcal W_N$ use $Q$ as in Section~\ref{ctu:s1}; the Virasoro row reproduces the values of \ref{cts:lower-main}.
+\end{proof}
+
+\subsection{The common boundary problem and the odd jets}\label{ctu:s2}
+
+Let $H_3(z)=-i\,\frac{b(z)^2}{\xi_*^2}\,\frac{\zeta(z)+i}{\zeta(z)-i}$ be the zero-free outer function of \ref{cts:base-jets}, Piece~\ref{cts:piece3}. Its odd jets at $z=0$ are
+\begin{equation}\label{ctu:H3jets}
+ \tfrac14(\log H_3)'(0)=1,\qquad \tfrac1{24}(\log H_3)'''(0)=\tfrac73
+\end{equation}
+(on $(0,1)$, $-i\frac{\zeta+i}{\zeta-i}=\frac{\cos\phi}{1-\sin\phi}$ with $\phi=4\arctan z$, and $b^2$ is even). For $(w,Q)$ let
+$G_{\mathrm{outer}}^{(w,Q)}$ be the outer function on $\Omega$, normalised by $G_{\mathrm{outer}}^{(w,Q)}(0)=1$, with boundary moduli
+\begin{equation}\label{ctu:moduli}
+\begin{aligned}
+ |G_{\mathrm{outer}}^{(w,Q)}(iy)|&=\Bigl(\frac{x}{\xi_*}\Bigr)^{w-\frac12}\frac{Q(e^{-4\pi x})}{Q(e^{-4\pi\xi_*})}\frac{1}{(1-y^2)\sqrt{1+6y^2+y^4}}=:W_{\mathrm{slit}}^{(w,Q)}(y),\\
+ |G_{\mathrm{outer}}^{(w,Q)}(e^{-i\psi})|&=\Bigl(\frac{|b_x|}{\xi_*}\Bigr)^{w-\frac12}\frac{Q(e^{-4\pi x})}{Q(e^{-4\pi\xi_*})}\frac{\sqrt y(1+y^2)^{3/2}}{2\sqrt2(1-y^2)\sqrt{1+6y^2+y^4}}=:W_{\mathrm{edge}}^{(w,Q)}(y),
+\end{aligned}
+\end{equation}
+where $x=x(y)>\xi_*$ and $b_x=v_x+\frac i2$ ($\psi=2\arctan y$) are as in \ref{cts:main} and $x=F(v_x)$. Both edges carry the same factor $Q(e^{-4\pi x})/Q(e^{-4\pi\xi_*})$, the
+$\mu$-factors of \ref{ctu:piece4}; the arc modulus is not constant. For $w=1$, $Q=(1-q)^2$ these are the weights of \ref{cts:main} and
+$G_{\mathrm{outer}}^{(1,(1-q)^2)}=G_{\mathrm{outer}}$. By uniqueness of outer functions with given modulus,
+\begin{equation}\label{ctu:factor}
+ G_{\mathrm{outer}}^{(w,Q)}=H_3^{(w-1)/2}\,G_{\mathrm{outer}}^{(1,Q)},\qquad
+ G_{\mathrm{outer}}^{(1,Q)}=G_0\cdot\prod_{\ell=1}^m(\text{\ref{ctu:piece4} factor at }\mu_\ell).
+\end{equation}
+
+\begin{result}[odd jets and coupling for a general positive amplitude $A(x)$]{Lemma}\label{ctu:jets}
+Let $A$ be real analytic on $[\xi_*,\infty)$ (including a neighbourhood of $\xi_*$), with $0<\inf A\le\sup A<\infty$ and bounded derivative there. In particular this includes a finite exponential sum with nonnegative shifts, positive on $[\xi_*,\infty)$ and tending to a positive constant, as well as the dominated sources of \ref{pmix:jets}. Put $q=\sqrt{1+t^2}$, $x(t)=\pi^{-1}\operatorname{arcsinh}\sqrt q\ge\xi_*$ and
+\begin{equation}\label{pmix:f-ell}
+ f(t):=\log\frac{A(x(t))}{A(\xi_*)},\qquad
+ \ell(t):=\frac{f'(t)}{t}=\frac{A'(x(t))}{A(x(t))}\frac1{2\pi q^{3/2}\sqrt{1+q}},
+\end{equation}
+where $\ell(0)$ is defined by continuity. The integrals
+\begin{equation}\label{ctu:IA13}
+ I_1(A):=\int_0^\infty\ell(t)\,dt,\qquad I_3(A):=\int_0^\infty\frac{\ell(t)-\ell(0)}{t^2}\,dt
+\end{equation}
+converge absolutely. With $P(z)=4z(1-z^2)/(1+z^2)^2$, define $G_{A,4}(z):=\exp L_f(P(z))$, where $L_f(P):=\frac{2P}{\pi}\int_0^\infty\frac{f(t)}{t^2+P^2}\,dt$ ($\Rl P>0$), and $G_{\mathrm{outer}}^{(w,A)}:=G_{\mathrm{outer}}^{(w,1)}G_{A,4}$ on $\Omega$ (normalised by $G_{\mathrm{outer}}^{(w,A)}(0)=1$, with boundary moduli $W_{\mathrm{slit}}^{(w,A)},W_{\mathrm{edge}}^{(w,A)}$ obtained by replacing $Q(e^{-4\pi x})/Q(e^{-4\pi\xi_*})$ in \eqref{ctu:moduli} with $A(x)/A(\xi_*)$). Then:
+\begin{enumerate}
+\item[(a)] $G_{A,4}$ is bounded and bounded away from zero on $\Omega$, satisfies $G_{A,4}(\bar z)=\overline{G_{A,4}(z)}$ and $G_{A,4}\circ\sigma=G_{A,4}$, extends holomorphically and without zeros across $z=0$ and $z=1$, has boundary modulus $A(x(y))/A(\xi_*)$ on both $z=iy$ and $z=e^{-i\psi}$, and obeys
+\[
+ L_f(P(z))=\frac{8I_1(A)}{\pi}z-8\ell(0)z^2+\Bigl(-\frac{24I_1(A)}{\pi}-\frac{128I_3(A)}{3\pi}\Bigr)z^3+O(z^4)\qquad(z\to0).
+\]
+\item[(b)] Write $\log G_{\mathrm{outer}}^{(w,A)}(z)=g_1z+g_2z^2+g_3z^3+O(z^4)$. Then
+\begin{equation}\label{ctu:g13A}
+ g_1(w,A)=2w-3-\frac2\pi+\frac{8I_1(A)}{\pi},\qquad
+ g_3(w,A)=\frac73(2w-3)-\frac{10}{9\pi}-\frac{24I_1(A)}{\pi}-\frac{128I_3(A)}{3\pi}.
+\end{equation}
+For a fixed product $A(x)=Q(e^{-4\pi x})$, $\log(A(x)/A(\xi_*))=\sum_\ell f_{\mu_\ell}$ and linearity of the Schwarz integral give \eqref{ctu:g13}; in particular for $Q\equiv1$ ($m=0$), $g_1(w,1)=2w-3-\frac2\pi$, $g_3(w,1)=\frac73(2w-3)-\frac{10}{9\pi}$, and $w\mapsto w+1$ shifts $c_0^*$ by $2\alpha_{\mathrm{tip}}=\frac{\xi_*}{2\sqrt2}$.
+\item[(c)] $G_{\mathrm{outer}}^{(w,A)}\circ\sigma/G_{\mathrm{outer}}^{(w,A)}=R^{(w)}$ with $R^{(w)}(z)=\frac{1}{2\sqrt2}\bigl(-\frac{b(\sigma z)^2}{b(z)^2}\bigr)^{\frac{2w-1}4}\frac{z^{1/2}(1+z)^{7/2}}{(1-z)^{1/2}}$, so $G_{\mathrm{outer}}^{(w,A)}$ extends zero-free across $z=0$, and the phase-locked detuning ratio
+\begin{equation}\label{ctu:qy}
+ \frac{K^{(w)}_{\mathrm{edge}}(y)\,\mathcal F_*^{(w,A)}(e^{-i\psi})}{\mathcal F_*^{(w,A)}(iy)}=\frac{4y^2}{(1+y^2)^2}=q(y),\qquad
+ \mathcal F_*^{(w,A)}:=\frac{1+z^2}{G_{\mathrm{outer}}^{(w,A)}},\quad K^{(w)}_{\mathrm{edge}}=\Bigl(\frac{-ib_x}{x}\Bigr)^{w-1}K_{\mathrm{edge}},
+\end{equation}
+is independent of $(w,A)$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) The coordinate $P=(\zeta-1/\zeta)/(2i)$ maps $\Omega$ into $\Rl P>0$ by \ref{cts:involution}, and $P\circ\sigma=P$. On $z=iy$ write $s=\cosh(\pi x)=\sqrt2(1+y^2)/(1-y^2)$. Directly $P(iy)=it$ with $t=s\sqrt{s^2-2}$, so $\sqrt{1+t^2}=s^2-1$ and $x=x(t)$ as defined above. The same $P$ occurs on the paired arc. Since $q=\sqrt{1+t^2}$ and $x(t)\ge\xi_*>0$ are even and real-analytic on $\R$ with $A(x(t))>0$, $f$ and $\ell$ are even and real-analytic on $\R$ with $f(0)=0$, $\ell(0)=f''(0)$, and $\ell(t)-\ell(0)=O(t^2)$ near $0$. The upper and lower bounds on $A$ give bounded $f$, and the formula for $\ell$ gives $\ell(t)=O(t^{-2})$ at infinity. These estimates suffice for absolute convergence of both integrals in \eqref{ctu:IA13}; no power rate of convergence of $A$ at infinity is needed. The real part of $L_f$ is the bounded Poisson integral of $f$ on $\Rl P>0$, so $G_{A,4}=\exp L_f(P(z))$ is bounded and bounded away from $0$ on $\Omega$, invariant under $\sigma$ ($P\circ\sigma=P$), and has modulus $A(x)/A(\xi_*)$ on both edges. At each finite point of the imaginary $P$-axis the Poisson integral has the continuous boundary datum $f$. Subtract the holomorphic continuation of that datum locally (with argument $-iP$); the remaining real part has zero boundary values and extends by odd harmonic reflection. Taking a local harmonic conjugate, with its imaginary constant fixed on the original half-plane, extends $L_f$ holomorphically. This gives continuous boundary values of $G_{A,4}$ away from $z=\pm i$. In particular near $P=0$ the subtracted function is $f(-iP)$; $L_f(0)=0$ by the Poisson-integral limit on the positive real axis. Thus $G_{A,4}$ extends holomorphically and without zeros across $z=0,1$. More generally, the jets of $L_f$ have a simple regularised-moment formula requiring only that $f$ be even, bounded, real and analytic near zero, with $f(0)=0$. Write $f(t)=\sum_{j\ge1} f_{2j}t^{2j}$ near zero and put
+\begin{equation}\label{ctu:all-outer-jets}
+ J_k=\int_0^\infty
+ \frac{f(t)-\sum_{j=1}^k f_{2j}t^{2j}}{t^{2k+2}}\,dt,
+ \qquad
+ [P^{2k+1}]L_f=\frac{2(-1)^k}{\pi}J_k,\qquad
+ [P^{2j}]L_f=(-1)^jf_{2j}\quad(j\ge1).
+\end{equation}
+The integrals are absolutely convergent by the Taylor remainder at zero and the $O(t^{-2})$ bound at infinity. To see the formula, set $R_k=f-\sum_{j=1}^k f_{2j}t^{2j}$ and
+$I_k(P)=\int_0^\infty R_k(t)/(t^{2k}(t^2+P^2))\,dt$ for $P>0$. Algebra gives
+\[
+ I_k(P)=J_k-P^2\left(f_{2k+2}\frac{\pi}{2P}+I_{k+1}(P)\right),
+ \qquad \lim_{P\downarrow0}I_k(P)=J_k
+\]
+by dominated convergence. Iterate this identity starting with $L_f=2PI_0/\pi$ and use the holomorphic continuation across zero established by reflection. Integration by parts in $J_0,J_1$ gives $J_0=I_1(A)$ and $3J_1=I_3(A)$, since $f_2=\ell(0)/2$ and $f'=t\ell$. Substituting $P(z)=4z-12z^3+O(z^5)$ in the first three jets proves (a).
+
+(b)--(c) By \ref{cts:base-jets}, the first two geometric factors contribute $-2-\frac2\pi$ to $g_1$ and $-\frac{14}3-\frac{10}{9\pi}$ to $g_3$; $H_3^{(2w-1)/4}$ contributes $2w-1$ and $\frac73(2w-1)$ by \eqref{ctu:H3jets}; adding (a) gives \eqref{ctu:g13A}, and linearity in $\log A$ recovers \eqref{ctu:g13} for products. Because $G_{A,4}\circ\sigma=G_{A,4}$, the involution formula and coupling identity follow from \ref{cts:involution} and the exact ratio $(H_3(iy)/H_3(e^{-i\psi}))^{1/2}=x/(-ib_x)$: writing $G=G_{\mathrm{outer}}^{(w,A)}$, \eqref{ctu:qy} is equivalent to
+\begin{equation}\label{ctu:coupling-wQ}
+ G(iy)\,K^{(w)}_{\mathrm{edge}}(y)=G(e^{-i\psi})\,e^{i\psi}\frac{2y^2}{1+y^2},
+\end{equation}
+which reduces to \eqref{cts:coupling} since $G_{A,4}(iy)=G_{A,4}(e^{-i\psi})$ and $(H_3(iy)/H_3(e^{-i\psi}))^{(w-1)/2}$ cancels $((-ib_x)/x)^{w-1}$ identically.
+\end{proof}
+
+\begin{result}[outer factor of a Virasoro descendant]{Lemma}\label{ctu:piece4}
+For every $\mu>0$ the normalised outer function on $\Omega$ whose boundary modulus is $\exp f_\mu$ on both lips of $z=iy$
+and on $z=e^{-i\psi}$ (the same function of $y$ on both edges) has the expansion
+$\log=\tau_1(\mu)z+(\text{even})+\tau_3(\mu)z^3+O(z^4)$ at $z=0$. For $\mu=k/2$, $k\in\mathbb Z_{\ge1}$, the integrals \eqref{ctu:I13}
+are elementary integrals of rational functions with algebraic coefficients and endpoints (hence expressible by algebraic numbers and logarithms, or real logarithms and arctangents). The values used in \ref{ctu:table} are
+\begin{equation}\label{ctu:tau-values}
+\begin{aligned}
+ \tau_1(\tfrac12)&=2-4\sqrt2\,\xi_*, & \tau_3(\tfrac12)&=\tfrac{14}{3}-\tfrac{16}{3\pi}-\tfrac{4\sqrt2}{3}\xi_*,\\
+ \tau_1(1)&=2+\tfrac4\pi-8\sqrt2\,\xi_*, & \tau_3(1)&=\tfrac{14}{3}-\tfrac{76}{9\pi}-\tfrac{8\sqrt2}{3}\xi_*,\\
+ \tau_1(2)&=2+\tfrac4\pi+\tfrac{16\sqrt3}{9}-16\sqrt2\,\xi_*, & \tau_3(2)&=\tfrac{14}{3}-\tfrac{428}{9\pi}+\tfrac{592\sqrt3}{81}-\tfrac{16\sqrt2}{3}\xi_*,\\
+ \tau_1(3)&=2+\tfrac{4+8(m_1+m_3)}{\pi}-24\sqrt2\,\xi_*, & \tau_3(3)&=\tfrac{14}{3}-\tfrac{36004}{315\pi}+\tfrac{968\,m_1}{45\pi}+\tfrac{1544\,m_3}{21\pi}-8\sqrt2\,\xi_*,
+\end{aligned}
+\end{equation}
+with $m_1=\frac{8}{\sqrt{15}}\arctan\frac{\sqrt{15}}{5}$ and $m_3=\frac{8}{\sqrt7}\arctan\frac{1}{\sqrt7}$ (the integrals $\int_0^\infty\frac{dt}{q(q+\kappa)}$, $q=\sqrt{1+t^2}$, at $\kappa=\frac14,\frac34$).
+\end{result}
+\begin{proof}
+Apply \ref{ctu:jets}(a) with $A(x)=1-e^{-4\pi\mu x}$; its odd jets are exactly $\tau_1,\tau_3$ of \eqref{ctu:tau}. Write $q=\cosh u$, $t=\sinh u$ and $A_*=\operatorname{arcsinh}1$. Then, regarding $\ell$ as a function of $q$,
+\[
+ I_1=\int_0^\infty q\ell(q)\,du,\qquad I_3=\int_0^\infty\ell'(q)\,du .
+\]
+The second identity is integration by parts in $t$ in \eqref{ctu:IA13}. For $\mu=k/2$ the further substitutions $r=\tanh(u/2)=\sinh v$, $v\in[0,A_*)$, give
+$e^{-4\pi\mu x}=((\sqrt2-\cosh v)/(\sqrt2+\cosh v))^{2\mu}$ rational in $\tanh(v/2)$. The two integrands including their differentials are rational in this last variable, with algebraic coefficients and algebraic endpoints; thus they can be integrated by partial fractions.
+
+For completeness, at $\mu=1/2$ one has $\ell(q)=\frac12q^{-2}-\frac12q^{-3/2}(1+q)^{-1/2}$. Hence
+\[
+ I_1=\frac\pi4-\frac{A_*}{\sqrt2},\qquad
+ I_3=-\frac\pi4+\frac1{\sqrt2}\int_0^{A_*}
+ \left(\frac14\cosh^2v+\frac12-5\sech^2v+6\sech^4v\right)dv
+ =-\frac\pi4+\frac18+\frac{5A_*}{8\sqrt2}.
+\]
+At $\mu=1$, the relation $1-e^{-4\pi x}=4\cosh(\pi x)\sinh(\pi x)e^{-2\pi x}$ gives
+\[
+ f(t)=\tfrac12\log\frac{q(1+q)}2-2(\operatorname{arccosh}\sqrt{1+q}-\pi\xi_*),\qquad
+ 2\ell(q)=[q(1+q)]^{-1}+q^{-2}-2q^{-3/2}(1+q)^{-1/2}.
+\]
+The same substitutions yield
+\[
+\begin{aligned}
+ 2I_1&=1+\frac\pi2-2\sqrt2 A_*,\\
+ 2I_3&=-1+\frac13-\frac\pi2+
+ \frac1{\sqrt2}\int_0^{A_*}
+ (\cosh^2v+2-20\sech^2v+24\sech^4v)\,dv
+ =-\frac16-\frac\pi2+\frac{5A_*}{2\sqrt2}.
+\end{aligned}
+\]
+For $\mu=2,3$ write $H=q^{-3/2}(1+q)^{-1/2}$ and $J_\kappa=1/[q(q+\kappa)]$. Since $1-e^{-4\pi\mu x}=2e^{-2\pi\mu x}\sinh(2\pi\mu x)$, the ratios $\sinh(4\pi x)/\sinh(2\pi x)=4(q+\frac12)$ and $\sinh(6\pi x)/\sinh(2\pi x)=16(q+\frac14)(q+\frac34)$ give
+\[
+ \ell_2=\ell_1-H+J_{1/2},\qquad \ell_3=\ell_1-2H+J_{1/4}+J_{3/4},\qquad H=q^{-2}-2\ell_{1/2},
+\]
+where $\ell_\mu$ denotes $\ell$ at that $\mu$; extend $I_1,I_3$ linearly to such profiles. The substitution $v=\tanh(u/2)$ gives
+\[
+ M(\kappa):=\int_0^\infty\frac{du}{\cosh u+\kappa}=\frac{\arccos\kappa}{\sqrt{1-\kappa^2}}\quad(0<\kappa<1),
+\]
+and partial fractions and differentiation in $\kappa$ give
+\[
+ I_1[J_\kappa]=M(\kappa),\qquad I_3[J_\kappa]=-\frac{1+M'(\kappa)}{\kappa},\qquad M'(\kappa)=\frac{\kappa M(\kappa)-1}{1-\kappa^2}.
+\]
+With $(I_1[q^{-2}],I_3[q^{-2}])=(\pi/2,-\pi/2)$ and the evaluations above, substitution in \eqref{ctu:tau}, with $A_*=\pi\xi_*$, gives all the displayed values.
+\end{proof}
+
+\begin{result}[the common conjugated boundary problem]{Lemma}\label{ctu:common-functional}
+Fix an integer $w\ge1$ and an amplitude $A(x)$ as in \ref{ctu:jets}, put $G=G_{\mathrm{outer}}^{(w,A)}$, and let $\mathcal J_{w,A}$ be the functional \eqref{cts:Jdef} on $\mathcal H_{\mathrm{adm}}(\Omega)$ with slit weight $W_{\mathrm{slit}}^{(w,A)}$ and edge kernel $K_{\mathrm{edge}}^{(w)}$ (written $\mathcal J_{w,Q}$ for $A(x)=Q(e^{-4\pi x})$). For $\mathcal F\in\mathcal H_{\mathrm{adm}}(\Omega)$ put $H=G\mathcal F$ and
+\[
+ B_H(y):=H(iy)+e^{i\psi}\frac{2y^2}{1+y^2}H(e^{-i\psi}),\qquad\psi=2\arctan y.
+\]
+\begin{enumerate}
+\item \emph{(Defect identity.)} The conjugated functional is
+\begin{equation}\label{ctu:common-defect}
+ \mathcal J_{w,A}[\mathcal F]-\alpha_{\mathrm{tip}}\,g_1(w,A)
+   =\alpha_{\mathrm C}\int_0^1
+     \bigl[\max\bigl(|H(iy)|,|B_H(y)|\bigr)-\Re B_H(y)\bigr]\frac{dy}{y^2}\ \ge0 ,
+\end{equation}
+and the right side contains no $(w,A)$: the admissible $H$ form the same class for all $(w,A)$ (endpoint exponents strictly above $-\frac12$ at $\pm i$). (It splits into the phase defect $|B_H|-\Re B_H$ and the modulus defect $(|H(iy)|-|B_H|)_+$.)
+\item \emph{(Minimum.)} Hence $\inf\mathcal J_{w,A}=\alpha_{\mathrm{tip}}g_1(w,A)$ ($=c_0^*(w,Q)$ for products). It is attained at $\mathcal F_*=(1+z^2)/G$, that is at $H(z)=1+z^2$, with $H(iy)=1-y^2>0$ and $e^{i\psi}H(e^{-i\psi})=2\cos\psi>0$, for which the phase-locked detuning ratio is $q(y)=\frac{4y^2}{(1+y^2)^2}$ \eqref{ctu:qy}. Equality holds exactly when $B_H\in[0,\infty)$ and $|H(iy)|\le B_H(y)$ on $(0,1)$; no uniqueness of the minimiser is claimed (\ref{cts:equality-set}).
+\item \emph{(Regularisation.)} For $\varepsilon\in(0,\frac12)$ let $m_\varepsilon(z)=\sqrt{(1-z)/(1-(1-\varepsilon)z)}$ and $\mathcal F_\varepsilon=m_\varepsilon\mathcal F_*$, i.e.\ $H_\varepsilon=m_\varepsilon(1+z^2)$. Then $\mathcal F_\varepsilon\in\mathcal H_{\mathrm{adm}}(\Omega)$ is smooth and zero-free across $z=1$, $\mathcal F_\varepsilon'(0)=-g_1-\frac\varepsilon2$, and with an absolute constant $C$ (independent of $(w,A)$)
+\begin{equation}\label{ctu:J-quad}
+ 0\le\mathcal J_{w,A}[\mathcal F_\varepsilon]-\alpha_{\mathrm{tip}}g_1(w,A)\le C\varepsilon^2 .
+\end{equation}
+Its detuning $D_\varepsilon(y):=\max\{1,|\mathcal F_\varepsilon(iy)+K^{(w)}_{\mathrm{edge}}\mathcal F_\varepsilon(e^{-i\psi})|/|\mathcal F_\varepsilon(iy)|\}=|1+q(y)m_\varepsilon(e^{-i\psi})/m_\varepsilon(iy)|$ satisfies $1<D_\varepsilon\le1+\sqrt2<\cosh\frac\pi2$ and $D_\varepsilon-1\asymp R_\varepsilon(y):=q(y)|m_\varepsilon(e^{-i\psi})/m_\varepsilon(iy)|\asymp y^{5/2}(\varepsilon+y)^{-1/2}$, uniformly in $y\in(0,1)$, $\varepsilon$ and $(w,A)$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+\emph{Properties of $G$.} Since $G=G_{\mathrm{outer}}^{(w,1)}G_{A,4}$ and $G_{A,4}$ is bounded and bounded away from $0$ on $\Omega$, real-symmetric, $\sigma$-invariant, and holomorphic and zero-free across $z=0,1$ (\ref{ctu:jets}(a)), $G$ inherits all endpoint bounds of \ref{cts:involution}(1) ($G(0)=1$, $G(\bar z)=\overline{G(z)}$, $G$ extends across $0$, $G/(1-z)^{1/2}$ extends without zeros across $1$, and $|G(z)|\asymp |1+z^2|^{-1}(1+|\log|1+z^2||)^{w-1/2}$ at $\pm i$, using \eqref{ctu:factor}, $|H_3(z)|\asymp(1+|\log|1+z^2||)^2$ there from its explicit formula, and the bounded positive amplitude factor) together with the coupling \eqref{ctu:coupling-wQ}.
+
+\emph{(1).} By these properties and (i)--(ii) of the class $\mathcal H_{\mathrm{adm}}(\Omega)$, $H(\bar z)=\overline{H(z)}$, $H(z)=1+(\mathcal F'(0)+g_1)z+O(|z|^2)$ at $0$, $H$ is bounded near $1$, and $|H(z)|=O(|1+z^2|^{a_\infty-1}(1+|\log|1+z^2||)^{w-1/2})$ at $\pm i$ with $a_\infty-1>-\frac12$. Conversely these endpoint conditions on $H$ (with some exponent strictly above $-1/2$ at $\pm i$) give an admissible $\mathcal F=H/G$; any fixed logarithmic power can be absorbed by a smaller positive power margin. Thus the conjugated class is independent of $(w,A)$. Applying Cauchy's theorem to $(H(z)-1)/z^2$ on $\Omega$ indented by radius-$\delta$ arcs around $0,1,\pm i$ (contributions $-i\pi(\mathcal F'(0)+g_1)$, $O(\delta)$ and $o(1)$), dividing by $i$, changing variable $\psi=2\arctan y$ ($d\psi=\frac{2\,dy}{1+y^2}$) and multiplying by $-\frac12\alpha_{\mathrm C}=-\frac{\alpha_{\mathrm{tip}}}{\pi}$ gives
+\[
+ -\alpha_{\mathrm{tip}}\mathcal F'(0)-\alpha_{\mathrm C}
+ =\alpha_{\mathrm{tip}}g_1
+  -\alpha_{\mathrm C}\int_0^1\frac{\Re(H(iy)-1)}{y^2}\,dy
+  -\alpha_{\mathrm C}\int_0^1\Re\!\left(H(e^{-i\psi})e^{i\psi}\frac{2y^2}{1+y^2}\right)\frac{dy}{y^2}.
+\]
+Substitute this into \eqref{cts:Jdef}, with $|G(iy)|=W^{(w,A)}_{\mathrm{slit}}(y)$ and, by \eqref{ctu:coupling-wQ}, $G(iy)[\mathcal F(iy)+K^{(w)}_{\mathrm{edge}}\mathcal F(e^{-i\psi})]=B_H(y)$: multiplying the two arguments of the maximum by $G(iy)$ turns them into $H(iy)$ and $B_H(y)$. This is \eqref{ctu:common-defect}. Both defects are continuous and nonnegative, which gives the inequality and the equality criterion.
+
+\emph{(2).} For $H_*=1+z^2$: $H_*(iy)=1-y^2$ and $e^{i\psi}H_*(e^{-i\psi})\frac{2y^2}{1+y^2}=2\cos\psi\frac{2y^2}{1+y^2}=q(y)(1-y^2)$, so $B_{H_*}=(1-y^2)(1+q(y))>1-y^2=|H_*(iy)|>0$ on $(0,1)$ and \eqref{ctu:common-defect} vanishes. Also $\mathcal F_*=(1+z^2)/G\in\mathcal H_{\mathrm{adm}}(\Omega)$ with $a_\infty$ any number below $2$, by the growth of $G$ at $\pm i$.
+
+\emph{(3).} The factor $(1-z)^{1/2}$ of $m_\varepsilon$ cancels $(1-z)^{-1/2}$ of $\mathcal F_*$ at $z=1$, and $m_\varepsilon'(0)=-\frac\varepsilon2$ gives $\mathcal F_\varepsilon'(0)=-g_1-\frac\varepsilon2$. Then $H_\varepsilon(iy)=m_\varepsilon(iy)(1-y^2)$ and $B_{H_\varepsilon}=(1-y^2)\bigl[m_\varepsilon(iy)+q(y)m_\varepsilon(e^{-i\psi})\bigr]$, which involves only $m_\varepsilon$ and $q$. On the boundary, $|m_\varepsilon(iy)|^4=\frac{1+y^2}{1+(1-\varepsilon)^2y^2}\in[1,2]$ and $|1-(1-\varepsilon)e^{-i\psi}|^2=\varepsilon^2+4(1-\varepsilon)\frac{y^2}{1+y^2}\asymp(\varepsilon+y)^2\ge\frac12|1-e^{-i\psi}|^2$, giving $|m_\varepsilon(iy)|\in[1,2^{1/4}]$ and $|m_\varepsilon(e^{-i\psi})|\le2^{1/4}<\sqrt2$. Moreover $\arg m_\varepsilon(iy)\in(-\frac\pi8,0)$ and $\arg m_\varepsilon(e^{-i\psi})\in(0,\frac\pi4)$ (since $1-(1-\varepsilon)e^{-i\psi}=\varepsilon+(1-\varepsilon)(1-e^{-i\psi})$ has smaller positive argument than $1-e^{-i\psi}$), so $\arg(m_\varepsilon(e^{-i\psi})/m_\varepsilon(iy))\in(0,\frac{3\pi}8)$. By \eqref{ctu:qy} the regularised ratio is $|1+q(y)m_\varepsilon(e^{-i\psi})/m_\varepsilon(iy)|\in(1,1+\sqrt2]$, with zero modulus defect, and $D_\varepsilon-1\asymp R_\varepsilon\asymp y^{5/2}(\varepsilon+y)^{-1/2}$. Finally write $u=m_\varepsilon(iy)$, $v=m_\varepsilon(e^{-i\psi})$, $T:=u+q(y)v$ (so $B_{H_\varepsilon}=(1-y^2)T$) and $D:=\varepsilon^2+(2-\varepsilon)^2y^2\ge y^2$. Since $u^2=\frac{1-iy}{1-(1-\varepsilon)iy}$ and $v^2=\frac{2iy}{\varepsilon+i(2-\varepsilon)y}=\frac{2(2-\varepsilon)y^2+2i\varepsilon y}{D}$ have positive real parts, $|\Im u|\le\Re u$ and $|\Im v|\le\Re v$; with $|u|\ge1$ this gives $\Re u\ge\frac12$, hence $\Re T\ge\frac12$ and $|T|+\Re T\ge1$. Moreover $|\Im u|=\frac{|\Im u^2|}{2\Re u}\le|\Im u^2|=\frac{\varepsilon y}{1+(1-\varepsilon)^2y^2}\le\varepsilon y$ and, using $\Re v\ge|v|/\sqrt2$ and $|v|^2=2y/\sqrt D$, $|\Im v|=\frac{\Im v^2}{2\Re v}\le\frac{2\varepsilon y/D}{\sqrt2\,|v|}=\varepsilon\sqrt y\,D^{-3/4}\le\frac\varepsilon y$. As $q(y)\le4y^2$, $|\Im T|\le5\varepsilon y$. The modulus defect vanishes, so \eqref{ctu:common-defect} yields
+\[
+ \mathcal J_{w,A}[\mathcal F_\varepsilon]-\alpha_{\mathrm{tip}}g_1
+ =\alpha_{\mathrm C}\int_0^1(1-y^2)\frac{(\Im T)^2}{|T|+\Re T}\frac{dy}{y^2}
+ \le\alpha_{\mathrm C}\int_0^1 25\varepsilon^2\,dy=25\alpha_{\mathrm C}\varepsilon^2,
+\]
+which is \eqref{ctu:J-quad} with $C=25\alpha_{\mathrm C}$, absolute because only $m_\varepsilon$ and $q$ enter.
+\end{proof}
+
+The third jet $g_3$ enters only in the subsequent boundary phase $\gamma_0$.
+
+\subsection{The $(w,Q)$ ingredients of the proof}\label{ctu:s3}
+
+\begin{result}[general amplitude Cardy expansion on the Langer chart]{Lemma}\label{ctu:weight}
+
+Fix an integer $w\ge1$ ($p=w-1$) and a finite signed measure $\lambda$ on $[0,r_{\max}]$. Write $V(t)=\int K^{(w)}_{a-r}(t)\,d\lambda(r)$, $a=\tc/12$, $L(x)=\frac{2\pi}3x$, $t(x)=\tc x^2/3$, and $A(x)=\int e^{-4\pi rx}\,d\lambda(r)$. This includes the finite sum with shifts $r\in[0,r_{\max}]$ as the atomic case. Put
+\begin{equation}\label{ctu:Bx}
+ B(x):=-\frac{6p+3}{4\pi}A'(x)-\frac{18L(x)}{16\pi^2}A''(x)-\frac{4p^2-1}{8L(x)}A(x).
+\end{equation}
+Then for every fixed $x_0>0$ and $\tc\ge\max(24r_{\max},1)$, uniformly on $x\ge x_0$,
+\begin{equation}\label{ctu:V-exp-A}
+ V(\tc x^2/3)=(2x)^p\frac{e^{\tc L(x)}}{\sqrt{2\pi\tc L(x)}}\Bl[A(x)+\frac{B(x)}{\tc}+O_{w,\lambda,x_0}\Bigl(\frac1{\tc^2x^2}\Bigr)\Br],
+\end{equation}
+and the same expansion holds locally holomorphically (with $x$ replaced by $b$ and error $O(\tc^{-2})$) on every compact subset of $\{\Rl b>0\}$. The absolute expansion does not require a lower bound on $A$. If $A$ is bounded away from zero on the domain, dividing by $A(x)$ gives the relative form
+\begin{equation}\label{ctu:V-exp}
+ V(t(x))\,e^{-\tc L(x)}=\frac{(2x)^p\,A(x)}{\sqrt{\frac{4\pi^2}3\tc x}}\Bl[1+\frac{a_2^{(w,A)}(x)}{\tc}+O\Bigl(\frac1{\tc^2x}\Bigr)\Br],\qquad a_2^{(w,A)}(x):=\frac{B(x)}{A(x)},
+\end{equation}
+where for $A(x)=Q(e^{-4\pi x})$, $a_2^{(w,Q)}(x)=-\frac{3(4p^2-1)}{16\pi x}+\frac1{Q(e^{-4\pi x})}\sum_r c_r(6w-3-12\pi rx)r\,e^{-4\pi rx}$, and $|a_2^{(w,A)}|+|\partial_xa_2^{(w,A)}|\le C$ on every such real ray $x\ge x_0$ (in particular on $[\xi_*/2,\infty)$ for products and uniformly dominated sources). For products the lower bound is immediate from the factors of $Q$; for uniformly dominated sources (including rebased positive mixtures) it follows in \ref{pmix:weight}(b) by applying the absolute expansion to the Cardy comparison inequality.
+\end{result}
+\begin{proof}
+For $r\in[0,r_{\max}]$ and $\tc\ge\max(24r_{\max},1)$ put $Z_r=\tc L(x)\sqrt{1-12r/\tc}$. For real $x>0$ write $Z_r=\tc L(x)-4\pi rx-s_r$. Taylor's theorem and concavity of the square root give
+\[
+ 0\le s_r=18r^2L(x)/\tc+O(r^3x/\tc^2),\qquad s_r\le Cr^2x/\tc.
+\]
+The bound $|e^{-s_r}-1+s_r|\le s_r^2/2$ is uniform even for unbounded $x$, so $e^{-s_r}=1-18r^2L(x)/\tc+O((r^3x+r^4x^2)/\tc^2)$. The combined power and square-root prefactor relative to the $r=0$ term is
+\[
+ (1-12r/\tc)^{-(2p+1)/4}=1+(6p+3)r/\tc+O_p(r^2/\tc^2),
+\]
+and the Bessel bracket is (the remainder is uniform for $Z_r\gtrsim x_0$, enlarging its constant on bounded intervals)
+\[
+ 1-\frac{4p^2-1}{8Z_r}+O_p(Z_r^{-2})
+ =1-\frac{4p^2-1}{8\tc L(x)}
+     +O_p\bigl((r/x+x^{-2})/\tc^2\bigr).
+\]
+In multiplying these expansions, the cross term between the prefactor and the Bessel bracket is $O_p((r^2+r/x+x^{-2})/\tc^2)$, while the product of their combined deviation from $1$ (bounded by $C(r+1/x)/\tc$ for $x\ge x_0$) and $e^{-s_r}-1$ is $O((r^3x+r^2)/\tc^2)$. Thus, uniformly in the shift,
+\[
+\begin{aligned}
+ K^{(w)}_{a-r}(\tc x^2/3)
+ &= (2x)^p\frac{e^{\tc L(x)}}{\sqrt{2\pi\tc L(x)}}\,e^{-4\pi rx}\\
+ &\quad\times\left[1+\frac{(6p+3)r-18r^2L(x)-(4p^2-1)/(8L(x))}{\tc}
+  +O_{w,r_{\max},x_0}\left(\frac{r^2+r/x+x^{-2}+r^3x+r^4x^2}{\tc^2}\right)\right].
+\end{aligned}
+\]
+Every term of the error, after multiplication by $e^{-4\pi rx}$, is $O(\tc^{-2}x^{-2})$ uniformly for $r\ge0$: use $(rx)^j e^{-4\pi rx}\le C_j$. Integration against $d\lambda(r)$ therefore gives the claimed uniform error, with constant proportional to $\|\lambda\|_{\rm TV}$. Differentiation under this finite measure gives $A'(x)=\int(-4\pi r)e^{-4\pi rx}\,d\lambda(r)$ and $A''(x)=\int16\pi^2r^2e^{-4\pi rx}\,d\lambda(r)$, identifying the first-order coefficient as \eqref{ctu:Bx}. On a compact subset of $\{\Rl b>0\}$ the same expansions hold uniformly with complex $b$, using the Bessel expansion on a fixed sector $|\arg b|\le\pi/2-\delta$ and the ordinary Taylor bound for the exponential (now $b$ is bounded). This proves the locally holomorphic statement. Finally division by $A$ on domains with a positive lower bound gives \eqref{ctu:V-exp}; for the derivative bound use $|A^{(j)}(x)|\le C_j\|\lambda\|_{\rm TV}x^{-j}$ for $j=1,2,3$ and $x>0$. The product coefficient follows from $6p+3=6w-3$ and $18L(x)=12\pi x$.
+\end{proof}
+
+\begin{result}[uniform strip bound and edge asymptotic for $(w,Q)$]{Lemma}\label{ctu:strip}
+There are $c_0,C,\kappa_0>0$ depending on $(w,Q)$ such that for $\tc\ge c_0$ and every $g\in\overline{\mathcal A}_{w,Q}$ without sign condition:
+\begin{enumerate}
+\item $\int_0^{\tc(\xi_*/2)^2/3}|g|K_a\,dt\le Ce^{-\kappa_0\tc}M_{w,Q}[g]$, $\int_0^\infty|g|K_a\,dt\le CM_{w,Q}[g]$, and $\sup_{|\Impart b|\le1/2}|G(b)|\le C\,M_{w,Q}[g]$ with $C$ independent of $\tc$.
+\item On $E_+=\{v+\frac i2:v\ge0\}$ ($x=F(v)$, $b_x=v+\frac i2$), uniformly in $v$,
+\[
+ G(v+\tfrac i2)=-\frac{\sqrt2\pi}{\sqrt{b_x}}\Bigl(\frac{i}{2b_x}\Bigr)^p\!\!\int_{\xi_*/2}^\infty\! g\,V\,\frac{e^{-i(\frac{4\pi}3\tc xv-\frac\pi4)}}{Q(e^{-4\pi x})}\Bl[1-\frac{a_2^{(w,Q)}(x)}{\tc}-\frac{3i(4p^2-1)}{32\pi\tc xb_x}+O\Bigl(\frac1{\tc^2}\Bigr)\Br]\frac{2\tc x}{3}dx+O\Bigl(\frac{M_{w,Q}[g]}{\tc^2(1+v)^{p+1/2}}\Bigr).
+\]
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) By \ref{n1:L4}, \ref{vlo:W1}--\ref{vlo:W2} hold with $p_e=m$, so \ref{vlo:Gap} and \ref{vlo:PJ} give $\log|G(x)|\le\log M+\tc U(x)+C(1+\log\tc)$ on $|x|\le\xi_*/2$, where the $(w,Q)$-independent deficit $U+L\le-\kappa(\xi_*/2)<0$ and $K_a\le C\tc^p e^{\tc L}$ absorb every power of $\tc$ into $e^{-\kappa_0\tc}$. On $x\ge\xi_*/2$, \ref{n1:L4}(f) and $Q(e^{-4\pi x})\ge Q(e^{-2\pi\xi_*})>0$ give $K_a\le CV$, whence $\int_0^\infty|g|K_a\,dt\le CM$. Finally $|(x/b)^pJ_p(k_xb)|\le K_a(t)$ for $|\Impart b|\le\frac12$ ($k_x=\frac{4\pi}3\tc x$) gives $|G(b)|\le2\pi\int|g|K_a\,dt\le CM$.
+
+(2) In $G(b)=-2\pi\int_0^\infty g(t)(x/b)^pJ_p(k_xb)\,dt$, for $x\ge\xi_*/2$ on $E_+$, $\Impart(k_xb)=\tc L(x)\gtrsim\tc$, $2J_p=H^{(2)}_p+O_p(|k_xb|^{-1/2}e^{-\tc L(x)})$, and DLMF~10.17.6~\cite{DLMF} give
+$-2\pi(x/b)^pJ_p(k_xb)=-\sqrt{\frac{3}{2\tc xb}}(\frac{ix}b)^pe^{\tc L(x)}e^{-i(\frac{4\pi}3\tc xv-\frac\pi4)}[1-\frac{3i(4p^2-1)}{32\pi\tc xb}+O_p(\tc^{-2}x^{-2}(1+v)^{-2})]+O_p((x/|b|)^p|k_xb|^{-1/2}e^{-\tc L(x)})$.
+Dividing by \eqref{ctu:V-exp} cancels $x^p$ and $e^{\tc L(x)}$, leaving $-\frac{\sqrt2\pi}{\sqrt b}(\frac i{2b})^p\frac{e^{-i(\frac{4\pi}3\tc xv-\frac\pi4)}}{Q(e^{-4\pi x})}[1-\frac{a_2^{(w,Q)}(x)}{\tc}-\frac{3i(4p^2-1)}{32\pi\tc xb}+O(\tc^{-2}x^{-1})]$.
+Integrating against $gV\,dt$, with $x\le\xi_*/2$ split at $x=(\tc(1+v))^{-1}$ as in \ref{cts:edge-hankel}(2) via part~(1) ($|(x/b)^pJ_p(k_xb)|\le C_p(\tc x^2)^p$ for $k_x|b|\le\frac{2\pi}{3}$ and $|J_p(k_xb)|\le C_p|k_xb|^{-1/2}e^{\tc L(x)}$ beyond), yields the claim.
+\end{proof}
+
+\subsection{Proof of the theorem}\label{ctu:s4}
+
+\paragraph{Formal proof and correspondence.}
+The general-weight \ref{ctu:main} is also proved in Lean~4 in the
+companion repository~\cite{airy-edge-companion}, in the module
+\texttt{UpperGWUncond}, theorem \texttt{ctu\_main\_gw\_uncond}.
+The modules named here are in \texttt{FormalResearch.ModularBootstrap.FiveTerm}
+in the accompanying Lake project. The input \texttt{FixedWeightProblem}
+is the fixed integer weight and finite product of positive null shifts
+in $(H_w)$; the formal variable $c$ is our $\tilde c$, and
+\texttt{Delta\_best} is the strict test infimum in dimension units.
+The two outer jets and the coefficients are those of
+\eqref{ctu:g13}--\eqref{ctu:consts}. The formal statement has both errors
+in \eqref{ctu:five}, without extra analytic or interval-certificate
+hypotheses; its axiom check lists only the standard Lean axioms.
+The lower estimate is in \texttt{LowerCombinedAssembly}; the upper
+estimate uses \texttt{UpperA5WindowGW.gw\_c14\_vacuum} to discharge the
+general-weight vacuum input. For the transfer estimates below,
+\texttt{OuterS3GW} and \texttt{UpperDatumGW} treat the analytic envelope
+and datum, \texttt{UpperE6GW} treats Region~II,
+\texttt{UpperE4A1A2GW}, \texttt{UpperE7GW} and \texttt{UpperE8GW}
+treat Region~I and the shifted window, and
+\texttt{UpperE10GW.gw\_Ggeo\_eq\_virasoro} proves the exact geometric
+cancellation across the tip. The following analytic proof map explains
+the cancellation and the estimates.
+
+\begin{result}[tip window and shifted quantiles for either sign of $c_1^{(w,Q)}(\delta)$]{Lemma}\label{ctu:tip-window}
+
+Let $\delta=K_\delta\tc^{-1}\log\tc$, $c_1:=c_1^{(w,Q)}(\delta)=-g_1(w,Q)-\frac\delta2$ (either sign; $|c_1|\le C_{w,Q}$), $\lambda=(\ktip\tc)^{-2/3}$, $r:=x-\xi_*$, $M_c(x):=\tc N(x)+\delta\phi_\delta^{(w,Q)}(x)/2\pi$, and let $\Psi_\delta$, $s_0=\Psi_\delta/(\lambda\tc)$ be as in \ref{cts:shifted-langer}. There are $c_\flat\in(0,1)$, $C$ and $\tc_0$, depending only on $(w,Q)$, such that for $\tc\ge\tc_0$:
+\begin{enumerate}
+\item $\lambda s_0(0)=\frac{3c_1}{8\sqrt2\,\tc}$, hence $|s_0|\le C\tc^{-1/3}$ and $\lambda|s_0|\le C\tc^{-1}\ll\lambda$.
+\item $M_c<\frac12$ on $[\xi_*,\xi_*+c_\flat\lambda]$, and $M_c'>0$, $M_c''>0$ on $[\xi_*+c_\flat\lambda,\xi_*+r_*]$.
+\item For every $a\ge1$ the equation $M_c(\chi_a^{\mathrm{sh}})=a-\frac14$ has exactly one solution, and all conclusions of \ref{cts:upper-design}(1) hold with constants depending on $(w,Q)$.
+\item $\chi_1^{\mathrm{sh}}-\xi_*\asymp\lambda$, and for $\varphi_y(b)$ as in \ref{cts:upper-design}(2) (so $|\partial_y\varphi_y(b)|\le C$ on $\mathcal N_0$ by \ref{cmb:K1}(d)), without inverting $M_c$ and without any sign of $c_1$,
+\[
+ 2\int_{\xi_*}^{\chi_1^{\mathrm{sh}}}\varphi_y(b)\,dM_c(y)=\tfrac32\varphi_{\chi_1^{\mathrm{sh}}}(b)-2\int_{\xi_*}^{\chi_1^{\mathrm{sh}}}M_c(y)\,\partial_y\varphi_y(b)\,dy=\tfrac32\varphi_{\xi_*}(b)+O_{w,Q}(\lambda),
+\]
+and the first moment $\int_{\xi_*}^{\chi_1^{\mathrm{sh}}}(y-\xi_*)\,dM_c(y)$ differs from the unshifted moment (using $M_c=\tc N$ and its equal-count cut) by $O(\tc^{-1})$. More precisely it is $\lambda m(s_0(0))+O(\lambda^2+\lambda/\tc)$, where $m(h)$ is the real-analytic first moment in the frozen model $\sigma^{3/2}+\frac32h\sigma^{1/2}$ cut at count $\frac34$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Write $\tau=\tau(x)$, $\sigma=\tau/\lambda$; by definition of the Langer chart $\tc N=\sigma^{3/2}$ exactly, $\tau=r(1+O(r))$, and on $x\ge\xi_*$ one has $\frac{\delta\phi_\delta}{2\pi}=\frac32s_0(\sigma)\sigma^{1/2}$, so $M_c=\sigma^{3/2}+\frac32s_0(\sigma)\sigma^{1/2}$. (1) is $\Psi_\delta(0)=\frac{3c_1}{8\sqrt2}$ and $\lambda s_0=\Psi_\delta/\tc$. (2) By \eqref{ctu:piece4-decay} and the tip expansion $\delta\phi_\delta^{(w,Q)}(x(\tau))=3\pi\ktip\tau^{1/2}\Psi_\delta(\tau)$ with $\Psi_\delta$ holomorphic near $0$: $|\delta\phi_\delta|\le Cr^{1/2}$, $|\delta\phi_\delta'|\le Cr^{-1/2}$, $|\delta\phi_\delta''|\le Cr^{-3/2}$. For $r\le c_\flat\lambda$, $M_c\le(2c_\flat)^{3/2}+C\lambda^{1/2}<\frac12$. For $r\ge c_\flat\lambda$, $\tc\rho_U\ge c\,\tc r^{1/2}$ and $\tc\rho_U'\ge c\,\tc r^{-1/2}$ by \ref{cmb:K0}, while $\tc r\ge c_\flat\tc\lambda\to\infty$, so $|\delta\phi'|/(2\pi\tc\rho_U)\le C/(\tc r)=o(1)$ and $|\delta\phi''|/(2\pi\tc\rho_U')\le C/(\tc r)=o(1)$. (3) By (2), $M_c<\frac12<\frac34$ on $[\xi_*,\xi_*+c_\flat\lambda]$ and $M_c$ is increasing and unbounded on the rest (beyond the fixed tip chart use \eqref{ctu:piece4-decay} and $\rho_U,\rho_U'>0$, with $\rho_U\asymp x$, $\rho_U'\asymp1$ at infinity), so the root of $M_c=a-\frac14\ge\frac34$ is unique and lies at $r\ge c_\flat\lambda$; the estimates of \ref{cts:upper-design}(1) use only $M_c',M_c''>0$ there, $|s_0(\sigma_a)|\le C\tc^{-1/3}$ and $|\partial_\sigma s_0|\le C\tc^{-1}$, with $\sigma_a\ge c$ for $a\ge1$ (from $\sigma_a^{3/2}+\frac32s_0\sigma_a^{1/2}=a-\frac14\ge\frac34$). (4) Stieltjes integration by parts with $M_c(\xi_*)=0$, $M_c(\chi_1^{\mathrm{sh}})=\frac34$ gives the displayed identity; $|M_c|\le C$ on an interval of length $O(\lambda)$ (by (2)--(3), $\chi_1^{\mathrm{sh}}-\xi_*=\lambda\sigma_1+O(\lambda^2)$ with $\sigma_1^{3/2}+\frac32s_0(\sigma_1)\sigma_1^{1/2}=\frac34$, $\sigma_1\to(\frac34)^{2/3}$). For the moment write $X(\sigma)=\tau^{-1}(\lambda\sigma)-\xi_*$, so $X=\lambda\sigma+O(\lambda^2)$ and $X'=\lambda+O(\lambda^2)$ on the bounded first-cell interval. Stieltjes integration by parts (also for signed $dM_c$) gives
+\[
+ \int_0^{\sigma_1}X\,dM_c
+ =\tfrac34 X(\sigma_1)-\int_0^{\sigma_1}X' M_c\,d\sigma
+ =\lambda\left(\tfrac34\sigma_1-\tfrac25\sigma_1^{5/2}
+ -\tfrac32\int_0^{\sigma_1}s_0(\sigma)\sigma^{1/2}\,d\sigma\right)+O(\lambda^2).
+\]
+Set $h=s_0(0)$; by the uniform holomorphic chart bounds $|s_0(\sigma)-h|\le C/\tc$ on this interval. The frozen equal-count cut $b(h)$, defined by $b^{3/2}+\frac32 h b^{1/2}=\frac34$, is real-analytic near $h=0$ by the implicit function theorem, and $|\sigma_1-b(h)|\le C/\tc$ by the derivative bound for the frozen count near $(\frac34)^{2/3}$. Thus the moment is $\lambda m(h)+O(\lambda^2+\lambda/\tc)$ with $m(h)=\frac34 b(h)-\frac25 b(h)^{5/2}-h b(h)^{3/2}$. Since $|h|\le C\tc^{-1/3}$, comparison with $h=0$ costs $O(\lambda\tc^{-1/3}+\lambda^2+\lambda/\tc)=O(\tc^{-1})$. The same estimate holds against any other shift satisfying these bounds, in particular a shift with $c_1=0$.
+\end{proof}
+
+\begin{result}[lobe--continuum comparison, smooth kernel and finite part of the tip dipole for either sign of $c_1^{(w,Q)}(\delta)$]{Lemma}\label{ctu:tip-kernel}
+
+Keep the notation of \ref{ctu:tip-window} and \eqref{cts:Mc-scales}: $s_0(\sigma)=\Psi_\delta(\lambda\sigma)/(\lambda\tc)$ (so $|s_0|\le C\tc^{-1/3}$ and $|s_0(\sigma)-s_0(0)|\le C|\sigma|/\tc$, for either sign), $\hat\sigma=\sigma+s_0(\sigma)$, $\sigma(t)$ its inverse, $T:=\tau_0/(2\lambda)\asymp\tc^{2/3}$, $S:=\sigma(x_{\mathrm{split}})\asymp\tc^{2/3}$, $\kappa:=\kappa_{\mathrm{comb}}$, $\mu(t):=\kappa f_*(-\kappa t)$ with $f_*(u)=\Ai(u)^2/(a_1-u)$, and $\bar\mu(\sigma):=\frac{1}{2\pi\sqrt\kappa}\sigma^{-3/2}\bigl(1+\frac{|a_1|}{\kappa\sigma}\bigr)$. Constants $C$ depend on $(w,Q)$ only, through the bounds of $\Psi_\delta$ on $|\tau|\le\tau_0$, not on $\delta\in(0,\frac14)$ or on the sign of $\Psi_\delta(0)=\frac{3c_1}{8\sqrt2}$. Put
+\[
+ N_\nu(s):=M_c\mathbf 1_{\sigma(s)>0}-s_+^{3/2}\ (M_c\text{ at }\sigma(s)),\quad
+ \Lambda_{\mathrm{ex}}(t):=\bigl(-2\pi|\sigma|^{3/2}+3\pi s_0(\sigma)|\sigma|^{1/2}\bigr)\mathbf 1_{\sigma<0},\quad
+ \Lambda_{\mathrm{mod}}(t):=-2\pi t_-^{3/2}
+\]
+($\sigma=\sigma(t)$): $N_\nu$ is the difference of the counting functions of the exact continuum $dM_c$, supported on $s\ge\hat\sigma(\xi_*)=s_0(0)$, and of the Airy continuum $d(s_+^{3/2})$; $\Lambda_{\mathrm{ex}},\Lambda_{\mathrm{mod}}$ are the exact and the model lobe exponents.
+\begin{enumerate}
+\item \emph{(Lobe and continuum.)} For $x\in[x_-,x_{\mathrm{split}}]$, $t=\hat\sigma(x)$,
+\[
+ \log\bigl(|h_0(x)|e^{\tc L(x)}\bigr)=\log F_{\mathrm{even}}^{\mathrm{exact}}(x)-\tfrac32\log\lambda+\log\bigl(C_*\kappa\,|W_D^{\mathrm{tip}}(-\kappa t;d)|\bigr)+\mathrm{Sm}(x)+\sum_{k\ge2}\hat\Xi_k(x)+E_\Gamma(x),
+\]
+with $\mathrm{Sm},\hat\Xi_k$ the smooth-kernel and pair terms of \ref{cts:shifted-langer}(1) (defined below), $|E_\Gamma|+|\partial_xE_\Gamma|\le C\tc^{-1}$, and the bound on $\sum_k\hat\Xi_k$ of \ref{cts:shifted-langer}(1) unchanged (it uses only the sites $k\ge2$, $\hat\sigma\ge c$, and $\hat\tau'\asymp1$).
+\item \emph{(Smooth kernel.)} $\mathrm{Sm}(x)=-\frac32\mathcal K(x,\xi_*)-\frac{|a_1|\lambda}{\kappa}\partial_y\mathcal K(x,\xi_*)+O_{C^1}(\tc^{-1})$; the sign of $c_1$ enters only through a term $O_{C^1}(\lambda\tc^{-1/3})$. The same holds for the linear moment of \ref{cts:regionII-floor}(1): with $y_K$ the equal-count cut $M_c(y_K)=K+\frac14$ and $K_1:=\lfloor N_{\mathrm{split}}/2\rfloor$, $(\chi_1'-\xi_*)+2\sum_{k=2}^{K_1}(\chi_k'-\xi_*)-2\int_{\xi_*}^{y_{K_1}}(y-\xi_*)\,dM_c=-\frac{|a_1|}{\kappa}\lambda+O(\tc^{-1})$, and likewise at $K=2N_{\mathrm{split}}$.
+\item \emph{(Finite part.)} Let $A(\sigma)=\mathcal A(\lambda\sigma)$, $\mathcal A$ real on $\R$, holomorphic and bounded on $|\tau|\le\tau_0$; $A_0:=\mathcal A(0)$, $A_1:=\lambda\mathcal A'(0)$, $r:=A-A_0-A_1\sigma$. The estimates below are uniform for $\|\mathcal A\|_{L^\infty(|\tau|\le\tau_0)}\le1$ (the error for general $\mathcal A$ is multiplied by this norm). By Cauchy's estimates $|r|\le C\lambda^2\sigma^2$, $|r'|\le C\lambda^2|\sigma|$ for $|\sigma|\le T$ in this normalisation. Then
+\[
+ \int_{-T+s_0(-T)}^{S+s_0(S)}\!\!\mu(t)A(\sigma(t))\,dt=A_0\mathcal F_{\mathrm{as}}(S)+A_1\mathcal G_{\mathrm{as}}(S)+\int_0^S\bar\mu\,r\,d\sigma+O(\tc^{-4/3}\log\tc),
+\]
+$\mathcal F_{\mathrm{as}}(S)=-\frac{S^{-1/2}}{\pi\sqrt\kappa}-\frac{|a_1|S^{-3/2}}{3\pi\kappa^{3/2}}$, $\mathcal G_{\mathrm{as}}(S)=\frac{S^{1/2}}{\pi\sqrt\kappa}-\frac{|a_1|S^{-1/2}}{\pi\kappa^{3/2}}$. Here $S<T$; the hypotheses bound $A$ only on the chart $|\sigma|\le T$, so the lobe integral starts at $\sigma=-T$ (if an application integrates further, it must supply its own bound on $A$ there; $\mu$ decays like $e^{-\frac43(\kappa|t|)^{3/2}}$ on the lobe). That is, up to the stated error, the left side is the Hadamard finite part $\mathrm{f.p.}\int_0^S\bar\mu A\,d\sigma$ at $\sigma=0$ ($x=\xi_*$), for either sign of $s_0(0)$ (the Airy kernel $\mu$ is entire with lobe edge $\hat\sigma=0$; the finite part is taken at $\sigma=0$).
+\end{enumerate}
+\end{result}
+\begin{proof}
+Write $f_x(y):=\log|T_y(x)|$, $\hat K(x,y):=f_x(y)-\log|\hat\tau(x)-\hat\tau(y)|$ (real-analytic, the diagonal singularities cancel since $\hat\tau'>0$. On bounded $y$ the smooth kernel and its needed mixed derivatives are bounded; at large $y$ the explicit $T_y(x)$ tends to $-1$ exponentially on the fixed window in $x$, while $\hat\tau(y)\asymp y^{4/3}$ with its differentiated symbol bounds. Thus $|\partial_y^j\hat K|+|\partial_x\partial_y^j\hat K|\le C(1+y)^{-j}$ for $j=1,2$), $\varkappa_x(s):=\hat K(x,y)$ at $\hat\sigma(y)=s$, $\hat\varepsilon_k:=\hat\sigma'(\chi_k')\varepsilon_k'$, $\sigma_k:=\hat\sigma(\chi_k')$, $\hat\Xi_k:=\log q_k'-\log\bigl((\hat\tau(x)-\hat\tau(\chi_k'))^2+\lambda^2\hat\varepsilon_k^2\bigr)-2\hat K(x,\chi_k')$ and $\mathrm{Sm}(x):=\lim_{K\to\infty}\{\hat K(x,\chi_1')+2\sum_{k=2}^K\hat K(x,\chi_k')-2\int_{\xi_*}^{y_K}\hat K(x,y)\,dM_c(y)\}$ with the equal-count cut $M_c(y_K)=K+\frac14$. The sum and the integral need not separately converge.
+
+(1) \emph{Step 1 (exact splitting).} For real $x$, $h_0=\mathcal E_\delta B_D$, $\mathcal E_\delta(x)=\mathcal F_\delta(\zeta_D(x))e^{-\Delta\Phi_\delta(x)}$ with $\Delta\Phi_\delta(x)=\frac1\pi\int_{\xi_*}^\infty\delta\phi_\delta'f_x\,dy$ ($-T_y(x)>0$ if $x<\xi_*$), $\log|B_D|=f_x(\chi_1')+\sum_{k\ge2}\log q_k'$, and $\tc U(x)=\tc\int\rho_Uf_x\,dy$ (\ref{cmb:K2}). Since $2\,dM_c=\tc\rho_U\,dy+\frac1\pi\delta\phi_\delta'\,dy$, the potentials $\Delta\Phi_\delta$ cancel exactly:
+$\log|h_0|e^{\tc L}=\log|\mathcal F_\delta(\zeta_D)|+\tc(U+L)+\lim_K\{f_x(\chi_1')+\sum_{k=2}^K\log q_k'-2\int_{\xi_*}^{y_K}f_x\,dM_c\}$, $M_c(y_K)=K+\frac14$. ($dM_c$ is a signed measure on the tip layer if $c_1<0$; every use below is a Stieltjes integral. Log identities are taken away from the simple zero and interpreted after exponentiation there.) On $x<\xi_*$, $\tc(U+L)=-2\pi|\sigma|^{3/2}$ (\ref{rem:P1.2}(1)) and the odd part of $\log\mathcal F_\delta(\zeta_D)$ is $3\pi\ktip(-\tau)^{1/2}\Psi_\delta=3\pi s_0(\sigma)|\sigma|^{1/2}$ ($\zeta_D>0$ on $[0,\xi_*)$), so $\log|\mathcal F_\delta(\zeta_D)|+\tc(U+L)=\log F_{\mathrm{even}}^{\mathrm{exact}}+\Lambda_{\mathrm{ex}}$ on the whole window.
+
+\emph{Step 2 (logarithmic part).} Insert $f_x=\log|\hat\tau(x)-\hat\tau(y)|+\hat K$ and $\log q_k'=\log(\cdots)+2\hat K+\hat\Xi_k$; $\hat\tau(x)-\hat\tau(y)=\lambda(t-s)$ with $s=\hat\sigma(y)$, and the net weight of $\log\lambda$ is $1+2(K-1)-2(K+\frac14)=-\frac32$. The logarithmic part is $-\frac32\log\lambda+\mathcal L_{\mathrm{ex}}(t)$, $\mathcal L_{\mathrm{ex}}:=\lim_K\{\log|t-\sigma_1|+\sum_{k=2}^K\log((t-\sigma_k)^2+\hat\varepsilon_k^2)-2\int\log|t-s|\,dM_c(s)\}$. The model expression with $d(s_+^{3/2})$ (cut at $A_K^{3/2}=K+\frac14$), the same sites and widths for $k\le2N_{\mathrm{split}}$, and sites $\Phi_k$ of zero width thereafter is $\log(C_*\kappa|W_D^{\mathrm{tip}}(-\kappa t;d)|)-\Lambda_{\mathrm{mod}}(t)$ by \ref{ut:W}--\ref{ut:ID}. The discarded logarithmic tail is
+\[
+ E_{\mathrm{tail}}(x)=\sum_{k>2N_{\mathrm{split}}}\log\frac{(t-\sigma_k)^2+\hat\varepsilon_k^2}{(t-\Phi_k)^2}=O_{C^1}( \tc^{-1}).
+\]
+Indeed $s_0$ is uniformly $O(\tc^{-1/3})$ on the entire positive axis by the symbol bounds preceding \eqref{cts:Mc-scales}. At any $k>2N_{\mathrm{split}}$ the identity $M_c=k-\frac14$ gives $\sigma(\chi_k^{\mathrm{sh}})\asymp k^{2/3}$, so the count Taylor expansion gives $\sigma_k-\Phi_k=O(\tc^{-2/3}k^{-2/3})$. Also $M_c'\asymp\tc\rho_U$, and $\hat\tau'/\tau'=1+O(\tc^{-1})$ with $\tc\rho_U/2=(3/2)\sigma^{1/2}\tau'/\lambda$; hence $\hat\varepsilon_k=\eta_k\hat\tau'/(\lambda M_c')=O(k^{-1/3})$. Since $|t-\Phi_k|\gtrsim k^{2/3}$ on the window, each summand is $O(\tc^{-2/3}k^{-4/3}+k^{-2})$; an $x$ derivative gains $O(\lambda^{-1}k^{-2/3})=O(1)$. Summation from $2N_{\mathrm{split}}\asymp\tc$ proves the estimate. For the continua, the endpoint mismatch $|\hat\sigma(y_K)-A_K|\le C\tc^{-2/3}K^{-2/3}$ gives $O(K^{-1/3}\log K)\to0$. Hence (1) holds with $E_\Gamma:=E_{\mathrm{tail}}+E_{\mathrm{cont}}$, where $E_{\mathrm{cont}}=-2\int\log|t-s|\,dN_\nu(s)+\Lambda_{\mathrm{ex}}(t)-\Lambda_{\mathrm{mod}}(t)$.
+
+\emph{Step 3 (Cauchy comparison).} For $z\in D_T^+:=\{|z|<T,\Impart z>0\}$ let $\Sigma(z)$ solve $\Sigma+s_0(\Sigma)=z$ (contraction: $s_0$ is holomorphic on $|\tau|\le\tau_0$, $|s_0'|\le C\tc^{-1}$) and
+$P(z):=2\Sigma^{3/2}+3s_0(\Sigma)\Sigma^{1/2}-2z^{3/2}$ (principal branches). As $\Psi_\delta$ is real on $\R$, $|\Impart s_0(\Sigma)|\le C\tc^{-1}\Impart\Sigma$, so $\Impart\Sigma\ge\frac12\Impart z>0$; $P$ is holomorphic in $D_T^+$, continuous on its closure, and $\Sigma(t+i0)=\sigma(t)$, with $\sigma(t)>0\iff t>s_0(0)$ exactly. For $\sigma<0$, $\Sigma^{1/2}=i|\sigma|^{1/2}$, $\Sigma^{3/2}=-i|\sigma|^{3/2}$; for $t<0$, $z^{3/2}=-i|t|^{3/2}$. Checking the four cases ($\sigma\gtrless0$, $t\gtrless0$, for either sign of $s_0(0)$) gives
+\[
+ \Rl P(t+i0)=2M_c\mathbf 1_{t>s_0(0)}-2t_+^{3/2}=2N_\nu(t),\qquad \pi\Impart P(t+i0)=\Lambda_{\mathrm{ex}}(t)-\Lambda_{\mathrm{mod}}(t).
+\]
+On $|z|=T$: $|\Sigma|\ge T/2$, $|s_0(\Sigma)|\le C\tc^{-1/3}$, and $(\Sigma+s)^{3/2}=\Sigma^{3/2}+\frac32s\Sigma^{1/2}+\frac38s^2\Sigma^{-1/2}+O(|s|^3|\Sigma|^{-3/2})$ give $|P|\le C\tc^{-2/3}T^{-1/2}\le C\tc^{-1}$. Cauchy's theorem on $D_T^+$ indented above $t$ ($|t|\le\frac35T$, which contains the window) gives
+$\mathrm{pv}\!\int_{-T}^T\frac{\Rl P(s)}{s-t}ds=-\pi\Impart P(t+i0)-\Rl\int_{|w|=T,\Impart w>0}\frac{P(w)\,dw}{w-t}$. Since $N_\nu=0$ for $s<\min(0,s_0(0))$ and $N_\nu(s)\log s\to0$, $-2\int\log|t-s|\,dN_\nu=2\,\mathrm{pv}\!\int_{\R}\frac{N_\nu(s)}{s-t}ds$, and for $s\ge T$, $M_c=\hat\sigma^{3/2}-\frac38s_0^2\sigma^{-1/2}+O(|s_0|^3\sigma^{-3/2})$ gives $|N_\nu(s)|\le C\tc^{-2/3}s^{-1/2}$, so the part $s>T$ is $\le C\tc^{-2/3}T^{-1/2}\le C\tc^{-1}$. Thus $E_{\mathrm{cont}}=-\Rl\int_{\mathrm{arc}}\frac{P\,dw}{w-t}+2\int_T^\infty\frac{N_\nu\,ds}{s-t}=O(\tc^{-1})$ and $\partial_tE_{\mathrm{cont}}=O(\tc^{-1}T^{-1})$; as $\partial_x=\lambda^{-1}\hat\tau'\partial_t$, this gives $E_{\mathrm{cont}}=O_{C^1}(\tc^{-1})$, hence the same for $E_\Gamma$.
+
+(2) In the variable $s=\hat\sigma(y)$, $\varkappa_x$ is analytic on the chart (also for $s<s_0(0)$), $|\varkappa_x'(s)|\le C\lambda(1+\lambda|s|)^{-1}$, and $\mathrm{Sm}=\mathrm{Sm}^{\mathrm{mod}}-2\int\varkappa_x\,dN_\nu$, where $\mathrm{Sm}^{\mathrm{mod}}$ is the same expression with $d(s_+^{3/2})$ in place of $dM_c$. We evaluate the model sum directly. Write $b_k=|a_k|/\kappa$, $b(a)=(a-\frac14)^{2/3}$, $I_k=[k-\frac12,k+\frac12]$ and $m_k=b_k-\int_{I_k}b(a)\,da=O(k^{-4/3})$. The sites for $k>N_{\mathrm{split}}$ differ from $b_k$ by $O(k^{-4/3}+\tc^{-2/3}k^{-2/3})$ (the taper and the count estimate above); the first site differs by $d/\kappa$. Replacing them by $b_k$ costs $O_{C^1}(\tc^{-1})$, since $|\varkappa_x'|\le C\lambda/(1+\lambda s)$ and
+\[
+ \lambda\sum_{k>N_{\mathrm{split}}}\frac{k^{-4/3}+\tc^{-2/3}k^{-2/3}}{1+\lambda k^{2/3}}
+ =O(\lambda N_{\mathrm{split}}^{-1/3}+\tc^{-2/3}\lambda^{1/2})=O(\tc^{-1}).
+\]
+For $h=\varkappa_x$, its symbol bounds are $|h^{(j)}(s)|\le C\lambda^j(1+\lambda s)^{-j}$ ($j=1,2$), also after $\partial_x$. Subtract $h(0)+sh'(0)$ and denote the remainder by $r_h$. Then $|r_h'|\le C\lambda\min(\lambda s,1)$ and $|r_h''|\le C\lambda^2(1+\lambda s)^{-2}$. On $I_k$, Taylor's formula about $b_k$ gives
+\[
+ \left|r_h(b_k)-\int_{I_k}r_h(b(a))\,da\right|
+ \le C\left(k^{-4/3}\lambda\min(\lambda k^{2/3},1)
+       +k^{-2/3}\lambda^2(1+\lambda k^{2/3})^{-2}\right).
+\]
+The sum is $O(\lambda^{3/2})=O(\tc^{-1})$, splitting at $k\asymp\lambda^{-3/2}$. The initial missing interval $[1/4,1/2]$ and the missing copy at $b_1$ cost $O(\lambda^2)$ for the remainder. The constant has total weight $-\frac32$, and the linear term has moment $-b_1$ by \eqref{cts:airy-sum-zero}. Thus $\mathrm{Sm}^{\mathrm{mod}}=-\frac32h(0)-b_1 h'(0)+O_{C^1}(\tc^{-1})$. At $y_0=\hat\tau^{-1}(0)=\xi_*+O(\tc^{-1})$, $h(0)=\mathcal K(x,\xi_*)+O_{C^1}(\tc^{-1})$ and $h'(0)=\lambda\partial_y\mathcal K(x,\xi_*)+O_{C^1}(\lambda/\tc)$, using $\hat\tau'(y_0)=1+O(\tc^{-1})$. Finally $2\int\varkappa_x\,dN_\nu=-2\int\varkappa_x'N_\nu\,ds$, and $\int|\varkappa_x'||N_\nu|\,ds\le C\lambda(\tc^{-1/2}+\tc^{-2/3}\int_1^\infty s^{-1/2}(1+\lambda s)^{-1}ds)\le C\lambda\tc^{-1/3}$ (using $|N_\nu|\le C\tc^{-1/2}$ on $|s|\le1$, $|N_\nu|\le C\tc^{-2/3}s^{-1/2}$ beyond), and likewise for $\partial_x$. For the linear moment ($\varkappa_x$ replaced by $y-\xi_*$, so $|\varkappa'|\le C\lambda$ without decay, and $\int_1^\infty s^{-1/2}\,ds$ would diverge) both integrals stop at the finite cut: $y_{K_1}$ with $K_1=\lfloor N_{\mathrm{split}}/2\rfloor$, $S_1:=\hat\sigma(y_{K_1})\le C\tc^{2/3}$, the model cut $S_1^{\mathrm{mod}}=(K_1+\frac14)^{2/3}$ matched by equal count. The same model sum evaluation with $h(s)=\hat\tau^{-1}(\lambda s)-\xi_*$ uses only cells $k\le K_1$ (all Airy sites except the shift of the first); the remainder sum is $O(\lambda^2 K_1^{1/3})=O(\tc^{-1})$. Here $h(0)=O(\tc^{-1})$, $h'(0)=\lambda(1+O(\tc^{-1}))$, and the truncated Airy moment differs from $-b_1$ by $O(K_1^{-1/3})$ by \eqref{cts:airy-sum-zero}, giving another $O(\lambda K_1^{-1/3})=O(\tc^{-1})$. At the common cut $S_1$, integration by parts starts below both continuum edges, say at $s_-=\min(0,s_0(0))$, where $N_\nu=0$. Thus $\int_{s_-}^{S_1}|\varkappa'||N_\nu|\,ds\le C\lambda(\tc^{-1/2}+\tc^{-2/3}S_1^{1/2})=O(\tc^{-1})$, including the negative tip layer if present. The upper endpoint contributes at most $|\varkappa(S_1)N_\nu(S_1)|\le C\lambda S_1\cdot\tc^{-2/3}S_1^{-1/2}=O(\tc^{-1})$. Finally the model continuum between $S_1$ and $S_1^{\mathrm{mod}}$ has absolute mass $|N_\nu(S_1)|$ by equal count; both cuts are comparable, so its moment is bounded by $C\lambda S_1|N_\nu(S_1)|=O(\tc^{-1})$ as well.
+
+(3) By linearity it suffices to assume $\|\mathcal A\|_{L^\infty(|\tau|\le\tau_0)}\le1$. Let $\mathcal F(t):=\int_{-\infty}^t\mu$, $\mathcal G(t):=\int_{-\infty}^tt'\mu\,dt'$; starting the integrals at $t=-T+s_0(-T)$ instead of $-\infty$ changes $\mathcal F,\mathcal G$ by $O(e^{-T})$, since the positive-argument Airy asymptotics give $|\mu(t)|\le Ce^{-2|t|}$ for $t\le-1$, and $|s_0(-T)|=O(\tc^{-1/3})$. Since $\int_{\R}\mu=0$, $|\mu|\le C(1+|t|)^{-3/2}$, $\int_U^\infty f_*(-v)\,dv=\pi^{-1}U^{-1/2}+\frac{|a_1|}{3\pi}U^{-3/2}+O(U^{-2})$ (proof of \eqref{cts:Wtip-tail}) and $\int_{-\infty}^Uvf_*(-v)\,dv=\Ai'(-U)^2+U\Ai(-U)^2+|a_1|\int_{-\infty}^Uf_*(-v)\,dv$ (\ref{cts:upper-vac}(b)), one has $\mathcal F=\mathcal F_{\mathrm{as}}+O(t^{-2})$, $\mathcal G=\mathcal G_{\mathrm{as}}+O(t^{-1})$ for $t\ge1$. Put $\mu^\sharp(\sigma):=\mu(\hat\sigma)\hat\sigma'$, $S_t:=S+s_0(S)$. \emph{Polynomial part:} $\int_{-T}^S\mu^\sharp\,d\sigma=\mathcal F(S_t)+O(e^{-T})$ and $\int_{-T}^S\sigma\mu^\sharp\,d\sigma=\int_{-T+s_0(-T)}^{S_t}(t-s_0(\sigma(t)))\mu(t)\,dt=\mathcal G(S_t)-s_0(0)\mathcal F(S_t)+O(\tc^{-1}S^{1/2}+e^{-T})$. Moving $S_t\to S$ changes $\mathcal F$ by $O(\tc^{-1/3}S^{-3/2})$ and $\mathcal G$ by $O(\tc^{-1/3}S^{-1/2})$; with $A_0=O(1)$, $A_1=O(\lambda)$, $S\asymp\tc^{2/3}$ every error is $O(\tc^{-4/3})$. \emph{Remainder:} On the finite lobe $-T\le\sigma\le0$, $\hat\sigma' = 1+O(\tc^{-1})$ and $|\hat\sigma-\sigma|\le C\tc^{-1/3}$, so the exponential lobe bound and $|r|\le C\lambda^2\sigma^2$ give $\int_{-T}^0|\mu^\sharp r|\,d\sigma\le C\lambda^2$. For $\sigma>0$ put $F_{\mathrm{reg}}(\sigma):=\mathcal F(\hat\sigma)+\frac{1}{\pi\sqrt\kappa}\sigma^{-1/2}+\frac{|a_1|}{3\pi\kappa^{3/2}}\sigma^{-3/2}$, so $F_{\mathrm{reg}}'=\mu^\sharp-\bar\mu$ and $|F_{\mathrm{reg}}|\le C\sigma^{-3/2}$ ($\sigma\le1$), $\le C(\sigma^{-2}+|s_0|\sigma^{-3/2})$ ($\sigma\ge1$; here $|\sigma^{-a}-\hat\sigma^{-a}|\le C|s_0|\sigma^{-a-1}$ is the only place where $\hat\sigma\ne\sigma$ enters). Integrating $\int_0^SF_{\mathrm{reg}}'r$ by parts ($F_{\mathrm{reg}}r\to0$ at $0$) gives $|F_{\mathrm{reg}}(S)r(S)|+\int_0^S|F_{\mathrm{reg}}r'|\le C\lambda^2(1+\log S+|s_0|S^{1/2})=O(\tc^{-4/3}\log\tc)$. Hence $\int_0^S\mu^\sharp r=\int_0^S\bar\mu r+O(\tc^{-4/3}\log\tc)$. The final statement: the finite parts of $\int_0^S\bar\mu\cdot1$ and $\int_0^S\bar\mu\,\sigma$ ($\mathrm{f.p.}\int_0^S\sigma^{-a}d\sigma=\frac{S^{1-a}}{1-a}$) are $\mathcal F_{\mathrm{as}}(S)$ and $\mathcal G_{\mathrm{as}}(S)$.
+\end{proof}
+
+\emph{Reference case.} At $(w,Q)=(1,(1-q)^2)$, $\tc=c'$, the statement is \ref{cts:transfer}. Its proof, Section~\ref{cts:sec}, uses the defect identity and the regularisation through \ref{ctu:common-functional} (\ref{cts:main}) and carries out the estimates of \ref{cts:edge-hankel}--\ref{cts:upper-vac} for this algebra. The rest of this section shows that, for general $(w,Q)$, every one of those estimates holds with the change recorded in the table below.
+
+\begin{proof}
+\emph{Shared setup.} \ref{cts:langer} depends only on $L(x)=\frac{2\pi}{3}x$, so $\Lambda_V,\Aopt,c_1^{\mathrm{Langer}}$ and the $c$-centred conversion (shift $c_\vac$) are unchanged. \ref{n1:L4} verifies \ref{vlo:W1}--\ref{vlo:W4} ($c'=\tc$, $p_0=m+p$, $p_K=p_e=m$, $p_u=0$, $Q_*(x)=Q(e^{-4\pi x})$), so \ref{wone:genlower} and the general-weight Mellin machinery (\ref{ft:PP}, \ref{wone:Q}, \ref{vlo:S1}--\ref{vlo:S6}, \ref{vlo:J40}--\ref{vlo:J42}, \ref{vlo:Zp}, \ref{vlo:Dp}) apply directly. Set $\mu_{\min}:=\min_\ell\mu_\ell>0$ ($:=\infty$ if $m=0$). For each descendant factor $G_{4,\mu_\ell}$ (\ref{ctu:piece4}), $\tilde f_{\mu_\ell}(t)=\log(1-e^{-4\pi\mu_\ell x(t)})=O_{\mu_\ell}((1+|t|)^{-2\mu_\ell})$ on $|\arg t|\le\frac\pi4$; rotating the $L_{\tilde f_{\mu_\ell}}(it_0)$ contour to $t=se^{i\pi/8}$ gives $|(t_0\partial_{t_0})^k L_{f_{\mu_\ell}}(it_0)|\le C_{k,\mu_\ell}(1+\log(2+t_0))(1+t_0)^{-\min(2\mu_\ell,1)}$ ($k\ge 1$: decay $t_0^{-2\mu_\ell}$ for $\mu_\ell<\frac12$, $t_0^{-1}$ for $\mu_\ell>\frac12$, with the log at $\mu_\ell=\frac12$). With $t_0\asymp e^{2\pi v}$ and $|\partial_v^k Q(e^{-4\pi F(v)})|\le C_{k,Q}e^{-4\pi\mu_{\min}v}$, this gives once for both halves
+\begin{equation}\label{ctu:piece4-decay}
+ |\partial_v^k\theta_{\mathrm{out}}^{(w,Q)}(y(v))|\le C_{k,w,Q}(1+v)e^{-\min(\pi,4\pi\mu_{\min})v}\ (k=1,2,3),\quad
+ |(\delta\phi_\delta^{(w,Q)})^{(j)}(x)|\le C_{w,Q}\min(r,1)^{1/2-j}(1+x)e^{-\min(\pi,4\pi\mu_{\min})x}\ (j=1,2).
+\end{equation}
+
+The general-weight proof uses the estimates corresponding to \ref{cts:edge-hankel}--\ref{cts:transfer} and \ref{ctl:dyadic}--\ref{ctl:freeze}, with constants depending on $(w,Q)$; the table below records the changes in the analytic argument, followed by the three non-mechanical verifications (sign changes of $c_0^*$ and $c_1^{(w,Q)}$, the order-$p$ Region-I Hankel expansion, and the vacuum cancellation).
+
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.37\textwidth}p{0.38\textwidth}@{}}
+\hline
+\textbf{Virasoro step} & \textbf{Changed $(w,Q)$ input} & \textbf{Absorption / verification}\\\hline
+\multicolumn{3}{@{}l@{}}{\emph{Lower-bound estimates}}\\
+\ref{cts:edge-hankel} & $V$, $K_a^{(w)}$, $p=w-1$ & Replaced by \ref{ctu:strip} and \eqref{ctu:V-exp}.\\
+\ref{cts:cauchy-dual} & $G_{\mathrm{outer}}^{(w,Q)}=H_3^{p/2}G_{\mathrm{outer}}^{(1,Q)}$; $a_2^{(w,Q)}$, $(4p^2-1)$ in $K_{\mathrm{edge},1}^{\varepsilon,(w,Q)}$; $Q(e^{-4\pi F(v)})/Q(e^{-4\pi x'})$ & Use the same auxiliary regulator $\widetilde M_\eta^{\lceil\tc\rceil}$ and dominated limit as in the first step of \ref{cts:cauchy-dual}; the extra weight factor has only logarithmic growth at $\pm i$. On slit/edge, $\sqrt{b_x}(-ib_x)^p\cdot b_x^{-1/2}(i/(2b_x))^p=2^{-p}$ cancels $2^{-p}$ from \eqref{ctu:V-exp}, and $|\sqrt{b_x}(-ib_x)^p|\asymp(1+v)^{p+1/2}$ cancels $(1+v)^{-p-1/2}$ in the $O(\tc^{-2})$ remainder. Step~2 uses \eqref{ctu:piece4-decay}; Steps~3--5 keep $Q_0^{(Q)}=(\sum_\ell\frac{4\pi\mu_\ell}{e^{4\pi\mu_\ell\xi_*}-1}\frac{\pi}{2\sqrt2}-\frac{\pi^2}{80})\kappa_0^2$, $\psi_\varepsilon^{(w,Q)}$ from \ref{ctu:jets}, and sign-free $v-v'=-\delta_\varepsilon^{(w,Q)}+\tc^{-1}\gamma_\varepsilon^{(w,Q)}v'+O(\tc^{-5/3}v'^2)$.\\
+\ref{ctl:dyadic} & $A_1(\tau)$ carries $\omega(i\tau)^{-p/2}$; $(2b)^p$ in \ref{vlo:W3}; non-violator $\tilde u_1(g)$ & $|A_1|+(1+|\tau|)|A_1'|\le C_w$ ($\sup_J|A_1|+\mathrm{TV}_J(A_1)\le C_w$), $|A_2|\le C_{w,Q}$; $(2b)^p$ cancels $b^{-p}$ in \eqref{vlo:stirling} and $|\omega|^{p/2}\asymp_w 1$ on $\Gamma$; near-threshold \ref{teb:bootstrap}(6), as checked below.\\
+\ref{ctl:pass2}, \ref{cts:rosc-uncond} & Sign of $c_0^*(w,Q)$; three $O(\tc^{-1})$ sources & Unshifted circle estimate, sign-free taper and $E_c$ below. The signed CFU pairing with analytic weights absorbs the $a_2^{(w,Q)}$ and order-$p$ Hankel corrections at $O_{w,Q}(\tc^{-4/3})$.\\
+\ref{cts:boas}, \ref{ctl:freeze} & $\log K_a^{(w)}$ has $(p-\frac12)\log|x|$; weight $P^{(w,Q)}(\zeta)$ & $\log K_a^{(w)}(\tc x^2/3)=\tc L(|x|)-\frac12\log\tc+(p-\frac12)\log|x|+O_w(1)$ on $|x|\ge\xi_*$ gives $-(p-\frac12)\log|x|\le\frac12\log^+|x|+C_w$ for every $p\ge 0$ (for $p=0$ it equals $\frac12\log|x|$, for $p\ge 1$ it is $\le 0$ on $|x|\ge 1$, and it is $O_w(1)$ on $[\xi_*,1]$), keeping \eqref{cts:h-growth} unchanged with exponent $(1+x)^{7/2}$. With $P^{(w,Q)}(\zeta)=\tilde w_R(v')\frac{2^{p+1}x^{p+1/2}Q(e^{-4\pi x})}{\sqrt3\,\pi\sqrt{\tc}\,\rho_U(x)}$, the relative first and second $\zeta$ derivatives are $O_{w,Q}(\zeta^{-j})$ ($j=1,2$): the extra powers of $x$ and positive finite product $Q$ have bounded logarithmic derivatives near the tip and derivatives $O_{w,Q}(x^{-j})$ at infinity. The phase and regularizer derivatives obey the same bounds by \eqref{ctu:piece4-decay} and \ref{cts:cauchy-dual}, so \ref{ctl:freeze} transfers; $P^{(w,Q)}d\zeta_0\le C\sqrt{\tc}x_0^{p+1/2}dx_0$ gives contour error $O_{w,Q}(\tc^{-9}(\log\tc)^{p+6})=O_{w,Q}(\tc^{-8})$.\\
+\ref{cts:lower-main} & One good circle and contradiction & $P_R(H)\ge\frac{K}{64L_*c_*}\tc^{-4/3}$ contradicts $P_R(H)\le C_0(w,Q)\tc^{-4/3}$ for $K$ sufficiently large, also absorbing the reference-node error.\\\hline
+\end{tabular}
+\end{center}
+
+For the upper construction use $\mathcal F_\delta^{(w,Q)}=H_3^{-p/2}\mathcal F_\delta^{(1,Q)}$ and the cutoffs \eqref{cts:cutoffs}, choosing $\nu_0$ for the fixed product and $K_\delta$ as in Section~\ref{cts:s6}.
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.37\textwidth}p{0.38\textwidth}@{}}
+\hline
+\textbf{Virasoro step} & \textbf{Changed $(w,Q)$ input} & \textbf{Absorption / verification}\\\hline
+\multicolumn{3}{@{}l@{}}{\emph{Upper-bound estimates}}\\
+\ref{cts:smooth-env} & $H_3(\zeta_D)^{-p/2}$ and $G_{4,\mu_\ell}$ in $\mathcal E_\delta^{(w,Q)}$ & $R_\delta,\Delta\phi_\delta,D_\delta$ and $W_{\mathrm{slit}}^{(w,Q)}|\mathcal F_*^{(w,Q)}(iy)|\equiv 1-y^2$ are $(w,Q)$-independent (\ref{ctu:common-functional}, \eqref{ctu:qy}), so $1<D_\delta\le1+\sqrt2<\cosh\frac\pi2$ and $\mathcal J[\mathcal F_\delta^{(w,Q)}]-c_0^*(w,Q)=O_{w,Q}(\delta^2)$ (by \eqref{cts:Jpf-lim}), giving $\mathsf B[\mathcal F_\delta^{(w,Q)}]=-\frac{\alpha_{\mathrm{tip}}}{2}\delta+O_{w,Q}(\delta^2)$. On $D_*$, $H_3(\zeta_D(b))$ is zero-free (its zeros and poles lie at $b=0$ and $\Impart b\in\mathbb Z$, and at $b=0$ they cancel since $\zeta_D(b)-(\sqrt2-1)\propto b^2$ inside $H_3$); on $|\Impart b-\frac12|\le\frac14$, $H_3(\zeta_D)^{-p/2}$, the $2p$-th power of $H_3(\zeta_D)^{-1/4}$ (whose modulus is $\asymp(1+|\Rl b|)^{-1/2}$ with bounded $(\log)'$, $(\log)''$ there, by the proof of \ref{cts:smooth-env}(2)--(3)), has modulus $\asymp_p(1+|\Rl b|)^{-p}$ and $(\log)'$, $(\log)''$ bounded by $2p$ times those; on $|\Impart v|\le\frac18$, $\Rl F(v)\ge\frac12\xi_*$ makes $\log(1-e^{-4\pi\mu_\ell F(v)})$ holomorphic and $O_{\mu_\ell}(e^{-4\pi\mu_\ell|\Rl v|})$ (normalising by the value at $\xi_*$ only adds a constant), and Schwarz reflection across $E_+$ with Cauchy's estimates as in \ref{cts:smooth-env}(2) factor $\mathcal E_\delta^{(w,Q)}(b)=(1-(1-\delta)\zeta_D(b))^{-1/2}\mathcal E_{\mathrm{sm},\delta}^{(w,Q)}(b)$ on $\{|\Impart b-\frac12|\le\frac1{16}\}$ with $|\mathcal E_{\mathrm{sm},\delta}^{(w,Q)}|\asymp(1+|v|)^{-p-1/2}e^{-2\pi|v|}$ and $|(\log\mathcal E_{\mathrm{sm},\delta}^{(w,Q)})'|+|(\log\mathcal E_{\mathrm{sm},\delta}^{(w,Q)})''|\le C_{w,Q}$. By \eqref{ctu:piece4-decay}, $|\partial_b^j\Delta\Phi_\delta^{(w,Q)}|\le C_{w,Q}$ ($j\le 2$).\\
+\ref{cts:upper-design}(1), \ref{cts:regionII-floor}(1), \ref{cts:shifted-langer}(1), \ref{cts:upper-vac}(b)--(c) & $c_1^{(w,Q)}(\delta)=-g_1-\frac\delta2$ may be negative & Handled for $a\ge 1$ and on $[\xi_*,\chi_1^{\mathrm{sh}}]$ without inverting $M_c$, and by the exact lobe--continuum comparison and finite part of \ref{ctu:tip-kernel} (details below).\\
+\ref{cts:upper-design}(2)--(3), \ref{cts:regionII-floor}(2), \ref{cts:shifted-langer}(3) & Order-$p$ Hankel $\mathcal H_w$, $\varepsilon_{H,p}(z)$, $Q$-ratio, $\nu_0(Q)$ & Region~II uses \eqref{ctu:qy} and cut loop $O_{w,Q}(\tc^{-6}e^{-3\pi(x-\xi_*)})$; Region~I uses \eqref{ctu:B0}--\eqref{ctu:Csub-wQ} below; \ref{fw:FWM} gives $g_\delta^{(w,Q)}\in\overline{\mathcal A}_{w,Q}$ and $g_{\vac}$.\\
+\ref{cts:upper-vac}, \ref{cts:transfer} & $FK_c^{(w,Q)}$, fixed-gap lobe, $G_{\mathrm{geo}}^{(w,Q)}$, $a_2^{(w,Q)}$ & Fixed-gap lobe split at $x_0=\tc^{-1}$, exact $G_{\mathrm{geo}}^{(w,Q)}\equiv G_{\mathrm{geo}}^{\mathrm{Vir}}$, and smooth $a_2^{(w,Q)}/\tc$ (below).\\\hline
+\end{tabular}
+\end{center}
+
+\emph{0. The modified dual identity (\ref{cts:cauchy-dual} for $(w,Q)$).} On the slit, \eqref{ctu:V-exp} gives $e^{\tc L(x)}x^{p+1/2}Q(e^{-4\pi x})\,dx=2^{-p}\frac{\sqrt3\,\pi}{\sqrt{\tc}}V(t(x))\bigl(1-\frac{a_2^{(w,Q)}(x)}{\tc}+O(\tc^{-2})\bigr)\,dt(x)$. On $E_+$, \ref{ctu:jets} gives $e^{-2i\psi}G_{\mathrm{outer}}^{(w,Q)}(e^{-i\psi})\,d\psi=C_0^{(w,Q)}\sqrt{b_x}(-ib_x)^pQ(e^{-4\pi F(v)})\sqrt{F'(v)}e^{i\theta_{\mathrm{out}}^{(w,Q)}(y(v))}\,dv$ with $C_0^{(w,Q)}=\frac{\pi}{4\sqrt2\,\xi_*^{w-1/2}Q(e^{-4\pi\xi_*})}$. Multiplying by $G(v+\frac i2)$ from \ref{ctu:strip}(2), the factor $\sqrt{b_x}(-ib_x)^p\cdot b_x^{-1/2}(i/(2b_x))^p=2^{-p}$ cancels $2^{-p}$ on the slit side identically, and $|\sqrt{b_x}(-ib_x)^p|\asymp(1+v)^{p+1/2}$ cancels $(1+v)^{-p-1/2}$ in the $O_{w,Q}(\tc^{-2})$ remainder, leaving $O_{w,Q}(\tc^{-3/2}\log(2/\varepsilon))$. Since $-\frac{3i(4p^2-1)}{32\pi\tc x'(v+i/2)}=-\frac{3(4p^2-1)}{16\pi\tc x'(1-2iv)}$, \eqref{cts:dual-id} holds with $Q(e^{-4\pi F(v)})/Q(e^{-4\pi x'})$ inside $K_{\mathrm{edge}}^{\varepsilon,(w,Q)}$, with $-a_2^{(w,Q)}/\tc$ in place of $-V_1/(\tc(1-e^{-4\pi x})^2)$, and with $-\frac{3(4p^2-1)}{16\pi x'\tc}K_{\mathrm{edge},1}^{\varepsilon,(w,Q)}$ in place of $+\frac{3}{16\pi x'c'}K_{\mathrm{edge},1}^\varepsilon$; these are the three $O(\tc^{-1})$ sources recorded in the table.
+
+\emph{Signed CFU and the Boas average.} For the principal edge integral put $A(x)=Q(e^{-4\pi x})$. Its normalized analytic amplitude in the cubic coordinate is
+\[
+ M_Q(s;a)=\sqrt{\frac{2\pi}{3}}\sqrt{\frac{F'(V(s;a))}{s}}\,
+ V_s(s;a)\frac{A(F(V(s;a)))}{A(x')}.
+\]
+As in \ref{cts:cauchy-dual}, $M_Q$ is even and equals one at $s^2=-a$ by the saddle identity; $A$ is holomorphic and nonzero on the fixed smaller chart. The residual odd phase after the saddle shift is divisible by $s(s^2+a)$. The regularizer differs from one by $O(\varepsilon)$ on that chart. Thus the even and odd saddle coefficients of the full amplitude satisfy the hypotheses of \ref*{P1S-fs:half-cubic} of the companion supplement~\cite{SoftEdgeSupplement}, at $\varepsilon=\tc^{-2}$. The auxiliary kernel multiplies the amplitude by $(1-2iV(s;a))^{-1}$, analytic there. The connecting-arc and nonstationary tail estimates of \ref{cts:cauchy-dual} have unchanged powers: $A(F(v))/A(x')$ and its fixed-order derivatives are bounded for $v\ge0$ and $x'$ in the chart. Hence \eqref{cts:Kedge-signed} holds with constants depending on $(w,Q)$. The Cardy coefficient $a_2^{(w,Q)}$ and $1/x'$ are analytic bounded weights on the smaller chart by \ref{ctu:weight}. Applying the signed estimates with these weights, and using the same outer-band and lobe bounds, gives the combined error in \ref{cts:rosc-uncond}(4) as $O_{w,Q}(\tc^{-4/3})$ on the selected circle. In \ref{ctl:freeze} the derivative bounds through order two follow from the table and the same inverse chart; the signed linear centre variation integrates to zero for every fixed weight. Consequently \ref{cts:lower-main} gives the left inequality in \eqref{ctu:five} without a logarithm.
+
+\emph{1. Arbitrary sign of $c_0^*(w,Q)$ and $c_1^{(w,Q)}(\delta)$.}
+\emph{Lower side:} \ref{wone:genlower}(1) gives $\tilde u_1(g)\le a_1+K_{\mathrm{bs}}\tc^{-1/3}$, while \ref*{P1S-fj:lemma}(2) of the companion supplement~\cite{SoftEdgeSupplement}, with the dictionary of \ref{cts:lower-main} and the jets \eqref{ctu:consts}, gives $u_{\mathrm{ref}}=\phi_c(a_1)=a_1-\frac{c_0^*}{c_*}\tc^{-1/3}-\gamma_0a_1\tc^{-1}+O_{w,Q}(\tc^{-4/3})$ ($\varepsilon=\tc^{-2}$) and, taking $K$ larger than twice the uniform physical reference-node error constant, the uncorrected-coordinate transfer $\tilde u_1(g)-\phi_c(a_1)\ge\frac{K}{4c_*}\tc^{-4/3}>0$ and hence $|\tilde u_1(g)-a_1|\le K_1\tc^{-1/3}$ ($K_1:=\max(K_{\mathrm{bs}},|c_0^*|/c_*+1)$). For $c_0^*(w,Q)\ge0$ (where $g$ need not violate $a_1$, and at $c_0^*=0$ the sign of $\phi_c(a_1)-a_1$ need not be fixed by the constant term), \ref{wone:Q} holds without a violator hypothesis, and \ref{teb:quant_c1_near} (the extension of \ref{teb:quant_c1} at $\alpha=0$ to tests with $|\tilde u_T-a_1|\le K_1\tc^{-1/3}$) applies to $\widetilde\Psi_V$ and $\tilde u_T=\tilde u_1(g)$: indeed $\widetilde\Psi_V(\tilde u_1(g))=0$, (Q1)--(Q2) hold, and $|\tilde u_1(g)-a_1|\le K_1\tc^{-1/3}$ was shown above; its conclusion is $\|\widetilde\Psi_V-f_*/(2L_*)\|_{C^1(\bar D(0,R_1))}\to0$ for every fixed $R_1$. Replace the violator citations as follows: \ref{wone:genlower}(1) replaces \ref{vlo:J}; \ref{teb:quant_c1_near} replaces \ref{teb:quant_c1} and \ref{rem:corL}(c), giving $|\widetilde\Psi_V'|\le C_1$ on $[a_1-1,a_1+1]$ and $\widetilde\Psi_V'\le-\frac{\Ai'(a_1)^2}{4L_*}$ on $[a_1-\eta_0,a_1+\eta_0]\supset[\phi_c(a_1),\tilde u_1(g)]$; and \ref{ctl:dyadic} applies directly at $R_J$: its proof uses the near-threshold extension \ref{teb:bootstrap}(6), with \ref{vlo:YV} and \ref{vlo:Z} giving sign-independent feedback. No unshifted-violator hypothesis is needed. For either sign, monotonicity of $\phi_c$ gives $\phi_c(a_n)<\tilde u_1(g)$, hence $f(a_n)\ge0$ for every included node. The outer-arc and first absolute moment bounds from \ref{ctl:dyadic} and \ref{wone:Q} are sign independent. The unshifted two-moment proof of \ref{ctl:pass2} therefore transfers without comparing shifted real endpoints. The weighted and unweighted contour comparisons in \ref{cts:rosc-uncond}(4) already allow either sign of $\delta_\varepsilon^{(w,Q)}$: the positive-part taper accounts for the short interval crossing the shifted tip, with the same $O(\tc^{-12})$ error.
+
+\emph{Upper side:} When $g_1(w,Q)>0$, $c_1^{(w,Q)}(\delta)=-g_1-\frac\delta2<0$, so $\delta\phi_\delta'\to-\infty$ at $\xi_*$ and $M_c$ is negative and not monotone on the tip layer $x-\xi_*\lesssim\tc^{-1}$. \ref{ctu:tip-window} replaces the steps that use $c_1>0$: only the quantiles $a\ge1$ are used, they lie at $x-\xi_*\ge c\lambda\gg\tc^{-1}$ where $M_c'>0$, $M_c''>0$, so $\chi_a^{\mathrm{sh}}$ ($a\ge 1$) and $\hat\tau'>0$ on $[x_-,x_{\mathrm{split}}]$ hold as before (with the constant written $c_1$ there renamed $c$, so that it no longer clashes with $c_1(\delta)$). On $[\xi_*,\chi_1^{\mathrm{sh}}]$ one integrates directly against $dM_c(y)$ without inverting $M_c$: by \ref{ctu:tip-window}(4), $2\int_{\xi_*}^{\chi_1^{\mathrm{sh}}}\varphi_y(b)\,dM_c=\frac32\varphi_{\xi_*}(b)+O_{w,Q}(\lambda)$ (\ref{cts:upper-design}(2)), and the tip-dipole moment $-\frac{|a_1|}{\kappa_{\mathrm{comb}}}\lambda+O_{w,Q}(\tc^{-1})$ (\ref{cts:regionII-floor}(1)) is preserved, because the sign of $s_0$ enters it only through terms $O(\lambda|s_0|+\lambda\tc^{-1/3})=O(\tc^{-1})$ (\ref{ctu:tip-kernel}(2)). In \ref{cts:shifted-langer}(1) and \ref{cts:upper-vac}(b)--(c) the exact continuum $dM_c$ starts at $\hat\sigma(\xi_*)=s_0(0)<0$, inside the Airy lobe, while the Airy kernel is regularised at $\hat\sigma=0$ and the smooth factors at $\sigma=0$ ($x=\xi_*$). \ref{ctu:tip-kernel} shows that, for either sign of $c_1(\delta)$, this leaves the form of \eqref{cts:sh-langer} (with $E_{\mathrm{sm}}=O_{C^1}(\tc^{-1})$) and the finite-part evaluation of \ref{cts:upper-vac}(b) unchanged, with the same errors.
+
+\emph{2. Order-$p$ Hankel transform, $F(v)^p$ cancellation, and $C_{\mathrm{sub}}^{\mathrm{up},(w,Q)}$.}
+Form $h_0=\mathcal E_\delta^{(w,Q)}B_D$ and $g_\delta^{(w,Q)}=\frac12(h_0-\mathcal H_wh_0)$ (\eqref{fw:e0.2}, \eqref{fw:e1.2}--\eqref{fw:e1.2a}), where
+$(\mathcal H_wh_0)(\tc x^2/3)=\frac{2\pi\tc}{3}\int_{E_+}h_0(b)(b/x)^pH_p^{(1)}(k_xb)b\,db$ ($k_x=\frac{4\pi}{3}\tc x$). Here $(1+|v|)^p$ from $(b/x)^p$ cancels $(1+|v|)^{-p}$ from $H_3^{-p/2}$; by DLMF~10.17.5~\cite{DLMF}, $H_p^{(1)}(z)=\sqrt{\frac{2}{\pi z}}e^{i(z-p\pi/2-\pi/4)}(1+\varepsilon_{H,p}(z))$ with $\varepsilon_{H,p}(z)=\frac{i(4p^2-1)}{8z}+O_p(|z|^{-2})$, exact reflection on $E_+$, and $(-i)^pb^p=(-ib)^p$.
+In Region~II ($x\ge x_{\mathrm{ov}}$ for positivity, with $x-\xi_*\ge r_{\min}>0$; keep $x_{\mathrm{split}}$ for the vacuum), \eqref{ctu:qy} matches $(|b_x|/x)^p|\mathcal F_\delta^{(w,Q)}(e^{-i\psi})|$ to $|\mathcal F_\delta^{(w,Q)}(iy)|R_\delta/|K_{\mathrm{edge}}|$, and $\frac{4\pi}{3}\tc\eta_\delta\ge 4\pi\log\tc-O(1)\gg 3\pi$ makes the vertical branch-cut loop $O_{w,Q}(\tc^{-6}e^{-3\pi(x-\xi_*)})=O_{w,Q}(\tc^{-6}x^{-p-1/2}e^{-2\pi x})$, giving \eqref{cts:SDV-upper} and \ref{cts:regionII-floor}(2).
+In Region~I ($x\in[x_-,x_{\mathrm{split}}]$), \ref{ctu:jets} gives $\mathcal F_*^{(w,Q)}(e^{-i\psi(v)})e^{3i\psi(v)}b_v^{1/2}(-ib_v/x)^p=(F(v)/x)^p\frac{4(1-y^2)}{(1+y^2)^2}\frac{\sqrt{F(v)F'(v)}}{yG_{\mathrm{outer}}^{(w,Q)}(iy)}$, so conjugating on $E_+$ and setting $v=V(s;a)$ ($x=x(a)$) yields
+\begin{equation}\label{ctu:B0}
+ B_0^{(w,Q)}(s;a)
+ :=\Bigl(\frac{F(v)}{x(a)}\Bigr)^{\!p}\frac{4(1-y^2)}{(1+y^2)^2}\frac{\sqrt{sF(v)F'(v)}}{y}\,\frac{V_s(s;a)e^{-i\psi_0^{(w,Q)}(a)s}}{G_{\mathrm{outer}}^{(w,Q)}(-iy)}.
+\end{equation}
+Since $1/G_{\mathrm{outer}}^{(w,Q)}(-iy)=e^{i\theta_{\mathrm{out}}^{(w,Q)}(y)}/W_{\mathrm{slit}}^{(w,Q)}(y)$ and $W_{\mathrm{slit}}^{(w,Q)}(y)=(F(v)/\xi_*)^p\frac{Q(e^{-4\pi F(v)})}{Q(e^{-4\pi\xi_*})}W_{\mathrm{slit}}^{(1,1)}(y)$ \eqref{ctu:moduli}, $F(v)^p$ cancels identically:
+$(F(v)/x(a))^p/W_{\mathrm{slit}}^{(w,Q)}(y)=(\xi_*/x(a))^p\frac{Q(e^{-4\pi\xi_*})}{Q(e^{-4\pi F(V(s;a))})}/W_{\mathrm{slit}}^{(1,1)}(y)$.
+The $Q$-ratio is even in $s$, real on $\R$, holomorphic and zero-free on $|s|\le s_1$, $|a|\le a_*$ (as $\Rl F(V)\ge\frac12\xi_*$), equal to $1$ at $s=0$ and to $Q(e^{-4\pi\xi_*})/Q(e^{-4\pi x(a)})$ at $s^2=-a$, while $-\delta\phi_\delta^{(w,Q)}(F(V))-\psi_\delta^{(w,Q),\mathrm{up}}(a)s=s(s^2+a)(\tilde h_0^{(w,Q)}(s^2,a)+O_{w,Q}(\delta))$. Meanwhile, the conjugated Hankel factor $H_{\mathrm{Hank},p}(s;a;\tc):=1+\overline{\varepsilon_{H,p}(k_x(\overline{V}+\frac i2))}=1-\frac{i(4p^2-1)}{8k_x(V-i/2)}+O_p(\tc^{-2})$ is holomorphic on the polydisc (since $|\Impart V|\le\frac18$) and Hermitian-symmetric ($H_{\mathrm{Hank},p}(-\bar s;a;\tc)=\overline{H_{\mathrm{Hank},p}(s;a;\tc)}$, even part $1+O_{C^3,p}(\tc^{-1})$, odd part $is\,O_{C^3,p}(\tc^{-1})$). Hence $\|B_\delta^{(w,Q),\mathrm{env}}-B_0^{(w,Q)}\|_{C^3}\le C_{w,Q}(\delta+\tc^{-1})$ with $B_{0,\mathrm{odd}}^{(w,Q)}(q;a)=(q+a)\widetilde O_0^{(w,Q)}(q;a)$; the secant division of \ref{cts:upper-design}(2) therefore gives \eqref{cts:regI-vdC} with
+\begin{equation}\label{ctu:Csub}
+ C_{\mathrm{pre}}^{(w,Q)}(x):=2\sqrt{\frac{2}{3x}}\,\tilde B_{\mathrm{even}}^{(w,Q)}(-\hat a(x);a(x)),
+ \qquad
+ C_{\mathrm{sub}}^{\mathrm{up},(w,Q)}(x):=-2\sqrt{\frac{2\pi}{3x}}\,\frac{B_{0,\mathrm{ev}}^{(w,Q)}(0;a(x))-B_{0,\mathrm{ev}}^{(w,Q)}(-a(x);a(x))}{a(x)}.
+\end{equation}
+At $s^2=-a(x)$ the $Q$-ratio is $Q(e^{-4\pi\xi_*})/Q(e^{-4\pi x})$, exactly the reciprocal of the normalised $Q$ factor in the slit modulus at $x$. Hence $C_{\mathrm{pre}}^{(w,Q)}(x)\tc^{1/3}2^{-1/3}\sqrt\pi\,v^{-1/2}$ matches $2|\mathcal F_\delta^{(w,Q)}(iy)|T_{\xi_*}^{-3/2}R_\delta(1+O_{w,Q}(\tc^{-1}+\tc^{-1/3}v^{-1}))$; since $\cos(\theta_{\mathrm{out}}^{(w,Q)}(y(V))-\psi_0^{(w,Q)}(a)s)=1$ at both $s^2=0$ and $s^2=-a$, \eqref{ctu:B0}--\eqref{ctu:Csub} yield
+\begin{equation}\label{ctu:Csub-wQ}
+ C_{\mathrm{sub}}^{\mathrm{up},(w,Q)}(x)=\Bigl(\frac{\xi_*}{x}\Bigr)^{\!w-1}C_{\mathrm{sub}}^{\mathrm{up},(1,Q)}(x),
+ \qquad
+ C_{\mathrm{sub}}^{\mathrm{up},(w,Q)}(\xi_*)=3(6\pi)^{1/3}+\frac{4\cdot 2^{5/6}(3\pi)^{1/3}}{\pi}\,\frac{A'(\xi_*)}{A(\xi_*)},
+\end{equation}
+using the exact tip secant identity $\frac{1}{4\pi}\frac{A'(\xi_*)}{A(\xi_*)}=\sum_{\ell=1}^m\frac{\mu_\ell}{e^{4\pi\mu_\ell\xi_*}-1}$ for $A(x)=Q(e^{-4\pi x})$ (and likewise $Q_0^{(Q)}=(\frac{\pi}{2\sqrt2}\frac{A'(\xi_*)}{A(\xi_*)}-\frac{\pi^2}{80})\kappa_0^2$ in \ref{cts:cauchy-dual}).
+Because $|\mathcal F_\delta^{(w,Q)}(iy)|=(\xi_*/x)^{w-1}|\mathcal F_\delta^{(1,Q)}(iy)|$, $(\xi_*/x)^{w-1}$ cancels in $q_{\mathrm{sub}}^{(w,Q)}$, giving $|q_{\mathrm{sub}}^{(w,Q)}(x)|\le C_{\mathrm{qs}}^{(Q)}(x-\xi_*)R_\delta(x)e^{-2^{2/3}\tau_{\mathrm{reg}}\kappa_{\mathrm{comb}}\hat\sigma(x)}$; fixing $\nu_0(Q)$ so $C_{\mathrm{qs}}^{(Q)}(x_{\mathrm{split}}-\xi_*)\le\frac18$ gives Region-I positivity (\ref{cts:shifted-langer}(3)).
+
+\emph{3. Vacuum expansion (\ref{cts:upper-vac}) and conclusion (\ref{cts:transfer}).}
+Put $FK_c^{(w,Q)}:=(\frac{2\sqrt2}{\pi\lambda})^{3/2}\frac{\tc^{1/2}\lambda}{\sqrt3\,\pi}(2\xi_*)^p\sqrt{\xi_*}Q(e^{-4\pi\xi_*})\asymp_{w,Q}\tc^{5/6}$. On the fixed-gap lobe $[0,x_-]$, split at $x_0:=\tc^{-1}$: on $[0,x_0]$, $V\le K_a\le(2x)^pe^{\tc L(x)}\le C_{w,Q}$ (\ref{n1:L4}(b),(d); $\tc L(x)\le\frac{2\pi}3$ there), $|h_0(t)|\le C_{w,Q}e^{-\kappa_*\tc}$ (gap deficit $U+L\le-\kappa_*$ of \ref{vlo:Gap}), and $|(\mathcal H_wh_0)(t)|\le\frac{2\pi(2\pi)^p}{p!}\int_0^\infty|h_0(s)|s^p\,ds=O_{w,Q}(e^{-c\tc})$ (the gap deficit gives $|h_0(s)|\le C_{w,Q}e^{-\kappa_*\tc}$ for $x(s)\le x_-$; $|h_0(s)|e^{\tc L(x(s))}$ is at most $C_{w,Q}\lambda^{-3/2}$ on $[x_-,x_{\mathrm{split}}]$ (\ref{ctu:tip-kernel}(1), \ref{cts:shifted-langer}(1)--(2)) and at most $C_{w,Q}$ on $[x_{\mathrm{split}},\infty)$ \eqref{cts:regII-2side}, uniformly in $\delta$; with $s^p\,ds=(\tc x^2/3)^p\frac{2\tc x}{3}\,dx$ and $L(x)=2\pi x/3$ (in particular $\int_{x_-}^\infty x^{2p+1}e^{-\tc L(x)}\,dx=O_p(e^{-\tc L(x_-)})$ for fixed $x_->0$ and $\tc\ge1$), the integral is $O_{w,Q}(\tc^{p+2}e^{-\min(\kappa_*,L(x_-))\tc})$); on $[x_0,x_-]$, $k_x|b|\ge\frac\pi3$ on $\Impart b=\frac12-h$ ($0<h\ll r_*$), where $\tc U-k_x(\frac12-h)\le-\tc L(x)-\frac{2\pi}{3}r_*h\tc$ and $V\le(2x)^pe^{\tc L(x)}$ as before, giving $O_{w,Q}(e^{-c'\tc})$. On $[x_-,\infty)$, by \eqref{ctu:V-exp}, $(x/\xi_*)^{p+1/2}Q(e^{-4\pi x})/Q(e^{-4\pi\xi_*})$ multiplies $|\mathcal F_\delta^{(w,Q)}(iy)|$ and cancels its $(w,Q)$-dependent denominator $W_{\mathrm{slit}}^{(w,Q)}$ \eqref{ctu:moduli}, identically on $[\xi_*,\infty)$, so the geometric factors agree on the band. Both have holomorphic continuations in the unshifted Langer coordinate across $\tau=0$ (the even saddle amplitude after the removable tip singularity is cancelled); uniqueness of continuation gives $G_{\mathrm{geo}}^{(w,Q)}(x)\equiv G_{\mathrm{geo}}^{\mathrm{Vir}}(x)$ on the smaller common tip window $[x_-,x_{\mathrm{split}}]$, as in \texttt{gw\_Ggeo\_eq\_virasoro} in \texttt{UpperE10GW}~\cite{airy-edge-companion} (which proves the cancellation of the thermal factor times the exact even amplitude on both sides); hence \ref{pm:tip-match} and the branch match in \ref{cts:upper-vac}(c)--(d) hold with error $O_{w,Q}(\tc^{-4/3}\log\tc)$. The smooth $a_2^{(w,Q)}(x)/\tc$ term of \eqref{ctu:V-exp} (\ref{ctu:weight}) contributes $O_{w,Q}(\tc^{-4/3})$ on $[x_{\mathrm{split}},\infty)$ (mass $O(\tc^{-1/3})$ for $h_0$; one IBP for $-\mathcal H_wh_0$) and on $[x_-,x_{\mathrm{split}}]$ (frozen $a_2^{(w,Q)}(\xi_*)/\tc$ times signed integral $O(\tc^{-1/3})$ plus $O(\tc^{-5/3}(1+|\hat\sigma|))$ against $|W_D^{\mathrm{tip}}|$, and $L^1$ mass $O(\tc^{-1/3})$ for $-\mathcal H_wh_0$). Thus $(FK_c^{(w,Q)}C_*)^{-1}V_c^{\mathrm{tot}}(d)=-d+\frac{\tc^{-1/3}}{c_*}\mathsf B[\mathcal F_\delta^{(w,Q)}]+O_{w,Q}(\tc^{-4/3}\log\tc)$; setting $d=\frac{\tc^{-1/3}}{c_*}\mathsf B[\mathcal F_\delta^{(w,Q)}]+K_+\tc^{-4/3}\log\tc$ makes $g_\delta^{(w,Q)}\in\overline{\mathcal A}_{w,Q}$ feasible at $t_*$ exactly as in \ref{cts:transfer}, because $c_*d\tc^{1/3}-\alpha_{\mathrm{tip}}c_1^{(w,Q)}(\delta)=\mathcal J[\mathcal F_\delta^{(w,Q)}]+c_*K_+\tc^{-1}\log\tc=c_0^*(w,Q)+c_*K_+\tc^{-1}\log\tc+O_{w,Q}(\delta^2)$ (with $\delta=K_\delta\tc^{-1}\log\tc$, so the $O(\delta^2)$ is $O(\tc^{-2}\log^2\tc)$); this proves the right inequality of \eqref{ctu:five}.
+\end{proof}
+
+\begin{remarkx}[scope and sharpening]{Remark}\label{ctu:scope}
+(1) The bump-free detuning cancellation \eqref{ctu:qy} relies on the shifted quantiles of $M_c$; fixed designs for duality and rigidity at $w>1$ (\ref{wone:clark}(a)) keep $\operatorname{sech}^2$ and the bump of \ref{fw:sec}, since unshifted sites lose $e^{\Rl\Delta\Phi_{\delta_1}^{(w,Q)}}$.
+(2) \ref{ctu:main} gives remainders $-O_{w,Q}(\tc^{-1})$ below and $+O_{w,Q}(\tc^{-1}\log\tc)$ above for every fixed $(w,Q)$ under $(H_w)$ (effective in principle via \ref{wone:genlower} and \ref{teb:quant_c1}, stopping at the Virasoro barrier \ref{cts:next}).
+(3) The only quantities that depend on $(w,Q)$ beyond $(w,Q,c_\vac)$ are the two jets $g_1,g_3$ of one explicit outer function; non-polynomial $Q$ (e.g.\ unflavoured $\mathcal N=(2,2)$) lie outside $(H_w)$ and are not covered.
+\end{remarkx}

@@ -1,0 +1,21 @@
+=== two-level stability, multi-point regimes, atom weight ===
+(1) u1= -2.0: kappa_2=1.25347282 trial slope=1.25347866 rel.err 4.7e-06  g_alpha'(u1)=3.072e-01 > 0
+(1) u1= -1.0: kappa_2=1.41544599 trial slope=1.41544900 rel.err 2.1e-06  g_alpha'(u1)=1.280e-01 > 0
+(1) u1=  0.0: kappa_2=1.34209022 trial slope=1.34209232 rel.err 1.6e-06  g_alpha'(u1)=7.677e-03 > 0
+(1) u1=  2.0: kappa_2=1.26804409 trial slope=1.26804583 rel.err 1.4e-06  g_alpha'(u1)=7.358e-06 > 0
+(1) decoupling: kappa_2(25) = 1.22094687, 1/(2 L_*) = 1.21802300 (L_* = 0.4105012779)
+(2) w_min(u1) K(u1,u1) (= w_min / Clark weight):
+    u1= -2.33811  z_2= -4.08795  ratio=0.999999
+    u1= -2.00000  z_2= -3.76935  ratio=0.868447
+    u1= -1.00000  z_2= -3.24235  ratio=0.722304
+    u1=  0.00000  z_2= -3.02800  ratio=0.661948
+    u1=  1.50000  z_2= -2.87251  ratio=0.615976
+    u1=  3.00000  z_2= -2.78791  ratio=0.590784
+    u1= 10.00000  z_2= -2.62896  ratio=0.545972
+    u1= 20.00000  z_2= -2.55249  ratio=0.527420
+(3) regime I  (u1=1.0, u2=0.0): u_3* = z_2(alpha(u_2)) = -3.028002, g_alpha(u2)(u1) = 5.937e-04 > 0
+(3) regime I  (u1=0.5, u2=-1.0): u_3* = z_2(alpha(u_2)) = -3.242352, g_alpha(u2)(u1) = 8.659e-03 > 0
+(3) regime I  (u1=0.0, u2=-2.0): u_3* = z_2(alpha(u_2)) = -3.769355, g_alpha(u2)(u1) = 2.368e-02 > 0
+(3) regime II: equality cone {c_1 g_0 + c_2 f_*: 0 <= c_2 <= c_1/(u_1 - a_2)} (u_1 = -0.5): positivity on (-inf,a_2] and f(u_1) >= 0 iff in cone: True
+(3) regime III (u1=0, u2=-2.6): z_2(alpha(u1)) = -3.02800 < u_2 < a_1; z_1(beta) = 12.783 > u1; bracket z_3(beta_2(u_2)) = -4.34040 <= u_3* <= -3.02800; g^(2,3)(u1) = 6.588e-03 > 0
+ALL CHECKS PASSED

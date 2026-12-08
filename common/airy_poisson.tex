@@ -1,0 +1,581 @@
+\ifdefined\cftPaperLayout\subsection{Airy--Poisson summation}\label{ap:sec}\else\section{Airy Poisson summation and Airy sign uncertainty}\fi
+
+\emergencystretch=3em
+
+This part proves that, for functions with the growth of the Airy weight, the integral over the real line equals a weighted sum over the zeros of $\Ai$, and derives from it the sign-uncertainty principle at the first node. The method is to integrate $f\operatorname{Bi}/\Ai$ over a large circle. The poles are the Airy zeros, with residues $-f(a_n)/(\pi\Ai'(a_n)^2)$, and the combinations $\operatorname{Bi}\mp i\Ai$ give an exact formula for the difference between the sum over zeros and the integral over a segment (\ref{ap:thmD}, \S\ref{ap:s:defect}). For a function that is integrable on the band $(-\infty,0]$ the remaining arc term tends to zero. This is proved by unfolding the slit plane to a half plane by $u=-z^2$, which turns the arc term into a Hardy-space estimate (\ref{ap:lemU}, \ref{ap:lemH} and \ref{ap:lemFR}) and gives the quadrature formula, \ref{ap:thmQ} (\S\ref{ap:s:quad}). \ref{ap:thmB} (\S\ref{ap:s:onenode}) is the consequence used for the leading threshold coefficient: a function that is nonnegative to the left of a point $u_1$ and has nonpositive integral forces $u_1\le a_1$, with an explicit extremal.
+
+Throughout, $a_1>a_2>\cdots$ are the zeros of $\Ai$ (all real, negative and simple), $\omega:=e^{2\pi i/3}$, and powers are principal. The band is $u<0$ and the lobe is $u>0$. The Airy weight is $e(u):=\exp(-\tfrac43\operatorname{Re}u^{3/2})$: it equals $1$ on the band and decays on the lobe, and $e(u)^{1/2}$ is the size of $\Ai(u)$ up to the factor $|u|^{-1/4}$ (\ref{ap:E1}). For $\tau\ge0$ let $\Phi_\tau(u):=\Ai(k(u+\tau))$ with $k:=2^{2/3}$; these translates have the same weight $e$ because $k^{3/2}=2$, and appear only in remarks. For $f$ holomorphic near $[-r,r]$ put
+$I_r(f):=\int_{-r}^{r}f$ and $P_r(f):=\sum_{|a_n|<r}f(a_n)/\Ai'(a_n)^2$.
+
+The function classes are as follows. For $N\in\R$, $\mathcal G_N$ is the set of real entire $f$ with $|f(u)|\le C(1+|u|)^Ne(u)$ on $\C$ and $f\in L^1(\R)$, and $\mathcal G:=\bigcup_N\mathcal G_N$ (this equals $\mathcal G_{1/2}$ by \ref{ap:thmQ}(2)). The \emph{quadrature class} $\mathcal Q$ is the set of $f\in\mathcal G$ with
+\begin{equation}\label{eq:Q}
+\int_\R f(u)\,du=\sum_n\frac{f(a_n)}{\Ai'(a_n)^2}\qquad\text{(absolutely convergent).}
+\end{equation}
+\ref{ap:thmQ}(4) shows $\mathcal Q=\mathcal G$.
+
+\cftAirySubheading[ap:s:inputs]{Standard inputs}
+
+The proofs use four elementary facts about $\Ai$ and the weight $e$. They follow from the uniform asymptotics of $\Ai$ (DLMF 9.7~\cite{DLMF}).
+
+\begin{result}[growth of $\Ai$]{Lemma}\label{ap:E1}
+For all $x\in\C$, $|\Ai(x)|\le C(1+|x|)^{-1/4}\exp(-\tfrac23\operatorname{Re}x^{3/2})$.
+\end{result}
+\begin{proof}
+Use DLMF 9.7.5 on $|\operatorname{ph}x|\le 5\pi/6$ and 9.7.9 on the rest, together with continuity on compact sets.
+\end{proof}
+
+\begin{result}[good circles for $\Ai$]{Lemma}\label{ap:E2}
+There are an absolute constant $c>0$ and $R_0$ such that every interval $[R,R+1]$ with $R\ge R_0$ contains a radius $r$ such that $\Ai$ has no zero on $|u|=r$ and
+$|\Ai(u)|\ge c(1+|u|)^{-1/4}e(u)^{1/2}$ on $|u|=r$. Such a radius is called \emph{good}. More precisely, every $r\ge R_0$ with $|\sin(\tfrac23r^{3/2}+\tfrac\pi4)|\ge\tfrac1{\sqrt2}$ is good.
+\end{result}
+\begin{proof}
+This is \ref{gt:1.0p} for $P=1$, $Q=0$. In outline: for $|\arg u|\le\pi-\varepsilon$, $\Ai(u)\sim e^{-\frac23u^{3/2}}/(2\sqrt\pi\,u^{1/4})$, and near the negative axis $\Ai(-re^{i\theta})$ is a sum of two exponentials; a radius with $|\sin(\tfrac23r^{3/2}+\tfrac\pi4)|\ge\tfrac1{\sqrt2}$ avoids the zeros there (the set of \ref{gt:1.0p}(1)), and every interval $[R,R+1]$ with $R$ large contains such a radius because $\tfrac{d}{dr}\bigl(\tfrac23r^{3/2}\bigr)=\sqrt r$.
+\end{proof}
+
+\begin{result}[the weight under translation]{Lemma}\label{ap:E3}
+For $\tau\ge 0$ and $u$ in the closed upper half plane, $\operatorname{Re}(u+\tau)^{3/2}\ge\operatorname{Re} u^{3/2}+\tfrac32\tau\operatorname{Re} u^{1/2}$. Hence, for all $u\in\C$,
+$e(u+\tau)\le e(u)\exp(-2\tau\operatorname{Re}\sqrt u)$.
+\end{result}
+\begin{proof}
+We have $\tfrac{d}{ds}\operatorname{Re}(u+s)^{3/2}=\tfrac32\operatorname{Re}(u+s)^{1/2}$, so it suffices to show that $s\mapsto\operatorname{Re}\sqrt{u+s}$ is nondecreasing for $s\ge 0$. Write $\sqrt u=x+iy$ with $x,y\ge 0$ and $A:=x^2-y^2+s$, $B:=2xy$, so that $u+s=A+iB$. Then $\operatorname{Re}\sqrt{u+s}=\bigl((\sqrt{A^2+B^2}+A)/2\bigr)^{1/2}$ is nondecreasing in $A$, hence in $s$, because $\tfrac{d}{dA}(\sqrt{A^2+B^2}+A)\ge 0$. For $u$ in the lower half plane, apply this to $\bar u$ and use $e(\bar u)=e(u)$ and $\operatorname{Re}\sqrt{\bar u}=\operatorname{Re}\sqrt u$.
+\end{proof}
+
+\begin{result}[Airy translates]{Corollary}\label{ap:E4}
+For $\tau\ge 0$ and $u\in\C$, $|\Phi_\tau(u)|\le C(1+\tau)^{1/4}(1+|u|)^{-1/4}e(u)\exp(-2\tau\operatorname{Re}\sqrt u)$.
+\end{result}
+\begin{proof}
+Apply \ref{ap:E1} to $x=k(u+\tau)$, using $k^{3/2}=2$ (so that the exponential is $e(u+\tau)$) and $1+k|u+\tau|\ge 1+|u+\tau|\ge(1+|u|)/(1+\tau)$; then apply \ref{ap:E3}.
+\end{proof}
+
+\cftAirySubheading[ap:s:defect]{The defect formula}
+
+Since $\Ai\operatorname{Bi}'-\Ai'\operatorname{Bi}=1/\pi$, we have $\operatorname{Bi}(a_n)=-1/(\pi\Ai'(a_n))$ and therefore $\operatorname{Res}_{a_n}(\operatorname{Bi}/\Ai)=-1/(\pi\Ai'(a_n)^2)$: these residues are the weights of the quadrature. The quotient $\operatorname{Bi}/\Ai$ itself cannot be integrated against $\Phi_\tau$ over a large circle, because in the sector $\pi/3<|\arg u|<\pi$ it tends to $\pm i$ while $\Phi_\tau$ grows like $e^{(4/3)|\operatorname{Re}u^{3/2}|}$. One uses instead the two combinations
+$R_+:=(\operatorname{Bi}-i\Ai)/\Ai=-2i e^{i\pi/3}\Ai(\bar\omega u)/\Ai(u)$ on the upper half plane and $R_-:=(\operatorname{Bi}+i\Ai)/\Ai=2i e^{-i\pi/3}\Ai(\omega u)/\Ai(u)$ on the lower half plane, which are of size $1/e(u)$ on good circles. This gives the exact defect formula of \ref{ap:thmD}. For $\Phi_\tau$ with $\tau>0$, which is not integrable on the band, that formula and \ref{ap:E4} bound the defect only by $O(r^{1/4}/\tau)$; this is why the class $\mathcal G$ requires integrability on the band.
+
+\begin{result}[exact defect formula]{Theorem}\label{ap:thmD}\label{thm:airy-defect}
+Let $r$ be a radius with no zero of $\Ai$ on $|u|=r$ and $f$ holomorphic on a neighbourhood of the closed disc $|u|\le r$ (for example $f$ entire). Then
+\begin{equation}
+\begin{gathered}
+P_r(f)=I_r(f)+\tfrac i2(A_++A_-),\\
+A_+:=\int_{\text{upper semicircle},\ r\to-r} fR_+\,du,\qquad A_-:=\int_{\text{lower semicircle},\ -r\to r} fR_-\,du.
+\end{gathered}
+\end{equation}
+If $r$ is good (\ref{ap:E2}), $|R_+(u)|\le C_0/e(u)$ on the closed upper semicircle of $|u|=r$, and $|R_-(u)|\le C_0/e(u)$ on the closed lower semicircle, with $C_0$ depending only on the constant $c$ in the definition of a good radius (its value is not used below), so
+\begin{equation}
+|P_r(f)-I_r(f)|\le\tfrac{C_0}{2}\oint_{|u|=r}|f|/e\,|du|.
+\end{equation}
+\end{result}
+
+\begin{proof}
+$g:=f\cdot\operatorname{Bi}/\Ai$ is meromorphic with at most simple poles at the $a_n$ and
+\begin{equation}\operatorname{Res}_{a_n}g=f(a_n)\operatorname{Bi}(a_n)/\Ai'(a_n)=-f(a_n)/(\pi\Ai'(a_n)^2),\end{equation}
+so $\oint_{|u|=r}g\,du=-2i P_r(f)$. Write $\operatorname{Bi}/\Ai=R_++i=R_--i$. On the upper semicircle $g=fR_++if$, on the lower $g=fR_--if$. Cauchy for $f$ on the two half discs gives $\int_{\text{upper},\,r\to-r}f=-I_r$ and $\int_{\text{lower},\,-r\to r}f=+I_r$. Hence
+$-2iP_r=A_++A_--2iI_r$. For the bound: $|R_+|=2|\Ai(\bar\omega u)|/|\Ai(u)|$; for $\arg u\in[0,\pi]$, $\arg(\bar\omega u)\in[-2\pi/3,\pi/3]$ and
+$(\bar\omega u)^{3/2}=-u^{3/2}$, so \ref{ap:E1} gives $|\Ai(\bar\omega u)|\le Cr^{-1/4}e^{(2/3)\operatorname{Re} u^{3/2}}$, and \ref{ap:E2} bounds $|\Ai(u)|$ from below. Same for $R_-$ with $\omega u$.
+The two connection formulas $\Ai(z)\pm i\operatorname{Bi}(z)=2e^{\pm i\pi/3}\Ai(z e^{\mp 2\pi i/3})$ are DLMF 9.2.11.
+\end{proof}
+
+\begin{result}[the case $N<-1$]{Corollary}\label{ap:corD1}
+$\mathcal G_N\subset\mathcal Q$ for every $N<-1$: the case $N<-1$ of \ref{ap:thmQ}, where the circle bound $|f|/e\le Cr^N$ on good circles and \ref{ap:thmD} already suffice (the majorant $\sum |a_n|^N/\Ai'(a_n)^2\asymp\sum n^{(2N-1)/3}$ converges iff $N<-1$).
+\end{result}
+
+\cftAirySubheading[ap:s:quad]{Quadrature on the Airy class}
+
+Unfolding the slit plane $\C\setminus(-\infty,0]$ to the upper half plane by $u=-z^2$ makes the band $(-\infty,0]$ the entire real boundary and moves the lobe $(0,\infty)$ into the interior (the imaginary axis), where the Fej\'er--Riesz inequality bounds every circle integral in terms of the band $L^1$ norm alone. Write $\mathbb H=\{\operatorname{Im} z>0\}$, $\|f\|_b:=\int_{-\infty}^0|f(u)|\,du$ and $\psi:=|f|/e$. For $f\in\mathcal G_N$ put
+\begin{equation}
+G(z):=z\,f(-z^2)\exp\bigl(\tfrac43 i z^3\bigr),\quad z\in\C\ (\text{entire}),\qquad g:=G|_\R.
+\end{equation}
+
+\begin{result}[unfolding]{Lemma}\label{ap:lemU}
+For $z\in\mathbb H$ and $u=-z^2$: the principal square root is $\sqrt u=-iz$ and $u^{3/2}=(-iz)^3=iz^3$; since $\operatorname{Re}u^{3/2}=0$ on both sides of the cut, the identities below extend to $\overline{\mathbb H}$ by continuity. Hence
+
+(a) $|\exp(\tfrac43 iz^3)|=\exp(\tfrac43\operatorname{Re} u^{3/2})=1/e(u)$, so $|G(z)|=|z|\psi(u)$, and $|G(z)|\le C|z|(1+|z|^2)^N$ on $\overline{\mathbb H}$: polynomial growth;
+
+(b) on $\R$: $|G(x)|=|x||f(-x^2)|$, so $\int_\R|g|=2\int_0^\infty x|f(-x^2)|\,dx=\|f\|_b<\infty$;
+
+(c) $z\mapsto -z^2$ maps the open semicircle $S_a:=\{|z|=a,\ \operatorname{Im} z>0\}$ bijectively onto $\{|u|=a^2\}\setminus\{-a^2\}$ ($\arg u=2\arg z-\pi$), $|du|=2|z|\,|dz|$, hence
+$\oint_{|u|=a^2}\psi\,|du|=2\int_{S_a}|G|\,|dz|$ (both the upper and the lower half of the $u$-circle are covered by the one semicircle $S_a$);
+
+(d) the reflection $z\mapsto-\bar z$ ($u\mapsto\bar u$) preserves $|G|$, and for $w$ in the lower half plane $|G(w)|=|G(\bar w)|\exp((8/3)\operatorname{Im}\bar w^3)\le|G(\bar w)|\exp(8(\operatorname{Re} w)^2|\operatorname{Im} w|)$.
+
+\end{result}
+\begin{proof}
+$(-iz)^2=-z^2$ and $\operatorname{Re}(-iz)=\operatorname{Im} z\ge 0$, so $-iz$ is the principal root. (a)–(c) are then direct. For (d): $f(-\bar w^2)=\overline{f(-w^2)}$, so $|G(\bar w)|=|w||f(-w^2)|\exp(-(4/3)\operatorname{Im}\bar w^3)$ and
+$|G(w)|=|w||f(-w^2)|\exp(-(4/3)\operatorname{Im} w^3)$ with $\operatorname{Im} w^3=-\operatorname{Im}\bar w^3$.
+\end{proof}
+
+\begin{result}[Hardy space]{Lemma}\label{ap:lemH}
+Let $G$ be analytic in $\mathbb H$, continuous on $\overline{\mathbb H}$, $|G(z)|\le C(1+|z|)^M$, and $g=G|_\R\in L^1(\R)$. Then for every $z=x+iy\in\mathbb H$
+\begin{equation}
+\begin{gathered}
+G(z)=\int_\R P_z(t)g(t)\,dt\quad(P_z(t)=y/(\pi|t-z|^2)),\qquad |G(z)|\le\frac{\|g\|_1}{\pi y},\\
+\int_\R|G(x+iy)|\,dx\le\|g\|_1,\qquad \int_\R g=0.
+\end{gathered}
+\end{equation}
+\end{result}
+\begin{proof}
+Fix an integer $m\ge\max(0,M+2)$ and put $G_\varepsilon(z):=G(z)(1-i\varepsilon z)^{-m}$, $\varepsilon>0$. For $z\in\overline{\mathbb H}$, $|1-i\varepsilon z|^2=(1+\varepsilon y)^2+\varepsilon^2x^2\ge 1+\varepsilon^2|z|^2\ge(1+\varepsilon|z|)^2/2$ and $|1-i\varepsilon t|\ge 1$ on $\R$, so
+$G_\varepsilon$ is analytic in $\mathbb H$, continuous on $\overline{\mathbb H}$, $|G_\varepsilon(z)|\le C_\varepsilon(1+|z|)^{-2}$ and $|G_\varepsilon(t)|\le|g(t)|$. Cauchy's formula on the half discs of radius $R\to\infty$ (the arc contributes $\le C_\varepsilon R^{-1}/(R-|z|)\to 0$),
+applied at $z$ and at $\bar z$ (where it gives $0$), yields $G_\varepsilon(z)=\int P_z(t)G_\varepsilon(t)\,dt$. Since $\int P_{x+iy}(t)\,dx=1$, $\int|G_\varepsilon(x+iy)|\,dx\le\int|G_\varepsilon(t)|\,dt\le\|g\|_1$.
+Let $\varepsilon\to 0$: $G_\varepsilon\to G$ pointwise, Fatou gives the second claim, dominated convergence ($|G_\varepsilon(t)|\le|g(t)|$) the first, and $P_z\le 1/(\pi y)$ the third.
+Finally, the Cauchy integral at $\bar z=-iy$ gives $0=\int g(t)/(t+iy)\,dt$ for all $y>0$ (the same limit); multiplying by $y$ and letting $y\to\infty$ (dominated, $|y/(t+iy)|\le 1$) gives $\int g=0$.
+\end{proof}
+
+\begin{result}[from Hardy control to the Airy class]{Lemma}\label{ap:lemHp}
+Let $s\ge0$, let $f$ be real entire, and suppose
+\begin{equation}
+ G(z)=z f(-z^2)\exp\bigl(i(\tfrac43 z^3+2sz)\bigr),
+ \qquad \sup_{y>0}\int_\R|G(x+iy)|\,dx\le B .
+\end{equation}
+Then $|f(u+s)|\le C_s B(1+|u|)^{1/2}e(u)$ on $\C$.
+In particular, if $f\in L^1(\R)$ then $f(\cdot+s)\in\mathcal G_{1/2}$.
+\end{result}
+
+\begin{proof}
+For $|z|\ge1$ in the closed upper half-plane, take a disc centered
+at $z$ of radius $r=(4(1+|z|^2))^{-1}$. At points $w$ in its lower
+half-plane portion, reality of $f$ gives
+$|G(w)|=|G(\bar w)|\exp(2\operatorname{Im}(\frac43\bar w^3+2s\bar w))$.
+The last factor is bounded by $C_s$ since $|\operatorname{Im} w|\le r$
+and $|\operatorname{Re} w|\le |z|+r$. The upper portion of the disc
+lies in a strip of height at most $2r$, and the reflected lower
+portion lies in $0\le\operatorname{Im} w\le r$. Thus the area mean-value
+inequality gives $|G(z)|\le C_s B/r$. Divide by $|z|$ and put
+$v=-z^2$ to obtain
+\begin{equation}
+ |f(v)|\le C_sB(1+|v|)^{1/2}
+       \exp\bigl(-\tfrac43\operatorname{Re}v^{3/2}
+                   +2s\operatorname{Re}\sqrt v\bigr).
+\end{equation}
+The estimate extends to $|v|\le1$ by the maximum modulus principle,
+after adjusting $C_s$. For $|u|>2s+1$, the exponent at $v=u+s$
+differs from $-\frac43\operatorname{Re}u^{3/2}$ by
+$O_s(|u|^{-1/2})$, by Taylor expansion on either side of the cut.
+The compact remainder is bounded, which proves the claim.
+\end{proof}
+
+\begin{result}[arc bound]{Lemma}\label{ap:lemFR}
+Under the hypotheses of \ref{ap:lemH}, for every $a>0$,
+\begin{equation}
+\int_{S_a}|G|\,|dz|\le\tfrac12\|g\|_1,\qquad \int_{S_a}|G|\,|dz|\to 0\ \text{as } a\to\infty\ \text{(along every sequence)}.
+\end{equation}
+\end{result}
+\begin{proof}
+(1) \emph{A decaying $h$.} Let $h$ be analytic in $\mathbb H$, continuous on $\overline{\mathbb H}$, $|h(\tau)|\le C(1+|\tau|)^{-2}$. Let $\varphi_a(w):=a(w+i)/(1+iw)$. It is a Möbius map with $\varphi_a(0)=ia$, $\varphi_a(\pm1)=\pm a$, $\varphi_a(-i)=0$, pole at $w=i$;
+hence it maps $\mathbb D$ onto $\mathbb H$, $\partial\mathbb D\setminus\{i\}$ onto $\R$, and, since $|1+ix|=|x+i|$ for real $x$, $(-1,1)$ onto $S_a$ ($|\varphi_a(x)|=a$). Also $\varphi_a'=2a/(1+iw)^2$, $|1+iw|=|w-i|$, $|\varphi_a(w)|=a|w+i|/|w-i|$.
+Put $g_a:=(h\circ\varphi_a)\varphi_a'$. Then $|g_a(w)|\le 2aC|w-i|^{-2}(1+a|w+i|/|w-i|)^{-2}\le 2aC(|w-i|+a|w+i|)^{-2}\le 2aC/(4\min(1,a)^2)$, since $|w-i|+|w+i|\ge 2$. So $g_a\in H^\infty(\mathbb D)\subset H^1(\mathbb D)$, continuous on $\overline{\mathbb D}\setminus\{i\}$.
+The Fejér--Riesz inequality (\ifdefined\cftHasPaperI\cite[Theorem~3.13]{Duren1970}\else Duren, \emph{Theory of $H^p$ Spaces}, Theorem~3.13\fi), $\int_{-1}^1|g_a(x)|\,dx\le\tfrac12\int_{-\pi}^{\pi}|g_a(e^{i\theta})|\,d\theta$, becomes, by the change of variable $\tau=\varphi_a(w)$ on both sides,
+\begin{equation}
+\int_{S_a}|h|\,|d\tau|\le\tfrac12\int_\R|h(t)|\,dt.\label{eq:FR}
+\end{equation}
+(2) \emph{General $G$.} Choose an integer $K\ge\max(0,M+2)$ and put $h_\delta:=G(1-i\delta\tau)^{-K}$, $\delta>0$. As in \ref{ap:lemH}, $|h_\delta|\le C_\delta(1+|\tau|)^{-2}$ on $\overline{\mathbb H}$ and $|h_\delta|\le|G|$ on $\R$, so \eqref{eq:FR} holds for $h_\delta$ and for $h_\delta-h_\eta$ (also of this type).
+Letting $\delta\to 0$ ($h_\delta\to G$ uniformly on the compact $S_a$, and dominated convergence on $\R$, $|h_\delta-h_\eta|\le 2|g|$): $\int_{S_a}|G|\le\tfrac12\|g\|_1$ and $\int_{S_a}|G-h_\eta|\le\tfrac12\|g-h_\eta|_\R\|_1$.
+Hence $\int_{S_a}|G|\le\tfrac12\|g-h_\eta|_\R\|_1+\int_{S_a}|h_\eta|\le\tfrac12\|g-h_\eta|_\R\|_1+C_\eta\pi a(1+a)^{-2}\le\tfrac12\|g-h_\eta|_\R\|_1+C_\eta\pi/a$. Let $a\to\infty$ and then $\eta\to 0$ ($\|g-h_\eta|_\R\|_1\to 0$ by dominated convergence).
+\end{proof}
+
+\begin{result}[quadrature on the Airy class]{Theorem}\label{ap:thmQ}\label{thm:airy-quadrature}
+Let $N\in\R$ and $f\in\mathcal G_N$ (real entire, $|f|\le C(1+|u|)^N e(u)$, $f\in L^1(\R)$). Then
+\begin{enumerate}
+\item \emph{(arc)} $\oint_{|u|=\rho}(|f|/e)\,|du|\le\|f\|_b$ for every $\rho>0$, and $\to 0$ as $\rho\to\infty$. Hence $|P_r(f)-I_r(f)|\le\tfrac{C_0}{2}\|f\|_b$ at every good radius and $\to 0$ along every good sequence $r\to\infty$ (\ref{ap:thmD}).
+\item \emph{(pointwise bound)} $\psi(u)\le\|f\|_b/(4\pi|u|^{1/2}\operatorname{Re}\sqrt u)$ on $\C\setminus(-\infty,0]$ (sharp constant for unrestricted $H^1$ evaluation, by the factorization $H^1=H^2\cdot H^2$; the Poisson bound of \ref{ap:lemH} gives the weaker constant $\pi$, which suffices below), and $\psi(u)\le C_1\|f\|_b|u|^{1/2}$ for $|u|\ge 1$ ($C_1$ absolute). In particular $f\in\mathcal G_{1/2}$ (any $N$), with the gain
+$\psi\le C\|f\|_b/|u|$ on $|\arg u|\le 2\pi/3$; so $\bigcup_N\mathcal G_N=\mathcal G_{1/2}$.
+\item \emph{(sampling inequality)} $\sum_n|f(a_n)|/\Ai'(a_n)^2\le C_{PP}\|f\|_b$, $C_{PP}$ absolute.
+More generally, for a strictly decreasing sequence $t_n\to-\infty$,
+assume that, for some $X_0\ge1$, the positive weights satisfy
+$\omega_n\le B|t_n|^{-1/2}$ whenever $|t_n|\ge X_0$, and
+$t_n-t_{n+1}\ge b|t_n|^{-1/2}$ whenever both consecutive
+samples lie in $(-\infty,-X_0]$ or both in $[X_0,\infty)$,
+where $b,B>0$. Then
+\begin{equation}\label{eq:airy-sampling-general}
+ \sum_n\omega_n|f(t_n)|\le C\|f\|_b.
+\end{equation}
+The constant $C$ depends only on $b,B,X_0$ and the sum of the
+weights of the samples with $|t_n|<X_0$. In particular the usual
+two-sided spacing hypothesis on the negative tail, with finitely
+many fixed exceptional samples, suffices. No upper spacing bound
+is needed.
+\item \emph{(quadrature)} $\int_\R f=\sum_n f(a_n)/\Ai'(a_n)^2$, absolutely convergent: $\mathcal G_N\subset\mathcal Q$ for every $N\in\R$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) By \ref{ap:lemU}, $G$ is entire with polynomial growth on $\overline{\mathbb H}$ and $g\in L^1$; \ref{ap:lemFR} and \ref{ap:lemU}(c) give $\oint\psi\,|du|=2\int_{S_{\sqrt\rho}}|G|\,|dz|\le\|g\|_1=\|f\|_b$ and $\to 0$. \ref{ap:thmD} bounds $|P_r-I_r|$ by $(C_0/2)\oint\psi\,|du|$.
+
+(2) \ref{ap:lemH} gives $G\in H^1(\mathbb H)$ with $\|G\|_{H^1}\le\|g\|_1=\|f\|_b$. The standard $H^1=H^2\cdot H^2$ factorization, $G=G_1G_2$ with $\|G_1\|_2\|G_2\|_2=\|G\|_{H^1}$, and the $H^2$ evaluation bound $|G_j(z)|^2\le\|G_j\|_2^2/(4\pi\operatorname{Im}z)$ give $|G(z)|\le\|f\|_b/(4\pi\operatorname{Im}z)$. Since $\operatorname{Im} z=\operatorname{Re}\sqrt u$, $|z|=|u|^{1/2}$ and $\psi=|G|/|z|$, this gives the pointwise bound in (2) with the sharp unrestricted $H^1$ evaluation constant. For $|z|\ge 1$ let $\rho=1/(4|z|^2)$. By subharmonicity, $|G(z)|\le(\pi\rho^2)^{-1}\int_{D(z,\rho)}|G|\,dA$. By \ref{ap:lemU}(d) the part of the disc in the lower half plane is bounded by
+$e^{8(|z|+\rho)^2\rho}\le e^4$ times the values at the reflected points (which lie in the strip $0<\operatorname{Im}<\rho$), and by \ref{ap:lemH} the integral of $|G|$ over a strip of height $2\rho$ is $\le 2\rho\|g\|_1$ ($\int|G(x+iy)|\,dx\le\|g\|_1$ for every $y$).
+So $|G(z)|\le(1+e^4)\cdot 2\rho\|g\|_1/(\pi\rho^2)=C|z|^2\|g\|_1$, i.e. $\psi\le C_1|u|^{1/2}\|f\|_b$; the same bound holds at real $z$ (limit). On $|\arg u|\le 2\pi/3$, $\operatorname{Re}\sqrt u\ge|u|^{1/2}/2$.
+
+(3) For the Airy nodes the spacing and weight hypotheses follow from
+the Airy asymptotics (DLMF 9.9.6--9.9.7, 9.9.18 and 9.9.20).
+In particular $\Ai'(a_n)^2\asymp\sqrt{|a_n|}$.
+First consider the negative tail $t_n\le-X_0$, writing
+$z_n:=\sqrt{|t_n|}\ge1$. The lower spacing bound gives
+\[
+ z_{n+1}-z_n\ge\sqrt{z_n^2+b/z_n}-z_n
+ =\frac{b}{z_n^2(\sqrt{1+b/z_n^3}+1)}
+ \ge\frac{b}{\sqrt{1+b}+1}z_n^{-2}.
+\]
+This argument does not require successive centers to be comparable.
+In particular each dyadic interval $[2^j,2^{j+1})$, $j\ge0$,
+contains $O(2^{3j})$ centers, uniformly in the sequence.
+For a sufficiently small fixed $\gamma>0$ the discs
+$D_n=D(z_n,\rho_n)$ with $\rho_n=\gamma z_n^{-2}$ are disjoint.
+For the Airy nodes one may take $\gamma=1/4$ for all $n$:
+Sturm comparison for $y''+ty=0$ gives
+$\pi/z_{n+1}\le z_{n+1}^2-z_n^2\le\pi/z_n$ and
+$z_{n+1}<\sqrt2\,z_n$ since $z_1^3>\pi$, so
+$z_{n+1}-z_n>\pi/((2+\sqrt2)z_n^2)>\rho_n+\rho_{n+1}$.
+
+As in (2), subharmonicity and \ref{ap:lemU}(d) give
+$|G(z_n)|\le C\rho_n^{-2}\int_{D_n^+}|G|\,dA$,
+where $D_n^+=D_n\cap\mathbb H$: the reflection factor is bounded
+since $z_n^2\rho_n=\gamma$. Since $|f(t_n)|=|G(z_n)|/z_n$
+and $\omega_n\lesssim z_n^{-1}$, the contribution of node $n$ is
+bounded by $Cz_n^2\int_{D_n^+}|G|\,dA$. The Poisson representation
+of \ref{ap:lemH} therefore gives
+\begin{equation}
+ \sum_{t_n\le-X_0}\omega_n|f(t_n)|\le C\int_{\mathbb R}|g(t)|\,k(t)\,dt,\qquad
+ k(t):=\sum_{t_n\le-X_0} z_n^2\iint_{D_n^+}P_\eta(\xi-t)\,d\xi\,d\eta.
+\end{equation}
+Each term of $k(t)$ is at most $z_n^2\rho_n=\gamma$, and if
+$|t-z_n|\ge2\rho_n$ it is at most
+$2\gamma^3z_n^{-4}(t-z_n)^{-2}$ by the Poisson kernel bound.
+Terms with $|t-z_n|\ge1$ sum to $O(\sum_n z_n^{-4})=O(1)$
+by the dyadic count above.
+For the terms with $|t-z_n|<1$ and large $t$, $z_n\asymp t$,
+and the centers are separated by at least $c/t^2$.
+At most two centers are within $2\rho_n$ of $t$ (decrease $\gamma$
+if necessary); the remaining terms are bounded in sum by
+$Ct^{-4}\sum_{j\ge1}(t^2/j)^2=O(1)$, using the distance
+$|t-z_n|\ge2\rho_n\asymp t^{-2}$ also for the nearest such centers.
+For bounded $t$ the same spacing bound gives a uniform bound on
+the number of near centers. Thus $\sup_t k(t)$ is bounded solely
+in terms of the spacing constants and $\gamma$.
+
+For the positive samples $t_n\ge X_0$, (2) gives
+$\omega_n|f(t_n)|\le C\|f\|_b\,t_n^{-3/2}e^{-4t_n^{3/2}/3}$.
+The lower spacing bound gives $O(1+\sqrt j)$ samples in
+$[j,j+1)$, $j\ge1$, so summing the last estimate over these
+intervals gives $O(\|f\|_b)$, with constants depending only on
+the spacing and weight bounds. Finally, the samples with
+$|t_n|<X_0$ are controlled by (2) and the maximum principle on
+a fixed circle of radius greater than $X_0$, using only the
+sum of their weights. This completes
+\eqref{eq:airy-sampling-general} with the stated uniformity,
+including the Airy case.
+(Carleson's embedding theorem for $H^1(\mathbb H)$ with the
+measure $\sum_nz_n^21_{D_n^+}dA$ gives the same bound.)
+
+(4) By (1), $P_{r_j}(f)-I_{r_j}(f)\to 0$ along good radii and $I_r(f)\to\int f$ ($f\in L^1$); by (3) the series converges absolutely, so $\sum_n f(a_n)/\Ai'(a_n)^2=\lim P_{r_j}(f)=\int f$. (This is the case $\alpha=0$ of Clark--Airy summation, \ref{gt:1.1}, which extends it to every angle: at $\alpha=0$ the nodes are the $a_n$ and $K(a_n,a_n)=\Ai'(a_n)^2$.)
+\end{proof}
+
+\begin{result}[vanishing oscillatory moments]{Corollary}\label{ap:corQp}
+For every $f\in\mathcal G$ (reality of $f$ is not used) and every $\lambda\ge 0$, $\int_0^\infty f(-v)\sin(\tfrac43 v^{3/2}+\lambda\sqrt v)\,dv=0$. More generally, if $|f|\le C(1+|u|)^N e(u)\exp(-2\varepsilon_0\operatorname{Re}\sqrt u)$ (for instance $f=f_m$ with $\operatorname{supp} m\subset[\varepsilon_0,\infty)$), the same holds for all $\lambda\ge -2\varepsilon_0$.
+\end{result}
+\begin{proof}
+$G(z)e^{i\lambda z}$ satisfies the hypotheses of \ref{ap:lemH} for $\lambda\ge 0$ ($|e^{i\lambda z}|=e^{-\lambda\operatorname{Im} z}\le 1$), so $\int_\R G(x)e^{i\lambda x}\,dx=0$. The parts $x>0$ and $x<0$ of the integral are $x f(-x^2)e^{\pm i((4/3)|x|^3+\lambda|x|)}$ with opposite signs of $x$, so it equals $i\int_0^\infty f(-v)\sin(\tfrac43 v^{3/2}+\lambda\sqrt v)\,dv$.
+Under the extra decay, $|G|\le C|z|(1+|z|^2)^Ne^{-2\varepsilon_0\operatorname{Im} z}$ ($|e^{-2\varepsilon_0\operatorname{Re}\sqrt u}|=e^{-2\varepsilon_0\operatorname{Im} z}$), and the same argument applies for $\lambda\ge -2\varepsilon_0$.
+\end{proof}
+The corollary says that the Fourier transform of $g$ is supported in $[0,\infty)$, the dual form of the one-sided translation condition $\operatorname{supp}\mu\subset[0,\infty)$. Here $f_m(u):=\int_0^\infty m(\tau)\Phi_\tau(u)\,d\tau$, and the exponent $e^{\pm i((4/3)v^{3/2}-2\tau\sqrt v)}$ of $\Phi_\tau$ is resonant with $\lambda=-2\tau$.
+
+\begin{remarkx}[the role of the exponent $N$, and sharpness]{Remark}\label{ap:remQ1}
+Polynomial growth of $G$ on $\overline{\mathbb H}$ is used only to make $G(1-i\delta z)^{-K}$ decay, so $N$ plays no role: what matters is the $L^1$ boundary value, that is, integrability on the band. The exponent $N$ enters \ref{ap:thmD} only through $|f|/e$, which \ref{ap:thmQ}(1) bounds by $\|f\|_b$.
+Integrability on the band is necessary. First, $\Phi_\tau\notin L^1$, so $G_{\Phi_\tau}\notin H^1$ and \ref{ap:lemFR} does not apply: the arc integral of $\Phi_\tau$ is bounded only by a multiple of $r^{1/4}/\tau$ (\ref{ap:thmD} and \ref{ap:E4}), and $N=-1/4$ already defeats the circle bound $|f|/e\le Cr^N$. Second, $h_1:=\Ai\cdot\Ai'/(u-a_1)$ has growth exponent $N=-1$ but is not integrable on the band, $\psi\asymp1/|u|$ on the lobe and $\int_{-r}^0|h_1|\asymp\log r$, and it fails \eqref{eq:Q}: $P_r(h_1)=1$ (only $n=1$ contributes, since $\Ai(a_n)=0$) while $I_r(h_1)\to\tfrac12\int\Ai^2/(u-a_1)^2=\tfrac12$, so the defect is $\tfrac12$.
+\end{remarkx}
+
+\cftAirySubheading[ap:s:onenode]{One-node sign uncertainty}
+
+By \ref{ap:thmQ}, \eqref{eq:Q} holds on all of $\mathcal G$. The sign-uncertainty principle at the first node follows from it, together with a second source of functions satisfying \eqref{eq:Q}, the products of two functions in a reproducing-kernel space (\ref{lam:Q2}).
+
+\begin{result}[quadrature on all $\mathcal G_N$]{Lemma}\label{lam:Q1}
+$\mathcal G_N\subset\mathcal Q$ for every $N\in\R$; in particular $\mathcal A_{3/2}:=\mathcal G_{-3/2}\subset\mathcal Q$. This is \ref{ap:thmQ}(4); for $N<-1$ it already follows from \ref{ap:corD1} and the exact defect formula, \ref{ap:thmD}.
+\end{result}
+
+For complex $x,y$ put $K(x,y):=\int_0^\infty\Ai(x+t)\Ai(y+t)\,dt$ (the integral converges by \ref{ap:E1}).
+
+\begin{result}[the sampling kernel]{Lemma}\label{lam:Q2a}
+For $x\ne y$, $K(x,y)=\bigl(\Ai(x)\Ai'(y)-\Ai'(x)\Ai(y)\bigr)/(x-y)$, and $K(x,x)=\Ai'(x)^2-x\Ai(x)^2$. Moreover, for all $u\in\C$,
+\begin{equation}
+K(u,\bar u)=\int_0^\infty|\Ai(u+t)|^2\,dt\le C(1+|u|)^{1/2}e(u).
+\end{equation}
+\end{result}
+\begin{proof}
+(a) \emph{Christoffel--Darboux.} For complex $x,y$, $W(t):=\Ai(x+t)\Ai'(y+t)-\Ai'(x+t)\Ai(y+t)$ has $W'=(y-x)\Ai(x+t)\Ai(y+t)$ (since $\Ai''=w\Ai$) and $W(t)\to0$ as $t\to+\infty$, so
+$K(x,y)=W(0)/(x-y)$ for all complex $x\ne y$, and by continuity on the diagonal. For $y=\bar u$, $K(u,\bar u)=\int_0^\infty|\Ai(u+t)|^2dt$.
+
+(b) \emph{Integral formula.} Let $u=x+iy$ with $y>0$. By (a), $K(u,\bar u)=\operatorname{Im}(\Ai(u)\overline{\Ai'(u)})/y$. For $w:=x+is$ and $\varphi(s):=\Ai(w)\overline{\Ai'(w)}$ we have $\varphi'(s)=i|\Ai'(w)|^2+\Ai(w)\overline{i\Ai''(w)}=i(|\Ai'(w)|^2-\bar w|\Ai(w)|^2)$ with $\operatorname{Re}\bar w=x$, and $\varphi(0)$ is real, so
+\begin{equation}
+K(x+iy,x-iy)=\frac1y\int_0^y\bigl(|\Ai'(x+is)|^2-x|\Ai(x+is)|^2\bigr)ds.
+\end{equation}
+
+(c) \emph{Monotonicity.} $\frac{d}{ds}\operatorname{Re}(x+is)^{3/2}=-\tfrac32\operatorname{Im}(x+is)^{1/2}\le0$, because $\operatorname{Im}\sqrt w\ge0$ on the closed upper half plane. Hence $e(x+is)\le e(u)$ for $s\in[0,y]$.
+
+(d) \emph{Derivative bound.} The real part of the principal power is continuous across the cut; on the unit disc about $w$ it is Lipschitz with constant $\tfrac32(|w|+1)^{1/2}$, by integrating its gradient along line segments on each side of the cut. Cauchy's estimate on $D(w,\rho)$, $\rho=(1+|w|)^{-1/2}$, and \ref{ap:E1} give $|\Ai'(w)|\le\rho^{-1}\max_{D(w,\rho)}|\Ai|\le C(1+|w|)^{1/4}\exp(-\tfrac23\operatorname{Re}w^{3/2})$ (the exponent moves by at most $\tfrac23\cdot\tfrac32(|w|+1)^{1/2}\rho=O(1)$).
+
+(e) \emph{Conclusion.} For $w=x+is$, $0\le s\le y$, we have $|w|\le|u|$ and $|x|\le|w|$, so $|\Ai'(w)|^2\le C(1+|u|)^{1/2}e(w)$ and $|x||\Ai(w)|^2\le C|w|(1+|w|)^{-1/2}e(w)\le C(1+|u|)^{1/2}e(w)$. With (c), the integrand in (b) is $\le C(1+|u|)^{1/2}e(u)$, hence so is the average. For $y<0$ use $K(u,\bar u)=K(\bar u,u)$; for $y=0$, $K(x,x)=\Ai'(x)^2-x\Ai(x)^2\le C(1+|x|)^{1/2}e(x)$ by (d) and \ref{ap:E1}.
+\end{proof}
+
+\begin{result}[orthogonal sampling]{Lemma}\label{lam:Q2}
+Let $\mathrm{PW}:=\{\mathcal A\varphi(u)=\int_0^\infty\varphi(t)\Ai(u+t)\,dt:\ \varphi\in L^2(0,\infty)\}$ with the $L^2(\R)$ norm. Then:
+\begin{itemize}
+\item $\mathrm{PW}$ is a reproducing-kernel space of entire functions with kernel $K$ of \ref{lam:Q2a}; the Airy operator $\mathcal A$ on $L^2(\R)$ (kernel $\Ai(u+t)$, defined by $L^2$ extension from Schwartz inputs) is a unitary involution, whereas the Fourier-defined convolution with $\Ai$ (kernel $\Ai(u-t)$) is unitary but not an involution; the two differ by the reflection $R\varphi(t)=\varphi(-t)$.
+\item $\{K(\cdot,a_n)/|\Ai'(a_n)|\}$ is an orthonormal basis of $\mathrm{PW}$.
+\item Every finite sum $f=\sum F_jG_j$ with $F_j,G_j\in\mathrm{PW}$ real lies in $\mathcal Q$, with growth $N=1/2$.
+\end{itemize}
+\end{result}
+
+\begin{proof}
+With the angular-frequency Fourier convention
+$\widehat h(\xi)=\int_\R h(u)e^{-i\xi u}\,du$, the Airy identity
+$\widehat{\Ai}(\xi)=e^{i\xi^3/3}$ in tempered distributions gives
+$\widehat{\mathcal A\varphi}(\xi)=e^{i\xi^3/3}\widehat\varphi(-\xi)$.
+Initially on Schwartz inputs, this extends by Plancherel to a
+unitary operator on $L^2(\R)$, with $\mathcal A^2=I$ since the two
+cubic multipliers cancel. For inputs supported on $(0,\infty)$
+the integral defining $\mathrm{PW}$ converges locally uniformly
+in $u$ by Cauchy--Schwarz and \ref{ap:E1}, and agrees with this
+extension by density. Thus $\mathrm{PW}$ is closed, and its
+evaluation kernel is $K$ by the isometry and the defining integral
+of $K$ in \ref{lam:Q2a}.
+\begin{enumerate}
+\item \emph{Orthonormality.} $K(a_m,a_n)=0$ for $m\ne n$, and $K(a_n,a_n)=\Ai'(a_n)^2$.
+\item \emph{Growth.} $|F(u)|^2\le\|F\|^2K(u,\bar u)\le C\|F\|^2(1+|u|)^{1/2}e(u)$, by Cauchy--Schwarz, unitarity of $\mathcal A$ and \ref{lam:Q2a}.
+\item \emph{Completeness.} If $F\in\mathrm{PW}$ vanishes at every $a_n$, then $F/\Ai$ is entire. By step 2 and the good-circle lower bound (\ref{ap:E2}), $F/\Ai=O(r^{1/4}e^{1/2}\cdot r^{1/4}e^{-1/2})=O(r^{1/2})$ on every good circle $|u|=r$, so by the maximum principle and Cauchy's estimate $F/\Ai$ is bounded by $Cr^{1/2}$ for arbitrarily large $r$, hence constant, $F=c\,\Ai$. But $\Ai\notin L^2$, so $F=0$.
+\item \emph{Parseval.} $\langle F,G\rangle=\sum_nF(a_n)\overline{G(a_n)}/\Ai'(a_n)^2$, absolutely convergent. For real $F,G$, $FG\in L^1$ with $|FG|\le C(1+|u|)^{1/2}e(u)$ by step 2 and $\int FG=\langle F,G\rangle$: this is \eqref{eq:Q} for $FG$, hence for finite sums.
+\end{enumerate}
+\end{proof}
+
+For $E=\sqrt\pi(\Ai+i\Ai')$ the kernel identity
+in \ref{lam:Q2a} gives
+$|E(z)|^2-|E^\#(z)|^2=4\pi\operatorname{Im}z\,K(z,\bar z)>0$
+in the upper half-plane, where $E^\#(z)=\overline{E(\bar z)}$.
+There are no real zeros of $E$, since $\Ai,\Ai'$ have no common
+zero. Thus $E$ is Hermite--Biehler. The de Branges kernel
+formula~\cite{deBranges1968} gives $K(z,\bar w)$ as the reproducing
+kernel of $\mathcal H(E)$. Equality of the kernels identifies
+$\mathcal H(E)$ and $\mathrm{PW}$ isometrically, so \ref{lam:Q2}
+is the de Branges sampling theorem at the zeros of
+$A=\sqrt\pi\,\Ai\notin\mathrm{PW}$.
+The kernel itself is the familiar soft-edge Airy kernel of random matrix
+theory~\cite{TracyWidom1994}. Its reproducing-kernel space, orthogonal
+sampling and product quadrature were studied by Levin and
+Lubinsky~\cite[Theorem~1 and Corollaries~3--4]{LevinLubinsky2009}, using
+Tuan's Airy transform isometry~\cite{Tuan1998}.
+Our full-class quadrature is proved under a global polynomial growth
+envelope; their characterization assumes sectorial growth bounds and a
+separate sample-summability condition~\cite[Eq.~(1.8)]{LevinLubinsky2009}.
+
+\begin{result}[Paley--Wiener converse]{Lemma}\label{lam:Q2b}
+An entire function $q$ belongs to $\mathrm{PW}$ if and only if
+$\int_\R|q|^2<\infty$ and $|q(z)|^2\le C(1+|z|)^Ne(z)$ on $\C$ for some $C,N$.
+\end{result}
+\begin{proof}
+Necessity is step~2 of the proof of \ref{lam:Q2}. Conversely, let $q$ be real on $\R$ first.
+Then $q^2\in\mathcal G$, and \eqref{eq:Q} gives $\sum_nq(a_n)^2/\Ai'(a_n)^2=\int q^2<\infty$.
+Let $q_d=\sum_nq(a_n)K(\cdot,a_n)/\Ai'(a_n)^2\in\mathrm{PW}$, the expansion in the orthonormal basis
+of \ref{lam:Q2}; then $q_d(a_n)=q(a_n)$ for every $n$. The difference $q-q_d$ is real entire, square
+integrable and has the same type of growth bound, so $(q-q_d)^2\in\mathcal G$ vanishes at every node and
+\eqref{eq:Q} gives $\int(q-q_d)^2=0$, hence $q=q_d$. For complex $q$ apply this to $(q+q^\#)/2$ and
+$(q-q^\#)/(2i)$, where $q^\#(z)=\overline{q(\bar z)}$ satisfies the same bounds because $e(\bar z)=e(z)$.
+\end{proof}
+
+\begin{result}[The Airy product space]{Theorem}\label{thm:airy-product}
+Let $\mathrm{PW}=H(E)$ be the complex Airy space of \ref{lam:Q2},
+where $E=\sqrt\pi(\Ai+i\Ai')$, with Lebesgue $L^2$ norm, and write
+$q^\#(z)=\overline{q(\bar z)}$. The nonnegative cone of $\mathcal G$
+consists exactly of the functions $qq^\#$ with $q\in\mathrm{PW}$.
+Every real $F\in\mathcal G$ is a difference of two such squares.
+If $\|F\|_\otimes$ is the infimum of $\sum_j\|f_j\|_2\|g_j\|_2$
+over norm-summable representations $F=\sum_j f_jg_j$ with real
+$f_j,g_j\in\mathrm{PW}$, then
+\begin{equation}\label{eq:airy-majorant-norm}
+\begin{split}
+ \|F\|_\otimes
+ &=\min_{M\in\mathcal G,\ M\ge |F|}\int M\\
+ &=\min_{F=qq^\#-rr^\#}(\|q\|_2^2+\|r\|_2^2),\\
+ \|F\|_b&\le\|F\|_1\le\|F\|_\otimes\le C\|F\|_b .
+\end{split}
+\end{equation}
+Here inequalities between functions are on the real axis. In
+particular the finite real span of products already equals $\mathcal G$;
+the completed product image has the same functions, with equivalent norm.
+\end{result}
+\begin{proof}
+Write $p_v(z)=K(z,v)^2/K(v,v)$ for real $v$. By \ref{lam:Q2a}
+and \ref{lam:Q2}, $p_v\ge0$ on $\mathbb R$, $\int p_v=1$ and
+$|p_v(z)|\le K(z,\bar z)\lesssim(1+|z|)^{1/2}e(z)$ uniformly in $v$.
+
+\emph{Positive majorants.}
+On the negative tail partition into cells
+$I_j=[-X_{j+1},-X_j]$, where $X_{j+1}=X_j+\eta X_j^{-1/2}$
+for fixed small $\eta>0$ and $X_0\ge1$ sufficiently large.
+The Christoffel--Darboux formula gives
+$p_{-X_j}(u)\gtrsim\sqrt{X_j}$ on $I_j$: the numerator vanishes
+at $-X_j$, its first derivative is $K(-X_j,-X_j)\asymp\sqrt{X_j}$,
+and the Airy equation bounds the second derivative there and
+throughout the cell by $O(X_j)$. Thus coefficients
+$c_j=C X_j^{-1/2}\sup_{I_j}|F|$ suffice to majorize $|F|$ on the
+cells. Choose maximizing samples on even and odd cells separately.
+Both sequences have the uniform spacing of \ref{ap:thmQ}(3), so
+$\sum c_j\lesssim\|F\|_b$.
+
+On the positive lobe use cells $[v,4v]$, $v=4^j$, $j\ge0$.
+The positive-axis Airy estimates give
+$K(v,v)\asymp \Ai(v)^2/\sqrt v$ and
+$K(u,v)\gtrsim\Ai(u)\Ai(v)/\sqrt v$ on the cell: for the latter
+integrate over $0\le t\le v^{-1/2}$ in the kernel formula.
+Hence $p_v(u)\gtrsim e(u)/v$ there. The sufficient coefficients
+$C v\sup_{[v,4v]}|F|/e$ are summable as well. Indeed for
+$G(z)=zF(-z^2)e^{4iz^3/3}$ they are bounded by a constant times
+$\sup_{2^j\le y\le2^{j+1}} y|G(iy)|$, and $G$ satisfies the
+hypotheses of \ref{ap:lemH} with $\int_\R|G|=\|F\|_b$ (\ref{ap:lemU}).
+For $y>0$ the multiplier $m_y(z)=4iyz/(z+iy)^2$ is analytic on
+$\overline{\mathbb H}$, with $m_y(iy)=1$ and $|m_y|\le4$ there
+(since $|z+iy|\ge\max(|z|,y)$), and $|m_y(x)|=4y|x|/(x^2+y^2)$ on $\R$.
+\ref{ap:lemH} applied to $m_yG$ gives
+$y|G(iy)|\le\frac4\pi\int_\R\frac{y|x|}{x^2+y^2}|G(x)|\,dx$.
+For $2^j\le y\le2^{j+1}$ the kernel is at most $2^{j+1}|x|/(x^2+4^j)$,
+and $\sum_{j\ge0}2^j|x|/(x^2+4^j)$ is bounded uniformly in $x$
+(compare with $\min(2^j/|x|,|x|/2^j)$). Hence
+$\sum_j\sup_{2^j\le y\le2^{j+1}}y|G(iy)|\lesssim\|F\|_b$.
+On the remaining compact interval finitely many kernel squares
+suffice, by positivity near their centers and \ref{ap:thmQ}(2).
+The resulting sum $M=\sum c_jp_{v_j}$ converges locally normally
+by the common kernel bound, belongs to $\mathcal G$ by Tonelli,
+and satisfies $M\ge |F|$, $\int M\lesssim\|F\|_b$.
+
+\emph{Spectral factorization.}
+Let $F\in\mathcal G$ be nonnegative on $\R$, $F\not\equiv0$, with
+$|F(z)|\le C(1+|z|)^Ne(z)$, and fix an integer $k\ge\max(N,0)$. On
+$\overline{\mathbb H}$ the function
+$A(z)=F(z)\exp(\tfrac43z^{3/2})/(z+i)^k$ is continuous, analytic in
+$\mathbb H$ and bounded, since $|\exp(\tfrac43z^{3/2})|=1/e(z)$ and
+$|z+i|\ge(1+|z|)/\sqrt2$ there. Its zeros in $\mathbb H$ are those of $F$
+and satisfy the Blaschke condition; let $B$ be their Blaschke product.
+Factors normalized at $0$,
+$(1-z/z_n)/(1-z/\bar z_n)$, converge locally meromorphically
+by the Blaschke condition and the absence of finite accumulation
+of zeros; $BB^\#=1$, and $|A/B|\le\sup|A|$ on $\mathbb H$. All zeros of
+the entire function $F/B$ are even (the upper zeros cancel, the lower
+ones double, and real zeros of $F$ are even). Its entire square root
+$q$ satisfies $q^2=F/B$. Since $F^\#=F$ and $B^\#=1/B$,
+$(q^\#)^2=FB=(Bq)^2$, so $q^\#=\pm Bq$; on the real axis
+$qq^\#=|q|^2\ge0$ and $F\ge0$, so the sign is $+$ and $F=qq^\#$.
+On $\mathbb H$, $|q|^2=|A/B|\,|z+i|^ke(z)\lesssim(1+|z|)^ke(z)$, and
+$|q(\bar z)|=|q^\#(z)|=|B(z)q(z)|\le|q(z)|$ with $e(\bar z)=e(z)$ gives
+the same bound on the lower half-plane. On $\R$, $|q|^2=F$ is integrable.
+By \ref{lam:Q2b}, $q\in\mathrm{PW}$. The zero case is trivial.
+Apply this to $(M+F)/2$ and $(M-F)/2$ to obtain the signed
+decomposition. Splitting the complex factors into real and
+imaginary parts gives four signed real squares, or two real
+products by difference of squares. Conversely every norm-summable
+product series lies in $\mathcal G$ by the kernel bound and
+Cauchy--Schwarz.
+
+\emph{Optimal norm.}
+Each real product $fg$ has a square-sum majorant
+$(a f^2+a^{-1}g^2)/2$ of mass $\|f\|_2\|g\|_2$ with
+$a=\|g\|_2/\|f\|_2$ (zero terms are omitted). Summing gives
+a majorant of mass at most the product cost. Conversely factoring
+$(M\pm F)/2$ and splitting into real and imaginary parts gives
+a representation of cost $\int M$. A minimizing sequence of
+majorants has bounded mass; \ref{ap:thmQ}(2) and the maximum
+principle give a locally normal subsequence. The limit still
+dominates $|F|$, has at most the limiting mass by Fatou, and
+belongs to $\mathcal G$ by the uniform growth bound. This gives
+both minima and \eqref{eq:airy-majorant-norm}.
+\end{proof}
+
+\begin{result}[Kernel testing]{Corollary}\label{cor:airy-kernel-testing}
+Put $p_v=K(\cdot,v)^2/K(v,v)$ for real $v$.
+For any positive measure $\nu$ on $\mathbb R$, the estimates
+$\int |F|\,d\nu\lesssim\|F\|_1$ on $\mathcal G$,
+$\int |q|^2\,d\nu\lesssim\|q\|_2^2$ on $\mathrm{PW}$, and
+$\sup_{v\in\mathbb R}\int p_v\,d\nu<\infty$ are equivalent,
+with comparable constants. For locally finite $\nu$ of support
+bounded above it suffices that
+$\nu([-X-c/\sqrt X,-X+c/\sqrt X])\lesssim X^{-1/2}$
+for all large $X$ and some fixed $c>0$.
+In particular the isometric measures for $\mathrm{PW}$ are exactly
+the positive quadrature measures for $\mathcal G$.
+\end{result}
+\begin{proof}
+Denote the best constants of the three estimates by $A,B,D$.
+Taking $F=qq^\#$ gives $B\le A$, and testing the normalized kernel
+$q=K(\cdot,v)/\sqrt{K(v,v)}$ gives $D\le B$. The construction in
+\ref{thm:airy-product} gives $|F|\le\sum_jc_jp_{v_j}$ with $c_j\ge0$ and
+$\sum_jc_j\le C\|F\|_b\le C\|F\|_1$, so by Tonelli
+$\int|F|\,d\nu\le CD\|F\|_1$, i.e.\ $A\le CD$. For the upper-bounded case, use the negative cells
+$I_j=[-X_{j+1},-X_j]$ of that proof with $\eta<c$. Since
+$X_{j+1}-X_j=\eta X_j^{-1/2}<cX_j^{-1/2}$, each $I_j$ lies in
+$[-X_j-c/\sqrt{X_j},-X_j+c/\sqrt{X_j}]$, so $\nu(I_j)\lesssim X_j^{-1/2}$. The
+cells cover $(-\infty,-X_0]$, and the sampling inequality
+$\sum_jX_j^{-1/2}\sup_{I_j}|F|\lesssim\|F\|_b$ proved there gives
+\[
+ \int_{(-\infty,-X_0]}|F|\,d\nu\le\sum_j\nu(I_j)\sup_{I_j}|F|
+ \lesssim\sum_jX_j^{-1/2}\sup_{I_j}|F|\lesssim\|F\|_b\le\|F\|_1 .
+\]
+The remaining set $[-X_0,\sup\operatorname{supp}\nu]$ is compact; it is bounded
+by local finiteness and \ref{ap:thmQ}(2). The two-square decomposition
+gives the exact identity for isometric measures, absolutely
+convergently; the converse follows by testing modulus squares.
+\end{proof}
+
+\begin{result}[Division at finitely many exceptional nodes]{Lemma}\label{ap:finite-exception}
+Let $N\not\equiv0$ be real entire with only simple real zeros $t_n$,
+giving an absolutely convergent positive quadrature on $\mathcal G$. For some integer $m\ge0$
+suppose $|N(z)|^2\lesssim(1+|z|)^{m-3/2}e(z)$, and
+$|N(z)|^2\gtrsim(1+|z|)^{m-3/2}e(z)$ on a sequence of circles $|z|=s\to\infty$.
+For a finite set $J$ of node indices, $r=|J|$, the functions
+$H\in\mathcal G$ with $\int H\ge0$, $H(t_n)\le0$ for every $n$
+and $H'(t_n)=0$ for $n\notin J$ are precisely
+\begin{equation}\label{eq:airy-finite-exception}
+ H(u)=\frac{N(u)^2 R(u)}{\prod_{j\in J}(t_j-u)},\qquad
+ R\in\mathbb R[u],\quad \deg R\le r-m.
+\end{equation}
+A negative degree bound allows only $R=0$.
+\end{result}
+\begin{proof}
+Quadrature forces $\int H=0$ and $H(t_n)=0$ at every node.
+In particular, nonpositivity in a neighbourhood of a node
+outside $J$ suffices for its derivative condition.
+The quotient $R=H\prod_{j\in J}(t_j-u)/N^2$ is real entire.
+On the stated circles, Cauchy's formula and \ref{ap:thmQ}(1) give
+\begin{equation}
+ |R^{(\ell)}(0)|\le C_\ell s^{r-m+1/2-\ell}
+ \oint_{|u|=s}\frac{|H(u)|}{e(u)}\,|du|
+ \le C_\ell s^{r-m+1/2-\ell}\|H\|_1.
+\end{equation}
+Letting $s\to\infty$ proves the degree
+bound. Conversely, each polynomial quotient in
+\eqref{eq:airy-finite-exception} is entire, has the indicated
+contacts and is $O(|u|^{-3/2}e(u))$ outside a fixed disc by the
+upper bound on $N$. Thus it belongs to $\mathcal G$ and has zero
+integral by quadrature.
+\end{proof}
+
+\begin{result}[sign uncertainty at the first node]{Theorem}\label{lam:thmB}\label{ap:thmB}\label{thm:airy-threshold}
+Let $f\in\mathcal Q$, $f\not\equiv0$, with $f\ge0$ on $(-\infty,u_1]$ and $\int_\R f\le0$. Then $u_1\le a_1$. At $u_1=a_1$ the feasible functions are exactly
+$f=\mu\,\Ai(u)^2/(u-a_1)$ with $\mu<0$ (their largest feasible cutoff is $a_1$). Since $\mathcal G\subset\mathcal Q$ (\ref{lam:Q1}) and $\mathrm{PW}\cdot\mathrm{PW}\subset\mathcal Q$ (\ref{lam:Q2}), the theorem holds on $\mathcal G+\mathrm{PW}\cdot\mathrm{PW}$, in particular for every real entire $f\in L^1(\R)$ with $|f|\le C(1+|u|)^Ne(u)$ for some $N\in\R$.
+\end{result}
+
+\begin{proof}[Proof (via the quadrature \eqref{eq:Q})]
+Suppose $u_1\ge a_1$. Apply \ref{ap:finite-exception} to $H=-f$,
+$N=\Ai$, $m=1$ and $J=\{1\}$. Its hypotheses follow from
+\ref{ap:E1}, \ref{ap:E2} and \eqref{eq:Q}; the nodes $a_n$ for
+$n\ge2$ are in the interior of the sign ray, so their derivative
+conditions follow from quadrature. Thus $f=c\Ai^2/(u-a_1)$ with
+$c<0$ by the ray sign and $f\ne0$. Its simple zero at $a_1$ excludes
+$u_1>a_1$. Conversely such multiples belong to $\mathcal G_{-3/2}$
+by the same lemma, have zero integral and the required ray sign.
+
+The sign hypothesis is used only locally: $f\ge0$ on a neighbourhood of each node $a_n<u_1$ (and on a left neighbourhood of $a_1$ if $u_1=a_1$) is all the argument needs, since the proof uses only $f(a_n)\ge0$, the vanishing of $f'(a_n)$ at a zero where $f\ge0$ nearby, and the sign of the constant $R$.
+\end{proof}
+
+\begin{remarkx}[local rigidity and its failure in norm]{Remark}\label{ap:remB1}
+Put $F_*:=-\Ai^2/(u-a_1)$. If feasible $f_\varepsilon$ (hypotheses of \ref{ap:thmB} at $u_1=a_1$) satisfy $f_\varepsilon=F_*+\varepsilon g+o(\varepsilon)$ locally uniformly and in $L^1$, the equality case gives $f_\varepsilon=\mu_\varepsilon F_*$, so $g=\alpha F_*$: every feasible first-order deformation of the extremal is a rescaling. Closeness in norm does not give the band sign, however. For $m\ne\ell\ge2$ put $k_j:=\Ai/(u-a_j)$; then $k_j^2\in\mathcal G$ and $\int k_j^2=\sum_nk_j(a_n)^2/\Ai'(a_n)^2=1$ by \ref{ap:thmQ}. So $f_\varepsilon:=F_*-\varepsilon k_m^2+\varepsilon k_\ell^2$ has $\int f_\varepsilon=0$ and $f_\varepsilon(a_1)=0$, but $f_\varepsilon(a_m)=-\varepsilon\Ai'(a_m)^2<0$. A finite-$c$ transfer therefore needs a one-sided or factor-relative defect estimate, not an absolute one.
+\end{remarkx}
+
+\begin{remarkx}[the factorization of $\mathcal G$]{Remark}\label{ap:remB2}
+The factorization $\mathcal G=\mathrm{PW}\cdot\mathrm{PW}+\mathrm{PW}\cdot\mathrm{PW}$ is not a consequence of \ref{ap:thmQ}; it is proved separately in \ref{thm:airy-product} (the Airy product space). The Airy Paley--Wiener--Schwartz theorem (for real $f\in L^1$: $f\in\mathcal G\iff k\,e^{-i\xi^3/12}\hat f\in H^\infty(\mathbb H)\iff f=\int\Phi_\tau\,d\mu(\tau)$ with $\operatorname{supp}\mu\subset[0,\infty)$) is proved independently in \ref{gt:3.1}, the $u$-Fourier-side companion of \ref{ap:corQp}.
+\end{remarkx}
+

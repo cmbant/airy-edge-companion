@@ -1,0 +1,34 @@
+=== Part A: Symbolic Neumann CR.1 / CR.3 / CR.4 identities (Theorems H.7a & H.7b) ===
+  [PASS] (H.35c) T_N(u) = -Ai'(u)^2 Sigma_3'(u) matches closed rational-Airy formula [sympy]
+  [PASS] (H.35c) D_t^N(u) = -Ai'(u)^2 d_u[(Sigma_2(u)-Sigma_2(t))/(t-u)] matches closed form [sympy]
+  [PASS] (H.35c) L_t^N(u) = -Ai'(u) (Sigma_2(u)-Sigma_2(t))/(t-u) matches closed form [sympy]
+  [PASS] removable limits at u -> 0: T_N(0) = -(2/3) r_0 Ai'(0)^2 and L_t^N(0) finite [sympy]
+  [PASS] removable limits at u -> t: both D_t^N(u) and L_t^N(u) have finite polynomial limits [sympy]
+  [PASS] (H.35f) D_t^N(-x) symbol decomposition exact (r_0 cancels from all remainders) [sympy]
+  [PASS] (H.35f) L_t^N(-x) symbol decomposition exact [sympy]
+  [PASS] (H.35g)-(H.35h) +(B_h/x^2) Ai'(-x)^2 cancels identically in S_h^perp(-x) [sympy]
+
+=== Part B: 300-bit ball enclosures for pre-edge Mellin obstruction (Theorem H.13) ===
+  [PASS] m = 2 interior cutoffs t_2' + 1/50 < t_1' - 1/50 strictly inside (t_2', t_1')
+  [PASS] m = 2 (N = Ai'): tilde(-2 G_2)(2i) <= -0.061765450 < -0.061 < 0
+  [PASS] m = 3 (N = u Ai - Ai'): t_1 > t_2 > t_3 isolated as exact three largest real zeros
+  [PASS] m = 3 Wronskian tail prefactor < 2 on u >= 6
+  [PASS] m = 3 exponential decay rate (4/3) sqrt(6) - 4/5 > 2 on u >= 6
+  [PASS] m = 3 (N = u Ai - Ai'): tilde(-2 G_3)(0.8i) <= -0.085277638 < -0.085 < 0
+
+=== Part C: Proposition E.5 PF.5 [4, +oo) bridge and GT.4a b_tip enclosure ===
+  [PASS] tanh(2) > 0.9640 and -log(tanh 2) < 0.037
+  [PASS] 1 - 4/sinh(4) > 0.8534
+  [PASS] A(x) < 4/5 certified on [2, 2.1]
+  [PASS] A(x) < 4/5 certified on [2.1, +oo)
+  [PASS] 54.5 coth(54.5) < e^4, so L >= 4 implies x(L) > 54.5
+  [PASS] sup_(L >= 4) A(x(L)) <= 0.0114193 < 0.012, margin > 175/256
+  [PASS] direct ball covering of x in [2, e^16] (773 cells, covering L in [0.73, 16]): sup A <= 0.761765 < 0.8
+  [PASS] v_0 = 3/4 < a_1 - a_2 and R = 5/2 > max(2, 4/3) = 2 in O.11y
+  [PASS] b_tip(kappa_spline) = 0.07534650103 * kappa_spline + 0.6220251849
+
+=== Part D: Numerical cross-check against 25000 Neumann modes [numerical evidence] ===
+  [PASS] [numerical evidence] 25000-mode D_t^N(-2.7000) matches closed form to 4.60e-14
+  [PASS] [numerical evidence] 25000-mode D_t^N(-4.8201) matches closed form to 4.48e-16
+
+ALL PASS

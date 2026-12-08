@@ -1,0 +1,5 @@
+PASS: weight-five anti-intertwining, Volterra inverse, reference source coefficients
+PASS: SD7 angular integral n=48; second moment/n=0.00397450989668009
+PASS: SD7 angular integral n=480; second moment/n=0.00461160910104969
+PASS: SD7 angular integral n=4800; second moment/n=0.00467840307271945
+Limit: 0.0046858603831507703516

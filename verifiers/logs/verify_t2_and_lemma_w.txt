@@ -1,0 +1,9 @@
+PASS Lemma W + ID at f=1: max rel err c'=800 -> 0.2016, c'=3200 -> 0.0893 (ratio 0.443)
+PASS Lemma W + ID at f=2: max rel err c'=800 -> 0.3190, c'=3200 -> 0.1498 (ratio 0.469)
+PASS Lemma W + ID at f=3: max rel err c'=800 -> 0.4347, c'=3200 -> 0.2156 (ratio 0.496)
+PASS Theorem T2 (p=+0.5>0) window limit: c'=800 -> 0.2060, c'=3200 -> 0.0928 (ratio 0.451)
+PASS Theorem T2 (T2-left) lobe bound |B_2|e^{c'L} / (d^{-5/2} e^{c'(U+L)}) bounded (max 2.2003)
+PASS Lemma K5 j=1 overshoot at f=1: min |B|e^{c'L} / (2/(pi(x-xi*)))^{2n_1} = 4.5674
+PASS Lemma K5 j=1 overshoot at f=2: min |B|e^{c'L} / (2/(pi(x-xi*)))^{2n_1} = 8.9426
+PASS Lemma K5 j=1 overshoot at f=3: min |B|e^{c'L} / (2/(pi(x-xi*)))^{2n_1} = 19.3501
+ALL PASS

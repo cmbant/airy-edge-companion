@@ -1,0 +1,9 @@
+PASS: weighted P9 derived from E_0 equals p_1, p_2, p_3 as printed in constant_terms_upper.tex
+      p_3(v) = I*v*(25*pi**6*v**8 - 1350*pi**4*v**6 + 972*pi**2*v**4*(7*pi**2 + 75) - 2187000*v**2 + 583200)/6998400
+PASS: cubic Morse coefficients 5/6, 205/72, 22715/1296
+PASS: scalar compensated-chart cubic identity
+PASS: weighted local inversion exponents
+PASS: both margin global remainder exponents
+PASS: compact/tail far-error exponent comparisons
+PASS: degree-nine far compact estimate and order-seven general extension
+PASS: binomial derivative and additional contour moments

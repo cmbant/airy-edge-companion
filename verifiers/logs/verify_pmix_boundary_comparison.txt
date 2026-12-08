@@ -1,0 +1,2 @@
+Shift contribution integral: high-precision regression PASS
+Strict, equality and small-shift Jensen/KL cases: numerical regressions PASS

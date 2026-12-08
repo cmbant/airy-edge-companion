@@ -1,0 +1,529 @@
+\emergencystretch=3em
+\section{Spinning Virasoro crossing: functional framework and strip estimates}
+\label{spinnotes:foundations}
+
+This section sets up the continuous-spin problem on the Liouville cone and proves the strip and fold estimates on which the next two sections rest. It defines the spectral cones and the hierarchy of primal gap functions (Section~\ref{spinnotes:sec-cones}), proves uniform $L^1$ control of the test functions and the estimates on the difference bistrip (Section~\ref{spinnotes:sec-l1}), constructs a positive longitudinal projection with sub-bistrip extension (Section~\ref{spinnotes:sec-proj}), and proves the continuous-spin leading slope (Section~\ref{spinnotes:sec-slope}), the leading term of \ref{s4:S4} of the article. The sharp Airy coefficient follows in Appendix~\ref{s4:sec} of the article.
+
+\subsection{Spectral cones and primal hierarchy}\label{spinnotes:sec-cones}
+
+Unless a result explicitly states otherwise, we take $c\ge40$, $n=c-1$, $a=n/12$, and
+\[
+t_L=h-\frac a2,\qquad t_R=\bar h-\frac a2,\qquad
+t=t_L+t_R=\Delta-a,\qquad j=t_L-t_R.
+\]
+Assuming no conserved currents ($h,\bar h>0$ for every non-vacuum primary),
+the reduced torus partition function $\widehat Z(\tau,\bar\tau)=|\eta(\tau)|^2 Z(\tau,\bar\tau)$
+has vacuum term
+\[
+e^{\pi a(\beta_L+\beta_R)}
+(1-e^{-2\pi\beta_L})(1-e^{-2\pi\beta_R})
+\]
+at $(\tau,\bar\tau)=(i\beta_L,-i\beta_R)$ and non-vacuum terms
+$e^{-2\pi(\beta_Lt_L+\beta_Rt_R)}$.
+We distinguish the \emph{continuous-spin Liouville cone}
+\[
+\Omega_{\rm L}(T)=
+\{(t_L,t_R):t_L,t_R\ge0,\ t_L+t_R\ge T\}
+\]
+from its integer-spin subset
+$\Omega_{\mathbb Z}(T)=\Omega_{\rm L}(T)\cap\{j\in\mathbb Z\}$
+and the open unitary cone $\{t_L,t_R>-a/2,\ t\ge T\}$.
+
+Take the two-dimensional Fourier transform with kernel
+$e^{-2\pi i(r_Lx_L+r_Rx_R)}$ ($t_{L,R}=r_{L,R}^2/2$) and write
+\[
+V_1(r)=\cosh(2\pi\sqrt a\,r)-
+       \cosh(2\pi\sqrt{a-2}\,r),\qquad
+M_2[\Phi]=\iint_{\mathbb R^2}
+ |\Phi(r_L,r_R)|V_1(r_L)V_1(r_R)\,dr_Ldr_R .
+\]
+Let $\overline{\mathcal A}_{\rm spin}$ be the space of continuous
+integrable $D_4$-invariant real Fourier-odd tests
+$\widehat\Phi=-\Phi$ with $M_2[\Phi]<\infty$, set
+\[
+\Phi_{\rm vac}=-\iint_{\mathbb R^2}\Phi\, V_1\otimes V_1,\qquad
+J[\Phi]=\iint_{\mathbb R^2}|\Phi(r_L,r_R)|
+\cosh(2\pi\sqrt a\,r_L)\cosh(2\pi\sqrt a\,r_R)\,dr_Ldr_R,
+\]
+and write $\overline{\mathcal A}_{\rm spin}^{J}=\{\Phi\in\overline{\mathcal A}_{\rm spin}:J[\Phi]<\infty\}$
+(a proper subspace by \ref{sd:J}).
+For a test class $\mathcal C$ and support cone $\Omega$, define the strict primal infimum
+\[
+T(\mathcal C;\Omega)=\inf\bigl\{T>0:
+\exists\,\Phi\in\mathcal C,\ \Phi\ge0\text{ on }\Omega(T),\ \Phi_{\rm vac}>0\bigr\},
+\]
+and put $\Delta_{\rm L}=a+T(\overline{\mathcal A}_{\rm spin};\Omega_{\rm L})$,
+$\Delta_{\rm spin}=a+T(\overline{\mathcal A}_{\rm spin}^{J};\Omega_{\rm L})$,
+and $\Delta_{\rm best}^{\rm spinless}(c)=a+T_V(c)$ (the radial spinless optimum over
+$\overline{\mathcal A}\subset\overline{\mathcal A}_{\rm spin}$).
+If $\Phi_{\rm vac}\ge0$, then
+\begin{equation}
+\iint_{\mathbb R^2}\Phi_-\,V_1\otimes V_1\ge\frac12M_2[\Phi],
+\label{spinnotes:half}
+\end{equation}
+so lower bounds proved for weakly feasible tests ($\Phi_{\rm vac}\ge0$, $M_2[\Phi]>0$)
+automatically hold for the strict primal infima.
+
+\begin{result}[formulation, hierarchy, certification, and strong duality]{Theorem}
+\label{spinnotes:S1}
+\begin{enumerate}
+\item[\textbf{(a)}] \textbf{(Crossing.)} If $Z(i\beta,-i\beta)<\infty$ for all $\beta>0$, then
+  $\widehat Z(z_1,z_2):=\eta(iz_1)\eta(iz_2)Z(iz_1,-iz_2)$ is holomorphic on
+  $\{\operatorname{Re}z_1>0\}\times\{\operatorname{Re}z_2>0\}$, and Euclidean modular $S$-invariance ($z_2=\bar z_1$)
+  is equivalent by the identity theorem on maximal totally real slices to independent
+  real-temperature crossing $\widehat Z(\beta_L,\beta_R)=(\beta_L\beta_R)^{-1/2}\widehat Z(\beta_L^{-1},\beta_R^{-1})$
+  for $\beta_L,\beta_R>0$. Under the Cayley map $\varpi=(z-1)/(z+1)$ (as in \eqref{sd:eLag}), this is equivalent
+  to the vanishing of all two-variable Laguerre moments built from
+  $L_m^{(-1/2)}(4\pi t_L)L_n^{(-1/2)}(4\pi t_R)e^{-2\pi t}$ with $m+n$ odd.
+  Modular $T$-invariance is equivalent to $j\in\mathbb Z$, and $S,T$ generate $PSL(2,\mathbb Z)$.
+\item[\textbf{(b)}] \textbf{(Cardy harmonics.)} Writing $(r_L,r_R)=\sqrt{2t}(\cos(\frac\pi4+\psi),\sin(\frac\pi4+\psi))$
+  around the zero-spin diagonal, the $D_4$ angular harmonics
+  $V_{2,\ell}(t):=\int_0^{2\pi}\cos(4\ell\psi)V_1(r_L)V_1(r_R)\,d\psi$ are
+  \[
+  V_{2,\ell}(t)=2\pi\left[
+  I_{4\ell}(4\pi\sqrt{at})
+  -2(-1)^\ell T_{2\ell}\!\left(\frac1{a-1}\right)
+   I_{4\ell}(4\pi\sqrt{(a-1)t})
+  +I_{4\ell}(4\pi\sqrt{(a-2)t})\right],
+  \]
+  where $T_{2\ell}$ is the Chebyshev polynomial. In particular $V_{2,0}$ is the spinless
+  Cardy weight $\rho_C$, so $\overline{\mathcal A}$ is the $O(2)$-radial subspace of
+  $\overline{\mathcal A}_{\rm spin}$ with $M_2[\Phi_g]=2\pi M[g]$.
+\item[\textbf{(c)}] \textbf{(Primal hierarchy.)} For all $c\ge40$,
+  \begin{equation}
+  \Delta_{\rm best}^{\overline{\mathcal A}_{\rm spin}}(\Omega_{\mathbb Z})
+  \le\Delta_{\rm L}\le\Delta_{\rm spin}
+  \le\Delta_{\rm best}^{\rm spinless}(c).
+  \label{spinnotes:hierarchy}
+  \end{equation}
+\item[\textbf{(d)}] \textbf{(Certification.)} If $\Phi\in\overline{\mathcal A}_{\rm spin}$
+  satisfies $\Phi\ge0$ on $\Omega_{\rm L}(T)$ and $\Phi_{\rm vac}>0$, then no positive
+  crossing measure satisfying \eqref{sd:eSD1} lives on $\Omega_{\rm L}(T)$
+  (\ref{sd:W} and \ref{sd:V}).
+\item[\textbf{(e)}] \textbf{(Strong duality.)} When $T(\overline{\mathcal A}_{\rm spin};\Omega_{\rm L})>0$
+  (which holds at every $c\ge25$ by the fixed-charge bound of \ref{spinnotes:S24}(1), as shown after \ref{sd:SD}; \ref{spinnotes:S3} gives the quantitative large-$c$ form),
+  \ref{sd:SD} identifies
+  $\Delta_{\rm L}=\Delta_{\rm spin}=a+\tau_{\max}(\Omega_{\rm L})$ with attainment by
+  positive crossing measures; on the integer-spin subset $\Omega_{\mathbb Z}$,
+  \ref{sd:SD} proves strong duality for the certified subclass $\mathcal B$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Parts (a) and (b) follow from standard holomorphic continuation, the Laguerre generating
+function (\ref{fw:abel}), and the Jacobi--Anger expansion of
+$V_1(r_L)V_1(r_R)$. Parts (d) and (e) are proved in
+\ref{sd:sec} (\ref{sd:V},
+\ref{sd:W}, and \ref{sd:SD}).
+For (c), $\Omega_{\mathbb Z}(T)\subset\Omega_{\rm L}(T)$ and the
+test-class inclusions give the first two inequalities. The $J$-finite
+infimum is at most the certified-class infimum on $\Omega_{\rm L}$.
+If the latter gap parameter is positive, its spinless upper bound
+is the diagonal comparison in \ref{sd:SD}. If it is
+zero, the comparison follows from $T_V\ge0$.
+\end{proof}
+
+\subsection{\texorpdfstring{Uniform $L^1$ control and the difference bistrip}{Uniform L1 control and the difference bistrip}}\label{spinnotes:sec-l1}
+
+\begin{result}[weighted control of the full spinning test class]{Lemma}
+\label{spinnotes:S21}
+For $c\ge40$ and $\Phi\in\overline{\mathcal A}_{\rm spin}$,
+\[
+\|\Phi\|_\infty\le\|\Phi\|_1\le3.2M_2[\Phi].
+\]
+\end{result}
+\begin{proof}
+Fourier oddness gives the first inequality. Write
+$A=\sqrt a+\sqrt{a-2}$, so that
+\[
+V_1(r)=2\sinh(\pi A|r|)
+\sinh(2\pi|r|/A)\ge4\pi^2r^2.
+\]
+Let $E$ be the square $[-1/3,1/3]^2$ together with the
+two tapered axis strips
+$|r_\perp|\le\frac1{10}
+e^{-\pi\sqrt a|r_\parallel|/2}$ outside the square.
+For $a\ge13/4$, write $\beta=\pi\sqrt a/2\ge2.83$.
+The two exterior strips are disjoint and
+$|E|\le4/9+0.8e^{-\beta/3}/\beta<0.555$.
+Off $E$ use $D_4$ symmetry to put
+$p=|r_L|\ge q=|r_R|\ge0$, so that $p>1/3$
+and $q>(1/10)e^{-\beta p}$. With
+$A\ge1.62\sqrt a$, $\sinh(\pi Ap)\ge0.49e^{\pi Ap}$,
+and $V_1(q)\ge4\pi^2q^2$, one gets
+\[
+V_1(p)V_1(q)\ge\frac{0.98\cdot4\pi^3}{100}
+\frac p{\sqrt a}\,e^{0.62\pi\sqrt a\,p}
+\ge\frac{1.215}{3\sqrt a}e^{0.649\sqrt a}>0.72.
+\]
+The last expression increases for $\sqrt a\ge\sqrt{13/4}$.
+Consequently
+\[
+\|\Phi\|_1\le0.555\|\Phi\|_\infty
++\frac{M_2[\Phi]}{0.72}
+\le0.555\|\Phi\|_1+\frac{M_2[\Phi]}{0.72}.
+\]
+Dividing by $0.445$ gives the stated constant.
+\end{proof}
+
+Set
+\[
+\gamma_a=\sqrt{1-\frac2a},\quad\lambda=\gamma_a^{-1},
+\quad\mathcal G(x_L,x_R)=\Phi(2\sqrt a\,x_L,2\sqrt a\,x_R),
+\quad w_c(x)=2\sqrt a\,V_1(2\sqrt a\,x),
+\]
+so $M_2[\Phi]=\iint|\mathcal G|\,w_c\otimes w_c$. Put
+$\mathcal S_{1/2}=\{b\in\mathbb C:|\operatorname{Im}b|<1/2\}$.
+Let
+\[
+T_L\mathcal G(b_L,b_R)=\mathcal G(\gamma_ab_L,b_R),\quad
+T_R\mathcal G(b_L,b_R)=\mathcal G(b_L,\gamma_ab_R),\quad
+\mathcal D_a=(I-T_L)(I-T_R),
+\]
+and $S_{L}\mathcal G(b_L,b_R)=\mathcal G(\lambda b_L,b_R)$,
+$S_{R}\mathcal G(b_L,b_R)=\mathcal G(b_L,\lambda b_R)$.
+
+\begin{result}[uniform bistrip bound and outward $L^1$ control]{Lemma}
+\label{spinnotes:S22}
+The inward difference $\mathcal D_a\mathcal G$ is holomorphic on
+$\mathcal S_{1/2}^2$ and, for $|\operatorname{Im}b_{L,R}|\le1/2$,
+\[
+|\mathcal D_a\mathcal G(b_L,b_R)|
+\le(1+4(\operatorname{Re}b_L)^2)
+(1+4(\operatorname{Re}b_R)^2)M_2[\Phi],
+\label{spinnotes:stripbound}
+\]
+with no factor depending on $a$ or $c$.
+For the \emph{outward} difference
+$\Delta_a\mathcal G(b_L,b_R)=
+\mathcal D_a\mathcal G(\lambda b_L,\lambda b_R)=(I-S_L)(I-S_R)\mathcal G(b_L,b_R)$
+(holomorphic on $\gamma_a\mathcal S_{1/2}\times\gamma_a\mathcal S_{1/2}$),
+\begin{equation}
+\iint_{\mathbb R^2}|\Delta_a\mathcal G|\,w_c\otimes w_c
+\le(1+\lambda^{-1})^2M_2[\Phi]\le4M_2[\Phi].
+\label{spinnotes:outwardbound}
+\end{equation}
+By contrast, $\|\mathcal D_a\mathcal G\|_{L^1(w_c\otimes w_c)}/M_2[\Phi]$
+is unbounded on $\overline{\mathcal A}_{\rm spin}$.
+\end{result}
+\begin{proof}
+In each chiral variable the Fourier integral for
+$\mathcal D_a\mathcal G$ has the factor
+\[
+W_a(r;b)=\cos(4\pi\sqrt a\,rb)-
+\cos(4\pi\sqrt{a-2}\,rb)
+=-2\sin(2ub)\sin(2vb),
+\]
+where $u=\pi r(\sqrt a+\sqrt{a-2})$ and
+$v=\pi r(\sqrt a-\sqrt{a-2})$. Moreover
+$V_1(r)=2\sinh u\,\sinh v$ and, for $z\ge0$,
+$b=x+iy$ with $|y|\le1/2$,
+\[
+|\sin(2zb)|^2
+=\sin^2(2zx)+\sinh^2(2zy)
+\le(1+4x^2)\sinh^2z.
+\]
+It follows that
+$|W_a(r;b)|\le(1+4x^2)V_1(r)$.
+Integrable domination gives strip holomorphy and
+\eqref{spinnotes:stripbound}. Since $w_c$ is
+increasing in $|x|$, changing variables in each
+outward dilation $x\mapsto\lambda x$ gives a factor
+at most $\lambda^{-1}$ in weighted $L^1$;
+expanding $(I-S_L)(I-S_R)$ proves \eqref{spinnotes:outwardbound}.
+
+To see that the \emph{inward} difference fails in $L^1(w_c\otimes w_c)$
+even on $D_4$-invariant Fourier-odd Schwartz functions, set
+$\Phi_s(r):=e^{-\pi s|r|^2}-s^{-1}e^{-\pi|r|^2/s}$ on $\mathbb R^2$
+($\widehat\Phi_s=-\Phi_s$). With $p=4\pi as$, $q=4\pi a/s$, $A=4\pi a$,
+$B=A\gamma_a$, and
+$J(p):=\int_{\mathbb R}e^{-px^2}w_c(x)\,dx=2\sqrt{a\pi/p}(e^{A^2/(4p)}-e^{B^2/(4p)})$,
+the triangle inequality gives
+$\|\mathcal D_a\mathcal G_s\|_{L^1(w_c\otimes w_c)}\ge[J(p\gamma_a^2)-J(p)]^2-s^{-1}[J(q\gamma_a^2)-J(q)]^2$
+while $M_2[\Phi_s]\le J(p)^2+s^{-1}J(q)^2$; as $s\downarrow0$,
+$J(p\gamma_a^2)/J(p)\sim\gamma_a^{-1}\exp(A^2(\gamma_a^{-2}-1)/(4p))\to\infty$
+whereas the $q$-terms vanish as $O(s^2)$ (since $J(q)\asymp q^{-3/2}$ as $q\to\infty$).
+\end{proof}
+
+\begin{result}[slit-strip fold estimate with no polynomial charge loss]{Lemma}
+\label{spinnotes:S22b}
+Let $c\ge40$, $\epsilon=n^{-2/3}$, $\xi_*=\operatorname{arsinh}(1)/\pi$,
+$b_*=\gamma_a\xi_*$, $L(x)=2\pi|x|/3$ and $D=3b_*/4$.
+For $\Phi\in\overline{\mathcal A}_{\rm spin}$ with $M_2[\Phi]=1$ and $|d|\le D$ put
+$f_d(\zeta)=\Delta_a\mathcal G(\zeta+d,\zeta-d)$ and
+$S_d=\int_{|s|\ge b_*}ae^{nL(s)}|f_d(s)|\,ds$.
+There are constants $k\ge0$ and $C,\kappa,\delta_0>0$, independent of
+$n,d,\Phi$, such that for $n$ large:
+\begin{enumerate}
+\item[\textbf{(a)}] $\displaystyle\int_{|d|\le D}S_d\,dd\le C$;
+\item[\textbf{(b)}] for $|\xi|<b_*$, $\delta=b_*-|\xi|$ and $|d|\le D$,
+  $\displaystyle ae^{nL(\xi)}|f_d(\xi)|\le Cn^k(1+S_d)\,\delta^{-1}e^{-\kappa n\delta^{3/2}}$;
+\item[\textbf{(c)}] if $\delta\in[R\epsilon,\delta_0]$ with $R\ge1$ fixed, (b) holds with $k=0$
+  (constants independent of $R$).
+\end{enumerate}
+\end{result}
+\begin{proof}
+(a) On the slits $|s|\ge b_*$ one has $|s\pm d|\ge b_*/4$, so the product formula for $w_c$ gives
+$w_c(s+d)w_c(s-d)\ge c_0ae^{nL(s)}$ (as in the proof of \ref{spinnotes:S23}).
+Changing variables $(s,d)\mapsto(s+d,s-d)$ and using \eqref{spinnotes:outwardbound},
+$\int_{|d|\le D}S_d\,dd\le C\|\Delta_a\mathcal G\|_{L^1(w_c\otimes w_c)}\le4C$.
+
+(b), (c) Fix $|d|\le D$. Since $\Delta_a\mathcal G(\zeta+d,\zeta-d)=\mathcal D_a\mathcal G(\lambda(\zeta+d),\lambda(\zeta-d))$,
+$|\operatorname{Im}\lambda\zeta|\le1/2$ for $|\operatorname{Im}\zeta|\le\gamma_a/2$, and $\lambda\le\sqrt{39/15}$,
+\eqref{spinnotes:stripbound} shows that $f_d$ is holomorphic on the strip $\{|\operatorname{Im}\zeta|<\gamma_a/2\}$ with
+\[
+|f_d(\zeta)|\le C(1+|\operatorname{Re}\zeta|^2)^2 \quad\text{on its closure},
+\]
+a bound independent of $n$. Let $D_\gamma=\{|\operatorname{Im}\zeta|<\gamma_a/2\}\setminus((-\infty,-b_*]\cup[b_*,\infty))$,
+with harmonic measure $\omega_\xi$, total slit mass $m_\xi$, and potential $U_\gamma(\zeta)=\gamma_aU(\zeta/\gamma_a)$, the harmonic
+extension of $-L$ from the slits with zero horizontal boundary values. The cubic fold deficit is
+$n(L+U_\gamma)(\xi)\le-\kappa_0n\delta^{3/2}$, uniformly in $\delta\in(0,b_*]$ with $\kappa_0:=\frac{8\sqrt{2\pi}}9$: by \eqref{vlo:eGapDeficit} (\ref{vlo:Gap}), $-(U+L)(x)=\frac43\int_{|x|}^{\xi_*}\arccos(\sinh\pi s)\,ds$ for $|x|\le\xi_*$, and convexity of $\sinh$ gives the chord bound $\sinh\pi s\le s/\xi_*$ on $[0,\xi_*]$ (as $\sinh\pi\xi_*=1$), so $1-\sinh\pi s\ge(\xi_*-s)/\xi_*\ge\pi(\xi_*-s)$ because $1/\xi_*=\pi/\operatorname{arcsinh}1>\pi$; hence $\arccos(\sinh\pi s)\ge\sqrt{2\pi(\xi_*-s)}$ and $-(U+L)(x)\ge\frac{8\sqrt{2\pi}}9(\xi_*-|x|)^{3/2}$. Since $L$ is positively homogeneous and $U_\gamma(\zeta)=\gamma_aU(\zeta/\gamma_a)$, $(L+U_\gamma)(\xi)=\gamma_a(L+U)(\xi/\gamma_a)\le-\kappa_0\gamma_a^{-1/2}\delta^{3/2}\le-\kappa_0\delta^{3/2}$ for $\delta=b_*-|\xi|$. The square-root conformal tip expansion, with
+\ref{bl:T4} after rescaling by $\gamma_a$, gives uniformly for small $\delta$
+\[
+1-m_\xi\le C\sqrt\delta,\qquad
+\int_{\rm slit}\omega_\xi'\log^+\omega_\xi'\,ds\le\log(C/\delta),
+\]
+and both quantities are bounded by constants for $\delta\ge\delta_0$. The strip bound above makes $\log|f_d|$ on the horizontal
+boundary at most a polynomial logarithm independent of $n$, whose harmonic average is bounded (exponential tails of the Poisson kernel).
+
+Apply subharmonic harmonic-measure majorization (\ref{vlo:PJ}) to $\log|f_d|$. On the slits write
+$\log|f_d|=\log(ae^{nL}|f_d|)-\log a-nL$. By Jensen and relative entropy, the slit integral of the first term is at most
+$m_\xi\log(1+S_d)+\int_{\rm slit}\omega_\xi'\log^+\omega_\xi'+C$; the $-nL$ term produces $nU_\gamma(\xi)$; and the interior prefactor $a$
+cancels the slit term $-m_\xi\log a$ except for $(1-m_\xi)\log a$. Altogether
+\[
+\log\bigl(ae^{nL(\xi)}|f_d(\xi)|\bigr)\le-\kappa_0n\delta^{3/2}+\log(1+S_d)+\log(C/\delta)+(1-m_\xi)\log a+C.
+\]
+Using $(1-m_\xi)\log a\le\log a$ gives (b) with a polynomial prefactor ($k=1$, $\kappa=\kappa_0$). For (c), $(1-m_\xi)\log a\le C\sqrt\delta\log n$
+and $n\delta\ge n^{1/3}R\gg\log n$, so $C\sqrt\delta\log n\le(\kappa_0/2)n\delta^{3/2}$ for large $n$; exponentiate with $\kappa=\kappa_0/2$.
+(The cancellation of $\log a$ against the slit mass before the entropy estimate, and the $n$-independent strip bound above in place of the
+$O(n^2)$ bound of \ref{spinnotes:S23}, are what remove the polynomial prefactor.)
+\end{proof}
+
+\subsection{Positive longitudinal projection and sub-bistrip extension}\label{spinnotes:sec-proj}
+
+Let $\sigma_0=1/20$, $\xi=(x_L+x_R)/2$ and
+$d=(x_L-x_R)/2$ (with $\xi_*$ and $L$ as in \ref{spinnotes:S22b}).
+Then $t=n(\xi^2+d^2)/3$ and $j=\frac23 n\xi d$.
+
+\begin{result}[longitudinal scalar reduction]{Lemma}
+\label{spinnotes:S23}
+Define
+\[
+h_b(d)=\frac{1+\xi_*^2}{1+b^2}\,
+\frac{\tanh^2((b+d)/2)\tanh^2((b-d)/2)}
+     {\tanh^4(\xi_*/2)}\,e^{-d^2/\sigma_0^2},
+\qquad
+G_{\rm eff}(b)=\frac1{\sqrt\pi\sigma_0}
+\int_{\mathbb R}h_b(d)\mathcal G(b+d,b-d)\,dd.
+\]
+Then $G_{\rm eff}$ is even and holomorphic on
+$\mathcal S_{1/2}$,
+\[
+\sup_{|\operatorname{Im}b|<1/2}|G_{\rm eff}(b)|
+\le Cn^2M_2[\Phi],\qquad
+\int_{\mathbb R}|G_{\rm eff}(x)|\,a e^{nL(x)}dx
+\le CM_2[\Phi].
+\]
+If $\Phi\ge0$ on the exterior of a gap disc
+$\xi^2+d^2\ge x_1^2$, then $G_{\rm eff}(x)\ge0$
+for $|x|\ge x_1$.
+\end{result}
+\begin{proof}
+Fourier oddness and the scaling of $\mathcal G$ give
+\[
+\mathcal G(z_L,z_R)=
+-\iint_{\mathbb R^2}\Phi(r_L,r_R)\cos(4\pi\sqrt a\,z_Lr_L)
+                   \cos(4\pi\sqrt a\,z_Rr_R)\,dr_Ldr_R.
+\]
+For $|\operatorname{Im} b|\le1/2$ and real $d$, the denominator
+$|1+b^2|\ge3/4$ and the $\tanh$ factors are bounded;
+their poles lie outside $|\operatorname{Im}(b\pm d)|<\pi$.
+Consequently $|h_b(d)|\le C e^{-d^2/\sigma_0^2}$.
+Write the Fourier kernel as
+\[
+K_b(r_L,r_R)=\frac1{\sqrt\pi\sigma_0}
+\int_{\mathbb R}h_b(d)
+\cos(4\pi\sqrt a\,(b+d)r_L)
+\cos(4\pi\sqrt a\,(b-d)r_R)\,dd.
+\]
+Set $S=|r_L|+|r_R|$ and $D=||r_L|-|r_R||$.
+In the central diamond $S\le a^{-1/2}$, $K_b$ is
+bounded absolutely; apply \ref{spinnotes:S21}.
+In the off-axis cone $D\le S/2$ with $S\ge a^{-1/2}$,
+both $|r_u|\ge a^{-1/2}/4$, and the exact factorisation
+\[
+V_1(r)=\tfrac12(1-e^{-2\pi A|r|})
+(1-e^{-4\pi|r|/A})e^{2\pi\sqrt a|r|}
+\]
+yields $V_1(r)\ge0.45a^{-1}e^{2\pi\sqrt a|r|}$.
+Hence $|K_b|\le Ca^2V_1(r_L)V_1(r_R)$.
+In the remaining near-axis cone $D>S/2$,
+expand both cosines into exponentials.
+The $d$-frequency has absolute value
+$\omega=4\pi\sqrt a(D\text{ or }S)$;
+shift the Gaussian $d$-contour to
+$\operatorname{Im} d=2\operatorname{sgn}\omega$.
+The shift stays clear of the $\tanh$ poles
+($|\operatorname{Im}(b\pm d)|\le2.5<\pi$) and yields
+$e^{-8\pi\sqrt a(D\text{ or }S)}$, dominating the
+factor $e^{2\pi\sqrt a(S\text{ or }D)}$ because
+$D>S/2$. Thus $K_b$ is uniformly bounded in this
+region. Integrating the three bounds against
+$|\Phi|$ proves $\sup_{\mathcal S_{1/2}}
+|G_{\rm eff}|\le Ca^2M_2[\Phi]$; dominated
+convergence gives holomorphy and evenness.
+
+For real $b=x$ the kernel $h_x(d)$ is nonnegative,
+and the spectral radius $\xi^2+d^2\ge x^2$ gives
+the sign statement. Finally the product formula
+for $w_c$ implies
+$w_c(u)\ge c_*\sqrt a\,\tanh^2(u/2)e^{nL(u)/2}$.
+Since $L(x+d)+L(x-d)\ge2L(x)$, the integrand
+$|h_x(d)|a e^{nL(x)}|\mathcal G(x+d,x-d)|$
+is bounded by a constant times
+$e^{-d^2/\sigma_0^2}|\mathcal G(x+d,x-d)|
+w_c(x+d)w_c(x-d)$.
+Changing variables $(x,d)$ to $(x_L,x_R)$
+proves the weighted real-line bound.
+The calibrated variant with quadratic contact
+at the zero-spin edge is proved in
+\ref{scal:C1} and \ref{scal:C3}.
+\end{proof}
+
+\begin{result}[sub-bistrip holomorphy, derivative bounds, and double inward telescope]{Lemma}
+\label{spinnotes:S24}
+Let $c\ge25$ and $\Phi\in\overline{\mathcal A}_{\rm spin}$. Part (2) assumes $c\ge40$.
+\begin{enumerate}
+\item \textbf{(Weighted $L^1$ and derivative bounds.)} For every $0<\theta<1/2$ there is
+  $C(a,\theta)<\infty$ such that
+  \begin{equation}
+  I_\theta[\Phi]:=\iint_{\mathbb R^2}|\Phi(r_L,r_R)|
+  \prod_{u=L,R}\cosh(4\pi\sqrt a\,\theta r_u)
+  \,dr_Ldr_R\le C(a,\theta)M_2[\Phi].
+  \label{spinnotes:substrip}
+  \end{equation}
+  Consequently $\mathcal G$ is holomorphic on the full open bistrip
+  $\mathcal S_{1/2}^2$, with $|\mathcal G|\le C(a,\theta)M_2[\Phi]$ on each
+  closed sub-bistrip $\mathcal S_\theta^2$, and $\Phi$ is real-analytic on
+  $\mathbb R^2$ with $\|\partial^\alpha\Phi\|_\infty\le C_k(a)M_2[\Phi]$ for
+  every multi-index $|\alpha|=k\ge0$.
+\item \textbf{(Telescoping core.)} On the closed bidisc $|b_L|,|b_R|\le1/2$,
+  $|\mathcal D_a\mathcal G(b_L,b_R)|\le64M_2[\Phi]|b_L|^2|b_R|^2$, and
+  \begin{equation}
+  \sum_{m,\ell\ge0}
+  \mathcal D_a\mathcal G(\gamma_a^mb_L,\gamma_a^\ell b_R)
+  =\mathcal G(b_L,b_R)-\mathcal G(b_L,0)
+  -\mathcal G(0,b_R)+\mathcal G(0,0)
+  \label{spinnotes:doubletel}
+  \end{equation}
+  locally uniformly on $\mathcal S_{1/2}^2$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+(1) Since $\widehat\Phi=-\Phi$, $\mathcal G(b_L,b_R)=-\iint\Phi(s)e^{-4\pi i\sqrt a(b_Ls_L+b_Rs_R)}\,ds$;
+once \eqref{spinnotes:substrip} holds for every $\theta\in(0,1/2)$, Morera's theorem and
+dominated convergence give holomorphy on $\mathcal S_{1/2}^2$, $|\mathcal G|\le I_\theta[\Phi]$
+on $\mathcal S_\theta^2$, and $\|\partial^\alpha\Phi\|_\infty\le C_k(a)I_{1/4}[\Phi]\le C_k'(a)M_2[\Phi]$
+using $|s_u|^m\le C_m(a)\cosh(\pi\sqrt a\,s_u)$.
+
+For the initial sub-bistrip, use a weighted H\"older estimate. For $a\ge2$, set $y=\sqrt a\,|r|$, $b(y)=\min(1,y)$ and $A=\sqrt a+\sqrt{a-2}$. The factorisation
+\[
+ V_1(r)=\tfrac12 e^{2\pi y}(1-e^{-2\pi A|r|})(1-e^{-4\pi|r|/A})
+ \ge (2a)^{-1}e^{2\pi y}b(y)^2
+\]
+follows from $A\in[\sqrt a,2\sqrt a]$, concavity of $1-e^{-ky}$ and $(1-e^{-2\pi})(1-e^{-2\pi/a})\ge1/a$. With $H_\theta(r)=\cosh(4\pi\sqrt a\,\theta r)$, H\"older on $\R^2$ gives
+\begin{equation}\label{spinnotes:weighted-holder}
+ I_\theta[\Phi]\le \|\Phi\|_\infty^{1-p}M_2[\Phi]^p
+ \left(\int_{\R}(H_\theta/V_1^p)^{1/(1-p)}\,dr\right)^{2(1-p)}.
+\end{equation}
+For $2\theta<p<1/3$, put $\lambda=2\pi(p-2\theta)/(1-p)>0$ and $q=2p/(1-p)<1$. The one-dimensional integral is bounded by
+\begin{equation}\label{spinnotes:holder-constant}
+ 2(2a)^{p/(1-p)}a^{-1/2}\int_0^\infty b(y)^{-q}e^{-\lambda y}\,dy
+ \le 2^{1+p/(1-p)}a^{p/(1-p)-1/2}
+       \left(\frac1{1-q}+\frac1\lambda\right).
+\end{equation}
+The conditions on $p$ are precisely integrability at infinity and zero, respectively. First take $\theta=0$ and any $p\in(0,1/3)$. Fourier oddness gives $\|\Phi\|_\infty\le\|\Phi\|_1$, which is finite by definition, so division yields $\|\Phi\|_1\le C_p a^{3-1/p}M_2[\Phi]$ (the zero function is trivial). In particular this supplies the fixed-charge supremum bound even at $a=2$, without \ref{spinnotes:S21}. Returning to the weighted inequality proves \eqref{spinnotes:substrip} for every $\theta<1/6$, including $\theta_0=1/24$.
+
+For arbitrary $\theta\in(0,1/2)$, the $\theta_0=1/24$ bound and
+$\widehat\Phi=-\Phi$ extend each transverse slice
+$h_\xi(z)=\Phi(\xi,z)$ holomorphically to the disc
+$|z|\le r_0:=\sqrt a/12$, with a uniform bound $M_0=C_0(a)M_2[\Phi]$ on this disc and on the real
+axis, independent of $\xi$. We may assume $M_0>0$, the zero functional being trivial.
+Normalize $h=h_\xi/M_0$ and put $d=\int_{-1}^1|h(x)|x^2\,dx\le2/3$.
+Fix $0<\rho<\min(r_0/2,1/2)$. For $d>0$, truncate at degree $N-1$, where
+$N=\max(1,\lceil\log(1/d)/\log(r_0/\rho)\rceil)$; Cauchy's estimate gives
+$\sup_{[-\rho,\rho]}|h-P|\le2d$. For a real polynomial $P$ of degree $<N$,
+Markov's inequality gives $\|P'\|_\infty\le N^2\|P\|_\infty/\rho$
+on $[-\rho,\rho]$. On an interval of length $\rho/(2N^2)$ one therefore
+has $|P|\ge\|P\|_\infty/2$. The integral of $x^2$ on any interval of length
+$\ell$ is at least $\ell^3/12$, whence
+\[
+ \int_{-\rho}^\rho |P(x)|\,dx\le384\rho^{-2}N^6
+ \int_{-\rho}^\rho|P(x)|x^2\,dx.
+\]
+The Taylor error and the elementary bound $x^{-2}\le\rho^{-2}$ off
+$[-\rho,\rho]$ give $\int_{-1}^1|h|\le C_a d(1+\log(1/d))^6$.
+The case $d=0$ is immediate by continuity. In particular for
+$\varepsilon=1/2-\theta>0$, restoring the normalization gives
+\[
+\int_{-1}^1|h_\xi(x)|\,dx\le
+C(a,\varepsilon)M_0^\varepsilon
+\left(\int_{-1}^1|h_\xi(x)|x^2\,dx\right)^{1-\varepsilon},
+\]
+where the constant from this step is $O_a(\varepsilon^{-6})$.
+For $|\xi|\ge1$ the Cardy weight controls
+$e^{2\pi\sqrt a|\xi|}\int_{-1}^1
+|\Phi(\xi,x)|x^2\,dx$ in $L^1(d\xi)$.
+H\"older with exponents $1/(1-\varepsilon)$ and
+$1/\varepsilon$, using $2\theta=1-2\varepsilon$,
+bounds $\{|\xi|\ge1,\ |x|\le1\}$ with weight
+$e^{4\pi\sqrt a\theta(|\xi|+|x|)}$.
+Symmetry gives $\{|\xi|\le1,\ |x|\ge1\}$, while
+$\{|\xi|,|x|\le1\}$ and $\{|\xi|,|x|\ge1\}$ are controlled by the fixed-charge supremum bound and the exponential Cardy lower bound, respectively.
+This proves \eqref{spinnotes:substrip} without assuming $J[\Phi]<\infty$.
+
+(2) The even function $\mathcal D_a\mathcal G$
+vanishes when either coordinate is zero, and $|\mathcal D_a\mathcal G|\le4M_2[\Phi]$
+on $|b_L|,|b_R|\le1/2$ by \eqref{spinnotes:stripbound}.
+Applying the maximum principle to $\mathcal D_a\mathcal G/(b_L^2b_R^2)$ on the
+distinguished boundary $|b_L|=|b_R|=1/2$ gives
+$|\mathcal D_a\mathcal G|\le64M_2[\Phi]|b_L|^2|b_R|^2$ on $|b_L|,|b_R|\le1/2$.
+Similarly, on $|b_L|\le1/2$ with $|\operatorname{Re}b_R|\le R$ and $|\operatorname{Im}b_R|\le1/2$,
+the one-variable maximum principle for $\mathcal D_a\mathcal G/b_L^2$ and \eqref{spinnotes:stripbound}
+give $|\mathcal D_a\mathcal G(b_L,b_R)|\le8(1+4R^2)M_2[\Phi]|b_L|^2$, and symmetrically in $b_R$.
+On any compact $K\subset\mathcal S_{1/2}^2$, both coordinates enter the half-disc for $m,\ell\ge M_0(K)$,
+while the remaining finitely many slices with $m<M_0(K)$ or $\ell<M_0(K)$ decay geometrically in the other index;
+its dilates thus form a normally convergent
+double geometric series on compacts of $\mathcal S_{1/2}^2$; finite telescoping
+and continuity at the axes (part~(1)) yield \eqref{spinnotes:doubletel}.
+\end{proof}
+
+\subsection{The continuous-spin leading slope}\label{spinnotes:sec-slope}
+
+\begin{result}[large-$c$ continuous-spin slope]{Theorem}
+\label{spinnotes:S3}
+With $\Lambda_V^{-1}=1/12+\xi_*^2/3$,
+there are $C,C_+,c_0>0$ such that, for $c\ge c_0$,
+\[
+\frac{c-1}{\Lambda_V}
+-C(c-1)^{1/3}\bigl(\log(c-1)\bigr)^{2/3}
+\le\Delta_{\rm L}
+\le\Delta_{\rm spin}
+\le\Delta_{\rm best}^{\rm spinless}(c)
+\le\frac{c-1}{\Lambda_V}+\Aopt(c-1)^{1/3}+C_+.
+\]
+\end{result}
+\emph{Remark.} The sharp $\Aopt$ coefficient with $-O(\log(c-1))$ remainder,
+which contains the global $O((c-1)^{1/3})$ lower error, is
+\ref{s4:S4}.
+\begin{proof}
+The upper chain is \eqref{spinnotes:hierarchy} together with the spinless upper bound \ref{ctu:O1}.
+For the lower bound put $n=c-1$, $\epsilon=n^{-2/3}$, $b_*=\gamma_a\xi_*$ and
+$\widetilde x_1=b_*-K\epsilon(\log n)^{2/3}$, and suppose that $\Phi\in\overline{\mathcal A}_{\rm spin}$ is weakly feasible at
+$T=\frac n3\widetilde x_1^2$ ($\Phi\ge0$ on $\Omega_{\rm L}(T)$, $\Phi_{\rm vac}\ge0$), normalised by $M_2[\Phi]=1$.
+By \eqref{spinnotes:half}, $\iint_B\mathcal G_-\,w_c\otimes w_c\ge1/2$ on $B=\{\xi^2+d^2<\widetilde x_1^2\}$.
+Apply \ref{s4:2.1} (which uses no positivity) with $B_n=B$ and $p=1$: points of $B$ in the positive quadrant have
+$\xi<\widetilde x_1\le\xi_*-K\epsilon(\log n)^{2/3}$, so for $K\ge K_1$, with the $D_4$ copies,
+$\iint_B|\mathcal G|\,w_c\otimes w_c\le4C_1/n<1/2$ for $n$ large, a contradiction. Hence for $c\ge c_0$ no test is weakly feasible
+at $T$, so $\Delta_{\rm L}\ge a+\frac n3\widetilde x_1^2$, and $b_*^2=(1-24/n)\xi_*^2$ gives
+$a+\frac n3\widetilde x_1^2=\frac n{\Lambda_V}-O(n^{1/3}(\log n)^{2/3})$.
+\end{proof}

@@ -1,0 +1,13 @@
+Starting Part K small-Delta (0, 5.0e-5] 1-core certification for compact 4-term symbol P_4...
+[Check 1] PASS in 0.28s | algebraic identities and local continuation check | (no Taylor bound: c_quad = 58.8 is K.4a(1))
+[Check 1: P_4 SymPy + analytic collar] PASS in 0.58s | c_quad = 58.8 (K.4a(1)), h_4/xi^2 < -0.59999, w_4 < 0.037, M15 < 69000, signed M_e05 < 0.397, q_orig < -2.99
+[Check 2: P_4 Slit [xi_*, inf)] PASS in 4.43s | finite < 10.94, tail < 3e-15 (240 exact coefficient cells, zero angular/radial/Delta cells), Ds_tot <= 10.94000
+  P_4[0,4]@5e-5: PASS in 243.41s (414b) | De=3.71045, max_C0=3081.9, min_ea=0.01153, max_c2=0.3085
+  P_4[4,6]@5e-6: PASS in 2.50s (39b) | De=0.00000, max_C0=186.9, min_ea=0.00575, max_c2=0.0105
+  P_4[6,10]@1e-7: PASS in 1.58s (40b) | De=0.00000, max_C0=177.8, min_ea=0.00227, max_c2=0.0003
+  P_4[10,25]@1e-20: PASS in 1.20s (95b) | De=1.722e-27, max_C0=208.7, min_ea=0.000345
+  P_4[25,100]@1e-40: PASS in 6.26s (384b) | De=1.443e-68, max_C0=229.8, min_ea=0.000020
+  P_4[100,inf)@1e-40: PASS in 0.60s | max_C0=294.6, De_int=1.201e-273, ultra=0.000e+00, hss=24.83, E3=-0.713, 4c=-0.153
+[Check 3: P_4 Edge [0, inf)] PASS in 255.55s | De_tot=3.72565 (tails: u>=4:1.520e-02, u>=6:3.926e-06, u>=10:7.875e-04, u>=25:2.284e-24)
+[Check 4: Combined P_4 (0, 5.0e-5]] PASS | D_s=10.94000 + D_e=3.72565 => D_tot <= 14.66565 < c_quad=58.8000 => 12 C1_new <= -44.1344*D^2 < 0
+ALL 4 SMALL-DELTA CHECKS PASSED in 260.55s

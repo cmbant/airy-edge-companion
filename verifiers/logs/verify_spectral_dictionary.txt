@@ -1,0 +1,17 @@
+PASS (1) c'=39, L_1: g_vac = 3.0825457443e+10, -2 pi int g V dt = 3.0825457443e+10 
+PASS (1) c'=39, L_3: g_vac = 1.0311783128e+13, -2 pi int g V dt = 1.0311783128e+13 
+PASS (1) c'=39, L_5: g_vac = 1.2168188922e+15, -2 pi int g V dt = 1.2168188922e+15 
+PASS (1) c'=127, L_1: g_vac = 1.0113790450e+31, -2 pi int g V dt = 1.0113790450e+31 
+PASS (1) c'=127, L_3: g_vac = 3.1643504024e+34, -2 pi int g V dt = 3.1643504024e+34 
+PASS (1) c'=127, L_5: g_vac = 3.1426013808e+37, -2 pi int g V dt = 3.1426013808e+37 
+PASS (2) beta = kappa k_tip^{2/3}: 1.58065631 vs 1.58065631 
+PASS (2) J(t) = |dt/du| = 2 b c'^{1/3}/(3 beta) at b = 0.28054993: 11.83263452 vs 11.83263452 
+PASS (2) J(t) = |dt/du| = 2 b c'^{1/3}/(3 beta) at b = 0.28154993: 11.87481109 vs 11.87481109 
+PASS (2) J(t) = |dt/du| = 2 b c'^{1/3}/(3 beta) at b = 0.28084993: 11.84528749 vs 11.84528749 
+PASS (2) 2 xi_*/(3 beta) = 0.11832635 
+     d_n/rho_C(t_n) -> 0.118326 c'^{1/3}/Ai'(a_n)^2 for the cluster n; Ai'(a_n)^2 = 0.49169662, 0.64498787, 0.74857801
+     h = 0.25: lattice sum -1.031178312834e+13, error 2.210e+01
+     h = 0.125: lattice sum -1.031178312836e+13, error 3.516e-02
+     h = 0.0625: lattice sum -1.031178312836e+13, error 1.367e-02
+PASS (3) the lattice-discretised Cardy measure reproduces -g_vac (errors 2.21e+01, 3.52e-02, 1.37e-02) 
+ALL CHECKS PASS

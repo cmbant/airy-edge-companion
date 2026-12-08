@@ -1,0 +1,3 @@
+  finite slit (260 coefficient cells): cost < 12.81
+  outer slit (40 finite + 100 scaled cells): cost < .32
+PASS M4_pf unregularised whole slit: D_s < 13.2 for 0<Delta<=.0038, 0<=delta<=Delta
