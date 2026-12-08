@@ -316,11 +316,15 @@ lemma uses its hypotheses only through
 $\limsup_n\int U_{k,n}\,d(\eta_{k,n}/m_k)\le\int W\,du$, so it applies to the
 positive measures $\eta_{k,n}/m_k$ ($k$ even). Explicitly, the strictly
 positive design is bounded below by a positive constant on the part of the
-support in a fixed compact interval and is nonnegative below $b$, which gives
-local boundedness. For a cutoff $0\le\chi_R\le1$ equal to $1$ on $[-R+1,B]$
-and vanishing below $-R$ (with $B$ a common upper bound for the supports and
-$-R+1<b$), the discarded part $\int(1-\chi_R)U_{k,n}\,d\eta_{k,n}$ is
-nonnegative, so every vague limit $\eta$ is carried by $S$ and satisfies
+support in a fixed compact interval, which gives local boundedness. For even $k$ the test $g_k$ has Fourier
+eigenvalue $-1$ and is the test of \suppref{ut:Vac}, which is positive for
+$t\ge t_f+1$; hence there is a design-dependent cutoff $b<q$ (sufficiently negative,
+independent of $R$) with $U_{k,n}\ge0$ on $(-\infty,b]$ for all large $n$. Fix
+$\chi_R(u)=\chi_0(u+R)$ with $\chi_0$ nondecreasing, $0$ on $(-\infty,0]$ and $1$ on $[1,\infty)$,
+so $\chi_R$ increases with $R$; let $B$ be a common upper bound for the supports and
+$-R+1<b$. Then $1-\chi_R$ is supported in $(-\infty,-R+1]\subset(-\infty,b]$, so the
+discarded part $\int(1-\chi_R)U_{k,n}\,d\eta_{k,n}$ is nonnegative (positive measure,
+terminal positivity of $U_{k,n}$), and so every vague limit $\eta$ is carried by $S$ and satisfies
 $\int\chi_RW\,d(\eta/m_k)\le\int W\,du$, hence
 $\int W\,d(\eta/m_k)\le\int W\,du$ for each design by monotone convergence.
 The recovery above forces $\eta=m_k\mu$. Then equality holds, and the same
