@@ -42,7 +42,7 @@ For $c\ge c_1$ (so that $c\ge40$, and $T_{[0,\infty)^2}>0$ by the lower bound ab
 \item \emph{Calibration.} \CAL{\ref{scal:C1}, \eqref{scal:eC1} and \ref{scal:C3}} (\ref{scal:C1}: the calibrated adjoint ratio $R_c$; \eqref{scal:eC1}: the exact scalar projection $G_{\mathrm{cal}}$; \ref{scal:C3}: the bounded inverse on $K_r$).
 \item \emph{Blow-up.} \BL{\ref{bl:T1}, \ref{bl:T2}, \ref{bl:T4}, \ref{bl:T5}} (square-root tip map, cubic fold potential, entropy and edge mass at a complex point, complex majorant) and the disc averaging at the band of \suppsection{bl:s-i}.
 \item \emph{Airy transfer.} The exact Langer map and envelope of \RM{\ref{rem:thmL}} (from Step~2 of the proof of \suppref{ft:PP}), the Riesz-weighted finite-disc bound \ref{ft:riesz} of Paper~I, good circles (\ref{gt:1.0p}; for $N=\Ai$ this is \ref*{P1-ap:E2}), with \AP{\ref{ap:thmD}, \ref{ap:thmQ} and \ref{lam:thmB}} (its equality case). L$^*$ uses the slit-strip estimates in \ref{vlo:Bessel}, \ref{vlo:Gap} and \ref{vlo:PJ}.
-\item \emph{Sign-free form.} None of these inputs uses a sign of $\Phi_{\rm vac}$: the strip, fold, calibration and blow-up statements (including the pointwise lemmas \BL{\ref{bl:T1}, \ref{bl:T2}, \ref{bl:T4}, \ref{bl:T5}}) are about $\Phi$ and its calibrated scalar for every $\Phi\in\overline{\mathcal A}_{\rm spin}$, and the Airy transfer is applied to the scalar $\Gcal$ through its one-sided vacuum inequality, as in \Th{6.1} below. The vacuum sign enters only through the standing hypothesis \eqref{s4:eH}, and is used in \Co{2.3}, Section~\ref{s4:sec2.4}, \Th{3.4}, \Th{4.3}, \Pn{5.2} and \Th{6.1}.
+\item \emph{Sign-free form.} None of these inputs uses a sign of $\Phi_{\rm vac}$: the strip, fold, calibration and blow-up statements (including the pointwise estimates of \BL{\ref{bl:T1}, \ref{bl:T2}, \ref{bl:T4}, \ref{bl:T5}}) are about $\Phi$ and its calibrated scalar for every $\Phi\in\overline{\mathcal A}_{\rm spin}$, and the Airy transfer is applied to the scalar $\Gcal$ through its one-sided vacuum inequality, as in \Th{6.1} below. The vacuum sign enters only through the standing hypothesis \eqref{s4:eH}, and is used in \Co{2.3}, Section~\ref{s4:sec2.4}, \Th{3.4}, \Th{4.3}, \Pn{5.2} and \Th{6.1}.
 \item \emph{Upper half.} The hierarchy \ref{spinnotes:S1}(c) and the spinless upper bound: \ref{ctu:O1} for the Airy-order headline, and \ref{ctu:c0} for the $c_0^*$ clause of \ref{s4:S4}. The continuous-spin proof itself uses only the $+O(1)$ part of that bound.
 \end{itemize}
 
@@ -223,7 +223,7 @@ Under \eqref{s4:eH}, with $\delta_n=n^{-2/3}\Lg$ and every $p>2$:
 \int\varphi\,d\rho_n^\pm=\iint(\Gn)_\pm \Wc\bigl[R_{1,n}(\xi,d)\varphi(\xi)+R_{2,n}(\xi,d)\varphi(d)\bigr]\,dx_Ldx_R ,
 \label{s4:eR.6}
 \]
-where $(\xi,d)=(b_\triangle,d_\triangle)$, $d_\triangle=\tfrac12\bigl||x_L|-|x_R|\bigr|$. This follows by inserting $\varphi(|b|)$ in \ref{scal:C1}'s adjoint integral before $D_4$-symmetrization; each symmetry image produces $|b|=\xi$ or $|b|=d$. The global \ref{scal:C1} estimates give
+where $(\xi,d)=(b_\triangle,d_\triangle)$, $d_\triangle=\tfrac12\bigl||x_L|-|x_R|\bigr|$. This follows by inserting $\varphi(|b|)$ in \ref{scal:C1}'s adjoint integral before $D_4$-symmetrization; each symmetry image produces $|b|=\xi$ or $|b|=d$. The global estimates of \ref{scal:C1} give
 \[
 R_{1,n},R_{2,n}\ge0,\quad R_{1,n}+R_{2,n}\le1+C/n,\quad R_{2,n}\le C/n .
 \label{s4:eR.7}
@@ -397,7 +397,7 @@ S_{n,\chi}:=\int_{|b|\ge b_{*,N}}ae^{nk|b|}|Q_{n,\chi}(b)|\,db\le C_V.
 \label{s4:eO2.6}
 \]
 
-\emph{Subharmonic argument.} Apply the slit-strip subharmonic/Jensen argument of \ref{bl:T4}--\ref{bl:T5} (or \SP{\ref{spinnotes:S22b}}) to the scalar analytic function $Q_{n,\chi}$. The conformal slit map for the moving strip rescales exactly by $\gamma_N$ (see the moving-strip normalization below); its fold lies at $b_{*,N}$, and by \eqref{s4:eO1.5} the rescaled tip displacement is $o(1)$ in Airy coordinates. Let $z_b$ be the upper-half-plane preimage of $b/\gamma_N$ under the standard \ref{bl:T4} conformal map and $\sigma_*=1-\sqrt2$ its critical point. The precise bounds (not a coarse distance-to-tip estimate near the Airy cut) are
+\emph{Subharmonic argument.} Apply the slit-strip subharmonic/Jensen argument of \ref{bl:T4}--\ref{bl:T5} (or \SP{\ref{spinnotes:S22b}}) to the scalar analytic function $Q_{n,\chi}$. The conformal slit map for the moving strip rescales exactly by $\gamma_N$ (see the moving-strip normalization below); its fold lies at $b_{*,N}$, and by \eqref{s4:eO1.5} the rescaled tip displacement is $o(1)$ in Airy coordinates. Let $z_b$ be the upper-half-plane preimage of $b/\gamma_N$ under the standard conformal map of \ref{bl:T4} and $\sigma_*=1-\sqrt2$ its critical point. The precise bounds (not a coarse distance-to-tip estimate near the Airy cut) are
 \[
 1-m_b\le C\Im z_b,\qquad
 \int_{\mathrm{slit}}\omega_b'\log^+\omega_b'\le\log\frac{C}{\Im z_b}+\log\frac{C}{|z_b-\sigma_*|}.
@@ -421,7 +421,7 @@ This implies \eqref{s4:eO2.4} uniformly in $\chi_n$, and Montel's theorem yields
 U_{\gamma_N}(b)=\gamma_N U(b').
 \label{s4:eO2.9}
 \]
-Because $\gamma_N\to1$, the entropy differs from the standard \ref{bl:T4} entropy by at most $O(|\log\gamma_N|)$, and the horizontal harmonic-mass estimate is unchanged up to an absolute factor. Put
+Because $\gamma_N\to1$, the entropy differs from the standard entropy of \ref{bl:T4} by at most $O(|\log\gamma_N|)$, and the horizontal harmonic-mass estimate is unchanged up to an absolute factor. Put
 \[
 \tau_n=\frac{\xs(1-\gamma_N)}{\epsilon},\qquad
 z=\frac{b-\gamma_N\xs}{\epsilon}=\zeta+\tau_n,\qquad
@@ -599,7 +599,7 @@ The same upper bound holds if $U_n$ is restricted to the real interval between t
 \begin{proof}
 \eqref{s4:eE11} is one-variable substitution: the factor $-b'(u)$ in \eqref{s4:eE3} is the exact Jacobian, not its $\epsilon$-asymptotic approximation. For \eqref{s4:eE12}, the \ref{scal:C1} one-sided vacuum calibration and the slack bound \eqref{s4:eL2.5} (\Co{2.3}) give $\int_{\R}ae^{nk|b|}Q_n(b)\,db\le C\delta_nM_n$; as $Q_n$ is even, its positive-half-axis integral is at most $C\delta_nM_n/2$.
 
-For $b\ge\xs+r_{+,n}$, $Q_n(b)\ge0$ for all large $n$: the exterior sign condition holds for every real transverse offset once $b$ exceeds the gap radius $r_n=\xs+O(\epsilon)$. Discarding this exterior part therefore cannot increase the upper bound on the integral over $I$. For $0<b\le\xs-r_{-,n}$ only the negative part of $Q_n$ is potentially problematic; by the nonnegative \ref{scal:C1} kernel its weighted negative mass is bounded by the projected mass $\rho_n^-$ of the original negative Jordan part. Since $(Q_n)_-\le G^-_{\mathrm{cal},n}$, \Lm{2.4}(c) gives
+For $b\ge\xs+r_{+,n}$, $Q_n(b)\ge0$ for all large $n$: the exterior sign condition holds for every real transverse offset once $b$ exceeds the gap radius $r_n=\xs+O(\epsilon)$. Discarding this exterior part therefore cannot increase the upper bound on the integral over $I$. For $0<b\le\xs-r_{-,n}$ only the negative part of $Q_n$ is potentially problematic; by the nonnegative kernel of \ref{scal:C1} its weighted negative mass is bounded by the projected mass $\rho_n^-$ of the original negative Jordan part. Since $(Q_n)_-\le G^-_{\mathrm{cal},n}$, \Lm{2.4}(c) gives
 \[
 \int_0^{\xs-r_{-,n}}ae^{nk b}(Q_n(b))_-\,db\le C\delta_nM_n+O(n^{-p})M_n .
 \label{s4:eE13}
