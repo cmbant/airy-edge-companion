@@ -27,13 +27,15 @@ $\Delta\ge |j|+c'/12$~\cite{benjamin-ooguri-shao-wang}.
 We will impose this stronger support constraint on the non-vacuum
 spectrum in Section~\ref{sec:spin}; it is not assumed for arbitrary CFTs.
 
-To isolate the consequences of modular crossing and positivity, we first allow a positive measure on the non-vacuum
-spectrum with real, not necessarily integer, weights, subject to
-thermal crossing; we then resolve spin and examine degeneracy
-integrality separately. Higher-genus and four-point OPE crossing are
-not imposed. The optimal spinless gap in this relaxation lies a
-finite fraction above the reduced threshold $c'/12$. Ref.~\cite{hexagon-spinless}
-proved its leading slope, and the remainder below follows from the results of this paper:
+To isolate the consequences of torus modular invariance and positivity,
+we first study a genus-one relaxation: a positive measure on the
+non-vacuum spectrum with real, not necessarily integer, weights
+satisfying thermal crossing, leaving aside four-point OPE crossing,
+locality and higher-genus modular invariance (discussed below). We then
+resolve spin and examine degeneracy integrality separately. The optimal
+spinless gap in this relaxation lies a finite fraction above the reduced
+threshold $c'/12$. Ref.~\cite{hexagon-spinless} proved its leading
+slope, and the remainder below follows from the results of this paper:
 \begin{equation}\label{eq:intro-slope}
  \Delta_{\mathrm{best}}(c)=\frac{c'}{\Lambda_V}+O(c'^{1/3}),\qquad
  \frac1{\Lambda_V}=\frac1{12}+\frac{\operatorname{arcsinh}^2(1)}{3\pi^2}
@@ -42,80 +44,81 @@ proved its leading slope, and the remainder below follows from the results of th
 that is, by the fixed factor $12/\Lambda_V=1+4\xi_*^2\simeq1.31$
 ($\xi_*=\operatorname{arcsinh}(1)/\pi$). Is this roughly $31\%$
 excess an artefact of ignoring spin, allowing noninteger degeneracies,
-or truncating the modular constraints? Our main result is that it
-survives all three tests. In fact even the first subleading term
-survives. The results below refer to spectra satisfying genus-one
-crossing, not necessarily to spectra of actual CFTs.
+or truncating the modular constraints? Our main result is that it---and even the first subleading $c'^{1/3}$
+term---survives all three tests.
 
 First, \emph{spin and integrality do not close the gap to the BTZ
 threshold}. Resolving the two chiral temperatures introduces many
-more constraints than thermal crossing, but the optimal dimension
+more constraints than thermal crossing, yet the optimal dimension
 gap still has the same first two terms,
 $c'/\Lambda_V+\Aopt c'^{1/3}$, even on the Liouville cone
-$2\min(h,\bar h)\ge c'/12$. This concerns the dimension gap. The twist of a primary is
-$2\min(h,\bar h)$, and the twist gap is its infimum over non-vacuum primaries;
-it behaves differently: for a unitary spectrum with $c>1$, Virasoro symmetry
-alone and a nonzero twist gap, modular invariance forces an infinite family of
-large-spin primaries whose twist accumulates at
-$c'/12$~\cite{collier-lin-yin,benjamin-ooguri-shao-wang};
-Ref.~\cite{pal-qiao} quantifies the width of this twist window and counts
-the primaries in it. Thus no strictly larger uniform lower bound on $2\min(h,\bar h)$ than $c'/12$ is compatible with modular
-invariance under these hypotheses (accumulation of twist at $c'/12$ does not show that
-$c'/12$ itself is attained by a CFT), and even
-there the best upper bound on the dimension of the lightest primary
-stays a fixed fraction above $c'/12$. The thermal optimum is an upper
-bound because setting the temperatures equal preserves the
-dimension gap. The matching lower estimate is within
-$O(\log c')$ of that optimum for continuous spin (analytic,
-ineffective constants; \eqref{eq:main-continuous-spin}), and
-within $o(c'^{1/3})$ for integer spin
-\eqref{eq:main-integer-spin}. The integer-spin result, including
-its leading slope, uses computer-assisted enclosures and an
-ineffective large-charge threshold. By support inclusion the
-same gap asymptotics hold on the larger unitarity cone in
-the generic-character relaxation. Finite-order spinning
-programmes cannot improve the thermal bound by more than
-$o(c'^{1/3})$; at fixed sufficiently large charge their optima
-converge, with no rate in the derivative order, to the infinite-order
-bound on the Liouville cone (\ref{isl:finite}).
+$2\min(h,\bar h)\ge c'/12$. Setting the temperatures equal preserves
+the dimension gap, so the thermal optimum is an upper bound. The
+matching lower estimate lies within $O(\log c')$ of that optimum for
+continuous spin (analytic, with ineffective constants;
+\eqref{eq:main-continuous-spin}), and within $o(c'^{1/3})$ for integer
+spin \eqref{eq:main-integer-spin}. The integer-spin lower bound,
+including its leading slope, uses computer-assisted enclosures and
+holds above an ineffective large-charge threshold. By support inclusion
+the same gap asymptotics hold on the larger unitarity cone in the
+generic-character relaxation. Finite-order spinning programmes cannot
+improve the thermal bound by more than $o(c'^{1/3})$; at fixed
+sufficiently large charge their optima converge, with no rate in the
+derivative order, to the positive-measure optimum on the integer-spin
+Liouville cone (\ref{isl:finite}).
 
-Under the same enclosures, imposing both integer spin and
-positive integer degeneracies also preserves the first two
-terms, even on the Liouville cone (\suppref{int:int-spin}).
-For comparison, the cost of integer degeneracies alone is
-exponentially small in the thermal problem and at most
-$O(\log c')$ for continuous spin on that cone
-(\suppref{int:main}, \suppref{int:cont-spin}).
-Thus full modular crossing admits discrete spectra with integer
-degeneracies and a dimension gap asymptotically $1.31$ times
-the classical nonrotating BTZ threshold $c/12$. This is an
-existence result for genus-one crossing spectra, not for CFTs
-or gravitational duals.
+Under the same enclosures, and above an ineffective charge threshold,
+imposing both integer spin and positive integer degeneracies also
+preserves the first two terms, even on the Liouville cone
+(\suppref{int:int-spin}). For comparison, the cost of integer
+degeneracies alone is exponentially small in the thermal problem and at
+most $O(\log c')$ for continuous spin on that cone
+(\suppref{int:main}, \suppref{int:cont-spin}). Full genus-one modular
+crossing therefore admits discrete spectra with integer spins and
+positive integer degeneracies whose dimension gap is asymptotically
+$1.31$ times the classical nonrotating BTZ threshold $c/12$ (an
+existence result for genus-one crossing spectra, not for full CFTs or
+gravitational duals).
+
+These results concern the \emph{dimension} gap rather than the twist
+gap. The twist of a primary is $2\min(h,\bar h)$, and its infimum over
+non-vacuum primaries behaves differently: for a unitary spectrum with
+$c>1$, Virasoro symmetry alone and a nonzero twist gap, modular
+invariance forces an infinite family of large-spin primaries whose
+twists accumulate at $c'/12$~\cite{collier-lin-yin,benjamin-ooguri-shao-wang},
+with the width of this twist window and the primary count in it
+quantified in Ref.~\cite{pal-qiao}. Under these hypotheses, no uniform
+lower bound on $2\min(h,\bar h)$ strictly above $c'/12$ is compatible
+with modular invariance (though twist accumulation at $c'/12$ does not
+show that $c'/12$ itself is attained by a CFT). Yet even when all
+non-vacuum primaries obey $2\min(h,\bar h)\ge c'/12$, the optimal upper
+bound on the lightest primary's dimension remains a fixed fraction above
+$c'/12$.
 
 Second, \emph{the extremal spectrum forms a discrete Airy tower
 with Cardy-scale weights}. The thermal optimum is attained at
-every $c\ge25$ and equals the infinite-order derivative limit.
-An analytic extremal test with vanishing vacuum pairing forces
-every attaining measure to be discrete
-(Section~\ref{sec:spectra}, \ref{ds:primal}, \ref{ds:LP}).
+every $c\ge25$ and equals the infinite-order derivative limit
+(\ref{ds:LP}). An analytic extremal test with vanishing vacuum pairing
+forces every attaining measure to be discrete
+(Section~\ref{sec:spectra}, \ref{ds:primal}).
 For any sequence of positive thermal crossing measures with
 gaps within $o(c'^{1/3})$ of the thermal optimum, the first
 clusters have a universal limiting distribution after Cardy
 normalisation: the nodes are the
 zeros $a_j$ of $\operatorname{Ai}$ and their normalised weights
-are $\operatorname{Ai}'(a_j)^{-2}$. Each fixed initial cluster
-is exactly one dimension in an attaining real thermal spectrum
-at sufficiently large charge. Its first atomic weight has an
-explicit asymptotic equivalent (\ref{sr:single-level}); the
-first cluster has leading entropy
+are $\operatorname{Ai}'(a_j)^{-2}$. For an attaining real thermal
+spectrum at sufficiently large charge, each fixed initial cluster
+consists of a single dimension, and its first atomic weight has an
+explicit asymptotic equivalent (\ref{sr:single-level}); more generally,
+the first cluster carries leading entropy
 $\frac23\operatorname{arcsinh}(1)c'$.
 For spinning spectra with gaps equally close to the thermal
 optimum, the limiting Cardy-normalised law of $j/\sqrt{c'}$
 within each cluster is Gaussian with zero mean
 and variance $2\xi_*^3/(3\pi)$ (\ref{sd:spinmoment}).
-If the first dimension is prescribed below the optimum
-at a fixed Airy-scale offset, the next distinct dimension
-is bounded by a sharp two-level curve $A_2^*(A_1)$ determined by a modified Airy quadrature
+In the thermal problem, prescribing the first dimension below the
+optimum at a fixed Airy-scale offset gives a sharp bound $A_2^*(A_1)$
+on the next distinct dimension, determined by a modified Airy quadrature
 (the Clark quadrature~\cite{clark}). These results describe the fine
 structure of the primary spectrum, beyond its gap and
 coarse-grained Cardy density.
@@ -132,19 +135,18 @@ $\Aopt\simeq0.27666$ of the first correction,
 with all constants in closed form and a two-sided error bound
 (Section~\ref{sec:sharp-gap}). The $c'^{1/3}$ term proves the conjecture of
 Ref.~\cite{hexagon-spinless} that the correction to the linear slope is
-governed by the first zero of the Airy function. The expansion serves as
-a precision tool: it can be compared coefficient by coefficient with
-finite-$c$ numerical bounds, although the published finite-order
-optima are upper bounds whose dependence on the derivative order is not
-known, so such a comparison is heuristic. Fits to them move towards $d_2^*$
-as more tail terms are allowed, but do not resolve it
+governed by the first zero of the Airy function. The expansion serves as a precision tool for coefficient-by-coefficient
+comparison with finite-$c$ numerical bounds. Because the published
+finite-order optima are upper bounds whose dependence on the derivative
+order is not known, that comparison is heuristic: fits to them move
+towards $d_2^*$ as more tail terms are allowed, but do not resolve it
 (Section~\ref{sec:sharp-gap}).
 
 Fourth, \emph{three of the five gap coefficients are universal
 across fixed-weight chiral algebras}. For fixed integer reduced
 modular weight and a fixed positive vacuum product, the slope,
 Airy coefficient and curvature coefficient $c_1^{\mathrm{Langer}}$
-are unchanged in the effective central charge. This includes
+are unchanged when expressed in the effective central charge. This includes
 the $\mathcal N=1$ NS thermal trace (whose non-vacuum characters
 are automatically generic when there are no currents beyond
 super-Virasoro) and, subject to the generic-character assumptions
@@ -225,34 +227,36 @@ Viazovska and of Cohn, Kumar, Miller, Radchenko and
 Viazovska~\cite{Viazovska2017,CKMRV2017}, with discrete extremal spectra (the norms
 of the $E_8$ and Leech lattices) of integer multiplicity. No explicit formula for an exact extremal
 functional is known for the Virasoro problem; instead we construct explicit
-near-optimal functionals at every large $c$. The mechanism
-in the current-algebra problem differs globally from the Virasoro
-problem: in $U(1)^c$, the
-Fourier transform acts in a dimension $2c$ that grows with the central
-charge, the reduced vacuum is a point mass at the origin, and the Mellin
-strip $0\le\operatorname{Re}z\le c$ carries an exact Gamma-modulus
-reflection on its vertical edges, yielding the asymptotic law
-$c/\pi^2+0.35234\,c^{1/3}+O(1)$ proved in Paper~I. In the Virasoro problem, by contrast,
-the radial Fourier transform acts at fixed dimension two and the
-$S$-transformed vacuum supplies an exponentially growing Bessel weight of
-rate $e^{4\pi\sqrt{at}}$. The two problems therefore have distinct
-macroscopic slopes ($1/\Lambda_V\simeq0.10957$ versus $1/\pi^2\simeq0.10132$)
-and distinct global analytic structures, yet they meet locally at a soft
-turning point where the equilibrium density of zeros vanishes as a square
-root.
+near-optimal functionals at every large $c$. The mechanism in the current-algebra problem differs globally from the
+Virasoro problem. In $U(1)^c$, the Fourier transform acts in a
+dimension $2c$ that grows with the central charge, the reduced vacuum
+is a point mass at the origin, and the Mellin strip
+$0\le\operatorname{Re}z\le c$ carries an exact Gamma-modulus reflection
+on its vertical edges; this yields the asymptotic law
+$c/\pi^2+0.35234\,c^{1/3}+O(1)$ proved in Paper~I. In the Virasoro
+problem, by contrast, the radial Fourier transform acts at fixed
+dimension two and the $S$-transformed vacuum supplies an exponentially
+growing Bessel weight of rate $e^{4\pi\sqrt{at}}$ (with $a=c'/12$).
+The two problems therefore have distinct macroscopic slopes
+($1/\Lambda_V\simeq0.10957$ versus $1/\pi^2\simeq0.10132$) and distinct
+global analytic structures, yet they meet locally at a soft turning
+point where the equilibrium density of zeros vanishes as a square root.
 
-The proofs fall into three classes. Every thermal result, and every continuous-spin
-result on the Liouville cone, is proved by analytic estimates alone; the
-continuous-spin lower bound uses a normal-family compactness argument, so
-its constants and threshold are ineffective. The
-integer-spin lattice law \eqref{eq:main-integer-spin}, including
-its consequences for the unitarity cone and lower bounds on
-finite-order spinning programmes, is computer-assisted: its lower bound, including the leading
-slope, rests on a finite list
-of rigorous interval and exact-rational enclosures specified in
-Appendix~\ref{isl:sec} and holds above an ineffective threshold in $c$,
-while the matching upper bound is the analytic spinless one. The full-lattice integer-degeneracy bound rests on the same
-enclosures, with a self-contained modular repair.
+The proofs fall into three classes: purely analytic thermal estimates, analytic
+continuous-spin estimates with ineffective constants, and
+computer-assisted integer-spin estimates. Every thermal result is
+proved by analytic estimates alone. Every continuous-spin result on the
+Liouville cone is also purely analytic, but its lower bound uses a
+normal-family compactness argument, making its constants and charge
+threshold ineffective. The integer-spin lattice law
+\eqref{eq:main-integer-spin}---together with its consequences for the
+unitarity cone and lower bounds on finite-order spinning programmes---is
+computer-assisted: its lower bound, including the leading slope, rests
+on a finite list of rigorous interval and exact-rational enclosures
+specified in Appendix~\ref{isl:sec} and holds above an ineffective
+threshold in $c$, while the matching upper bound is the analytic
+spinless one. The full-lattice integer-degeneracy bound rests on the
+same enclosures, with a self-contained modular repair.
 
 The results above are listed in the order of their physical interest; the
 sections follow the order of dependence, since the treatment of spin uses
@@ -263,8 +267,9 @@ constraint into a bound at finite $c$. Section~\ref{sec:spectra} treats the extr
 Section~\ref{sec:spin} the effect of spin on both,
 Section~\ref{sec:sharp-gap} the sharp expansion with its comparison with numerics,
 and Section~\ref{sec:chiral} other chiral algebras;
-Section~\ref{sec:discussion} returns to what the positive-measure optimum
-says about BTZ. Precise statements and proofs are in the appendices, with
+Section~\ref{sec:discussion} returns to what the genus-one optimum
+implies for BTZ state counting, quantises the degeneracies, and
+collects open questions. Precise statements and proofs are in the appendices, with
 the long uniform estimates and the lattice proof in the technical
 supplement~\cite{modular-supplement}.
 
@@ -272,8 +277,10 @@ supplement~\cite{modular-supplement}.
 
 A proposed gap removes all non-vacuum primaries below a given
 dimension. Can positive spectral weight at higher dimensions
-replace their contribution to modular crossing? We formulate
-that question using the reference density determined by the vacuum.
+replace their contribution to modular crossing? We begin with the
+spinless thermal problem because its crossing equation sets the upper
+bound for every spinning problem and exposes the vacuum reference
+density and Fourier-odd structure used throughout the paper.
 
 \subsection{Reduced characters}
 
@@ -299,15 +306,29 @@ The reduced partition function has modular weight one:
 \begin{equation}\label{eq:reduced-crossing}
  \widehat Z(\beta)=\beta^{-1}\widehat Z(1/\beta).
 \end{equation}
-A proposed large gap has $t>0$ for every non-vacuum primary. We can
-therefore pose the optimisation over positive Radon measures on
-$[T,\infty)$, $T>0$, with finite Laplace transform for every
-$\beta>0$. The vacuum term remains fixed. Enlarging the space of spectra
-in this way gives a convex problem. It retains all the information in
-the thermal $S$ equation, while quantisation of degeneracies and
-consistency of correlation functions require further input. For the
-spinless thermal relaxation, quantisation of degeneracies alone is shown to
-cost only an exponentially small amount in the gap in Section~\ref{sec:discussion}.
+A proposed large gap puts $t>0$ for every non-vacuum primary. We can
+therefore pose the optimisation over positive Radon measures $\nu$ on
+$[T,\infty)$, $T>0$, with finite Laplace transform for every $\beta>0$,
+keeping the vacuum term fixed. Enlarging the space of spectra in this
+way yields a convex problem that retains all information in the thermal
+$S$-invariance equation, while setting aside spin
+and degeneracy integrality (for the spinless thermal relaxation,
+quantisation of degeneracies alone is shown in
+Section~\ref{sec:discussion} to cost only an exponentially small amount
+in the gap).
+
+Because every unitary CFT in our class defines an admissible spectrum,
+any upper bound on this relaxed optimum bounds all such CFTs.
+Conversely, even after integer spins and positive integer degeneracies
+are restored, a spectrum satisfying genus-one modular invariance need
+not belong to an actual CFT. The torus partition function constrains
+only the operator spectrum, whereas a consistent local two-dimensional
+CFT additionally requires an associative operator product expansion
+obeying crossing symmetry of four-point functions, locality, and
+modular invariance of higher-genus partition and correlation functions.
+Modular-invariant partition functions with positive integer
+degeneracies need not be realised by any CFT; our matching
+existence results characterise what genus-one crossing alone permits.
 
 From here on we take $a\ge2$ ($c\ge25$). The vacuum $S$ transform is
 explicit. Define the density $\rho_C$ and its constituent kernel by
@@ -357,9 +378,9 @@ high-temperature tails of the vacuum. At large $t$ and
 fixed $a$, the Cardy factor grows as a power times
 $e^{4\pi\sqrt{at}}$. On the scale $t/c'$ fixed, the three
 vacuum kernels have the same exponential rate in $c'$,
-and their differences leave a nonzero amplitude. Thus the
-leading exponential determines the fold, while the full
-vacuum row can enter the phase shift.
+and their differences leave a nonzero amplitude. Thus the leading Cardy exponential determines the turning point that
+sets the slope and Airy scale, while the null-state subtractions in the
+vacuum character can enter the subleading phase shift.
 
 \subsection{Fourier-odd tests and the vacuum sign}
 
@@ -387,8 +408,9 @@ and finite Cardy norm. The latter controls the vacuum pairing:
  M[g]=\int_0^\infty |g(t)|V(t)\,dt,\qquad
  g_{\mathrm{vac}}=-2\pi\int_0^\infty g(t)V(t)\,dt .
 \end{equation}
-At fixed weight $w$ the corresponding radial integrability condition
-is $\int_0^\infty |g(t)|t^{w-1}\,dt<\infty$; see \ref{n1:L4}.
+At general integer modular weight $w$, treated later, the corresponding
+radial integrability condition is
+$\int_0^\infty |g(t)|t^{w-1}\,dt<\infty$; see \ref{n1:L4}.
 The integral definition of $g_{\mathrm{vac}}$ applies even when the
 analytic continuation of $g$ to all three vacuum arguments has yet to
 be established. For thermal differences it is exactly the vacuum
@@ -472,14 +494,21 @@ limit with an exponential moment, so the untilted measure has a finite
 Laplace transform and satisfies crossing near the self-dual temperature.
 Positivity and analytic continuation then extend both properties to all
 positive temperatures. This supplies the tail control needed to pass
-from truncated positive solutions to exact crossing measures.
+from truncated positive solutions to exact crossing measures. With the
+exact crossing problem and its test class in place, we turn next to the
+large-$c$ mechanism that fixes the leading gap and produces the
+$c'^{1/3}$ Airy scale.
 
 \section{Why the Airy scale appears}\label{sec:mechanism}
 
-Two ingredients determine the gap beyond its leading slope.
-The vacuum fixes where the oscillations of a near-optimal test begin
-and how quickly their density rises. The Airy quadrature then fixes
-which zero of the oscillation can serve as the first allowed dimension.
+Why does the optimal thermal gap remain a finite fraction above the BTZ
+threshold and acquire a universal $c'^{1/3}$ correction rather than an
+$O(1)$ shift? Two ingredients determine the gap beyond its leading
+slope. The vacuum fixes where the oscillations of a near-optimal test
+begin and how quickly their density rises; the Airy quadrature then
+fixes which zero of the oscillation can serve as the first allowed
+dimension. The same soft-edge mechanism sets the spacing of the first
+primary clusters below and survives once spin is resolved.
 
 \subsection{The macroscopic tip}
 
@@ -534,7 +563,7 @@ from the interior, the first nonzero term has the $3/2$ power
 Across the branch cut $z=-r<0$ ($b=\xi_*+r$ on the band), the jump in
 the normal derivative of $U$ gives the equilibrium zero density
 $\rho_U(x)=(4/(3\pi))\operatorname{arccosh}(\sinh\pi x)\sim
-3k_{\mathrm{tip}}(x-\xi_*)^{1/2}$ and integrated counting function
+3k_{\mathrm{tip}}(x-\xi_*)^{1/2}$ and integrated pair-counting function (counting double-zero sites)
 $N(\xi_*+r)=\frac12\int_{\xi_*}^{\xi_*+r}\rho_U(x)\,dx\sim
 k_{\mathrm{tip}}r^{3/2}$, where $k_{\mathrm{tip}}=K_{\mathrm{tip}}/(2\pi)$.
 A displacement $r=O(c'^{-2/3})$ therefore contains $O(1)$ zeros; in
@@ -751,18 +780,25 @@ to satisfy the strict vacuum sign. The full capped displacement
 profile and its summed cost, including the large-energy tail,
 are given in \suppref{pmix:ramped} and \suppref{pmix:smooth}.
 Section~\ref{sec:sharp-gap} explains how the finer construction
-goes beyond this accuracy.
+goes beyond this accuracy. Before pushing the thermal expansion to
+higher orders, we examine what near-optimal spectra look like in the
+Airy window, since duality and spectral rigidity are also needed when
+we resolve spin.
 
 \section{Extremal spectra and two levels}\label{sec:spectra}
 
 What does a spectrum look like if its first primary nearly saturates
-the gap bound? In the thermal relaxation the optimum is attained by
-discrete spectra, and the first few levels have universal Airy-scale separations
-and a very large total multiplicity. More generally, near the optimum
-the levels concentrate in clusters around the Airy zeros after
-normalising by the Cardy density. We also ask how far the rest of
-the spectrum can be pushed up if the first primary is prescribed
-below the optimal gap.
+the gap bound? Physically, this asks whether a large-gap modular
+spectrum resembles a smooth Cardy continuum above the gap or
+reorganises into discrete, heavily degenerate shells. In the thermal
+relaxation the optimum is attained by discrete spectra, and the first
+few levels have universal Airy-scale separations and black-hole-scale
+total multiplicities. More generally, near the optimum the levels
+concentrate in clusters around the Airy zeros after normalising by the
+Cardy density. We also ask how far the rest of the spectrum can be
+pushed up if the first primary is prescribed below the optimal gap.
+Beyond its implications for primary state counting, the strong duality
+proved here underpins our analysis of spin in the next section.
 
 \subsection{Attainment by positive crossing measures}
 
@@ -774,11 +810,11 @@ The test and measure formulations give exactly the same gap:
 for every $c\ge25$. The same result holds for the fixed-weight
 positive vacuum products in Section~\ref{sec:chiral} at
 $\tilde c>0$, $\tilde c\ge12S$, where $S$ is the sum of the
-vacuum shifts (\ref{ds:sec}), and for positive mixtures in
-their corresponding fixed-charge domain. The optimum is also the limit of the finite derivative
-programmes, $T_V(c)=\inf_PT_P(c)$, at fixed $c$ with no rate in $P$
-(\ref{ds:LP}). Thus the gap is not an artefact of stopping at finite
-derivative order. At the optimum there is a nonzero analytic
+vacuum shifts (Appendix~\ref{ds:sec}), and for positive mixtures in
+their corresponding fixed-charge domain. As established above, this
+attained optimum also equals the finite-derivative limit
+$T_V(c)=\inf_PT_P(c)$ (\ref{ds:LP}), so the gap is not an artefact of
+stopping at finite derivative order. At the optimum there is a nonzero analytic
 extremal functional $g_*\in\overline{\mathcal A}$ with $M[g_*]=1$,
 $g_{*,\mathrm{vac}}=0$ and $g_*\ge0$ on $[T_V,\infty)$.
 The vanishing vacuum value is essential: a positive value would
@@ -876,10 +912,10 @@ Airy-scale interval, not the reference density at a point.
 The same sharp mass equivalent holds in a fixed isolating window
 if the gap deficit is at most $e^{-\gamma c'^{1/3}}$ with
 sufficiently large fixed $\gamma$ (depending on the window;
-\ref{sr:single-level}). Thus the Airy tower consists of levels
-with black-hole-scale state counts, not a few primaries of
-small multiplicity. The stronger mass equivalent is not claimed
-under Airy-order near-optimality alone.
+\ref{sr:single-level}); this stronger mass equivalent is not claimed
+under Airy-order near-optimality alone. Either way, the Airy tower
+consists of levels with black-hole-scale state counts, not a few
+primaries of small multiplicity.
 
 Why are the weights fixed, rather than just the positions?
 A single extremal functional vanishes at the spectral nodes and
@@ -1049,41 +1085,47 @@ tends down to $\Aopt$. Quantitatively, when the first-level offset is
 bounded ($|r_{c'}|\le R_{\mathrm{off}}$), the finite-charge estimates
 upgrade the lower bound on the maximal second threshold to
 $c'/\Lambda_V+A_2^*(A_1)c'^{1/3}-O(1)$ (\suppref{wone:genlower}).
-More generally, writing $n$ for the effective charge ($n=c'$ for Virasoro),
-for any moving reduced site
+More generally, write $n$ for the effective charge ($n=c'$ for
+Virasoro), and take a moving reduced site
 $t_{1,n}=\bar\xi n+A_{1,n}n^{1/3}$ with $A_{1,n}$ in a compact subset
-$J\subset(-\infty,\Aopt)$, the maximal reduced second threshold obeys the uniform moving-site
-lower bound $T_2\ge\bar\xi n+A_2^*(A_{1,n})n^{1/3}-D_J$ (\ref{se:3.2},
-extending to the fixed-weight algebras and positive mixtures of
-Section~\ref{sec:chiral}). Along any
-sequence of positive crossing measures with a level at $\Delta_1$ and next
-distinct dimension approaching $c'/\Lambda_V+A_2^*(A_1)c'^{1/3}$ within
-$o(c'^{1/3})$, the
-normalised measure \eqref{eq:main-spectral-normalisation} converges vaguely
-to the Clark quadrature measure
+$J\subset(-\infty,\Aopt)$. The maximal reduced second threshold then
+obeys the uniform moving-site lower bound
+$T_2\ge\bar\xi n+A_2^*(A_{1,n})n^{1/3}-D_J$ (\ref{se:3.2}), which
+extends to the fixed-weight algebras and positive mixtures of
+Section~\ref{sec:chiral}.
+
+Along any sequence of positive crossing measures with a level at
+$\Delta_1$ and next distinct dimension approaching
+$c'/\Lambda_V+A_2^*(A_1)c'^{1/3}$ within $o(c'^{1/3})$, the normalised
+measure \eqref{eq:main-spectral-normalisation} converges vaguely to the
+Clark quadrature measure
 \begin{equation}\label{eq:main-clark-measure}
  \mu_\alpha=\sum_{j\ge1}\frac{\delta_{z_j(\alpha)}}{K(z_j,z_j)} ,
 \end{equation}
 including convergence of the first atom's normalised weight to
 $1/K(u_1,u_1)$. The same mechanism applies when several isolated
-dimensions below the continuum are prescribed: the sampling nodes are
-then the zeros of a combination $P\Ai+Q\Ai'$ with real polynomial
-coefficients for which $Q+iP$ is a Hermite--Biehler polynomial (all its
-roots lie in the lower half-plane~\cite{deBranges1968}), and the bound on
-the next distinct dimension is set by its next zero. In Appendix~\ref{gt:sec}, the two-level
-boundary is realised as the worked $m_0=2$ corollary (\ref{gt:2.1} and
-\ref{gt:2.4}) of this general scalar Hermite--Biehler spectral theorem
-(\ref{gt:hb}); with several prescribed levels the terminal boundary is locally analytic in
-the prescribed coefficients (\ref{se:terminal-stability}).
+dimensions below the continuum are prescribed. The sampling nodes are
+then the zeros of $P\Ai+Q\Ai'$, where $P,Q$ are real polynomials such
+that $Q+iP$ is a nonzero Hermite--Biehler polynomial (all its roots lie
+in the open lower half-plane~\cite{deBranges1968}), and the bound on
+the next distinct dimension is set by its next zero. In
+Appendix~\ref{gt:sec}, the two-level boundary is realised as the worked
+$m_0=2$ corollary (\ref{gt:2.1} and \ref{gt:2.4}) of this general
+scalar Hermite--Biehler spectral theorem (\ref{gt:hb}); with several
+prescribed levels the terminal boundary is locally analytic in the
+prescribed coefficients (\ref{se:terminal-stability}). Everything so
+far has used only the thermal partition function; we now ask whether
+resolving angular momentum can tighten these bounds.
 
 \section{Resolving spin}\label{sec:spin}
 
 The spinless bound uses only the thermal trace. One might hope that
 resolving spin, with its two chiral temperatures and, for integer spin, the
 additional invariance under $T$, would supply enough extra constraints to
-push the bound towards the BTZ threshold. For positive real crossing measures, the continuous-spin and
-integer-spin optima have the same first two terms as the
-thermal gap, even on the more restrictive Liouville cone.
+push the bound towards the BTZ threshold. We show that it does not: for
+positive real crossing measures, the continuous-spin and integer-spin
+optima retain the same first two terms as the thermal gap, even on the
+more restrictive Liouville cone.
 Finite-order derivative bounds inherit the lower estimate;
 the two-term equality holds for the infinite-order limit.
 The argument uses the strong duality and attainment of
@@ -1201,15 +1243,16 @@ by restriction to the lattice; a separate argument must control
 the vacuum contribution using positivity only at integer spins.
 
 Under the computer-assisted enclosures specified in
-Appendix~\ref{isl:sec} (exact rational arithmetic for some bounds,
-rigorous interval arithmetic for the others), the Liouville-cone gap satisfies, as $c\to\infty$ (the
-lower bound holds above an ineffective threshold in $c$, and both its leading
-slope and its Airy term use the enclosures),
+Appendix~\ref{isl:sec}---exact rational arithmetic for some bounds and
+rigorous interval arithmetic for the others---the Liouville-cone gap
+satisfies, as $c\to\infty$,
 \begin{equation}\label{eq:main-integer-spin}
  \Delta_{\rm best}^{\overline{\mathcal A}_{\rm spin}}
              (\Omega_0^{\mathbb Z})
       =\frac{c'}{\Lambda_V}+\Aopt c'^{1/3}+o(c'^{1/3}).
 \end{equation}
+Here the lower bound holds above an ineffective threshold in $c$, and
+both its leading slope and its Airy term use these enclosures.
 The same law holds for the certified subclass $\mathcal B$, generated
 by symmetric finite Fourier-odd Laguerre sums (which include the
 symmetrised finite-order derivative tests) and radial majorants, and on
@@ -1249,13 +1292,13 @@ derivative limit follow from \ref{sd:SD} and \ref{sd:LP}; the
 full Fourier-odd class is not needed at the chiral boundary.
 These measure problems use generic characters also at $h=0$
 or $\bar h=0$ and do not impose integer multiplicities. The same
-lower bound constrains finite-order linear programmes. For any order $P$, a spinning derivative functional that has
-positive vacuum value and is nonnegative on the integer-spin
-Liouville cone above its proposed gap cannot give a bound lower
-than $c'/\Lambda_V+\Aopt c'^{1/3}-o(c'^{1/3})$: otherwise its
-pairing with an attaining crossing measure, whose gap is already
-this large, would contradict its positive vacuum value (the
-functional lies in the certified class; \ref{sd:P}, \ref{isl:finite}). This includes derivatives of the
+lower bound constrains finite-order linear programmes. For any order $P$, a spinning derivative functional that has positive
+vacuum value and is nonnegative on the integer-spin Liouville cone above
+its proposed gap cannot give a bound lower than
+$c'/\Lambda_V+\Aopt c'^{1/3}-o(c'^{1/3})$. Any such functional lies in
+the certified class, so a smaller bound would contradict its positive
+vacuum value when it is paired with an attaining crossing measure whose
+gap is already this large (\ref{sd:P}, \ref{isl:finite}). This includes derivatives of the
 unreduced partition function in $\tau,\bar\tau$ at $\tau=i$,
 since removing the eta factors is an invertible change of
 derivative basis at each order. Thus increasing the order of
@@ -1286,21 +1329,22 @@ already for the leading slope. After summing the relevant spin
 sectors, the limiting profile again obeys the same Airy sum rule
 as in the thermal problem. This excludes any fixed reduction
 of the Airy coefficient. The details are in
-\suppsection{isl:poincare}--\suppsection{spinnotes:Lsec}.
+Sections~\ref*{isl:poincare}--\ref*{spinnotes:Lsec}.
 A logarithmic or bounded lower error on the integer-spin lattice
 remains open.
 
 Finally, integer spin of the support and integer quantisation of
-multiplicities are distinct constraints. Moment-geometry analyses of
-modular crossing by Chiang, Huang, Huang, Li, Rodina and
+multiplicities are distinct constraints. Complementary constraints have been studied via moment-geometry
+analyses of modular crossing by Chiang, Huang, Huang, Li, Rodina and
 Weng~\cite{chiang-et-al}, numerical bounds incorporating integrality
-by Fitzpatrick and Li~\cite{fitzpatrick-li-integrality} and, just above
-$c=1$, by Benjamin, Langhoff, Li and Thaler~\cite{benjamin-langhoff-li-thaler}
-(Huang~\cite{huang-c1} proved that the gap closes as $c\to1^+$ for
-parity-symmetric integral partition functions with integer spins, a unique vacuum, nondegenerate
-Virasoro characters and no nonvacuum state at the unitarity bound), and constructions
-of modular spectra with positive integer degeneracies by Chang, Liu and
-Ma~\cite{chang-liu-ma} address complementary constraints. Here the two-term law
+by Fitzpatrick and Li~\cite{fitzpatrick-li-integrality} and (just above
+$c=1$) by Benjamin, Langhoff, Li and Thaler~\cite{benjamin-langhoff-li-thaler},
+and constructions of modular spectra with positive integer degeneracies
+by Chang, Liu and Ma~\cite{chang-liu-ma}. In the limit $c\to1^+$,
+Huang~\cite{huang-c1} proved that the gap closes for parity-symmetric
+integral partition functions with integer spins, a unique vacuum,
+nondegenerate Virasoro characters and no nonvacuum state at the
+unitarity bound. Here the two-term law
 \eqref{eq:main-integer-spin} holds already for positive real-weighted
 full-$SL(2,\mathbb Z)$ measures on $\Omega_0^{\mathbb Z}$. For spinless
 crossing, integer degeneracies at free real dimensions shift the optimum by an
@@ -1352,7 +1396,9 @@ equality of the finite-charge gaps. The Gaussian law also extends to
 fixed integer total modular weight with equal chiral weights and a
 general vacuum source satisfying the positivity and thermal finiteness
 hypotheses of \ref{sd:spinmoment-general}, with $c'$ replaced by the
-effective charge. The variance in the scaled spin is unchanged.
+effective charge. The variance in the scaled spin is unchanged. Having shown that spin
+does not alter the first two terms of the gap, we now return to the
+thermal problem to determine the next three terms in closed form.
 
 \section{The sharp Virasoro gap}\label{sec:sharp-gap}
 
@@ -1472,14 +1518,13 @@ and its dependency map are in the supplement
 
 The published finite-$c$ values come from finite-derivative-order
 programmes, so their truncation error is not controlled by the
-large-$c$ expansion. With this caveat, fixing the exact coefficients
-through $c'^{-1/3}$ and fitting the remaining powers to the data of
-Ref.~\cite[Table~2]{hexagon-spinless} yields values of the $c'^{-2/3}$
-coefficient from about $-0.364$ to $-0.355$ for a three-term tail fit,
-$d_2c'^{-2/3}+d_3c'^{-1}+d_4c'^{-4/3}$,
-and from $-0.348$ to $-0.341$ for a four-term tail fit that adds
-$d_5c'^{-5/3}$ (varying the
-minimum charge among $24,48,64$). The latter spread contains the
+large-$c$ expansion. With this caveat, we fix the exact coefficients through $c'^{-1/3}$ and
+fit the remaining powers to the data of
+Ref.~\cite[Table~2]{hexagon-spinless}, varying the minimum charge among
+$24,48,64$. A three-term tail fit,
+$d_2c'^{-2/3}+d_3c'^{-1}+d_4c'^{-4/3}$, yields values of $d_2$ from
+about $-0.364$ to $-0.355$, whereas a four-term tail fit adding
+$d_5c'^{-5/3}$ gives $-0.348$ to $-0.341$. The latter spread contains the
 analytic value $-0.3462$, whereas the former does not. These are
 ranges of fit estimates, not confidence intervals or rigorous
 bounds: they mix the unknown derivative-order error with neglected
@@ -1491,20 +1536,25 @@ report fixed-charge lower bounds in the spinless functional class
 via positive measures and band clearing following
 Ref.~\cite{chang-liu-ma}, and upper bounds via polynomial
 functionals. We have not independently checked the complete
-certificate-to-bound arguments. These results concern the
-functional optimum, not CFT existence, and do not determine
-the asymptotic coefficients.
+certificate-to-bound arguments. These results bound the functional optimum at fixed charge and do not
+determine the asymptotic coefficients.
 
 \section{Changing the chiral algebra}\label{sec:chiral}
 
+Many two-dimensional CFTs and holographic duals possess extended chiral
+symmetries, such as supersymmetry, $\mathcal W_N$ algebras or Abelian
+currents. Is the Airy scale special to Virasoro symmetry, or does it
+survive when primaries are defined relative to a larger chiral algebra?
+Testing extended algebras isolates which features of the five-term
+expansion are universal to large-$c$ modular crossing and which
+directly probe the modular weight and vacuum null states.
+
 \subsection{Fixed weight and positive vacuum factors}
 
-Is the Airy scale a special feature of Virasoro symmetry, or does
-it survive when the primary spectrum is defined relative to a
-larger chiral algebra? There are three changes to keep track of:
-the energy shift after removing the common descendants, the modular
-weight of the reduced partition function, and the missing descendants
-of the vacuum. Let $\tilde c=c-c_{\mathrm{vac}}$ denote the effective
+Replacing Virasoro by a larger chiral algebra introduces three changes
+to track: the energy shift after removing the common descendants, the
+modular weight of the reduced partition function, and the missing
+descendants of the vacuum. Let $\tilde c=c-c_{\mathrm{vac}}$ denote the effective
 central charge in the reduced character exponents, and let $w\ge1$
 be a fixed integer reduced modular weight. We consider the crossing
 problem
@@ -1596,8 +1646,8 @@ It does not affect the zero-counting geometry that fixes the
 Airy and curvature terms. This is why the vacuum dependence
 first appears at order one.
 
-For example, the $\mathcal N=1$ NS vacuum replaces each
-Virasoro null factor with $1-q^{1/2}$, while
+For example, the $\mathcal N=1$ NS vacuum (derived in the next
+subsection) replaces each Virasoro null factor with $1-q^{1/2}$, while
 $U(1)^k\times\mathrm{Vir}$ keeps the same null factors but changes
 the weight. The latter shifts $g_1$ by $2k$ and $\gamma_0$
 by $7\pi k/20$. For NS the constant is
@@ -1662,20 +1712,21 @@ component thresholds differ. This does not imply a uniform
 improvement in the constant remainder (\suppref{pmix:o1}).
 
 Attainment, discreteness, the infinite-order derivative limit,
-the exponentially small cost of integer degeneracies and the
-Airy spectral rigidity all survive for mixtures. The strict
-and weak functional infima also coincide at sufficiently
-large charge (\suppref{int:strict-weak}, \suppref{pmix:main}).
-So do the Clark two-level boundary and its generalisation to
-several prescribed levels: for fixed Hermite--Biehler data of
-index $m_0\ge2$, prescribed sites with $o(\tilde c^{1/3})$
-offsets give an attained terminal reduced threshold
+Airy spectral rigidity and the exponentially small cost of integer
+degeneracies (\suppref{int:main}, \suppref{int:obstr}) all survive for
+mixtures. The strict and weak functional infima also coincide at
+sufficiently large charge (\suppref{int:strict-weak}, \suppref{pmix:main}).
+So do the Clark two-level boundary and its generalisation to several
+prescribed levels: for fixed Hermite--Biehler data of index $m_0\ge2$
+and prescribed sites with $o(\tilde c^{1/3})$ offsets, the terminal
+reduced threshold is attained and equals
 $\bar\xi\tilde c-\ell_Vz_{m_0}\tilde c^{1/3}+o(\tilde c^{1/3})$
-(with a lower remainder $-O(1)$ for bounded offsets), and
-positive mass at each prescribed site for sufficiently large charge (\ref{gt:hb}, \suppref{pmix:main},
-\suppref{int:main}, \suppref{int:obstr}).
+(where $z_{m_0}$ is the $m_0$th Hermite--Biehler node), with a lower
+remainder $-O(1)$ for bounded offsets and positive mass at each
+prescribed site for sufficiently large charge (\ref{gt:hb},
+\suppref{pmix:main}).
 The same bounded-remainder and rigidity results hold more
-generally for compactly supported signed shift sources with
+generally for signed shift sources with compact support in $[0,\infty)$,
 positive unshifted coefficient and positive real thermal vacuum
 contribution (\suppref{pmix:dominated}).
 
@@ -1719,12 +1770,11 @@ by $(\eta^3/\vartheta_3)^2$ reduces the long characters to
 weight $w=2$ and $\tilde c=c-3$. The vacuum factor
 $\tanh^2(\pi\beta/2)$ is not a finite product, and BPS
 multiplets introduce additional character-dependent crossing
-vectors. With a separate
-vacuum-weight estimate and an adapted comb test it can be shown that,
-if every non-vacuum primary has $h,\bar h>0$ and each chirality is
-long, generic chiral or antichiral, or an endpoint module with
-R-charge $|q_R|=c/3$ (the higher Boucher--Friedan--Kent
-modules~\cite{boucher-friedan-kent} excluded), the
+vectors. With a separate vacuum-weight estimate and an adapted comb test it can
+be shown that, if every non-vacuum primary has $h,\bar h>0$ and each
+chirality is a long module, a generic chiral or antichiral module, or
+an endpoint module with R-charge $|q_R|=c/3$---excluding the higher
+Boucher--Friedan--Kent modules~\cite{boucher-friedan-kent}---the
 optimal dimension-gap bound of the restricted character linear
 programme in the closed weight-two test class is
 $\tilde c/\Lambda_V+\Aopt\tilde c^{1/3}+O(1)$.
@@ -1740,8 +1790,8 @@ excluded modules can appear, so these hypotheses are restrictive.
 
 The main physical result is a limitation of genus-one modular
 constraints. For $c_L=c_R=c\ge25$, every compact unitary CFT with
-a unique vacuum and no chiral primaries beyond the vacuum
-representation obeys the upper bound
+a unique vacuum and no chiral currents beyond Virasoro (no non-vacuum
+primary with $h=0$ or $\bar h=0$) obeys the upper bound
 $\Delta_1\le\Delta_{\mathrm{best}}(c)$ on its first non-vacuum
 Virasoro primary (\ref{fw:FWC}). The large-$c$ optimum is separated
 from the reduced BTZ threshold $c'/12$ by an extensive amount,
@@ -1753,20 +1803,24 @@ integer spin, or imposing positive integer degeneracies together
 with integer spin. The last two results use the lattice enclosures
 and hold above an ineffective charge threshold
 (Section~\ref{sec:spin-integer}, \suppref{int:int-spin}).
-Indeed there are such spectra with every non-vacuum state
-on the Liouville cone, whose dimension gap is asymptotically
-$1.31$ times the nonrotating BTZ threshold. Whether CFTs can
-realise gaps of this size at large $c$ is not decided by these
-results. Correlator crossing and further consistency conditions
-are absent from the genus-one problem.
+Indeed, full genus-one crossing admits discrete integer-degeneracy
+spectra with every non-vacuum state on the Liouville cone and a
+dimension gap asymptotically $1.31$ times the nonrotating BTZ
+threshold. Whether actual large-$c$ CFTs can realise gaps of this size
+is not decided by genus-one modular invariance alone: a
+modular-invariant torus partition function, even with integer spins and
+positive integer degeneracies, constrains only the spectrum and does not
+enforce locality, an associative OPE obeying four-point crossing
+symmetry, or higher-genus modular invariance. Modular-invariant integer
+partition functions can therefore exist without corresponding to a CFT
+or a semiclassical gravitational dual, so ruling out or realising such
+large-gap spectra requires consistency conditions beyond the torus.
 
-This conclusion concerns dimension rather than twist. At nonzero
-spin, the Virasoro-reduced counterpart of BTZ extremality is
-$\Delta\ge |j|+c'/12$, or $2\min(h,\bar h)\ge c'/12$.
-A constraint on the dimension gap alone does not control the
-twist of states at large spin. We do not address the twist-gap
-problem studied by the lightcone modular bootstrap
-\cite{benjamin-ooguri-shao-wang}.
+As stressed earlier, this conclusion concerns the dimension gap rather
+than the twist gap: bounding the lightest primary's dimension does not
+control the twist $2\min(h,\bar h)$ at large spin, and we do not
+address the twist-gap problem studied by the lightcone modular
+bootstrap~\cite{benjamin-ooguri-shao-wang}.
 
 \subsection{Primary state counts at the edge}
 
@@ -1799,10 +1853,7 @@ spectra can split the clusters into many levels. Moreover,
 the entire dimension interval from the reduced nonrotating
 BTZ threshold up to the first primary is empty, whereas
 classical BTZ solutions exist at all masses above the threshold.
-Even spectra that satisfy full modular invariance and integer
-degeneracies need not satisfy CFT crossing beyond the torus,
-let alone admit a semiclassical gravitational dual.
-The Airy tower describes the onset of a large primary state
+The Airy tower therefore describes the onset of a large primary state
 count in the modular relaxation, not a spectrum of bulk
 geometries.
 
@@ -1843,8 +1894,10 @@ on fixed energy scales.
 
 \subsection{Quantising degeneracies}
 
-How restrictive is quantisation of the degeneracies?
-In the thermal problem the cost is exponentially small.
+How restrictive is quantisation of the degeneracies? In any unitary CFT
+the primary multiplicities are nonnegative integers, so one might ask
+whether integrality closes the gap left open by continuous positive
+measures. In the thermal problem the cost is exponentially small.
 Let $\Delta_{\mathrm{best}}^{\mathbb Z}(c)$ be the optimal gap
 over positive integer-degeneracy thermal spectra at freely
 adjustable real dimensions. For all sufficiently large $c$,
@@ -1886,7 +1939,8 @@ weight of each fixed Airy cluster is asymptotic to that of
 the corresponding real optimum atom. In fact a window of
 radius $e^{-\lambda c'}$ about that atom already contains
 asymptotically the same mass as the full cluster, for any
-fixed $0<\lambda<L(\xi_*)$ at the first node and
+fixed $0<\lambda<L(\xi_*)$ (where
+$L(\xi_*)=\tfrac23\operatorname{arcsinh}(1)$) at the first node and
 $0<\lambda<L(\xi_*)/2$ at the later nodes
 (\suppref{int:main}, \suppref{dsl:hb-mass}). In other words,
 the dominant multiplicity can be split into a multiplet
@@ -1901,9 +1955,7 @@ and integer optima coincide if and only if some real
 optimiser has integer weights at every atom
 (\suppref{int:obstr}). The corresponding criterion with spin
 requires a locally finite integer-weighted real optimiser on
-the chosen spin domain. Whether these equality criteria hold
-is open; integrality of degeneracies by itself is not a CFT
-existence criterion.
+the chosen spin domain. Whether these equality criteria hold is open.
 
 Resolving spin does not change the conclusion at the first
 two orders. On the continuous-spin Liouville cone, the
@@ -1915,8 +1967,8 @@ bound. In both cases a reserve below the optimal gap
 permits atomisation with exact repair of the chiral
 crossing equations (\suppref{int:cont-spin},
 \suppref{int:int-spin}). The integer optima are attained
-for all sufficiently large $c$, with ineffective thresholds
-inherited from the spinning bounds. These comparisons are
+for all sufficiently large $c$, above ineffective charge thresholds
+whose ineffectiveness is inherited from the spinning bounds. These comparisons are
 weaker than the thermal exponential comparison, so the
 exponentially narrow concentration of raw cluster weights
 is not asserted for the spinning optima.
