@@ -314,19 +314,24 @@ $\int U_{k,n}\,d(\eta_{k,n}/m_k)\to\int W\,du$, rather than in the two-inequalit
 form assumed in \ref{sr:window-pairing}. The compact-cutoff argument of that
 lemma uses its hypotheses only through
 $\limsup_n\int U_{k,n}\,d(\eta_{k,n}/m_k)\le\int W\,du$, so it applies to the
-positive measures $\eta_{k,n}/m_k$ ($k$ even). Explicitly, the strictly
-positive design is bounded below by a positive constant on the part of the
-support in a fixed compact interval, which gives local boundedness. For even $k$ the test $g_k$ has Fourier
+positive measures $\eta_{k,n}/m_k$ ($k$ even). Explicitly, fix a design whose limit $W$ is strictly positive on $S$. For even $k$ the test $g_k$ has Fourier
 eigenvalue $-1$ and is the test of \suppref{ut:Vac}, which is positive for
-$t\ge t_f+1$; hence there is a design-dependent cutoff $b<q$ (sufficiently negative,
-independent of $R$) with $U_{k,n}\ge0$ on $(-\infty,b]$ for all large $n$. Fix
+$t\ge t_f+1$; hence there is a cutoff $b<q$ (depending on the design, sufficiently negative,
+independent of $R$) with $U_{k,n}\ge0$ on $(-\infty,b]$ for all large $n$. On the rest of the
+support, which lies in the compact interval $[b,B]$ for a common upper bound $B$, $U_{k,n}\to W>0$
+uniformly and the limit points of the support lie in $S$, so $U_{k,n}>0$ on the support
+there for large $n$. Thus $U_{k,n}\ge0$ on the whole finite-$n$ support, and
+$U_{k,n}\ge c>0$ on the support in any fixed compact interval (take $c$ below the minimum of $W$ on $S$ there),
+which gives local boundedness of $\eta_{k,n}/m_k$. Together with the common
+upper support bound $B$, this gives vague compactness, so a subsequence converges vaguely, and
+every vague limit $\eta$ is carried by $S$. Fix
 $\chi_R(u)=\chi_0(u+R)$ with $\chi_0$ nondecreasing, $0$ on $(-\infty,0]$ and $1$ on $[1,\infty)$,
-so $\chi_R$ increases with $R$; let $B$ be a common upper bound for the supports and
-$-R+1<b$. Then $1-\chi_R$ is supported in $(-\infty,-R+1]\subset(-\infty,b]$, so the
-discarded part $\int(1-\chi_R)U_{k,n}\,d\eta_{k,n}$ is nonnegative (positive measure,
-terminal positivity of $U_{k,n}$), and so every vague limit $\eta$ is carried by $S$ and satisfies
-$\int\chi_RW\,d(\eta/m_k)\le\int W\,du$, hence
-$\int W\,d(\eta/m_k)\le\int W\,du$ for each design by monotone convergence.
+so $\chi_R$ increases with $R$, and $-R+1<b$. Then $1-\chi_R$ is supported in $(-\infty,b]$, so the
+discarded part $\int(1-\chi_R)U_{k,n}\,d\eta_{k,n}$ is nonnegative (positive measure, $U_{k,n}\ge0$ there).
+Hence $\int\chi_RU_{k,n}\,d\eta_{k,n}\le\int U_{k,n}\,d\eta_{k,n}$, and since $\chi_RW$ is continuous with
+compact support in $(-\infty,B]$, vague convergence gives
+$\int\chi_RW\,d(\eta/m_k)\le\int W\,du$. Since $\chi_R\uparrow1$ and $W>0$ on $S\supset\operatorname{supp}\eta$,
+monotone convergence gives $\int W\,d(\eta/m_k)\le\int W\,du$ for each design.
 The recovery above forces $\eta=m_k\mu$. Then equality holds, and the same
 cutoff gives
 $\limsup_n\int_{u<-R}U_{k,n}\,d(\eta_{k,n}/m_k)\le\int W\,du-\int\chi_RW\,d\mu\to0$
