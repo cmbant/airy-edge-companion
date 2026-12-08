@@ -1,4 +1,4 @@
-"""Slit-plane unfolding of notes/airy_poisson.tex (Theorem Q): numerical evidence for the identities and inequalities.
+"""Slit-plane unfolding of common/airy_poisson.tex (Theorem Q): numerical evidence for the identities and inequalities.
 # log: verify_poisson_unfold.txt
 f real entire, e(u) = |exp(-(4/3) u^{3/2})|, psi = |f|/e.  Unfolding u = -z^2, z in H (upper half plane):
 G(z) := z f(-z^2) exp((4/3) i z^3), entire in z, |G(z)| = |z| psi(-z^2) on closed H, int_R |G| = int_{u<0} |f|.

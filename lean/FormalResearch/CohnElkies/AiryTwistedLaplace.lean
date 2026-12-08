@@ -8,7 +8,7 @@ public import Mathlib.MeasureTheory.Function.JacobianOneDim
 /-!
 # Real-axis Twisted Airy Laplace Asymptotic (`ce_rate.tex` Lemma P.1(1))
 
-Source: `sign_uncertainty/paper/ce_rate.tex` (PR 240), Lemma `P.1(1)` (`cel:L2a`, `(cel:3.2)`,
+Source: `sign_uncertainty/paper/ce_rate.tex`, Lemma `P.1(1)` (`cel:L2a`, `(cel:3.2)`,
 `(cel:3.6)`).
 
 ## Main definitions

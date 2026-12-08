@@ -6,7 +6,7 @@ public import FormalResearch.CohnElkies.LaguerreJacobiSpectral
 /-!
 # Sublinear-Degree Laguerre Limitation (`ce_finite_bounds.tex` Theorem E.3a)
 
-Source: `sign_uncertainty/paper/ce_finite_bounds.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/ce_finite_bounds.tex`.
 
 `[0, ∞)`-SOS factorization, exact finite lower bound `ce_laguerre_finite_lower_bound`,
 `ce_laguerre_limit` (`limsup ≤ kappaGauss` for `K_d = o(d)`), and `ce_laguerre_equality_quad_cubic`.

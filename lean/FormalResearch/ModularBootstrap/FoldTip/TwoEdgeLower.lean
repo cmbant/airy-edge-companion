@@ -6,7 +6,7 @@ public import FormalResearch.TwoEdgeBootstrap.Bootstrap
 /-!
 # Theorem FT-2E: Two-Edge Quantitative Fold-Tip Lower Bound over the Abstract Bootstrap
 
-Source: `modular_bootstrap/paper/fold_tip_two_edge.tex`, Theorem FT-2E (`fto1:thm`,
+Source: `sign_uncertainty/paper/fold_tip_two_edge.tex`, Theorem FT-2E (`fto1:thm`,
 `thm:fold-two-edges`), fixed Hermite--Biehler data paragraph; `common/two_edge_bootstrap.tex`
 Theorem `TE.2` (`teb:bootstrap`, `teb:B2HB`).
 

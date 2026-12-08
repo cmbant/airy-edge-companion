@@ -5,7 +5,7 @@ public import FormalResearch.SignUncertainty.ShellLaplaceBase
 /-!
 # Airy–Laplace Positive Zero Multiplicity & `m = 3` Trichotomy (`ce_shells.tex` Corollary H.14b)
 
-Source: `sign_uncertainty/paper/ce_shells.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/ce_shells.tex`.
 
 Weighted Rolle multiplicity bound `≤ m - 1` (`laplace_zero_multiplicity_le`,
 `laplace_zero_analyticOrder_le`), positivity near `0⁺` via `at47_block_integral`,

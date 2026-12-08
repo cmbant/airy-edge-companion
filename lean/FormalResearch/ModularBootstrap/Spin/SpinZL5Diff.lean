@@ -32,7 +32,7 @@ Main results:
   `∫|Φ| d(ν̃_V - ν_V) ≤ C a^{-42} M[Φ]`, with `M[Φ] = ∫|Φ| dμ_+`.
 
 Class: **proved, unconditional** (same hypotheses as `spinZ_eqL16_strong`, `spinZ_L0b_part1`,
-`narain_floor_low`, all on master).
+`narain_floor_low`).
 -/
 
 @[expose] public section

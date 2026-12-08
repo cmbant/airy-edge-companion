@@ -5,7 +5,7 @@ public import FormalResearch.CohnElkies.SaddleGeometry
 /-!
 # Lobe Saddle Core Window & Integrability (`ce_rate.tex` Proposition P.4, inner core)
 
-Source: `sign_uncertainty/paper/ce_rate.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/ce_rate.tex`.
 
 Vertical phase derivative & conjugation symmetry, `LobeSaddleAmp`, `TotalSaddleAmp`,
 `lobeSaddleIntegral`, `totalSaddleIntegral`, `totalSaddle_integrable`, `lobeSaddle_integrable`,

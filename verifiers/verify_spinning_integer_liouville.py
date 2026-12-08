@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fail-closed exact-SymPy + exact-rational + Part K log consistency check for Part L
-(notes/tex/spinning_integer_liouville.tex, Lemma L.9).
+(modular_bootstrap/paper/spinning_integer_liouville.tex, Lemma L.9).
 
 Contains ZERO Arb / ball-arithmetic imports: all elementary numerical inequalities
 in Lemmas L.2, L.3, L.5, L.7 and Theorem L.4 (including B1-2's slit extra-decay

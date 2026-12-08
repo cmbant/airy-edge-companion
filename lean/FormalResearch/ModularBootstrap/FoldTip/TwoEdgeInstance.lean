@@ -6,7 +6,7 @@ public import FormalResearch.ModularBootstrap.FixedWeightBand.BootstrapWHB
 /-!
 # The Fixed-Weight Lower Bound as an Instance of Theorem FT-2E
 
-Source: `modular_bootstrap/paper/fold_tip_two_edge.tex` (Theorem FT-2E, fixed Hermite--Biehler
+Source: `sign_uncertainty/paper/fold_tip_two_edge.tex` (Theorem FT-2E, fixed Hermite--Biehler
 data), `lower_o1_two_edge.tex` (`wone:ftlfw`, Steps 1--5).
 
 * `twoEdgeInstance_of_YVForW`: from `YVInputForW prob b` at a scale `0 < b ≤ b_V`, bootstrap parameters
@@ -201,7 +201,7 @@ theorem twoEdgeInstance_of_YVForW (Q : LemmaQData prob) {b : ℝ} (hb_pos : 0 < 
     exact ⟨I, hIc, by rw [hIx, hu_eq], hIL⟩
 
 /-- **Theorem FT-2E (lower bound) for a fixed-weight crossing problem**
-(`modular_bootstrap/paper/fold_tip_two_edge.tex`, `fto1:lower`, fixed Hermite--Biehler data;
+(`sign_uncertainty/paper/fold_tip_two_edge.tex`, `fto1:lower`, fixed Hermite--Biehler data;
 `lower_o1_two_edge.tex`, `wone:ftlfw`).  From `YVInputForW prob b` at `0 < b ≤ b_V` there are
 `C₁ ≥ c_Q` and `K ≥ 0` with `T ≥ ξ̄ C + A_opt C^{1/3} - K` for every weakly feasible test at
 `(C/12, T)`, `C ≥ C₁`. -/

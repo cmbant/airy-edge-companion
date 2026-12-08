@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Analytic.Order
 /-!
 # Airy–Laplace Transform, Even-`m` Sign, and One-Profile LP (`ce_shells.tex` §1–2, Prop H.14')
 
-Source: `sign_uncertainty/paper/ce_shells.tex` (PR 240, commit `58dd780c8`).
+Source: `sign_uncertainty/paper/ce_shells.tex`.
 
 * **Section 1:** Airy Laplace transform `airyLaplace`, Airy class `InAiryClass`, `ShellHBData`,
   Laplace calculus under the integral sign, shared tail-positivity lemma, factored Laplace ODE

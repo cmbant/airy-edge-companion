@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact SymPy + exact rational verification for Theorem L.0a (M_2-density of finite odd
 Laguerre sums in A_bar_spin) and Lemma L.0b (Cardy-weighted lattice trace inequality and
-full-class Poincare/reference pairings) in notes/tex/spinning_integer_liouville.tex.
+full-class Poincare/reference pairings) in modular_bootstrap/paper/spinning_integer_liouville.tex.
 
 Checks 1-2 verify the algebraic identities and rational exponent bounds used in the proofs
 of Theorem L.0a and Lemma L.0b (zero Arb).

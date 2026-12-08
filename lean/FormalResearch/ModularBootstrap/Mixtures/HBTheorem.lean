@@ -27,7 +27,7 @@ sequence clauses (vague convergence and positive mass of the prescribed sites, `
 `src_hb_vagueLimit`, `src_hb_atom_tendsto`, `src_hb_occupancy`, `gt_hb_blnorm_src` (they concern sequences of
 measures and tests, not `B`).
 
-Not in this file (inputs not on master; see a research note): `dsl:hb-clusters` for sources (single-atom clusters,
+Not in this file: `dsl:hb-clusters` for sources (single-atom clusters,
 common locations, simple or double extremal zeros) and `dsl:hb-mass`, `int:hb-integer`.
 -/
 

@@ -6,7 +6,7 @@ public import FormalResearch.ModularBootstrap.Spin.SpinMomentTail
 # Far Volterra tail decay and mid-band domination for `SPIN-M`
 
 Source: `modular_bootstrap/paper/spinning_airy_moment_proof.tex`
-(`sd:spinmoment-tail`, `sd:spinmoment-proof-sec` (former `sd:spinmoment-window-pair`, removed in the research repository `81e757d68`)).
+(`sd:spinmoment-tail`, `sd:spinmoment-proof-sec` (former `sd:spinmoment-window-pair`, since removed)).
 
 * `spinMoment_volterra_tail_far`: for any sequence of `SpinCrossingMeasureOn` satisfying
   `GapCondition` (with no uniform bound assumed on the cone opening `B j`),

@@ -5,7 +5,7 @@ public import FormalResearch.CohnElkies.LobeSaddleCore
 /-!
 # Lobe Saddle Bounds (`ce_rate.tex` Proposition P.4, Remark P.4a)
 
-Source: `sign_uncertainty/paper/ce_rate.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/ce_rate.tex`.
 
 Outer tail and additional damping estimates, `lobe_total_saddle` (`cel:total-saddle`),
 `lobe_saddle_asymptotic` (`(cel:5.7)`–`(cel:5.9)`), and `lobeSaddleAmp_nonvacuous`.

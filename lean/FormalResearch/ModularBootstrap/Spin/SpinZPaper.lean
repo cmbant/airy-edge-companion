@@ -17,7 +17,7 @@ computer-assisted enclosure hypotheses, explicit arguments, not postulated:
 
 * `SpinZEnclosures` (`Spin/SpinZEnclosures.lean`, fields `k1_pos`, `k1_edge`, `k1_slit`, `k2_slit`,
   `k2_edge`, `k2_wiener`, `k3_cover`, `k4a_quad`, `k4a_far`).  Certificate scripts, all in
-  `verifiers/` of the research repository: `certify_spinning_integer_small_delta.py` (K.4(1): Arb edge
+  `verifiers/` of this repository: `certify_spinning_integer_small_delta.py` (K.4(1): Arb edge
   enclosure, Checks 1-4), `verify_spinning_integer_finite_slit.py` and
   `verify_spinning_integer_slit_tail.py` (exact-rational whole-slit envelope),
   `verify_spinning_integer_pf_unregularized.py` (K.4(2), exact rational),

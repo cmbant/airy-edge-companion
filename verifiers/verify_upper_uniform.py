@@ -1,4 +1,4 @@
-"""Uniform product estimates for the window function of the modified comb (notes/upper_transfer.tex, Lemmas G and E; numerical checks of PROVED estimates).
+"""Uniform product estimates for the window function of the modified comb (modular_bootstrap/paper/upper_transfer.tex, Lemmas G and E; numerical checks of PROVED estimates).
 # log: verify_upper_uniform.txt
 Classes: Lemma G (W in the class G_{-3/2}: |W(u)| <= C (1+|u|)^{-3/2} e(u) on C, hence Lemma Q1/Corollary D1 applies), Lemma E (Pi_n(0) <= C n^{-4/3} uniformly in the
 design, E_0 <= C (eta_*^2 + N^{-1/3}), R_1 >= 1/2) and Lemma Z (the Airy zeros are WKB up to |a_k - u_k| <= C k^{-4/3}) are PROVED in upper_transfer.tex with

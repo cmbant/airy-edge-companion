@@ -1,4 +1,4 @@
-"""Window limit of the comb = Airy product (notes/upper_transfer.tex, Lemma ID; numerical checks of an analytically proved identification).
+"""Window limit of the comb = Airy product (modular_bootstrap/paper/upper_transfer.tex, Lemma ID; numerical checks of an analytically proved identification).
 # log: verify_upper_window_id.txt
 Classes: Lemma ID is PROVED in upper_transfer.tex (Hadamard product of Ai, an exact expansion of the continuum potential, and the
 large-lobe asymptotics fixing the one free linear exponent); this script checks every ingredient numerically (NUMERICAL EVIDENCE, not part of the proof).

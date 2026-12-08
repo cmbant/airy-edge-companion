@@ -5,7 +5,7 @@ public import FormalResearch.SignUncertainty.RadialRigidity
 /-!
 # Hardy–Mellin Intertwiner (`general_theorems.tex` Proposition 7.9a)
 
-Source: `sign_uncertainty/paper/general_theorems.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/general_theorems.tex`.
 
 Radial Hankel kernel data `HankelKernelData`, Hardy–Mellin intertwiner `(ℐ_c f)(Δ)`,
 injection `𝒜_c^{-1} ↪ 𝒜_c^{+1}`, `threshold_pos_le_neg`, and `fourier_radii_pos_le_neg`.

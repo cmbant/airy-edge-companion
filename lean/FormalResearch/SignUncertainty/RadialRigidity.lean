@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 /-!
 # Hankel Threshold Rigidity, Hardy–Mellin Intertwiner, Active Origin Constraint, and Sign Separation
 
-Formalizes `sign_uncertainty/paper/general_theorems.tex` (PR 240, commit `c3d8c90fe`):
+Formalizes `sign_uncertainty/paper/general_theorems.tex`:
 
 * **Section 1:** Shared Hankel constants (`hankelBeta1`, `hankelRho0`, `hankelMass`,
   `hankelWindowProfile`) and linear change-of-variables lemmas.
@@ -24,7 +24,7 @@ Formalizes `sign_uncertainty/paper/general_theorems.tex` (PR 240, commit `c3d8c9
   `A_+(d) ≤ A_-(d)` for `d ≥ 4`), with an exact `c = 5 / 2` Bessel `J_{3/2}` non-vacuity witness.
 * **Section 4 (Proposition 7.9b / `gt:7.9b`):** Explicit odd Laguerre mode `oddLaguerreMode`,
   `active_origin_constraint`, and constrained/unconstrained infimum equality for `T_c^{-1} > c / (4π)`.
-* **Section 5 (Theorem 7.9c / `gt:7.9c` (removed in the research repository `d7cd63198`; superseded by `thm:ct-upper`)):** `integral_linear_exp_tail_lower`, Langer `C¹` transport
+* **Section 5 (Theorem 7.9c / `gt:7.9c` (since removed; superseded by `thm:ct-upper`)):** `integral_linear_exp_tail_lower`, Langer `C¹` transport
   reduction, `sign_separation_liminf` (`limsup (T_c^{+1} - T_c^{-1}) ≤ -2 / π²`), integer
   `A_+(d) - A_-(d)` and `κ_{+1} - κ_{-1}` corollaries, plus `sign_separation_nonvacuous`.
 -/

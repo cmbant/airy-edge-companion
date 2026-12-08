@@ -31,8 +31,7 @@ Paper references:
 2. **Proposition INT-5 (`int:lat-reserve`, `int:lat-res-eq`)**:
    - Proves swap invariance of `nuV a`, `narainB a`, `narainBeff a`, and `muPlus a`.
    - Proves diagonal Laplace integrability of `muPlus a` for all `β > 0` (`integrable_exp_muPlus`,
-     directly from `integrable_exp_muRef`; the paper's `Φ_h` + `sd:M`(c) + `L.0b`(1) route is also
-     available on master).
+     directly from `integrable_exp_muRef`; the paper's `Φ_h` + `sd:M`(c) + `L.0b`(1) route is also formalised).
    - Proves `int5_lat_reserve` from `SpinZSlackL8` and `dslReserve`: produces a swap-invariant
      `SpinCrossingMeasureOn a (integerSpinCone T_ε)` satisfying
      `ENNReal.ofReal (a ^ (-42 : ℝ)) • (muPlus a).restrict (integerSpinCone T_ε) ≤ meas0.ν`

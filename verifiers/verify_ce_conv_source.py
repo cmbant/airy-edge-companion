@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Numerical checks for the convolution source of Paper I, Lemma O.11g (ceo:gauss)
-and Lemma O.12 (ceo:conv) in ../paper/ce_o1_route.tex.
+and Lemma O.12 (ceo:conv) in sign_uncertainty/paper/ce_o1_route.tex.
 
     S_c(u) = int_0^oo w_c(y) g_1(u+y) dy,  w_c = gam*eps*e^{-y} + theta*w_h,
     w_h(y) = eta(y) (hy/(1+hy))^p y^{-3/2},  h = lam*eps^2,  eps = c^{-1/3}.

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.DSlope
 /-!
 # Positive Source `S₀` Floor and Origin Mellin Kernel Bounds (`ce_rate.tex` Lemmas P.1(2), P.2(1))
 
-Source: `sign_uncertainty/paper/ce_rate.tex` (PR 240), Lemma `P.1(2)` and Lemma `P.2(1)`
+Source: `sign_uncertainty/paper/ce_rate.tex`, Lemma `P.1(2)` and Lemma `P.2(1)`
 (`cel:L3a`, `(cel:4.6)`).
 
 ## Main definitions

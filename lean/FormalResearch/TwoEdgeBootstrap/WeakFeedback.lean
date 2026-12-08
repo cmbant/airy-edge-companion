@@ -5,7 +5,7 @@ public import FormalResearch.TwoEdgeBootstrap.Bootstrap
 /-!
 # Vacuum Error and Weak Feedback Extension (Theorem TE.2(5))
 
-Source: `common/two_edge_bootstrap.tex` (Theorem `TE.2(5)`, PR 240 `75b8b1b60`).
+Source: `common/two_edge_bootstrap.tex` (Theorem `TE.2(5)`).
 
 Extends `FormalResearch.TwoEdgeBootstrap.Bootstrap` to allow a genuine nonzero vacuum error
 `0 ≤ η_vac ≤ C_vac * c ^ (-(1 / 3 : ℝ))` in the line estimate `(TE.5)` (without requiring the

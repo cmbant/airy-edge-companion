@@ -6,7 +6,7 @@ public import FormalResearch.ModularBootstrap.FixedWeightBand.BootstrapWData
 /-!
 # Fixed-Weight Crossing Problems as a Fold Chart of Theorem FT-2E
 
-Source: `modular_bootstrap/paper/fold_tip_two_edge.tex` (Theorem FT-2E, fixed Hermite--Biehler
+Source: `sign_uncertainty/paper/fold_tip_two_edge.tex` (Theorem FT-2E, fixed Hermite--Biehler
 data), `lower_o1_two_edge.tex` (`wone:ftlfw`, Step 5 chart inversion).
 
 * `LemmaQData.foldChart`: the Langer chart of a fixed-weight problem at scale `c'`, `Δ = virasoroDeltaChart`,

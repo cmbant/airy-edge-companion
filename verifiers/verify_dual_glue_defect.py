@@ -1,4 +1,4 @@
-"""Exact defect of the Airy-atoms + Cardy-band glue (Proposition G of notes/dual_spectrum.tex) at finite c.
+"""Exact defect of the Airy-atoms + Cardy-band glue (Proposition G of modular_bootstrap/paper/dual_spectrum.tex) at finite c.
 # log: verify_dual_glue_defect.txt
 Glue measure for a radius r (no zero of Ai on |u| = r):
    nu_r := sum_{|a_n| < r} d_n delta_{t_n} + rho_C 1_{t >= t(-r)} dt ,   t_n = t(a_n),  d_n = 2 pi V(t_n) J(t_n)/Ai'(a_n)^2,

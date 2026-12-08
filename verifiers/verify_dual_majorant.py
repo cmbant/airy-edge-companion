@@ -1,4 +1,4 @@
-"""Ingredients of Theorem E of notes/dual_spectrum.tex (strong duality, uniform tightness by a primal majorant).
+"""Ingredients of Theorem E of modular_bootstrap/paper/dual_spectrum.tex (strong duality, uniform tightness by a primal majorant).
 # log: verify_dual_majorant.txt
 Exact / high-precision checks of the explicit objects used in the proof (the proof itself is in the note):
  (1) the Ξ_β functionals: g_vac(Ξ_β) = e^{2πβa}(1-e^{-2πβ})^2 - β^{-1}e^{2πa/β}(1-e^{-2π/β})^2 = -2π∫Ξ_β V dt  (Laplace transform of the Cardy weight,

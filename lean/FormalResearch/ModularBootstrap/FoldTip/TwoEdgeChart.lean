@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 /-!
 # Fold-Tip Theorem FT-2E: Chart Inversion over an Abstract Fold Chart
 
-Source: `modular_bootstrap/paper/fold_tip_two_edge.tex` (Theorem FT-2E, `fto1:thm`, proof) and
+Source: `sign_uncertainty/paper/fold_tip_two_edge.tex` (Theorem FT-2E, `fto1:thm`, proof) and
 `fold_tip_universality.tex` (the chart `u_C`, `ξ_*`, `β`).
 
 * `FoldChart`: the inverse fold chart `Δ_C(u) = C ξ_C(u)` of `u_C(ξ) = C^{2/3} u_∞(ξ)`,

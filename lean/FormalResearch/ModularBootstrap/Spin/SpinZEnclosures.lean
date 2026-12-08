@@ -10,7 +10,7 @@ public import FormalResearch.ModularBootstrap.Constants
 paper (`modular_bootstrap/paper/spinning_integer_exact_slope.tex`, Lemmas K.4 and K.4a) uses
 as inputs to Theorem ISL (`isl:main`) and Corollary ISL-F (`isl:finite`).  The structure is a
 hypothesis: Lean does not check the fields.  Each is certified by an interval or exact-rational
-program in `verifiers/` of the the research repository repository (named in the docstring of
+program in `verifiers/` of this repository (named in the docstring of
 the structure); everything else of `isl:main` is proved in Lean.  See a research note for where
 each field is consumed.
 
@@ -317,7 +317,7 @@ noncomputable def polyFam (K d : ℕ) (coef : ℕ → ℕ → ℝ) (isDelta : Bo
 
 /-- The computer-assisted enclosures of Paper II (`spinnotes:K4`, `spinnotes:K4a`), one field per
 item.  This structure is a hypothesis, not checked in Lean: each field is certified by the program
-named below, all in `verifiers/` of the the research repository repository.  Notation:
+named below, all in `verifiers/` of this repository.  Notation:
 `delta = kappa_* - kappa in [0, 1e-4]`.
 
 * `k1_pos`: K.1 hypothesis certified in K.4(1): `Re e_a > 0` on the slit and the strip edge, with

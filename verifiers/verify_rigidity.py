@@ -1,4 +1,4 @@
-"""Constants and local picture of the rigidity theorem of notes/rigidity.tex.
+"""Constants and local picture of the rigidity theorem of modular_bootstrap/paper/rigidity.tex.
 # log: verify_rigidity.txt
 Rigidity: if a weakly feasible family has t_1 = xibar c' + A_opt c'^{1/3} + o(c'^{1/3}), every blow-up limit is
 Phi_*(s) = (2 L_*)^{-1} Ai(-beta s)^2/(s - s_1), s_1 = |a_1|/beta, with L_* = int_{a_1}^inf Ai(u)^2/(u-a_1) du.

@@ -126,7 +126,7 @@ the Taylor coefficients `g_1^{geo}, c_Sm` of the finite-part identity (C14 (b), 
 `τ̂ = τ + c'^{-1} Ψ_δ(τ) = -λu/κ_comb`, so `A(u) = 1 + c_Sm λ + g_1 τ + O(τ² + λτ + λ²)` with `τ = -λu/κ_comb - Ψ_c(0)/c' + ...` carries the constant
 `-g_1 Ψ_δ(0)/c' ≍ λ^{3/2}`, which is not `O(λ²)` (`c'^{-1} = (k_tip λ^{3/2})` up to a constant).  This is all A5 needs (`c'^{-1} ≤ c'^{-1} log c'`).
 `g_1` is existential (not defined in Lean): it is the `τ`-coefficient of `G_geo`; its value `-4π/(15√2)` at `δ = 0` is numerically confirmed
-(`a5_checks.py` (2): `(G_geo - 1)/τ = -0.592449` at `r = 10^{-5}` against `-0.592384`) and the `O(δ)` is the TeX line 1220.
+(an exploratory numerical script, not shipped, (2): `(G_geo - 1)/τ = -0.592449` at `r = 10^{-5}` against `-0.592384`) and the `O(δ)` is the TeX line 1220.
 `c_Sm` is the one of the TeX (line 1063) and of `tip_exponent_eq`.  Both are *identification* clauses of an analytic continuation, so `A` is unique
 (identity theorem on the real window), and the statement is satisfiable iff the TeX continuation claim holds; no assumption is hidden in `A`.
 
@@ -193,7 +193,7 @@ case `v ≥ 2`: `E4cAll → E4c`, `e4cAll_toE4c`); (ii) for `v ≤ -1` both are 
 Consumer: A5 (7d): `∫ L_c ∂_v P(v, τ_v) dv = [L_c P] - ∫ L_c' P - ∫ L_c τ_v' ∂_τ P` over the whole window including the lobe and `|v| ≤ 2`
 (the surviving integral is `∫ L_c √π X^{-1/2}`).  Satisfiable: `P(v, τ) = ∫_0^∞ s^{-1/2} e^{-τ s} B(s - X) ds`, `B = ∫_{-∞}^t Ai - 1_{t>0}`,
 `C = tB - Ai'`, `C' = B`; for `∂_τ P` one integration by parts gives `|∂_τ P| ≤ ∫ |w_1'| |C(s - X)| ds`, `|w_1'| ≤ s^{-1/2}`, uniformly bounded for bounded `X`;
-for `X → -∞` all of `B, C` decay like `e^{-(2/3)|X|^{3/2}}`; the derivative is `B' = Ai - δ_0`.  Numerical check (`amend_checks.py`, scipy): the `v`-derivative formula to `10^{-8}`,
+for `X → -∞` all of `B, C` decay like `e^{-(2/3)|X|^{3/2}}`; the derivative is `B' = Ai - δ_0`.  Numerical check (an exploratory numerical script, not shipped,, scipy): the `v`-derivative formula to `10^{-8}`,
 `|P| ≤ 0.53`, `|∂_τ P| ≤ 0.20` on `-1 ≤ v ≤ 2` for `τ ∈ {10^{-1}, 10^{-2}, 10^{-3}}`, `P` and `∂_τ P` decaying faster than `e^{-(4/3)|v|^{3/2}}` for `v ≤ -1`.
 Proved: clause (ii) here (`pprim_lobe_bound`), `E4cAll → E4c` here, and all of `E4cAll` in `UpperE4cAll.e4cAll` (bounded window `UpperE4cAllWindow`, clause (iii) `UpperE4cAllDeriv`). -/
 def E4cAll : Prop := ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ → τ ≤ 1 →

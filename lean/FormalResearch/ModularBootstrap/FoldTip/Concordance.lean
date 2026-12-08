@@ -12,7 +12,7 @@ public import FormalResearch.ModularBootstrap.Upper.Assembly.N1
 /-!
 # Fold-tip concordance for Paper II's instances (`FT-0`)
 
-Bundle theorems for the fold-tip conclusions of `modular_bootstrap/paper/fold_tip_universality.tex`,
+Bundle theorems for the fold-tip conclusions of `sign_uncertainty/paper/fold_tip_universality.tex`,
 Theorem FT (`ft:FT`), for a fixed-weight problem `prob : FixedWeightProblem`, and specialised to
 `virasoroProblem` and `n1SuperVirasoroProblem`. No new mathematics: every component is an existing
 declaration, reused in its existing statement form.

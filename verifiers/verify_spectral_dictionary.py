@@ -1,4 +1,4 @@
-"""Dictionary of notes/spectral_rigidity.tex: Cardy-normalised spectral measure and the exact spectral Poisson summation (Proposition 1).
+"""Dictionary of modular_bootstrap/paper/spectral_rigidity.tex: Cardy-normalised spectral measure and the exact spectral Poisson summation (Proposition 1).
 # log: verify_spectral_dictionary.txt
 (1) g_vac = g(-a) - 2g(-a+1) + g(-a+2) = -2 pi int_0^inf g V dt for the odd Laguerre functionals g = L_{2k-1}(4 pi t) e^{-2 pi t} (Hexagon eq. (2-gvac-cardy)),
     V = K_a - 2K_{a-1} + K_{a-2}, K_alpha = I_0(4 pi sqrt(alpha t)).  This is the whole content of Proposition 1 for the Cardy continuum, whose

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 
 Formalizes Corollaries `7.12` (`gt:7.12` / `thm:ce-radius`) and `7.12a`
 (`gt:7.12a` / `cor:ce-density`) of `sign_uncertainty/paper/ce_radius.tex`
-(PR 240, commit `58dd780c8`), reusing `FiniteGaussianBase` and `FiniteDimensionCrossings`.
+, reusing `FiniteGaussianBase` and `FiniteDimensionCrossings`.
 
 * **Section 1 (Corollary `7.12a`):** Uniform even/odd Stirling expansion
   `log_gamma_half_add_one_asymptotic`, unconditional `ce_volume_expansion` (both multiplicative

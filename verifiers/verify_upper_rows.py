@@ -1,4 +1,4 @@
-"""Regression of the n_1-independent certified rows (tab:4 of app:G) of Hexagon 2611.00174v1 that the modified comb (first kept site at index 1) reuses (notes/upper_transfer.tex, section 2).
+"""Regression of the n_1-independent certified rows (tab:4 of app:G) of Hexagon 2611.00174v1 that the modified comb (first kept site at index 1) reuses (modular_bootstrap/paper/upper_transfer.tex, section 2).
 # log: verify_upper_rows.txt
 Class: NUMERICAL EVIDENCE only (double precision, dense grids; the paper's rows are interval-arithmetic certificates and are NOT re-certified here).
 The purpose is to confirm the reading that these rows involve no first-site index: they are statements about the hole functions h^-_j, h^+_1 (a window of sites

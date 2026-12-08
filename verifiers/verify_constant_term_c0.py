@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for notes/constant_term_slit_strip.tex (candidate spinless constant term c_0*).
+"""Checks for modular_bootstrap/paper/constant_term_slit_strip.tex (candidate spinless constant term c_0*).
 
 (1) Closed form c_0* = (3/(4 sqrt2))(1+2/pi) xi* - 4 xi*^2 and B_0* = c_0* - 1/Lambda_V.
 (2) The four pieces of G_outer'(0) (Theorem C4, Step 3): t_4 by quadrature against its closed

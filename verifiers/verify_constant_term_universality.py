@@ -1,4 +1,4 @@
-"""Verifier for notes/constant_term_universality.tex (Theorem ctu:main and Corollary ctu:table).
+"""Verifier for modular_bootstrap/paper/constant_term_universality.tex (Theorem ctu:main and Corollary ctu:table).
 
 Independent recomputation (no value is copied from the note):
   [1] Piece-4 constants tau_1(mu), tau_3(mu) from the definitions I_1 = int f'/t dt,

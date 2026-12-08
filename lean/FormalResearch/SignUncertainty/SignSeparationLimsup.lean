@@ -4,11 +4,10 @@ public import FormalResearch.SignUncertainty.Headlines
 public import FormalResearch.SignUncertainty.HbUpperM1
 
 /-!
-# The retired separation bound `limsup (T_c^{+1} - T_c^{-1}) ≤ -2/π²` (old `gt:7.9c` (removed in the research repository `d7cd63198`; superseded by `thm:ct-upper`))
+# The retired separation bound `limsup (T_c^{+1} - T_c^{-1}) ≤ -2/π²` (old `gt:7.9c` (since removed; superseded by `thm:ct-upper`))
 
-Paper I no longer states this result: the old `thm:intro-separation` (removed in the research repository `41a108334`; superseded by `thm:ct-upper`) / `gt:7.9c` (removed in the research repository `d7cd63198`; superseded by `thm:ct-upper`) was deleted from
-`sign_uncertainty/paper/` (archived in the research repository
-a research note). It is superseded by the paper's
+Paper I no longer states this result: the old `thm:intro-separation` (since removed; superseded by `thm:ct-upper`) / `gt:7.9c` (since removed; superseded by `thm:ct-upper`) was deleted from
+`sign_uncertainty/paper/` (since removed). It is superseded by the paper's
 `eq:ct-split` (in `thm:ct-upper`): `T_c^{+1} - T_c^{-1} = -1/π + π A c^{-2/3} + O(c^{-3/4})`, which gives
 the sharp `limsup = -1/π` (`2/π² < 1/π`). That sharp form comes from the five-term bounds (`ct_upper`, `FctCeMainCE`),
 not the intertwiner argument below.
@@ -30,7 +29,7 @@ namespace FormalResearch.SignUncertainty
 open FormalResearch.Special
 open FormalResearch.CohnElkies
 
-/-- Inputs of the retired separation bound (old `gt:7.9c` (removed in the research repository `d7cd63198`; superseded by `thm:ct-upper`)), Hankel side. -/
+/-- Inputs of the retired separation bound (old `gt:7.9c` (since removed; superseded by `thm:ct-upper`)), Hankel side. -/
 structure SeparationInputs : Prop where
   /-- `u1co:O9p` at one level. -/
   hb_thresholds_upper : HbThresholdsUpper
@@ -222,7 +221,7 @@ private lemma separation_eventually (ε₀ : ℝ) (hε₀ : 0 < ε₀) :
   rw [← (hP c hc₀).1, ← (hP c hc₀).2]
   exact hc
 
-/-- **Separation bound, Hankel form (`gt:7.9c(1)`, `thm:intro-separation` (removed in the research repository `41a108334`; superseded by `thm:ct-upper`), first line):**
+/-- **Separation bound, Hankel form (`gt:7.9c(1)`, `thm:intro-separation` (since removed; superseded by `thm:ct-upper`), first line):**
 `limsup_{c→∞} (T_c^{+1} - T_c^{-1}) ≤ -2/π²` (limsup in `EReal`, so no coboundedness is assumed).
 
 Proved from `SeparationInputs` (`hb_thresholds_upper`) and the theorem `radial_compactness`
@@ -265,7 +264,7 @@ private lemma neg_T0_eq_ev : ∀ᶠ c : ℝ in atTop, hankelT0 c = hankelT (-1) 
   rw [sub_self, zero_mul, add_zero] at hge
   linarith
 
-/-- **Separation bound, Euclidean form (`gt:7.9c(2)`, `thm:intro-separation` (removed in the research repository `41a108334`; superseded by `thm:ct-upper`), second line):**
+/-- **Separation bound, Euclidean form (`gt:7.9c(2)`, `thm:intro-separation` (since removed; superseded by `thm:ct-upper`), second line):**
 `limsup_{d→∞} ½(A_sign^+(d)² - A_sign^-(d)²) ≤ -2/π²` (integer `d`, limsup in `EReal`).
 
 From `separation_neg_two_div_pi_sq_hankel`'s inputs and the dictionary `hankel_euclid_dictionary`
@@ -292,7 +291,7 @@ theorem separation_neg_two_div_pi_sq_radii :
 
 end SeparationEuclid
 
-/-- **Retired separation bound** (old `gt:7.9c` (removed in the research repository `d7cd63198`; superseded by `thm:ct-upper`)): both lines of the old `eq:intro-separation` (removed in the research repository `41a108334`; superseded by `thm:ct-upper`). -/
+/-- **Retired separation bound** (old `gt:7.9c` (since removed; superseded by `thm:ct-upper`)): both lines of the old `eq:intro-separation` (since removed; superseded by `thm:ct-upper`). -/
 theorem separation_neg_two_div_pi_sq (I : SeparationInputs) :
     Filter.limsup (fun c : ℝ => ((hankelT 1 c - hankelT (-1) c : ℝ) : EReal)) atTop ≤
         ((-(2 / π ^ 2) : ℝ) : EReal) ∧
@@ -303,7 +302,7 @@ theorem separation_neg_two_div_pi_sq (I : SeparationInputs) :
 /-- `SeparationInputs` holds: its only field is the theorem `hbThresholdsUpper`. -/
 theorem separationInputs_holds : SeparationInputs := ⟨hbThresholdsUpper⟩
 
-/-- **Retired separation bound, unconditional** (old `gt:7.9c` (removed in the research repository `d7cd63198`; superseded by `thm:ct-upper`), deleted from Paper I; superseded by the
+/-- **Retired separation bound, unconditional** (old `gt:7.9c` (since removed; superseded by `thm:ct-upper`), deleted from Paper I; superseded by the
 sharp `eq:ct-split`, `T⁺ - T⁻ → -1/π`): `limsup (T_c^{+1} - T_c^{-1}) ≤ -2/π²` and the Euclidean form
 `limsup (A_sign^+(d)² - A_sign^-(d)²)/2 ≤ -2/π²`. -/
 theorem separation_neg_two_div_pi_sq_unconditional :

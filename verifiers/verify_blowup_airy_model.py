@@ -1,6 +1,6 @@
-"""Numerical evidence for the growth class and the Airy-transform support of the local extremal (notes/blowup_limit.tex, 6 and 7).
+"""Numerical evidence for the growth class and the Airy-transform support of the local extremal (modular_bootstrap/paper/blowup_limit.tex, 6 and 7).
 # log: verify_blowup_airy_model.txt
-In the variable u = -beta*zeta, f(u) = Ai(u)^2/(u - a_1) is the extremal Phi* of the Airy sign problem (notes/airy_poisson.tex, Theorem B), and
+In the variable u = -beta*zeta, f(u) = Ai(u)^2/(u - a_1) is the extremal Phi* of the Airy sign problem (common/airy_poisson.tex, Theorem B), and
 e(u) = exp(-(4/3) Re u^(3/2)) = e^(H(zeta)), H(zeta) = -K Re(-zeta)^(3/2), (4/3) beta^(3/2) = K.
  (1) e^H = |exp(-(2/3)(-beta zeta)^(3/2))|^2 at random complex zeta.
  (2) Phi* lies in the decay class G_{-3/2}: sup |f(u)|(1+|u|)^(3/2)/e(u) over a complex grid is finite and moderate.

@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 /-!
 # Airy–Curie–Weiss two-saddle contraction, `PF.3` kernel bound, `PF.5` margin, and `O.11f` cardinal identity
 
-Sources (PR 240 commit `58dd780c8`):
+Sources:
 * `sign_uncertainty/paper/ce_o1_route.tex`:
   - Lemma `O.11aw` (`ceo:O11aw`, `(ceo:O11aw.1)`–`(ceo:O11aw.2)`): exact Airy–Curie–Weiss two-saddle
     amplitude contraction `0 < A(x) < 1`, limits at `0⁺` and `∞`, and uniform contraction on `L(x) ≥ L₀`.

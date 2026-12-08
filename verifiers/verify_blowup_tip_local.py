@@ -1,4 +1,4 @@
-"""Local checks for Proposition T (notes/blowup_limit.tex): the tip window of the slit strip, complex points.
+"""Local checks for Proposition T (modular_bootstrap/paper/blowup_limit.tex): the tip window of the slit strip, complex points.
 # log: verify_blowup_tip_local.txt
 Hexagon 2611.00174v1 notation: b = xi_* + eps*zeta, eps = c'^(-2/3), D = slit strip, z_b = preimage of b under
 b(z) = (1/2pi) log((z-1)/(z(z+1))), sigma_* = 1 - sqrt2, d(zeta) = |zeta|^(1/2) Re sqrt(-zeta) (principal root).

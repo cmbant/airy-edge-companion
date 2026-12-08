@@ -111,7 +111,7 @@ theorem mixture_T_weak_eq_T_V (M : MixtureData) {i₀ : Fin M.s} (hi₀ : M.reba
   derivative LP limit and the weak infimum, carries the linear ray reserve with the Airy constants, and `T_V = ξ̄ c +
   A_opt c^{1/3} + o(c^{1/3})`.
 
-Not covered (inputs not on master): `sr:single-level` (exact one-level Airy clusters and the unconditional first-atom
+Not covered: `sr:single-level` (exact one-level Airy clusters and the unconditional first-atom
 asymptotic, PA2); `rig:R` Hurwitz rigidity in its stated form (see `gt_hb_blnorm_src` for the `L¹` and locally
 uniform convergence of near-optimal profiles). -/
 theorem gt_hb_one_src (C : CommonSource) :

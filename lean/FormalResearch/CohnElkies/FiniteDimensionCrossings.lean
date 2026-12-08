@@ -5,7 +5,7 @@ public import FormalResearch.CohnElkies.FiniteGaussianBase
 /-!
 # Finite-Dimensional Gaussian Crossings (`ce_finite_bounds.tex` Theorems E.2, E.2')
 
-Source: `sign_uncertainty/paper/ce_finite_bounds.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/ce_finite_bounds.tex`.
 
 Stirling–Robbins factorial bounds, dyadic log enclosure, quadratic Gaussian dimension crossings
 (`d ≥ 104, 469, 9544`), and cubic Laguerre Gaussian bounds (`d ≥ 24, 48, 95, 106`).

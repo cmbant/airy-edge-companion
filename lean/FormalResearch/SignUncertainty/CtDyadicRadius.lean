@@ -12,7 +12,7 @@ public import FormalResearch.ModularBootstrap.FiveTerm.LowerDyadic
 /-!
 # `ct:dyadic` (2): one good Airy radius with `η(R) ≤ C c^{-1/3}`
 
-`constant_terms_lower.tex`, `ct:dyadic` (2) (since PR 298, unconditional): there is a good Airy radius
+`constant_terms_lower.tex`, `ct:dyadic` (2) (unconditional): there is a good Airy radius
 `R ∈ [c₁²c^{2/3}, 4c₁²c^{2/3}]` with `η(R) ≤ C c^{-1/3}`, for the concrete `η = ctEta` and good radii `ctGoodRadius`
 (`CtDyadicEta`).  The proof of the paper (two Cauchy moments, an area bound, averaging over a positive-measure set of good
 radii) is formalised here down to two hypotheses about the concrete objects (both proved for small `c₁`):

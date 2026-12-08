@@ -1,5 +1,5 @@
 """Constants of the replay of Hexagon 2611.00174v1 app:E / sec:7 at the comb indices (m, n_1) = (f-1, f-1/4), f >= 1
-(notes/upper_transfer.tex section 9; notes/spectral_rigidity.tex section 2).  EXACT-RATIONAL / INTERVAL CERTIFICATE (every PASS line).
+(modular_bootstrap/paper/upper_transfer.tex section 9; modular_bootstrap/paper/spectral_rigidity.tex section 2).  EXACT-RATIONAL / INTERVAL CERTIFICATE (every PASS line).
 # log: certify_upper_appE_constants.txt
 
 The paper writes app:E for (m, k_inf, n_1, eta_0) = (1, 1/4, 7/4, 1/4): first kept site (simple zero) at index f = 2, pairs from k = 3,

@@ -10,7 +10,7 @@ Source: `sign_uncertainty/paper/ce_radius.tex`, `gt:7.12a` (`cor:ce-density`), t
 The paper deduces `eq:ce-log-density` from `eq:ce-density-exact` and `Δ_d ≤ V_CE(d)`, the latter being the
 Cohn-Elkies linear-programming bound `[CE2003]` (`gt:7.10`) for the sphere-packing density `Δ_d`.
 
-**Not proved here: the classical Cohn-Elkies bound.** Reasoner has no definition of the sphere-packing density, and the
+**Not proved here: the classical Cohn-Elkies bound.** Lean and Mathlib have no definition of the sphere-packing density, and the
 linear-programming bound for packings (Poisson summation over a packing) is not formalised in this repository. The
 theorem `ce_log_density_of_cohnElkies` therefore takes an arbitrary `Δ : ℕ → ℝ` and the explicit hypotheses
 

@@ -6,7 +6,7 @@ public import FormalResearch.TwoEdgeBootstrap.WeakFeedback
 /-!
 # Proposition FT-Sub: Graded Lower Remainder with Vacuum Error and Weak Feedback
 
-Source: `modular_bootstrap/paper/fold_tip_two_edge.tex`, Proposition FT-Sub (`fto1:sub`);
+Source: `sign_uncertainty/paper/fold_tip_two_edge.tex`, Proposition FT-Sub (`fto1:sub`);
 `common/two_edge_bootstrap.tex` Theorem `TE.2(5)`.
 
 * `ft_sub_displacement`: for one violator, `K = c^{1/3} x̃ ≤ C₁'(1 + log L)`

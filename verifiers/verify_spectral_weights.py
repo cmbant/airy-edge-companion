@@ -1,4 +1,4 @@
-"""Airy weights of the spectral measure and the sign mechanism of notes/spectral_rigidity.tex.
+"""Airy weights of the spectral measure and the sign mechanism of modular_bootstrap/paper/spectral_rigidity.tex.
 # log: verify_spectral_weights.txt
 Limit model only (u-variable, no finite c).  mu_Airy = sum_n delta_{a_n}/Ai'(a_n)^2 is the Airy quadrature measure (Theorem Q).
 (1) quadrature of the model windows:  F = Ai^2/(u-a_1)^2 has int F = 1 and int F (a_1-u) = 0; the ideal omitted-site windows

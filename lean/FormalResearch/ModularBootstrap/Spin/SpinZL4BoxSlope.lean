@@ -37,13 +37,13 @@ Let `G(κ) = ∫_{1/5}^{κ} coth(π b_t(t,Δ'))/b_t(t,Δ') dt` (the integrated p
   `12 C₁^eff(κ', Δ') ≤ -c` for the certified constant `c` of the endpoint certificate
   (`c ≥ 83·10⁻⁷` by `k3_cover_clamped`).
 
-## Named hypotheses (not on master, stated as `Prop`s)
+## Named hypotheses (stated as `Prop`s)
 
 * `EdgeLossInG Ed G λ`: the integrated edge loss (paper item (iii)): for `κ₁ ≤ κ₂` in
   `[0.24, κ_*]`, `Ed(κ₂) - Ed(κ₁) ≥ -λ (G κ₂ - G κ₁)`.  The pointwise-in-`s` Lipschitz input is
   `lEdgeD_envelope_lipschitz` (wrapped as `edge_envelope_kappa_lipschitz` below) and `lEdgeC`
   is its constant `C_{Δ'}`.  Not formalised: the bridge `∂_κ̃ u_A = (1/8)tanh(π u_A)tanh(π b_t)/b_t`
-  (`u_A` is the Bromwich edge coordinate of `K.4`, not yet on master), the bound
+  (`u_A` is the Bromwich edge coordinate of `K.4`), the bound
   `tanh(π b_t) ≤ ½ coth(π b_t)` (needs `sinh(π b_t) ≤ 1`), the identification of the
   component-defined `lEdgeB` with `bL`, and the integration over `s` of the pointwise bounds.
 * `SlitIntegralBound` and `EdgeEndBound` are hypotheses of `effLinearCoeff_le_of_cert`: the exact

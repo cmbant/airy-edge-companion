@@ -1,4 +1,4 @@
-"""Exact identities behind the normalization of Proposition T (notes/blowup_limit.tex), on a finite-order functional.
+"""Exact identities behind the normalization of Proposition T (modular_bootstrap/paper/blowup_limit.tex), on a finite-order functional.
 # log: verify_blowup_identities.txt
 g = a_1 psi_1 + a_3 psi_3 + a_5 psi_5, psi_k(t) = L_k(4 pi t) e^(-2 pi t) (an element of Abar, hat g = -g), c' = 39.
 Hexagon 2611.00174v1: V = K_a - 2K_{a-1} + K_{a-2}, K_alpha(t) = I_0(4 pi sqrt(alpha t)), M = int |g| V dt,

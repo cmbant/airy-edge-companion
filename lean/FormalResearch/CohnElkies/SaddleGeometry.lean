@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 /-!
 # Lobe Saddle Bounds (`ce_rate.tex` Lemmas P.3, P.5, Proposition P.4, Remark P.4a)
 
-Source: `sign_uncertainty/paper/ce_rate.tex` (PR 240, commit `c3d8c90fe`).
+Source: `sign_uncertainty/paper/ce_rate.tex`.
 
 ## Main results
 * `integral_cos_sq_ge`: Lemma P.5 (`cel:L7`, `(ce322)`), elementary `cos²` averaging lower bound.

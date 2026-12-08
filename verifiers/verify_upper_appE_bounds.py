@@ -1,4 +1,4 @@
-"""Sampled regression of the re-indexed app:E bounds (notes/upper_transfer.tex section 9).  NUMERICAL EVIDENCE, double precision, not a certificate.
+"""Sampled regression of the re-indexed app:E bounds (modular_bootstrap/paper/upper_transfer.tex section 9).  NUMERICAL EVIDENCE, double precision, not a certificate.
 # log: verify_upper_appE_bounds.txt
 
 For the reference comb with first kept site at index f (c' N(chi_a) = a - 1/4, sites chi_k, pairs eta_0 = 1/4 from k = f+1) and c' in {1e4, 1e5},

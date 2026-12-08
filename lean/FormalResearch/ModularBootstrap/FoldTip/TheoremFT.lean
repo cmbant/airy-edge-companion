@@ -11,7 +11,7 @@ public import FormalResearch.ModularBootstrap.FoldTip.TwoEdgeSub
 
 Source: `sign_uncertainty/paper/fold_tip_universality.tex`, Theorem FT (`ft:FT`), conclusions
 `(C1)`–`(C5d)`; `sign_uncertainty/paper/fold_dual_measures.tex`, `(D1)`–`(D4)` and `(C5c)`;
-`modular_bootstrap/paper/fold_tip_two_edge.tex`, Theorem FT-2E (`fto1:thm`) and
+`sign_uncertainty/paper/fold_tip_two_edge.tex`, Theorem FT-2E (`fto1:thm`) and
 Proposition FT-Sub (`fto1:sub`).
 
 Conventions formalised here:

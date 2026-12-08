@@ -24,7 +24,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 # Explicit Finite-Dimensional Cohn–Elkies Gaussian Bounds (`ce_finite_bounds.tex`)
 
 Formalizes Theorems `E.1`, `E.2`, `E.2'`, and `E.3a` of
-`sign_uncertainty/paper/ce_finite_bounds.tex` (PR 240, commit `c3d8c90fe`).
+`sign_uncertainty/paper/ce_finite_bounds.tex`.
 -/
 
 @[expose] public section
