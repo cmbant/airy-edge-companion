@@ -324,14 +324,22 @@ there for large $n$. Thus $U_{k,n}\ge0$ on the whole finite-$n$ support, and
 $U_{k,n}\ge c>0$ on the support in any fixed compact interval (take $c$ below the minimum of $W$ on $S$ there),
 which gives local boundedness of $\eta_{k,n}/m_k$. Together with the common
 upper support bound $B$, this gives vague compactness, so a subsequence converges vaguely, and
-every vague limit $\eta$ is carried by $S$. Fix
+every vague limit $\eta$ is carried by $S$. Now let $W\in\mathcal F_2$ be arbitrary (not necessarily
+positive on $S$). The same Fourier-parity argument gives its own terminal cutoff $b_W<q$ with
+$U_{k,n}\ge0$ on $(-\infty,b_W]$ for all large $n$, hence $W\ge0$ there; on $[b_W,B]$ the tests
+may change sign. Fix
 $\chi_R(u)=\chi_0(u+R)$ with $\chi_0$ nondecreasing, $0$ on $(-\infty,0]$ and $1$ on $[1,\infty)$,
-so $\chi_R$ increases with $R$, and $-R+1<b$. Then $1-\chi_R$ is supported in $(-\infty,b]$, so the
+so $\chi_R$ increases with $R$, and take $-R+1<b_W$. Then $1-\chi_R$ is supported in $(-\infty,b_W]$, so the
 discarded part $\int(1-\chi_R)U_{k,n}\,d\eta_{k,n}$ is nonnegative (positive measure, $U_{k,n}\ge0$ there).
-Hence $\int\chi_RU_{k,n}\,d\eta_{k,n}\le\int U_{k,n}\,d\eta_{k,n}$, and since $\chi_RW$ is continuous with
-compact support in $(-\infty,B]$, vague convergence gives
-$\int\chi_RW\,d(\eta/m_k)\le\int W\,du$. Since $\chi_R\uparrow1$ and $W>0$ on $S\supset\operatorname{supp}\eta$,
-monotone convergence gives $\int W\,d(\eta/m_k)\le\int W\,du$ for each design.
+Hence $\int\chi_RU_{k,n}\,d\eta_{k,n}\le\int U_{k,n}\,d\eta_{k,n}$. All the measures are carried by
+$(-\infty,B]$, so $\chi_RU_{k,n}$ may be replaced by $\chi_R\psi U_{k,n}$, where $\psi$ is continuous,
+equal to $1$ on $(-\infty,B]$ and $0$ on $[B+1,\infty)$. The function $\chi_R\psi W$ is continuous with
+compact support in $[-R,B+1]$, and $U_{k,n}\to W$ uniformly there, so vague convergence and local
+boundedness give $\int\chi_RW\,d(\eta/m_k)\le\int W\,du$. Split
+$\int\chi_RW\,d\eta=\int_{(b_W,B]}W\,d\eta+\int_{(-\infty,b_W]}\chi_RW\,d\eta$. The first term is finite and
+independent of $R$ (a signed but compactly supported part, $\eta$ being Radon), and on the second $W\ge0$ and
+$\chi_R\uparrow1$, so monotone convergence on this nonnegative left tail gives
+$\int W\,d(\eta/m_k)\le\int W\,du$ (in particular $W$ is $\eta$-integrable) for every $W\in\mathcal F_2$.
 The recovery above forces $\eta=m_k\mu$. Then equality holds, and the same
 cutoff gives
 $\limsup_n\int_{u<-R}U_{k,n}\,d(\eta_{k,n}/m_k)\le\int W\,du-\int\chi_RW\,d\mu\to0$
