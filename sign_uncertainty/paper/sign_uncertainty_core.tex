@@ -52,12 +52,24 @@ the origin? Bourgain, Clozel and Kahane \cite{BCK2010} proved a
 positive lower bound when both exterior signs are nonnegative and
 both origin values are nonpositive. Gon\c{c}alves, Oliveira e Silva
 and Steinerberger \cite{GOSS2017} improved the one-dimensional
-bounds and proved that extremizers exist. Cohn and Gon\c{c}alves
+bounds and proved that extremizers exist. AI-driven searches have
+since explored the one-dimensional problem \cite{GGTW2025} and
+improved its upper bound \cite{CDW2026}, and Tomar \cite{Tomar2026}
+proved that the one-dimensional sign-uncertainty constant lies in $(0.5502,0.5509]$. Cohn and Gon\c{c}alves
 \cite{CG2019} studied opposite exterior signs, related that problem
 to sphere packing, and found the exact radius for the original
-problem in dimension twelve. Gon\c{c}alves, Oliveira e Silva and Ramos
+problem in dimension twelve; Lee \cite{Lee2026} obtained upper bounds
+for the original problem from quasimodular forms in every dimension
+divisible by four.
+Gon\c{c}alves, Oliveira e Silva and Ramos
 \cite{GOR2021} established equivalent formulations and studied the
-distribution of mass in near-minimizers.
+distribution of mass in near-minimizers, and extended sign
+uncertainty to other transforms and operators \cite{GOR2023}.
+Edwin \cite{Edwin2026} improved the high-dimensional lower bound on
+this radius,
+and Cohn, Dong and Gon\c{c}alves \cite{CDG2024} showed that Gaussians
+times polynomials of degree sublinear in the dimension cannot improve
+asymptotically on those of degree at most three.
 
 We use the Fourier kernel $e^{-2\pi i x\cdot y}$. In the
 eigenfunction formulation, $\Asign_\pm(d)$ is the infimum of the
@@ -66,7 +78,8 @@ $f$ with $\widehat f=\pm f$ and $f(x)\ge0$ for $|x|\ge r$.
 At the origin we require $f(0)\le0$ for the positive eigenvalue
 and $f(0)=0$ for the negative eigenvalue.
 
-The Cohn--Elkies linear program \cite{CE2003} uses an auxiliary
+The Cohn--Elkies linear program \cite{CE2003}, found independently
+by Gorbachev \cite{Gorbachev2000}, uses an auxiliary
 function $h$ that is nonpositive for $|x|\ge r$ and has
 $\widehat h\ge0$ everywhere. When $h$ is dilated so that
 $h(0)=\widehat h(0)>0$, the volume of the ball of radius $r/2$
@@ -74,7 +87,9 @@ bounds the packing density from above. Write $r_{\rm CE}(d)$
 for the infimum of $r$ in this normalization. Viazovska
 \cite{Viazovska2017} and Cohn, Kumar, Miller, Radchenko and
 Viazovska \cite{CKMRV2017} found auxiliary functions giving sharp
-packing bounds in dimensions eight and twenty-four.
+packing bounds in dimensions eight and twenty-four; Hales
+\cite{Hales2026} constructed the same functions by a different route,
+solving a countable linear system for the prescribed zeros.
 
 Radial averaging preserves the Cohn--Elkies conditions and the
 normalization. For a normalized radial pair, $f=\widehat h-h$
@@ -101,7 +116,11 @@ $(e/(2\pi))^{d/2}=2^{-(0.6044\ldots)d}$, compared with
 $2^{-(0.5990\ldots+o(1))d}$ in the classical bound of
 Kabatiansky and Levenshtein \cite{KL1978}; Cohn and Zhao
 \cite{CohnZhao2014} showed that the Cohn--Elkies bound is always at
-least as strong as that bound. Our two-sided bounds
+least as strong as that bound. The spherical-code bounds of
+\cite[Chapter~2]{OpenAI2026} recover the same exponent in the limit
+of maximal inner product $s\to1$, and Salmon \cite{Salmon2026} proved
+the analogue for binary codes, determining the asymptotics of both
+Krawtchouk sign-uncertainty radii. Our two-sided bounds
 give an independent proof of the leading radius and determine the
 corrections that this exponential rate leaves unspecified.
 
