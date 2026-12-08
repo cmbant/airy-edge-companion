@@ -62,7 +62,7 @@ a prescribed site, and at every site zero $z$ with $H_*'(z)\le0$,
 \item[(b)] (node-sign criterion) there are no zeros $t'<t''<t'''$ of $N$ in $(b,t_m]$ with $H_*(t')>0$, $H_*(t'')<0$, $H_*(t''')>0$.
 \end{enumerate}
 More generally the cumulative node-sum criterion of \suppref{thm:airy-node-sign} suffices. Consequently $u_{\rm sh}=u_{\rm LP}$ whenever $u_{\rm LP}\ge t_{m+2}$: this contains the canonical case $u_{\rm LP}=t_m$,
-the last-gap case $u_{\rm LP}\ge t_{m+1}$, and every case in which $\lambda\ge t_{m+2}$. Finite-section lower bounds $\Lambda_M$ converge to $\lambda$, so they certify $\lambda>t_{m+2}$ at some finite $M$, but need not certify the equality case $\lambda=t_{m+2}$. A node square bound of the form \eqref{eq:hb-node-bound} on a larger node set (\suppsection{sec:hb-node-squares-supp}) that reaches $t_{m+2}$ is an alternative certificate.
+the last-gap case $u_{\rm LP}\ge t_{m+1}$, and every case in which $\lambda\ge t_{m+2}$. Finite-section lower bounds $\Lambda_M$ increase to $\lambda$, so they certify $\lambda>t_{m+2}$ at some finite $M$; they attain $\lambda$ only when every constraint is at a Dirichlet node (\suppref{thm:airy-square-attained}), so otherwise they cannot certify the equality case $\lambda=t_{m+2}$. Node square bounds of the form \eqref{eq:hb-node-bound} on a larger finite node set (\suppsection{sec:hb-node-squares-supp}) satisfy $\tau_T<\lambda$ strictly (\suppref{lem:airy-node-square}), so they also certify only the strict case $\lambda>t_{m+2}$.
 It also holds for every configuration with $m\le5$:
 for $2\le m\le5$, $\nu\le2$, and the square bound of (1)
 puts $u_{\rm LP}$ above $t_{m+\nu}\ge t_{m+2}$.
@@ -111,7 +111,7 @@ exceeding the original optimum by $o(c^{1/3})$.
 The proof is in \suppsection{sec:shells-supp}.
 
 Shells at the terminal contact behave differently. Suppose the
-threshold is initially canonical, at the terminal Airy node $t_m$
+threshold is initially canonical, at the terminal Hermite--Biehler node $t_m$
 (for Cohn--Elkies, under the canonical Laplace condition of
 \ref{thm:ce-canonical-iff}), and add one shell whose Airy coordinate
 tends to $t_m$. With the constrained signs taken nonpositive, the
