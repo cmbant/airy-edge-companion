@@ -4,9 +4,11 @@ Antony Lewis · [ORCID](https://orcid.org/0000-0001-5927-6667)
 
 This repository accompanies two articles:
 
-* **Soft-edge extremal theory for Fourier sign uncertainty and the Cohn–Elkies bound**
+* **Soft-edge extremal theory for Fourier sign uncertainty and the Cohn–Elkies bound**,
+  [hexagon:2612.00838](https://hexagonmath.org/2612.00838)
   (`sign_uncertainty/paper/sign_uncertainty_core.tex`, supplement `sign_uncertainty_supplement.tex`);
-* **Spin does not close the gap: the Airy edge of the large-c modular bootstrap**
+* **Spin does not close the gap: the Airy edge of the large-c modular bootstrap**,
+  [hexagon:2612.00849](https://hexagonmath.org/2612.00849)
   (`modular_bootstrap/paper/airy_scale_core.tex`, supplement `modular_bootstrap_supplement.tex`).
 
 The shared Airy and two-edge machinery is in the common directory. The second article cites the first as a
